@@ -22,6 +22,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   int currentIndex = 0;
   bool isFlipped = false;
   bool _completionShown = false;
+  bool _sessionCommitted = false;
+
+  final Map<int, CardProgressData> _pendingProgress = {};
+  final Set<int> _pendingHidden = {};
+  final Set<int> _pendingDeleted = {};
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +34,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && !_completionShown) {
           _completionShown = true;
-          _showCompletionDialog();
+          _commitSessionChanges().then((_) {
+            if (mounted) {
+              _showCompletionDialog();
+            }
+          });
         }
       });
       return const Scaffold(
@@ -45,6 +54,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         leading: BackButton(onPressed: () => _showSaveExitDialog(context)),
         title: Text(widget.chapterName),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.visibility_off),
+            tooltip: 'Skryť túto kartu',
+            onPressed: _hideCurrentCard,
+          ),
+          IconButton(
+            icon: const Icon(Icons.delete_forever),
+            tooltip: 'Vymazať progres tejto karty',
+            onPressed: _deleteCurrentProgress,
+          ),
           IconButton(
             icon: const Icon(Icons.exit_to_app),
             tooltip: 'Uložiť a skončiť',
@@ -124,29 +143,103 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final repo = ref.read(vocabRepositoryProvider);
     final word = widget.words[currentIndex];
 
-    // Get current progress or create default
     final progressMap = await repo.getProgressForWords([word.id]);
-    final currentProgress = progressMap[word.id] ??
-        CardProgressData(
-          wordId: word.id,
-          easeFactor: 2.5,
-          interval: 1,
-          repetitions: 0,
-          nextReviewDate: DateTime.now(),
-          isSynced: false,
-        );
+    final currentProgress = progressMap[word.id] ?? CardProgressData(
+      wordId: word.id,
+      easeFactor: 2.5,
+      interval: 1,
+      repetitions: 0,
+      nextReviewDate: DateTime.now(),
+      isHidden: false,
+      lastRating: null,
+      isSynced: false,
+    );
 
-    // Process rating with SRS
     final updatedProgress = SrsService.processRating(currentProgress, rating);
+    _pendingProgress[word.id] = updatedProgress;
+    _pendingDeleted.remove(word.id);
 
-    // Save progress
-    await repo.updateCardProgress(updatedProgress);
-
-    // Move to next card
     setState(() {
       isFlipped = false;
       currentIndex++;
     });
+  }
+
+  Future<void> _hideCurrentCard() async {
+    final repo = ref.read(vocabRepositoryProvider);
+    final word = widget.words[currentIndex];
+    final progressMap = await repo.getProgressForWords([word.id]);
+    final currentProgress = progressMap[word.id] ?? CardProgressData(
+      wordId: word.id,
+      easeFactor: 2.5,
+      interval: 1,
+      repetitions: 0,
+      nextReviewDate: DateTime.now(),
+      isHidden: false,
+      lastRating: null,
+      isSynced: false,
+    );
+
+    _pendingProgress[word.id] = currentProgress.copyWith(
+      isHidden: true,
+    );
+    _pendingHidden.add(word.id);
+    _pendingDeleted.remove(word.id);
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Karta bola skrytá a presunutá zo zoznamu.'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+
+    setState(() {
+      isFlipped = false;
+      currentIndex++;
+    });
+  }
+
+  Future<void> _deleteCurrentProgress() async {
+    final word = widget.words[currentIndex];
+    _pendingProgress.remove(word.id);
+    _pendingDeleted.add(word.id);
+    _pendingHidden.remove(word.id);
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Progres tejto karty bol odstránený.'),
+          duration: Duration(seconds: 2),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+
+    setState(() {
+      isFlipped = false;
+      currentIndex++;
+    });
+  }
+
+  Future<void> _commitSessionChanges() async {
+    if (_sessionCommitted) return;
+    final repo = ref.read(vocabRepositoryProvider);
+
+    for (final progress in _pendingProgress.values) {
+      await repo.updateCardProgress(progress);
+    }
+
+    if (_pendingDeleted.isNotEmpty) {
+      await repo.deleteProgressForWordIds(_pendingDeleted.toList());
+    }
+
+    _pendingProgress.clear();
+    _pendingHidden.clear();
+    _pendingDeleted.clear();
+    _sessionCommitted = true;
   }
 
   void _showCompletionDialog() {
@@ -192,6 +285,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (!mounted) return;
     final navigator = Navigator.of(this.context);
     if (shouldExit == true) {
+      await _commitSessionChanges();
       navigator.pop();
     }
   }
@@ -334,6 +428,8 @@ class SrsService {
       interval: interval,
       repetitions: repetitions,
       nextReviewDate: nextReviewDate,
+      isHidden: progress.isHidden,
+      lastRating: rating,
       isSynced: false,
     );
   }

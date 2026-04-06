@@ -25,6 +25,8 @@ void main() {
       interval: interval,
       repetitions: repetitions,
       nextReviewDate: base,
+      isHidden: false,
+      lastRating: null,
       isSynced: true,
     );
   }

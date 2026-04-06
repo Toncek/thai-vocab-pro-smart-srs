@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
+import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
 
 /// Injects [AppDatabase] for data access.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
@@ -65,7 +67,6 @@ class VocabRepository {
   }
 
   /// Emits whenever chapters, words, or card progress changes.
-  /// [dueCount] uses [DateTime.now] at each emission (new cards count as due).
   Stream<List<ChapterWithStats>> watchChapters() {
     final controller = StreamController<List<ChapterWithStats>>();
     final subs = <StreamSubscription<dynamic>>[];
@@ -94,56 +95,21 @@ class VocabRepository {
   }
 
   Future<List<ChapterWithStats>> _loadChapterStats() async {
-    final now = DateTime.now();
     final chapters = await (_db.select(_db.chapters)
           ..orderBy([(t) => OrderingTerm.asc(t.orderIndex)]))
         .get();
     final out = <ChapterWithStats>[];
     for (final c in chapters) {
+      final stats = await getChapterStats(c.id);
       out.add(ChapterWithStats(
         chapter: c,
-        dueCount: await _dueCountForChapter(c.id, now),
+        dueCount: stats.due,
+        newCount: stats.newWords,
+        learnedCount: stats.learned,
+        totalCount: stats.total,
       ));
     }
     return out;
-  }
-
-  Future<int> _dueCountForChapter(int chapterId, DateTime now) async {
-    final words = await (_db.select(_db.words)
-          ..where((w) => w.chapterId.equals(chapterId)))
-        .get();
-    if (words.isEmpty) return 0;
-    final ids = words.map((w) => w.id).toList();
-    final progress = await (_db.select(_db.cardProgress)
-          ..where((p) => p.wordId.isIn(ids)))
-        .get();
-    final byWord = {for (final p in progress) p.wordId: p};
-    var n = 0;
-    for (final w in words) {
-      final p = byWord[w.id];
-      if (p == null || !p.nextReviewDate.isAfter(now)) n++;
-    }
-    return n;
-  }
-
-  /// Words in [chapterId] that are new or due (next review at or before now).
-  Future<List<Word>> getDueCards(int chapterId) async {
-    final now = DateTime.now();
-    final words = await (_db.select(_db.words)
-          ..where((w) => w.chapterId.equals(chapterId)))
-        .get();
-    if (words.isEmpty) return [];
-    final ids = words.map((w) => w.id).toList();
-    final progress = await (_db.select(_db.cardProgress)
-          ..where((p) => p.wordId.isIn(ids)))
-        .get();
-    final byWord = {for (final p in progress) p.wordId: p};
-    final due = words.where((w) {
-      final p = byWord[w.id];
-      return p == null || !p.nextReviewDate.isAfter(now);
-    }).toList()
-      ..sort((a, b) => a.id.compareTo(b.id));
-    return due;
   }
 
   /// Returns progress for the given word IDs, keyed by wordId.
@@ -152,7 +118,23 @@ class VocabRepository {
     final progress = await (_db.select(_db.cardProgress)
           ..where((p) => p.wordId.isIn(wordIds)))
         .get();
-    return {for (final p in progress) p.wordId: p};
+    final existing = {for (final p in progress) p.wordId: p};
+    final missing = wordIds.where((id) => !existing.containsKey(id)).toList();
+    for (final id in missing) {
+      final defaultProgress = CardProgressData(
+        wordId: id,
+        easeFactor: 2.5,
+        interval: 1,
+        repetitions: 0,
+        nextReviewDate: DateTime.now(),
+        isHidden: false,
+        lastRating: null,
+        isSynced: false,
+      );
+      await updateCardProgress(defaultProgress);
+      existing[id] = defaultProgress;
+    }
+    return existing;
   }
 
   /// Gets all words for a specific chapter.
@@ -161,6 +143,121 @@ class VocabRepository {
           ..where((w) => w.chapterId.equals(chapterId))
           ..orderBy([(w) => OrderingTerm.asc(w.id)]))
         .get();
+  }
+
+  Future<List<Word>> getStudyWordsForChapter(int chapterId) async {
+    final words = await getWordsForChapter(chapterId);
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    return words.where((w) {
+      final p = progress[w.id];
+      return p?.isHidden != true;
+    }).toList();
+  }
+
+  /// Gets all new words across all chapters, excluding hidden cards.
+  Future<List<Word>> getAllNewWords({int limit = 20}) async {
+    final words = await _db.select(_db.words).get();
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    final newWords = words.where((w) {
+      final p = progress[w.id];
+      return p?.isHidden != true && (p == null || p.repetitions == 0);
+    }).toList();
+
+    newWords.shuffle(Random());
+    return newWords.take(limit).toList();
+  }
+
+  /// Gets all due words across all chapters, excluding hidden cards.
+  Future<List<Word>> getAllDueWords() async {
+    final now = DateTime.now();
+    final words = await _db.select(_db.words).get();
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    return words.where((w) {
+      final p = progress[w.id];
+      return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
+    }).toList();
+  }
+
+  /// Gets the ChapterStats summary for a chapter.
+  Future<ChapterStats> getChapterStats(int chapterId) async {
+    final now = DateTime.now();
+    final words = await getWordsForChapter(chapterId);
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+
+    var total = 0;
+    var newWords = 0;
+    var learned = 0;
+    var due = 0;
+    var hidden = 0;
+
+    for (final w in words) {
+      final p = progress[w.id];
+      final isHidden = p?.isHidden == true;
+      if (!isHidden) total++;
+      if (p == null || p.repetitions == 0) {
+        if (!isHidden) newWords++;
+      }
+      if (p != null && !isHidden && p.interval >= 7) {
+        learned++;
+      }
+      if (p != null && !isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now)) {
+        due++;
+      }
+      if (isHidden) {
+        hidden++;
+      }
+    }
+
+    return ChapterStats(
+      total: total,
+      newWords: newWords,
+      learned: learned,
+      due: due,
+      hidden: hidden,
+    );
+  }
+
+  /// Marks a specific word hidden or visible.
+  Future<void> setWordHidden(int wordId, bool hidden) async {
+    final current = await getProgressForWords([wordId]);
+    final progress = current[wordId] ?? CardProgressData(
+      wordId: wordId,
+      easeFactor: 2.5,
+      interval: 1,
+      repetitions: 0,
+      nextReviewDate: DateTime.now(),
+      isHidden: false,
+      lastRating: null,
+      isSynced: false,
+    );
+
+    await updateCardProgress(progress.copyWith(isHidden: hidden));
+  }
+
+  Future<void> resetHiddenWordsInChapter(int chapterId) async {
+    final words = await getWordsForChapter(chapterId);
+    final ids = words.map((w) => w.id).toList();
+    if (ids.isEmpty) return;
+
+    final progress = await getProgressForWords(ids);
+    for (final p in progress.values.where((p) => p.isHidden)) {
+      await updateCardProgress(p.copyWith(isHidden: false));
+    }
+  }
+
+  Future<void> deleteProgressForWordIds(List<int> wordIds) async {
+    if (wordIds.isEmpty) return;
+    await (_db.delete(_db.cardProgress)..where((p) => p.wordId.isIn(wordIds))).go();
   }
 
   /// Persists SRS fields and marks the row as not yet synced.
@@ -172,6 +269,8 @@ class VocabRepository {
             interval: progress.interval,
             repetitions: progress.repetitions,
             nextReviewDate: progress.nextReviewDate,
+            isHidden: Value(progress.isHidden),
+            lastRating: Value(progress.lastRating),
             isSynced: const Value(false),
           ),
         );

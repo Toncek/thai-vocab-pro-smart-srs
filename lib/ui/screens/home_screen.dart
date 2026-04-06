@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
+import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/chapter_detail_screen.dart';
+import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
 import 'package:thai_vocab_pro/ui/view_models/home_view_model.dart';
 
 const Color _kTeal = Color(0xFF00897B);
+const Color _kBlue = Color(0xFF2196F3);
+const Color _kOrange = Color(0xFFFB8C00);
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -18,27 +22,50 @@ class HomeScreen extends ConsumerWidget {
         backgroundColor: _kTeal,
         foregroundColor: Colors.white,
         title: const Text('Thai Vocab'),
-        actions: const [
-          _StreakAction(streak: 0),
-          SizedBox(width: 8),
-        ],
       ),
       body: chaptersAsync.when(
         data: (chapters) {
-          final totalDue =
-              chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+          final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+          final totalNew = chapters.fold<int>(0, (sum, c) => sum + c.newCount);
+
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: _DueSummaryCard(totalDue: totalDue),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: _HomeActionCard(
+                        color: _kBlue,
+                        icon: Icons.fiber_new,
+                        title: 'Nové slovíčka',
+                        count: totalNew,
+                        subtitle: 'Ešte nenaštudované',
+                        onTap: totalNew > 0
+                            ? () => _openNewWords(context, ref)
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _HomeActionCard(
+                        color: _kOrange,
+                        icon: Icons.replay,
+                        title: 'Na opakovanie',
+                        count: totalDue,
+                        subtitle: 'Čaká na opakovanie',
+                        onTap: totalDue > 0
+                            ? () => _openDueWords(context, ref)
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               Expanded(
                 child: chapters.isEmpty
-                    ? const Center(
-                        child: Text('No chapters yet.'),
-                      )
+                    ? const Center(child: Text('No chapters yet.'))
                     : ListView.separated(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                         itemCount: chapters.length,
@@ -69,11 +96,12 @@ class HomeScreen extends ConsumerWidget {
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: _DueSummaryCard(totalDue: null),
+              child: SizedBox(
+                height: 120,
+                child: Center(child: CircularProgressIndicator()),
+              ),
             ),
-            Expanded(
-              child: Center(child: CircularProgressIndicator()),
-            ),
+            Expanded(child: Center(child: CircularProgressIndicator())),
           ],
         ),
         error: (error, stack) => Center(
@@ -105,69 +133,108 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
-}
 
-class _StreakAction extends StatelessWidget {
-  const _StreakAction({required this.streak});
-
-  final int streak;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          Icons.local_fire_department,
-          color: Colors.orange.shade200,
-          size: 22,
+  Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
+    final words = await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
+    if (!context.mounted) return;
+    if (words.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Žiadne nové slovíčka.'),
+          duration: Duration(seconds: 2),
         ),
-        const SizedBox(width: 4),
-        Text(
-          '$streak',
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 16,
-          ),
+      );
+      return;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StudyScreen(words: words, chapterName: 'Nové slovíčka'),
+      ),
+    );
+  }
+
+  Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
+    final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
+    if (!context.mounted) return;
+    if (words.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Žiadne karty na opakovanie.'),
+          duration: Duration(seconds: 2),
         ),
-      ],
+      );
+      return;
+    }
+
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StudyScreen(words: words, chapterName: 'Na opakovanie'),
+      ),
     );
   }
 }
 
-class _DueSummaryCard extends StatelessWidget {
-  const _DueSummaryCard({required this.totalDue});
+class _HomeActionCard extends StatelessWidget {
+  const _HomeActionCard({
+    required this.color,
+    required this.icon,
+    required this.title,
+    required this.count,
+    required this.subtitle,
+    required this.onTap,
+  });
 
-  /// `null` while loading.
-  final int? totalDue;
+  final Color color;
+  final IconData icon;
+  final String title;
+  final int count;
+  final String subtitle;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      elevation: 0,
-      color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
-      shape: RoundedRectangleBorder(
+    final enabled = onTap != null;
+    return Material(
+      color: enabled ? color : color.withValues(alpha: 0.16),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.5)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-        child: Row(
-          children: [
-            Icon(Icons.schedule, color: scheme.primary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                totalDue == null
-                    ? 'Total Due Today: …'
-                    : 'Total Due Today: $totalDue',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: Colors.white, size: 28),
+              const SizedBox(height: 16),
+              Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                '$count',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                subtitle,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -183,7 +250,7 @@ class _ChapterTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final due = item.dueCount;
-    final badgeColor = due > 0 ? Colors.orange : Colors.grey;
+    final badgeColor = due > 0 ? Colors.orange : Colors.green;
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerLow,
       borderRadius: BorderRadius.circular(12),
@@ -201,17 +268,16 @@ class _ChapterTile extends StatelessWidget {
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: badgeColor.withValues(alpha: 0.2),
+                  color: badgeColor.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: badgeColor.withValues(alpha: 0.6)),
+                  border: Border.all(color: badgeColor.withValues(alpha: 0.5)),
                 ),
                 child: Text(
-                  '$due',
+                  '${item.learnedCount}/${item.totalCount}',
                   style: TextStyle(
-                    color: due > 0 ? Colors.orange.shade900 : Colors.grey.shade800,
+                    color: due > 0 ? Colors.orange.shade900 : Colors.green.shade900,
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),

@@ -624,6 +624,22 @@ class $CardProgressTable extends CardProgress
   late final GeneratedColumn<DateTime> nextReviewDate =
       GeneratedColumn<DateTime>('next_review_date', aliasedName, false,
           type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _isHiddenMeta =
+      const VerificationMeta('isHidden');
+  @override
+  late final GeneratedColumn<bool> isHidden = GeneratedColumn<bool>(
+      'is_hidden', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_hidden" IN (0, 1))'),
+      defaultValue: const Constant(false));
+  static const VerificationMeta _lastRatingMeta =
+      const VerificationMeta('lastRating');
+  @override
+  late final GeneratedColumn<int> lastRating = GeneratedColumn<int>(
+      'last_rating', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
   static const VerificationMeta _isSyncedMeta =
       const VerificationMeta('isSynced');
   @override
@@ -635,8 +651,16 @@ class $CardProgressTable extends CardProgress
           GeneratedColumn.constraintIsAlways('CHECK ("is_synced" IN (0, 1))'),
       defaultValue: const Constant(false));
   @override
-  List<GeneratedColumn> get $columns =>
-      [wordId, easeFactor, interval, repetitions, nextReviewDate, isSynced];
+  List<GeneratedColumn> get $columns => [
+        wordId,
+        easeFactor,
+        interval,
+        repetitions,
+        nextReviewDate,
+        isHidden,
+        lastRating,
+        isSynced
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -681,6 +705,16 @@ class $CardProgressTable extends CardProgress
     } else if (isInserting) {
       context.missing(_nextReviewDateMeta);
     }
+    if (data.containsKey('is_hidden')) {
+      context.handle(_isHiddenMeta,
+          isHidden.isAcceptableOrUnknown(data['is_hidden']!, _isHiddenMeta));
+    }
+    if (data.containsKey('last_rating')) {
+      context.handle(
+          _lastRatingMeta,
+          lastRating.isAcceptableOrUnknown(
+              data['last_rating']!, _lastRatingMeta));
+    }
     if (data.containsKey('is_synced')) {
       context.handle(_isSyncedMeta,
           isSynced.isAcceptableOrUnknown(data['is_synced']!, _isSyncedMeta));
@@ -704,6 +738,10 @@ class $CardProgressTable extends CardProgress
           .read(DriftSqlType.int, data['${effectivePrefix}repetitions'])!,
       nextReviewDate: attachedDatabase.typeMapping.read(
           DriftSqlType.dateTime, data['${effectivePrefix}next_review_date'])!,
+      isHidden: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_hidden'])!,
+      lastRating: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}last_rating']),
       isSynced: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}is_synced'])!,
     );
@@ -722,6 +760,8 @@ class CardProgressData extends DataClass
   final int interval;
   final int repetitions;
   final DateTime nextReviewDate;
+  final bool isHidden;
+  final int? lastRating;
   final bool isSynced;
   const CardProgressData(
       {required this.wordId,
@@ -729,6 +769,8 @@ class CardProgressData extends DataClass
       required this.interval,
       required this.repetitions,
       required this.nextReviewDate,
+      required this.isHidden,
+      this.lastRating,
       required this.isSynced});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -738,6 +780,10 @@ class CardProgressData extends DataClass
     map['interval'] = Variable<int>(interval);
     map['repetitions'] = Variable<int>(repetitions);
     map['next_review_date'] = Variable<DateTime>(nextReviewDate);
+    map['is_hidden'] = Variable<bool>(isHidden);
+    if (!nullToAbsent || lastRating != null) {
+      map['last_rating'] = Variable<int>(lastRating);
+    }
     map['is_synced'] = Variable<bool>(isSynced);
     return map;
   }
@@ -749,6 +795,10 @@ class CardProgressData extends DataClass
       interval: Value(interval),
       repetitions: Value(repetitions),
       nextReviewDate: Value(nextReviewDate),
+      isHidden: Value(isHidden),
+      lastRating: lastRating == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastRating),
       isSynced: Value(isSynced),
     );
   }
@@ -762,6 +812,8 @@ class CardProgressData extends DataClass
       interval: serializer.fromJson<int>(json['interval']),
       repetitions: serializer.fromJson<int>(json['repetitions']),
       nextReviewDate: serializer.fromJson<DateTime>(json['nextReviewDate']),
+      isHidden: serializer.fromJson<bool>(json['isHidden']),
+      lastRating: serializer.fromJson<int?>(json['lastRating']),
       isSynced: serializer.fromJson<bool>(json['isSynced']),
     );
   }
@@ -774,6 +826,8 @@ class CardProgressData extends DataClass
       'interval': serializer.toJson<int>(interval),
       'repetitions': serializer.toJson<int>(repetitions),
       'nextReviewDate': serializer.toJson<DateTime>(nextReviewDate),
+      'isHidden': serializer.toJson<bool>(isHidden),
+      'lastRating': serializer.toJson<int?>(lastRating),
       'isSynced': serializer.toJson<bool>(isSynced),
     };
   }
@@ -784,6 +838,8 @@ class CardProgressData extends DataClass
           int? interval,
           int? repetitions,
           DateTime? nextReviewDate,
+          bool? isHidden,
+          Value<int?> lastRating = const Value.absent(),
           bool? isSynced}) =>
       CardProgressData(
         wordId: wordId ?? this.wordId,
@@ -791,6 +847,8 @@ class CardProgressData extends DataClass
         interval: interval ?? this.interval,
         repetitions: repetitions ?? this.repetitions,
         nextReviewDate: nextReviewDate ?? this.nextReviewDate,
+        isHidden: isHidden ?? this.isHidden,
+        lastRating: lastRating.present ? lastRating.value : this.lastRating,
         isSynced: isSynced ?? this.isSynced,
       );
   CardProgressData copyWithCompanion(CardProgressCompanion data) {
@@ -804,6 +862,9 @@ class CardProgressData extends DataClass
       nextReviewDate: data.nextReviewDate.present
           ? data.nextReviewDate.value
           : this.nextReviewDate,
+      isHidden: data.isHidden.present ? data.isHidden.value : this.isHidden,
+      lastRating:
+          data.lastRating.present ? data.lastRating.value : this.lastRating,
       isSynced: data.isSynced.present ? data.isSynced.value : this.isSynced,
     );
   }
@@ -816,14 +877,16 @@ class CardProgressData extends DataClass
           ..write('interval: $interval, ')
           ..write('repetitions: $repetitions, ')
           ..write('nextReviewDate: $nextReviewDate, ')
+          ..write('isHidden: $isHidden, ')
+          ..write('lastRating: $lastRating, ')
           ..write('isSynced: $isSynced')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
-      wordId, easeFactor, interval, repetitions, nextReviewDate, isSynced);
+  int get hashCode => Object.hash(wordId, easeFactor, interval, repetitions,
+      nextReviewDate, isHidden, lastRating, isSynced);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -833,6 +896,8 @@ class CardProgressData extends DataClass
           other.interval == this.interval &&
           other.repetitions == this.repetitions &&
           other.nextReviewDate == this.nextReviewDate &&
+          other.isHidden == this.isHidden &&
+          other.lastRating == this.lastRating &&
           other.isSynced == this.isSynced);
 }
 
@@ -842,6 +907,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
   final Value<int> interval;
   final Value<int> repetitions;
   final Value<DateTime> nextReviewDate;
+  final Value<bool> isHidden;
+  final Value<int?> lastRating;
   final Value<bool> isSynced;
   const CardProgressCompanion({
     this.wordId = const Value.absent(),
@@ -849,6 +916,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
     this.interval = const Value.absent(),
     this.repetitions = const Value.absent(),
     this.nextReviewDate = const Value.absent(),
+    this.isHidden = const Value.absent(),
+    this.lastRating = const Value.absent(),
     this.isSynced = const Value.absent(),
   });
   CardProgressCompanion.insert({
@@ -857,6 +926,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
     required int interval,
     required int repetitions,
     required DateTime nextReviewDate,
+    this.isHidden = const Value.absent(),
+    this.lastRating = const Value.absent(),
     this.isSynced = const Value.absent(),
   })  : easeFactor = Value(easeFactor),
         interval = Value(interval),
@@ -868,6 +939,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
     Expression<int>? interval,
     Expression<int>? repetitions,
     Expression<DateTime>? nextReviewDate,
+    Expression<bool>? isHidden,
+    Expression<int>? lastRating,
     Expression<bool>? isSynced,
   }) {
     return RawValuesInsertable({
@@ -876,6 +949,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
       if (interval != null) 'interval': interval,
       if (repetitions != null) 'repetitions': repetitions,
       if (nextReviewDate != null) 'next_review_date': nextReviewDate,
+      if (isHidden != null) 'is_hidden': isHidden,
+      if (lastRating != null) 'last_rating': lastRating,
       if (isSynced != null) 'is_synced': isSynced,
     });
   }
@@ -886,6 +961,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
       Value<int>? interval,
       Value<int>? repetitions,
       Value<DateTime>? nextReviewDate,
+      Value<bool>? isHidden,
+      Value<int?>? lastRating,
       Value<bool>? isSynced}) {
     return CardProgressCompanion(
       wordId: wordId ?? this.wordId,
@@ -893,6 +970,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
       interval: interval ?? this.interval,
       repetitions: repetitions ?? this.repetitions,
       nextReviewDate: nextReviewDate ?? this.nextReviewDate,
+      isHidden: isHidden ?? this.isHidden,
+      lastRating: lastRating ?? this.lastRating,
       isSynced: isSynced ?? this.isSynced,
     );
   }
@@ -915,6 +994,12 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
     if (nextReviewDate.present) {
       map['next_review_date'] = Variable<DateTime>(nextReviewDate.value);
     }
+    if (isHidden.present) {
+      map['is_hidden'] = Variable<bool>(isHidden.value);
+    }
+    if (lastRating.present) {
+      map['last_rating'] = Variable<int>(lastRating.value);
+    }
     if (isSynced.present) {
       map['is_synced'] = Variable<bool>(isSynced.value);
     }
@@ -929,6 +1014,8 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
           ..write('interval: $interval, ')
           ..write('repetitions: $repetitions, ')
           ..write('nextReviewDate: $nextReviewDate, ')
+          ..write('isHidden: $isHidden, ')
+          ..write('lastRating: $lastRating, ')
           ..write('isSynced: $isSynced')
           ..write(')'))
         .toString();
@@ -1531,6 +1618,8 @@ typedef $$CardProgressTableCreateCompanionBuilder = CardProgressCompanion
   required int interval,
   required int repetitions,
   required DateTime nextReviewDate,
+  Value<bool> isHidden,
+  Value<int?> lastRating,
   Value<bool> isSynced,
 });
 typedef $$CardProgressTableUpdateCompanionBuilder = CardProgressCompanion
@@ -1540,6 +1629,8 @@ typedef $$CardProgressTableUpdateCompanionBuilder = CardProgressCompanion
   Value<int> interval,
   Value<int> repetitions,
   Value<DateTime> nextReviewDate,
+  Value<bool> isHidden,
+  Value<int?> lastRating,
   Value<bool> isSynced,
 });
 
@@ -1583,6 +1674,12 @@ class $$CardProgressTableFilterComposer
   ColumnFilters<DateTime> get nextReviewDate => $composableBuilder(
       column: $table.nextReviewDate,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isHidden => $composableBuilder(
+      column: $table.isHidden, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get lastRating => $composableBuilder(
+      column: $table.lastRating, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<bool> get isSynced => $composableBuilder(
       column: $table.isSynced, builder: (column) => ColumnFilters(column));
@@ -1630,6 +1727,12 @@ class $$CardProgressTableOrderingComposer
       column: $table.nextReviewDate,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<bool> get isHidden => $composableBuilder(
+      column: $table.isHidden, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get lastRating => $composableBuilder(
+      column: $table.lastRating, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<bool> get isSynced => $composableBuilder(
       column: $table.isSynced, builder: (column) => ColumnOrderings(column));
 
@@ -1674,6 +1777,12 @@ class $$CardProgressTableAnnotationComposer
 
   GeneratedColumn<DateTime> get nextReviewDate => $composableBuilder(
       column: $table.nextReviewDate, builder: (column) => column);
+
+  GeneratedColumn<bool> get isHidden =>
+      $composableBuilder(column: $table.isHidden, builder: (column) => column);
+
+  GeneratedColumn<int> get lastRating => $composableBuilder(
+      column: $table.lastRating, builder: (column) => column);
 
   GeneratedColumn<bool> get isSynced =>
       $composableBuilder(column: $table.isSynced, builder: (column) => column);
@@ -1727,6 +1836,8 @@ class $$CardProgressTableTableManager extends RootTableManager<
             Value<int> interval = const Value.absent(),
             Value<int> repetitions = const Value.absent(),
             Value<DateTime> nextReviewDate = const Value.absent(),
+            Value<bool> isHidden = const Value.absent(),
+            Value<int?> lastRating = const Value.absent(),
             Value<bool> isSynced = const Value.absent(),
           }) =>
               CardProgressCompanion(
@@ -1735,6 +1846,8 @@ class $$CardProgressTableTableManager extends RootTableManager<
             interval: interval,
             repetitions: repetitions,
             nextReviewDate: nextReviewDate,
+            isHidden: isHidden,
+            lastRating: lastRating,
             isSynced: isSynced,
           ),
           createCompanionCallback: ({
@@ -1743,6 +1856,8 @@ class $$CardProgressTableTableManager extends RootTableManager<
             required int interval,
             required int repetitions,
             required DateTime nextReviewDate,
+            Value<bool> isHidden = const Value.absent(),
+            Value<int?> lastRating = const Value.absent(),
             Value<bool> isSynced = const Value.absent(),
           }) =>
               CardProgressCompanion.insert(
@@ -1751,6 +1866,8 @@ class $$CardProgressTableTableManager extends RootTableManager<
             interval: interval,
             repetitions: repetitions,
             nextReviewDate: nextReviewDate,
+            isHidden: isHidden,
+            lastRating: lastRating,
             isSynced: isSynced,
           ),
           withReferenceMapper: (p0) => p0

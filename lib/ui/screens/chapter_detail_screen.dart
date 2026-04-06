@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
+import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
 import 'package:thai_vocab_pro/ui/view_models/home_view_model.dart';
+
+const Color _kBlue = Color(0xFF2196F3);
+const Color _kGreen = Color(0xFF43A047);
+const Color _kOrange = Color(0xFFFB8C00);
+const Color _kRed = Color(0xFFE53935);
+const Color _kGray = Color(0xFFE0E0E0);
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -24,13 +31,18 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final wordsAsync = ref.watch(chapterWordsProvider(widget.chapterId));
+    final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
 
     return Scaffold(
       appBar: AppBar(title: Text(widget.chapterName)),
       body: wordsAsync.when(
-        data: (words) => statsAsync.when(
-          data: (stats) => _buildContent(context, words, stats),
+        data: (words) => progressAsync.when(
+          data: (progressMap) => statsAsync.when(
+            data: (stats) => _buildContent(context, words, progressMap, stats),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, stack) => Center(child: Text('Error: $error')),
+          ),
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stack) => Center(child: Text('Error: $error')),
         ),
@@ -40,32 +52,62 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     );
   }
 
-  Widget _buildContent(BuildContext context, List<Word> words, ChapterStats stats) {
+  Widget _buildContent(
+    BuildContext context,
+    List<Word> words,
+    Map<int, CardProgressData> progressMap,
+    ChapterStats stats,
+  ) {
     return Column(
       children: [
-        // Stats row
-        Container(
+        Padding(
           padding: const EdgeInsets.all(16),
-          color: Colors.grey[100],
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
-              StatItem(label: 'Celkem', value: stats.totalWords.toString()),
-              StatItem(label: 'Dnes', value: stats.dueToday.toString()),
-              StatItem(label: 'Naučeno', value: stats.learned.toString()),
+              _StatsChip(
+                color: _kBlue,
+                icon: Icons.circle,
+                label: 'Nové',
+                count: stats.newWords,
+              ),
+              _StatsChip(
+                color: _kGreen,
+                icon: Icons.check_circle,
+                label: 'Naučené',
+                count: stats.learned,
+              ),
+              GestureDetector(
+                onTap: stats.due > 0 ? () => _startReview(context, dueOnly: true) : null,
+                child: _StatsChip(
+                  color: _kOrange,
+                  icon: Icons.replay,
+                  label: 'Na opakovanie',
+                  count: stats.due,
+                ),
+              ),
+              GestureDetector(
+                onDoubleTap: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
+                child: _StatsChip(
+                  color: Colors.grey.shade600,
+                  icon: Icons.visibility_off,
+                  label: 'Skryté',
+                  count: stats.hidden,
+                ),
+              ),
             ],
           ),
         ),
 
-        // Action buttons
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               Expanded(
                 child: ElevatedButton(
-                  onPressed: stats.dueToday > 0 ? () => _startReview(context, dueOnly: true) : null,
-                  child: Text('Opakovať dnes (${stats.dueToday})'),
+                  onPressed: stats.due > 0 ? () => _startReview(context, dueOnly: true) : null,
+                  child: Text('Opakovať dnes (${stats.due})'),
                 ),
               ),
               const SizedBox(width: 16),
@@ -79,34 +121,67 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
           ),
         ),
 
-        // Words list
         Expanded(
           child: words.isEmpty
-              ? const Center(child: Text('Žádná slova v této kapitole.'))
+              ? const Center(child: Text('Žiadna slova v tejto kapitole.'))
               : ListView.builder(
                   itemCount: words.length,
                   itemBuilder: (context, index) {
                     final word = words[index];
-                    return ListTile(
-                      onTap: () => _showWordBottomSheet(context, word),
-                      title: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              word.cz,
-                              style: const TextStyle(fontWeight: FontWeight.bold),
-                            ),
-                          ),
-                          Expanded(
-                            child: Text(
-                              word.th,
-                              textAlign: TextAlign.right,
-                              style: TextStyle(color: Colors.grey[600]),
-                            ),
-                          ),
-                        ],
+                    final progress = progressMap[word.id];
+                    final isHidden = progress?.isHidden == true;
+                    final statusColor = _statusColorForProgress(progress);
+                    final textStyle = TextStyle(
+                      color: isHidden ? Colors.grey : Colors.black,
+                      decoration: isHidden ? TextDecoration.lineThrough : TextDecoration.none,
+                    );
+
+                    return Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          left: BorderSide(color: statusColor, width: 4),
+                        ),
+                        color: isHidden ? Colors.grey.shade100 : null,
                       ),
-                      subtitle: Text('${word.sk} • ${word.czph}'),
+                      child: ListTile(
+                        onTap: () => _showWordBottomSheet(context, word),
+                        title: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                word.cz,
+                                style: textStyle.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                            ),
+                          ],
+                        ),
+                        subtitle: Text(
+                          word.sk,
+                          style: textStyle,
+                        ),
+                        trailing: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              word.th,
+                              style: GoogleFonts.notoSansThai(
+                                fontSize: 18,
+                                color: Colors.grey[600],
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              word.czph,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF00897B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   },
                 ),
@@ -115,17 +190,34 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     );
   }
 
-  void _startReview(BuildContext context, {required bool dueOnly}) async {
+  Color _statusColorForProgress(CardProgressData? progress) {
+    if (progress?.isHidden == true) return Colors.grey;
+    switch (progress?.lastRating) {
+      case 0:
+        return _kRed;
+      case 2:
+        return _kOrange;
+      case 3:
+        return const Color(0xFF00897B);
+      case 4:
+        return _kGreen;
+      default:
+        return _kGray;
+    }
+  }
+
+  Future<void> _startReview(BuildContext context, {required bool dueOnly}) async {
     final words = dueOnly
-        ? await ref.read(vocabRepositoryProvider).getDueCards(widget.chapterId)
-        : await ref.read(vocabRepositoryProvider).getWordsForChapter(widget.chapterId);
+        ? await ref.read(vocabRepositoryProvider).getAllDueWords()
+        : await ref.read(vocabRepositoryProvider).getStudyWordsForChapter(widget.chapterId);
 
     if (!mounted) return;
-    final messenger = ScaffoldMessenger.of(this.context);
 
     if (words.isEmpty) {
-      messenger.clearSnackBars();
-      messenger.showSnackBar(
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).clearSnackBars();
+      // ignore: use_build_context_synchronously
+      ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Žiadne karty na opakovanie dnes 🎉'),
           duration: Duration(seconds: 2),
@@ -135,7 +227,9 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       return;
     }
 
-    Navigator.of(this.context).push(
+    if (!mounted) return;
+    // ignore: use_build_context_synchronously
+    Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StudyScreen(
           words: words,
@@ -143,6 +237,32 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
         ),
       ),
     );
+  }
+
+  void _confirmResetHidden(BuildContext context) {
+    showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Obnoviť skryté karty?'),
+          content: const Text('Tieto kartičky sa znovu zobrazia v štúdiu.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Zrušiť'),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Obnoviť'),
+            ),
+          ],
+        );
+      },
+    ).then((confirmed) {
+      if (confirmed == true) {
+        ref.read(vocabRepositoryProvider).resetHiddenWordsInChapter(widget.chapterId);
+      }
+    });
   }
 
   void _showWordBottomSheet(BuildContext context, Word word) {
@@ -220,43 +340,41 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   }
 }
 
-class ChapterStats {
-  const ChapterStats({
-    required this.totalWords,
-    required this.dueToday,
-    required this.learned,
+class _StatsChip extends StatelessWidget {
+  const _StatsChip({
+    required this.color,
+    required this.icon,
+    required this.label,
+    required this.count,
   });
 
-  final int totalWords;
-  final int dueToday;
-  final int learned;
-}
-
-class StatItem extends StatelessWidget {
-  const StatItem({required this.label, required this.value, super.key});
-
+  final Color color;
+  final IconData icon;
   final String label;
-  final String value;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: color, size: 18),
+          const SizedBox(width: 8),
+          Text(
+            '$label: $count',
+            style: TextStyle(
+              color: color.withValues(alpha: 0.8),
+              fontWeight: FontWeight.w600,
+            ),
           ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

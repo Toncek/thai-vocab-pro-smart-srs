@@ -46,6 +46,8 @@ class SrsService {
       interval: newInterval,
       repetitions: newReps,
       nextReviewDate: clock.add(Duration(days: newInterval)),
+      isHidden: current.isHidden,
+      lastRating: rating,
       isSynced: false,
     );
   }

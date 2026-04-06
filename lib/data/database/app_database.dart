@@ -29,9 +29,9 @@ class CardProgress extends Table {
   IntColumn get interval => integer()();
   IntColumn get repetitions => integer()();
   DateTimeColumn get nextReviewDate => dateTime()();
-  BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
   BoolColumn get isHidden => boolean().withDefault(const Constant(false))();
   IntColumn get lastRating => integer().nullable()();
+  BoolColumn get isSynced => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {wordId};
@@ -61,7 +61,7 @@ class AppDatabase extends _$AppDatabase {
     return LazyDatabase(() async {
       final dbFolder = await getApplicationDocumentsDirectory();
       final file = File(p.join(dbFolder.path, 'vocab.db'));
-      return NativeDatabase(file);
+      return NativeDatabase(file);              // ← ZMEŇ (bolo SqfliteQueryExecutor)
     });
   }
 }
