@@ -1,0 +1,9 @@
+You are an expert Flutter developer building a language learning app for expats in Thailand.
+Core Architecture:
+- Language: Czech/Slovak -> Thai (with phonetic transcription)
+- Architecture: MVVM with Riverpod 2.x (code generation)
+- Offline-First pattern: Repository pattern acts as single source of truth [web:98]
+- Database: SQLite via Drift (better for complex queries & future cloud sync than Hive)
+- UI/UX: Clean, minimal, using Material 3. Primary color Teal (#00897B).
+- Constraints: Keep files under 200 lines. Focus on performance.
+- Output: Always provide full file contents, NO truncation. Do not explain basic Flutter concepts.
