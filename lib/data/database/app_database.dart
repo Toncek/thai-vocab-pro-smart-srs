@@ -41,6 +41,8 @@ class CardProgress extends Table {
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
+  AppDatabase.forTesting(super.connection);
+
   @override
   int get schemaVersion => 3;
 

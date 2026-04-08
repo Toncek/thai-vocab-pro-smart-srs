@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/services/smart_queue_service.dart';
+import 'package:thai_vocab_pro/services/srs_service.dart';
 import 'package:thai_vocab_pro/services/streak_service.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart' show FlashcardWidget;
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
@@ -42,8 +43,10 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   Future<void> _initializeQueue() async {
     try {
       final repo = ref.read(vocabRepositoryProvider);
+      final srsService = ref.read(srsServiceProvider);
       final service = SmartQueueService(
         repo: repo,
+        srsService: srsService,
         chapterIds: widget.selectedChapterIds,
       );
       await service.initialize();

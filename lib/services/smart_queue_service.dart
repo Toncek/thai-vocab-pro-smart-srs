@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/ui/screens/study_screen.dart' show SrsService;
+import 'package:thai_vocab_pro/services/srs_service.dart';
 
 /// The type of a queue item determines its origin and display behavior.
 enum QueueItemType { newCard, review, relearn, reinjected }
@@ -39,10 +39,12 @@ class SessionStats {
 class SmartQueueService {
   SmartQueueService({
     required this.repo,
+    required this.srsService,
     required this.chapterIds,
   });
 
   final VocabRepository repo;
+  final SrsService srsService;
   final List<int> chapterIds;
 
   final List<QueueItem> _queue = [];
@@ -134,7 +136,7 @@ class SmartQueueService {
     }
 
     // Process SRS and determine requeue behavior
-    final updatedProgress = SrsService.processRating(item.progress, rating);
+    final updatedProgress = srsService.review(item.progress, rating);
     item.progress = updatedProgress;
 
     switch (rating) {
