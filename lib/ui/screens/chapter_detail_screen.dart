@@ -77,29 +77,6 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                       ),
                 ),
                 const SizedBox(height: 24),
-                // Stats Strip
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  clipBehavior: Clip.none,
-                  child: Row(
-                    children: [
-                      _StatBadge(label: 'Nové', count: stats.newWords, color: AppTheme.newCards),
-                      const SizedBox(width: 8),
-                      _StatBadge(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
-                      const SizedBox(width: 8),
-                      _StatBadge(label: 'Na opakovanie', count: stats.due, color: AppTheme.reviewDue),
-                      const SizedBox(width: 8),
-                      _StatBadge(label: 'Naučené', count: stats.learned, color: AppTheme.learned),
-                      const SizedBox(width: 8),
-                      GestureDetector(
-                        onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
-                        child: _StatBadge(label: 'Skryté', count: stats.hidden, color: AppTheme.hidden),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 32),
-                
                 // Primary Actions
                 ElevatedButton(
                   onPressed: hasWordsToReview ? () => _startReview(context, dueOnly: true) : null,
@@ -124,6 +101,34 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                     ),
                   ),
                   child: const Text('Precvičiť celú kategóriu'),
+                ),
+                const SizedBox(height: 32),
+
+                // Stats Grid
+                Text(
+                  'Štatistiky',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: 16),
+                GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  childAspectRatio: 2.5,
+                  children: [
+                    _StatCard(label: 'Nové', count: stats.newWords, color: AppTheme.newCards),
+                    _StatCard(label: 'Na opakovanie', count: stats.due, color: AppTheme.reviewDue),
+                    _StatCard(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
+                    _StatCard(label: 'Naučené', count: stats.learned, color: AppTheme.learned),
+                    GestureDetector(
+                      onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
+                      child: _StatCard(label: 'Skryté', count: stats.hidden, color: AppTheme.hidden),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 40),
                 
@@ -298,8 +303,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   }
 }
 
-class _StatBadge extends StatelessWidget {
-  const _StatBadge({
+class _StatCard extends StatelessWidget {
+  const _StatCard({
     required this.label,
     required this.count,
     required this.color,
@@ -312,30 +317,41 @@ class _StatBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
+        color: color.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.1)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            '$count',
-            style: TextStyle(
-              color: color,
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                color: AppTheme.textSecondary,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(height: 2),
-          Text(
-            label,
-            style: TextStyle(
-              color: color.withValues(alpha: 0.8),
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              '$count',
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+              ),
             ),
           ),
         ],
