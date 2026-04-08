@@ -191,6 +191,9 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     return words.where((w) {
       final p = progress[w.id];
+      // A word is due if it has been seen (not new) and nextReviewDate is reached.
+      // New words are identified by p == null or p.repetitions == 0.
+      // Words with interval < 7 are learning, > 7 learned. They all count as due if nextReviewDate <= now.
       return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
     }).toList();
   }
@@ -204,6 +207,7 @@ class VocabRepository {
 
     var total = 0;
     var newWords = 0;
+    var learning = 0;
     var learned = 0;
     var due = 0;
     var hidden = 0;
@@ -212,23 +216,28 @@ class VocabRepository {
       final p = progress[w.id];
       final isHidden = p?.isHidden == true;
       if (!isHidden) total++;
-      if (p == null || p.repetitions == 0) {
-        if (!isHidden) newWords++;
-      }
-      if (p != null && !isHidden && p.interval >= 7) {
-        learned++;
-      }
-      if (p != null && !isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now)) {
-        due++;
-      }
+
       if (isHidden) {
         hidden++;
+      } else if (p == null || p.repetitions == 0) {
+        newWords++;
+      } else if (p.interval < 7) {
+        learning++;
+        if (!p.nextReviewDate.isAfter(now)) {
+          due++;
+        }
+      } else {
+        learned++;
+        if (!p.nextReviewDate.isAfter(now)) {
+          due++;
+        }
       }
     }
 
     return ChapterStats(
       total: total,
       newWords: newWords,
+      learning: learning,
       learned: learned,
       due: due,
       hidden: hidden,
@@ -304,6 +313,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     return words.where((w) {
       final p = progress[w.id];
+      // A word is due if it has been seen (not new) and nextReviewDate is reached.
+      // New words are identified by p == null or p.repetitions == 0.
       return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
     }).toList();
   }

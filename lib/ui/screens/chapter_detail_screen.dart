@@ -85,6 +85,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                     children: [
                       _StatBadge(label: 'Nové', count: stats.newWords, color: AppTheme.newCards),
                       const SizedBox(width: 8),
+                      _StatBadge(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
+                      const SizedBox(width: 8),
                       _StatBadge(label: 'Na opakovanie', count: stats.due, color: AppTheme.reviewDue),
                       const SizedBox(width: 8),
                       _StatBadge(label: 'Naučené', count: stats.learned, color: AppTheme.learned),

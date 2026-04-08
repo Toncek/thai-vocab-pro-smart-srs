@@ -75,4 +75,12 @@ void main() {
       expect(lapse.interval, 1);
     });
   });
+
+  group('learning steps', () {
+    test('interval correctly moves from 0 to 1', () {
+      final a = svc.review(seed(repetitions: 0, interval: 0), 3, now: base);
+      expect(a.repetitions, 1);
+      expect(a.interval, 1); // Moves to 1 after first OK
+    });
+  });
 }

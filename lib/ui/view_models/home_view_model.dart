@@ -47,6 +47,7 @@ final selectedChaptersStatsProvider = FutureProvider<ChapterStats>((ref) async {
     return ChapterStats(
       total: chapters.fold(0, (sum, c) => sum + c.totalCount),
       newWords: chapters.fold(0, (sum, c) => sum + c.newCount),
+      learning: 0, // Not tracked on home screen overview, but required by model
       learned: chapters.fold(0, (sum, c) => sum + c.learnedCount),
       due: chapters.fold(0, (sum, c) => sum + c.dueCount),
       hidden: 0,
@@ -57,6 +58,7 @@ final selectedChaptersStatsProvider = FutureProvider<ChapterStats>((ref) async {
   return ChapterStats(
     total: selected.fold(0, (sum, c) => sum + c.totalCount),
     newWords: selected.fold(0, (sum, c) => sum + c.newCount),
+    learning: 0, // Not tracked on home screen overview, but required by model
     learned: selected.fold(0, (sum, c) => sum + c.learnedCount),
     due: selected.fold(0, (sum, c) => sum + c.dueCount),
     hidden: 0,
