@@ -76,35 +76,37 @@ class HomeScreen extends ConsumerWidget {
                                     color: AppTheme.textSecondary,
                                   ),
                             ),
-                            const SizedBox(height: 32),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: _MainActionCard(
-                                    title: 'Nové slovíčka',
-                                    count: totalNew,
-                                    color: AppTheme.newCards,
-                                    icon: Icons.auto_awesome,
-                                    onTap: totalNew > 0
-                                        ? () => _openNewWords(context, ref)
-                                        : null,
-                                  ),
-                                ),
-                                const SizedBox(width: 16),
-                                Expanded(
-                                  child: _MainActionCard(
-                                    title: 'Na opakovanie',
-                                    count: totalDue,
-                                    color: AppTheme.reviewDue,
-                                    icon: Icons.repeat_rounded,
-                                    onTap: totalDue > 0
-                                        ? () => _openDueWords(context, ref)
-                                        : null,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 40),
+                            const SizedBox(height: 24),
+                            // Compact Quick Actions
+                            if (totalNew > 0 || totalDue > 0) ...[
+                              Row(
+                                children: [
+                                  if (totalNew > 0)
+                                    Expanded(
+                                      child: _QuickActionChip(
+                                        title: 'Nové',
+                                        count: totalNew,
+                                        color: AppTheme.newCards,
+                                        icon: Icons.auto_awesome,
+                                        onTap: () => _openNewWords(context, ref),
+                                      ),
+                                    ),
+                                  if (totalNew > 0 && totalDue > 0)
+                                    const SizedBox(width: 12),
+                                  if (totalDue > 0)
+                                    Expanded(
+                                      child: _QuickActionChip(
+                                        title: 'Opakovanie',
+                                        count: totalDue,
+                                        color: AppTheme.reviewDue,
+                                        icon: Icons.repeat_rounded,
+                                        onTap: () => _openDueWords(context, ref),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                              const SizedBox(height: 32),
+                            ],
 
                             // Kategórie header with Select All toggle
                             Row(
@@ -343,10 +345,10 @@ class _StreakBadge extends StatelessWidget {
   }
 }
 
-// ─── Main Action Card ────────────────────────────────────────────
+// ─── Quick Action Chip ───────────────────────────────────────────
 
-class _MainActionCard extends StatelessWidget {
-  const _MainActionCard({
+class _QuickActionChip extends StatelessWidget {
+  const _QuickActionChip({
     required this.title,
     required this.count,
     required this.color,
@@ -362,47 +364,45 @@ class _MainActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = onTap != null;
-    final displayColor =
-        enabled ? color : AppTheme.textSecondary.withValues(alpha: 0.3);
-
     return Material(
-      color: displayColor.withValues(alpha: 0.1),
-      borderRadius: BorderRadius.circular(24),
+      color: color.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: displayColor.withValues(alpha: 0.2),
+                  color: color.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: displayColor, size: 24),
+                child: Icon(icon, color: color, size: 18),
               ),
-              const SizedBox(height: 16),
-              Text(
-                '$count',
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: displayColor,
-                      fontWeight: FontWeight.w800,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$count',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            color: color,
+                            fontWeight: FontWeight.w800,
+                          ),
                     ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                title,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppTheme.textPrimary,
-                      fontWeight: FontWeight.w600,
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: AppTheme.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
                     ),
+                  ],
+                ),
               ),
             ],
           ),

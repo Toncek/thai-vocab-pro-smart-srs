@@ -29,5 +29,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/slovnik_kapitoly.json
     - assets/slovnik_kapitoly_small.json
