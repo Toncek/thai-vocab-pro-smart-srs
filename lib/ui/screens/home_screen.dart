@@ -78,35 +78,43 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 24),
                             // Compact Quick Actions
-                            if (totalNew > 0 || totalDue > 0) ...[
-                              Row(
-                                children: [
-                                  if (totalNew > 0)
-                                    Expanded(
-                                      child: _QuickActionChip(
-                                        title: 'Nové',
-                                        count: totalNew,
-                                        color: AppTheme.newCards,
-                                        icon: Icons.auto_awesome,
-                                        onTap: () => _openNewWords(context, ref),
-                                      ),
+                            Row(
+                              children: [
+                                if (totalNew > 0)
+                                  Expanded(
+                                    child: _QuickActionChip(
+                                      title: 'Nové',
+                                      count: totalNew,
+                                      color: AppTheme.newCards,
+                                      icon: Icons.auto_awesome,
+                                      onTap: () => _openNewWords(context, ref),
                                     ),
-                                  if (totalNew > 0 && totalDue > 0)
-                                    const SizedBox(width: 12),
-                                  if (totalDue > 0)
-                                    Expanded(
-                                      child: _QuickActionChip(
-                                        title: 'Opakovanie',
-                                        count: totalDue,
-                                        color: AppTheme.reviewDue,
-                                        icon: Icons.repeat_rounded,
-                                        onTap: () => _openDueWords(context, ref),
-                                      ),
+                                  ),
+                                if (totalNew > 0 && totalDue > 0)
+                                  const SizedBox(width: 12),
+                                if (totalDue > 0)
+                                  Expanded(
+                                    child: _QuickActionChip(
+                                      title: 'Opakovanie',
+                                      count: totalDue,
+                                      color: AppTheme.reviewDue,
+                                      icon: Icons.repeat_rounded,
+                                      onTap: () => _openDueWords(context, ref),
                                     ),
-                                ],
-                              ),
-                              const SizedBox(height: 32),
-                            ],
+                                  ),
+                                if (totalNew == 0 && totalDue == 0)
+                                  Expanded(
+                                    child: _QuickActionChip(
+                                      title: 'Precvičiť',
+                                      count: 20, // arbitrary review limit
+                                      color: AppTheme.learned,
+                                      icon: Icons.school_rounded,
+                                      onTap: () => _openLearnedWords(context, ref),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            const SizedBox(height: 32),
 
                             // Kategórie header with Select All toggle
                             Row(
@@ -239,14 +247,15 @@ class HomeScreen extends ConsumerWidget {
                     right: 0,
                     child: _StickyBottomBar(
                       wordCount: selectedWordCount,
-                      onTap: () {
-                        Navigator.of(context).push(
+                      onTap: () async {
+                        await Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => SmartStudyScreen(
                               selectedChapterIds: selectedIds,
                             ),
                           ),
                         );
+                        ref.invalidate(homeChaptersProvider);
                       },
                     ),
                   ),
@@ -285,12 +294,13 @@ class HomeScreen extends ConsumerWidget {
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
-    Navigator.of(context).push(
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) =>
             StudyScreen(words: words, chapterName: 'Nové slovíčka'),
       ),
     );
+    ref.invalidate(homeChaptersProvider);
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
@@ -298,12 +308,27 @@ class HomeScreen extends ConsumerWidget {
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
-    Navigator.of(context).push(
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) =>
             StudyScreen(words: words, chapterName: 'Na opakovanie'),
       ),
     );
+    ref.invalidate(homeChaptersProvider);
+  }
+
+  Future<void> _openLearnedWords(BuildContext context, WidgetRef ref) async {
+    final words = await ref.read(vocabRepositoryProvider).getAllLearnedWords(limit: 20);
+    if (!context.mounted) return;
+    if (words.isEmpty) return;
+
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: 'Precvičiť naučené'),
+      ),
+    );
+    ref.invalidate(homeChaptersProvider);
   }
 }
 

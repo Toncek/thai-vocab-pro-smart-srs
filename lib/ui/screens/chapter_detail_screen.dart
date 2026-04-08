@@ -185,7 +185,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
 
     if (words.isEmpty) return;
 
-    Navigator.of(context).push(
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StudyScreen(
           words: words,
@@ -193,6 +193,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
         ),
       ),
     );
+
+    ref.invalidate(chapterWordsProvider(widget.chapterId));
+    ref.invalidate(chapterStatsProvider(widget.chapterId));
+    ref.invalidate(homeChaptersProvider);
   }
 
   void _confirmResetHidden(BuildContext context) {

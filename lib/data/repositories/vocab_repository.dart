@@ -174,7 +174,7 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     final newWords = words.where((w) {
       final p = progress[w.id];
-      return p?.isHidden != true && (p == null || p.repetitions == 0);
+      return p?.isHidden != true && (p == null || p.lastRating == null);
     }).toList();
 
     newWords.shuffle(Random());
@@ -192,10 +192,26 @@ class VocabRepository {
     return words.where((w) {
       final p = progress[w.id];
       // A word is due if it has been seen (not new) and nextReviewDate is reached.
-      // New words are identified by p == null or p.repetitions == 0.
+      // New words are identified by p == null or p.lastRating == null.
       // Words with interval < 7 are learning, > 7 learned. They all count as due if nextReviewDate <= now.
-      return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
+      return p != null && !p.isHidden && p.lastRating != null && !p.nextReviewDate.isAfter(now);
     }).toList();
+  }
+
+  /// Gets all learned words across all chapters, excluding hidden cards.
+  Future<List<Word>> getAllLearnedWords({int limit = 20}) async {
+    final words = await _db.select(_db.words).get();
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    final learnedWords = words.where((w) {
+      final p = progress[w.id];
+      return p != null && !p.isHidden && p.interval >= 7;
+    }).toList();
+
+    learnedWords.shuffle(Random());
+    return learnedWords.take(limit).toList();
   }
 
   /// Gets the ChapterStats summary for a chapter.
@@ -219,7 +235,7 @@ class VocabRepository {
 
       if (isHidden) {
         hidden++;
-      } else if (p == null || p.repetitions == 0) {
+      } else if (p == null || p.lastRating == null) {
         newWords++;
       } else if (p.interval < 7) {
         learning++;
@@ -302,7 +318,7 @@ class VocabRepository {
         .get();
   }
 
-  /// Gets due review words from specific chapters (repetitions > 0, nextReviewDate <= now, not hidden).
+  /// Gets due review words from specific chapters (lastRating != null, nextReviewDate <= now, not hidden).
   Future<List<Word>> getDueWordsForChapters(List<int> chapterIds) async {
     if (chapterIds.isEmpty) return [];
     final now = DateTime.now();
@@ -314,12 +330,12 @@ class VocabRepository {
     return words.where((w) {
       final p = progress[w.id];
       // A word is due if it has been seen (not new) and nextReviewDate is reached.
-      // New words are identified by p == null or p.repetitions == 0.
-      return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
+      // New words are identified by p == null or p.lastRating == null.
+      return p != null && !p.isHidden && p.lastRating != null && !p.nextReviewDate.isAfter(now);
     }).toList();
   }
 
-  /// Gets new words from specific chapters (repetitions == 0, not hidden).
+  /// Gets new words from specific chapters (lastRating == null, not hidden).
   Future<List<Word>> getNewWordsForChapters(List<int> chapterIds, {int limit = 5}) async {
     if (chapterIds.isEmpty) return [];
     final words = await getWordsForChapters(chapterIds);
@@ -329,7 +345,7 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     final newWords = words.where((w) {
       final p = progress[w.id];
-      return p?.isHidden != true && (p == null || p.repetitions == 0);
+      return p?.isHidden != true && (p == null || p.lastRating == null);
     }).toList();
 
     newWords.shuffle(Random());
