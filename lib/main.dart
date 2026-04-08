@@ -7,7 +7,7 @@ import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Initialize Google Fonts
-  // GoogleFonts.notoSansThai();
+  // GoogleFonts.sarabun();
   runApp(const ProviderScope(child: ThaiVocabApp()));
 }
 
