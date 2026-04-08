@@ -138,9 +138,10 @@ class SmartQueueService {
     item.progress = updatedProgress;
 
     switch (rating) {
-      case 0: // Znovu — requeue after 3, don't save to DB
+      case 0: // Znovu — requeue after 3, save to DB to track learning state
         item.type = QueueItemType.relearn;
         item.requeueAfter = _advanceCounter + 3;
+        await repo.updateCardProgress(updatedProgress);
         _waiting.add(item);
         break;
 
