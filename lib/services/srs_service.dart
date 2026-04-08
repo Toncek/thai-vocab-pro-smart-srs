@@ -23,13 +23,32 @@ class SrsService {
     final clock = now ?? DateTime.now();
     final newEase = _nextEaseFactor(current.easeFactor, rating);
 
-    final int newReps;
-    final int newInterval;
+    int newReps = current.repetitions;
+    int newInterval = current.interval;
+    DateTime newNextReviewDate = current.nextReviewDate;
 
     if (rating < 2) {
+      // Znovu / Blackout or Wrong. Reset into learning/relearning.
       newReps = 0;
-      newInterval = 1;
+      newInterval = 0;
+      // Requeue in 1 min for 0, 5 mins for 1
+      final minutes = rating == 0 ? 1 : 5;
+      newNextReviewDate = clock.add(Duration(minutes: minutes));
+    } else if (rating == 2) {
+      // Náročné / Hard.
+      if (current.repetitions == 0) {
+        // Still in learning, keep it in short-term queue
+        newReps = 0;
+        newInterval = 0;
+        newNextReviewDate = clock.add(const Duration(minutes: 10));
+      } else {
+        // Already learned/learning, just increase interval a bit
+        newReps = current.repetitions + 1;
+        newInterval = math.max(1, (current.interval * 1.2).round());
+        newNextReviewDate = clock.add(Duration(days: newInterval));
+      }
     } else {
+      // OK or Easy
       newReps = current.repetitions + 1;
       if (newReps == 1) {
         newInterval = 1;
@@ -38,6 +57,7 @@ class SrsService {
       } else {
         newInterval = (current.interval * newEase).round();
       }
+      newNextReviewDate = clock.add(Duration(days: newInterval));
     }
 
     return CardProgressData(
@@ -45,7 +65,7 @@ class SrsService {
       easeFactor: newEase,
       interval: newInterval,
       repetitions: newReps,
-      nextReviewDate: clock.add(Duration(days: newInterval)),
+      nextReviewDate: newNextReviewDate,
       isHidden: current.isHidden,
       lastRating: rating,
       isSynced: false,

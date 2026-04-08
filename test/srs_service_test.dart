@@ -61,18 +61,26 @@ void main() {
   });
 
   group('failure / lapse', () {
-    test('rating 0 resets repetitions and interval', () {
+    test('rating 0 resets repetitions and interval for same-day review', () {
       final progressed = svc.review(svc.review(seed(), 4, now: base), 4, now: base);
       final lapse = svc.review(progressed, 0, now: base);
       expect(lapse.repetitions, 0);
-      expect(lapse.interval, 1);
-      expect(lapse.nextReviewDate, base.add(const Duration(days: 1)));
+      expect(lapse.interval, 0);
+      expect(lapse.nextReviewDate, base.add(const Duration(minutes: 1)));
     });
 
-    test('rating 1 resets repetitions and interval', () {
+    test('rating 1 resets repetitions and interval for same-day review', () {
       final lapse = svc.review(seed(repetitions: 2, interval: 6), 1, now: base);
       expect(lapse.repetitions, 0);
-      expect(lapse.interval, 1);
+      expect(lapse.interval, 0);
+      expect(lapse.nextReviewDate, base.add(const Duration(minutes: 5)));
+    });
+
+    test('rating 2 on learning card keeps it in short-term queue', () {
+      final hard = svc.review(seed(repetitions: 0, interval: 0), 2, now: base);
+      expect(hard.repetitions, 0);
+      expect(hard.interval, 0);
+      expect(hard.nextReviewDate, base.add(const Duration(minutes: 10)));
     });
   });
 
