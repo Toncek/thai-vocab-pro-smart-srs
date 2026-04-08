@@ -240,7 +240,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       backgroundColor: Colors.transparent,
       elevation: 0,
       leading: BackButton(
-        onPressed: () => _showExitSummary(),
+        onPressed: () => _showExitDialog(),
         color: AppTheme.textPrimary,
       ),
       title: Column(
@@ -264,7 +264,105 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         ],
       ),
       centerTitle: true,
+      actions: [
+        if (_queueService?.currentCard != null)
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
+            onSelected: (value) {
+              if (value == 'hide') {
+                _hideCurrentCard();
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'hide',
+                child: Row(
+                  children: [
+                    Icon(Icons.visibility_off, size: 20),
+                    SizedBox(width: 12),
+                    Text('Skryť túto kartu'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+      ],
     );
+  }
+
+  Future<void> _hideCurrentCard() async {
+    final service = _queueService!;
+    final repo = ref.read(vocabRepositoryProvider);
+    final currentItem = service.currentCard;
+
+    if (currentItem != null) {
+      final updatedProgress = currentItem.progress.copyWith(isHidden: true);
+      await repo.updateCardProgress(updatedProgress);
+      // Skip without rating to hide it
+      await service.skipAndHideCurrent();
+      if (mounted) {
+        setState(() {
+          _isFlipped = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _showExitDialog() async {
+    final exitResult = await showDialog<String>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: const Text('Ukončiť učenie?'),
+          content: const Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          actions: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop('save'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  child: const Text('Uložiť a ukončiť'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop('discard'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.red,
+                  ),
+                  child: const Text('Zahodiť progres a ukončiť'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop('cancel'),
+                  child: const Text('Zrušiť (Pokračovať)'),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+
+    if (!mounted) return;
+    if (exitResult == 'save') {
+      _showExitSummary();
+    } else if (exitResult == 'discard') {
+      if (_queueService != null) {
+        await _queueService!.discardSession();
+      }
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    }
   }
 
   Widget _buildProgressBar() {
@@ -305,13 +403,24 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   Widget _buildRatingButtons() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
-          _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
-          _buildRatingButton('OK', 3, AppTheme.primary),
-          _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+          Row(
+            children: [
+              _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+              const SizedBox(width: 12),
+              _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _buildRatingButton('OK', 3, AppTheme.primary),
+              const SizedBox(width: 12),
+              _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+            ],
+          ),
         ],
       ),
     );
@@ -319,30 +428,26 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   Widget _buildRatingButton(String text, int rating, Color color) {
     return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: ElevatedButton(
-          onPressed: () => _onRatingPressed(rating),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: color.withValues(alpha: 0.1),
-            foregroundColor: color,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side:
-                  BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
-            ),
+      child: ElevatedButton(
+        onPressed: () => _onRatingPressed(rating),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color.withValues(alpha: 0.1),
+          foregroundColor: color,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
           ),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-            softWrap: false,
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: color,
           ),
+          softWrap: false,
         ),
       ),
     );

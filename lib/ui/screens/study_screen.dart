@@ -166,13 +166,24 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   Widget _buildRatingButtons() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          _buildRatingButton('Znova', 0, const Color(0xFFEF4444)),
-          _buildRatingButton('Ťažko', 2, const Color(0xFFF97316)),
-          _buildRatingButton('Dobre', 3, AppTheme.primary),
-          _buildRatingButton('Ľahko', 4, const Color(0xFF10B981)),
+          Row(
+            children: [
+              _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+              const SizedBox(width: 12),
+              _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _buildRatingButton('OK', 3, AppTheme.primary),
+              const SizedBox(width: 12),
+              _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+            ],
+          ),
         ],
       ),
     );
@@ -180,29 +191,26 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   Widget _buildRatingButton(String text, int rating, Color color) {
     return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: ElevatedButton(
-          onPressed: () => _onRatingPressed(rating),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: color.withValues(alpha: 0.1),
-            foregroundColor: color,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
-            ),
+      child: ElevatedButton(
+        onPressed: () => _onRatingPressed(rating),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color.withValues(alpha: 0.1),
+          foregroundColor: color,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+            side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
           ),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-            softWrap: false,
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: color,
           ),
+          softWrap: false,
         ),
       ),
     );
@@ -347,27 +355,43 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Future<void> _showSaveExitDialog(BuildContext context) async {
-    final shouldExit = await showDialog<bool>(
+    final exitResult = await showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: const Text('Uložiť a skončiť?'),
-          content: const Text('Progress sa uloží a môžete kedykoľvek pokračovať.'),
+          title: const Text('Ukončiť učenie?'),
+          content: const Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Zrušiť'),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.of(context).pop(true),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primary,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              child: const Text('Trvale uložiť'),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop('save'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  child: const Text('Uložiť a ukončiť'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop('discard'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Colors.red,
+                  ),
+                  child: const Text('Zahodiť progres a ukončiť'),
+                ),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop('cancel'),
+                  child: const Text('Zrušiť (Pokračovať)'),
+                ),
+              ],
             ),
           ],
         );
@@ -375,9 +399,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
 
     if (!mounted) return;
-    if (shouldExit == true) {
+    if (exitResult == 'save') {
       await _commitSessionChanges();
       if (!mounted) return;
+      Navigator.of(this.context).pop();
+    } else if (exitResult == 'discard') {
+      // Discard changes
+      _pendingProgress.clear();
+      _pendingHidden.clear();
+      _pendingDeleted.clear();
       Navigator.of(this.context).pop();
     }
   }
@@ -485,7 +515,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
             Text(
               widget.word.cz,
               style: const TextStyle(
-                fontSize: 32,
+                fontSize: 36,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.textPrimary,
               ),
@@ -496,11 +526,11 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
               Text(
                 widget.word.sk,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontStyle: FontStyle.italic,
                   color: AppTheme.textSecondary,
                 ),
-                textAlign: TextAlign.center, // Added text alignment centrally here
+                textAlign: TextAlign.center,
               ),
             ],
             const SizedBox(height: 48),
@@ -535,7 +565,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
             Text(
               widget.word.czph,
               style: const TextStyle(
-                fontSize: 42,
+                fontSize: 48,
                 height: 1.2,
                 fontWeight: FontWeight.bold,
                 color: AppTheme.primary,
@@ -552,18 +582,6 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
               ),
               textAlign: TextAlign.center,
             ),
-            if (widget.word.skph != widget.word.czph) ...[
-              const SizedBox(height: 24),
-              Text(
-                widget.word.skph,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontStyle: FontStyle.italic,
-                  color: AppTheme.textSecondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
           ],
         ),
       ),

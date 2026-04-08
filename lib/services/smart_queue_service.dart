@@ -52,6 +52,10 @@ class SmartQueueService {
   final Set<int> _sessionNewWordIds = {};
   final SessionStats stats = SessionStats();
 
+  /// Map to track original progress of cards modified during this session.
+  /// Used to discard session changes.
+  final Map<int, CardProgressData> _originalProgress = {};
+
   int _advanceCounter = 0; // total advances, used for waiting countdown
 
   /// Whether the queue has cards ready or waiting.
@@ -119,10 +123,37 @@ class SmartQueueService {
   /// Processes a rating for the current card and advances the queue.
   ///
   /// Rating: 0 = Znovu, 2 = Náročné, 3 = OK, 4 = Ľahké
+  Future<void> discardSession() async {
+    for (final original in _originalProgress.values) {
+      await repo.updateCardProgress(original);
+    }
+    _originalProgress.clear();
+  }
+
+  Future<void> skipAndHideCurrent() async {
+    if (_queue.isEmpty) return;
+
+    final item = _queue.first;
+    if (!_originalProgress.containsKey(item.word.id)) {
+      _originalProgress[item.word.id] = item.progress.copyWith();
+    }
+
+    // Simply remove the card, don't requeue it, update stats but no learning update
+    _queue.removeAt(0);
+
+    if (_queue.length < 3) {
+      await _replenish();
+    }
+  }
+
   Future<void> advance(int rating) async {
     if (_queue.isEmpty) return;
 
     final item = _queue.removeAt(0);
+    if (!_originalProgress.containsKey(item.word.id)) {
+      _originalProgress[item.word.id] = item.progress.copyWith();
+    }
+
     item.timesSeenInSession++;
     _advanceCounter++;
 
