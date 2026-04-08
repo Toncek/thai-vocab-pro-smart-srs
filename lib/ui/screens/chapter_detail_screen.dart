@@ -257,10 +257,11 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   Center(
                     child: Text(
                       word.th,
-                      style: GoogleFonts.notoSansThai(
+                      style: GoogleFonts.sarabun(
                         fontSize: 24,
                         color: AppTheme.textSecondary,
                         fontWeight: FontWeight.w500,
+                        height: 1.8,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -431,9 +432,10 @@ class _WordRow extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         word.th,
-                        style: GoogleFonts.notoSansThai(
+                        style: GoogleFonts.sarabun(
                           color: AppTheme.textSecondary,
                           fontSize: 14,
+                          height: 1.8,
                         ),
                         textAlign: TextAlign.right,
                       ),

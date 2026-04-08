@@ -44,10 +44,10 @@ class _FlashcardWidgetState extends State<FlashcardWidget> {
                       th: w.th,
                       skph: w.skph,
                       czphColor: _kTealPrimary,
-                      thaiTextStyle: GoogleFonts.notoSansThai(
+                      thaiTextStyle: GoogleFonts.sarabun(
                         fontSize: 24,
                         color: Colors.grey.shade600,
-                        height: 1.35,
+                        height: 1.8,
                       ),
                     )
                   : Center(child: _FrontFace(cz: w.cz, sk: w.sk)),

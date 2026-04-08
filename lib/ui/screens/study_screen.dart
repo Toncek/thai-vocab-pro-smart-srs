@@ -545,9 +545,10 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
             const SizedBox(height: 24),
             Text(
               widget.word.th,
-              style: GoogleFonts.notoSansThai(
+              style: GoogleFonts.sarabun(
                 fontSize: 28,
                 color: AppTheme.textSecondary,
+                height: 1.8,
               ),
               textAlign: TextAlign.center,
             ),
