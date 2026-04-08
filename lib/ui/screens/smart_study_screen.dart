@@ -218,11 +218,11 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                         ],
                       ),
                       child: const Text(
-                        '🔥 +10 kariet!',
+                        '10 kariet za vami.',
                         style: TextStyle(
                           color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -460,17 +460,17 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     // Track streak
     await _streakService.incrementCardsToday();
 
+    if (mounted) {
+      setState(() {
+        _isFlipped = false;
+      });
+    }
+
     // Check banner trigger (every 10 cards)
     final studied = service.stats.cardsStudied;
     if (studied > 0 && studied % 10 == 0 && studied != _lastBannerAt) {
       _lastBannerAt = studied;
       _showCongratsBanner();
-    }
-
-    if (mounted) {
-      setState(() {
-        _isFlipped = false;
-      });
     }
   }
 
@@ -485,6 +485,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   Future<void> _showExitSummary() async {
     final stats = _queueService!.stats;
+    final streak = await _streakService.getStreak();
 
     if (!mounted) return;
 
@@ -504,7 +505,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   color: AppTheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.emoji_events_rounded,
+                child: const Icon(Icons.check_circle_outline,
                     color: AppTheme.primary, size: 48),
               ),
               const SizedBox(height: 24),
@@ -527,6 +528,30 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
               const SizedBox(height: 8),
               _summaryRow('Naučených (Ľahké)', stats.learnedCount,
                   AppTheme.learned),
+              const SizedBox(height: 16),
+              if (streak > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF97316).withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
+                        style: const TextStyle(
+                          color: Color(0xFFF97316),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,

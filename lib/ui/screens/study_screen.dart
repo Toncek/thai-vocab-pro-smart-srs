@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/services/srs_service.dart';
+import 'package:thai_vocab_pro/services/streak_service.dart';
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 class StudyScreen extends ConsumerStatefulWidget {
@@ -27,9 +28,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   bool _completionShown = false;
   bool _sessionCommitted = false;
 
+  final StreakService _streakService = StreakService();
+  bool _showBanner = false;
+  int _lastBannerAt = 0;
+
   final Map<int, CardProgressData> _pendingProgress = {};
   final Set<int> _pendingHidden = {};
   final Set<int> _pendingDeleted = {};
+
+  int _learnedCount = 0;
+  int _reviewCount = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -106,27 +114,74 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         ],
       ),
       body: SafeArea(
-        child: Column(
+        child: Stack(
           children: [
-            _buildProgressIndicator(progress),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+            Column(
+              children: [
+                _buildProgressIndicator(progress),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                    child: Center(
+                      child: FlashcardWidget(
+                        key: ValueKey(currentWord.id),
+                        word: currentWord,
+                        isFlipped: isFlipped,
+                        onTap: () => setState(() => isFlipped = !isFlipped),
+                      ),
+                    ),
+                  ),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeOutCubic,
+                  child: isFlipped ? _buildRatingButtons() : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+            if (_showBanner)
+              Positioned(
+                top: 60,
+                left: 0,
+                right: 0,
                 child: Center(
-                  child: FlashcardWidget(
-                    key: ValueKey(currentWord.id),
-                    word: currentWord,
-                    isFlipped: isFlipped,
-                    onTap: () => setState(() => isFlipped = !isFlipped),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0.0, end: 1.0),
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.elasticOut,
+                    builder: (context, value, child) {
+                      return Transform.scale(
+                        scale: value,
+                        child: child,
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF97316),
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFF97316)
+                                .withValues(alpha: 0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Text(
+                        '10 kariet za vami.',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOutCubic,
-              child: isFlipped ? _buildRatingButtons() : const SizedBox.shrink(),
-            ),
           ],
         ),
       ),
@@ -237,9 +292,31 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _pendingProgress[word.id] = updatedProgress;
     _pendingDeleted.remove(word.id);
 
+    if (rating == 4) {
+      _learnedCount++;
+    } else {
+      _reviewCount++;
+    }
+
+    await _streakService.incrementCardsToday();
+
     setState(() {
       isFlipped = false;
       currentIndex++;
+    });
+
+    if (currentIndex > 0 && currentIndex % 10 == 0 && currentIndex != _lastBannerAt) {
+      _lastBannerAt = currentIndex;
+      _showCongratsBanner();
+    }
+  }
+
+  void _showCongratsBanner() {
+    setState(() => _showBanner = true);
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted) {
+        setState(() => _showBanner = false);
+      }
     });
   }
 
@@ -300,7 +377,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _sessionCommitted = true;
   }
 
-  void _showCompletionDialog() {
+  void _showCompletionDialog() async {
+    final streak = await _streakService.getStreak();
+    if (!mounted) return;
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -314,21 +394,46 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppTheme.learned.withValues(alpha: 0.1),
+                  color: AppTheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_rounded, color: AppTheme.learned, size: 48),
+                child: const Icon(Icons.check_circle_outline, color: AppTheme.primary, size: 48),
               ),
               const SizedBox(height: 24),
               const Text(
-                'Výborne! 🎉',
+                'Zhrnutie',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
               ),
-              const SizedBox(height: 12),
-              Text(
-                'Prešli ste ${widget.words.length} kariet.',
-                style: const TextStyle(fontSize: 16, color: AppTheme.textSecondary),
-              ),
+              const SizedBox(height: 24),
+              _summaryRow('Celkom kariet', currentIndex, AppTheme.textPrimary),
+              const SizedBox(height: 8),
+              _summaryRow('Opakovaných', _reviewCount, AppTheme.reviewDue),
+              const SizedBox(height: 8),
+              _summaryRow('Naučených (Ľahké)', _learnedCount, AppTheme.learned),
+              const SizedBox(height: 16),
+              if (streak > 0)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF97316).withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
+                        style: const TextStyle(
+                          color: Color(0xFFF97316),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
@@ -351,6 +456,28 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _summaryRow(String label, int count, Color color) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label,
+            style:
+                const TextStyle(fontSize: 16, color: AppTheme.textSecondary)),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12)),
+          child: Text(
+            '$count',
+            style: TextStyle(
+                fontSize: 16, fontWeight: FontWeight.bold, color: color),
+          ),
+        ),
+      ],
     );
   }
 
