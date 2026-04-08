@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
+import 'package:thai_vocab_pro/services/chapter_selection_service.dart';
 import 'package:thai_vocab_pro/ui/screens/chapter_detail_screen.dart';
+import 'package:thai_vocab_pro/ui/screens/smart_study_screen.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 import 'package:thai_vocab_pro/ui/view_models/home_view_model.dart';
-
-const Color _kTeal = Color(0xFF00897B);
-const Color _kBlue = Color(0xFF2196F3);
-const Color _kOrange = Color(0xFFFB8C00);
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -16,117 +15,261 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final chaptersAsync = ref.watch(homeChaptersProvider);
+    final selectedIds = ref.watch(selectedChapterIdsProvider);
+    final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
+    final streakAsync = ref.watch(streakProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: _kTeal,
-        foregroundColor: Colors.white,
-        title: const Text('Thai Vocab'),
-      ),
-      body: chaptersAsync.when(
-        data: (chapters) {
-          final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
-          final totalNew = chapters.fold<int>(0, (sum, c) => sum + c.newCount);
+      backgroundColor: AppTheme.background,
+      body: SafeArea(
+        bottom: false,
+        child: chaptersAsync.when(
+          data: (chapters) {
+            final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+            final totalNew = chapters.fold<int>(0, (sum, c) => sum + c.newCount);
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: _HomeActionCard(
-                        color: _kBlue,
-                        icon: Icons.fiber_new,
-                        title: 'Nové slovíčka',
-                        count: totalNew,
-                        subtitle: 'Ešte nenaštudované',
-                        onTap: totalNew > 0
-                            ? () => _openNewWords(context, ref)
-                            : null,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _HomeActionCard(
-                        color: _kOrange,
-                        icon: Icons.replay,
-                        title: 'Na opakovanie',
-                        count: totalDue,
-                        subtitle: 'Čaká na opakovanie',
-                        onTap: totalDue > 0
-                            ? () => _openDueWords(context, ref)
-                            : null,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: chapters.isEmpty
-                    ? const Center(child: Text('No chapters yet.'))
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                        itemCount: chapters.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 8),
-                        itemBuilder: (context, index) {
-                          final item = chapters[index];
-                          return _ChapterTile(
-                            item: item,
-                            onTap: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => ChapterDetailScreen(
-                                    chapterId: item.chapter.id,
-                                    chapterName: item.chapter.name,
+            // Compute selected chapter word count for sticky button
+            final selectedChapters =
+                chapters.where((c) => selectedIds.contains(c.chapter.id));
+            final selectedWordCount = selectedChapters.fold<int>(
+                0, (sum, c) => sum + c.newCount + c.dueCount);
+
+            return Stack(
+              children: [
+                CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // Header row with streak
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'Dobré ráno',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayLarge
+                                        ?.copyWith(
+                                          color: AppTheme.textPrimary,
+                                        ),
                                   ),
+                                ),
+                                // Streak badge
+                                streakAsync.when(
+                                  data: (streak) => _StreakBadge(streak: streak),
+                                  loading: () => const SizedBox.shrink(),
+                                  error: (_, __) => const SizedBox.shrink(),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              'Máte $totalDue slov na zopakovanie a $totalNew nových slov.',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyLarge
+                                  ?.copyWith(
+                                    color: AppTheme.textSecondary,
+                                  ),
+                            ),
+                            const SizedBox(height: 32),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: _MainActionCard(
+                                    title: 'Nové slovíčka',
+                                    count: totalNew,
+                                    color: AppTheme.newCards,
+                                    icon: Icons.auto_awesome,
+                                    onTap: totalNew > 0
+                                        ? () => _openNewWords(context, ref)
+                                        : null,
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: _MainActionCard(
+                                    title: 'Na opakovanie',
+                                    count: totalDue,
+                                    color: AppTheme.reviewDue,
+                                    icon: Icons.repeat_rounded,
+                                    onTap: totalDue > 0
+                                        ? () => _openDueWords(context, ref)
+                                        : null,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 40),
+
+                            // Kategórie header with Select All toggle
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'Kategórie',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleLarge
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    final allIds = chapters
+                                        .map((c) => c.chapter.id)
+                                        .toList();
+                                    final notifier = ref.read(
+                                        selectedChapterIdsProvider.notifier);
+                                    if (selectedIds.length == chapters.length) {
+                                      notifier.deselectAll();
+                                    } else {
+                                      notifier.selectAll(allIds);
+                                    }
+                                  },
+                                  child: Text(
+                                    selectedIds.length == chapters.length
+                                        ? 'Zrušiť všetko'
+                                        : 'Vybrať všetko',
+                                    style: const TextStyle(
+                                      color: AppTheme.primary,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            // Selected chapters stats row
+                            selectedStatsAsync.when(
+                              data: (stats) => Padding(
+                                padding:
+                                    const EdgeInsets.only(bottom: 16, top: 4),
+                                child: Row(
+                                  children: [
+                                    _MiniStat(
+                                        label: 'Nové',
+                                        count: stats.newWords,
+                                        color: AppTheme.newCards),
+                                    const SizedBox(width: 16),
+                                    _MiniStat(
+                                        label: 'Dnes',
+                                        count: stats.due,
+                                        color: AppTheme.reviewDue),
+                                    const SizedBox(width: 16),
+                                    _MiniStat(
+                                        label: 'Naučené',
+                                        count: stats.learned,
+                                        color: AppTheme.learned),
+                                  ],
+                                ),
+                              ),
+                              loading: () => const SizedBox(height: 16),
+                              error: (_, __) => const SizedBox(height: 16),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (chapters.isEmpty)
+                      const SliverToBoxAdapter(
+                        child:
+                            Center(child: Text('Zatiaľ žiadne kategórie.')),
+                      )
+                    else
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                            24,
+                            0,
+                            24,
+                            selectedIds.isNotEmpty
+                                ? 120
+                                : 32), // extra padding for sticky bar
+                        sliver: SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (context, index) {
+                              final item = chapters[index];
+                              final isSelected =
+                                  selectedIds.contains(item.chapter.id);
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: _SelectableChapterTile(
+                                  item: item,
+                                  isSelected: isSelected,
+                                  onCheckboxChanged: () {
+                                    ref
+                                        .read(selectedChapterIdsProvider
+                                            .notifier)
+                                        .toggle(item.chapter.id);
+                                  },
+                                  onTap: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => ChapterDetailScreen(
+                                          chapterId: item.chapter.id,
+                                          chapterName: item.chapter.name,
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 ),
                               );
                             },
-                          );
-                        },
+                            childCount: chapters.length,
+                          ),
+                        ),
                       ),
-              ),
-            ],
-          );
-        },
-        loading: () => const Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: SizedBox(
-                height: 120,
-                child: Center(child: CircularProgressIndicator()),
-              ),
-            ),
-            Expanded(child: Center(child: CircularProgressIndicator())),
-          ],
-        ),
-        error: (error, stack) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.error_outline,
-                  size: 48,
-                  color: Theme.of(context).colorScheme.error,
+                  ],
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  'Could not load chapters',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '$error',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+
+                // Sticky bottom bar
+                if (selectedIds.isNotEmpty)
+                  Positioned(
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    child: _StickyBottomBar(
+                      wordCount: selectedWordCount,
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => SmartStudyScreen(
+                              selectedChapterIds: selectedIds,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
               ],
+            );
+          },
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stack) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Nedalo sa načítať kategórie',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -135,21 +278,15 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
-    final words = await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
+    final words =
+        await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
     if (!context.mounted) return;
-    if (words.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Žiadne nové slovíčka.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      return;
-    }
+    if (words.isEmpty) return;
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Nové slovíčka'),
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: 'Nové slovíčka'),
       ),
     );
   }
@@ -157,81 +294,115 @@ class HomeScreen extends ConsumerWidget {
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
     final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
     if (!context.mounted) return;
-    if (words.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Žiadne karty na opakovanie.'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      return;
-    }
+    if (words.isEmpty) return;
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Na opakovanie'),
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: 'Na opakovanie'),
       ),
     );
   }
 }
 
-class _HomeActionCard extends StatelessWidget {
-  const _HomeActionCard({
-    required this.color,
-    required this.icon,
+// ─── Streak Badge ────────────────────────────────────────────────
+
+class _StreakBadge extends StatelessWidget {
+  const _StreakBadge({required this.streak});
+
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final isActive = streak > 0;
+    final color = isActive ? const Color(0xFFF97316) : AppTheme.textSecondary;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.local_fire_department,
+              size: 18, color: color),
+          const SizedBox(width: 4),
+          Text(
+            '$streak ${streak == 1 ? 'deň' : 'dní'}',
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w700,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Main Action Card ────────────────────────────────────────────
+
+class _MainActionCard extends StatelessWidget {
+  const _MainActionCard({
     required this.title,
     required this.count,
-    required this.subtitle,
+    required this.color,
+    required this.icon,
     required this.onTap,
   });
 
-  final Color color;
-  final IconData icon;
   final String title;
   final int count;
-  final String subtitle;
+  final Color color;
+  final IconData icon;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final enabled = onTap != null;
+    final displayColor =
+        enabled ? color : AppTheme.textSecondary.withValues(alpha: 0.3);
+
     return Material(
-      color: enabled ? color : color.withValues(alpha: 0.16),
-      borderRadius: BorderRadius.circular(16),
+      color: displayColor.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(24),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: Colors.white, size: 28),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: displayColor.withValues(alpha: 0.2),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: displayColor, size: 24),
+              ),
               const SizedBox(height: 16),
               Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
                 '$count',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: displayColor,
+                      fontWeight: FontWeight.w800,
+                    ),
               ),
               const SizedBox(height: 4),
               Text(
-                subtitle,
-                style: const TextStyle(
-                  color: Colors.white70,
-                  fontSize: 13,
-                ),
+                title,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppTheme.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
               ),
             ],
           ),
@@ -241,49 +412,220 @@ class _HomeActionCard extends StatelessWidget {
   }
 }
 
-class _ChapterTile extends StatelessWidget {
-  const _ChapterTile({required this.item, required this.onTap});
+// ─── Mini Stat Pill ──────────────────────────────────────────────
+
+class _MiniStat extends StatelessWidget {
+  const _MiniStat({
+    required this.label,
+    required this.count,
+    required this.color,
+  });
+
+  final String label;
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          '$label: $count',
+          style: TextStyle(
+            color: color,
+            fontWeight: FontWeight.w600,
+            fontSize: 13,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ─── Selectable Chapter Tile ─────────────────────────────────────
+
+class _SelectableChapterTile extends StatelessWidget {
+  const _SelectableChapterTile({
+    required this.item,
+    required this.isSelected,
+    required this.onCheckboxChanged,
+    required this.onTap,
+  });
 
   final ChapterWithStats item;
+  final bool isSelected;
+  final VoidCallback onCheckboxChanged;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final due = item.dueCount;
-    final badgeColor = due > 0 ? Colors.orange : Colors.green;
-    return Material(
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(12),
+    final wordCount = item.newCount + item.dueCount;
+
+    return Card(
+      elevation: 0,
+      color: isSelected
+          ? AppTheme.primary.withValues(alpha: 0.05)
+          : AppTheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: isSelected
+            ? BorderSide(color: AppTheme.primary.withValues(alpha: 0.3), width: 1.5)
+            : BorderSide.none,
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
         onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
           child: Row(
             children: [
-              Expanded(
-                child: Text(
-                  item.chapter.name,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: badgeColor.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: badgeColor.withValues(alpha: 0.5)),
-                ),
-                child: Text(
-                  '${item.learnedCount}/${item.totalCount}',
-                  style: TextStyle(
-                    color: due > 0 ? Colors.orange.shade900 : Colors.green.shade900,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 13,
+              // Checkbox
+              SizedBox(
+                width: 40,
+                height: 40,
+                child: Checkbox(
+                  value: isSelected,
+                  onChanged: (_) => onCheckboxChanged(),
+                  activeColor: AppTheme.primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
               ),
+              const SizedBox(width: 4),
+              // Chapter icon
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.folder_outlined,
+                  color: AppTheme.primary,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 12),
+              // Chapter name
+              Expanded(
+                child: Text(
+                  item.chapter.name,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontSize: 16,
+                      ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Word count badge
+              if (wordCount > 0)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '$wordCount',
+                    style: const TextStyle(
+                      color: AppTheme.primary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
+                  ),
+                )
+              else
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppTheme.learned.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.check, size: 14, color: AppTheme.learned),
+                      SizedBox(width: 2),
+                      Text(
+                        '0',
+                        style: TextStyle(
+                          color: AppTheme.learned,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Sticky Bottom Bar ───────────────────────────────────────────
+
+class _StickyBottomBar extends StatelessWidget {
+  const _StickyBottomBar({
+    required this.wordCount,
+    required this.onTap,
+  });
+
+  final int wordCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppTheme.surface,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+          child: ElevatedButton(
+            onPressed: onTap,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.primary,
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(56),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(28),
+              ),
+              elevation: 0,
+            ),
+            child: Text(
+              '🎯 Začať učenie ($wordCount slov)',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
           ),
         ),
       ),

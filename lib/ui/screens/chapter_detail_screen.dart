@@ -5,13 +5,8 @@ import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 import 'package:thai_vocab_pro/ui/view_models/home_view_model.dart';
-
-const Color _kBlue = Color(0xFF2196F3);
-const Color _kGreen = Color(0xFF43A047);
-const Color _kOrange = Color(0xFFFB8C00);
-const Color _kRed = Color(0xFFE53935);
-const Color _kGray = Color(0xFFE0E0E0);
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -35,19 +30,25 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.chapterName)),
+      backgroundColor: AppTheme.background,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: AppTheme.textPrimary,
+        centerTitle: true,
+      ),
       body: wordsAsync.when(
         data: (words) => progressAsync.when(
           data: (progressMap) => statsAsync.when(
             data: (stats) => _buildContent(context, words, progressMap, stats),
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, stack) => Center(child: Text('Error: $error')),
+            error: (e, _) => Center(child: Text('Error: $e')),
           ),
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stack) => Center(child: Text('Error: $error')),
+          error: (e, _) => Center(child: Text('Error: $e')),
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, stack) => Center(child: Text('Error: $error')),
+        error: (e, _) => Center(child: Text('Error: $e')),
       ),
     );
   }
@@ -58,152 +59,114 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     Map<int, CardProgressData> progressMap,
     ChapterStats stats,
   ) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _StatsChip(
-                color: _kBlue,
-                icon: Icons.circle,
-                label: 'Nové',
-                count: stats.newWords,
-              ),
-              _StatsChip(
-                color: _kGreen,
-                icon: Icons.check_circle,
-                label: 'Naučené',
-                count: stats.learned,
-              ),
-              GestureDetector(
-                onTap: stats.due > 0 ? () => _startReview(context, dueOnly: true) : null,
-                child: _StatsChip(
-                  color: _kOrange,
-                  icon: Icons.replay,
-                  label: 'Na opakovanie',
-                  count: stats.due,
+    final hasWordsToReview = stats.due > 0;
+    final canPracticeAll = words.isNotEmpty;
+
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.chapterName,
+                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
+                        fontSize: 36,
+                      ),
                 ),
-              ),
-              GestureDetector(
-                onDoubleTap: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
-                child: _StatsChip(
-                  color: Colors.grey.shade600,
-                  icon: Icons.visibility_off,
-                  label: 'Skryté',
-                  count: stats.hidden,
+                const SizedBox(height: 24),
+                // Stats Strip
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
+                  child: Row(
+                    children: [
+                      _StatBadge(label: 'Nové', count: stats.newWords, color: AppTheme.newCards),
+                      const SizedBox(width: 8),
+                      _StatBadge(label: 'Na opakovanie', count: stats.due, color: AppTheme.reviewDue),
+                      const SizedBox(width: 8),
+                      _StatBadge(label: 'Naučené', count: stats.learned, color: AppTheme.learned),
+                      const SizedBox(width: 8),
+                      GestureDetector(
+                        onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
+                        child: _StatBadge(label: 'Skryté', count: stats.hidden, color: AppTheme.hidden),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 32),
+                
+                // Primary Actions
+                ElevatedButton(
+                  onPressed: hasWordsToReview ? () => _startReview(context, dueOnly: true) : null,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                  ),
+                  child: Text(hasWordsToReview ? 'Spustiť opakovanie (${stats.due})' : 'Všetko zopakované 🎉'),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: canPracticeAll ? () => _startReview(context, dueOnly: false) : null,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppTheme.primary,
+                    side: const BorderSide(color: AppTheme.primary, width: 2),
+                    minimumSize: const Size.fromHeight(56),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                    textStyle: GoogleFonts.inter(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  child: const Text('Precvičiť celú kategóriu'),
+                ),
+                const SizedBox(height: 40),
+                
+                Text(
+                  'Slovíčka',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
         ),
-
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: stats.due > 0 ? () => _startReview(context, dueOnly: true) : null,
-                  child: Text('Opakovať dnes (${stats.due})'),
-                ),
+        
+        // Vocabulary List
+        if (words.isEmpty)
+          const SliverFillRemaining(
+            child: Center(child: Text('Žiadne slová v tejto kategórii.')),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.only(left: 24, right: 24, bottom: 40),
+            sliver: SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  final word = words[index];
+                  final progress = progressMap[word.id];
+                  final isHidden = progress?.isHidden == true;
+                  
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: _WordRow(
+                      word: word,
+                      isHidden: isHidden,
+                      onTap: () => _showWordBottomSheet(context, word),
+                    ),
+                  );
+                },
+                childCount: words.length,
               ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: words.isNotEmpty ? () => _startReview(context, dueOnly: false) : null,
-                  child: const Text('Precvičiť všetko'),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-
-        Expanded(
-          child: words.isEmpty
-              ? const Center(child: Text('Žiadna slova v tejto kapitole.'))
-              : ListView.builder(
-                  itemCount: words.length,
-                  itemBuilder: (context, index) {
-                    final word = words[index];
-                    final progress = progressMap[word.id];
-                    final isHidden = progress?.isHidden == true;
-                    final statusColor = _statusColorForProgress(progress);
-                    final textStyle = TextStyle(
-                      color: isHidden ? Colors.grey : Colors.black,
-                      decoration: isHidden ? TextDecoration.lineThrough : TextDecoration.none,
-                    );
-
-                    return Container(
-                      decoration: BoxDecoration(
-                        border: Border(
-                          left: BorderSide(color: statusColor, width: 4),
-                        ),
-                        color: isHidden ? Colors.grey.shade100 : null,
-                      ),
-                      child: ListTile(
-                        onTap: () => _showWordBottomSheet(context, word),
-                        title: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                word.cz,
-                                style: textStyle.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                          ],
-                        ),
-                        subtitle: Text(
-                          word.sk,
-                          style: textStyle,
-                        ),
-                        trailing: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              word.th,
-                              style: GoogleFonts.notoSansThai(
-                                fontSize: 18,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              word.czph,
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF00897B),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-        ),
       ],
     );
-  }
-
-  Color _statusColorForProgress(CardProgressData? progress) {
-    if (progress?.isHidden == true) return Colors.grey;
-    switch (progress?.lastRating) {
-      case 0:
-        return _kRed;
-      case 2:
-        return _kOrange;
-      case 3:
-        return const Color(0xFF00897B);
-      case 4:
-        return _kGreen;
-      default:
-        return _kGray;
-    }
   }
 
   Future<void> _startReview(BuildContext context, {required bool dueOnly}) async {
@@ -211,24 +174,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
         ? await ref.read(vocabRepositoryProvider).getAllDueWords()
         : await ref.read(vocabRepositoryProvider).getStudyWordsForChapter(widget.chapterId);
 
-    if (!mounted) return;
+    if (!context.mounted) return;
 
-    if (words.isEmpty) {
-      // ignore: use_build_context_synchronously
-      ScaffoldMessenger.of(context).clearSnackBars();
-      // ignore: use_build_context_synchronously
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Žiadne karty na opakovanie dnes 🎉'),
-          duration: Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-      return;
-    }
+    if (words.isEmpty) return;
 
-    if (!mounted) return;
-    // ignore: use_build_context_synchronously
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StudyScreen(
@@ -245,14 +194,18 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       builder: (context) {
         return AlertDialog(
           title: const Text('Obnoviť skryté karty?'),
-          content: const Text('Tieto kartičky sa znovu zobrazia v štúdiu.'),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          content: const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Zrušiť'),
+              child: const Text('Zrušiť', style: TextStyle(color: AppTheme.textSecondary)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(true),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(0, 48), // Shorter for dialog
+              ),
               child: const Text('Obnoviť'),
             ),
           ],
@@ -268,69 +221,72 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   void _showWordBottomSheet(BuildContext context, Word word) {
     showModalBottomSheet(
       context: context,
+      backgroundColor: AppTheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        final showSk = word.sk != word.cz;
-        return SizedBox(
-          height: 180,
+        final showSk = word.sk != word.cz && word.sk.isNotEmpty;
+        return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Row(
+            padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        word.cz,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF212121),
-                        ),
-                      ),
-                      if (showSk) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          word.sk,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontStyle: FontStyle.italic,
-                            color: Color(0xFF757575),
-                          ),
-                        ),
-                      ],
-                    ],
+                Center(
+                  child: Text(
+                    word.czph,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.primary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        word.czph,
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF00897B),
-                        ),
+                if (word.th.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Text(
+                      word.th,
+                      style: GoogleFonts.notoSansThai(
+                        fontSize: 24,
+                        color: AppTheme.textSecondary,
+                        fontWeight: FontWeight.w500,
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        word.th,
-                        style: GoogleFonts.notoSansThai(
-                          fontSize: 18,
-                          color: const Color(0xFF9E9E9E),
-                        ),
-                      ),
-                    ],
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 32),
+                const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                const SizedBox(height: 32),
+                Center(
+                  child: Text(
+                    word.cz,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textPrimary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
+                if (showSk) ...[
+                  const SizedBox(height: 8),
+                  Center(
+                    child: Text(
+                      word.sk,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontStyle: FontStyle.italic,
+                        color: AppTheme.textSecondary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -340,40 +296,136 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   }
 }
 
-class _StatsChip extends StatelessWidget {
-  const _StatsChip({
-    required this.color,
-    required this.icon,
+class _StatBadge extends StatelessWidget {
+  const _StatBadge({
     required this.label,
     required this.count,
+    required this.color,
   });
 
-  final Color color;
-  final IconData icon;
   final String label;
   final int count;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(icon, color: color, size: 18),
-          const SizedBox(width: 8),
           Text(
-            '$label: $count',
+            '$count',
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w800,
+              fontSize: 16,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
             style: TextStyle(
               color: color.withValues(alpha: 0.8),
+              fontSize: 12,
               fontWeight: FontWeight.w600,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _WordRow extends StatelessWidget {
+  const _WordRow({
+    required this.word,
+    required this.isHidden,
+    required this.onTap,
+  });
+
+  final Word word;
+  final bool isHidden;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 0,
+      color: AppTheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Opacity(
+          opacity: isHidden ? 0.5 : 1.0,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        word.cz,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              decoration: isHidden ? TextDecoration.lineThrough : null,
+                            ),
+                      ),
+                      if (word.sk != word.cz && word.sk.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          word.sk,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: AppTheme.textSecondary,
+                                fontStyle: FontStyle.italic,
+                              ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  flex: 4,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        word.czph,
+                        style: const TextStyle(
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                        textAlign: TextAlign.right,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        word.th,
+                        style: GoogleFonts.notoSansThai(
+                          color: AppTheme.textSecondary,
+                          fontSize: 14,
+                        ),
+                        textAlign: TextAlign.right,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

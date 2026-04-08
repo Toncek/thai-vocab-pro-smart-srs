@@ -1,8 +1,10 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({
@@ -47,55 +49,114 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     }
 
     final currentWord = widget.words[currentIndex];
-    final progress = (currentIndex + 1) / widget.words.length;
+    final progress = (currentIndex) / widget.words.length;
 
     return Scaffold(
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
-        leading: BackButton(onPressed: () => _showSaveExitDialog(context)),
-        title: Text(widget.chapterName),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: BackButton(
+          onPressed: () => _showSaveExitDialog(context),
+          color: AppTheme.textPrimary,
+        ),
+        title: Text(
+          widget.chapterName,
+          style: const TextStyle(
+            color: AppTheme.textPrimary,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        centerTitle: true,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.visibility_off),
-            tooltip: 'Skryť túto kartu',
-            onPressed: _hideCurrentCard,
-          ),
-          IconButton(
-            icon: const Icon(Icons.delete_forever),
-            tooltip: 'Vymazať progres tejto karty',
-            onPressed: _deleteCurrentProgress,
-          ),
-          IconButton(
-            icon: const Icon(Icons.exit_to_app),
-            tooltip: 'Uložiť a skončiť',
-            onPressed: () => _showSaveExitDialog(context),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Text(
-              '${currentIndex + 1} / ${widget.words.length}',
-              style: const TextStyle(fontSize: 16),
-            ),
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
+            onSelected: (value) {
+              if (value == 'hide') {
+                _hideCurrentCard();
+              } else if (value == 'reset') {
+                _deleteCurrentProgress();
+              }
+            },
+            itemBuilder: (context) => [
+              const PopupMenuItem(
+                value: 'hide',
+                child: Row(
+                  children: [
+                    Icon(Icons.visibility_off, size: 20),
+                    SizedBox(width: 12),
+                    Text('Skryť túto kartu'),
+                  ],
+                ),
+              ),
+              const PopupMenuItem(
+                value: 'reset',
+                child: Row(
+                  children: [
+                    Icon(Icons.refresh, size: 20),
+                    SizedBox(width: 12),
+                    Text('Vynulovať progres'),
+                  ],
+                ),
+              ),
+            ],
           ),
         ],
       ),
-      body: Column(
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildProgressIndicator(progress),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+                child: Center(
+                  child: FlashcardWidget(
+                    key: ValueKey(currentWord.id),
+                    word: currentWord,
+                    isFlipped: isFlipped,
+                    onTap: () => setState(() => isFlipped = !isFlipped),
+                  ),
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
+              child: isFlipped ? _buildRatingButtons() : const SizedBox.shrink(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProgressIndicator(double progress) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      child: Row(
         children: [
-          LinearProgressIndicator(
-            value: progress,
-            backgroundColor: Colors.grey[300],
-            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF00897B)),
-          ),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: FlashcardWidget(
-                word: currentWord,
-                isFlipped: isFlipped,
-                onTap: () => setState(() => isFlipped = !isFlipped),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 8,
+                backgroundColor: AppTheme.textSecondary.withValues(alpha: 0.2),
+                valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primary),
               ),
             ),
           ),
-          if (isFlipped) _buildRatingButtons(),
+          const SizedBox(width: 16),
+          Text(
+            '${currentIndex + 1} / ${widget.words.length}',
+            style: const TextStyle(
+              color: AppTheme.textSecondary,
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+            ),
+          ),
         ],
       ),
     );
@@ -103,37 +164,44 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   Widget _buildRatingButtons() {
     return Padding(
-      padding: const EdgeInsets.all(16),
-      child: GridView.count(
-        crossAxisCount: 2,
-        childAspectRatio: 3.5,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildRatingButton('Znova', 0, const Color(0xFFE53935)),
-          _buildRatingButton('Ťažko', 2, const Color(0xFFFB8C00)),
-          _buildRatingButton('Dobre', 3, const Color(0xFF00897B)),
-          _buildRatingButton('Ľahko', 4, const Color(0xFF43A047)),
+          _buildRatingButton('Znova', 0, const Color(0xFFEF4444)),
+          _buildRatingButton('Ťažko', 2, const Color(0xFFF97316)),
+          _buildRatingButton('Dobre', 3, AppTheme.primary),
+          _buildRatingButton('Ľahko', 4, const Color(0xFF10B981)),
         ],
       ),
     );
   }
 
   Widget _buildRatingButton(String text, int rating, Color color) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton(
-        onPressed: () => _onRatingPressed(rating),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-        child: Text(
-          text,
-          softWrap: false,
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: ElevatedButton(
+          onPressed: () => _onRatingPressed(rating),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color.withValues(alpha: 0.1),
+            foregroundColor: color,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
+            ),
+          ),
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+            softWrap: false,
+          ),
         ),
       ),
     );
@@ -186,16 +254,6 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _pendingHidden.add(word.id);
     _pendingDeleted.remove(word.id);
 
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Karta bola skrytá a presunutá zo zoznamu.'),
-          duration: Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
-
     setState(() {
       isFlipped = false;
       currentIndex++;
@@ -207,16 +265,6 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     _pendingProgress.remove(word.id);
     _pendingDeleted.add(word.id);
     _pendingHidden.remove(word.id);
-
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Progres tejto karty bol odstránený.'),
-          duration: Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-    }
 
     setState(() {
       isFlipped = false;
@@ -245,18 +293,53 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   void _showCompletionDialog() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Hotovo! 🎉'),
-        content: Text('Prešiel si ${widget.words.length} kariet.'),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop(); // Close dialog
-              Navigator.of(context).pop(); // Go back to chapter detail
-            },
-            child: const Text('Zavrieť'),
+      barrierDismissible: false,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppTheme.learned.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.check_circle_rounded, color: AppTheme.learned, size: 48),
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'Výborne! 🎉',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Prešli ste ${widget.words.length} kariet.',
+                style: const TextStyle(fontSize: 16, color: AppTheme.textSecondary),
+              ),
+              const SizedBox(height: 32),
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(); // Close dialog
+                    Navigator.of(context).pop(); // Go back
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    elevation: 0,
+                  ),
+                  child: const Text('Dokončiť', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -266,8 +349,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: const Text('Uložiť a skončiť?'),
-          content: const Text('Progress sa uloží. Môžeš pokračovať neskôr.'),
+          content: const Text('Progress sa uloží a môžete kedykoľvek pokračovať.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -275,7 +359,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Uložiť a skončiť'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppTheme.primary,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              child: const Text('Trvale uložiť'),
             ),
           ],
         );
@@ -283,15 +373,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
 
     if (!mounted) return;
-    final navigator = Navigator.of(this.context);
     if (shouldExit == true) {
       await _commitSessionChanges();
-      navigator.pop();
+      if (!mounted) return;
+      Navigator.of(this.context).pop();
     }
   }
 }
 
-class FlashcardWidget extends StatelessWidget {
+class FlashcardWidget extends StatefulWidget {
   const FlashcardWidget({
     required this.word,
     required this.isFlipped,
@@ -304,91 +394,176 @@ class FlashcardWidget extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
+  State<FlashcardWidget> createState() => _FlashcardWidgetState();
+}
+
+class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _animation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 500),
+    );
+    _animation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
+    );
+  }
+
+  @override
+  void didUpdateWidget(FlashcardWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isFlipped && !oldWidget.isFlipped) {
+      _controller.forward();
+    } else if (!widget.isFlipped && oldWidget.isFlipped) {
+      _controller.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
-      child: Card(
-        elevation: 4,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 280),
-          width: double.infinity,
-          padding: const EdgeInsets.all(24),
-          child: isFlipped ? _buildBack() : _buildFront(),
-        ),
+      onTap: widget.onTap,
+      child: AnimatedBuilder(
+        animation: _animation,
+        builder: (context, child) {
+          final angle = _animation.value * math.pi;
+          // When angle passes halfway, we switch the visual content implicitly.
+          final isUnder = angle > math.pi / 2;
+
+          return Transform(
+            transform: Matrix4.identity()
+              ..setEntry(3, 2, 0.001) // perspective depth
+              ..rotateX(angle), // flip vertically on X axis (like a notepad) or rotateY for side-to-side
+            alignment: Alignment.center,
+            child: Container(
+              height: double.infinity,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(32),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppTheme.textPrimary.withValues(alpha: 0.05),
+                    blurRadius: 30,
+                    offset: const Offset(0, 15),
+                  ),
+                ],
+              ),
+              child: isUnder 
+                  ? Transform(
+                      transform: Matrix4.identity()..rotateX(math.pi), 
+                      alignment: Alignment.center,
+                      child: _buildBack(),
+                    )
+                  : _buildFront(),
+            ),
+          );
+        },
       ),
     );
   }
 
   Widget _buildFront() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          word.cz,
-          style: const TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF212121),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        if (word.sk != word.cz) ...[
-          const SizedBox(height: 12),
-          Text(
-            word.sk,
-            style: const TextStyle(
-              fontSize: 16,
-              fontStyle: FontStyle.italic,
-              color: Color(0xFF757575),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              widget.word.cz,
+              style: const TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.textPrimary,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ],
+            if (widget.word.sk != widget.word.cz) ...[
+              const SizedBox(height: 16),
+              Text(
+                widget.word.sk,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontStyle: FontStyle.italic,
+                  color: AppTheme.textSecondary,
+                ),
+                textAlign: TextAlign.center, // Added text alignment centrally here
+              ),
+            ],
+            const SizedBox(height: 48),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppTheme.background,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.touch_app, size: 16, color: AppTheme.textSecondary),
+                  SizedBox(width: 8),
+                  Text('Ťukni pre otočenie', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _buildBack() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        // Priority 1: Phonetic (czph)
-        Text(
-          word.czph,
-          style: const TextStyle(
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF00897B),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 16),
-        // Priority 2: Thai script
-        Text(
-          word.th,
-          style: GoogleFonts.notoSansThai(
-            fontSize: 22,
-            color: const Color(0xFF9E9E9E),
-          ),
-          textAlign: TextAlign.center,
-        ),
-        // Priority 3: Slovak phonetic (only if different)
-        if (word.skph != word.czph) ...[
-          const SizedBox(height: 12),
-          Text(
-            word.skph,
-            style: const TextStyle(
-              fontSize: 18,
-              fontStyle: FontStyle.italic,
-              color: Color(0xFFBDBDBD),
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              widget.word.czph,
+              style: const TextStyle(
+                fontSize: 42,
+                height: 1.2,
+                fontWeight: FontWeight.bold,
+                color: AppTheme.primary,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ],
+            const SizedBox(height: 24),
+            Text(
+              widget.word.th,
+              style: GoogleFonts.notoSansThai(
+                fontSize: 28,
+                color: AppTheme.textSecondary,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            if (widget.word.skph != widget.word.czph) ...[
+              const SizedBox(height: 24),
+              Text(
+                widget.word.skph,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontStyle: FontStyle.italic,
+                  color: AppTheme.textSecondary,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -403,8 +578,10 @@ class SrsService {
     if (rating >= 3) {
       // Correct response
       if (repetitions == 0) {
-        interval = 1;
+        interval = 0; // Keep it in 'Na opakovanie' for today
       } else if (repetitions == 1) {
+        interval = 1; // Move to tomorrow
+      } else if (repetitions == 2) {
         interval = 6;
       } else {
         interval = (interval * easeFactor).round();
@@ -413,14 +590,17 @@ class SrsService {
     } else {
       // Incorrect response
       repetitions = 0;
-      interval = 1;
+      interval = 0; // Keep in 'Na opakovanie' for today
     }
 
     // Adjust ease factor
     easeFactor = easeFactor + (0.1 - (5 - rating) * (0.08 + (5 - rating) * 0.02));
     easeFactor = easeFactor.clamp(1.3, 2.5);
 
-    final nextReviewDate = DateTime.now().add(Duration(days: interval));
+    // If interval is 0, make it due immediately (or slightly in the past to ensure it's picked up)
+    final nextReviewDate = interval == 0 
+        ? DateTime.now().subtract(const Duration(minutes: 1)) 
+        : DateTime.now().add(Duration(days: interval));
 
     return CardProgressData(
       wordId: progress.wordId,

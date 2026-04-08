@@ -1,0 +1,471 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
+import 'package:thai_vocab_pro/services/smart_queue_service.dart';
+import 'package:thai_vocab_pro/services/streak_service.dart';
+import 'package:thai_vocab_pro/ui/screens/study_screen.dart' show FlashcardWidget;
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+
+/// An infinite, mixed-chapter study session powered by [SmartQueueService].
+///
+/// Cards are never permanently removed — they recycle with progressive spacing.
+/// The session continues until the user exits.
+class SmartStudyScreen extends ConsumerStatefulWidget {
+  const SmartStudyScreen({
+    required this.selectedChapterIds,
+    super.key,
+  });
+
+  final List<int> selectedChapterIds;
+
+  @override
+  ConsumerState<SmartStudyScreen> createState() => _SmartStudyScreenState();
+}
+
+class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
+  SmartQueueService? _queueService;
+  final StreakService _streakService = StreakService();
+  bool _isLoading = true;
+  bool _isFlipped = false;
+  String? _errorMessage;
+
+  // Banner animation
+  bool _showBanner = false;
+  int _lastBannerAt = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeQueue();
+  }
+
+  Future<void> _initializeQueue() async {
+    try {
+      final repo = ref.read(vocabRepositoryProvider);
+      final service = SmartQueueService(
+        repo: repo,
+        chapterIds: widget.selectedChapterIds,
+      );
+      await service.initialize();
+      if (mounted) {
+        setState(() {
+          _queueService = service;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _errorMessage = e.toString();
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_isLoading) {
+      return const Scaffold(
+        backgroundColor: AppTheme.background,
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(color: AppTheme.primary),
+              SizedBox(height: 16),
+              Text('Pripravujem karty…',
+                  style: TextStyle(color: AppTheme.textSecondary)),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (_errorMessage != null) {
+      return Scaffold(
+        backgroundColor: AppTheme.background,
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text('Chyba: $_errorMessage',
+                style: const TextStyle(color: Colors.red)),
+          ),
+        ),
+      );
+    }
+
+    final service = _queueService!;
+    final currentItem = service.currentCard;
+
+    if (currentItem == null) {
+      // No cards available at all
+      return Scaffold(
+        backgroundColor: AppTheme.background,
+        appBar: _buildAppBar(),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, color: AppTheme.textSecondary),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: AppTheme.background,
+      appBar: _buildAppBar(),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                _buildProgressBar(),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 32),
+                    child: Center(
+                      child: Stack(
+                        children: [
+                          FlashcardWidget(
+                            key: ValueKey(
+                                '${currentItem.word.id}_${currentItem.timesSeenInSession}'),
+                            word: currentItem.word,
+                            isFlipped: _isFlipped,
+                            onTap: () =>
+                                setState(() => _isFlipped = !_isFlipped),
+                          ),
+                          // "New" badge for brand new words
+                          if (currentItem.type == QueueItemType.newCard &&
+                              currentItem.timesSeenInSession == 0)
+                            Positioned(
+                              top: 16,
+                              left: 16,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.newCards,
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.auto_awesome,
+                                        size: 14, color: Colors.white),
+                                    SizedBox(width: 4),
+                                    Text('Nové',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w700)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeOutCubic,
+                  child: _isFlipped
+                      ? _buildRatingButtons()
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+            // Animated banner
+            if (_showBanner)
+              Positioned(
+                top: 60,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0.0, end: 1.0),
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.elasticOut,
+                    builder: (context, value, child) {
+                      return Transform.scale(
+                        scale: value,
+                        child: child,
+                      );
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF97316),
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFF97316)
+                                .withValues(alpha: 0.3),
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: const Text(
+                        '🔥 +10 kariet!',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  AppBar _buildAppBar() {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      leading: BackButton(
+        onPressed: () => _showExitSummary(),
+        color: AppTheme.textPrimary,
+      ),
+      title: Column(
+        children: [
+          const Text(
+            'Miešané učenie',
+            style: TextStyle(
+              color: AppTheme.textPrimary,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            '${widget.selectedChapterIds.length} kategórií',
+            style: const TextStyle(
+              color: AppTheme.textSecondary,
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
+      ),
+      centerTitle: true,
+    );
+  }
+
+  Widget _buildProgressBar() {
+    final stats = _queueService!.stats;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: LinearProgressIndicator(
+                value: stats.cardsStudied == 0
+                    ? 0
+                    : (stats.cardsStudied % 20) / 20, // cycles every 20 cards
+                minHeight: 8,
+                backgroundColor:
+                    AppTheme.textSecondary.withValues(alpha: 0.2),
+                valueColor:
+                    const AlwaysStoppedAnimation<Color>(AppTheme.primary),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Text(
+            '${stats.cardsStudied} kariet',
+            style: const TextStyle(
+              color: AppTheme.textSecondary,
+              fontWeight: FontWeight.w600,
+              fontSize: 14,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRatingButtons() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+          _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+          _buildRatingButton('OK', 3, AppTheme.primary),
+          _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRatingButton(String text, int rating, Color color) {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: ElevatedButton(
+          onPressed: () => _onRatingPressed(rating),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color.withValues(alpha: 0.1),
+            foregroundColor: color,
+            elevation: 0,
+            padding: const EdgeInsets.symmetric(vertical: 20),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side:
+                  BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
+            ),
+          ),
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+            softWrap: false,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onRatingPressed(int rating) async {
+    final service = _queueService!;
+    await service.advance(rating);
+
+    // Track streak
+    await _streakService.incrementCardsToday();
+
+    // Check banner trigger (every 10 cards)
+    final studied = service.stats.cardsStudied;
+    if (studied > 0 && studied % 10 == 0 && studied != _lastBannerAt) {
+      _lastBannerAt = studied;
+      _showCongratsBanner();
+    }
+
+    if (mounted) {
+      setState(() {
+        _isFlipped = false;
+      });
+    }
+  }
+
+  void _showCongratsBanner() {
+    setState(() => _showBanner = true);
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted) {
+        setState(() => _showBanner = false);
+      }
+    });
+  }
+
+  Future<void> _showExitSummary() async {
+    final stats = _queueService!.stats;
+
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.emoji_events_rounded,
+                    color: AppTheme.primary, size: 48),
+              ),
+              const SizedBox(height: 24),
+              const Text(
+                'Zhrnutie',
+                style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary),
+              ),
+              const SizedBox(height: 24),
+              _summaryRow('Celkom kariet', stats.cardsStudied,
+                  AppTheme.textPrimary),
+              const SizedBox(height: 8),
+              _summaryRow(
+                  'Nových slov', stats.newWordsStudied, AppTheme.newCards),
+              const SizedBox(height: 8),
+              _summaryRow(
+                  'Zopakovaných', stats.reviewedCount, AppTheme.reviewDue),
+              const SizedBox(height: 8),
+              _summaryRow('Naučených (Ľahké)', stats.learnedCount,
+                  AppTheme.learned),
+              const SizedBox(height: 32),
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.of(context).pop(); // close dialog
+                    Navigator.of(context).pop(); // go back to home
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primary,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
+                    elevation: 0,
+                  ),
+                  child: const Text('Dokončiť',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _summaryRow(String label, int count, Color color) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(label,
+            style:
+                const TextStyle(fontSize: 16, color: AppTheme.textSecondary)),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12)),
+          child: Text(
+            '$count',
+            style: TextStyle(
+                fontSize: 16, fontWeight: FontWeight.bold, color: color),
+          ),
+        ),
+      ],
+    );
+  }
+}

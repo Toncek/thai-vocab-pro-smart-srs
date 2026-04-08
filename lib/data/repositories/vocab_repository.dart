@@ -5,9 +5,14 @@ import 'dart:math';
 import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
 import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
+
+Future<Map<String, dynamic>> isolateJsonDecode(String json) {
+  return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);
+}
 
 /// Injects [AppDatabase] for data access.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
@@ -36,7 +41,7 @@ class VocabRepository {
     if (existing.isNotEmpty) return;
 
     final raw = await rootBundle.loadString(jsonPath);
-    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final data = await isolateJsonDecode(raw);
     final chaptersJson = data['chapters'] as List<dynamic>? ?? [];
 
     await _db.transaction(() async {
@@ -49,18 +54,23 @@ class VocabRepository {
             );
 
         final wordsJson = m['words'] as List<dynamic>? ?? [];
+        final wordCompanions = <WordsCompanion>[];
         for (final rawWord in wordsJson) {
           final w = rawWord as Map<String, dynamic>;
-          await _db.into(_db.words).insert(
-                WordsCompanion.insert(
-                  chapterId: chapterId,
-                  cz: w['cz'] as String? ?? '',
-                  sk: w['sk'] as String? ?? '',
-                  th: w['th'] as String? ?? '',
-                  czph: w['czph'] as String? ?? '',
-                  skph: w['skph'] as String? ?? '',
-                ),
-              );
+          wordCompanions.add(WordsCompanion.insert(
+            chapterId: chapterId,
+            cz: w['cz'] as String? ?? '',
+            sk: w['sk'] as String? ?? '',
+            th: w['th'] as String? ?? '',
+            czph: w['czph'] as String? ?? '',
+            skph: w['skph'] as String? ?? '',
+          ));
+        }
+        
+        if (wordCompanions.isNotEmpty) {
+          await _db.batch((batch) {
+            batch.insertAll(_db.words, wordCompanions);
+          });
         }
       }
     });
@@ -121,7 +131,7 @@ class VocabRepository {
     final existing = {for (final p in progress) p.wordId: p};
     final missing = wordIds.where((id) => !existing.containsKey(id)).toList();
     for (final id in missing) {
-      final defaultProgress = CardProgressData(
+      existing[id] = CardProgressData(
         wordId: id,
         easeFactor: 2.5,
         interval: 1,
@@ -131,8 +141,6 @@ class VocabRepository {
         lastRating: null,
         isSynced: false,
       );
-      await updateCardProgress(defaultProgress);
-      existing[id] = defaultProgress;
     }
     return existing;
   }
@@ -274,5 +282,46 @@ class VocabRepository {
             isSynced: const Value(false),
           ),
         );
+  }
+
+  /// Gets all words across multiple chapters.
+  Future<List<Word>> getWordsForChapters(List<int> chapterIds) async {
+    if (chapterIds.isEmpty) return [];
+    return await (_db.select(_db.words)
+          ..where((w) => w.chapterId.isIn(chapterIds))
+          ..orderBy([(w) => OrderingTerm.asc(w.id)]))
+        .get();
+  }
+
+  /// Gets due review words from specific chapters (repetitions > 0, nextReviewDate <= now, not hidden).
+  Future<List<Word>> getDueWordsForChapters(List<int> chapterIds) async {
+    if (chapterIds.isEmpty) return [];
+    final now = DateTime.now();
+    final words = await getWordsForChapters(chapterIds);
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    return words.where((w) {
+      final p = progress[w.id];
+      return p != null && !p.isHidden && p.repetitions > 0 && !p.nextReviewDate.isAfter(now);
+    }).toList();
+  }
+
+  /// Gets new words from specific chapters (repetitions == 0, not hidden).
+  Future<List<Word>> getNewWordsForChapters(List<int> chapterIds, {int limit = 5}) async {
+    if (chapterIds.isEmpty) return [];
+    final words = await getWordsForChapters(chapterIds);
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    final newWords = words.where((w) {
+      final p = progress[w.id];
+      return p?.isHidden != true && (p == null || p.repetitions == 0);
+    }).toList();
+
+    newWords.shuffle(Random());
+    return newWords.take(limit).toList();
   }
 }

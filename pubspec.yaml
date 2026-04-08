@@ -16,6 +16,7 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.0                    
   google_fonts: ^6.2.1           
+  shared_preferences: ^2.3.0
 
 dev_dependencies:
   flutter_test:
@@ -29,3 +30,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/slovnik_kapitoly.json
+    - assets/slovnik_kapitoly_small.json

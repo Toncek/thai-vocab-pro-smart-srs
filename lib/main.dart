@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/home_screen.dart';
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,10 +18,7 @@ class ThaiVocabApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Thai Vocab Pro',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00897B)),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.lightTheme,
       home: const _AppInitializer(),
     );
   }
@@ -35,6 +33,7 @@ class _AppInitializer extends ConsumerStatefulWidget {
 
 class _AppInitializerState extends ConsumerState<_AppInitializer> {
   bool isLoading = true;
+  String? errorMessage;
 
   @override
   void initState() {
@@ -43,11 +42,23 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
   }
 
   Future<void> _initialize() async {
-    final repo = ref.read(vocabRepositoryProvider);
-    await repo.initializeFromAsset('assets/slovnik_kapitoly.json');
-    setState(() {
-      isLoading = false;
-    });
+    try {
+      final repo = ref.read(vocabRepositoryProvider);
+      await repo.initializeFromAsset('assets/slovnik_kapitoly.json');
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    } catch (e, st) {
+      debugPrint('Initialization error: $e\n$st');
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+          errorMessage = e.toString();
+        });
+      }
+    }
   }
 
   @override
@@ -66,6 +77,23 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
         ),
       );
     }
+    
+    if (errorMessage != null) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Text(
+              'Chyba pri načítaní:\n$errorMessage',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.red),
+            ),
+          ),
+        ),
+      );
+    }
+
     return const HomeScreen();
   }
 }
+
