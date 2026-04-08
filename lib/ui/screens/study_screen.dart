@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
+import 'package:thai_vocab_pro/services/srs_service.dart';
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 class StudyScreen extends ConsumerStatefulWidget {
@@ -223,7 +224,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       isSynced: false,
     );
 
-    final updatedProgress = SrsService.processRating(currentProgress, rating);
+    final srsService = ref.read(srsServiceProvider);
+    final updatedProgress = srsService.review(currentProgress, rating);
     _pendingProgress[word.id] = updatedProgress;
     _pendingDeleted.remove(word.id);
 
@@ -564,53 +566,6 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
           ],
         ),
       ),
-    );
-  }
-}
-
-class SrsService {
-  static CardProgressData processRating(CardProgressData progress, int rating) {
-    // Simplified SM-2 algorithm
-    var easeFactor = progress.easeFactor;
-    var interval = progress.interval;
-    var repetitions = progress.repetitions;
-
-    if (rating >= 3) {
-      // Correct response
-      if (repetitions == 0) {
-        interval = 0; // Keep it in 'Na opakovanie' for today
-      } else if (repetitions == 1) {
-        interval = 1; // Move to tomorrow
-      } else if (repetitions == 2) {
-        interval = 6;
-      } else {
-        interval = (interval * easeFactor).round();
-      }
-      repetitions++;
-    } else {
-      // Incorrect response
-      repetitions = 0;
-      interval = 0; // Keep in 'Na opakovanie' for today
-    }
-
-    // Adjust ease factor
-    easeFactor = easeFactor + (0.1 - (5 - rating) * (0.08 + (5 - rating) * 0.02));
-    easeFactor = easeFactor.clamp(1.3, 2.5);
-
-    // If interval is 0, make it due immediately (or slightly in the past to ensure it's picked up)
-    final nextReviewDate = interval == 0 
-        ? DateTime.now().subtract(const Duration(minutes: 1)) 
-        : DateTime.now().add(Duration(days: interval));
-
-    return CardProgressData(
-      wordId: progress.wordId,
-      easeFactor: easeFactor,
-      interval: interval,
-      repetitions: repetitions,
-      nextReviewDate: nextReviewDate,
-      isHidden: progress.isHidden,
-      lastRating: rating,
-      isSynced: false,
     );
   }
 }
