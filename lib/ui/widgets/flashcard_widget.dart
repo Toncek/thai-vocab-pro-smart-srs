@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
-
-const Color _kTealPrimary = Color(0xFF00897B);
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
 class FlashcardWidget extends StatefulWidget {
@@ -25,7 +24,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget> {
     return Material(
       elevation: 4,
       borderRadius: BorderRadius.circular(16),
-      color: Colors.white,
+      color: context.themeSurface,
       child: InkWell(
         onTap: () {
           setState(() => _isFlipped = !_isFlipped);
@@ -43,10 +42,10 @@ class _FlashcardWidgetState extends State<FlashcardWidget> {
                       czph: w.czph,
                       th: w.th,
                       skph: w.skph,
-                      czphColor: _kTealPrimary,
+                      czphColor: context.themePrimary,
                       thaiTextStyle: GoogleFonts.sarabun(
                         fontSize: 24,
-                        color: Colors.grey.shade600,
+                        color: context.themeTextSecondary,
                         height: 1.8,
                       ),
                     )
@@ -75,10 +74,10 @@ class _FrontFace extends StatelessWidget {
         Text(
           cz,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF424242),
+            color: context.themeTextPrimary,
             height: 1.2,
           ),
         ),
@@ -90,7 +89,7 @@ class _FrontFace extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontStyle: FontStyle.italic,
-              color: Colors.grey.shade600,
+              color: context.themeTextSecondary,
               height: 1.25,
             ),
           ),
@@ -155,7 +154,7 @@ class _BackFace extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontStyle: FontStyle.italic,
-                color: Colors.grey.shade400,
+                color: context.themeTextSecondary,
                 height: 1.2,
               ),
             ),

@@ -67,18 +67,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           _showSaveExitDialog(context);
         },
         child: Scaffold(
-          backgroundColor: AppTheme.background,
+          backgroundColor: context.themeBackground,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
             leading: BackButton(
               onPressed: () => _showSaveExitDialog(context),
-              color: AppTheme.textPrimary,
+              color: context.themeTextPrimary,
             ),
             title: Text(
               widget.chapterName,
-              style: const TextStyle(
-                color: AppTheme.textPrimary,
+              style: TextStyle(
+                color: context.themeTextPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
               ),
@@ -86,7 +86,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
             centerTitle: true,
             actions: [
               PopupMenuButton<String>(
-                icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
+                icon: Icon(Icons.more_vert, color: context.themeTextPrimary),
                 onSelected: (value) {
                   if (value == 'hide') {
                     _hideCurrentCard();
@@ -208,17 +208,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               child: LinearProgressIndicator(
                 value: progress,
                 minHeight: 8,
-                backgroundColor: AppTheme.textSecondary.withValues(alpha: 0.2),
+                backgroundColor: context.themeTextSecondary.withValues(alpha: 0.2),
                 valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                    AlwaysStoppedAnimation<Color>(context.themePrimary),
               ),
             ),
           ),
           const SizedBox(width: 16),
           Text(
             '${currentIndex + 1} / ${widget.words.length}',
-            style: const TextStyle(
-              color: AppTheme.textSecondary,
+            style: TextStyle(
+              color: context.themeTextSecondary,
               fontWeight: FontWeight.w600,
               fontSize: 14,
             ),
@@ -244,7 +244,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildRatingButton('OK', 3, AppTheme.primary),
+              _buildRatingButton('OK', 3, context.themePrimary),
               const SizedBox(width: 12),
               _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
             ],
@@ -408,26 +408,26 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  color: context.themePrimary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_outline,
-                    color: AppTheme.primary, size: 48),
+                child: Icon(Icons.check_circle_outline,
+                    color: context.themePrimary, size: 48),
               ),
               const SizedBox(height: 24),
-              const Text(
+              Text(
                 'Zhrnutie',
                 style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: AppTheme.textPrimary),
+                    color: context.themeTextPrimary),
               ),
               const SizedBox(height: 24),
-              _summaryRow('Celkom kariet', currentIndex, AppTheme.textPrimary),
+              _summaryRow('Celkom kariet', currentIndex, context.themeTextPrimary),
               const SizedBox(height: 8),
-              _summaryRow('Opakovaných', _reviewCount, AppTheme.reviewDue),
+              _summaryRow('Opakovaných', _reviewCount, context.statusColors.reviewDue),
               const SizedBox(height: 8),
-              _summaryRow('Naučených (Ľahké)', _learnedCount, AppTheme.learned),
+              _summaryRow('Naučených (Ľahké)', _learnedCount, context.statusColors.learned),
               const SizedBox(height: 16),
               if (streak > 0)
                 Container(
@@ -464,7 +464,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     Navigator.of(context).pop(true); // Go back
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: context.themePrimary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16)),
@@ -488,7 +488,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       children: [
         Text(label,
             style:
-                const TextStyle(fontSize: 16, color: AppTheme.textSecondary)),
+                TextStyle(fontSize: 16, color: context.themeTextSecondary)),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
@@ -524,7 +524,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 ElevatedButton(
                   onPressed: () => Navigator.of(context).pop('save'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: context.themePrimary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
@@ -641,7 +641,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
                 borderRadius: BorderRadius.circular(32),
                 boxShadow: [
                   BoxShadow(
-                    color: AppTheme.textPrimary.withValues(alpha: 0.05),
+                    color: context.themeTextPrimary.withValues(alpha: 0.05),
                     blurRadius: 30,
                     offset: const Offset(0, 15),
                   ),
@@ -670,10 +670,10 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
           children: [
             Text(
               widget.word.cz,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
-                color: AppTheme.textPrimary,
+                color: context.themeTextPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -681,10 +681,10 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
               const SizedBox(height: 16),
               Text(
                 widget.word.sk,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontStyle: FontStyle.italic,
-                  color: AppTheme.textSecondary,
+                  color: context.themeTextSecondary,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -693,18 +693,18 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: AppTheme.background,
+                color: context.themeBackground,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.touch_app,
-                      size: 16, color: AppTheme.textSecondary),
+                      size: 16, color: context.themeTextSecondary),
                   SizedBox(width: 8),
                   Text('Ťukni pre otočenie',
                       style: TextStyle(
-                          color: AppTheme.textSecondary, fontSize: 13)),
+                          color: context.themeTextSecondary, fontSize: 13)),
                 ],
               ),
             ),
@@ -723,11 +723,11 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
           children: [
             Text(
               widget.word.czph,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 48,
                 height: 1.2,
                 fontWeight: FontWeight.bold,
-                color: AppTheme.primary,
+                color: context.themePrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -736,7 +736,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
               widget.word.th,
               style: GoogleFonts.sarabun(
                 fontSize: 28,
-                color: AppTheme.textSecondary,
+                color: context.themeTextSecondary,
                 height: 1.8,
               ),
               textAlign: TextAlign.center,

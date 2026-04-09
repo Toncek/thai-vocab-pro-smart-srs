@@ -21,7 +21,7 @@ class HomeScreen extends ConsumerWidget {
     final streakAsync = ref.watch(streakProvider);
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.themeBackground,
       body: SafeArea(
         bottom: false,
         child: chaptersAsync.when(
@@ -57,7 +57,7 @@ class HomeScreen extends ConsumerWidget {
                                         .textTheme
                                         .displayLarge
                                         ?.copyWith(
-                                          color: AppTheme.textPrimary,
+                                          color: context.themeTextPrimary,
                                         ),
                                   ),
                                 ),
@@ -70,7 +70,7 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.info_outline),
-                                  color: AppTheme.textSecondary,
+                                  color: context.themeTextSecondary,
                                   onPressed: () {
                                     Navigator.push(
                                       context,
@@ -90,7 +90,7 @@ class HomeScreen extends ConsumerWidget {
                                   .textTheme
                                   .bodyLarge
                                   ?.copyWith(
-                                    color: AppTheme.textSecondary,
+                                    color: context.themeTextSecondary,
                                   ),
                             ),
                             const SizedBox(height: 24),
@@ -107,7 +107,7 @@ class HomeScreen extends ConsumerWidget {
                                   _QuickActionChip(
                                     title: 'Nové',
                                     count: totalNew,
-                                    color: AppTheme.newCards,
+                                    color: context.statusColors.newCards,
                                     icon: Icons.auto_awesome,
                                     onTap: () => _openNewWords(context, ref),
                                   ),
@@ -115,7 +115,7 @@ class HomeScreen extends ConsumerWidget {
                                   _QuickActionChip(
                                     title: 'Opakovanie',
                                     count: totalDue,
-                                    color: AppTheme.reviewDue,
+                                    color: context.statusColors.reviewDue,
                                     icon: Icons.repeat_rounded,
                                     onTap: () => _openDueWords(context, ref),
                                   ),
@@ -123,7 +123,7 @@ class HomeScreen extends ConsumerWidget {
                                   title: 'Precvičiť',
                                   count: 0,
                                   countText: '∞',
-                                  color: AppTheme.learned,
+                                  color: context.statusColors.learned,
                                   icon: Icons.school_rounded,
                                   onTap: () => _openPracticeWords(context, ref),
                                 ),
@@ -162,8 +162,8 @@ class HomeScreen extends ConsumerWidget {
                                     selectedIds.length == chapters.length
                                         ? 'Zrušiť všetko'
                                         : 'Vybrať všetko',
-                                    style: const TextStyle(
-                                      color: AppTheme.primary,
+                                    style: TextStyle(
+                                      color: context.themePrimary,
                                       fontWeight: FontWeight.w600,
                                       fontSize: 14,
                                     ),
@@ -182,17 +182,17 @@ class HomeScreen extends ConsumerWidget {
                                     _MiniStat(
                                         label: 'Nové',
                                         count: stats.newWords,
-                                        color: AppTheme.newCards),
+                                        color: context.statusColors.newCards),
                                     const SizedBox(width: 16),
                                     _MiniStat(
                                         label: 'Dnes',
                                         count: stats.due,
-                                        color: AppTheme.reviewDue),
+                                        color: context.statusColors.reviewDue),
                                     const SizedBox(width: 16),
                                     _MiniStat(
                                         label: 'Naučené',
                                         count: stats.learned,
-                                        color: AppTheme.learned),
+                                        color: context.statusColors.learned),
                                   ],
                                 ),
                               ),
@@ -390,7 +390,7 @@ class _StreakBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isActive = streak > 0;
-    final color = isActive ? const Color(0xFFF97316) : AppTheme.textSecondary;
+    final color = isActive ? const Color(0xFFF97316) : context.themeTextSecondary;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -471,7 +471,7 @@ class _QuickActionChip extends StatelessWidget {
                     Text(
                       title,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTheme.textPrimary,
+                            color: context.themeTextPrimary,
                             fontWeight: FontWeight.w600,
                           ),
                     ),
@@ -548,13 +548,13 @@ class _SelectableChapterTile extends StatelessWidget {
     return Card(
       elevation: 0,
       color: isSelected
-          ? AppTheme.primary.withValues(alpha: 0.05)
-          : AppTheme.surface,
+          ? context.themePrimary.withValues(alpha: 0.05)
+          : context.themeSurface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: isSelected
             ? BorderSide(
-                color: AppTheme.primary.withValues(alpha: 0.3), width: 1.5)
+                color: context.themePrimary.withValues(alpha: 0.3), width: 1.5)
             : BorderSide.none,
       ),
       child: InkWell(
@@ -571,7 +571,7 @@ class _SelectableChapterTile extends StatelessWidget {
                 child: Checkbox(
                   value: isSelected,
                   onChanged: (_) => onCheckboxChanged(),
-                  activeColor: AppTheme.primary,
+                  activeColor: context.themePrimary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6),
                   ),
@@ -583,12 +583,12 @@ class _SelectableChapterTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  color: context.themePrimary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.folder_outlined,
-                  color: AppTheme.primary,
+                  color: context.themePrimary,
                   size: 20,
                 ),
               ),
@@ -611,13 +611,13 @@ class _SelectableChapterTile extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.1),
+                    color: context.themePrimary.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     '$wordCount',
-                    style: const TextStyle(
-                      color: AppTheme.primary,
+                    style: TextStyle(
+                      color: context.themePrimary,
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                     ),
@@ -628,18 +628,18 @@ class _SelectableChapterTile extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppTheme.learned.withValues(alpha: 0.1),
+                    color: context.statusColors.learned.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.check, size: 14, color: AppTheme.learned),
+                      Icon(Icons.check, size: 14, color: context.statusColors.learned),
                       SizedBox(width: 2),
                       Text(
                         '0',
                         style: TextStyle(
-                          color: AppTheme.learned,
+                          color: context.statusColors.learned,
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
                         ),
@@ -672,7 +672,7 @@ class _StickyBottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppTheme.surface,
+        color: context.themeSurface,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.08),
@@ -691,7 +691,7 @@ class _StickyBottomBar extends StatelessWidget {
               ElevatedButton(
                 onPressed: onTap,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primary,
+                  backgroundColor: context.themePrimary,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(56),
                   shape: RoundedRectangleBorder(
@@ -711,9 +711,9 @@ class _StickyBottomBar extends StatelessWidget {
               OutlinedButton(
                 onPressed: onPracticeTap,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppTheme.primary,
+                  foregroundColor: context.themePrimary,
                   minimumSize: const Size.fromHeight(56),
-                  side: const BorderSide(color: AppTheme.primary, width: 1.5),
+                  side: BorderSide(color: context.themePrimary, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
