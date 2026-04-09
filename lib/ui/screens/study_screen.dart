@@ -6,6 +6,7 @@ import 'package:thai_vocab_pro/data/database/app_database.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/services/srs_service.dart';
 import 'package:thai_vocab_pro/services/streak_service.dart';
+import 'package:thai_vocab_pro/services/tts_service.dart';
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 import 'summary_screen.dart';
@@ -473,7 +474,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 }
 
-class FlashcardWidget extends StatefulWidget {
+class FlashcardWidget extends ConsumerStatefulWidget {
   const FlashcardWidget({
     required this.word,
     required this.isFlipped,
@@ -486,10 +487,10 @@ class FlashcardWidget extends StatefulWidget {
   final VoidCallback onTap;
 
   @override
-  State<FlashcardWidget> createState() => _FlashcardWidgetState();
+  ConsumerState<FlashcardWidget> createState() => _FlashcardWidgetState();
 }
 
-class _FlashcardWidgetState extends State<FlashcardWidget>
+class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
@@ -621,35 +622,51 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
   }
 
   Widget _buildBack() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              widget.word.czph,
-              style: TextStyle(
-                fontSize: 48,
-                height: 1.2,
-                fontWeight: FontWeight.bold,
-                color: context.themePrimary,
-              ),
-              textAlign: TextAlign.center,
+    return Stack(
+      children: [
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.all(32.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  widget.word.czph,
+                  style: TextStyle(
+                    fontSize: 48,
+                    height: 1.2,
+                    fontWeight: FontWeight.bold,
+                    color: context.themePrimary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  widget.word.th,
+                  style: GoogleFonts.sarabun(
+                    fontSize: 28,
+                    color: context.themeTextSecondary,
+                    height: 1.8,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
             ),
-            const SizedBox(height: 24),
-            Text(
-              widget.word.th,
-              style: GoogleFonts.sarabun(
-                fontSize: 28,
-                color: context.themeTextSecondary,
-                height: 1.8,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+          ),
         ),
-      ),
+        Positioned(
+          top: 16,
+          right: 16,
+          child: IconButton(
+            icon: const Icon(Icons.volume_up),
+            iconSize: 32,
+            color: context.themeTextSecondary,
+            onPressed: () {
+              ref.read(ttsServiceProvider).speak(widget.word.th);
+            },
+          ),
+        ),
+      ],
     );
   }
 }
