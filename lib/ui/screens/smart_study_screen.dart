@@ -4,7 +4,8 @@ import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/services/smart_queue_service.dart';
 import 'package:thai_vocab_pro/services/srs_service.dart';
 import 'package:thai_vocab_pro/services/streak_service.dart';
-import 'package:thai_vocab_pro/ui/screens/study_screen.dart' show FlashcardWidget;
+import 'package:thai_vocab_pro/ui/screens/study_screen.dart'
+    show FlashcardWidget;
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 /// An infinite, mixed-chapter study session powered by [SmartQueueService].
@@ -120,120 +121,126 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       );
     }
 
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      appBar: _buildAppBar(),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          _showExitDialog();
+        },
+        child: Scaffold(
+          backgroundColor: AppTheme.background,
+          appBar: _buildAppBar(),
+          body: SafeArea(
+            child: Stack(
               children: [
-                _buildProgressBar(),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 32),
-                    child: Center(
-                      child: Stack(
-                        children: [
-                          FlashcardWidget(
-                            key: ValueKey(
-                                '${currentItem.word.id}_${currentItem.timesSeenInSession}'),
-                            word: currentItem.word,
-                            isFlipped: _isFlipped,
-                            onTap: () =>
-                                setState(() => _isFlipped = !_isFlipped),
-                          ),
-                          // "New" badge for brand new words
-                          if (currentItem.type == QueueItemType.newCard &&
-                              currentItem.timesSeenInSession == 0)
-                            Positioned(
-                              top: 16,
-                              left: 16,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: AppTheme.newCards,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.auto_awesome,
-                                        size: 14, color: Colors.white),
-                                    SizedBox(width: 4),
-                                    Text('Nové',
-                                        style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w700)),
-                                  ],
-                                ),
+                Column(
+                  children: [
+                    _buildProgressBar(),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 32),
+                        child: Center(
+                          child: Stack(
+                            children: [
+                              FlashcardWidget(
+                                key: ValueKey(
+                                    '${currentItem.word.id}_${currentItem.timesSeenInSession}'),
+                                word: currentItem.word,
+                                isFlipped: _isFlipped,
+                                onTap: () =>
+                                    setState(() => _isFlipped = !_isFlipped),
                               ),
-                            ),
-                        ],
+                              // "New" badge for brand new words
+                              if (currentItem.type == QueueItemType.newCard &&
+                                  currentItem.timesSeenInSession == 0)
+                                Positioned(
+                                  top: 16,
+                                  left: 16,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      color: AppTheme.newCards,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.auto_awesome,
+                                            size: 14, color: Colors.white),
+                                        SizedBox(width: 4),
+                                        Text('Nové',
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w700)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _isFlipped
+                          ? _buildRatingButtons()
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
                 ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeOutCubic,
-                  child: _isFlipped
-                      ? _buildRatingButtons()
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-            // Animated banner
-            if (_showBanner)
-              Positioned(
-                top: 60,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.elasticOut,
-                    builder: (context, value, child) {
-                      return Transform.scale(
-                        scale: value,
-                        child: child,
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF97316),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFFF97316)
-                                .withValues(alpha: 0.3),
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
+                // Animated banner
+                if (_showBanner)
+                  Positioned(
+                    top: 60,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.0, end: 1.0),
+                        duration: const Duration(milliseconds: 400),
+                        curve: Curves.elasticOut,
+                        builder: (context, value, child) {
+                          return Transform.scale(
+                            scale: value,
+                            child: child,
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF97316),
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFF97316)
+                                    .withValues(alpha: 0.3),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: const Text(
-                        '10 kariet za vami.',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          child: const Text(
+                            '10 kariet za vami.',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
+              ],
+            ),
+          ),
+        ));
   }
 
   AppBar _buildAppBar() {
@@ -314,10 +321,13 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: const Text('Ukončiť učenie?'),
-          content: const Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
-          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          content: const Text(
+              'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          actionsPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           actions: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -329,7 +339,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     backgroundColor: AppTheme.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Uložiť a ukončiť'),
                 ),
@@ -361,7 +372,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         await _queueService!.discardSession();
       }
       if (mounted) {
-        Navigator.of(context).pop();
+        Navigator.of(context).pop(true);
       }
     }
   }
@@ -380,8 +391,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     ? 0
                     : (stats.cardsStudied % 20) / 20, // cycles every 20 cards
                 minHeight: 8,
-                backgroundColor:
-                    AppTheme.textSecondary.withValues(alpha: 0.2),
+                backgroundColor: AppTheme.textSecondary.withValues(alpha: 0.2),
                 valueColor:
                     const AlwaysStoppedAnimation<Color>(AppTheme.primary),
               ),
@@ -518,8 +528,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     color: AppTheme.textPrimary),
               ),
               const SizedBox(height: 24),
-              _summaryRow('Celkom kariet', stats.cardsStudied,
-                  AppTheme.textPrimary),
+              _summaryRow(
+                  'Celkom kariet', stats.cardsStudied, AppTheme.textPrimary),
               const SizedBox(height: 8),
               _summaryRow(
                   'Nových slov', stats.newWordsStudied, AppTheme.newCards),
@@ -527,12 +537,13 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
               _summaryRow(
                   'Zopakovaných', stats.reviewedCount, AppTheme.reviewDue),
               const SizedBox(height: 8),
-              _summaryRow('Naučených (Ľahké)', stats.learnedCount,
-                  AppTheme.learned),
+              _summaryRow(
+                  'Naučených (Ľahké)', stats.learnedCount, AppTheme.learned),
               const SizedBox(height: 16),
               if (streak > 0)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF97316).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(16),
@@ -540,7 +551,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
+                      const Icon(Icons.local_fire_department,
+                          color: Color(0xFFF97316), size: 20),
                       const SizedBox(width: 8),
                       Text(
                         'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
@@ -560,7 +572,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop(); // close dialog
-                    Navigator.of(context).pop(); // go back to home
+                    Navigator.of(context).pop(true); // go back to home
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primary,
