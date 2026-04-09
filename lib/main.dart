@@ -19,6 +19,8 @@ class ThaiVocabApp extends StatelessWidget {
     return MaterialApp(
       title: 'Thai Vocab Pro',
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       home: const _AppInitializer(),
     );
   }

@@ -69,16 +69,16 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        backgroundColor: AppTheme.background,
+      return Scaffold(
+        backgroundColor: context.themeBackground,
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              CircularProgressIndicator(color: AppTheme.primary),
+              CircularProgressIndicator(color: context.themePrimary),
               SizedBox(height: 16),
               Text('Pripravujem karty…',
-                  style: TextStyle(color: AppTheme.textSecondary)),
+                  style: TextStyle(color: context.themeTextSecondary)),
             ],
           ),
         ),
@@ -87,12 +87,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
     if (_errorMessage != null) {
       return Scaffold(
-        backgroundColor: AppTheme.background,
+        backgroundColor: context.themeBackground,
         body: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: EdgeInsets.all(24),
             child: Text('Chyba: $_errorMessage',
-                style: const TextStyle(color: Colors.red)),
+                style: TextStyle(color: Colors.red)),
           ),
         ),
       );
@@ -104,15 +104,15 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     if (currentItem == null) {
       // No cards available at all
       return Scaffold(
-        backgroundColor: AppTheme.background,
+        backgroundColor: context.themeBackground,
         appBar: _buildAppBar(),
-        body: const Center(
+        body: Center(
           child: Padding(
             padding: EdgeInsets.all(24),
             child: Text(
               'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, color: AppTheme.textSecondary),
+              style: TextStyle(fontSize: 18, color: context.themeTextSecondary),
             ),
           ),
         ),
@@ -120,7 +120,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     }
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.themeBackground,
       appBar: _buildAppBar(),
       body: SafeArea(
         child: Stack(
@@ -130,7 +130,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                 _buildProgressBar(),
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                         horizontal: 24, vertical: 32),
                     child: Center(
                       child: Stack(
@@ -150,13 +150,13 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                               top: 16,
                               left: 16,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(
+                                padding: EdgeInsets.symmetric(
                                     horizontal: 12, vertical: 6),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.newCards,
+                                  color: context.statusColors.newCards,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Icon(Icons.auto_awesome,
@@ -203,7 +203,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                       );
                     },
                     child: Container(
-                      padding: const EdgeInsets.symmetric(
+                      padding: EdgeInsets.symmetric(
                           horizontal: 20, vertical: 12),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF97316),
@@ -213,11 +213,11 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                             color: const Color(0xFFF97316)
                                 .withValues(alpha: 0.3),
                             blurRadius: 16,
-                            offset: const Offset(0, 4),
+                            offset: Offset(0, 4),
                           ),
                         ],
                       ),
-                      child: const Text(
+                      child: Text(
                         '10 kariet za vami.',
                         style: TextStyle(
                           color: Colors.white,
@@ -241,22 +241,22 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       elevation: 0,
       leading: BackButton(
         onPressed: () => _showExitDialog(),
-        color: AppTheme.textPrimary,
+        color: context.themeTextPrimary,
       ),
       title: Column(
         children: [
-          const Text(
+          Text(
             'Miešané učenie',
             style: TextStyle(
-              color: AppTheme.textPrimary,
+              color: context.themeTextPrimary,
               fontSize: 18,
               fontWeight: FontWeight.w600,
             ),
           ),
           Text(
             '${widget.selectedChapterIds.length} kategórií',
-            style: const TextStyle(
-              color: AppTheme.textSecondary,
+            style: TextStyle(
+              color: context.themeTextSecondary,
               fontSize: 13,
               fontWeight: FontWeight.w400,
             ),
@@ -267,14 +267,14 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       actions: [
         if (_queueService?.currentCard != null)
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
+            icon: Icon(Icons.more_vert, color: context.themeTextPrimary),
             onSelected: (value) {
               if (value == 'hide') {
                 _hideCurrentCard();
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'hide',
                 child: Row(
                   children: [
@@ -314,9 +314,9 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       builder: (context) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: const Text('Ukončiť učenie?'),
-          content: const Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
-          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          title: Text('Ukončiť učenie?'),
+          content: Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          actionsPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           actions: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -325,12 +325,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                 ElevatedButton(
                   onPressed: () => Navigator.of(context).pop('save'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: context.themePrimary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text('Uložiť a ukončiť'),
+                  child: Text('Uložiť a ukončiť'),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
@@ -338,12 +338,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.red,
                   ),
-                  child: const Text('Zahodiť progres a ukončiť'),
+                  child: Text('Zahodiť progres a ukončiť'),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop('cancel'),
-                  child: const Text('Zrušiť (Pokračovať)'),
+                  child: Text('Zrušiť (Pokračovať)'),
                 ),
               ],
             ),
@@ -368,7 +368,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   Widget _buildProgressBar() {
     final stats = _queueService!.stats;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       child: Row(
         children: [
           Expanded(
@@ -380,17 +380,17 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     : (stats.cardsStudied % 20) / 20, // cycles every 20 cards
                 minHeight: 8,
                 backgroundColor:
-                    AppTheme.textSecondary.withValues(alpha: 0.2),
+                    context.themeTextSecondary.withValues(alpha: 0.2),
                 valueColor:
-                    const AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                    AlwaysStoppedAnimation<Color>(context.themePrimary),
               ),
             ),
           ),
           const SizedBox(width: 16),
           Text(
             '${stats.cardsStudied} kariet',
-            style: const TextStyle(
-              color: AppTheme.textSecondary,
+            style: TextStyle(
+              color: context.themeTextSecondary,
               fontWeight: FontWeight.w600,
               fontSize: 14,
             ),
@@ -402,7 +402,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   Widget _buildRatingButtons() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, 32),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -416,7 +416,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildRatingButton('OK', 3, AppTheme.primary),
+              _buildRatingButton('OK', 3, context.themePrimary),
               const SizedBox(width: 12),
               _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
             ],
@@ -434,7 +434,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: EdgeInsets.symmetric(vertical: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
@@ -495,43 +495,43 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       builder: (context) => Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         child: Padding(
-          padding: const EdgeInsets.all(32),
+          padding: EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: 0.1),
+                  color: context.themePrimary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_outline,
-                    color: AppTheme.primary, size: 48),
+                child: Icon(Icons.check_circle_outline,
+                    color: context.themePrimary, size: 48),
               ),
               const SizedBox(height: 24),
-              const Text(
+              Text(
                 'Zhrnutie',
                 style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: AppTheme.textPrimary),
+                    color: context.themeTextPrimary),
               ),
               const SizedBox(height: 24),
               _summaryRow('Celkom kariet', stats.cardsStudied,
-                  AppTheme.textPrimary),
+                  context.themeTextPrimary),
               const SizedBox(height: 8),
               _summaryRow(
-                  'Nových slov', stats.newWordsStudied, AppTheme.newCards),
+                  'Nových slov', stats.newWordsStudied, context.statusColors.newCards),
               const SizedBox(height: 8),
               _summaryRow(
-                  'Zopakovaných', stats.reviewedCount, AppTheme.reviewDue),
+                  'Zopakovaných', stats.reviewedCount, context.statusColors.reviewDue),
               const SizedBox(height: 8),
               _summaryRow('Naučených (Ľahké)', stats.learnedCount,
-                  AppTheme.learned),
+                  context.statusColors.learned),
               const SizedBox(height: 16),
               if (streak > 0)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF97316).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(16),
@@ -539,11 +539,11 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
+                      Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
                       const SizedBox(width: 8),
                       Text(
                         'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Color(0xFFF97316),
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
@@ -562,13 +562,13 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     Navigator.of(context).pop(); // go back to home
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: context.themePrimary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
                   ),
-                  child: const Text('Dokončiť',
+                  child: Text('Dokončiť',
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
@@ -586,9 +586,9 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       children: [
         Text(label,
             style:
-                const TextStyle(fontSize: 16, color: AppTheme.textSecondary)),
+                TextStyle(fontSize: 16, color: context.themeTextSecondary)),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12)),
