@@ -267,8 +267,13 @@ class VocabRepository {
     if (ids.isEmpty) return;
 
     final progress = await getProgressForWords(ids);
-    for (final p in progress.values.where((p) => p.isHidden)) {
-      await updateCardProgress(p.copyWith(isHidden: false));
+    final toUpdate = progress.values
+        .where((p) => p.isHidden)
+        .map((p) => p.copyWith(isHidden: false))
+        .toList();
+
+    if (toUpdate.isNotEmpty) {
+      await updateMultipleCardProgress(toUpdate);
     }
   }
 
@@ -291,6 +296,29 @@ class VocabRepository {
             isSynced: const Value(false),
           ),
         );
+  }
+
+  /// Persists multiple SRS fields in a single batch.
+  Future<void> updateMultipleCardProgress(Iterable<CardProgressData> progressList) async {
+    if (progressList.isEmpty) return;
+    await _db.batch((batch) {
+      for (final progress in progressList) {
+        batch.insert(
+          _db.cardProgress,
+          CardProgressCompanion.insert(
+            wordId: Value(progress.wordId),
+            easeFactor: progress.easeFactor,
+            interval: progress.interval,
+            repetitions: progress.repetitions,
+            nextReviewDate: progress.nextReviewDate,
+            isHidden: Value(progress.isHidden),
+            lastRating: Value(progress.lastRating),
+            isSynced: const Value(false),
+          ),
+          mode: InsertMode.insertOrReplace,
+        );
+      }
+    });
   }
 
   /// Gets all words across multiple chapters.

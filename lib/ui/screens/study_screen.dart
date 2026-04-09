@@ -276,8 +276,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (_sessionCommitted) return;
     final repo = ref.read(vocabRepositoryProvider);
 
-    for (final progress in _pendingProgress.values) {
-      await repo.updateCardProgress(progress);
+    if (_pendingProgress.isNotEmpty) {
+      await repo.updateMultipleCardProgress(_pendingProgress.values);
     }
 
     if (_pendingDeleted.isNotEmpty) {
