@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:drift/drift.dart' show OrderingTerm, Value;
+import 'package:drift/drift.dart' show OrderingTerm, Value, InsertMode;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
@@ -214,6 +214,22 @@ class VocabRepository {
     return learnedWords.take(limit).toList();
   }
 
+  /// Gets all seen words across all chapters, excluding hidden cards.
+  Future<List<Word>> getAllSeenWords({int limit = 50}) async {
+    final words = await _db.select(_db.words).get();
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    final seenWords = words.where((w) {
+      final p = progress[w.id];
+      return p != null && !p.isHidden && p.lastRating != null;
+    }).toList();
+
+    seenWords.shuffle(Random());
+    return seenWords.take(limit).toList();
+  }
+
   /// Gets the ChapterStats summary for a chapter.
   Future<ChapterStats> getChapterStats(int chapterId) async {
     final now = DateTime.now();
@@ -397,5 +413,22 @@ class VocabRepository {
 
     newWords.shuffle(Random());
     return newWords.take(limit).toList();
+  }
+
+  /// Gets all seen words from specific chapters (lastRating != null, not hidden).
+  Future<List<Word>> getSeenWordsForChapters(List<int> chapterIds, {int limit = 50}) async {
+    if (chapterIds.isEmpty) return [];
+    final words = await getWordsForChapters(chapterIds);
+    if (words.isEmpty) return [];
+
+    final ids = words.map((w) => w.id).toList();
+    final progress = await getProgressForWords(ids);
+    final seenWords = words.where((w) {
+      final p = progress[w.id];
+      return p != null && !p.isHidden && p.lastRating != null;
+    }).toList();
+
+    seenWords.shuffle(Random());
+    return seenWords.take(limit).toList();
   }
 }
