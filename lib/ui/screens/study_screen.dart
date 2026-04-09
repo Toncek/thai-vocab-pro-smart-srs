@@ -378,11 +378,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final repo = ref.read(vocabRepositoryProvider);
 
     if (_pendingProgress.isNotEmpty) {
-<<<<<<< optimize-batch-updates-17152061489119858791
       await repo.updateCardProgressBatch(_pendingProgress.values.toList());
-=======
-      await repo.updateMultipleCardProgress(_pendingProgress.values);
->>>>>>> main
     }
 
     if (_pendingDeleted.isNotEmpty) {

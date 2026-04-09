@@ -289,7 +289,7 @@ class VocabRepository {
         .toList();
 
     if (toUpdate.isNotEmpty) {
-      await updateMultipleCardProgress(toUpdate);
+      await updateCardProgressBatch(toUpdate);
     }
   }
 
@@ -331,29 +331,6 @@ class VocabRepository {
             isSynced: const Value(false),
           ),
         );
-  }
-
-  /// Persists multiple SRS fields in a single batch.
-  Future<void> updateMultipleCardProgress(Iterable<CardProgressData> progressList) async {
-    if (progressList.isEmpty) return;
-    await _db.batch((batch) {
-      for (final progress in progressList) {
-        batch.insert(
-          _db.cardProgress,
-          CardProgressCompanion.insert(
-            wordId: Value(progress.wordId),
-            easeFactor: progress.easeFactor,
-            interval: progress.interval,
-            repetitions: progress.repetitions,
-            nextReviewDate: progress.nextReviewDate,
-            isHidden: Value(progress.isHidden),
-            lastRating: Value(progress.lastRating),
-            isSynced: const Value(false),
-          ),
-          mode: InsertMode.insertOrReplace,
-        );
-      }
-    });
   }
 
   /// Gets all words across multiple chapters.
