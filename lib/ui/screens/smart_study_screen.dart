@@ -7,6 +7,7 @@ import 'package:thai_vocab_pro/services/streak_service.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart'
     show FlashcardWidget;
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+import 'summary_screen.dart';
 
 /// An infinite, mixed-chapter study session powered by [SmartQueueService].
 ///
@@ -500,118 +501,16 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
     if (!mounted) return;
 
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: context.themePrimary.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(Icons.check_circle_outline,
-                    color: context.themePrimary, size: 48),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Zhrnutie',
-                style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: context.themeTextPrimary),
-              ),
-              const SizedBox(height: 24),
-              _summaryRow(
-                  'Celkom kariet', stats.cardsStudied, context.themeTextPrimary),
-              const SizedBox(height: 8),
-              _summaryRow(
-                  'Nových slov', stats.newWordsStudied, context.statusColors.newCards),
-              const SizedBox(height: 8),
-              _summaryRow(
-                  'Zopakovaných', stats.reviewedCount, context.statusColors.reviewDue),
-              const SizedBox(height: 8),
-              _summaryRow(
-                  'Naučených (Ľahké)', stats.learnedCount, context.statusColors.learned),
-              const SizedBox(height: 16),
-              if (streak > 0)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF97316).withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(Icons.local_fire_department,
-                          color: Color(0xFFF97316), size: 20),
-                      const SizedBox(width: 8),
-                      Text(
-                        'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
-                        style: const TextStyle(
-                          color: Color(0xFFF97316),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              const SizedBox(height: 32),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.of(context).pop(); // close dialog
-                    Navigator.of(context).pop(true); // go back to home
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: context.themePrimary,
-                    foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16)),
-                    elevation: 0,
-                  ),
-                  child: const Text('Dokončiť',
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                ),
-              ),
-            ],
-          ),
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (context) => SummaryScreen(
+          totalCards: stats.cardsStudied,
+          newWords: stats.newWordsStudied,
+          reviewedCards: stats.reviewedCount,
+          learnedCards: stats.learnedCount,
+          currentStreak: streak,
         ),
       ),
-    );
-  }
-
-  Widget _summaryRow(String label, int count, Color color) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label,
-            style:
-                TextStyle(fontSize: 16, color: context.themeTextSecondary)),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12)),
-          child: Text(
-            '$count',
-            style: TextStyle(
-                fontSize: 16, fontWeight: FontWeight.bold, color: color),
-          ),
-        ),
-      ],
     );
   }
 }
