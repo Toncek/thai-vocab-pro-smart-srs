@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/services/chapter_selection_service.dart';
+import 'package:thai_vocab_pro/ui/screens/about_screen.dart';
 import 'package:thai_vocab_pro/ui/screens/chapter_detail_screen.dart';
 import 'package:thai_vocab_pro/ui/screens/smart_study_screen.dart';
 import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
@@ -66,6 +67,19 @@ class HomeScreen extends ConsumerWidget {
                                       _StreakBadge(streak: streak),
                                   loading: () => const SizedBox.shrink(),
                                   error: (_, __) => const SizedBox.shrink(),
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.info_outline),
+                                  color: AppTheme.textSecondary,
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const AboutScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
