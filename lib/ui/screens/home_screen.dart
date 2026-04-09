@@ -25,8 +25,10 @@ class HomeScreen extends ConsumerWidget {
         bottom: false,
         child: chaptersAsync.when(
           data: (chapters) {
-            final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
-            final totalNew = chapters.fold<int>(0, (sum, c) => sum + c.newCount);
+            final totalDue =
+                chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+            final totalNew =
+                chapters.fold<int>(0, (sum, c) => sum + c.newCount);
 
             // Compute selected chapter word count for sticky button
             final selectedChapters =
@@ -60,7 +62,8 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                                 // Streak badge
                                 streakAsync.when(
-                                  data: (streak) => _StreakBadge(streak: streak),
+                                  data: (streak) =>
+                                      _StreakBadge(streak: streak),
                                   loading: () => const SizedBox.shrink(),
                                   error: (_, __) => const SizedBox.shrink(),
                                 ),
@@ -109,7 +112,8 @@ class HomeScreen extends ConsumerWidget {
                                       count: 20, // arbitrary review limit
                                       color: AppTheme.learned,
                                       icon: Icons.school_rounded,
-                                      onTap: () => _openLearnedWords(context, ref),
+                                      onTap: () =>
+                                          _openLearnedWords(context, ref),
                                     ),
                                   ),
                               ],
@@ -190,8 +194,7 @@ class HomeScreen extends ConsumerWidget {
                     ),
                     if (chapters.isEmpty)
                       const SliverToBoxAdapter(
-                        child:
-                            Center(child: Text('Zatiaľ žiadne kategórie.')),
+                        child: Center(child: Text('Zatiaľ žiadne kategórie.')),
                       )
                     else
                       SliverPadding(
@@ -215,8 +218,8 @@ class HomeScreen extends ConsumerWidget {
                                   isSelected: isSelected,
                                   onCheckboxChanged: () {
                                     ref
-                                        .read(selectedChapterIdsProvider
-                                            .notifier)
+                                        .read(
+                                            selectedChapterIdsProvider.notifier)
                                         .toggle(item.chapter.id);
                                   },
                                   onTap: () {
@@ -248,14 +251,17 @@ class HomeScreen extends ConsumerWidget {
                     child: _StickyBottomBar(
                       wordCount: selectedWordCount,
                       onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute<void>(
+                        final result = await Navigator.of(context).push<bool>(
+                          MaterialPageRoute<bool>(
                             builder: (_) => SmartStudyScreen(
                               selectedChapterIds: selectedIds,
                             ),
                           ),
                         );
-                        ref.invalidate(homeChaptersProvider);
+                        if (result == true) {
+                          ref.invalidate(homeChaptersProvider);
+                          ref.invalidate(selectedChaptersStatsProvider);
+                        }
                       },
                     ),
                   ),
@@ -294,13 +300,15 @@ class HomeScreen extends ConsumerWidget {
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: 'Nové slovíčka'),
+    final result = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => StudyScreen(words: words, chapterName: 'Nové slovíčka'),
       ),
     );
-    ref.invalidate(homeChaptersProvider);
+    if (result == true) {
+      ref.invalidate(homeChaptersProvider);
+      ref.invalidate(selectedChaptersStatsProvider);
+    }
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
@@ -308,27 +316,33 @@ class HomeScreen extends ConsumerWidget {
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: 'Na opakovanie'),
+    final result = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => StudyScreen(words: words, chapterName: 'Na opakovanie'),
       ),
     );
-    ref.invalidate(homeChaptersProvider);
+    if (result == true) {
+      ref.invalidate(homeChaptersProvider);
+      ref.invalidate(selectedChaptersStatsProvider);
+    }
   }
 
   Future<void> _openLearnedWords(BuildContext context, WidgetRef ref) async {
-    final words = await ref.read(vocabRepositoryProvider).getAllLearnedWords(limit: 20);
+    final words =
+        await ref.read(vocabRepositoryProvider).getAllLearnedWords(limit: 20);
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    final result = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
         builder: (_) =>
             StudyScreen(words: words, chapterName: 'Precvičiť naučené'),
       ),
     );
-    ref.invalidate(homeChaptersProvider);
+    if (result == true) {
+      ref.invalidate(homeChaptersProvider);
+      ref.invalidate(selectedChaptersStatsProvider);
+    }
   }
 }
 
@@ -353,8 +367,7 @@ class _StreakBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.local_fire_department,
-              size: 18, color: color),
+          Icon(Icons.local_fire_department, size: 18, color: color),
           const SizedBox(width: 4),
           Text(
             '$streak ${streak == 1 ? 'deň' : 'dní'}',
@@ -504,7 +517,8 @@ class _SelectableChapterTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: isSelected
-            ? BorderSide(color: AppTheme.primary.withValues(alpha: 0.3), width: 1.5)
+            ? BorderSide(
+                color: AppTheme.primary.withValues(alpha: 0.3), width: 1.5)
             : BorderSide.none,
       ),
       child: InkWell(
