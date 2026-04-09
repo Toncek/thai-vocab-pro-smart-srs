@@ -543,7 +543,7 @@ class _FlashcardWidgetState extends State<FlashcardWidget>
               height: double.infinity,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.themeSurface,
                 borderRadius: BorderRadius.circular(32),
                 boxShadow: [
                   BoxShadow(

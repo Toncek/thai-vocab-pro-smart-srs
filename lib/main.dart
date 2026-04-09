@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/home_screen.dart';
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+import 'package:thai_vocab_pro/ui/theme/theme_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,16 +12,18 @@ void main() async {
   runApp(const ProviderScope(child: ThaiVocabApp()));
 }
 
-class ThaiVocabApp extends StatelessWidget {
+class ThaiVocabApp extends ConsumerWidget {
   const ThaiVocabApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final themeMode = ref.watch(themeModeNotifierProvider);
+
     return MaterialApp(
       title: 'Thai Vocab Pro',
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
       home: const _AppInitializer(),
     );
   }
