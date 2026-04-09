@@ -55,7 +55,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
       if (mounted) {
         setState(() {
           isLoading = false;
-          errorMessage = e.toString();
+          errorMessage = 'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
         });
       }
     }
@@ -84,7 +84,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
           child: Padding(
             padding: const EdgeInsets.all(24.0),
             child: Text(
-              'Chyba pri načítaní:\n$errorMessage',
+              errorMessage!,
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.red),
             ),
