@@ -57,14 +57,14 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Meno autora / Tím',
+              'Anton Škápik',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     color: AppTheme.textPrimary,
                   ),
             ),
             const SizedBox(height: 8),
             Text(
-              'Krátke bio: Sme nadšenci do jazykov, ktorí chceli vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.',
+              'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: AppTheme.textSecondary,
                     height: 1.5,
@@ -77,7 +77,7 @@ class AboutScreen extends StatelessWidget {
                     color: AppTheme.textSecondary, size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  'kontakt@priklad.sk',
+                  'anton.skapik@gmail.com',
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppTheme.primary,
                         fontWeight: FontWeight.w600,
