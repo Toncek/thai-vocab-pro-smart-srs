@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
-
-const Color _kTealPrimary = Color(0xFF00897B);
+import 'package:thai_vocab_pro/services/tts_service.dart';
+import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
-class FlashcardWidget extends StatefulWidget {
+class FlashcardWidget extends ConsumerStatefulWidget {
   const FlashcardWidget({required this.word, this.onFlip, super.key});
 
   final Word word;
   final void Function(bool isFlipped)? onFlip;
 
   @override
-  State<FlashcardWidget> createState() => _FlashcardWidgetState();
+  ConsumerState<FlashcardWidget> createState() => _FlashcardWidgetState();
 }
 
-class _FlashcardWidgetState extends State<FlashcardWidget> {
+class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
   bool _isFlipped = false;
 
   Word get w => widget.word;
@@ -25,11 +26,14 @@ class _FlashcardWidgetState extends State<FlashcardWidget> {
     return Material(
       elevation: 4,
       borderRadius: BorderRadius.circular(16),
-      color: Colors.white,
+      color: context.themeSurface,
       child: InkWell(
         onTap: () {
           setState(() => _isFlipped = !_isFlipped);
           widget.onFlip?.call(_isFlipped);
+          if (_isFlipped) {
+            ref.read(ttsServiceProvider).speak(w.th);
+          }
         },
         borderRadius: BorderRadius.circular(16),
         child: ConstrainedBox(
@@ -43,12 +47,14 @@ class _FlashcardWidgetState extends State<FlashcardWidget> {
                       czph: w.czph,
                       th: w.th,
                       skph: w.skph,
-                      czphColor: _kTealPrimary,
+                      czphColor: context.themePrimary,
                       thaiTextStyle: GoogleFonts.sarabun(
                         fontSize: 24,
-                        color: Colors.grey.shade600,
+                        color: context.themeTextSecondary,
                         height: 1.8,
                       ),
+                      onPlayAudio: () =>
+                          ref.read(ttsServiceProvider).speak(w.th),
                     )
                   : Center(child: _FrontFace(cz: w.cz, sk: w.sk)),
             ),
@@ -75,10 +81,10 @@ class _FrontFace extends StatelessWidget {
         Text(
           cz,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF424242),
+            color: context.themeTextPrimary,
             height: 1.2,
           ),
         ),
@@ -90,7 +96,7 @@ class _FrontFace extends StatelessWidget {
             style: TextStyle(
               fontSize: 16,
               fontStyle: FontStyle.italic,
-              color: Colors.grey.shade600,
+              color: context.themeTextSecondary,
               height: 1.25,
             ),
           ),
@@ -107,6 +113,7 @@ class _BackFace extends StatelessWidget {
     required this.skph,
     required this.czphColor,
     required this.thaiTextStyle,
+    required this.onPlayAudio,
   });
 
   final String czph;
@@ -114,6 +121,7 @@ class _BackFace extends StatelessWidget {
   final String skph;
   final Color czphColor;
   final TextStyle thaiTextStyle;
+  final VoidCallback onPlayAudio;
 
   @override
   Widget build(BuildContext context) {
@@ -121,6 +129,15 @@ class _BackFace extends StatelessWidget {
     return Stack(
       alignment: Alignment.center,
       children: [
+        Positioned(
+          top: 0,
+          right: 0,
+          child: IconButton(
+            icon: const Icon(Icons.volume_up),
+            onPressed: onPlayAudio,
+            color: context.themeTextSecondary,
+          ),
+        ),
         Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -155,7 +172,7 @@ class _BackFace extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontStyle: FontStyle.italic,
-                color: Colors.grey.shade400,
+                color: context.themeTextSecondary,
                 height: 1.2,
               ),
             ),

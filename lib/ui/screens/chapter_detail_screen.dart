@@ -30,11 +30,11 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
 
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: context.themeBackground,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: AppTheme.textPrimary,
+        foregroundColor: context.themeTextPrimary,
         centerTitle: true,
       ),
       body: wordsAsync.when(
@@ -65,7 +65,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24),
           sliver: SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 ElevatedButton(
                   onPressed: hasWordsToReview ? () => _startReview(context, dueOnly: true) : null,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.primary,
+                    backgroundColor: context.themePrimary,
                   ),
                   child: Text(hasWordsToReview ? 'Spustiť opakovanie (${stats.due})' : 'Všetko zopakované 🎉'),
                 ),
@@ -89,8 +89,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 OutlinedButton(
                   onPressed: canPracticeAll ? () => _startReview(context, dueOnly: false) : null,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppTheme.primary,
-                    side: const BorderSide(color: AppTheme.primary, width: 2),
+                    foregroundColor: context.themePrimary,
+                    side: BorderSide(color: context.themePrimary, width: 2),
                     minimumSize: const Size.fromHeight(56),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(28),
@@ -100,7 +100,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  child: const Text('Precvičiť celú kategóriu'),
+                  child: Text('Precvičiť celú kategóriu'),
                 ),
                 const SizedBox(height: 32),
 
@@ -120,13 +120,13 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   physics: const NeverScrollableScrollPhysics(),
                   childAspectRatio: 2.5,
                   children: [
-                    _StatCard(label: 'Nové', count: stats.newWords, color: AppTheme.newCards),
-                    _StatCard(label: 'Na opakovanie', count: stats.due, color: AppTheme.reviewDue),
+                    _StatCard(label: 'Nové', count: stats.newWords, color: context.statusColors.newCards),
+                    _StatCard(label: 'Na opakovanie', count: stats.due, color: context.statusColors.reviewDue),
                     _StatCard(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
-                    _StatCard(label: 'Naučené', count: stats.learned, color: AppTheme.learned),
+                    _StatCard(label: 'Naučené', count: stats.learned, color: context.statusColors.learned),
                     GestureDetector(
                       onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
-                      child: _StatCard(label: 'Skryté', count: stats.hidden, color: AppTheme.hidden),
+                      child: _StatCard(label: 'Skryté', count: stats.hidden, color: context.statusColors.hidden),
                     ),
                   ],
                 ),
@@ -151,7 +151,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.only(left: 24, right: 24, bottom: 40),
+            padding: EdgeInsets.only(left: 24, right: 24, bottom: 40),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
@@ -160,7 +160,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   final isHidden = progress?.isHidden == true;
                   
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: EdgeInsets.only(bottom: 12),
                     child: _WordRow(
                       word: word,
                       isHidden: isHidden,
@@ -204,20 +204,20 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Obnoviť skryté karty?'),
+          title: Text('Obnoviť skryté karty?'),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          content: const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
+          content: Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Zrušiť', style: TextStyle(color: AppTheme.textSecondary)),
+              child: Text('Zrušiť', style: TextStyle(color: context.themeTextSecondary)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(true),
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(0, 48), // Shorter for dialog
               ),
-              child: const Text('Obnoviť'),
+              child: Text('Obnoviť'),
             ),
           ],
         );
@@ -232,7 +232,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   void _showWordBottomSheet(BuildContext context, Word word) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppTheme.surface,
+      backgroundColor: context.themeSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -240,7 +240,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
         final showSk = word.sk != word.cz && word.sk.isNotEmpty;
         return SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
+            padding: EdgeInsets.fromLTRB(24, 32, 24, 32),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -248,10 +248,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 Center(
                   child: Text(
                     word.czph,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
-                      color: AppTheme.primary,
+                      color: context.themePrimary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -263,7 +263,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                       word.th,
                       style: GoogleFonts.sarabun(
                         fontSize: 24,
-                        color: AppTheme.textSecondary,
+                        color: context.themeTextSecondary,
                         fontWeight: FontWeight.w500,
                         height: 1.8,
                       ),
@@ -272,15 +272,15 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   ),
                 ],
                 const SizedBox(height: 32),
-                const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                Divider(height: 1, color: Color(0xFFE2E8F0)),
                 const SizedBox(height: 32),
                 Center(
                   child: Text(
                     word.cz,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: AppTheme.textPrimary,
+                      color: context.themeTextPrimary,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -290,10 +290,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   Center(
                     child: Text(
                       word.sk,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
-                        color: AppTheme.textSecondary,
+                        color: context.themeTextSecondary,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -322,7 +322,7 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
@@ -335,7 +335,7 @@ class _StatCard extends StatelessWidget {
             child: Text(
               label,
               style: TextStyle(
-                color: AppTheme.textSecondary,
+                color: context.themeTextSecondary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -345,7 +345,7 @@ class _StatCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
@@ -380,7 +380,7 @@ class _WordRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       elevation: 0,
-      color: AppTheme.surface,
+      color: context.themeSurface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
@@ -390,7 +390,7 @@ class _WordRow extends StatelessWidget {
         child: Opacity(
           opacity: isHidden ? 0.5 : 1.0,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
               children: [
                 Expanded(
@@ -410,7 +410,7 @@ class _WordRow extends StatelessWidget {
                         Text(
                           word.sk,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppTheme.textSecondary,
+                                color: context.themeTextSecondary,
                                 fontStyle: FontStyle.italic,
                               ),
                         ),
@@ -426,8 +426,8 @@ class _WordRow extends StatelessWidget {
                     children: [
                       Text(
                         word.czph,
-                        style: const TextStyle(
-                          color: AppTheme.primary,
+                        style: TextStyle(
+                          color: context.themePrimary,
                           fontWeight: FontWeight.w800,
                           fontSize: 16,
                         ),
@@ -437,7 +437,7 @@ class _WordRow extends StatelessWidget {
                       Text(
                         word.th,
                         style: GoogleFonts.sarabun(
-                          color: AppTheme.textSecondary,
+                          color: context.themeTextSecondary,
                           fontSize: 14,
                           height: 1.8,
                         ),
