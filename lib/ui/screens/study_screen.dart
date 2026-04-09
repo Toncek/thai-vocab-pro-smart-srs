@@ -60,132 +60,141 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final currentWord = widget.words[currentIndex];
     final progress = (currentIndex) / widget.words.length;
 
-    return Scaffold(
-      backgroundColor: AppTheme.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: BackButton(
-          onPressed: () => _showSaveExitDialog(context),
-          color: AppTheme.textPrimary,
-        ),
-        title: Text(
-          widget.chapterName,
-          style: const TextStyle(
-            color: AppTheme.textPrimary,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        centerTitle: true,
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
-            onSelected: (value) {
-              if (value == 'hide') {
-                _hideCurrentCard();
-              } else if (value == 'reset') {
-                _deleteCurrentProgress();
-              }
-            },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                value: 'hide',
-                child: Row(
-                  children: [
-                    Icon(Icons.visibility_off, size: 20),
-                    SizedBox(width: 12),
-                    Text('Skryť túto kartu'),
-                  ],
-                ),
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          _showSaveExitDialog(context);
+        },
+        child: Scaffold(
+          backgroundColor: AppTheme.background,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            leading: BackButton(
+              onPressed: () => _showSaveExitDialog(context),
+              color: AppTheme.textPrimary,
+            ),
+            title: Text(
+              widget.chapterName,
+              style: const TextStyle(
+                color: AppTheme.textPrimary,
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
               ),
-              const PopupMenuItem(
-                value: 'reset',
-                child: Row(
-                  children: [
-                    Icon(Icons.refresh, size: 20),
-                    SizedBox(width: 12),
-                    Text('Vynulovať progres'),
-                  ],
-                ),
+            ),
+            centerTitle: true,
+            actions: [
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert, color: AppTheme.textPrimary),
+                onSelected: (value) {
+                  if (value == 'hide') {
+                    _hideCurrentCard();
+                  } else if (value == 'reset') {
+                    _deleteCurrentProgress();
+                  }
+                },
+                itemBuilder: (context) => [
+                  const PopupMenuItem(
+                    value: 'hide',
+                    child: Row(
+                      children: [
+                        Icon(Icons.visibility_off, size: 20),
+                        SizedBox(width: 12),
+                        Text('Skryť túto kartu'),
+                      ],
+                    ),
+                  ),
+                  const PopupMenuItem(
+                    value: 'reset',
+                    child: Row(
+                      children: [
+                        Icon(Icons.refresh, size: 20),
+                        SizedBox(width: 12),
+                        Text('Vynulovať progres'),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
-      ),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Column(
+          body: SafeArea(
+            child: Stack(
               children: [
-                _buildProgressIndicator(progress),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-                    child: Center(
-                      child: FlashcardWidget(
-                        key: ValueKey(currentWord.id),
-                        word: currentWord,
-                        isFlipped: isFlipped,
-                        onTap: () => setState(() => isFlipped = !isFlipped),
+                Column(
+                  children: [
+                    _buildProgressIndicator(progress),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 32),
+                        child: Center(
+                          child: FlashcardWidget(
+                            key: ValueKey(currentWord.id),
+                            word: currentWord,
+                            isFlipped: isFlipped,
+                            onTap: () => setState(() => isFlipped = !isFlipped),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: isFlipped
+                          ? _buildRatingButtons()
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
                 ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeOutCubic,
-                  child: isFlipped ? _buildRatingButtons() : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-            if (_showBanner)
-              Positioned(
-                top: 60,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0.0, end: 1.0),
-                    duration: const Duration(milliseconds: 400),
-                    curve: Curves.elasticOut,
-                    builder: (context, value, child) {
-                      return Transform.scale(
-                        scale: value,
-                        child: child,
-                      );
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF97316),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFFF97316)
-                                .withValues(alpha: 0.3),
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
+                if (_showBanner)
+                  Positioned(
+                    top: 60,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.0, end: 1.0),
+                        duration: const Duration(milliseconds: 400),
+                        curve: Curves.elasticOut,
+                        builder: (context, value, child) {
+                          return Transform.scale(
+                            scale: value,
+                            child: child,
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF97316),
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFF97316)
+                                    .withValues(alpha: 0.3),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      child: const Text(
-                        '10 kariet za vami.',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          child: const Text(
+                            '10 kariet za vami.',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
+              ],
+            ),
+          ),
+        ));
   }
 
   Widget _buildProgressIndicator(double progress) {
@@ -200,7 +209,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 value: progress,
                 minHeight: 8,
                 backgroundColor: AppTheme.textSecondary.withValues(alpha: 0.2),
-                valueColor: const AlwaysStoppedAnimation<Color>(AppTheme.primary),
+                valueColor:
+                    const AlwaysStoppedAnimation<Color>(AppTheme.primary),
               ),
             ),
           ),
@@ -276,16 +286,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final word = widget.words[currentIndex];
 
     final progressMap = await repo.getProgressForWords([word.id]);
-    final currentProgress = progressMap[word.id] ?? CardProgressData(
-      wordId: word.id,
-      easeFactor: 2.5,
-      interval: 1,
-      repetitions: 0,
-      nextReviewDate: DateTime.now(),
-      isHidden: false,
-      lastRating: null,
-      isSynced: false,
-    );
+    final currentProgress = progressMap[word.id] ??
+        CardProgressData(
+          wordId: word.id,
+          easeFactor: 2.5,
+          interval: 1,
+          repetitions: 0,
+          nextReviewDate: DateTime.now(),
+          isHidden: false,
+          lastRating: null,
+          isSynced: false,
+        );
 
     final srsService = ref.read(srsServiceProvider);
     final updatedProgress = srsService.review(currentProgress, rating);
@@ -305,7 +316,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       currentIndex++;
     });
 
-    if (currentIndex > 0 && currentIndex % 10 == 0 && currentIndex != _lastBannerAt) {
+    if (currentIndex > 0 &&
+        currentIndex % 10 == 0 &&
+        currentIndex != _lastBannerAt) {
       _lastBannerAt = currentIndex;
       _showCongratsBanner();
     }
@@ -324,16 +337,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final repo = ref.read(vocabRepositoryProvider);
     final word = widget.words[currentIndex];
     final progressMap = await repo.getProgressForWords([word.id]);
-    final currentProgress = progressMap[word.id] ?? CardProgressData(
-      wordId: word.id,
-      easeFactor: 2.5,
-      interval: 1,
-      repetitions: 0,
-      nextReviewDate: DateTime.now(),
-      isHidden: false,
-      lastRating: null,
-      isSynced: false,
-    );
+    final currentProgress = progressMap[word.id] ??
+        CardProgressData(
+          wordId: word.id,
+          easeFactor: 2.5,
+          interval: 1,
+          repetitions: 0,
+          nextReviewDate: DateTime.now(),
+          isHidden: false,
+          lastRating: null,
+          isSynced: false,
+        );
 
     _pendingProgress[word.id] = currentProgress.copyWith(
       isHidden: true,
@@ -397,12 +411,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   color: AppTheme.primary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.check_circle_outline, color: AppTheme.primary, size: 48),
+                child: const Icon(Icons.check_circle_outline,
+                    color: AppTheme.primary, size: 48),
               ),
               const SizedBox(height: 24),
               const Text(
                 'Zhrnutie',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary),
               ),
               const SizedBox(height: 24),
               _summaryRow('Celkom kariet', currentIndex, AppTheme.textPrimary),
@@ -413,7 +431,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               const SizedBox(height: 16),
               if (streak > 0)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF97316).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(16),
@@ -421,7 +440,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.local_fire_department, color: Color(0xFFF97316), size: 20),
+                      const Icon(Icons.local_fire_department,
+                          color: Color(0xFFF97316), size: 20),
                       const SizedBox(width: 8),
                       Text(
                         'Aktuálny streak: $streak ${streak == 1 ? 'deň' : 'dní'}',
@@ -441,15 +461,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop(); // Close dialog
-                    Navigator.of(context).pop(); // Go back
+                    Navigator.of(context).pop(true); // Go back
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primary,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
                     elevation: 0,
                   ),
-                  child: const Text('Dokončiť', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text('Dokončiť',
+                      style:
+                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ),
             ],
@@ -486,10 +509,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: const Text('Ukončiť učenie?'),
-          content: const Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
-          actionsPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          content: const Text(
+              'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          actionsPadding:
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           actions: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -501,7 +527,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     backgroundColor: AppTheme.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Uložiť a ukončiť'),
                 ),
@@ -529,13 +556,13 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (exitResult == 'save') {
       await _commitSessionChanges();
       if (!mounted) return;
-      Navigator.of(this.context).pop();
+      Navigator.of(this.context).pop(true);
     } else if (exitResult == 'discard') {
       // Discard changes
       _pendingProgress.clear();
       _pendingHidden.clear();
       _pendingDeleted.clear();
-      Navigator.of(this.context).pop();
+      Navigator.of(this.context).pop(true);
     }
   }
 }
@@ -556,7 +583,8 @@ class FlashcardWidget extends StatefulWidget {
   State<FlashcardWidget> createState() => _FlashcardWidgetState();
 }
 
-class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProviderStateMixin {
+class _FlashcardWidgetState extends State<FlashcardWidget>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -602,7 +630,8 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
           return Transform(
             transform: Matrix4.identity()
               ..setEntry(3, 2, 0.001) // perspective depth
-              ..rotateX(angle), // flip vertically on X axis (like a notepad) or rotateY for side-to-side
+              ..rotateX(
+                  angle), // flip vertically on X axis (like a notepad) or rotateY for side-to-side
             alignment: Alignment.center,
             child: Container(
               height: double.infinity,
@@ -618,9 +647,9 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
                   ),
                 ],
               ),
-              child: isUnder 
+              child: isUnder
                   ? Transform(
-                      transform: Matrix4.identity()..rotateX(math.pi), 
+                      transform: Matrix4.identity()..rotateX(math.pi),
                       alignment: Alignment.center,
                       child: _buildBack(),
                     )
@@ -670,9 +699,12 @@ class _FlashcardWidgetState extends State<FlashcardWidget> with SingleTickerProv
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.touch_app, size: 16, color: AppTheme.textSecondary),
+                  Icon(Icons.touch_app,
+                      size: 16, color: AppTheme.textSecondary),
                   SizedBox(width: 8),
-                  Text('Ťukni pre otočenie', style: TextStyle(color: AppTheme.textSecondary, fontSize: 13)),
+                  Text('Ťukni pre otočenie',
+                      style: TextStyle(
+                          color: AppTheme.textSecondary, fontSize: 13)),
                 ],
               ),
             ),
