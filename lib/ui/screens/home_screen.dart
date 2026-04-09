@@ -95,41 +95,38 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 24),
                             // Compact Quick Actions
-                            Row(
+                            GridView.count(
+                              crossAxisCount: 2,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              crossAxisSpacing: 12,
+                              mainAxisSpacing: 12,
+                              childAspectRatio: 2.5,
                               children: [
                                 if (totalNew > 0)
-                                  Expanded(
-                                    child: _QuickActionChip(
-                                      title: 'Nové',
-                                      count: totalNew,
-                                      color: AppTheme.newCards,
-                                      icon: Icons.auto_awesome,
-                                      onTap: () => _openNewWords(context, ref),
-                                    ),
+                                  _QuickActionChip(
+                                    title: 'Nové',
+                                    count: totalNew,
+                                    color: AppTheme.newCards,
+                                    icon: Icons.auto_awesome,
+                                    onTap: () => _openNewWords(context, ref),
                                   ),
-                                if (totalNew > 0 && totalDue > 0)
-                                  const SizedBox(width: 12),
                                 if (totalDue > 0)
-                                  Expanded(
-                                    child: _QuickActionChip(
-                                      title: 'Opakovanie',
-                                      count: totalDue,
-                                      color: AppTheme.reviewDue,
-                                      icon: Icons.repeat_rounded,
-                                      onTap: () => _openDueWords(context, ref),
-                                    ),
+                                  _QuickActionChip(
+                                    title: 'Opakovanie',
+                                    count: totalDue,
+                                    color: AppTheme.reviewDue,
+                                    icon: Icons.repeat_rounded,
+                                    onTap: () => _openDueWords(context, ref),
                                   ),
-                                if (totalNew == 0 && totalDue == 0)
-                                  Expanded(
-                                    child: _QuickActionChip(
-                                      title: 'Precvičiť',
-                                      count: 20, // arbitrary review limit
-                                      color: AppTheme.learned,
-                                      icon: Icons.school_rounded,
-                                      onTap: () =>
-                                          _openLearnedWords(context, ref),
-                                    ),
-                                  ),
+                                _QuickActionChip(
+                                  title: 'Precvičiť',
+                                  count: 0,
+                                  countText: '∞',
+                                  color: AppTheme.learned,
+                                  icon: Icons.school_rounded,
+                                  onTap: () => _openPracticeWords(context, ref),
+                                ),
                               ],
                             ),
                             const SizedBox(height: 32),
@@ -277,6 +274,8 @@ class HomeScreen extends ConsumerWidget {
                           ref.invalidate(selectedChaptersStatsProvider);
                         }
                       },
+                      onPracticeTap: () => _openPracticeSelectedWords(
+                          context, ref, selectedIds.toList()),
                     ),
                   ),
               ],
@@ -341,16 +340,37 @@ class HomeScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _openLearnedWords(BuildContext context, WidgetRef ref) async {
+  Future<void> _openPracticeWords(BuildContext context, WidgetRef ref) async {
     final words =
-        await ref.read(vocabRepositoryProvider).getAllLearnedWords(limit: 20);
+        await ref.read(vocabRepositoryProvider).getAllSeenWords(limit: 50);
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
         builder: (_) =>
-            StudyScreen(words: words, chapterName: 'Precvičiť naučené'),
+            StudyScreen(words: words, chapterName: 'Precvičovanie'),
+      ),
+    );
+    if (result == true) {
+      ref.invalidate(homeChaptersProvider);
+      ref.invalidate(selectedChaptersStatsProvider);
+    }
+  }
+
+  Future<void> _openPracticeSelectedWords(
+      BuildContext context, WidgetRef ref, List<int> selectedIds) async {
+    if (selectedIds.isEmpty) return;
+    final words = await ref
+        .read(vocabRepositoryProvider)
+        .getSeenWordsForChapters(selectedIds, limit: 50);
+    if (!context.mounted) return;
+    if (words.isEmpty) return;
+
+    final result = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: 'Precvičovanie'),
       ),
     );
     if (result == true) {
@@ -403,6 +423,7 @@ class _QuickActionChip extends StatelessWidget {
   const _QuickActionChip({
     required this.title,
     required this.count,
+    this.countText,
     required this.color,
     required this.icon,
     required this.onTap,
@@ -410,6 +431,7 @@ class _QuickActionChip extends StatelessWidget {
 
   final String title;
   final int count;
+  final String? countText;
   final Color color;
   final IconData icon;
   final VoidCallback? onTap;
@@ -440,7 +462,7 @@ class _QuickActionChip extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '$count',
+                      countText ?? '$count',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             color: color,
                             fontWeight: FontWeight.w800,
@@ -639,10 +661,12 @@ class _StickyBottomBar extends StatelessWidget {
   const _StickyBottomBar({
     required this.wordCount,
     required this.onTap,
+    required this.onPracticeTap,
   });
 
   final int wordCount;
   final VoidCallback onTap;
+  final VoidCallback onPracticeTap;
 
   @override
   Widget build(BuildContext context) {
@@ -661,24 +685,48 @@ class _StickyBottomBar extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
-          child: ElevatedButton(
-            onPressed: onTap,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppTheme.primary,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(56),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton(
+                onPressed: onTap,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.primary,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(56),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  elevation: 0,
+                ),
+                child: Text(
+                  '🎯 Začať učenie ($wordCount slov)',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-              elevation: 0,
-            ),
-            child: Text(
-              '🎯 Začať učenie ($wordCount slov)',
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: onPracticeTap,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppTheme.primary,
+                  minimumSize: const Size.fromHeight(56),
+                  side: const BorderSide(color: AppTheme.primary, width: 1.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: const Text(
+                  'Precvičiť označené',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
