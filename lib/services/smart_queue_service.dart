@@ -124,8 +124,8 @@ class SmartQueueService {
   ///
   /// Rating: 0 = Znovu, 2 = Náročné, 3 = OK, 4 = Ľahké
   Future<void> discardSession() async {
-    for (final original in _originalProgress.values) {
-      await repo.updateCardProgress(original);
+    if (_originalProgress.isNotEmpty) {
+      await repo.updateCardProgressBatch(_originalProgress.values.toList());
     }
     _originalProgress.clear();
   }

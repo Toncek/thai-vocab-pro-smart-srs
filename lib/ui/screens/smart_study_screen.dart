@@ -57,11 +57,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           _isLoading = false;
         });
       }
-    } catch (e) {
+    } catch (e, st) {
+      debugPrint('Initialization error: $e\n$st');
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _errorMessage = e.toString();
+          _errorMessage = 'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
         });
       }
     }
@@ -92,7 +93,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text('Chyba: $_errorMessage',
+            child: Text(_errorMessage!,
                 style: const TextStyle(color: Colors.red)),
           ),
         ),

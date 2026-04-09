@@ -298,6 +298,25 @@ class VocabRepository {
     await (_db.delete(_db.cardProgress)..where((p) => p.wordId.isIn(wordIds))).go();
   }
 
+  Future<void> updateCardProgressBatch(List<CardProgressData> progressList) async {
+    if (progressList.isEmpty) return;
+    await _db.batch((batch) {
+      batch.insertAllOnConflictUpdate(
+        _db.cardProgress,
+        progressList.map((progress) => CardProgressCompanion.insert(
+              wordId: Value(progress.wordId),
+              easeFactor: progress.easeFactor,
+              interval: progress.interval,
+              repetitions: progress.repetitions,
+              nextReviewDate: progress.nextReviewDate,
+              isHidden: Value(progress.isHidden),
+              lastRating: Value(progress.lastRating),
+              isSynced: const Value(false),
+            )),
+      );
+    });
+  }
+
   /// Persists SRS fields and marks the row as not yet synced.
   Future<void> updateCardProgress(CardProgressData progress) async {
     await _db.into(_db.cardProgress).insertOnConflictUpdate(
