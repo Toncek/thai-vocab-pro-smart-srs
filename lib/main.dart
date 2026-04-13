@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
 import 'package:thai_vocab_pro/ui/screens/home_screen.dart';
 import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
 import 'package:thai_vocab_pro/ui/theme/theme_provider.dart';
+
+const String kDataVersion = "1.0.0";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,8 +51,16 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
 
   Future<void> _initialize() async {
     try {
+      final prefs = await SharedPreferences.getInstance();
+      final storedVersion = prefs.getString('data_version');
+
       final repo = ref.read(vocabRepositoryProvider);
-      await repo.initializeFromAsset('assets/slovnik_kapitoly.json');
+
+      if (storedVersion != kDataVersion) {
+        await repo.initializeFromAssets();
+        await prefs.setString('data_version', kDataVersion);
+      }
+
       if (mounted) {
         setState(() {
           isLoading = false;
@@ -101,4 +112,3 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
     return const HomeScreen();
   }
 }
-

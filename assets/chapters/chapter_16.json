@@ -1,0 +1,127 @@
+{
+  "id": 16,
+  "name": "Byt",
+  "orderIndex": 15,
+  "words": [
+    {
+      "cz": "pokoj, místnost",
+      "sk": "izba, miestnosť",
+      "th": "ห้อง",
+      "czph": "hóng",
+      "skph": "hóng",
+      "id": 559
+    },
+    {
+      "cz": "salón",
+      "sk": "salón",
+      "th": "ห้องรับแขก",
+      "czph": "hóng rap khék",
+      "skph": "hóng rap khék",
+      "id": 560
+    },
+    {
+      "cz": "záchod",
+      "sk": "záchod",
+      "th": "ห้องส้วม",
+      "czph": "hóng súam",
+      "skph": "hóng súam",
+      "id": 561
+    },
+    {
+      "cz": "záchod (veřejný)",
+      "sk": "verejný záchod",
+      "th": "ห้องสุขา",
+      "czph": "hóng sukhá",
+      "skph": "hóng sukhá",
+      "id": 562
+    },
+    {
+      "cz": "toaleta, záchod",
+      "sk": "toaleta, záchod",
+      "th": "ห้องนํ้",
+      "czph": "hóng nám",
+      "skph": "hóng nám",
+      "id": 563
+    },
+    {
+      "cz": "jídelna",
+      "sk": "jedáleň",
+      "th": "ห้องทานข้าว",
+      "czph": "hóng thán kháu",
+      "skph": "hóng thán kháu",
+      "id": 564
+    },
+    {
+      "cz": "kuchyně",
+      "sk": "kuchyňa",
+      "th": "ห้องครัว",
+      "czph": "hóng khrúa",
+      "skph": "hóng khrúa",
+      "id": 565
+    },
+    {
+      "cz": "komora",
+      "sk": "komora",
+      "th": "ห้องเก็บของ",
+      "czph": "hóng kep khong",
+      "skph": "hóng kep khong",
+      "id": 566
+    },
+    {
+      "cz": "obývací pokoj",
+      "sk": "obývací pokoj",
+      "th": "ห้องนั่งล่น",
+      "czph": "hóng nang len",
+      "skph": "hóng nang len",
+      "id": 567
+    },
+    {
+      "cz": "studovna",
+      "sk": "študovňa",
+      "th": "ห้องหนังสือ",
+      "czph": "hóng nangsú",
+      "skph": "hóng nangsú",
+      "id": 568
+    },
+    {
+      "cz": "knihovna (místnost)",
+      "sk": "knižnica (miestnosť)",
+      "th": "ห้องสมุด",
+      "czph": "hóng samut",
+      "skph": "hóng samut",
+      "id": 569
+    },
+    {
+      "cz": "dětský pokoj",
+      "sk": "detská izba",
+      "th": "ห้องด็ก",
+      "czph": "hóng dek",
+      "skph": "hóng dek",
+      "id": 570
+    },
+    {
+      "cz": "ložnice",
+      "sk": "spálňa",
+      "th": "ห้องนอน",
+      "czph": "hóng nón",
+      "skph": "hóng nón",
+      "id": 571
+    },
+    {
+      "cz": "koupelna",
+      "sk": "kúpeľňa",
+      "th": "ห้องอาบนํ้า",
+      "czph": "hóng ápnám",
+      "skph": "hóng ápnám",
+      "id": 572
+    },
+    {
+      "cz": "chodba",
+      "sk": "chodba",
+      "th": "ทางเดิน",
+      "czph": "tháng dén",
+      "skph": "tháng dén",
+      "id": 573
+    }
+  ]
+}

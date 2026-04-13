@@ -1,0 +1,671 @@
+{
+  "id": 3,
+  "name": "Slovesa",
+  "orderIndex": 2,
+  "words": [
+    {
+      "cz": "slovesa",
+      "sk": "slovesa",
+      "th": "กริยา",
+      "czph": "kryjá",
+      "skph": "kryjá",
+      "id": 59
+    },
+    {
+      "cz": "být (něčím, někým)",
+      "sk": "byť (niečím, niekým)",
+      "th": "เป่น",
+      "czph": "pen",
+      "skph": "pen",
+      "id": 60
+    },
+    {
+      "cz": "být (někde)",
+      "sk": "být (někde)",
+      "th": "อยู่",
+      "czph": "jú",
+      "skph": "jú",
+      "id": 61
+    },
+    {
+      "cz": "mít, vlastnit",
+      "sk": "mať, vlastniť",
+      "th": "มี",
+      "czph": "mí",
+      "skph": "mí",
+      "id": 62
+    },
+    {
+      "cz": "mít rád, líbit se",
+      "sk": "mať rád, páčiť sa",
+      "th": "ชอบ / รัก",
+      "czph": "čób, rak",
+      "skph": "čób, rak",
+      "id": 63
+    },
+    {
+      "cz": "chtít",
+      "sk": "chcieť",
+      "th": "อยาก",
+      "czph": "ják",
+      "skph": "ják",
+      "id": 64
+    },
+    {
+      "cz": "potřebovat",
+      "sk": "potrebovať",
+      "th": "ขอ",
+      "czph": "khó",
+      "skph": "khó",
+      "id": 65
+    },
+    {
+      "cz": "dělat, pracovat",
+      "sk": "robiť, pracovať",
+      "th": "ทํา (งาน)",
+      "czph": "tham (ngán)",
+      "skph": "tham (ngán)",
+      "id": 66
+    },
+    {
+      "cz": "vědět, znát",
+      "sk": "vědět, znát",
+      "th": "รู้จัก",
+      "czph": "rú (džak)",
+      "skph": "rú (džak)",
+      "id": 67
+    },
+    {
+      "cz": "myslet",
+      "sk": "myslieť",
+      "th": "คิด",
+      "czph": "khyd",
+      "skph": "khyd",
+      "id": 68
+    },
+    {
+      "cz": "hledat",
+      "sk": "hľadať",
+      "th": "หา",
+      "czph": "há",
+      "skph": "há",
+      "id": 69
+    },
+    {
+      "cz": "jít, jet",
+      "sk": "ísť, jazdiť",
+      "th": "ไป",
+      "czph": "paj",
+      "skph": "paj",
+      "id": 70
+    },
+    {
+      "cz": "jít, chodit",
+      "sk": "ísť, chodiť",
+      "th": "เดิน (ไป)",
+      "czph": "doén (paj)",
+      "skph": "doén (paj)",
+      "id": 71
+    },
+    {
+      "cz": "přijít, přicházet",
+      "sk": "prísť, prichádzať",
+      "th": "มา",
+      "czph": "má",
+      "skph": "má",
+      "id": 72
+    },
+    {
+      "cz": "letět",
+      "sk": "letět",
+      "th": "บิน",
+      "czph": "bin",
+      "skph": "bin",
+      "id": 73
+    },
+    {
+      "cz": "řídit (auto)",
+      "sk": "riadiť (auto)",
+      "th": "ขับรถ",
+      "czph": "khap rot",
+      "skph": "khap rot",
+      "id": 74
+    },
+    {
+      "cz": "stát",
+      "sk": "stáť",
+      "th": "ยืน",
+      "czph": "jún",
+      "skph": "jún",
+      "id": 75
+    },
+    {
+      "cz": "sedět",
+      "sk": "sedieť",
+      "th": "นั่ง",
+      "czph": "nang",
+      "skph": "nang",
+      "id": 76
+    },
+    {
+      "cz": "běžet",
+      "sk": "bežať",
+      "th": "วิ่ง",
+      "czph": "ving",
+      "skph": "ving",
+      "id": 77
+    },
+    {
+      "cz": "ležet",
+      "sk": "ležať",
+      "th": "นอน",
+      "czph": "nón",
+      "skph": "nón",
+      "id": 78
+    },
+    {
+      "cz": "spát",
+      "sk": "spát",
+      "th": "นอนหลับ",
+      "czph": "nón lab",
+      "skph": "nón lab",
+      "id": 79
+    },
+    {
+      "cz": "probudit se",
+      "sk": "prebudiť sa",
+      "th": "ตื่น (นอน)",
+      "czph": "tún (nón)",
+      "skph": "tún (nón)",
+      "id": 80
+    },
+    {
+      "cz": "pít",
+      "sk": "piť",
+      "th": "ดื่ม",
+      "czph": "dúm",
+      "skph": "dúm",
+      "id": 81
+    },
+    {
+      "cz": "jíst",
+      "sk": "jesť",
+      "th": "กิน / ทาน",
+      "czph": "kyn / thán",
+      "skph": "kyn / thán",
+      "id": 82
+    },
+    {
+      "cz": "ochutnat",
+      "sk": "ochutnať",
+      "th": "ชิม",
+      "czph": "čim",
+      "skph": "čim",
+      "id": 83
+    },
+    {
+      "cz": "lízat",
+      "sk": "lízť",
+      "th": "เลีย",
+      "czph": "líja",
+      "skph": "líja",
+      "id": 84
+    },
+    {
+      "cz": "vidět, dívat se",
+      "sk": "vidieť, dívať sa",
+      "th": "ดู",
+      "czph": "dú",
+      "skph": "dú",
+      "id": 85
+    },
+    {
+      "cz": "slyšet",
+      "sk": "počúvať",
+      "th": "ยิน, ได้ยิน",
+      "czph": "jin, dáj jin",
+      "skph": "jin, dáj jin",
+      "id": 86
+    },
+    {
+      "cz": "poslouchat",
+      "sk": "počúvať",
+      "th": "ฟัง",
+      "czph": "fang",
+      "skph": "fang",
+      "id": 87
+    },
+    {
+      "cz": "mluvit, povídat",
+      "sk": "hovoriť, rozprávať",
+      "th": "พูด",
+      "czph": "phút",
+      "skph": "phút",
+      "id": 88
+    },
+    {
+      "cz": "říkat",
+      "sk": "hovoriť",
+      "th": "บอก",
+      "czph": "bók",
+      "skph": "bók",
+      "id": 89
+    },
+    {
+      "cz": "ptát se",
+      "sk": "ptát se",
+      "th": "ถาม",
+      "czph": "thám",
+      "skph": "thám",
+      "id": 90
+    },
+    {
+      "cz": "odpovídat",
+      "sk": "odpovedať",
+      "th": "ตอบ",
+      "czph": "tóp",
+      "skph": "tóp",
+      "id": 91
+    },
+    {
+      "cz": "smát se, usmívat",
+      "sk": "smiať sa, usmievať",
+      "th": "ยิ้ม",
+      "czph": "jim",
+      "skph": "jim",
+      "id": 92
+    },
+    {
+      "cz": "smát se hlasitě",
+      "sk": "smiať sa hlasno",
+      "th": "หัวเราะ",
+      "czph": "hua ro",
+      "skph": "hua ro",
+      "id": 93
+    },
+    {
+      "cz": "plakat",
+      "sk": "plakať",
+      "th": "ร้องไห้",
+      "czph": "róng haj",
+      "skph": "róng haj",
+      "id": 94
+    },
+    {
+      "cz": "milovat",
+      "sk": "milovať",
+      "th": "หลงใหล",
+      "czph": "long laj",
+      "skph": "long laj",
+      "id": 95
+    },
+    {
+      "cz": "tančit",
+      "sk": "tančit",
+      "th": "เต้น (รํา)",
+      "czph": "ten (ram)",
+      "skph": "ten (ram)",
+      "id": 96
+    },
+    {
+      "cz": "zpívat",
+      "sk": "spievať",
+      "th": "ร้องเพลง",
+      "czph": "róng phléng",
+      "skph": "róng phléng",
+      "id": 97
+    },
+    {
+      "cz": "číst",
+      "sk": "čítať",
+      "th": "อ่าน",
+      "czph": "án",
+      "skph": "án",
+      "id": 98
+    },
+    {
+      "cz": "psát (rukou)",
+      "sk": "písať (rukou)",
+      "th": "เขียน",
+      "czph": "khýjan",
+      "skph": "khýjan",
+      "id": 99
+    },
+    {
+      "cz": "kreslit, malovat",
+      "sk": "kresliť, maľovať",
+      "th": "วาด",
+      "czph": "vát",
+      "skph": "vát",
+      "id": 100
+    },
+    {
+      "cz": "mýt",
+      "sk": "umývať",
+      "th": "ล้าง",
+      "czph": "láng",
+      "skph": "láng",
+      "id": 101
+    },
+    {
+      "cz": "sprchovat se",
+      "sk": "sprchovat se",
+      "th": "อาบนํ้า",
+      "czph": "áp nám",
+      "skph": "áp nám",
+      "id": 102
+    },
+    {
+      "cz": "česat se",
+      "sk": "česať sa",
+      "th": "หวี",
+      "czph": "ví",
+      "skph": "ví",
+      "id": 103
+    },
+    {
+      "cz": "čistit si zuby",
+      "sk": "čistiť si zuby",
+      "th": "สีฟัน",
+      "czph": "sí fan",
+      "skph": "sí fan",
+      "id": 104
+    },
+    {
+      "cz": "holit se",
+      "sk": "holiť sa",
+      "th": "โกน",
+      "czph": "kón",
+      "skph": "kón",
+      "id": 105
+    },
+    {
+      "cz": "stříhat, řezat, dělit",
+      "sk": "striháť, rezat, deliť",
+      "th": "ตัด",
+      "czph": "tat",
+      "skph": "tat",
+      "id": 106
+    },
+    {
+      "cz": "šít",
+      "sk": "šívať",
+      "th": "เย็บ",
+      "czph": "jep",
+      "skph": "jep",
+      "id": 107
+    },
+    {
+      "cz": "žehlit",
+      "sk": "žehlit",
+      "th": "รีด",
+      "czph": "rýt",
+      "skph": "rýt",
+      "id": 108
+    },
+    {
+      "cz": "zametat",
+      "sk": "zametáť",
+      "th": "กวาด",
+      "czph": "kvát",
+      "skph": "kvát",
+      "id": 109
+    },
+    {
+      "cz": "vařit",
+      "sk": "variť",
+      "th": "ต้ม",
+      "czph": "tom",
+      "skph": "tom",
+      "id": 110
+    },
+    {
+      "cz": "smažit",
+      "sk": "smažiť",
+      "th": "ทอด",
+      "czph": "thót",
+      "skph": "thót",
+      "id": 111
+    },
+    {
+      "cz": "otevřít",
+      "sk": "otvoriť",
+      "th": "เปูด",
+      "czph": "pét",
+      "skph": "pét",
+      "id": 112
+    },
+    {
+      "cz": "zavřít",
+      "sk": "zavrieť",
+      "th": "ปูด",
+      "czph": "pit",
+      "skph": "pit",
+      "id": 113
+    },
+    {
+      "cz": "tlačit",
+      "sk": "tlačit",
+      "th": "ผลัก",
+      "czph": "phlak",
+      "skph": "phlak",
+      "id": 114
+    },
+    {
+      "cz": "prodávat",
+      "sk": "predávať",
+      "th": "ขาย",
+      "czph": "kháj",
+      "skph": "kháj",
+      "id": 115
+    },
+    {
+      "cz": "kupovat",
+      "sk": "kúpiť",
+      "th": "ซื้อ",
+      "czph": "sú",
+      "skph": "sú",
+      "id": 116
+    },
+    {
+      "cz": "platit",
+      "sk": "platiť",
+      "th": "จ่าย",
+      "czph": "džáj",
+      "skph": "džáj",
+      "id": 117
+    },
+    {
+      "cz": "chytit, uchopit",
+      "sk": "chytiť, uchopiť",
+      "th": "จับ",
+      "czph": "džap",
+      "skph": "džap",
+      "id": 118
+    },
+    {
+      "cz": "nést",
+      "sk": "niesť",
+      "th": "หิ้ว",
+      "czph": "hýju",
+      "skph": "hýju",
+      "id": 119
+    },
+    {
+      "cz": "táhnout",
+      "sk": "táhnout",
+      "th": "ดึง",
+      "czph": "dung",
+      "skph": "dung",
+      "id": 120
+    },
+    {
+      "cz": "vázat, svazovat",
+      "sk": "viazať, spájať",
+      "th": "ผูก",
+      "czph": "phúk",
+      "skph": "phúk",
+      "id": 121
+    },
+    {
+      "cz": "trhat, sklízet",
+      "sk": "trhať, zbierať",
+      "th": "เก็บ",
+      "czph": "kep",
+      "skph": "kep",
+      "id": 122
+    },
+    {
+      "cz": "loupat",
+      "sk": "lúpať",
+      "th": "ปอก",
+      "czph": "pók",
+      "skph": "pók",
+      "id": 123
+    },
+    {
+      "cz": "kousat, štípat",
+      "sk": "kúsať, štípať",
+      "th": "กัด",
+      "czph": "kat",
+      "skph": "kat",
+      "id": 124
+    },
+    {
+      "cz": "lézt, šplhat",
+      "sk": "liezť, šplhať",
+      "th": "ปฺน",
+      "czph": "pín",
+      "skph": "pín",
+      "id": 125
+    },
+    {
+      "cz": "foukat, dout, troubit",
+      "sk": "fúkať, dout, trúbiť",
+      "th": "เป็า",
+      "czph": "pau",
+      "skph": "pau",
+      "id": 126
+    },
+    {
+      "cz": "padat, upadnout",
+      "sk": "padnúť, spadnúť",
+      "th": "ล้ม, หกล้ม",
+      "czph": "lom, hok lom",
+      "skph": "lom, hok lom",
+      "id": 127
+    },
+    {
+      "cz": "rozbít",
+      "sk": "rozbiť",
+      "th": "หัก",
+      "czph": "hak",
+      "skph": "hak",
+      "id": 128
+    },
+    {
+      "cz": "prasknout",
+      "sk": "prasknúť",
+      "th": "(ทํา) แตก",
+      "czph": "(tham) ték",
+      "skph": "(tham) ték",
+      "id": 129
+    },
+    {
+      "cz": "trhat, natrhnout",
+      "sk": "trhať, natrhnúť",
+      "th": "ฉีก",
+      "czph": "čík",
+      "skph": "čík",
+      "id": 130
+    },
+    {
+      "cz": "dotýkat se",
+      "sk": "dotýkat se",
+      "th": "แตะ",
+      "czph": "té",
+      "skph": "té",
+      "id": 131
+    },
+    {
+      "cz": "udeřit, zmlátit",
+      "sk": "udeřit, udrieť",
+      "th": "ชก / ต่อย",
+      "czph": "čok / tój",
+      "skph": "čok / tój",
+      "id": 132
+    },
+    {
+      "cz": "střílet",
+      "sk": "strelovať",
+      "th": "ยิง",
+      "czph": "jing",
+      "skph": "jing",
+      "id": 133
+    },
+    {
+      "cz": "kopat",
+      "sk": "kopnúť",
+      "th": "เตะ",
+      "czph": "te",
+      "skph": "te",
+      "id": 134
+    },
+    {
+      "cz": "kopat co",
+      "sk": "kopnúť čo",
+      "th": "ขุด",
+      "czph": "khut",
+      "skph": "khut",
+      "id": 135
+    },
+    {
+      "cz": "plavat",
+      "sk": "plávať",
+      "th": "ว่ายนํ้ม",
+      "czph": "váj nám",
+      "skph": "váj nám",
+      "id": 136
+    },
+    {
+      "cz": "skákat",
+      "sk": "skákat",
+      "th": "กระโดด",
+      "czph": "kradót",
+      "skph": "kradót",
+      "id": 137
+    },
+    {
+      "cz": "klečet",
+      "sk": "klękať",
+      "th": "คุกเข่า",
+      "czph": "khuk khau",
+      "skph": "khuk khau",
+      "id": 138
+    },
+    {
+      "cz": "plazit, plížit",
+      "sk": "plaziť, plížiť",
+      "th": "คลาน",
+      "czph": "khlán",
+      "skph": "khlán",
+      "id": 139
+    },
+    {
+      "cz": "lhát",
+      "sk": "ležat",
+      "th": "พูดโกหก",
+      "czph": "phút kóhok",
+      "skph": "phút kóhok",
+      "id": 140
+    },
+    {
+      "cz": "mluvit pravdu",
+      "sk": "hovoriť pravdu",
+      "th": "พูดจริง",
+      "czph": "phút džing",
+      "skph": "phút džing",
+      "id": 141
+    }
+  ]
+}

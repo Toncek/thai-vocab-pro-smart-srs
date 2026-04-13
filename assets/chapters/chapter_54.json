@@ -1,0 +1,271 @@
+{
+  "id": 54,
+  "name": "Banka",
+  "orderIndex": 53,
+  "words": [
+    {
+      "cz": "banka",
+      "sk": "banka",
+      "th": "ธนาคาร",
+      "czph": "thanákhán",
+      "skph": "thanákhán",
+      "id": 1826
+    },
+    {
+      "cz": "přepážka, pult",
+      "sk": "prepážka, pult",
+      "th": "เคาน์เตอร์ / ช่อง",
+      "czph": "kháuté, čóng",
+      "skph": "kháuté, čóng",
+      "id": 1827
+    },
+    {
+      "cz": "bankovní úředník",
+      "sk": "bankovní úředník",
+      "th": "พนักงานธนาคาร",
+      "czph": "phanak ngán thanákhán",
+      "skph": "phanak ngán thanákhán",
+      "id": 1828
+    },
+    {
+      "cz": "vkladní knížka",
+      "sk": "vkladová knižka",
+      "th": "สมุดฝากเงิน",
+      "czph": "samut fák ngén",
+      "skph": "samut fák ngén",
+      "id": 1829
+    },
+    {
+      "cz": "vkladní knížka",
+      "sk": "vkladová knižka",
+      "th": "สมุดบัญชี",
+      "czph": "samut bančí",
+      "skph": "samut bančí",
+      "id": 1830
+    },
+    {
+      "cz": "jméno účtu",
+      "sk": "názov účtu",
+      "th": "ชื่อบัญชี",
+      "czph": "čú bančí",
+      "skph": "čú bančí",
+      "id": 1831
+    },
+    {
+      "cz": "filiálka, expozitura",
+      "sk": "pobočka, výdaj",
+      "th": "สาขา",
+      "czph": "sákhá",
+      "skph": "sákhá",
+      "id": 1832
+    },
+    {
+      "cz": "číslo účtu",
+      "sk": "číslo účtu",
+      "th": "เลขที่บัญชี",
+      "czph": "lékthý bančí",
+      "skph": "lékthý bančí",
+      "id": 1833
+    },
+    {
+      "cz": "adresa",
+      "sk": "adresa",
+      "th": "ที่อยู่",
+      "czph": "thý jú",
+      "skph": "thý jú",
+      "id": 1834
+    },
+    {
+      "cz": "vklad (peněz)",
+      "sk": "vklad (peňazí)",
+      "th": "ฝากเงิน",
+      "czph": "fák ngén",
+      "skph": "fák ngén",
+      "id": 1835
+    },
+    {
+      "cz": "výběr (peněz)",
+      "sk": "výber (peňazí)",
+      "th": "ถอนเงิน",
+      "czph": "thón ngén",
+      "skph": "thón ngén",
+      "id": 1836
+    },
+    {
+      "cz": "zůstatek na účtu",
+      "sk": "zostatok na účte",
+      "th": "ยอดคงเหลือในบัญชี",
+      "czph": "jót khong lúa naj bančí",
+      "skph": "jót khong lúa naj bančí",
+      "id": 1837
+    },
+    {
+      "cz": "kreditní karta ATM",
+      "sk": "kreditná karta ATM",
+      "th": "บัตรเอทีเอ็ม",
+      "czph": "bat é thý em",
+      "skph": "bat é thý em",
+      "id": 1838
+    },
+    {
+      "cz": "bankomat ATM",
+      "sk": "bankomat ATM",
+      "th": "ตู้เอทีเอ็ม",
+      "czph": "tú é thý em",
+      "skph": "tú é thý em",
+      "id": 1839
+    },
+    {
+      "cz": "bankomat ATM",
+      "sk": "bankomat ATM",
+      "th": "เครื่องเอทีเอ็ม",
+      "czph": "khrúang é thý em",
+      "skph": "khrúang é thý em",
+      "id": 1840
+    },
+    {
+      "cz": "kreditní karta",
+      "sk": "kreditná karta",
+      "th": "บัตรเครดิต",
+      "czph": "bat khrédyt",
+      "skph": "bat khrédyt",
+      "id": 1841
+    },
+    {
+      "cz": "podpis",
+      "sk": "podpis",
+      "th": "ลายเซ็น",
+      "czph": "láj sen",
+      "skph": "láj sen",
+      "id": 1842
+    },
+    {
+      "cz": "šek",
+      "sk": "šek",
+      "th": "เช็ค",
+      "czph": "čék",
+      "skph": "čék",
+      "id": 1843
+    },
+    {
+      "cz": "trezor",
+      "sk": "trezor",
+      "th": "ตู้นิรภัย",
+      "czph": "tú nyraphaj",
+      "skph": "tú nyraphaj",
+      "id": 1844
+    },
+    {
+      "cz": "hotovost, peníze",
+      "sk": "hotovosť, peniaze",
+      "th": "เงินสด",
+      "czph": "ngén sot",
+      "skph": "ngén sot",
+      "id": 1845
+    },
+    {
+      "cz": "mince",
+      "sk": "mince",
+      "th": "เหรียญ",
+      "czph": "rýjan",
+      "skph": "rýjan",
+      "id": 1846
+    },
+    {
+      "cz": "bankovka",
+      "sk": "bankovka",
+      "th": "ธนบัตร / แบงก์",
+      "czph": "thanabat / béng",
+      "skph": "thanabat / béng",
+      "id": 1847
+    },
+    {
+      "cz": "bankovní směnka",
+      "sk": "banková zmenka",
+      "th": "ตั๋วแลกเงิน / ดราฟท์",
+      "czph": "tualék ngén / dráf",
+      "skph": "tualék ngén / dráf",
+      "id": 1848
+    },
+    {
+      "cz": "půjčka, úvěr (peněz)",
+      "sk": "pôžička, úver (peňazí)",
+      "th": "กเู้ งิน",
+      "czph": "kú ngén",
+      "skph": "kú ngén",
+      "id": 1849
+    },
+    {
+      "cz": "převod peněz",
+      "sk": "prevod peňazí",
+      "th": "โอนเงิน",
+      "czph": "ón ngén",
+      "skph": "ón ngén",
+      "id": 1850
+    },
+    {
+      "cz": "posílání peněz",
+      "sk": "posielanie peňazí",
+      "th": "ส่งเงิน",
+      "czph": "song ngén",
+      "skph": "song ngén",
+      "id": 1851
+    },
+    {
+      "cz": "splátka",
+      "sk": "splátka",
+      "th": "คืนเงิน",
+      "czph": "khún ngén",
+      "skph": "khún ngén",
+      "id": 1852
+    },
+    {
+      "cz": "výměna peněz",
+      "sk": "výmena peňazí",
+      "th": "แลกเงิน",
+      "czph": "lék ngén",
+      "skph": "lék ngén",
+      "id": 1853
+    },
+    {
+      "cz": "devizový kurz",
+      "sk": "devízový kurz",
+      "th": "อัตราแลกเปลี่ยน",
+      "czph": "atrá lék plíjan",
+      "skph": "atrá lék plíjan",
+      "id": 1854
+    },
+    {
+      "cz": "japonský jen",
+      "sk": "japonský jen",
+      "th": "เงินเยน",
+      "czph": "ngén jen",
+      "skph": "ngén jen",
+      "id": 1855
+    },
+    {
+      "cz": "US dolar",
+      "sk": "US dolár",
+      "th": "เงินเหรียญสหรัฐ",
+      "czph": "ngén rýjan saharat",
+      "skph": "ngén rýjan saharat",
+      "id": 1856
+    },
+    {
+      "cz": "thajský bát",
+      "sk": "thajský bát",
+      "th": "เงินบาท",
+      "czph": "ngén bát",
+      "skph": "ngén bát",
+      "id": 1857
+    },
+    {
+      "cz": "úroková sazba, úrok",
+      "sk": "úroková sadzba, úrok",
+      "th": "ดอกเบี้ย",
+      "czph": "dók bíja",
+      "skph": "dók bíja",
+      "id": 1858
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "id": 63,
+  "name": "Svět - kontinenty, moře, zálivy",
+  "orderIndex": 62,
+  "words": [
+    {
+      "cz": "svět",
+      "sk": "svet",
+      "th": "โลก",
+      "czph": "lók",
+      "skph": "lók",
+      "id": 2127
+    },
+    {
+      "cz": "severní pól",
+      "sk": "severný pól",
+      "th": "ขั้วโลกเหนือ",
+      "czph": "khua lók núa",
+      "skph": "khua lók núa",
+      "id": 2128
+    },
+    {
+      "cz": "jižní pól",
+      "sk": "jižní pól",
+      "th": "ขั้วโลกใต้",
+      "czph": "khua lók táj",
+      "skph": "khua lók táj",
+      "id": 2129
+    },
+    {
+      "cz": "rovník",
+      "sk": "rovník",
+      "th": "เส้นศูนย์สูตร",
+      "czph": "sén sún sút",
+      "skph": "sén sún sút",
+      "id": 2130
+    },
+    {
+      "cz": "kontinent",
+      "sk": "kontinent",
+      "th": "ทวีป",
+      "czph": "thvíp",
+      "skph": "thvíp",
+      "id": 2131
+    },
+    {
+      "cz": "Severní Amerika",
+      "sk": "Severná Amerika",
+      "th": "ทวีปอเมริกาหนือ",
+      "czph": "thvíp améryká núa",
+      "skph": "thvíp améryká núa",
+      "id": 2132
+    },
+    {
+      "cz": "Jižní Amerika",
+      "sk": "Južná Amerika",
+      "th": "ทวีปอเมริกาใต้",
+      "czph": "thvíp améryká táj",
+      "skph": "thvíp améryká táj",
+      "id": 2133
+    },
+    {
+      "cz": "Evropa",
+      "sk": "Evropa",
+      "th": "ทวีปยุโรป",
+      "czph": "thvíp juróp",
+      "skph": "thvíp juróp",
+      "id": 2134
+    },
+    {
+      "cz": "Afrika",
+      "sk": "Afrika",
+      "th": "ทวีปอัฟริกา",
+      "czph": "thvíp afryká",
+      "skph": "thvíp afryká",
+      "id": 2135
+    },
+    {
+      "cz": "Asie",
+      "sk": "Ázia",
+      "th": "ทวีปเอเชย",
+      "czph": "thvíp ésíja",
+      "skph": "thvíp ésíja",
+      "id": 2136
+    },
+    {
+      "cz": "Austrálie",
+      "sk": "Austrália",
+      "th": "ทวีปออศเตรเลีย",
+      "czph": "thvíp óstrélija",
+      "skph": "thvíp óstrélija",
+      "id": 2137
+    },
+    {
+      "cz": "Antarktida",
+      "sk": "Antarktída",
+      "th": "ทวีปแอนตาร์กติกา",
+      "czph": "thvíp éntáktiká",
+      "skph": "thvíp éntáktiká",
+      "id": 2138
+    },
+    {
+      "cz": "oceán",
+      "sk": "oceán",
+      "th": "มหาสมุทร",
+      "czph": "mahásamút",
+      "skph": "mahásamút",
+      "id": 2139
+    },
+    {
+      "cz": "Pacifik",
+      "sk": "Pacifik",
+      "th": "มหาสมุทรแปชิฟูก",
+      "czph": "mahásamút pésifik",
+      "skph": "mahásamút pésifik",
+      "id": 2140
+    },
+    {
+      "cz": "Atlantik",
+      "sk": "Atlantik",
+      "th": "มหาสมุทรแอตแลนติก",
+      "czph": "mahásamút étléntik",
+      "skph": "mahásamút étléntik",
+      "id": 2141
+    },
+    {
+      "cz": "Indický oceán",
+      "sk": "Indický oceán",
+      "th": "มหาสมุทรอนิ เดีย",
+      "czph": "mahásamút indíja",
+      "skph": "mahásamút indíja",
+      "id": 2142
+    },
+    {
+      "cz": "moře",
+      "sk": "more",
+      "th": "ทะเล",
+      "czph": "thalé",
+      "skph": "thalé",
+      "id": 2143
+    },
+    {
+      "cz": "Středozemní moře",
+      "sk": "Středozemní moře",
+      "th": "ทะเลเมดิเตอรเรเนียน์",
+      "czph": "thalé médytérénýjan",
+      "skph": "thalé médytérénýjan",
+      "id": 2144
+    },
+    {
+      "cz": "Černé moře",
+      "sk": "Čierne more",
+      "th": "ทะเลดํา",
+      "czph": "thalé dam",
+      "skph": "thalé dam",
+      "id": 2145
+    },
+    {
+      "cz": "Kaspické moře",
+      "sk": "Kaspijské more",
+      "th": "ทะเลศาบแคสเปฺ๊ยน",
+      "czph": "thalésáp khéspijan",
+      "skph": "thalésáp khéspijan",
+      "id": 2146
+    },
+    {
+      "cz": "Severní moře",
+      "sk": "Severné more",
+      "th": "ทะเลเหือ",
+      "czph": "thalé núa",
+      "skph": "thalé núa",
+      "id": 2147
+    },
+    {
+      "cz": "Rudé moře",
+      "sk": "Červené more",
+      "th": "ทะเลแดง",
+      "czph": "thalé déng",
+      "skph": "thalé déng",
+      "id": 2148
+    },
+    {
+      "cz": "Arabské moře",
+      "sk": "Arabské more",
+      "th": "ทะเลอาหรับ",
+      "czph": "thalé árap",
+      "skph": "thalé árap",
+      "id": 2149
+    },
+    {
+      "cz": "Tasmánské moře",
+      "sk": "Tasmánske more",
+      "th": "ทะเลทัสมัน",
+      "czph": "thalé tasman",
+      "skph": "thalé tasman",
+      "id": 2150
+    },
+    {
+      "cz": "Jihočínské moře",
+      "sk": "Juhovýchodné more",
+      "th": "ทะเลจีนใต้",
+      "czph": "thalé džín táj",
+      "skph": "thalé džín táj",
+      "id": 2151
+    },
+    {
+      "cz": "Východočínské moře",
+      "sk": "Východočínske more",
+      "th": "ทะเลจีนตะวันออก",
+      "czph": "thalé džín tavan ók",
+      "skph": "thalé džín tavan ók",
+      "id": 2152
+    },
+    {
+      "cz": "Japonské moře",
+      "sk": "Japonské more",
+      "th": "ทะเลญี่ปุ็น",
+      "czph": "thalé jípun",
+      "skph": "thalé jípun",
+      "id": 2153
+    },
+    {
+      "cz": "Ochotské moře",
+      "sk": "Ochotské more",
+      "th": "ทะเลโอคอตส์ก",
+      "czph": "thalé ókhót",
+      "skph": "thalé ókhót",
+      "id": 2154
+    },
+    {
+      "cz": "Beringovo moře",
+      "sk": "Beringovo moře",
+      "th": "ทะเลแบริ่ง",
+      "czph": "thalé béryng",
+      "skph": "thalé béryng",
+      "id": 2155
+    },
+    {
+      "cz": "Karibské moře",
+      "sk": "Karibské more",
+      "th": "ทะเลแคริบเบียน",
+      "czph": "thalé khérybijan",
+      "skph": "thalé khérybijan",
+      "id": 2156
+    },
+    {
+      "cz": "záliv",
+      "sk": "záliv",
+      "th": "อ่าว",
+      "czph": "áu",
+      "skph": "áu",
+      "id": 2157
+    },
+    {
+      "cz": "Aljašský záliv",
+      "sk": "Aljašský záliv",
+      "th": "อ่าวอลาสก้า",
+      "czph": "áu alaská",
+      "skph": "áu alaská",
+      "id": 2158
+    },
+    {
+      "cz": "Hudsonský záliv",
+      "sk": "Hudsonov záliv",
+      "th": "อ่าวฮัดสัน",
+      "czph": "áu hatsan",
+      "skph": "áu hatsan",
+      "id": 2159
+    },
+    {
+      "cz": "Mexický záliv",
+      "sk": "Mexický záliv",
+      "th": "อ่าวเม็กซิโก",
+      "czph": "áu meksikó",
+      "skph": "áu meksikó",
+      "id": 2160
+    },
+    {
+      "cz": "Guinejský záliv",
+      "sk": "Guinejský záliv",
+      "th": "อ่าวกีนี",
+      "czph": "áu kýný",
+      "skph": "áu kýný",
+      "id": 2161
+    },
+    {
+      "cz": "Perský záliv",
+      "sk": "Perzský záliv",
+      "th": "อ่าวเปอร์เซีย",
+      "czph": "áu pésíja",
+      "skph": "áu pésíja",
+      "id": 2162
+    },
+    {
+      "cz": "Bengálský záliv",
+      "sk": "Bengálsky záliv",
+      "th": "อ่าวเบงกอล",
+      "czph": "áu bengkól",
+      "skph": "áu bengkól",
+      "id": 2163
+    }
+  ]
+}

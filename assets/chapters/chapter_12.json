@@ -1,0 +1,183 @@
+{
+  "id": 12,
+  "name": "Kalendář",
+  "orderIndex": 11,
+  "words": [
+    {
+      "cz": "kalendář",
+      "sk": "kalendár",
+      "th": "ปฏิทิน",
+      "czph": "patythyn",
+      "skph": "patythyn",
+      "id": 447
+    },
+    {
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "th": "เดือน",
+      "czph": "dúan",
+      "skph": "dúan",
+      "id": 448
+    },
+    {
+      "cz": "leden",
+      "sk": "leden",
+      "th": "เดือนมกราคม",
+      "czph": "dúan makarákhom",
+      "skph": "dúan makarákhom",
+      "id": 449
+    },
+    {
+      "cz": "únor",
+      "sk": "február",
+      "th": "เดือนกุมภาพันธ์",
+      "czph": "dúan kumpcháphan",
+      "skph": "dúan kumpcháphan",
+      "id": 450
+    },
+    {
+      "cz": "březen",
+      "sk": "marec",
+      "th": "เดือนมีนาคม",
+      "czph": "dúan mínákhom",
+      "skph": "dúan mínákhom",
+      "id": 451
+    },
+    {
+      "cz": "duben",
+      "sk": "apríl",
+      "th": "เดือนเมษายน",
+      "czph": "dúan mésájon",
+      "skph": "dúan mésájon",
+      "id": 452
+    },
+    {
+      "cz": "květen",
+      "sk": "máj",
+      "th": "เดือนพฦษภาคม",
+      "czph": "dúan prútsaphákhom",
+      "skph": "dúan prútsaphákhom",
+      "id": 453
+    },
+    {
+      "cz": "červen",
+      "sk": "jún",
+      "th": "เดือนมิถุนายน",
+      "czph": "dúan mithunájon",
+      "skph": "dúan mithunájon",
+      "id": 454
+    },
+    {
+      "cz": "červenec",
+      "sk": "červenec",
+      "th": "เดือนกรกฎาคม",
+      "czph": "dúan karakadákhom",
+      "skph": "dúan karakadákhom",
+      "id": 455
+    },
+    {
+      "cz": "srpen",
+      "sk": "august",
+      "th": "เดือนสิงหาคม",
+      "czph": "dúan singhákhom",
+      "skph": "dúan singhákhom",
+      "id": 456
+    },
+    {
+      "cz": "září",
+      "sk": "september",
+      "th": "เดือนกันยายน",
+      "czph": "dúan kanjájon",
+      "skph": "dúan kanjájon",
+      "id": 457
+    },
+    {
+      "cz": "říjen",
+      "sk": "október",
+      "th": "เดือนตุลาคม",
+      "czph": "dúan tulákhom",
+      "skph": "dúan tulákhom",
+      "id": 458
+    },
+    {
+      "cz": "listopad",
+      "sk": "november",
+      "th": "เดือนพฦศจิกายน",
+      "czph": "dúan phrutsadžikájon",
+      "skph": "dúan phrutsadžikájon",
+      "id": 459
+    },
+    {
+      "cz": "prosinec",
+      "sk": "december",
+      "th": "เดือนธันวาคม",
+      "czph": "dúan thanvákhom",
+      "skph": "dúan thanvákhom",
+      "id": 460
+    },
+    {
+      "cz": "den",
+      "sk": "deň",
+      "th": "วัน",
+      "czph": "van",
+      "skph": "van",
+      "id": 461
+    },
+    {
+      "cz": "neděle",
+      "sk": "nedeľa",
+      "th": "วันอาทิตย์",
+      "czph": "van áthyt",
+      "skph": "van áthyt",
+      "id": 462
+    },
+    {
+      "cz": "pondělí",
+      "sk": "pondelok",
+      "th": "วันจันทร์",
+      "czph": "van džan",
+      "skph": "van džan",
+      "id": 463
+    },
+    {
+      "cz": "úterý",
+      "sk": "utorok",
+      "th": "วันอังคาร",
+      "czph": "van anghán",
+      "skph": "van anghán",
+      "id": 464
+    },
+    {
+      "cz": "středa",
+      "sk": "streda",
+      "th": "วันพุธ",
+      "czph": "van phut",
+      "skph": "van phut",
+      "id": 465
+    },
+    {
+      "cz": "čtvrtek",
+      "sk": "čtvrtek",
+      "th": "วันพฦหัสบดี",
+      "czph": "van pharuhat sabodý",
+      "skph": "van pharuhat sabodý",
+      "id": 466
+    },
+    {
+      "cz": "pátek",
+      "sk": "piatok",
+      "th": "วันศุกร์",
+      "czph": "van suk",
+      "skph": "van suk",
+      "id": 467
+    },
+    {
+      "cz": "sobota",
+      "sk": "sobota",
+      "th": "วันสาร์",
+      "czph": "van sao",
+      "skph": "van sao",
+      "id": 468
+    }
+  ]
+}

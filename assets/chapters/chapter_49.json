@@ -1,0 +1,239 @@
+{
+  "id": 49,
+  "name": "Zvířata - hmyz",
+  "orderIndex": 48,
+  "words": [
+    {
+      "cz": "zvířata",
+      "sk": "zvieratá",
+      "th": "สัตว์",
+      "czph": "sat",
+      "skph": "sat",
+      "id": 1628
+    },
+    {
+      "cz": "hmyz",
+      "sk": "hmyz",
+      "th": "แมลง",
+      "czph": "maléng",
+      "skph": "maléng",
+      "id": 1629
+    },
+    {
+      "cz": "larva",
+      "sk": "larva",
+      "th": "ตัวหนอนแมลง",
+      "czph": "tua nón maléng",
+      "skph": "tua nón maléng",
+      "id": 1630
+    },
+    {
+      "cz": "kokon, zámotek",
+      "sk": "kokon, zámok",
+      "th": "ปลอกดักแด้",
+      "czph": "plók dak dé",
+      "skph": "plók dak dé",
+      "id": 1631
+    },
+    {
+      "cz": "housenka",
+      "sk": "húsenica",
+      "th": "ตัวบุ้ง",
+      "czph": "tua bung",
+      "skph": "tua bung",
+      "id": 1632
+    },
+    {
+      "cz": "kukla",
+      "sk": "kukla",
+      "th": "ตัวดักแด้",
+      "czph": "tua dak dé",
+      "skph": "tua dak dé",
+      "id": 1633
+    },
+    {
+      "cz": "kobylka (luční)",
+      "sk": "kobylka (lúčna)",
+      "th": "ตั๊กแตน",
+      "czph": "tak katén",
+      "skph": "tak katén",
+      "id": 1634
+    },
+    {
+      "cz": "cvrček",
+      "sk": "cvrček",
+      "th": "จิ้งหรีด",
+      "czph": "džing rýt",
+      "skph": "džing rýt",
+      "id": 1635
+    },
+    {
+      "cz": "saranče",
+      "sk": "saranče",
+      "th": "ตั๊กแตนยักษ์",
+      "czph": "tak katén jak",
+      "skph": "tak katén jak",
+      "id": 1636
+    },
+    {
+      "cz": "mantis (zoo)",
+      "sk": "mantis (zoo)",
+      "th": "ตั๊กแตนตําข้าว",
+      "czph": "tak katén tam khao",
+      "skph": "tak katén tam khao",
+      "id": 1637
+    },
+    {
+      "cz": "brouk",
+      "sk": "brouk",
+      "th": "ด้วง",
+      "czph": "duang",
+      "skph": "duang",
+      "id": 1638
+    },
+    {
+      "cz": "cikáda",
+      "sk": "cikáda",
+      "th": "จักจั่น",
+      "czph": "džak kadžan",
+      "skph": "džak kadžan",
+      "id": 1639
+    },
+    {
+      "cz": "šváb",
+      "sk": "šváb",
+      "th": "แมลงสาบ",
+      "czph": "maléng sáp",
+      "skph": "maléng sáp",
+      "id": 1640
+    },
+    {
+      "cz": "vážka, šídlo",
+      "sk": "vážka, šídlo",
+      "th": "แมลงปอ",
+      "czph": "maléng pó",
+      "skph": "maléng pó",
+      "id": 1641
+    },
+    {
+      "cz": "motýl",
+      "sk": "motýl",
+      "th": "ผีเสื้อ",
+      "czph": "phý súa",
+      "skph": "phý súa",
+      "id": 1642
+    },
+    {
+      "cz": "světluška",
+      "sk": "svietluška",
+      "th": "หิ่งห้อย",
+      "czph": "hyng hój",
+      "skph": "hyng hój",
+      "id": 1643
+    },
+    {
+      "cz": "termit, všekaz",
+      "sk": "termít, všekaz",
+      "th": "ปลวก",
+      "czph": "pluak",
+      "skph": "pluak",
+      "id": 1644
+    },
+    {
+      "cz": "mravenec",
+      "sk": "mravenec",
+      "th": "มด",
+      "czph": "mot",
+      "skph": "mot",
+      "id": 1645
+    },
+    {
+      "cz": "beruška (zoo)",
+      "sk": "beruška (zoo)",
+      "th": "เต่าทอง",
+      "czph": "tau thóng",
+      "skph": "tau thóng",
+      "id": 1646
+    },
+    {
+      "cz": "komár",
+      "sk": "komár",
+      "th": "ยุง",
+      "czph": "jung",
+      "skph": "jung",
+      "id": 1647
+    },
+    {
+      "cz": "pavouk",
+      "sk": "pavouk",
+      "th": "แมงมุม",
+      "czph": "méng mum",
+      "skph": "méng mum",
+      "id": 1648
+    },
+    {
+      "cz": "pavučina",
+      "sk": "pavučina",
+      "th": "ใยแมงมุม",
+      "czph": "jaj méng mum",
+      "skph": "jaj méng mum",
+      "id": 1649
+    },
+    {
+      "cz": "moucha",
+      "sk": "muška",
+      "th": "แมลงวัน",
+      "czph": "maléng van",
+      "skph": "maléng van",
+      "id": 1650
+    },
+    {
+      "cz": "blecha",
+      "sk": "blcha",
+      "th": "เห้บ / หมัด",
+      "czph": "hep / mat",
+      "skph": "hep / mat",
+      "id": 1651
+    },
+    {
+      "cz": "včela",
+      "sk": "včela",
+      "th": "ผึ้ง",
+      "czph": "phung",
+      "skph": "phung",
+      "id": 1652
+    },
+    {
+      "cz": "vosa",
+      "sk": "vos",
+      "th": "ตัวต่อ",
+      "czph": "tua tó",
+      "skph": "tua tó",
+      "id": 1653
+    },
+    {
+      "cz": "můra",
+      "sk": "múra",
+      "th": "ชีปะขาว",
+      "czph": "čípakháu",
+      "skph": "čípakháu",
+      "id": 1654
+    },
+    {
+      "cz": "stonožka",
+      "sk": "stonožka",
+      "th": "ตะขาบ",
+      "czph": "takháp",
+      "skph": "takháp",
+      "id": 1655
+    },
+    {
+      "cz": "štír",
+      "sk": "škorpión",
+      "th": "แมงป็อง",
+      "czph": "méng póng",
+      "skph": "méng póng",
+      "id": 1656
+    }
+  ]
+}

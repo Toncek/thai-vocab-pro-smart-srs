@@ -1,0 +1,207 @@
+{
+  "id": 17,
+  "name": "Vstupní hala",
+  "orderIndex": 16,
+  "words": [
+    {
+      "cz": "vstupní hala",
+      "sk": "vstupná hala",
+      "th": "ห้องโถง",
+      "czph": "hóng thóng",
+      "skph": "hóng thóng",
+      "id": 574
+    },
+    {
+      "cz": "dveře",
+      "sk": "dvere",
+      "th": "ประต ู",
+      "czph": "pratú",
+      "skph": "pratú",
+      "id": 575
+    },
+    {
+      "cz": "zástrčka",
+      "sk": "zástrčka",
+      "th": "กลอน",
+      "czph": "klón",
+      "skph": "klón",
+      "id": 576
+    },
+    {
+      "cz": "zámek (na klíč)",
+      "sk": "zámok (na kľúč)",
+      "th": "แม่กุญแง",
+      "czph": "maé kundžaé",
+      "skph": "maé kundžaé",
+      "id": 577
+    },
+    {
+      "cz": "zámek (visací)",
+      "sk": "visací zámok",
+      "th": "ล็อค",
+      "czph": "lok",
+      "skph": "lok",
+      "id": 578
+    },
+    {
+      "cz": "klika (kulovitá u dveří)",
+      "sk": "klinka (guľatá pri dverách)",
+      "th": "ลูกบิด",
+      "czph": "lúk bit",
+      "skph": "lúk bit",
+      "id": 579
+    },
+    {
+      "cz": "závěs (u dveří)",
+      "sk": "záves (pri dverách)",
+      "th": "บานพับ",
+      "czph": "bán phap",
+      "skph": "bán phap",
+      "id": 580
+    },
+    {
+      "cz": "klíč",
+      "sk": "kľúč",
+      "th": "กุญแจ",
+      "czph": "kundžaé",
+      "skph": "kundžaé",
+      "id": 581
+    },
+    {
+      "cz": "vypínač",
+      "sk": "vypínač",
+      "th": "สวิตช์ไฟ",
+      "czph": "savit faj",
+      "skph": "savit faj",
+      "id": 582
+    },
+    {
+      "cz": "věšák",
+      "sk": "vesták",
+      "th": "ตะขอแขวนเ อ",
+      "czph": "takhó khvén súa",
+      "skph": "takhó khvén súa",
+      "id": 583
+    },
+    {
+      "cz": "světlo (lampa)",
+      "sk": "svetlo (lampa)",
+      "th": "ดวงไฟ",
+      "czph": "duang faj",
+      "skph": "duang faj",
+      "id": 584
+    },
+    {
+      "cz": "obraz",
+      "sk": "obraz",
+      "th": "รูปภาพ",
+      "czph": "rúp pháp",
+      "skph": "rúp pháp",
+      "id": 585
+    },
+    {
+      "cz": "schodiště",
+      "sk": "schodisko",
+      "th": "บันได",
+      "czph": "bandaj",
+      "skph": "bandaj",
+      "id": 586
+    },
+    {
+      "cz": "zábradlí",
+      "sk": "zábradlie",
+      "th": "ราวบันได",
+      "czph": "ráu bandaj",
+      "skph": "ráu bandaj",
+      "id": 587
+    },
+    {
+      "cz": "schod, stupeň",
+      "sk": "schod, stupeň",
+      "th": "ขั้นบันได",
+      "czph": "khán bandaj",
+      "skph": "khán bandaj",
+      "id": 588
+    },
+    {
+      "cz": "dolní patro, přízemí",
+      "sk": "dolné poschodie, prízemie",
+      "th": "ชั้นล่าง",
+      "czph": "čan láng",
+      "skph": "čan láng",
+      "id": 589
+    },
+    {
+      "cz": "horní patro",
+      "sk": "horné poschodie",
+      "th": "ชั้นบน",
+      "czph": "čan bon",
+      "skph": "čan bon",
+      "id": 590
+    },
+    {
+      "cz": "podlaha",
+      "sk": "podlaha",
+      "th": "พื้นห้อง",
+      "czph": "phún hóng",
+      "skph": "phún hóng",
+      "id": 591
+    },
+    {
+      "cz": "rohožka",
+      "sk": "rohožka",
+      "th": "พรมเช๊ดเท้า",
+      "czph": "phrom čét tháu",
+      "skph": "phrom čét tháu",
+      "id": 592
+    },
+    {
+      "cz": "koberec",
+      "sk": "koberec",
+      "th": "พรมห้อง",
+      "czph": "phrom hóng",
+      "skph": "phrom hóng",
+      "id": 593
+    },
+    {
+      "cz": "telefon",
+      "sk": "telefon",
+      "th": "โทรศัพท์",
+      "czph": "thórasap",
+      "skph": "thórasap",
+      "id": 594
+    },
+    {
+      "cz": "telefon (mobilní)",
+      "sk": "telefón (mobilný)",
+      "th": "โทรศัพท์มือถือ",
+      "czph": "thórasap mú thú",
+      "skph": "thórasap mú thú",
+      "id": 595
+    },
+    {
+      "cz": "záznamník (telefonní)",
+      "sk": "záznamník (telefonný)",
+      "th": "ทูโทรศัพท์",
+      "czph": "hú thórasap",
+      "skph": "hú thórasap",
+      "id": 596
+    },
+    {
+      "cz": "šňůra (telefonní)",
+      "sk": "šnúra (telefonná)",
+      "th": "สายโทรศัพท์",
+      "czph": "sáj thórasap",
+      "skph": "sáj thórasap",
+      "id": 597
+    },
+    {
+      "cz": "telefonní seznam",
+      "sk": "telefonný zoznam",
+      "th": "สมุดโทรศัพท์",
+      "czph": "samut thórasap",
+      "skph": "samut thórasap",
+      "id": 598
+    }
+  ]
+}

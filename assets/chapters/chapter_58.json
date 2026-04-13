@@ -1,0 +1,263 @@
+{
+  "id": 58,
+  "name": "Automobil - uvnitř",
+  "orderIndex": 57,
+  "words": [
+    {
+      "cz": "auto",
+      "sk": "auto",
+      "th": "รถยนต์",
+      "czph": "rot jon",
+      "skph": "rot jon",
+      "id": 1987
+    },
+    {
+      "cz": "sedadlo řidiče",
+      "sk": "sedadlo vodiča",
+      "th": "ที่นั่งคนขับ",
+      "czph": "thý nang khon khap",
+      "skph": "thý nang khon khap",
+      "id": 1988
+    },
+    {
+      "cz": "sedadlo přední",
+      "sk": "sedadlo přední",
+      "th": "ที่นั่งด้านหน้า",
+      "czph": "thý nang dán ná",
+      "skph": "thý nang dán ná",
+      "id": 1989
+    },
+    {
+      "cz": "pás bezpečnostní",
+      "sk": "bezpečnostný pás",
+      "th": "เข็มขัดนิรภัย",
+      "czph": "khem khat nyraphaj",
+      "skph": "khem khat nyraphaj",
+      "id": 1990
+    },
+    {
+      "cz": "volant",
+      "sk": "volant",
+      "th": "พวงมาลัย",
+      "czph": "phuang málaj",
+      "skph": "phuang málaj",
+      "id": 1991
+    },
+    {
+      "cz": "houkačka",
+      "sk": "klakson",
+      "th": "แตร",
+      "czph": "tré",
+      "skph": "tré",
+      "id": 1992
+    },
+    {
+      "cz": "zrcátko zpětné vnější",
+      "sk": "vonkajšie spätné zrkadlo",
+      "th": "กระจกข้าง",
+      "czph": "kradžok kháng",
+      "skph": "kradžok kháng",
+      "id": 1993
+    },
+    {
+      "cz": "klika u dveří auta",
+      "sk": "rukojeť dverí auta",
+      "th": "ที่ปูดประตู",
+      "czph": "thý pét pratú",
+      "skph": "thý pét pratú",
+      "id": 1994
+    },
+    {
+      "cz": "klička okna",
+      "sk": "klička okna",
+      "th": "ที่ไขกระจก",
+      "czph": "thý khaj kradžok",
+      "skph": "thý khaj kradžok",
+      "id": 1995
+    },
+    {
+      "cz": "zámek dveří auta",
+      "sk": "zámok dverí auta",
+      "th": "ที่ล็อคประตู",
+      "czph": "thý lok pratú",
+      "skph": "thý lok pratú",
+      "id": 1996
+    },
+    {
+      "cz": "opěrka ruky",
+      "sk": "opierka ruky",
+      "th": "ที่วางแขน",
+      "czph": "thý váng khén",
+      "skph": "thý váng khén",
+      "id": 1997
+    },
+    {
+      "cz": "stínítko",
+      "sk": "kryt",
+      "th": "ที่บังแดด",
+      "czph": "thý bang dét",
+      "skph": "thý bang dét",
+      "id": 1998
+    },
+    {
+      "cz": "stěrač",
+      "sk": "stierač",
+      "th": "ที่ปดั นํ้ฝน",
+      "czph": "thý pat nám fon",
+      "skph": "thý pat nám fon",
+      "id": 1999
+    },
+    {
+      "cz": "sklo přední",
+      "sk": "predné sklo",
+      "th": "กระจกหน้า",
+      "czph": "kradžok ná",
+      "skph": "kradžok ná",
+      "id": 2000
+    },
+    {
+      "cz": "palubní deska",
+      "sk": "palubní deska",
+      "th": "คอนโซลหม้า",
+      "czph": "khónsól ná",
+      "skph": "khónsól ná",
+      "id": 2001
+    },
+    {
+      "cz": "zrcátko zpětné vnitřní",
+      "sk": "vnútorné spätné zrkadlo",
+      "th": "กระจกมองหลัง",
+      "czph": "kradžok móng lang",
+      "skph": "kradžok móng lang",
+      "id": 2002
+    },
+    {
+      "cz": "rychloměr, tachometr",
+      "sk": "rýchlomer, tachometer",
+      "th": "เข็มวัดความเร็ว",
+      "czph": "khem vát khvám reu",
+      "skph": "khem vát khvám reu",
+      "id": 2003
+    },
+    {
+      "cz": "palivoměr",
+      "sk": "palivomer",
+      "th": "เข็มวัดระดับนํ้ามัน",
+      "czph": "khem vát radap nám man",
+      "skph": "khem vát radap nám man",
+      "id": 2004
+    },
+    {
+      "cz": "otáčkoměr",
+      "sk": "otáčkomer",
+      "th": "เข็มวัดรอบเครื่องยนต์",
+      "czph": "khem vát róp khrúang jon",
+      "skph": "khem vát róp khrúang jon",
+      "id": 2005
+    },
+    {
+      "cz": "přepínač směr. světel",
+      "sk": "prepínač smer. svetiel",
+      "th": "ที่ปูดเปูดไฟเลี้ยว",
+      "czph": "thý pit pét faj lijau",
+      "skph": "thý pit pét faj lijau",
+      "id": 2006
+    },
+    {
+      "cz": "spínací skříňka zapal.",
+      "sk": "spínací skříňka zapal.",
+      "th": "ช่องกุญแจสตาร์ทรถ",
+      "czph": "čóng kundžaé satát rot",
+      "skph": "čóng kundžaé satát rot",
+      "id": 2007
+    },
+    {
+      "cz": "klíček zapalování",
+      "sk": "kľúčka zapálenia",
+      "th": "กุญแจรถ",
+      "czph": "kundžaé rot",
+      "skph": "kundžaé rot",
+      "id": 2008
+    },
+    {
+      "cz": "odkládací schránka",
+      "sk": "úložná schránka",
+      "th": "ช่องเก็บของหน้ารถ",
+      "czph": "čóng kep khóng ná rot",
+      "skph": "čóng kep khóng ná rot",
+      "id": 2009
+    },
+    {
+      "cz": "přepínač klimatizace",
+      "sk": "prepínač klimatizácie",
+      "th": "สวิตช์พัดลมแอร์",
+      "czph": "savit phatlom é",
+      "skph": "savit phatlom é",
+      "id": 2010
+    },
+    {
+      "cz": "autorádio (přehrávač)",
+      "sk": "autorizmus (prehrávač)",
+      "th": "เครื่องเสียงรถยนต์",
+      "czph": "khrúang síjang rot jon",
+      "skph": "khrúang síjang rot jon",
+      "id": 2011
+    },
+    {
+      "cz": "spojka",
+      "sk": "spojka",
+      "th": "คลัทช์",
+      "czph": "khlat",
+      "skph": "khlat",
+      "id": 2012
+    },
+    {
+      "cz": "brzda",
+      "sk": "brzda",
+      "th": "เบรก",
+      "czph": "brék",
+      "skph": "brék",
+      "id": 2013
+    },
+    {
+      "cz": "akcelerátor, „plyn“",
+      "sk": "akcelerátor, „plyn“",
+      "th": "คันเร่ง",
+      "czph": "khanreng",
+      "skph": "khanreng",
+      "id": 2014
+    },
+    {
+      "cz": "brzda ruční",
+      "sk": "ručná brzda",
+      "th": "เบรกมือ",
+      "czph": "brék mú",
+      "skph": "brék mú",
+      "id": 2015
+    },
+    {
+      "cz": "řadící páka automat.",
+      "sk": "radičová páka automat.",
+      "th": "คันเกียร์อัตโนมัต",
+      "czph": "khan kyja atanómat",
+      "skph": "khan kyja atanómat",
+      "id": 2016
+    },
+    {
+      "cz": "řadící páka předlohy",
+      "sk": "radičová páka predlohy",
+      "th": "ที่เปลี่ยนเกียร์",
+      "czph": "thý plijan kyja",
+      "skph": "thý plijan kyja",
+      "id": 2017
+    },
+    {
+      "cz": "hlava řadicí páky",
+      "sk": "hlava řadicí páky",
+      "th": "หัวเกียร์",
+      "czph": "húa kyja",
+      "skph": "húa kyja",
+      "id": 2018
+    }
+  ]
+}
