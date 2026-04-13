@@ -1,0 +1,119 @@
+{
+  "id": 39,
+  "name": "Přístav",
+  "orderIndex": 38,
+  "words": [
+    {
+      "cz": "v přístavu",
+      "sk": "v prístave",
+      "th": "ที่ท่าเรือ",
+      "czph": "thý thá rúa",
+      "skph": "thý thá rúa",
+      "id": 1326
+    },
+    {
+      "cz": "loď osobní",
+      "sk": "osobná loď",
+      "th": "เรือโดยสาร",
+      "czph": "rúa dój sán",
+      "skph": "rúa dój sán",
+      "id": 1327
+    },
+    {
+      "cz": "rychlý člun (ferry)",
+      "sk": "rychlý člun (ferry)",
+      "th": "เรือข้ามฟาก",
+      "czph": "rúa khám fák",
+      "skph": "rúa khám fák",
+      "id": 1328
+    },
+    {
+      "cz": "loď nákladní",
+      "sk": "nákladná loď",
+      "th": "เรือสินค้า",
+      "czph": "rúa sinkhá",
+      "skph": "rúa sinkhá",
+      "id": 1329
+    },
+    {
+      "cz": "lodní taxi",
+      "sk": "lodné taxi",
+      "th": "เรือจ้าง",
+      "czph": "rúa džáng",
+      "skph": "rúa džáng",
+      "id": 1330
+    },
+    {
+      "cz": "přístav",
+      "sk": "prístav",
+      "th": "ท่าเรือ",
+      "czph": "thá rúa",
+      "skph": "thá rúa",
+      "id": 1331
+    },
+    {
+      "cz": "molo",
+      "sk": "molo",
+      "th": "ท่าเทียบเรือ",
+      "czph": "thá thyjap rúa",
+      "skph": "thá thyjap rúa",
+      "id": 1332
+    },
+    {
+      "cz": "kotva",
+      "sk": "kotva",
+      "th": "สมอเรือ",
+      "czph": "samó rúa",
+      "skph": "samó rúa",
+      "id": 1333
+    },
+    {
+      "cz": "nástupiště, můstek",
+      "sk": "nástupiště, můstek",
+      "th": "เทียบท่า",
+      "czph": "thyjap thá",
+      "skph": "thyjap thá",
+      "id": 1334
+    },
+    {
+      "cz": "výstup z lodi",
+      "sk": "výstup z lode",
+      "th": "ออกเรือ",
+      "czph": "ók rúa",
+      "skph": "ók rúa",
+      "id": 1335
+    },
+    {
+      "cz": "plovací vesta",
+      "sk": "plávacia vesta",
+      "th": "แพชูชีพ",
+      "czph": "phé čúčíp",
+      "skph": "phé čúčíp",
+      "id": 1336
+    },
+    {
+      "cz": "potápějící se loď",
+      "sk": "potápačská loď",
+      "th": "เรือล่ม",
+      "czph": "rúa lom",
+      "skph": "rúa lom",
+      "id": 1337
+    },
+    {
+      "cz": "kapitán lodi",
+      "sk": "kapitán lode",
+      "th": "กัปตันเรือ",
+      "czph": "kaptan rúa",
+      "skph": "kaptan rúa",
+      "id": 1338
+    },
+    {
+      "cz": "námořník",
+      "sk": "námořník",
+      "th": "ลูกเรือ",
+      "czph": "lúk krúa",
+      "skph": "lúk krúa",
+      "id": 1339
+    }
+  ]
+}

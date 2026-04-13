@@ -1,0 +1,167 @@
+{
+  "id": 29,
+  "name": "Tradiční thajský kostým",
+  "orderIndex": 28,
+  "words": [
+    {
+      "cz": "kostým (tradiční)",
+      "sk": "kostým (tradičný)",
+      "th": "เครื่องแต่งกาย",
+      "czph": "khrúang téng káj",
+      "skph": "khrúang téng káj",
+      "id": 921
+    },
+    {
+      "cz": "kostým (japonský trad.)",
+      "sk": "kostým (japonský trad.)",
+      "th": "เครื่องแต่งญี่ปุ็น",
+      "czph": "khrúang téng káj jípun",
+      "skph": "khrúang téng káj jípun",
+      "id": 922
+    },
+    {
+      "cz": "plášť pánský, kimono",
+      "sk": "plášť pánský, kimono",
+      "th": "เสื้อคลุมกิโมโน",
+      "czph": "súa khlum kymónó",
+      "skph": "súa khlum kymónó",
+      "id": 923
+    },
+    {
+      "cz": "kalhoty pánské (Jap.)",
+      "sk": "pánske nohavice (jap.)",
+      "th": "กางเกงฮากามะ",
+      "czph": "káng kéng hakama",
+      "skph": "káng kéng hakama",
+      "id": 924
+    },
+    {
+      "cz": "kimono (ženské, Jap.)",
+      "sk": "kimono (ženské, jap.)",
+      "th": "กิโมโน",
+      "czph": "kymónó",
+      "skph": "kymónó",
+      "id": 925
+    },
+    {
+      "cz": "šerpa ke kimonu",
+      "sk": "šerpa ku kimonu",
+      "th": "ผ้าโอบิ",
+      "czph": "phá óbi",
+      "skph": "phá óbi",
+      "id": 926
+    },
+    {
+      "cz": "stuha na šerpě kimona",
+      "sk": "stuha na šerpe kimona",
+      "th": "สายรัดโอบิ",
+      "czph": "sájrat óbi",
+      "skph": "sájrat óbi",
+      "id": 927
+    },
+    {
+      "cz": "dřeváky",
+      "sk": "drevené topánky",
+      "th": "เกี๊ยะ",
+      "czph": "kýja",
+      "skph": "kýja",
+      "id": 928
+    },
+    {
+      "cz": "ponožky (Jap.)",
+      "sk": "ponožky (Jap.)",
+      "th": "ถุงเท้าทะบิ",
+      "czph": "thung tháu thabi",
+      "skph": "thung tháu thabi",
+      "id": 929
+    },
+    {
+      "cz": "sandály (Jap.)",
+      "sk": "sandále (jap.)",
+      "th": "รองเท้าแตะโซริ",
+      "czph": "róng tháu tae sóry",
+      "skph": "róng tháu tae sóry",
+      "id": 930
+    },
+    {
+      "cz": "kimono (ženské, letní)",
+      "sk": "kimono (ženské, letné)",
+      "th": "กิโมโนหน้าร้อน",
+      "czph": "kymónó ná rón",
+      "skph": "kymónó ná rón",
+      "id": 931
+    },
+    {
+      "cz": "šaty taneční (Jap.)",
+      "sk": "tanečné šaty (jap.)",
+      "th": "เสื้อคลุมทันเซ็น",
+      "czph": "súa khlum thansen",
+      "skph": "súa khlum thansen",
+      "id": 932
+    },
+    {
+      "cz": "kostým (thajský trad.)",
+      "sk": "kostým (thajský trad.)",
+      "th": "ชุดไทย",
+      "czph": "čut thaj",
+      "skph": "čut thaj",
+      "id": 933
+    },
+    {
+      "cz": "blůza mužská trad. thaj.",
+      "sk": "blůza mužská trad. thaj.",
+      "th": "เสื้อราชปะแตน",
+      "czph": "súa rátčapaten",
+      "skph": "súa rátčapaten",
+      "id": 934
+    },
+    {
+      "cz": "kalhoty (k trad.th.oděvu)",
+      "sk": "nohavice (k trad.th.oděvu)",
+      "th": "ผ้าม่วง",
+      "czph": "phá múang",
+      "skph": "phá múang",
+      "id": 935
+    },
+    {
+      "cz": "ponožky",
+      "sk": "ponožky",
+      "th": "ถุงท้า",
+      "czph": "thung tháu",
+      "skph": "thung tháu",
+      "id": 936
+    },
+    {
+      "cz": "boty",
+      "sk": "topánky",
+      "th": "รองเท้า",
+      "czph": "róng thau",
+      "skph": "róng thau",
+      "id": 937
+    },
+    {
+      "cz": "šaty (ženské, trad. th.)",
+      "sk": "šaty (ženské, trad. th.)",
+      "th": "ผ้าถุง",
+      "czph": "pháthung",
+      "skph": "pháthung",
+      "id": 938
+    },
+    {
+      "cz": "blůza",
+      "sk": "blúzka",
+      "th": "เสื้อ",
+      "czph": "súa",
+      "skph": "súa",
+      "id": 939
+    },
+    {
+      "cz": "sabaj (šerpa k trad.th.oděvu)",
+      "sk": "sabaj (šerpa k trad.th.oděvu)",
+      "th": "สไบ",
+      "czph": "sabaj",
+      "skph": "sabaj",
+      "id": 940
+    }
+  ]
+}

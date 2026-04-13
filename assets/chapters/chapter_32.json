@@ -1,0 +1,655 @@
+{
+  "id": 32,
+  "name": "Restaurace",
+  "orderIndex": 31,
+  "words": [
+    {
+      "cz": "v restauraci",
+      "sk": "v reštaurácii",
+      "th": "ภายในภัตตาคาร",
+      "czph": "paj naj phat thákhán",
+      "skph": "paj naj phat thákhán",
+      "id": 1044
+    },
+    {
+      "cz": "jídelní lístek",
+      "sk": "jídelní lístek",
+      "th": "รายการอาหาร",
+      "czph": "rájkán áhán",
+      "skph": "rájkán áhán",
+      "id": 1045
+    },
+    {
+      "cz": "menu",
+      "sk": "jedálny lístok",
+      "th": "เมนู",
+      "czph": "ménú",
+      "skph": "ménú",
+      "id": 1046
+    },
+    {
+      "cz": "číšník",
+      "sk": "číšnik",
+      "th": "พนักงานเสิร์ฟชาย",
+      "czph": "phanak ngán sép čáj",
+      "skph": "phanak ngán sép čáj",
+      "id": 1047
+    },
+    {
+      "cz": "číšnice",
+      "sk": "číšnica",
+      "th": "พนักงานเสิร์ฟหญง",
+      "czph": "phanak ngán sép jing",
+      "skph": "phanak ngán sép jing",
+      "id": 1048
+    },
+    {
+      "cz": "zástěra",
+      "sk": "zástera",
+      "th": "ผ้ากันเป฿๊อน",
+      "czph": "phá kan phúan",
+      "skph": "phá kan phúan",
+      "id": 1049
+    },
+    {
+      "cz": "stůl",
+      "sk": "stôl",
+      "th": "โต๊ะ",
+      "czph": "to",
+      "skph": "to",
+      "id": 1050
+    },
+    {
+      "cz": "židle",
+      "sk": "židle",
+      "th": "เก้าอี้",
+      "czph": "kau í",
+      "skph": "kau í",
+      "id": 1051
+    },
+    {
+      "cz": "ubrousek",
+      "sk": "ubrus",
+      "th": "ผ้าเช็ดปาก",
+      "czph": "phá čet pák",
+      "skph": "phá čet pák",
+      "id": 1052
+    },
+    {
+      "cz": "vlhká utěrka",
+      "sk": "vlhká utierka",
+      "th": "ผ้าเช็ดมือ",
+      "czph": "phá čet mú",
+      "skph": "phá čet mú",
+      "id": 1053
+    },
+    {
+      "cz": "lžíce",
+      "sk": "lyžica",
+      "th": "ช้อน",
+      "czph": "čón",
+      "skph": "čón",
+      "id": 1054
+    },
+    {
+      "cz": "vidlička",
+      "sk": "vidlička",
+      "th": "ส้อม",
+      "czph": "sóm",
+      "skph": "sóm",
+      "id": 1055
+    },
+    {
+      "cz": "nůž",
+      "sk": "nôž",
+      "th": "มีด",
+      "czph": "mít",
+      "skph": "mít",
+      "id": 1056
+    },
+    {
+      "cz": "chléb",
+      "sk": "chléb",
+      "th": "ขนมปัง",
+      "czph": "khanom pang",
+      "skph": "khanom pang",
+      "id": 1057
+    },
+    {
+      "cz": "šálek",
+      "sk": "šálik",
+      "th": "ถ้งย",
+      "czph": "thuaj",
+      "skph": "thuaj",
+      "id": 1058
+    },
+    {
+      "cz": "talíř",
+      "sk": "tanier",
+      "th": "จาน",
+      "czph": "džán",
+      "skph": "džán",
+      "id": 1059
+    },
+    {
+      "cz": "popelník",
+      "sk": "popelník",
+      "th": "ที่เขี่ยบุหรี่",
+      "czph": "thý khyja burý",
+      "skph": "thý khyja burý",
+      "id": 1060
+    },
+    {
+      "cz": "zápalky",
+      "sk": "zapaľky",
+      "th": "ไม้ขีดไฟ",
+      "czph": "máj kchýt faj",
+      "skph": "máj kchýt faj",
+      "id": 1061
+    },
+    {
+      "cz": "zapalovač",
+      "sk": "zapaľovač",
+      "th": "ไฟแช็ค",
+      "czph": "fajčék",
+      "skph": "fajčék",
+      "id": 1062
+    },
+    {
+      "cz": "cigarety",
+      "sk": "cigarety",
+      "th": "บุหรี่",
+      "czph": "burý",
+      "skph": "burý",
+      "id": 1063
+    },
+    {
+      "cz": "slánka",
+      "sk": "soľnička",
+      "th": "ขวดเกลือ",
+      "czph": "khúat klúa",
+      "skph": "khúat klúa",
+      "id": 1064
+    },
+    {
+      "cz": "pepřenka",
+      "sk": "čiernička",
+      "th": "ขวดพริกไทย",
+      "czph": "khúat phryk thaj",
+      "skph": "khúat phryk thaj",
+      "id": 1065
+    },
+    {
+      "cz": "víno",
+      "sk": "víno",
+      "th": "ไวน์",
+      "czph": "váj",
+      "skph": "váj",
+      "id": 1066
+    },
+    {
+      "cz": "sklenička na víno",
+      "sk": "sklenenka na víno",
+      "th": "แก้งไวน์",
+      "czph": "kéu váj",
+      "skph": "kéu váj",
+      "id": 1067
+    },
+    {
+      "cz": "vývrtka",
+      "sk": "otvárač",
+      "th": "ที่เปูดไวน์",
+      "czph": "thý pét váj",
+      "skph": "thý pét váj",
+      "id": 1068
+    },
+    {
+      "cz": "whisky",
+      "sk": "whisky",
+      "th": "วิสกื้",
+      "czph": "vitsaký",
+      "skph": "vitsaký",
+      "id": 1069
+    },
+    {
+      "cz": "host",
+      "sk": "hosť",
+      "th": "แขก",
+      "czph": "khék",
+      "skph": "khék",
+      "id": 1070
+    },
+    {
+      "cz": "zákazník, klient",
+      "sk": "zákazník, klient",
+      "th": "ลูกค้า",
+      "czph": "lúk khá",
+      "skph": "lúk khá",
+      "id": 1071
+    },
+    {
+      "cz": "ubrus",
+      "sk": "ubrus",
+      "th": "ผ้าปูโต๊ะ",
+      "czph": "phá pú to",
+      "skph": "phá pú to",
+      "id": 1072
+    },
+    {
+      "cz": "párátko",
+      "sk": "vysávač",
+      "th": "ไม้จิ้มฟัน",
+      "czph": "máj džim fan",
+      "skph": "máj džim fan",
+      "id": 1073
+    },
+    {
+      "cz": "účtenka",
+      "sk": "účtenka",
+      "th": "ใบสั่งอาหาร",
+      "czph": "baj sang áhán",
+      "skph": "baj sang áhán",
+      "id": 1074
+    },
+    {
+      "cz": "pivo (lahev)",
+      "sk": "pivo (fľaša)",
+      "th": "เบียร์ (ขวด)",
+      "czph": "bija (khúat)",
+      "skph": "bija (khúat)",
+      "id": 1075
+    },
+    {
+      "cz": "pivo (plechovka)",
+      "sk": "pivo (plechovka)",
+      "th": "เบียร์ (กระปอง)",
+      "czph": "bija (krapong)",
+      "skph": "bija (krapong)",
+      "id": 1076
+    },
+    {
+      "cz": "restaurace",
+      "sk": "reštaurácia",
+      "th": "ภัตตาคาร",
+      "czph": "phat thákhán",
+      "skph": "phat thákhán",
+      "id": 1077
+    },
+    {
+      "cz": "restaurace (thajská)",
+      "sk": "reštaurácia (thajská)",
+      "th": "ภัตตาคารอาหารไทย",
+      "czph": "phat thákhán áhán thaj",
+      "skph": "phat thákhán áhán thaj",
+      "id": 1078
+    },
+    {
+      "cz": "restaurace (čínskaá)",
+      "sk": "restaurace (čínskaá)",
+      "th": "ภัตตาคารอาหารจีน",
+      "czph": "phat thákhán áhán džín",
+      "skph": "phat thákhán áhán džín",
+      "id": 1079
+    },
+    {
+      "cz": "restaurace (sukijaki)",
+      "sk": "reštaurácia (sukijaki)",
+      "th": "ร้านสุกี้",
+      "czph": "rán suký",
+      "skph": "rán suký",
+      "id": 1080
+    },
+    {
+      "cz": "restaurace (seafood)",
+      "sk": "reštaurácia (morské plody)",
+      "th": "ภัตตาคารอาหารทะเล",
+      "czph": "phat thákhán áhán thalé",
+      "skph": "phat thákhán áhán thalé",
+      "id": 1081
+    },
+    {
+      "cz": "restaurace (nudlárna)",
+      "sk": "reštaurácia (nudlová)",
+      "th": "ร้านก๋วยเตี๋ยว",
+      "czph": "rán kuajtyjao",
+      "skph": "rán kuajtyjao",
+      "id": 1082
+    },
+    {
+      "cz": "restaurace (s vař. rýží)",
+      "sk": "reštaurácia (s var. ryžou)",
+      "th": "ร้านขาวต้ม",
+      "czph": "rán kháo tom",
+      "skph": "rán kháo tom",
+      "id": 1083
+    },
+    {
+      "cz": "noční klub",
+      "sk": "nočný klub",
+      "th": "ไนท์คลับ",
+      "czph": "naj khlab",
+      "skph": "naj khlab",
+      "id": 1084
+    },
+    {
+      "cz": "víčko, uzávěr",
+      "sk": "víčko, uzávěr",
+      "th": "ฝา",
+      "czph": "fá",
+      "skph": "fá",
+      "id": 1085
+    },
+    {
+      "cz": "pivo (točené)",
+      "sk": "pivo (čapované)",
+      "th": "เบียร์สด",
+      "czph": "bija sot",
+      "skph": "bija sot",
+      "id": 1086
+    },
+    {
+      "cz": "barman",
+      "sk": "barman",
+      "th": "บาร์เทนเดอร์",
+      "czph": "báthendé",
+      "skph": "báthendé",
+      "id": 1087
+    },
+    {
+      "cz": "barový pult",
+      "sk": "barový pult",
+      "th": "เคาน์เตอร์",
+      "czph": "kháu té",
+      "skph": "kháu té",
+      "id": 1088
+    },
+    {
+      "cz": "stolička (barová)",
+      "sk": "stolička (barová)",
+      "th": "เก้าอี้หน้าเคาน์เตอร์",
+      "czph": "kau í ná kháu té",
+      "skph": "kau í ná kháu té",
+      "id": 1089
+    },
+    {
+      "cz": "soft drink",
+      "sk": "nealkoholický nápoj",
+      "th": "นํ้าอัดลม",
+      "czph": "nám atlom",
+      "skph": "nám atlom",
+      "id": 1090
+    },
+    {
+      "cz": "džus (ovocný)",
+      "sk": "džus (ovocný)",
+      "th": "นํ้าผลไม้",
+      "czph": "nám phonlamáj",
+      "skph": "nám phonlamáj",
+      "id": 1091
+    },
+    {
+      "cz": "soda",
+      "sk": "sóda",
+      "th": "นํ้าโซดา",
+      "czph": "nam sódá",
+      "skph": "nam sódá",
+      "id": 1092
+    },
+    {
+      "cz": "lihovina, likér",
+      "sk": "liehovina, likér",
+      "th": "เหล้าฝรั่ง",
+      "czph": "lao farang",
+      "skph": "lao farang",
+      "id": 1093
+    },
+    {
+      "cz": "brčko (na pití)",
+      "sk": "slamka (na pitie)",
+      "th": "หลอด",
+      "czph": "lót",
+      "skph": "lót",
+      "id": 1094
+    },
+    {
+      "cz": "led",
+      "sk": "ľad",
+      "th": "นํ้าแข็ง",
+      "czph": "nám kheng",
+      "skph": "nám kheng",
+      "id": 1095
+    },
+    {
+      "cz": "biftek",
+      "sk": "biftek",
+      "th": "สเต็คเนึ้อ",
+      "czph": "saték núa",
+      "skph": "saték núa",
+      "id": 1096
+    },
+    {
+      "cz": "hamburger",
+      "sk": "hamburger",
+      "th": "แฮมเบอร์เกอร์",
+      "czph": "hémbéké",
+      "skph": "hémbéké",
+      "id": 1097
+    },
+    {
+      "cz": "špagety",
+      "sk": "špagety",
+      "th": "สปาเกตตี้",
+      "czph": "sapáket tý",
+      "skph": "sapáket tý",
+      "id": 1098
+    },
+    {
+      "cz": "biftek dušený",
+      "sk": "biftek dusený",
+      "th": "สตูเนึ้อ",
+      "czph": "satú núa",
+      "skph": "satú núa",
+      "id": 1099
+    },
+    {
+      "cz": "omeleta",
+      "sk": "omeleta",
+      "th": "ไข่เจียว",
+      "czph": "khaj džijao",
+      "skph": "khaj džijao",
+      "id": 1100
+    },
+    {
+      "cz": "salát",
+      "sk": "šalát",
+      "th": "สลัด",
+      "czph": "salat",
+      "skph": "salat",
+      "id": 1101
+    },
+    {
+      "cz": "rýže s duš.mas. na kari (Jap)",
+      "sk": "ryža s duš. mäsom na kari (Jap)",
+      "th": "ข้าวแกงกะหรี่",
+      "czph": "kháo kéng karý",
+      "skph": "kháo kéng karý",
+      "id": 1102
+    },
+    {
+      "cz": "smažené ústřice",
+      "sk": "smažené ústřice",
+      "th": "หอยนางรนชุบแปงทอด",
+      "czph": "hój náng rom čup péng thót",
+      "skph": "hój náng rom čup péng thót",
+      "id": 1103
+    },
+    {
+      "cz": "smažené kuře",
+      "sk": "vyprážané kura",
+      "th": "ไก่ทอด",
+      "czph": "kaj thót",
+      "skph": "kaj thót",
+      "id": 1104
+    },
+    {
+      "cz": "kavárna",
+      "sk": "kaviareň",
+      "th": "ร้านกาแพ",
+      "czph": "rán káfé",
+      "skph": "rán káfé",
+      "id": 1105
+    },
+    {
+      "cz": "pivní zahrada",
+      "sk": "pivná záhrada",
+      "th": "เบียร์การ์เดน",
+      "czph": "bija káden",
+      "skph": "bija káden",
+      "id": 1106
+    },
+    {
+      "cz": "zahradní restaurace",
+      "sk": "záhradná reštaurácia",
+      "th": "สวนอาหาร",
+      "czph": "suan áhán",
+      "skph": "suan áhán",
+      "id": 1107
+    },
+    {
+      "cz": "jídelna",
+      "sk": "jedáleň",
+      "th": "โรงอาหาร",
+      "czph": "róng áhán",
+      "skph": "róng áhán",
+      "id": 1108
+    },
+    {
+      "cz": "snídaně",
+      "sk": "raňajky",
+      "th": "อาหารเช้า",
+      "czph": "áhán čáo",
+      "skph": "áhán čáo",
+      "id": 1109
+    },
+    {
+      "cz": "oběd",
+      "sk": "obed",
+      "th": "อาหารกลางวัน",
+      "czph": "áhán kláng van",
+      "skph": "áhán kláng van",
+      "id": 1110
+    },
+    {
+      "cz": "přesnídávka",
+      "sk": "preobedová desiata",
+      "th": "อาหารว่าง",
+      "czph": "áhán váng",
+      "skph": "áhán váng",
+      "id": 1111
+    },
+    {
+      "cz": "večeře",
+      "sk": "večera",
+      "th": "อาหารเย็น",
+      "czph": "áhán jen",
+      "skph": "áhán jen",
+      "id": 1112
+    },
+    {
+      "cz": "jídlo mražené",
+      "sk": "jídlo mražené",
+      "th": "อาหารแช่แข็ง",
+      "czph": "áhán čí kheng",
+      "skph": "áhán čí kheng",
+      "id": 1113
+    },
+    {
+      "cz": "jídlo konzervované",
+      "sk": "konzervované jedlo",
+      "th": "อาหารกระปอ ง",
+      "czph": "áhán krapong",
+      "skph": "áhán krapong",
+      "id": 1114
+    },
+    {
+      "cz": "jídlo sušené",
+      "sk": "sušené jedlo",
+      "th": "อาหารแห้ง",
+      "czph": "áhán héng",
+      "skph": "áhán héng",
+      "id": 1115
+    },
+    {
+      "cz": "jídlo japonské",
+      "sk": "japonské jedlo",
+      "th": "อาหารญี่ปุ็น",
+      "czph": "áhán jípun",
+      "skph": "áhán jípun",
+      "id": 1116
+    },
+    {
+      "cz": "jídlo čínské",
+      "sk": "čínske jedlo",
+      "th": "อาหารจีน",
+      "czph": "áhán džín",
+      "skph": "áhán džín",
+      "id": 1117
+    },
+    {
+      "cz": "jídlo evropské",
+      "sk": "európske jedlo",
+      "th": "อาหารฝรั่ง",
+      "czph": "áhán faranf",
+      "skph": "áhán faranf",
+      "id": 1118
+    },
+    {
+      "cz": "jídlo vegetariánské",
+      "sk": "jídlo vegetariánské",
+      "th": "อาหารมังสวิรัติ",
+      "czph": "áhán mangsavírát",
+      "skph": "áhán mangsavírát",
+      "id": 1119
+    },
+    {
+      "cz": "bílkovina",
+      "sk": "bielkovina",
+      "th": "โปรตีน",
+      "czph": "prótýn",
+      "skph": "prótýn",
+      "id": 1120
+    },
+    {
+      "cz": "tuk",
+      "sk": "tuk",
+      "th": "ไขมัน",
+      "czph": "khaj man",
+      "skph": "khaj man",
+      "id": 1121
+    },
+    {
+      "cz": "škrob",
+      "sk": "škrob",
+      "th": "แปง",
+      "czph": "péng",
+      "skph": "péng",
+      "id": 1122
+    },
+    {
+      "cz": "vitamín",
+      "sk": "vitamín",
+      "th": "ไวตามิน",
+      "czph": "vajtámin",
+      "skph": "vajtámin",
+      "id": 1123
+    },
+    {
+      "cz": "vápník",
+      "sk": "vápnik",
+      "th": "แคลเซี่ยม",
+      "czph": "khélsíjam",
+      "skph": "khélsíjam",
+      "id": 1124
+    }
+  ]
+}

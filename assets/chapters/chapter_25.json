@@ -1,0 +1,271 @@
+{
+  "id": 25,
+  "name": "Sport",
+  "orderIndex": 24,
+  "words": [
+    {
+      "cz": "sport",
+      "sk": "šport",
+      "th": "กีฬา",
+      "czph": "kýlá",
+      "skph": "kýlá",
+      "id": 810
+    },
+    {
+      "cz": "box (thajský)",
+      "sk": "box (thajský)",
+      "th": "มวยไทย",
+      "czph": "muaj thaj",
+      "skph": "muaj thaj",
+      "id": 811
+    },
+    {
+      "cz": "fotbal (thajský)",
+      "sk": "fotbal (thajský)",
+      "th": "ตะกร้อ",
+      "czph": "takró",
+      "skph": "takró",
+      "id": 812
+    },
+    {
+      "cz": "závody lodí",
+      "sk": "závody lodí",
+      "th": "แข่งรือ",
+      "czph": "khéng rúa",
+      "skph": "khéng rúa",
+      "id": 813
+    },
+    {
+      "cz": "sumo",
+      "sk": "sumo",
+      "th": "ซูโม่",
+      "czph": "súmó",
+      "skph": "súmó",
+      "id": 814
+    },
+    {
+      "cz": "judo",
+      "sk": "judo",
+      "th": "ยูโด",
+      "czph": "júdó",
+      "skph": "júdó",
+      "id": 815
+    },
+    {
+      "cz": "karate",
+      "sk": "karate",
+      "th": "คาราเต้",
+      "czph": "kháráté",
+      "skph": "kháráté",
+      "id": 816
+    },
+    {
+      "cz": "aikido (sport)",
+      "sk": "aikido (šport)",
+      "th": "ไอคิโด",
+      "czph": "aikhydó",
+      "skph": "aikhydó",
+      "id": 817
+    },
+    {
+      "cz": "kendo (sport)",
+      "sk": "kendo (sport)",
+      "th": "เคนโด",
+      "czph": "khendó",
+      "skph": "khendó",
+      "id": 818
+    },
+    {
+      "cz": "závody na koních",
+      "sk": "závody na koňoch",
+      "th": "แข่งม้า",
+      "czph": "khéng má",
+      "skph": "khéng má",
+      "id": 819
+    },
+    {
+      "cz": "volejbal",
+      "sk": "volejbal",
+      "th": "วอลเลย์บอล",
+      "czph": "vonlé bón",
+      "skph": "vonlé bón",
+      "id": 820
+    },
+    {
+      "cz": "basketbal",
+      "sk": "basketbal",
+      "th": "บาสเกตบอล",
+      "czph": "báskét bón",
+      "skph": "báskét bón",
+      "id": 821
+    },
+    {
+      "cz": "basebal",
+      "sk": "basebal",
+      "th": "เบสบอล",
+      "czph": "bés bón",
+      "skph": "bés bón",
+      "id": 822
+    },
+    {
+      "cz": "házená",
+      "sk": "házená",
+      "th": "แฮนด์บอล",
+      "czph": "hén bón",
+      "skph": "hén bón",
+      "id": 823
+    },
+    {
+      "cz": "badminton",
+      "sk": "badminton",
+      "th": "แบดมินตัน",
+      "czph": "bétmintan",
+      "skph": "bétmintan",
+      "id": 824
+    },
+    {
+      "cz": "tenis",
+      "sk": "tenis",
+      "th": "เทนนิส",
+      "czph": "thénýs",
+      "skph": "thénýs",
+      "id": 825
+    },
+    {
+      "cz": "hokej",
+      "sk": "hokej",
+      "th": "ฮอกกี้",
+      "czph": "hóký",
+      "skph": "hóký",
+      "id": 826
+    },
+    {
+      "cz": "fotbal (evropský)",
+      "sk": "futbal (európsky)",
+      "th": "ฟุตบอล",
+      "czph": "futbón",
+      "skph": "futbón",
+      "id": 827
+    },
+    {
+      "cz": "fotbal (americký)",
+      "sk": "futbal (americký)",
+      "th": "อเมริกันฟุตบอล",
+      "czph": "amerykan futbón",
+      "skph": "amerykan futbón",
+      "id": 828
+    },
+    {
+      "cz": "plavání, plavat",
+      "sk": "plávanie, plávať",
+      "th": "ว่ยมํ้า",
+      "czph": "váj nám",
+      "skph": "váj nám",
+      "id": 829
+    },
+    {
+      "cz": "golf",
+      "sk": "golf",
+      "th": "กอล์ฟ",
+      "czph": "kóp",
+      "skph": "kóp",
+      "id": 830
+    },
+    {
+      "cz": "ragby",
+      "sk": "rugby",
+      "th": "รักบี้",
+      "czph": "rakbí",
+      "skph": "rakbí",
+      "id": 831
+    },
+    {
+      "cz": "ping pong, stolní tenis",
+      "sk": "ping pong, stolný tenis",
+      "th": "ปูงปอง",
+      "czph": "ping pong",
+      "skph": "ping pong",
+      "id": 832
+    },
+    {
+      "cz": "surfing",
+      "sk": "surfing",
+      "th": "กระดานโต้คลื่น",
+      "czph": "kradán tó khlún",
+      "skph": "kradán tó khlún",
+      "id": 833
+    },
+    {
+      "cz": "závody na kole",
+      "sk": "závody na bicykli",
+      "th": "แข่งจักรยาน",
+      "czph": "khéng džakraján",
+      "skph": "khéng džakraján",
+      "id": 834
+    },
+    {
+      "cz": "bowling, kuželky",
+      "sk": "bowling, kuželky",
+      "th": "โบว์ลิ่ง",
+      "czph": "bóling",
+      "skph": "bóling",
+      "id": 835
+    },
+    {
+      "cz": "gymnastika",
+      "sk": "gymnastika",
+      "th": "ยิมนาสติก",
+      "czph": "jimnástyk",
+      "skph": "jimnástyk",
+      "id": 836
+    },
+    {
+      "cz": "lyžování",
+      "sk": "lyžovanie",
+      "th": "สกี",
+      "czph": "saký",
+      "skph": "saký",
+      "id": 837
+    },
+    {
+      "cz": "snooker, kulečník",
+      "sk": "snooker, kulečník",
+      "th": "สนุกเกอร์",
+      "czph": "sanúk kéo",
+      "skph": "sanúk kéo",
+      "id": 838
+    },
+    {
+      "cz": "wrestling, zápas",
+      "sk": "wrestling, zápas",
+      "th": "มวยปลํ้า",
+      "czph": "muaj plam",
+      "skph": "muaj plam",
+      "id": 839
+    },
+    {
+      "cz": "atletika",
+      "sk": "atletika",
+      "th": "กรีฑา",
+      "czph": "krythá",
+      "skph": "krythá",
+      "id": 840
+    },
+    {
+      "cz": "tělocvična",
+      "sk": "telocvičňa",
+      "th": "โรงยิม",
+      "czph": "róng jim",
+      "skph": "róng jim",
+      "id": 841
+    },
+    {
+      "cz": "hřiště",
+      "sk": "športové ihrisko",
+      "th": "สนาม",
+      "czph": "sanám",
+      "skph": "sanám",
+      "id": 842
+    }
+  ]
+}

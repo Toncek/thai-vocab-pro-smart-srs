@@ -1,0 +1,335 @@
+{
+  "id": 8,
+  "name": "Čas",
+  "orderIndex": 7,
+  "words": [
+    {
+      "cz": "čas",
+      "sk": "čas",
+      "th": "เวลา",
+      "czph": "velá",
+      "skph": "velá",
+      "id": 326
+    },
+    {
+      "cz": "hodiny (nky) (…hodin)",
+      "sk": "hodiny (nky) (…hodín)",
+      "th": "นาฬิกา",
+      "czph": "náliká",
+      "skph": "náliká",
+      "id": 327
+    },
+    {
+      "cz": "hodina",
+      "sk": "hodina",
+      "th": "ชั่วโนง",
+      "czph": "čúa móng",
+      "skph": "čúa móng",
+      "id": 328
+    },
+    {
+      "cz": "minuta",
+      "sk": "minúta",
+      "th": "นาที",
+      "czph": "náthý",
+      "skph": "náthý",
+      "id": 329
+    },
+    {
+      "cz": "vteřina",
+      "sk": "sekunda",
+      "th": "วินาที",
+      "czph": "vináthý",
+      "skph": "vináthý",
+      "id": 330
+    },
+    {
+      "cz": "jedna hodina",
+      "sk": "jedna hodina",
+      "th": "ตีหนฃ่ง",
+      "czph": "tý nung",
+      "skph": "tý nung",
+      "id": 331
+    },
+    {
+      "cz": "dvě hodiny",
+      "sk": "dve hodiny",
+      "th": "ตีสอง",
+      "czph": "tý sóng",
+      "skph": "tý sóng",
+      "id": 332
+    },
+    {
+      "cz": "tři hodiny",
+      "sk": "tři hodiny",
+      "th": "ตีสาม",
+      "czph": "tý sám",
+      "skph": "tý sám",
+      "id": 333
+    },
+    {
+      "cz": "čtyři hodiny",
+      "sk": "štyri hodiny",
+      "th": "ตีสี",
+      "czph": "tý sí",
+      "skph": "tý sí",
+      "id": 334
+    },
+    {
+      "cz": "pět hodin",
+      "sk": "päť hodín",
+      "th": "ตีห้า",
+      "czph": "tý há",
+      "skph": "tý há",
+      "id": 335
+    },
+    {
+      "cz": "šest hodin",
+      "sk": "šesť hodín",
+      "th": "หกโมงเช้า",
+      "czph": "hok móng čau",
+      "skph": "hok móng čau",
+      "id": 336
+    },
+    {
+      "cz": "sedm hodin",
+      "sk": "sedem hodín",
+      "th": "เจ็ดโมงเช้า",
+      "czph": "džet móng čau",
+      "skph": "džet móng čau",
+      "id": 337
+    },
+    {
+      "cz": "osm hodin",
+      "sk": "osem hodín",
+      "th": "แปดโมงเช้า",
+      "czph": "paét móng čau",
+      "skph": "paét móng čau",
+      "id": 338
+    },
+    {
+      "cz": "devět hodin",
+      "sk": "devět hodin",
+      "th": "เก้าโมงเช้า",
+      "czph": "kau móng čau",
+      "skph": "kau móng čau",
+      "id": 339
+    },
+    {
+      "cz": "deset hodin",
+      "sk": "desať hodín",
+      "th": "สิบโมงเช้า",
+      "czph": "sip móng čau",
+      "skph": "sip móng čau",
+      "id": 340
+    },
+    {
+      "cz": "jedenáct hodin",
+      "sk": "jedenásť hodín",
+      "th": "สิบเอ็ดโมงเช้า",
+      "czph": "sip et móng čau",
+      "skph": "sip et móng čau",
+      "id": 341
+    },
+    {
+      "cz": "dvanáct hod., poledne",
+      "sk": "dvanásť hod., polednie",
+      "th": "เทียง",
+      "czph": "thýjang",
+      "skph": "thýjang",
+      "id": 342
+    },
+    {
+      "cz": "třináct hodin",
+      "sk": "trinásť hodín",
+      "th": "บ่ายโมง",
+      "czph": "báj móng",
+      "skph": "báj móng",
+      "id": 343
+    },
+    {
+      "cz": "čtrnáct hodin",
+      "sk": "štrnásť hodín",
+      "th": "บ่ายสองโมง",
+      "czph": "báj sóng móng",
+      "skph": "báj sóng móng",
+      "id": 344
+    },
+    {
+      "cz": "patnáct hodin",
+      "sk": "patnáct hodin",
+      "th": "บ่ายสามโนง",
+      "czph": "báj sám móng",
+      "skph": "báj sám móng",
+      "id": 345
+    },
+    {
+      "cz": "šestnáct hodin",
+      "sk": "šesťnásť hodín",
+      "th": "บ่ายสีโมง",
+      "czph": "báj sí móng",
+      "skph": "báj sí móng",
+      "id": 346
+    },
+    {
+      "cz": "sedmnáct hodin",
+      "sk": "sedemnásť hodín",
+      "th": "บ่ายห้าโมง",
+      "czph": "báj há móng",
+      "skph": "báj há móng",
+      "id": 347
+    },
+    {
+      "cz": "osmnáct hodin",
+      "sk": "osemnásť hodín",
+      "th": "หกโมงเย็น",
+      "czph": "hok móng jen",
+      "skph": "hok móng jen",
+      "id": 348
+    },
+    {
+      "cz": "devatenáct hodin",
+      "sk": "devätnásť hodín",
+      "th": "หนึงทุ่ม",
+      "czph": "nung thum",
+      "skph": "nung thum",
+      "id": 349
+    },
+    {
+      "cz": "dvacet hodin",
+      "sk": "dvadsať hodín",
+      "th": "สองทม ่",
+      "czph": "són thum",
+      "skph": "són thum",
+      "id": 350
+    },
+    {
+      "cz": "dvacet jedna hodin",
+      "sk": "dvadsať jedna hodín",
+      "th": "สามท ่ม",
+      "czph": "sám thum",
+      "skph": "sám thum",
+      "id": 351
+    },
+    {
+      "cz": "dvacet dva hodin",
+      "sk": "dvadsať dva hodín",
+      "th": "สีท ่ม",
+      "czph": "sí thum",
+      "skph": "sí thum",
+      "id": 352
+    },
+    {
+      "cz": "dvacet tři hodin",
+      "sk": "dvadsaťtri hodín",
+      "th": "ห้าท ่ม",
+      "czph": "há thum",
+      "skph": "há thum",
+      "id": 353
+    },
+    {
+      "cz": "půlnoc",
+      "sk": "polnoc",
+      "th": "เที่ยงคืน",
+      "czph": "thýjang khún",
+      "skph": "thýjang khún",
+      "id": 354
+    },
+    {
+      "cz": "den",
+      "sk": "den",
+      "th": "วัน",
+      "czph": "van",
+      "skph": "van",
+      "id": 355
+    },
+    {
+      "cz": "týden",
+      "sk": "týždeň",
+      "th": "สัปดาห์",
+      "czph": "sapadá",
+      "skph": "sapadá",
+      "id": 356
+    },
+    {
+      "cz": "týden (hovor. neděle)",
+      "sk": "týždeň (hovor. nedeľa)",
+      "th": "อาทิตย์",
+      "czph": "áthyt",
+      "skph": "áthyt",
+      "id": 357
+    },
+    {
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "th": "เดือน",
+      "czph": "dúan",
+      "skph": "dúan",
+      "id": 358
+    },
+    {
+      "cz": "rok",
+      "sk": "rok",
+      "th": "ปฺ",
+      "czph": "pí",
+      "skph": "pí",
+      "id": 359
+    },
+    {
+      "cz": "století",
+      "sk": "storočie",
+      "th": "สตวรรษ",
+      "czph": "satavat",
+      "skph": "satavat",
+      "id": 360
+    },
+    {
+      "cz": "včera",
+      "sk": "včera",
+      "th": "เมือวานนี้",
+      "czph": "múa ván ný",
+      "skph": "múa ván ný",
+      "id": 361
+    },
+    {
+      "cz": "dnes",
+      "sk": "dnes",
+      "th": "วันนี้",
+      "czph": "van ný",
+      "skph": "van ný",
+      "id": 362
+    },
+    {
+      "cz": "zítra",
+      "sk": "zajtra",
+      "th": "พร ่งนี้",
+      "czph": "phrung ný",
+      "skph": "phrung ný",
+      "id": 363
+    },
+    {
+      "cz": "pozítří",
+      "sk": "pozajtra",
+      "th": "มะรืนนี้",
+      "czph": "marún ný",
+      "skph": "marún ný",
+      "id": 364
+    },
+    {
+      "cz": "ráno (úsvit, svítání)",
+      "sk": "ráno (úsvit, svitanie)",
+      "th": "อรุณ",
+      "czph": "arun",
+      "skph": "arun",
+      "id": 365
+    },
+    {
+      "cz": "noc",
+      "sk": "noc",
+      "th": "คืน",
+      "czph": "khún",
+      "skph": "khún",
+      "id": 366
+    }
+  ]
+}

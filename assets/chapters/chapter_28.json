@@ -1,0 +1,279 @@
+{
+  "id": 28,
+  "name": "Šaty",
+  "orderIndex": 27,
+  "words": [
+    {
+      "cz": "šaty",
+      "sk": "šaty",
+      "th": "ชุด",
+      "czph": "čut",
+      "skph": "čut",
+      "id": 887
+    },
+    {
+      "cz": "šaty dámské (jednodílné)",
+      "sk": "dámske šaty (jednodielové)",
+      "th": "ชุดแซก",
+      "czph": "čut saék",
+      "skph": "čut saék",
+      "id": 888
+    },
+    {
+      "cz": "šaty dámské (večerní, dlouhé)",
+      "sk": "šaty dámské (večerní, dlouhé)",
+      "th": "ชุดราตรี",
+      "czph": "čut rátrý",
+      "skph": "čut rátrý",
+      "id": 889
+    },
+    {
+      "cz": "šaty (těhotenské)",
+      "sk": "šaty (tehotenské)",
+      "th": "ชุดคลุมท้อง",
+      "czph": "čut khlum thóng",
+      "skph": "čut khlum thóng",
+      "id": 890
+    },
+    {
+      "cz": "blůza (dámská)",
+      "sk": "blúzka (dámska)",
+      "th": "เสื้อผู้หณิง",
+      "czph": "súa phújing",
+      "skph": "súa phújing",
+      "id": 891
+    },
+    {
+      "cz": "sukně",
+      "sk": "sukňa",
+      "th": "กระโปรง",
+      "czph": "krapróng",
+      "skph": "krapróng",
+      "id": 892
+    },
+    {
+      "cz": "košile",
+      "sk": "košeľa",
+      "th": "เสื้อเชิ้ต",
+      "czph": "súa (čoét)",
+      "skph": "súa (čoét)",
+      "id": 893
+    },
+    {
+      "cz": "košile s krátkým rukávem",
+      "sk": "košeľa s krátkym rukávom",
+      "th": "เสื้อเชิ้ตแขนสั้น",
+      "czph": "súa čoét khaén san",
+      "skph": "súa čoét khaén san",
+      "id": 894
+    },
+    {
+      "cz": "kravata",
+      "sk": "kravata",
+      "th": "เนคไท",
+      "czph": "nék thaj",
+      "skph": "nék thaj",
+      "id": 895
+    },
+    {
+      "cz": "pásek, řemen (u kalhot)",
+      "sk": "pásek, remienok (pri nohaviciach)",
+      "th": "เข็มขัด",
+      "czph": "khem khat",
+      "skph": "khem khat",
+      "id": 896
+    },
+    {
+      "cz": "kalhoty",
+      "sk": "nohavice",
+      "th": "กางเกง",
+      "czph": "káng kéng",
+      "skph": "káng kéng",
+      "id": 897
+    },
+    {
+      "cz": "kalhoty (krátké)",
+      "sk": "krátke nohavice",
+      "th": "กางเกงขาสั้น",
+      "czph": "káng kéng khá san",
+      "skph": "káng kéng khá san",
+      "id": 898
+    },
+    {
+      "cz": "boty",
+      "sk": "topánky",
+      "th": "รองเท้า",
+      "czph": "róng thau",
+      "skph": "róng thau",
+      "id": 899
+    },
+    {
+      "cz": "sandály",
+      "sk": "sandále",
+      "th": "รองเท้าแตะ",
+      "czph": "róng thau tae",
+      "skph": "róng thau tae",
+      "id": 900
+    },
+    {
+      "cz": "oblek",
+      "sk": "oblek",
+      "th": "การแต่งกาย",
+      "czph": "kán taéng káj",
+      "skph": "kán taéng káj",
+      "id": 901
+    },
+    {
+      "cz": "v obleku (společenském)",
+      "sk": "v obleku (spoločenskom)",
+      "th": "แต่งกายชุดสากถ",
+      "czph": "taéng káj čut sákon",
+      "skph": "taéng káj čut sákon",
+      "id": 902
+    },
+    {
+      "cz": "čepice",
+      "sk": "čapka",
+      "th": "หมวก",
+      "czph": "múak",
+      "skph": "múak",
+      "id": 903
+    },
+    {
+      "cz": "čepice (s kšiltem)",
+      "sk": "čapka (so šiltom)",
+      "th": "หมวกแก๊ป",
+      "czph": "múak kaép",
+      "skph": "múak kaép",
+      "id": 904
+    },
+    {
+      "cz": "klobouk",
+      "sk": "klobúk",
+      "th": "หมวกปฺก",
+      "czph": "múak pík",
+      "skph": "múak pík",
+      "id": 905
+    },
+    {
+      "cz": "klobouk (bambusový)",
+      "sk": "klobúk (bambusový)",
+      "th": "งอบ",
+      "czph": "ngóp",
+      "skph": "ngóp",
+      "id": 906
+    },
+    {
+      "cz": "uniforma",
+      "sk": "uniforma",
+      "th": "เครื่องแบบ",
+      "czph": "khrúang baéb",
+      "skph": "khrúang baéb",
+      "id": 907
+    },
+    {
+      "cz": "tričko",
+      "sk": "tričko",
+      "th": "เสื้อยืด",
+      "czph": "súa jút",
+      "skph": "súa jút",
+      "id": 908
+    },
+    {
+      "cz": "šortky",
+      "sk": "šortky",
+      "th": "กางเกงขาสั้น",
+      "czph": "káng kéng khá san",
+      "skph": "káng kéng khá san",
+      "id": 909
+    },
+    {
+      "cz": "slipy, spodky",
+      "sk": "slipy, spodky",
+      "th": "กางเกงใน",
+      "czph": "káng kéng naj",
+      "skph": "káng kéng naj",
+      "id": 910
+    },
+    {
+      "cz": "kalhotky",
+      "sk": "kalhotky",
+      "th": "กางเกงใน",
+      "czph": "káng kéng naj",
+      "skph": "káng kéng naj",
+      "id": 911
+    },
+    {
+      "cz": "punčochové kalhoty",
+      "sk": "pančuchové nohavice",
+      "th": "ถุงน่องเต็มตัว",
+      "czph": "thung nóng tem túa",
+      "skph": "thung nóng tem túa",
+      "id": 912
+    },
+    {
+      "cz": "punčochy (dámské)",
+      "sk": "pančuchy (dámske)",
+      "th": "ถุงน่อง",
+      "czph": "thung nóng",
+      "skph": "thung nóng",
+      "id": 913
+    },
+    {
+      "cz": "podprsenka",
+      "sk": "podprsenka",
+      "th": "ยกทรง",
+      "czph": "jok song",
+      "skph": "jok song",
+      "id": 914
+    },
+    {
+      "cz": "ponožky",
+      "sk": "ponožky",
+      "th": "ถุงท้า",
+      "czph": "thung tháu",
+      "skph": "thung tháu",
+      "id": 915
+    },
+    {
+      "cz": "punčochy, podkolenky",
+      "sk": "pančuchy, podkolenky",
+      "th": "ถุงท้ายาว",
+      "czph": "thung tháu jáu",
+      "skph": "thung tháu jáu",
+      "id": 916
+    },
+    {
+      "cz": "plavky",
+      "sk": "plavky",
+      "th": "ชุดว่ยมํ้า",
+      "czph": "čut váj nám",
+      "skph": "čut váj nám",
+      "id": 917
+    },
+    {
+      "cz": "obléci",
+      "sk": "obliecť",
+      "th": "สวม",
+      "czph": "súam",
+      "skph": "súam",
+      "id": 918
+    },
+    {
+      "cz": "oblékat",
+      "sk": "obliekať",
+      "th": "ใส่",
+      "czph": "saj",
+      "skph": "saj",
+      "id": 919
+    },
+    {
+      "cz": "svléknout",
+      "sk": "svliecť",
+      "th": "ถอด",
+      "czph": "thót",
+      "skph": "thót",
+      "id": 920
+    }
+  ]
+}

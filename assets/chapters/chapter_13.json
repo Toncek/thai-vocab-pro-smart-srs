@@ -1,0 +1,231 @@
+{
+  "id": 13,
+  "name": "Zvěrokruh",
+  "orderIndex": 12,
+  "words": [
+    {
+      "cz": "zvěrokruh",
+      "sk": "zverokruh",
+      "th": "ราศี",
+      "czph": "rásí",
+      "skph": "rásí",
+      "id": 469
+    },
+    {
+      "cz": "jména v 12-ti letém cyklu",
+      "sk": "mená v 12-ročnom cykle",
+      "th": "12 นักษตร",
+      "czph": "sip sóng naksat",
+      "skph": "sip sóng naksat",
+      "id": 470
+    },
+    {
+      "cz": "rok",
+      "sk": "rok",
+      "th": "ปฺ",
+      "czph": "pí",
+      "skph": "pí",
+      "id": 471
+    },
+    {
+      "cz": "rok krysy",
+      "sk": "rok potkana",
+      "th": "ปฺชวด",
+      "czph": "pí čuat",
+      "skph": "pí čuat",
+      "id": 472
+    },
+    {
+      "cz": "rok krávy",
+      "sk": "rok kravy",
+      "th": "ปฺฉลู",
+      "czph": "pí čalú",
+      "skph": "pí čalú",
+      "id": 473
+    },
+    {
+      "cz": "rok tygra",
+      "sk": "rok tigra",
+      "th": "ปฺฃาล",
+      "czph": "pí khán",
+      "skph": "pí khán",
+      "id": 474
+    },
+    {
+      "cz": "rok králíka",
+      "sk": "rok králika",
+      "th": "ปฺเถาะ",
+      "czph": "pí tho",
+      "skph": "pí tho",
+      "id": 475
+    },
+    {
+      "cz": "rok draka",
+      "sk": "rok draka",
+      "th": "ปฺมะโรง",
+      "czph": "pí maróng",
+      "skph": "pí maróng",
+      "id": 476
+    },
+    {
+      "cz": "rok hada",
+      "sk": "rok hada",
+      "th": "ปฺมะเส็ง",
+      "czph": "pí maseng",
+      "skph": "pí maseng",
+      "id": 477
+    },
+    {
+      "cz": "rok koně",
+      "sk": "rok koňa",
+      "th": "ปฺมะมีย",
+      "czph": "pí mamíja",
+      "skph": "pí mamíja",
+      "id": 478
+    },
+    {
+      "cz": "rok kozy",
+      "sk": "rok kozy",
+      "th": "ปฺมะแม",
+      "czph": "pí mamaé",
+      "skph": "pí mamaé",
+      "id": 479
+    },
+    {
+      "cz": "rok opice",
+      "sk": "rok opice",
+      "th": "ปฺวอก",
+      "czph": "pí vók",
+      "skph": "pí vók",
+      "id": 480
+    },
+    {
+      "cz": "rok kohouta",
+      "sk": "rok kohúta",
+      "th": "ปฺระกา",
+      "czph": "pí raká",
+      "skph": "pí raká",
+      "id": 481
+    },
+    {
+      "cz": "rok psa",
+      "sk": "rok psa",
+      "th": "ปฺจอ",
+      "czph": "pí džó",
+      "skph": "pí džó",
+      "id": 482
+    },
+    {
+      "cz": "rok prasete",
+      "sk": "rok prasete",
+      "th": "ปฺกุน",
+      "czph": "pí kun",
+      "skph": "pí kun",
+      "id": 483
+    },
+    {
+      "cz": "znamení zvěrokruhu",
+      "sk": "znamenie zverokruhu",
+      "th": "จักรราศี",
+      "czph": "džaka rásí",
+      "skph": "džaka rásí",
+      "id": 484
+    },
+    {
+      "cz": "znamení berana",
+      "sk": "znamenie barana",
+      "th": "ราศีเมษ",
+      "czph": "rásí mét",
+      "skph": "rásí mét",
+      "id": 485
+    },
+    {
+      "cz": "znamení býka",
+      "sk": "znamenie býka",
+      "th": "ราศีพฦษภ",
+      "czph": "rásí phrút sop",
+      "skph": "rásí phrút sop",
+      "id": 486
+    },
+    {
+      "cz": "znamení blíženců",
+      "sk": "znamenie blížencov",
+      "th": "ราศีเมถุน",
+      "czph": "rásí méthun",
+      "skph": "rásí méthun",
+      "id": 487
+    },
+    {
+      "cz": "znamení raka",
+      "sk": "znamení raka",
+      "th": "ราศีกรกฎ",
+      "czph": "rásí kórakot",
+      "skph": "rásí kórakot",
+      "id": 488
+    },
+    {
+      "cz": "znamení lva",
+      "sk": "znamenie leva",
+      "th": "ราศีสิงห์",
+      "czph": "rásí sing",
+      "skph": "rásí sing",
+      "id": 489
+    },
+    {
+      "cz": "znamení panny",
+      "sk": "znamenie panny",
+      "th": "ราศีกันย์",
+      "czph": "rásí kan",
+      "skph": "rásí kan",
+      "id": 490
+    },
+    {
+      "cz": "znamení vah",
+      "sk": "znamenie váh",
+      "th": "ราศีตุลย์",
+      "czph": "rásí tun",
+      "skph": "rásí tun",
+      "id": 491
+    },
+    {
+      "cz": "znamení štíra",
+      "sk": "znamenie škreca",
+      "th": "ราศีพิจิก",
+      "czph": "rásí phydžik",
+      "skph": "rásí phydžik",
+      "id": 492
+    },
+    {
+      "cz": "znamení střelce",
+      "sk": "znamenie strelca",
+      "th": "ราศีธนู",
+      "czph": "rásí thanú",
+      "skph": "rásí thanú",
+      "id": 493
+    },
+    {
+      "cz": "znamení kozoroha",
+      "sk": "znamenie kozoroha",
+      "th": "ราศีนังกร",
+      "czph": "rásí nang kon",
+      "skph": "rásí nang kon",
+      "id": 494
+    },
+    {
+      "cz": "znamení vodnáře",
+      "sk": "znamenie vodnára",
+      "th": "ราศีกุนภ์",
+      "czph": "rásí kum",
+      "skph": "rásí kum",
+      "id": 495
+    },
+    {
+      "cz": "znamení ryb",
+      "sk": "znamenie rýb",
+      "th": "ราศีมีน",
+      "czph": "rásí mín",
+      "skph": "rásí mín",
+      "id": 496
+    }
+  ]
+}

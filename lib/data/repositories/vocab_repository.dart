@@ -36,28 +36,50 @@ class VocabRepository {
   /// Expected shape:
   /// `{ "chapters": [ { "name": "...", "orderIndex": 0, "words": [
   ///   { "cz": "", "sk": "", "th": "", "czph": "", "skph": "" } ] } ] }`
-  Future<void> initializeFromAsset(String jsonPath) async {
-    final existing = await _db.select(_db.chapters).get();
-    if (existing.isNotEmpty) return;
+  Future<void> initializeFromAssets() async {
+    final manifestContent = await rootBundle.loadString('AssetManifest.json');
+    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
 
-    final raw = await rootBundle.loadString(jsonPath);
-    final data = await isolateJsonDecode(raw);
-    final chaptersJson = data['chapters'] as List<dynamic>? ?? [];
+    final chapterPaths = manifestMap.keys
+        .where((String key) => key.startsWith('assets/chapters/') && key.endsWith('.json'))
+        .toList();
+
+    for (final path in chapterPaths) {
+      final raw = await rootBundle.loadString(path);
+      await upsertChapterFromJson(raw);
+    }
+  }
+
+  Future<void> upsertChapterFromJson(String jsonString) async {
+    final data = await isolateJsonDecode(jsonString);
+
+    final chapterId = (data['id'] as num?)?.toInt();
+    final name = data['name'] as String? ?? 'Unknown Chapter';
+    final orderIndex = (data['orderIndex'] as num?)?.toInt() ?? 0;
+
+    if (chapterId == null) {
+      throw Exception('Chapter JSON is missing "id"');
+    }
 
     await _db.transaction(() async {
-      for (final rawChapter in chaptersJson) {
-        final m = rawChapter as Map<String, dynamic>;
-        final name = m['title'] as String? ?? 'Unknown Chapter';
-        final orderIndex = (m['orderIndex'] as num?)?.toInt() ?? 0;
-        final chapterId = await _db.into(_db.chapters).insert(
-              ChaptersCompanion.insert(name: name, orderIndex: orderIndex),
-            );
+      await _db.into(_db.chapters).insertOnConflictUpdate(
+        ChaptersCompanion.insert(
+          id: Value(chapterId),
+          name: name,
+          orderIndex: orderIndex,
+        ),
+      );
 
-        final wordsJson = m['words'] as List<dynamic>? ?? [];
-        final wordCompanions = <WordsCompanion>[];
-        for (final rawWord in wordsJson) {
-          final w = rawWord as Map<String, dynamic>;
+      final wordsJson = data['words'] as List<dynamic>? ?? [];
+      final wordCompanions = <WordsCompanion>[];
+
+      for (final rawWord in wordsJson) {
+        final w = rawWord as Map<String, dynamic>;
+        final wordId = (w['id'] as num?)?.toInt();
+
+        if (wordId != null) {
           wordCompanions.add(WordsCompanion.insert(
+            id: Value(wordId),
             chapterId: chapterId,
             cz: w['cz'] as String? ?? '',
             sk: w['sk'] as String? ?? '',
@@ -66,12 +88,12 @@ class VocabRepository {
             skph: w['skph'] as String? ?? '',
           ));
         }
-        
-        if (wordCompanions.isNotEmpty) {
-          await _db.batch((batch) {
-            batch.insertAll(_db.words, wordCompanions);
-          });
-        }
+      }
+
+      if (wordCompanions.isNotEmpty) {
+        await _db.batch((batch) {
+          batch.insertAllOnConflictUpdate(_db.words, wordCompanions);
+        });
       }
     });
   }

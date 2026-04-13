@@ -1,0 +1,103 @@
+{
+  "id": 60,
+  "name": "Automobil - motor",
+  "orderIndex": 59,
+  "words": [
+    {
+      "cz": "auto",
+      "sk": "auto",
+      "th": "รถยนต์",
+      "czph": "rot jon",
+      "skph": "rot jon",
+      "id": 2045
+    },
+    {
+      "cz": "motor",
+      "sk": "motor",
+      "th": "เครื่องยนต ์",
+      "czph": "khrúang jon",
+      "skph": "khrúang jon",
+      "id": 2046
+    },
+    {
+      "cz": "filtr vzduchu",
+      "sk": "filtr vzduchu",
+      "th": "หม้อกรองอากาศ",
+      "czph": "mók róng ákát",
+      "skph": "mók róng ákát",
+      "id": 2047
+    },
+    {
+      "cz": "rozdělovač",
+      "sk": "rozdelovač",
+      "th": "จานจ่าย",
+      "czph": "džán džáj",
+      "skph": "džán džáj",
+      "id": 2048
+    },
+    {
+      "cz": "zapalovací svíčka",
+      "sk": "zapaľovacia sviečka",
+      "th": "หัวเทียน",
+      "czph": "húa thyjan",
+      "skph": "húa thyjan",
+      "id": 2049
+    },
+    {
+      "cz": "baterie",
+      "sk": "batéria",
+      "th": "แบตเตอรี่",
+      "czph": "béttérý",
+      "skph": "béttérý",
+      "id": 2050
+    },
+    {
+      "cz": "karburátor",
+      "sk": "karburátor",
+      "th": "คาร์บูเรเตอร์",
+      "czph": "khábúrété",
+      "skph": "khábúrété",
+      "id": 2051
+    },
+    {
+      "cz": "řemen (motor)",
+      "sk": "remien (motor)",
+      "th": "สายพาน",
+      "czph": "sáj phán",
+      "skph": "sáj phán",
+      "id": 2052
+    },
+    {
+      "cz": "hlava válce",
+      "sk": "hlava válce",
+      "th": "ฝาสูบ",
+      "czph": "fá súp",
+      "skph": "fá súp",
+      "id": 2053
+    },
+    {
+      "cz": "chladič (auta)",
+      "sk": "chladič (autá)",
+      "th": "หม้อนํ้า",
+      "czph": "mó nám",
+      "skph": "mó nám",
+      "id": 2054
+    },
+    {
+      "cz": "víčko chladiče",
+      "sk": "kryt chladiča",
+      "th": "ฝาหม้อนํ้า",
+      "czph": "fá mó nám",
+      "skph": "fá mó nám",
+      "id": 2055
+    },
+    {
+      "cz": "měrka oleje",
+      "sk": "merka oleja",
+      "th": "สายวัดนํ้ามันเครื่อง",
+      "czph": "sáj vát nám man khrúang",
+      "skph": "sáj vát nám man khrúang",
+      "id": 2056
+    }
+  ]
+}

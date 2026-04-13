@@ -1,0 +1,375 @@
+{
+  "id": 51,
+  "name": "Povolání, profese",
+  "orderIndex": 50,
+  "words": [
+    {
+      "cz": "povolání",
+      "sk": "povolanie",
+      "th": "อาชีพ",
+      "czph": "áčíp",
+      "skph": "áčíp",
+      "id": 1706
+    },
+    {
+      "cz": "člověk, osoba",
+      "sk": "človek, osoba",
+      "th": "คน",
+      "czph": "khon",
+      "skph": "khon",
+      "id": 1707
+    },
+    {
+      "cz": "člověk mající profesi-ve složeninách",
+      "sk": "člověk mající profesi-ve složeninách",
+      "th": "ผู้",
+      "czph": "phú",
+      "skph": "phú",
+      "id": 1708
+    },
+    {
+      "cz": "člověk mající znalost-ve složeninách",
+      "sk": "člověk mající znalost-ve složeninách",
+      "th": "นัก",
+      "czph": "nak",
+      "skph": "nak",
+      "id": 1709
+    },
+    {
+      "cz": "člověk mající původ- ve složeninách",
+      "sk": "člověk mající původ- ve složeninách",
+      "th": "ชาว",
+      "czph": "čáu",
+      "skph": "čáu",
+      "id": 1710
+    },
+    {
+      "cz": "tvůrce, výrobce",
+      "sk": "tvorca, výrobca",
+      "th": "ช่าง",
+      "czph": "čáng",
+      "skph": "čáng",
+      "id": 1711
+    },
+    {
+      "cz": "kadeřník",
+      "sk": "kaderník",
+      "th": "ช่างแต่งผม",
+      "czph": "čáng téng phom",
+      "skph": "čáng téng phom",
+      "id": 1712
+    },
+    {
+      "cz": "krejčí, švadlena",
+      "sk": "krejčí, švadlena",
+      "th": "ช่างตัดเสึ้อ",
+      "czph": "čáng tat súa",
+      "skph": "čáng tat súa",
+      "id": 1713
+    },
+    {
+      "cz": "architekt",
+      "sk": "architekt",
+      "th": "สถาปนิก",
+      "czph": "satháphanyk",
+      "skph": "satháphanyk",
+      "id": 1714
+    },
+    {
+      "cz": "inženýr (vedoucí pracovník ne titul)",
+      "sk": "inženýr (vedoucí pracovník ne titul)",
+      "th": "วิศวกร",
+      "czph": "vitsavakón",
+      "skph": "vitsavakón",
+      "id": 1715
+    },
+    {
+      "cz": "truhlář, tesař",
+      "sk": "tesár, stolár",
+      "th": "ช่างไม้",
+      "czph": "čáng máj",
+      "skph": "čáng máj",
+      "id": 1716
+    },
+    {
+      "cz": "fotograf (profese)",
+      "sk": "fotograf (povolanie)",
+      "th": "ช่างถ่ายรูป",
+      "czph": "čáng tháj rúp",
+      "skph": "čáng tháj rúp",
+      "id": 1717
+    },
+    {
+      "cz": "řezník",
+      "sk": "rezník",
+      "th": "คมขายเนึ้อ",
+      "czph": "khon kháj núa",
+      "skph": "khon kháj núa",
+      "id": 1718
+    },
+    {
+      "cz": "prodavač zeleniny",
+      "sk": "prodavač zeleniny",
+      "th": "คมขายผัก",
+      "czph": "khon kháj phak",
+      "skph": "khon kháj phak",
+      "id": 1719
+    },
+    {
+      "cz": "prodavač ovoce",
+      "sk": "predavač ovocia",
+      "th": "คมขายผลไม้",
+      "czph": "khon kháj phonlamáj",
+      "skph": "khon kháj phonlamáj",
+      "id": 1720
+    },
+    {
+      "cz": "květinář",
+      "sk": "kvetinár",
+      "th": "คมขายดอกไม้",
+      "czph": "khon kháj dok máj",
+      "skph": "khon kháj dok máj",
+      "id": 1721
+    },
+    {
+      "cz": "pekař, prodavač pečiva",
+      "sk": "pekár, predavač pečiva",
+      "th": "คมขายขนมปัง",
+      "czph": "khon kháj khanom pang",
+      "skph": "khon kháj khanom pang",
+      "id": 1722
+    },
+    {
+      "cz": "prodavač ryb",
+      "sk": "predavač rýb",
+      "th": "คมขายปลา",
+      "czph": "khon khaj plá",
+      "skph": "khon khaj plá",
+      "id": 1723
+    },
+    {
+      "cz": "zpěvák",
+      "sk": "spevák",
+      "th": "นักร้อง",
+      "czph": "nak róng",
+      "skph": "nak róng",
+      "id": 1724
+    },
+    {
+      "cz": "herec",
+      "sk": "herec",
+      "th": "นักแสดง",
+      "czph": "nak sadéng",
+      "skph": "nak sadéng",
+      "id": 1725
+    },
+    {
+      "cz": "model, modelka",
+      "sk": "model, modelka",
+      "th": "นางแบบ/นายแบบ",
+      "czph": "nángbér, nájbér",
+      "skph": "nángbér, nájbér",
+      "id": 1726
+    },
+    {
+      "cz": "hlasatel",
+      "sk": "hlasateľ",
+      "th": "โฆษก",
+      "czph": "khósok",
+      "skph": "khósok",
+      "id": 1727
+    },
+    {
+      "cz": "kouzelník",
+      "sk": "kúzelník",
+      "th": "นักแสดงกล",
+      "czph": "nak sadéng kon",
+      "skph": "nak sadéng kon",
+      "id": 1728
+    },
+    {
+      "cz": "režisér (filmový)",
+      "sk": "režisér (filmový)",
+      "th": "ผู้กํากับภาพยนตร์",
+      "czph": "phú kamkap pháphajon",
+      "skph": "phú kamkap pháphajon",
+      "id": 1729
+    },
+    {
+      "cz": "novinář",
+      "sk": "novinár",
+      "th": "นักหนังสือพิมพ ์",
+      "czph": "nak nangsú phym",
+      "skph": "nak nangsú phym",
+      "id": 1730
+    },
+    {
+      "cz": "novinář",
+      "sk": "novinár",
+      "th": "ผู้สื่อข่าว",
+      "czph": "phú sú kháu",
+      "skph": "phú sú kháu",
+      "id": 1731
+    },
+    {
+      "cz": "doručovatel novin",
+      "sk": "doručovateľ novín",
+      "th": "คนส่งหนังสื่อพิมพ ์",
+      "czph": "khon song nangsú phym",
+      "skph": "khon song nangsú phym",
+      "id": 1732
+    },
+    {
+      "cz": "letuška",
+      "sk": "letuška",
+      "th": "แอรํโฮสเตส",
+      "czph": "éhóstét",
+      "skph": "éhóstét",
+      "id": 1733
+    },
+    {
+      "cz": "pilot",
+      "sk": "pilot",
+      "th": "นักบิน",
+      "czph": "nak bin",
+      "skph": "nak bin",
+      "id": 1734
+    },
+    {
+      "cz": "obchodník",
+      "sk": "obchodník",
+      "th": "นักธุรกิจ",
+      "czph": "nak thurákyt",
+      "skph": "nak thurákyt",
+      "id": 1735
+    },
+    {
+      "cz": "spisovatel",
+      "sk": "spisovateľ",
+      "th": "นักประพันธ์",
+      "czph": "nak praphan",
+      "skph": "nak praphan",
+      "id": 1736
+    },
+    {
+      "cz": "voják",
+      "sk": "voják",
+      "th": "ทหาร",
+      "czph": "thahán",
+      "skph": "thahán",
+      "id": 1737
+    },
+    {
+      "cz": "policista",
+      "sk": "policajt",
+      "th": "ตํารวจ",
+      "czph": "tamruat",
+      "skph": "tamruat",
+      "id": 1738
+    },
+    {
+      "cz": "soudce",
+      "sk": "súdca",
+      "th": "ผู้พิพากษา",
+      "czph": "phúphypháksá",
+      "skph": "phúphypháksá",
+      "id": 1739
+    },
+    {
+      "cz": "advokát",
+      "sk": "advokát",
+      "th": "ทนาย",
+      "czph": "thanáj",
+      "skph": "thanáj",
+      "id": 1740
+    },
+    {
+      "cz": "doktor, lékař",
+      "sk": "doktor, lekár",
+      "th": "หมอ/ แพทย์",
+      "czph": "mó, phét",
+      "skph": "mó, phét",
+      "id": 1741
+    },
+    {
+      "cz": "ošetřovatelka, sestra",
+      "sk": "opatrovateľka, sestra",
+      "th": "นางพยาบาล",
+      "czph": "náng phajábán",
+      "skph": "náng phajábán",
+      "id": 1742
+    },
+    {
+      "cz": "řidič",
+      "sk": "řidič",
+      "th": "คนขับรถ",
+      "czph": "khon khap rot",
+      "skph": "khon khap rot",
+      "id": 1743
+    },
+    {
+      "cz": "zubař, dentista",
+      "sk": "zubár, dentista",
+      "th": "หมอฟัน/ ทันตแพทย์",
+      "czph": "mó fan, than taphét",
+      "skph": "mó fan, than taphét",
+      "id": 1744
+    },
+    {
+      "cz": "sekretářka",
+      "sk": "sekretárka",
+      "th": "เลขานุการ",
+      "czph": "lékhánukán",
+      "skph": "lékhánukán",
+      "id": 1745
+    },
+    {
+      "cz": "učitel",
+      "sk": "učiteľ",
+      "th": "ครู",
+      "czph": "khrú",
+      "skph": "khrú",
+      "id": 1746
+    },
+    {
+      "cz": "žák",
+      "sk": "žiak",
+      "th": "นักเรียน",
+      "czph": "nak rýjan",
+      "skph": "nak rýjan",
+      "id": 1747
+    },
+    {
+      "cz": "student",
+      "sk": "študent",
+      "th": "นักศึกษา",
+      "czph": "nak suksá",
+      "skph": "nak suksá",
+      "id": 1748
+    },
+    {
+      "cz": "obchodník (-nice)",
+      "sk": "obchodník (-nice)",
+      "th": "พ่อค้า/ แม่ค้า",
+      "czph": "phó khá, mé khá",
+      "skph": "phó khá, mé khá",
+      "id": 1749
+    },
+    {
+      "cz": "rybář",
+      "sk": "rybár",
+      "th": "ชาวประมง",
+      "czph": "čáu pramong",
+      "skph": "čáu pramong",
+      "id": 1750
+    },
+    {
+      "cz": "farmář",
+      "sk": "farmár",
+      "th": "เกษตรกร",
+      "czph": "kasét takon",
+      "skph": "kasét takon",
+      "id": 1751
+    }
+  ]
+}

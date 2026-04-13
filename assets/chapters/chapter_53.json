@@ -1,0 +1,311 @@
+{
+  "id": 53,
+  "name": "Poštovní úřad",
+  "orderIndex": 52,
+  "words": [
+    {
+      "cz": "poštovní úřad",
+      "sk": "poštová úrad",
+      "th": "ที่ไปรษณีย์",
+      "czph": "thý prajsaný",
+      "skph": "thý prajsaný",
+      "id": 1788
+    },
+    {
+      "cz": "pošta",
+      "sk": "pošta",
+      "th": "ไปรษณีย ์",
+      "czph": "prajsaný",
+      "skph": "prajsaný",
+      "id": 1789
+    },
+    {
+      "cz": "úředník (poštovní)",
+      "sk": "úředník (poštovní)",
+      "th": "เจ้าหน้าที่/ไปรษณีย์/",
+      "czph": "džaunáthý (prajsaný)",
+      "skph": "džaunáthý (prajsaný)",
+      "id": 1790
+    },
+    {
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "th": "ตู้ไปรษณีย ์",
+      "czph": "tú prajsaný",
+      "skph": "tú prajsaný",
+      "id": 1791
+    },
+    {
+      "cz": "pošťák",
+      "sk": "pošťák",
+      "th": "บุรุษไปรษณยี ์",
+      "czph": "burut prajsaný",
+      "skph": "burut prajsaný",
+      "id": 1792
+    },
+    {
+      "cz": "dopis",
+      "sk": "list",
+      "th": "จดหมาย",
+      "czph": "džotmáj",
+      "skph": "džotmáj",
+      "id": 1793
+    },
+    {
+      "cz": "dopis (letecká pošta)",
+      "sk": "list (letecká pošta)",
+      "th": "จดหมายอากาศ",
+      "czph": "džotmáj ákát",
+      "skph": "džotmáj ákát",
+      "id": 1794
+    },
+    {
+      "cz": "obálka (dopisní)",
+      "sk": "obalka (listná)",
+      "th": "ซอง",
+      "czph": "sóng",
+      "skph": "sóng",
+      "id": 1795
+    },
+    {
+      "cz": "pohlednice",
+      "sk": "pohlednice",
+      "th": "ไปรษณียบัตร",
+      "czph": "prajsaný jabat",
+      "skph": "prajsaný jabat",
+      "id": 1796
+    },
+    {
+      "cz": "papír (dopisní)",
+      "sk": "papier (listný)",
+      "th": "กระดาษเขียนจดหมาย",
+      "czph": "kradát khýjan džotmáj",
+      "skph": "kradát khýjan džotmáj",
+      "id": 1797
+    },
+    {
+      "cz": "známka (poštovní)",
+      "sk": "známka (poštová)",
+      "th": "แสตมป",
+      "czph": "satém",
+      "skph": "satém",
+      "id": 1798
+    },
+    {
+      "cz": "adresát (jméno příjemce)",
+      "sk": "adresát (meno príjemcu)",
+      "th": "ชื่อผู้รับ",
+      "czph": "čú phúrap",
+      "skph": "čú phúrap",
+      "id": 1799
+    },
+    {
+      "cz": "adresa",
+      "sk": "adresa",
+      "th": "ที่อยู่",
+      "czph": "thýjú",
+      "skph": "thýjú",
+      "id": 1800
+    },
+    {
+      "cz": "odesílatel",
+      "sk": "odosielateľ",
+      "th": "ผู้ส่ง",
+      "czph": "phú song",
+      "skph": "phú song",
+      "id": 1801
+    },
+    {
+      "cz": "PSČ (pošt.směr.číslo)",
+      "sk": "PSČ (pošt.směr.číslo)",
+      "th": "รหัศไปรษณยี ์",
+      "czph": "rahat prajsaný",
+      "skph": "rahat prajsaný",
+      "id": 1802
+    },
+    {
+      "cz": "balík",
+      "sk": "balík",
+      "th": "พัสดุไปรษณยี ์",
+      "czph": "phatsadu prajsaný",
+      "skph": "phatsadu prajsaný",
+      "id": 1803
+    },
+    {
+      "cz": "krabice (papírová)",
+      "sk": "krabica (papierová)",
+      "th": "กล่องกระดาษ",
+      "czph": "klóng kradát",
+      "skph": "klóng kradát",
+      "id": 1804
+    },
+    {
+      "cz": "lepící páska",
+      "sk": "lepiaca páska",
+      "th": "เทปกาว",
+      "czph": "thépkáu",
+      "skph": "thépkáu",
+      "id": 1805
+    },
+    {
+      "cz": "provázek",
+      "sk": "šnúra",
+      "th": "เชือก",
+      "czph": "čúak",
+      "skph": "čúak",
+      "id": 1806
+    },
+    {
+      "cz": "letecká pošta",
+      "sk": "letecká pošta",
+      "th": "ทางอากาศ",
+      "czph": "tháng ákát",
+      "skph": "tháng ákát",
+      "id": 1807
+    },
+    {
+      "cz": "námořní pošta",
+      "sk": "námořní pošta",
+      "th": "ทางเรือ",
+      "czph": "tháng rúa",
+      "skph": "tháng rúa",
+      "id": 1808
+    },
+    {
+      "cz": "expres",
+      "sk": "expres",
+      "th": "ด่วน",
+      "czph": "duan",
+      "skph": "duan",
+      "id": 1809
+    },
+    {
+      "cz": "doporučeně",
+      "sk": "odporúčane",
+      "th": "ลงทะเบียน",
+      "czph": "long thabijan",
+      "skph": "long thabijan",
+      "id": 1810
+    },
+    {
+      "cz": "telegram",
+      "sk": "telegram",
+      "th": "โทรเลข",
+      "czph": "thóra lék",
+      "skph": "thóra lék",
+      "id": 1811
+    },
+    {
+      "cz": "křehké zboží",
+      "sk": "krehký tovar",
+      "th": "ของแตก",
+      "czph": "khóng ték",
+      "skph": "khóng ték",
+      "id": 1812
+    },
+    {
+      "cz": "tiskopis",
+      "sk": "tlačová podoba",
+      "th": "สิ่งตีพิมพ ์",
+      "czph": "sintý phym",
+      "skph": "sintý phym",
+      "id": 1813
+    },
+    {
+      "cz": "telefon",
+      "sk": "telefón",
+      "th": "โทรศัพท์",
+      "czph": "thórasap",
+      "skph": "thórasap",
+      "id": 1814
+    },
+    {
+      "cz": "telefon pro vnitrostátní hovor",
+      "sk": "telefon pro vnitrostátní hovor",
+      "th": "โทรศัพท์ทางไกลในประเทศ",
+      "czph": "thórasapthángklajnajprathét",
+      "skph": "thórasapthángklajnajprathét",
+      "id": 1815
+    },
+    {
+      "cz": "telefon pro mezinárod hovory",
+      "sk": "telefon pro mezinárod hovory",
+      "th": "โทรศัพท์ทางไกลต่างประเทศ",
+      "czph": "thórasapthángklajtángprathét",
+      "skph": "thórasapthángklajtángprathét",
+      "id": 1816
+    },
+    {
+      "cz": "telefon (veřejný)",
+      "sk": "telefón (verejný)",
+      "th": "โทรศัพท์สาธารณะ",
+      "czph": "thórasap sáthárana",
+      "skph": "thórasap sáthárana",
+      "id": 1817
+    },
+    {
+      "cz": "telefon (mobilní)",
+      "sk": "telefón (mobilný)",
+      "th": "โทรศัพท์มือถือ",
+      "czph": "thórasap mú thú",
+      "skph": "thórasap mú thú",
+      "id": 1818
+    },
+    {
+      "cz": "telefonní seznam",
+      "sk": "telefonní seznam",
+      "th": "สมุดโทรศัพท์",
+      "czph": "samut thórasap",
+      "skph": "samut thórasap",
+      "id": 1819
+    },
+    {
+      "cz": "Žluté stránky (tel.)",
+      "sk": "Žlté stránky (tel.)",
+      "th": "โทรศัพท์หน้าเหลือง",
+      "czph": "thórasap ná lúang",
+      "skph": "thórasap ná lúang",
+      "id": 1820
+    },
+    {
+      "cz": "sluchátko (telefonní)",
+      "sk": "slúchadlo (telefonické)",
+      "th": "หูโทรศัพท์",
+      "czph": "hú thórasap",
+      "skph": "hú thórasap",
+      "id": 1821
+    },
+    {
+      "cz": "telefonní přístroj",
+      "sk": "telefonický prístroj",
+      "th": "เครื่องโทรศัพท์",
+      "czph": "khrúang thórasap",
+      "skph": "khrúang thórasap",
+      "id": 1822
+    },
+    {
+      "cz": "telefonní budka",
+      "sk": "telefonná budka",
+      "th": "ตู้โทรศัพท์",
+      "czph": "tú thórasap",
+      "skph": "tú thórasap",
+      "id": 1823
+    },
+    {
+      "cz": "telefonní šňůra",
+      "sk": "telefonná šnúra",
+      "th": "สายโทรศัพท์",
+      "czph": "sáj thórasap",
+      "skph": "sáj thórasap",
+      "id": 1824
+    },
+    {
+      "cz": "telefonní karta",
+      "sk": "telefonní karta",
+      "th": "บัตโทรศัพท์",
+      "czph": "bat thórasap",
+      "skph": "bat thórasap",
+      "id": 1825
+    }
+  ]
+}
