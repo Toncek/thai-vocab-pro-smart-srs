@@ -31,7 +31,6 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
-assets/slovnik_kapitoly.json
 
 # Symbolication related
 app.*.symbols
