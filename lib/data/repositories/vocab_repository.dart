@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:drift/drift.dart' show OrderingTerm, Value;
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show rootBundle, AssetManifest;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
 import 'package:thai_vocab_pro/data/database/app_database.dart';
@@ -37,10 +37,9 @@ class VocabRepository {
   /// `{ "chapters": [ { "name": "...", "orderIndex": 0, "words": [
   ///   { "cz": "", "sk": "", "th": "", "czph": "", "skph": "" } ] } ] }`
   Future<void> initializeFromAssets() async {
-    final manifestContent = await rootBundle.loadString('AssetManifest.json');
-    final Map<String, dynamic> manifestMap = json.decode(manifestContent);
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
 
-    final chapterPaths = manifestMap.keys
+    final chapterPaths = manifest.listAssets()
         .where((String key) => key.startsWith('assets/chapters/') && key.endsWith('.json'))
         .toList();
 
