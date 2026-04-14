@@ -53,12 +53,12 @@ class VocabRepository {
   Future<void> upsertChapterFromJson(String jsonString) async {
     final data = await isolateJsonDecode(jsonString);
 
-    final chapterId = (data['id'] as num?)?.toInt();
-    final name = data['name'] as String? ?? 'Unknown Chapter';
-    final orderIndex = (data['orderIndex'] as num?)?.toInt() ?? 0;
+    final chapterId = (data['chapter_id'] as num?)?.toInt() ?? (data['id'] as num?)?.toInt();
+    final name = data['title_sk'] as String? ?? data['title_cz'] as String? ?? data['name'] as String? ?? 'Unknown Chapter';
+    final orderIndex = (data['orderIndex'] as num?)?.toInt() ?? chapterId ?? 0;
 
     if (chapterId == null) {
-      throw Exception('Chapter JSON is missing "id"');
+      throw Exception('Chapter JSON is missing "id" or "chapter_id"');
     }
 
     await _db.transaction(() async {
@@ -71,23 +71,26 @@ class VocabRepository {
       );
 
       final wordsJson = data['words'] as List<dynamic>? ?? [];
+      final sentencesJson = data['sentences'] as List<dynamic>? ?? [];
+      final allItems = [...wordsJson, ...sentencesJson];
+
       final wordCompanions = <WordsCompanion>[];
+      var idx = 1;
 
-      for (final rawWord in wordsJson) {
+      for (final rawWord in allItems) {
         final w = rawWord as Map<String, dynamic>;
-        final wordId = (w['id'] as num?)?.toInt();
+        final wordId = (w['id'] as num?)?.toInt() ?? (chapterId * 1000 + idx);
 
-        if (wordId != null) {
-          wordCompanions.add(WordsCompanion.insert(
-            id: Value(wordId),
-            chapterId: chapterId,
-            cz: w['cz'] as String? ?? '',
-            sk: w['sk'] as String? ?? '',
-            th: w['th'] as String? ?? '',
-            czph: w['czph'] as String? ?? '',
-            skph: w['skph'] as String? ?? '',
-          ));
-        }
+        wordCompanions.add(WordsCompanion.insert(
+          id: Value(wordId),
+          chapterId: chapterId,
+          cz: w['cz'] as String? ?? '',
+          sk: w['sk'] as String? ?? '',
+          th: w['th'] as String? ?? '',
+          czph: w['czph'] as String? ?? '',
+          skph: w['skph'] as String? ?? w['czph'] as String? ?? '',
+        ));
+        idx++;
       }
 
       if (wordCompanions.isNotEmpty) {
