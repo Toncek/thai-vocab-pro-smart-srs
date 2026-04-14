@@ -1,327 +1,191 @@
 {
-  "id": 5,
-  "name": "Spojky, předložky",
-  "orderIndex": 4,
+  "chapter_id": 5,
+  "title_cz": "Jídlo a pití",
+  "title_sk": "Jedlo a pitie",
+  "title_th": "อาหารและเครื่องดื่ม",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "spojky,předložky",
-      "sk": "spojky,predložky",
-      "th": "สันธาน, บุพบท",
-      "czph": "san thán, bup bot",
-      "skph": "san thán, bup bot",
-      "id": 215
+      "th": "อาหาร",
+      "cz": "jídlo",
+      "sk": "jedlo",
+      "czph": "á hán"
     },
     {
-      "cz": "a",
-      "sk": "a",
-      "th": "และ",
-      "czph": "le",
-      "skph": "le",
-      "id": 216
+      "th": "น้ำ",
+      "cz": "voda",
+      "sk": "voda",
+      "czph": "nam"
     },
     {
-      "cz": "s",
-      "sk": "s",
-      "th": "กับ",
-      "czph": "kap",
-      "skph": "kap",
-      "id": 217
+      "th": "ข้าว",
+      "cz": "rýže",
+      "sk": "ryža",
+      "czph": "kháu"
     },
     {
-      "cz": "ale",
-      "sk": "ale",
-      "th": "แต่",
-      "czph": "té",
-      "skph": "té",
-      "id": 218
+      "th": "กิน",
+      "cz": "jíst",
+      "sk": "jesť",
+      "czph": "kin"
     },
     {
-      "cz": "nebo",
-      "sk": "alebo",
-      "th": "หรือ",
-      "czph": "rú",
-      "skph": "rú",
-      "id": 219
+      "th": "ดื่ม",
+      "cz": "pít",
+      "sk": "piť",
+      "czph": "dúm"
     },
     {
-      "cz": "že",
-      "sk": "že",
-      "th": "ว่า",
-      "czph": "vá",
-      "skph": "vá",
-      "id": 220
+      "th": "อร่อย",
+      "cz": "chutný",
+      "sk": "chutný",
+      "czph": "arój"
     },
     {
-      "cz": "bez",
-      "sk": "bez",
-      "th": "โดยไม่",
-      "czph": "dój maj",
-      "skph": "dój maj",
-      "id": 221
+      "th": "เผ็ด",
+      "cz": "pálivý",
+      "sk": "pikantný",
+      "czph": "phet"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้น",
-      "czph": "vén",
-      "skph": "vén",
-      "id": 222
+      "th": "หวาน",
+      "cz": "sladký",
+      "sk": "sladký",
+      "czph": "ván"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้นแต่",
-      "czph": "vén té",
-      "skph": "vén té",
-      "id": 223
+      "th": "เค็ม",
+      "cz": "slaný",
+      "sk": "slaný",
+      "czph": "khem"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "ยกเว้น",
-      "czph": "jok vén",
-      "skph": "jok vén",
-      "id": 224
+      "th": "เปรี้ยว",
+      "cz": "kyselý",
+      "sk": "kyslý",
+      "czph": "pryjao"
     },
     {
-      "cz": "z (odkud)",
-      "sk": "z (odkiaľ)",
-      "th": "จาก",
-      "czph": "džák",
-      "skph": "džák",
-      "id": 225
+      "th": "หมู",
+      "cz": "vepřové",
+      "sk": "bravčové",
+      "czph": "mú"
     },
     {
-      "cz": "v (uvnitř)",
-      "sk": "v (vnútri)",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj",
-      "id": 226
+      "th": "ไก่",
+      "cz": "kuřecí",
+      "sk": "kuracie",
+      "czph": "kaj"
     },
     {
-      "cz": "v",
-      "sk": "v",
-      "th": "ภายใน",
-      "czph": "pháj naj",
-      "skph": "pháj naj",
-      "id": 227
+      "th": "ปลา",
+      "cz": "ryba",
+      "sk": "ryba",
+      "czph": "plá"
     },
     {
-      "cz": "na",
-      "sk": "na",
-      "th": "บน",
-      "czph": "bon",
-      "skph": "bon",
-      "id": 228
+      "th": "ผัก",
+      "cz": "zelenina",
+      "sk": "zelenina",
+      "czph": "phak"
     },
     {
-      "cz": "pod",
-      "sk": "pod",
-      "th": "ใต้",
-      "czph": "taj",
-      "skph": "taj",
-      "id": 229
+      "th": "ผลไม้",
+      "cz": "ovoce",
+      "sk": "ovocie",
+      "czph": "phonlamáj"
     },
     {
-      "cz": "do (místně)",
-      "sk": "do (miestne)",
-      "th": "ที",
-      "czph": "thý",
-      "skph": "thý",
-      "id": 230
+      "th": "กาแฟ",
+      "cz": "káva",
+      "sk": "káva",
+      "czph": "ká fé"
     },
     {
-      "cz": "k (směrem k …)",
-      "sk": "k (smerom k …)",
-      "th": "ทิศ",
-      "czph": "thyt",
-      "skph": "thyt",
-      "id": 231
+      "th": "ชา",
+      "cz": "čaj",
+      "sk": "čaj",
+      "czph": "čá"
     },
     {
-      "cz": "podél, po",
-      "sk": "popri, po",
-      "th": "ตาม",
-      "czph": "thám",
-      "skph": "thám",
-      "id": 232
+      "th": "หิว",
+      "cz": "mít hlad",
+      "sk": "byť hladný",
+      "czph": "hiu"
     },
     {
-      "cz": "čím, s čím, přes, skrz",
-      "sk": "čím, s čím, cez, skrz",
-      "th": "ทาง",
-      "czph": "tháng",
-      "skph": "tháng",
-      "id": 233
+      "th": "อิ่ม",
+      "cz": "být sytý",
+      "sk": "byť sýty",
+      "czph": "im"
     },
     {
-      "cz": "čím (pomocí čeho)",
-      "sk": "čím (pomocou čoho)",
-      "th": "ด้วย",
-      "czph": "dúaj",
-      "skph": "dúaj",
-      "id": 234
+      "th": "ร้านอาหาร",
+      "cz": "restaurace",
+      "sk": "reštaurácia",
+      "czph": "rán á hán"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันหิวข้าว",
+      "cz": "Mám hlad.",
+      "sk": "Som hladný.",
+      "czph": "čan hiu kháu"
     },
     {
-      "cz": "vyrobeno z čeho",
-      "sk": "vyrobeno z čeho",
-      "th": "ทําด้วย",
-      "czph": "tham dúaj",
-      "skph": "tham dúaj",
-      "id": 235
+      "th": "อาหารอร่อยมาก",
+      "cz": "Jídlo je velmi chutné.",
+      "sk": "Jedlo je veľmi chutné.",
+      "czph": "á hán arój mák"
     },
     {
-      "cz": "aby, proto aby",
-      "sk": "aby, preto aby",
-      "th": "เพือ",
-      "czph": "phúa",
-      "skph": "phúa",
-      "id": 236
+      "th": "ผมไม่กินเผ็ด",
+      "cz": "Nejím pálivé.",
+      "sk": "Nejem pikantné.",
+      "czph": "phom maj kin phet"
     },
     {
-      "cz": "aby, proto aby",
-      "sk": "aby, preto aby",
-      "th": "ให",
-      "czph": "haj",
-      "skph": "haj",
-      "id": 237
+      "th": "ขอน้ำครับ",
+      "cz": "Prosím vodu.",
+      "sk": "Prosím vodu.",
+      "czph": "khó nam khrap"
     },
     {
-      "cz": "aby, proto aby",
-      "sk": "aby, preto aby",
-      "th": "เพือว่า",
-      "czph": "phúa vá",
-      "skph": "phúa vá",
-      "id": 238
+      "th": "ฉันชอบผลไม้",
+      "cz": "Mám ráda ovoce.",
+      "sk": "Mám rada ovocie.",
+      "czph": "čan čóp phonlamáj"
     },
     {
-      "cz": "aby, proto aby",
-      "sk": "aby, preto aby",
-      "th": "เพือให",
-      "czph": "phúa haj",
-      "skph": "phúa haj",
-      "id": 239
+      "th": "กาแฟร้อน",
+      "cz": "Horká káva.",
+      "sk": "Horúca káva.",
+      "czph": "ká fé rón"
     },
     {
-      "cz": "proto",
-      "sk": "preto",
-      "th": "เพราะ",
-      "czph": "phro",
-      "skph": "phro",
-      "id": 240
+      "th": "กินข้าวกับไก่",
+      "cz": "Jíst rýži s kuřecím.",
+      "sk": "Jesť ryžu s kuracím.",
+      "czph": "kin kháu kap kaj"
     },
     {
-      "cz": "proto",
-      "sk": "preto",
-      "th": "เพราะฉะนั้น",
-      "czph": "phro ča nan",
-      "skph": "phro ča nan",
-      "id": 241
+      "th": "ปลาอร่อยไหม",
+      "cz": "Je ryba dobrá?",
+      "sk": "Je ryba dobrá?",
+      "czph": "plá arój maj"
     },
     {
-      "cz": "protože",
-      "sk": "pretože",
-      "th": "เพราะว่า",
-      "czph": "phro vá",
-      "skph": "phro vá",
-      "id": 242
+      "th": "ผมอิ่มแล้ว",
+      "cz": "Jsem plný.",
+      "sk": "Som plný.",
+      "czph": "phom im léu"
     },
     {
-      "cz": "protože",
-      "sk": "pretože",
-      "th": "เป่นเพราะ",
-      "czph": "pen phro",
-      "skph": "pen phro",
-      "id": 243
-    },
-    {
-      "cz": "takže, tedy, proto tedy",
-      "sk": "takže, teda, preto teda",
-      "th": "จึง",
-      "czph": "džung",
-      "skph": "džung",
-      "id": 244
-    },
-    {
-      "cz": "takže, tedy, proto tedy",
-      "sk": "takže, teda, preto teda",
-      "th": "ดังนั้น",
-      "czph": "dang nan",
-      "skph": "dang nan",
-      "id": 245
-    },
-    {
-      "cz": "pro, proč, pro co",
-      "sk": "pro, proč, pro co",
-      "th": "สําหรับ",
-      "czph": "samrap",
-      "skph": "samrap",
-      "id": 246
-    },
-    {
-      "cz": "pro",
-      "sk": "pre",
-      "th": "ให",
-      "czph": "haj",
-      "skph": "haj",
-      "id": 247
-    },
-    {
-      "cz": "jak…tak",
-      "sk": "ako…tak",
-      "th": "ทั้ง…ทั้ง",
-      "czph": "thang…thang",
-      "skph": "thang…thang",
-      "id": 248
-    },
-    {
-      "cz": "i když, ačkoli",
-      "sk": "aj keď, hoci",
-      "th": "แม้ว่า",
-      "czph": "mé vá",
-      "skph": "mé vá",
-      "id": 249
-    },
-    {
-      "cz": "do (jet do)",
-      "sk": "do (iť do)",
-      "th": "ที",
-      "czph": "thý",
-      "skph": "thý",
-      "id": 250
-    },
-    {
-      "cz": "(vítejte) v",
-      "sk": "(vítejte) v",
-      "th": "สู",
-      "czph": "sú",
-      "skph": "sú",
-      "id": 251
-    },
-    {
-      "cz": "(směrem) ke",
-      "sk": "(smerom) k",
-      "th": "ทิศ",
-      "czph": "thyt",
-      "skph": "thyt",
-      "id": 252
-    },
-    {
-      "cz": "než (srovnávání)",
-      "sk": "než (porovnávanie)",
-      "th": "กวา",
-      "czph": "kvá",
-      "skph": "kvá",
-      "id": 253
-    },
-    {
-      "cz": "čím … tím",
-      "sk": "čím … tým",
-      "th": "ยิ่ง … ยิ่ง",
-      "czph": "jing … jing",
-      "skph": "jing … jing",
-      "id": 254
+      "th": "ไปร้านอาหาร",
+      "cz": "Jít do restaurace.",
+      "sk": "Ísť do reštaurácie.",
+      "czph": "paj rán á hán"
     }
   ]
 }

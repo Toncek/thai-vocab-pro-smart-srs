@@ -1,335 +1,191 @@
 {
-  "id": 1,
-  "name": "Číslice",
-  "orderIndex": 0,
+  "chapter_id": 1,
+  "title_cz": "Pozdravy",
+  "title_sk": "Pozdravy",
+  "title_th": "การทักทาย",
+  "level": "začátečník",
   "words": [
     {
-      "cz": "číslice",
-      "sk": "číslice",
-      "th": "ตัวเลข",
-      "czph": "túa lék",
-      "skph": "túa lék",
-      "id": 1
+      "th": "สวัสดี",
+      "cz": "dobrý den",
+      "sk": "dobrý deň",
+      "czph": "savat dý"
     },
     {
-      "cz": "nula",
-      "sk": "nula",
-      "th": "ศูนย์",
-      "czph": "sún",
-      "skph": "sún",
-      "id": 2
+      "th": "ครับ",
+      "cz": "ano / částice (muži)",
+      "sk": "áno / častica (muži)",
+      "czph": "khrap"
     },
     {
-      "cz": "jedna",
-      "sk": "jedna",
-      "th": "หนึ่ง",
-      "czph": "nung",
-      "skph": "nung",
-      "id": 3
+      "th": "ค่ะ",
+      "cz": "ano / částice (ženy)",
+      "sk": "áno / častica (ženy)",
+      "czph": "kha"
     },
     {
-      "cz": "dvě",
-      "sk": "dve",
-      "th": "สอง",
-      "czph": "sóng",
-      "skph": "sóng",
-      "id": 4
+      "th": "ขอบคุณ",
+      "cz": "děkuji",
+      "sk": "ďakujem",
+      "czph": "khóp khun"
     },
     {
-      "cz": "tři",
-      "sk": "tri",
-      "th": "สาม",
-      "czph": "sám",
-      "skph": "sám",
-      "id": 5
+      "th": "ขอโทษ",
+      "cz": "promiňte",
+      "sk": "prepáčte",
+      "czph": "khó thót"
     },
     {
-      "cz": "čtyři",
-      "sk": "štyri",
-      "th": "สี่",
-      "czph": "sí",
-      "skph": "sí",
-      "id": 6
+      "th": "ไม่เป็นไร",
+      "cz": "to nic, není zač",
+      "sk": "to nič, niet za čo",
+      "czph": "maj pen raj"
     },
     {
-      "cz": "pět",
-      "sk": "päť",
-      "th": "ห้า",
-      "czph": "há",
-      "skph": "há",
-      "id": 7
+      "th": "ลาก่อน",
+      "cz": "na shledanou",
+      "sk": "dovidenia",
+      "czph": "lá kón"
     },
     {
-      "cz": "šest",
-      "sk": "šesť",
-      "th": "หก",
-      "czph": "hok",
-      "skph": "hok",
-      "id": 8
+      "th": "สบายดีไหม",
+      "cz": "jak se máte?",
+      "sk": "ako sa máte?",
+      "czph": "sabáj dý maj"
     },
     {
-      "cz": "sedm",
-      "sk": "sedm",
-      "th": "เจ็ด",
-      "czph": "džet",
-      "skph": "džet",
-      "id": 9
+      "th": "สบายดี",
+      "cz": "mám se dobře",
+      "sk": "mám sa dobre",
+      "czph": "sabáj dý"
     },
     {
-      "cz": "osm",
-      "sk": "osem",
-      "th": "แปด",
-      "czph": "paét",
-      "skph": "paét",
-      "id": 10
+      "th": "ยินดีที่ได้รู้จัก",
+      "cz": "těší mě",
+      "sk": "teší ma",
+      "czph": "jin dý thí daj rú (džak)"
     },
     {
-      "cz": "devět",
-      "sk": "deväť",
-      "th": "เก้า",
-      "czph": "kau",
-      "skph": "kau",
-      "id": 11
+      "th": "ใช่",
+      "cz": "ano",
+      "sk": "áno",
+      "czph": "čaj"
     },
     {
-      "cz": "deset",
-      "sk": "desiat",
-      "th": "สิบ",
-      "czph": "sip",
-      "skph": "sip",
-      "id": 12
+      "th": "ไม่ใช่",
+      "cz": "ne",
+      "sk": "nie",
+      "czph": "maj čaj"
     },
     {
-      "cz": "jedenáct",
-      "sk": "jedenásť",
-      "th": "สิบเอ็ด",
-      "czph": "sip et",
-      "skph": "sip et",
-      "id": 13
+      "th": "พบกันใหม่",
+      "cz": "na viděnou",
+      "sk": "do videnia",
+      "czph": "phop kan maj"
     },
     {
-      "cz": "dvanáct",
-      "sk": "dvanásť",
-      "th": "สิบสอง",
-      "czph": "sip sóng",
-      "skph": "sip sóng",
-      "id": 14
+      "th": "โชคดี",
+      "cz": "hodně štěstí",
+      "sk": "veľa šťastia",
+      "czph": "čó khadý"
     },
     {
-      "cz": "třináct",
-      "sk": "třináct",
-      "th": "สิบสาม",
-      "czph": "sip sám",
-      "skph": "sip sám",
-      "id": 15
+      "th": "ฉัน",
+      "cz": "já (ženy)",
+      "sk": "ja (ženy)",
+      "czph": "čan"
     },
     {
-      "cz": "dvacet",
-      "sk": "dvadsať",
-      "th": "ยี่สิบ",
-      "czph": "jí sip",
-      "skph": "jí sip",
-      "id": 16
+      "th": "ผม",
+      "cz": "já (muži)",
+      "sk": "ja (muži)",
+      "czph": "phom"
     },
     {
-      "cz": "dvacet jedna",
-      "sk": "dvadsať jedna",
-      "th": "ยี่สิบเอ็ด",
-      "czph": "jí sip et",
-      "skph": "jí sip et",
-      "id": 17
+      "th": "คุณ",
+      "cz": "vy / ty",
+      "sk": "vy / ty",
+      "czph": "khun"
     },
     {
-      "cz": "dvacet dva",
-      "sk": "dvadsať dva",
-      "th": "ยี่สิบสอง",
-      "czph": "jí sip sóng",
-      "skph": "jí sip sóng",
-      "id": 18
+      "th": "เขา",
+      "cz": "on / ona",
+      "sk": "on / ona",
+      "czph": "khau"
     },
     {
-      "cz": "třicet",
-      "sk": "tridsať",
-      "th": "สามสิบ",
-      "czph": "sám sip",
-      "skph": "sám sip",
-      "id": 19
+      "th": "เรา",
+      "cz": "my",
+      "sk": "my",
+      "czph": "rao"
     },
     {
-      "cz": "sto",
-      "sk": "sto",
-      "th": "ร้อย",
-      "czph": "rój",
-      "skph": "rój",
-      "id": 20
+      "th": "พบ",
+      "cz": "potkat",
+      "sk": "stretnúť",
+      "czph": "phop"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "สวัสดีครับ",
+      "cz": "Dobrý den (říká muž).",
+      "sk": "Dobrý deň (hovorí muž).",
+      "czph": "savat dý khrap"
     },
     {
-      "cz": "stojedna",
-      "sk": "stojedna",
-      "th": "ร้ยเอ็ด",
-      "czph": "rój ét",
-      "skph": "rój ét",
-      "id": 21
+      "th": "สวัสดีค่ะ",
+      "cz": "Dobrý den (říká žena).",
+      "sk": "Dobrý deň (hovorí žena).",
+      "czph": "savat dý kha"
     },
     {
-      "cz": "dvěstě",
-      "sk": "dvesto",
-      "th": "สองร้อย",
-      "czph": "sóng rój",
-      "skph": "sóng rój",
-      "id": 22
+      "th": "ขอบคุณครับ",
+      "cz": "Děkuji (říká muž).",
+      "sk": "Ďakujem (hovorí muž).",
+      "czph": "khóp khun khrap"
     },
     {
-      "cz": "třista",
-      "sk": "tristo",
-      "th": "สวมร้อย",
-      "czph": "sám rój",
-      "skph": "sám rój",
-      "id": 23
+      "th": "สบายดีไหมครับ",
+      "cz": "Jak se máte?",
+      "sk": "Ako sa máte?",
+      "czph": "sabáj dý maj khrap"
     },
     {
-      "cz": "tisíc",
-      "sk": "tisíc",
-      "th": "พัน",
-      "czph": "phan",
-      "skph": "phan",
-      "id": 24
+      "th": "ฉันสบายดีค่ะ",
+      "cz": "Mám se dobře (říká žena).",
+      "sk": "Mám sa dobre (hovorí žena).",
+      "czph": "čan sabáj dý kha"
     },
     {
-      "cz": "deset tisíc",
-      "sk": "desiat tisíc",
-      "th": "หมื่น",
-      "czph": "mún",
-      "skph": "mún",
-      "id": 25
+      "th": "ผมสบายดีครับ",
+      "cz": "Mám se dobře (říká muž).",
+      "sk": "Mám sa dobre (hovorí muž).",
+      "czph": "phom sabáj dý khrap"
     },
     {
-      "cz": "sto tisíc",
-      "sk": "sto tisíc",
-      "th": "แสน",
-      "czph": "saén",
-      "skph": "saén",
-      "id": 26
+      "th": "ยินดีที่ได้รู้จักครับ",
+      "cz": "Těší mě.",
+      "sk": "Teší ma.",
+      "czph": "jin dý thí daj rú (džak) khrap"
     },
     {
-      "cz": "milion",
-      "sk": "milión",
-      "th": "ล้าน",
-      "czph": "lán",
-      "skph": "lán",
-      "id": 27
+      "th": "ขอโทษค่ะ",
+      "cz": "Promiňte (říká žena).",
+      "sk": "Prepáčte (hovorí žena).",
+      "czph": "khó thót kha"
     },
     {
-      "cz": "půl",
-      "sk": "polovica",
-      "th": "ครึ่ง",
-      "czph": "khrúng",
-      "skph": "khrúng",
-      "id": 28
+      "th": "ไม่เป็นไรครับ",
+      "cz": "To nic (říká muž).",
+      "sk": "To nič (hovorí muž).",
+      "czph": "maj pen raj khrap"
     },
     {
-      "cz": "polovina (mat.)",
-      "sk": "polovica (mat.)",
-      "th": "เศษหนึ่งส่วนสอง",
-      "czph": "sét nung súan sóng",
-      "skph": "sét nung súan sóng",
-      "id": 29
-    },
-    {
-      "cz": "nula celá pět (0,5)",
-      "sk": "nula celá päť (0,5)",
-      "th": "ศูนย์จุดห้า",
-      "czph": "sún džut há",
-      "skph": "sún džut há",
-      "id": 30
-    },
-    {
-      "cz": "násobit (mat.)",
-      "sk": "násobiť (mat.)",
-      "th": "คูณ",
-      "czph": "khún",
-      "skph": "khún",
-      "id": 31
-    },
-    {
-      "cz": "dva krát (2x)",
-      "sk": "dva krát (2x)",
-      "th": "สองเท่า",
-      "czph": "sóng thau",
-      "skph": "sóng thau",
-      "id": 32
-    },
-    {
-      "cz": "rovná se (=)",
-      "sk": "rovná sa (=)",
-      "th": "เท่ากับ",
-      "czph": "tháu kap",
-      "skph": "tháu kap",
-      "id": 33
-    },
-    {
-      "cz": "tři lomeno čtyřmi",
-      "sk": "tri delené štyrmi",
-      "th": "สามทับส ี่",
-      "czph": "sám thab sí",
-      "skph": "sám thab sí",
-      "id": 34
-    },
-    {
-      "cz": "třičtvrtiny",
-      "sk": "tri štvrtiny",
-      "th": "เสษสามส่วนสี่",
-      "czph": "sét sám súan sí",
-      "skph": "sét sám súan sí",
-      "id": 35
-    },
-    {
-      "cz": "dělit (celek)",
-      "sk": "delenie (celý)",
-      "th": "หาร",
-      "czph": "hán",
-      "skph": "hán",
-      "id": 36
-    },
-    {
-      "cz": "plus (mat.)",
-      "sk": "plus (mat.)",
-      "th": "บวก",
-      "czph": "búak",
-      "skph": "búak",
-      "id": 37
-    },
-    {
-      "cz": "plus (znaménko +)",
-      "sk": "plus (znaménko +)",
-      "th": "หมายถึง",
-      "czph": "máj thung",
-      "skph": "máj thung",
-      "id": 38
-    },
-    {
-      "cz": "minus (mat.)",
-      "sk": "mínus (mat.)",
-      "th": "ลบ",
-      "czph": "lob",
-      "skph": "lob",
-      "id": 39
-    },
-    {
-      "cz": "součet (mat)",
-      "sk": "súčet (mat)",
-      "th": "ผลบวก",
-      "czph": "phon búak",
-      "skph": "phon búak",
-      "id": 40
-    },
-    {
-      "cz": "rozdíl (mat.)",
-      "sk": "rozdiel (mat.)",
-      "th": "ผลต่าง",
-      "czph": "phon lob",
-      "skph": "phon lob",
-      "id": 41
+      "th": "พบกันใหม่ค่ะ",
+      "cz": "Na viděnou.",
+      "sk": "Do videnia.",
+      "czph": "phop kan maj kha"
     }
   ]
 }

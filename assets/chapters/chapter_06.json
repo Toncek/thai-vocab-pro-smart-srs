@@ -1,335 +1,191 @@
 {
-  "id": 6,
-  "name": "Příslovce",
-  "orderIndex": 5,
+  "chapter_id": 6,
+  "title_cz": "Čas a dny",
+  "title_sk": "Čas a dni",
+  "title_th": "เวลาและวัน",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "příslovce",
-      "sk": "príslovky",
-      "th": "กริยาวิเศษณ์",
-      "czph": "kryjá visét",
-      "skph": "kryjá visét",
-      "id": 255
+      "th": "เวลา",
+      "cz": "čas",
+      "sk": "čas",
+      "czph": "velá"
     },
     {
-      "cz": "venku",
-      "sk": "vonku",
-      "th": "ข้างนอก",
-      "czph": "kháng nók",
-      "skph": "kháng nók",
-      "id": 256
+      "th": "วัน",
+      "cz": "den",
+      "sk": "deň",
+      "czph": "van"
     },
     {
-      "cz": "uvnitř",
-      "sk": "uvnitř",
-      "th": "ข้างใน",
-      "czph": "kháng naj",
-      "skph": "kháng naj",
-      "id": 257
+      "th": "เดือน",
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "czph": "dúan"
     },
     {
-      "cz": "na (nahoře)",
-      "sk": "na (hore)",
-      "th": "ข้างบน",
-      "czph": "kháng bon",
-      "skph": "kháng bon",
-      "id": 258
+      "th": "วันนี้",
+      "cz": "dnes",
+      "sk": "dnes",
+      "czph": "van ný"
     },
     {
-      "cz": "pod",
-      "sk": "pod",
-      "th": "ข้างใต้",
-      "czph": "kháng táj",
-      "skph": "kháng táj",
-      "id": 259
+      "th": "พรุ่งนี้",
+      "cz": "zítra",
+      "sk": "zajtra",
+      "czph": "phrung ný"
     },
     {
-      "cz": "vpředu",
-      "sk": "vpredu",
-      "th": "ข้างหน้า",
-      "czph": "kháng ná",
-      "skph": "kháng ná",
-      "id": 260
+      "th": "เมื่อวาน",
+      "cz": "včera",
+      "sk": "včera",
+      "czph": "múa ván"
     },
     {
-      "cz": "vzadu",
-      "sk": "vzadu",
-      "th": "ข้างหลัง",
-      "czph": "kháng lang",
-      "skph": "kháng lang",
-      "id": 261
+      "th": "เช้า",
+      "cz": "ráno",
+      "sk": "ráno",
+      "czph": "čao"
     },
     {
-      "cz": "vedle",
-      "sk": "vedľa",
-      "th": "ข้าง ๆ",
-      "czph": "khang kháng",
-      "skph": "khang kháng",
-      "id": 262
+      "th": "บ่าย",
+      "cz": "odpoledne",
+      "sk": "poobedie",
+      "czph": "báj"
     },
     {
-      "cz": "vlevo (od)",
-      "sk": "vlevo (od)",
-      "th": "ข้างซ้าย",
-      "czph": "kháng sáj",
-      "skph": "kháng sáj",
-      "id": 263
+      "th": "เย็น",
+      "cz": "večer",
+      "sk": "večer",
+      "czph": "jen"
     },
     {
-      "cz": "vpravo (od)",
-      "sk": "vpravo (od)",
-      "th": "ข้างขวา",
-      "czph": "kháng khvá",
-      "skph": "kháng khvá",
-      "id": 264
+      "th": "คืน",
+      "cz": "noc",
+      "sk": "noc",
+      "czph": "khún"
     },
     {
-      "cz": "zde",
-      "sk": "tu",
-      "th": "ที่มี้",
-      "czph": "thý ný",
-      "skph": "thý ný",
-      "id": 265
+      "th": "วันจันทร์",
+      "cz": "pondělí",
+      "sk": "pondelok",
+      "czph": "van džan"
     },
     {
-      "cz": "právě zde, přesně",
-      "sk": "presne tu, presne",
-      "th": "ตรงนี้",
-      "czph": "trong ný",
-      "skph": "trong ný",
-      "id": 266
+      "th": "วันอังคาร",
+      "cz": "úterý",
+      "sk": "utorok",
+      "czph": "van anghán"
     },
     {
-      "cz": "tam",
-      "sk": "tam",
-      "th": "ที่นั่น",
-      "czph": "thý nan",
-      "skph": "thý nan",
-      "id": 267
+      "th": "วันพุธ",
+      "cz": "středa",
+      "sk": "streda",
+      "czph": "van phut"
     },
     {
-      "cz": "tamhle",
-      "sk": "tamto",
-      "th": "ที่โน่น",
-      "czph": "thý nón",
-      "skph": "thý nón",
-      "id": 268
+      "th": "วันพฤหัสบดี",
+      "cz": "čtvrtek",
+      "sk": "štvrtok",
+      "czph": "van phin hat bodý"
     },
     {
-      "cz": "vedle sebe, těsně",
-      "sk": "vedle sebe, těsně",
-      "th": "ติดข้าง",
-      "czph": "tyt kháng",
-      "skph": "tyt kháng",
-      "id": 269
+      "th": "วันศุกร์",
+      "cz": "pátek",
+      "sk": "piatok",
+      "czph": "van suk"
     },
     {
-      "cz": "přes (co, něco)",
-      "sk": "cez (čo, niečo)",
-      "th": "ข้าม",
-      "czph": "khám",
-      "skph": "khám",
-      "id": 270
+      "th": "วันเสาร์",
+      "cz": "sobota",
+      "sk": "sobota",
+      "czph": "van sao"
     },
     {
-      "cz": "přímo, rovně",
-      "sk": "priamo, rovno",
-      "th": "ตรง",
-      "czph": "trong",
-      "skph": "trong",
-      "id": 271
+      "th": "วันอาทิตย์",
+      "cz": "neděle",
+      "sk": "nedeľa",
+      "czph": "van áthyt"
     },
     {
-      "cz": "na druhé straně",
-      "sk": "na druhej strane",
-      "th": "ฝั้งโน้น",
-      "czph": "fang nón",
-      "skph": "fang nón",
-      "id": 272
+      "th": "ชั่วโมง",
+      "cz": "hodina",
+      "sk": "hodina",
+      "czph": "čúa móng"
     },
     {
-      "cz": "na rohu",
-      "sk": "na rohu",
-      "th": "ตรงมุม",
-      "czph": "trongmum",
-      "skph": "trongmum",
-      "id": 273
+      "th": "นาที",
+      "cz": "minuta",
+      "sk": "minúta",
+      "czph": "náthý"
     },
     {
-      "cz": "před",
-      "sk": "pred",
-      "th": "ดา้ นหม้า",
-      "czph": "dán ná",
-      "skph": "dán ná",
-      "id": 274
-    },
-    {
-      "cz": "na konci",
-      "sk": "na konci",
-      "th": "ตรงปลาย",
-      "czph": "trong pláj",
-      "skph": "trong pláj",
-      "id": 275
-    },
-    {
-      "cz": "uprostřed",
-      "sk": "uprostred",
-      "th": "ตรงกลาง",
-      "czph": "trong kláng",
-      "skph": "trong kláng",
-      "id": 276
-    },
-    {
-      "cz": "vedle (čeho)",
-      "sk": "vedľa (niečo)",
-      "th": "ต่อจาก",
-      "czph": "tó džák",
-      "skph": "tó džák",
-      "id": 277
-    },
-    {
-      "cz": "přes (napříč)",
-      "sk": "cez (napriac)",
-      "th": "เยื้อง",
-      "czph": "júang",
-      "skph": "júang",
-      "id": 278
-    },
-    {
-      "cz": "naproti (od)",
-      "sk": "naproti (od)",
-      "th": "ฝั้งตรงข้าม",
-      "czph": "fang trong khám",
-      "skph": "fang trong khám",
-      "id": 279
-    },
-    {
-      "cz": "kolem, okolo",
-      "sk": "okolo, okolo",
-      "th": "รอบ",
-      "czph": "róp",
-      "skph": "róp",
-      "id": 280
-    },
-    {
-      "cz": "blízko, blizoučko",
-      "sk": "blízko, blízkoučko",
-      "th": "ใกล้ ๆ",
-      "czph": "klaj klaj",
-      "skph": "klaj klaj",
-      "id": 281
-    },
-    {
-      "cz": "daleko",
-      "sk": "ďalej",
-      "th": "ไกล",
-      "czph": "klaj",
-      "skph": "klaj",
-      "id": 282
-    },
-    {
-      "cz": "před (časově)",
-      "sk": "pred (časovo)",
-      "th": "(เมื่อ) ก่อน",
-      "czph": "(múa) kón",
-      "skph": "(múa) kón",
-      "id": 283
-    },
-    {
-      "cz": "teď, v tomto okamžiku",
-      "sk": "teraz, v tomto okamihu",
       "th": "ตอนนี้",
-      "czph": "tón ný",
-      "skph": "tón ný",
-      "id": 284
+      "cz": "teď",
+      "sk": "teraz",
+      "czph": "tón ný"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "วันนี้วันจันทร์",
+      "cz": "Dnes je pondělí.",
+      "sk": "Dnes je pondelok.",
+      "czph": "van ný van džan"
     },
     {
-      "cz": "nyní, v tuto dobu",
-      "sk": "nyní, v tuto dobu",
-      "th": "เวลานี้",
-      "czph": "vélá ný",
-      "skph": "vélá ný",
-      "id": 285
+      "th": "พรุ่งนี้วันอังคาร",
+      "cz": "Zítra je úterý.",
+      "sk": "Zajtra je utorok.",
+      "czph": "phrung ný van anghán"
     },
     {
-      "cz": "v dobu kdy …, až",
-      "sk": "v dobu keď …, až",
-      "th": "เวลาที",
-      "czph": "vélá thý",
-      "skph": "vélá thý",
-      "id": 286
+      "th": "ตอนเช้า",
+      "cz": "Ráno.",
+      "sk": "Ráno.",
+      "czph": "tón čao"
     },
     {
-      "cz": "dříve",
-      "sk": "skôr",
-      "th": "ก่อนถึง",
-      "czph": "kón thúng",
-      "skph": "kón thúng",
-      "id": 287
+      "th": "เจอกันตอนบ่าย",
+      "cz": "Uvidíme se odpoledne.",
+      "sk": "Uvidíme sa poobede.",
+      "czph": "džéó kan tón báj"
     },
     {
-      "cz": "napřed",
-      "sk": "napred",
-      "th": "เลยไป",
-      "czph": "lé paj",
-      "skph": "lé paj",
-      "id": 288
+      "th": "เมื่อวานสนุกมาก",
+      "cz": "Včera to byla zábava.",
+      "sk": "Včera to bola zábava.",
+      "czph": "múa ván sanuk mák"
     },
     {
-      "cz": "potom",
-      "sk": "potom",
-      "th": "หลัง (จาก)",
-      "czph": "lang (džák)",
-      "skph": "lang (džák)",
-      "id": 289
+      "th": "ตอนนี้เวลาเท่าไหร่",
+      "cz": "Kolik je teď hodin?",
+      "sk": "Koľko je teraz hodín?",
+      "czph": "tón ný velá thao raj"
     },
     {
-      "cz": "vždy",
-      "sk": "vždy",
-      "th": "เสมอ",
-      "czph": "samoé",
-      "skph": "samoé",
-      "id": 290
+      "th": "สามชั่วโมง",
+      "cz": "Tři hodiny.",
+      "sk": "Tri hodiny.",
+      "czph": "sám čúa móng"
     },
     {
-      "cz": "často",
-      "sk": "často",
-      "th": "บ่อย",
-      "czph": "bój",
-      "skph": "bój",
-      "id": 291
+      "th": "เจอกันวันศุกร์",
+      "cz": "Uvidíme se v pátek.",
+      "sk": "Uvidíme sa v piatok.",
+      "czph": "džéó kan van suk"
     },
     {
-      "cz": "obvykle",
-      "sk": "zvyčajne",
-      "th": "ปกติ",
-      "czph": "pokaty",
-      "skph": "pokaty",
-      "id": 292
+      "th": "ตอนเย็นกินข้าว",
+      "cz": "Večer jím jídlo.",
+      "sk": "Večer jem jedlo.",
+      "czph": "tón jen kin kháu"
     },
     {
-      "cz": "stále (opakovaně)",
-      "sk": "stále (opakovane)",
-      "th": "ประจํา",
-      "czph": "pradžam",
-      "skph": "pradžam",
-      "id": 293
-    },
-    {
-      "cz": "někdy",
-      "sk": "niekedy",
-      "th": "บางครั้ง",
-      "czph": "báng khrang",
-      "skph": "báng khrang",
-      "id": 294
-    },
-    {
-      "cz": "nikdy",
-      "sk": "nikdy",
-      "th": "ไม่เคย",
-      "czph": "maj khoéj",
-      "skph": "maj khoéj",
-      "id": 295
+      "th": "เดือนนี้",
+      "cz": "Tento měsíc.",
+      "sk": "Tento mesiac.",
+      "czph": "dúan ný"
     }
   ]
 }

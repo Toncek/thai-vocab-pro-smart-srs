@@ -1,591 +1,191 @@
 {
-  "id": 4,
-  "name": "Přídavná jména",
-  "orderIndex": 3,
+  "chapter_id": 4,
+  "title_cz": "Rodina",
+  "title_sk": "Rodina",
+  "title_th": "ครอบครัว",
+  "level": "začátečník",
   "words": [
     {
-      "cz": "přídavná jména",
-      "sk": "prídavné mená",
-      "th": "คุณศัพท์",
-      "czph": "khunasap",
-      "skph": "khunasap",
-      "id": 142
+      "th": "ครอบครัว",
+      "cz": "rodina",
+      "sk": "rodina",
+      "czph": "khrób khrúa"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj",
-      "id": 143
+      "th": "พ่อ",
+      "cz": "otec",
+      "sk": "otec",
+      "czph": "phó"
     },
     {
-      "cz": "malý",
-      "sk": "malý",
-      "th": "เล็ก",
-      "czph": "lek",
-      "skph": "lek",
-      "id": 144
+      "th": "แม่",
+      "cz": "matka",
+      "sk": "matka",
+      "czph": "mé"
     },
     {
-      "cz": "drahý",
-      "sk": "drahý",
-      "th": "แพง",
-      "czph": "phéng",
-      "skph": "phéng",
-      "id": 145
+      "th": "ลูก",
+      "cz": "dítě",
+      "sk": "dieťa",
+      "czph": "lúk"
     },
     {
-      "cz": "levný",
-      "sk": "lacný",
-      "th": "ถูก",
-      "czph": "thúk",
-      "skph": "thúk",
-      "id": 146
+      "th": "ลูกชาย",
+      "cz": "syn",
+      "sk": "syn",
+      "czph": "lúk čáj"
     },
     {
-      "cz": "horký",
-      "sk": "horúci",
-      "th": "ร้อน",
-      "czph": "rón",
-      "skph": "rón",
-      "id": 147
+      "th": "ลูกสาว",
+      "cz": "dcera",
+      "sk": "dcéra",
+      "czph": "lúk sáu"
     },
     {
-      "cz": "studený",
-      "sk": "studený",
-      "th": "หนาว",
-      "czph": "náu",
-      "skph": "náu",
-      "id": 148
+      "th": "พี่ชาย",
+      "cz": "starší bratr",
+      "sk": "starší brat",
+      "czph": "phý čáj"
     },
     {
-      "cz": "chladný",
-      "sk": "chladný",
-      "th": "เย็น",
-      "czph": "jen",
-      "skph": "jen",
-      "id": 149
+      "th": "น้องชาย",
+      "cz": "mladší bratr",
+      "sk": "mladší brat",
+      "czph": "nóng čáj"
     },
     {
-      "cz": "teplý, vlažný",
-      "sk": "teplý, vlažný",
-      "th": "อุ่น",
-      "czph": "un",
-      "skph": "un",
-      "id": 150
+      "th": "พี่สาว",
+      "cz": "starší sestra",
+      "sk": "staršia sestra",
+      "czph": "phý sáu"
     },
     {
-      "cz": "vysoký",
-      "sk": "vysoký",
-      "th": "สูง",
-      "czph": "súng",
-      "skph": "súng",
-      "id": 151
+      "th": "น้องสาว",
+      "cz": "mladší sestra",
+      "sk": "mladšia sestra",
+      "czph": "nóng sáu"
     },
     {
-      "cz": "nízký",
-      "sk": "nízky",
-      "th": "เตี้ย",
-      "czph": "tyja",
-      "skph": "tyja",
-      "id": 152
+      "th": "ปู่",
+      "cz": "dědeček (z otcovy strany)",
+      "sk": "dedko (z otcovej strany)",
+      "czph": "pú"
     },
     {
-      "cz": "dlouhý",
-      "sk": "dlhý",
-      "th": "ยาว",
-      "czph": "jáu",
-      "skph": "jáu",
-      "id": 153
+      "th": "ย่า",
+      "cz": "babička (z otcovy strany)",
+      "sk": "babka (z otcovej strany)",
+      "czph": "já"
     },
     {
-      "cz": "krátký",
-      "sk": "krátky",
-      "th": "สั้น",
-      "czph": "san",
-      "skph": "san",
-      "id": 154
+      "th": "ตา",
+      "cz": "dědeček (z matčiny strany)",
+      "sk": "dedko (z matkinej strany)",
+      "czph": "tá"
     },
     {
-      "cz": "rychlý",
-      "sk": "rýchly",
-      "th": "เร็ว",
-      "czph": "reu",
-      "skph": "reu",
-      "id": 155
+      "th": "ยาย",
+      "cz": "babička (z matčiny strany)",
+      "sk": "babka (z matkinej strany)",
+      "czph": "jáj"
     },
     {
-      "cz": "pomalý",
-      "sk": "pomalý",
-      "th": "ช้า",
-      "czph": "čá",
-      "skph": "čá",
-      "id": 156
+      "th": "สามี",
+      "cz": "manžel",
+      "sk": "manžel",
+      "czph": "sá mí"
     },
     {
-      "cz": "nový",
-      "sk": "nový",
-      "th": "ใหม่",
-      "czph": "maj",
-      "skph": "maj",
-      "id": 157
+      "th": "ภรรยา",
+      "cz": "manželka",
+      "sk": "manželka",
+      "czph": "phanrajá"
     },
     {
-      "cz": "starý",
-      "sk": "starý",
-      "th": "เก่า",
-      "czph": "kau",
-      "skph": "kau",
-      "id": 158
+      "th": "แฟน",
+      "cz": "přítel / přítelkyně",
+      "sk": "priateľ / priateľka",
+      "czph": "fén"
     },
     {
-      "cz": "snadný",
-      "sk": "ľahký",
-      "th": "ง่าย",
-      "czph": "ngáj",
-      "skph": "ngáj",
-      "id": 159
+      "th": "เพื่อน",
+      "cz": "kamarád",
+      "sk": "kamarát",
+      "czph": "phúan"
     },
     {
-      "cz": "těžký, obtížný",
-      "sk": "ťažký, náročný",
-      "th": "ยาก",
-      "czph": "ják",
-      "skph": "ják",
-      "id": 160
+      "th": "มี",
+      "cz": "mít",
+      "sk": "mať",
+      "czph": "mí"
     },
     {
-      "cz": "světlý",
-      "sk": "svetlý",
-      "th": "สว่าง",
-      "czph": "saváng",
-      "skph": "saváng",
-      "id": 161
-    },
-    {
-      "cz": "tmavý",
-      "sk": "tmavý",
-      "th": "มืด",
-      "czph": "mút",
-      "skph": "mút",
-      "id": 162
-    },
-    {
-      "cz": "daleko",
-      "sk": "ďalej",
-      "th": "ไกล",
-      "czph": "klaj (vyslov střední tón)",
-      "skph": "klaj (vyslov střední tón)",
-      "id": 163
-    },
-    {
-      "cz": "blízko",
-      "sk": "blízko",
-      "th": "ใกล้",
-      "czph": "klaj (vyslov klesající tón)",
-      "skph": "klaj (vyslov klesající tón)",
-      "id": 164
-    },
-    {
-      "cz": "zajímavý",
-      "sk": "zaujímavý",
-      "th": "น่าสนใจ",
-      "czph": "ná sondžaj",
-      "skph": "ná sondžaj",
-      "id": 165
-    },
-    {
-      "cz": "nudný",
-      "sk": "nudný",
-      "th": "น่าเบื่อ",
-      "czph": "ná búa",
-      "skph": "ná búa",
-      "id": 166
-    },
-    {
-      "cz": "tvrdý",
-      "sk": "tvrdý",
-      "th": "แข็ง",
-      "czph": "khéng",
-      "skph": "khéng",
-      "id": 167
-    },
-    {
-      "cz": "měkký",
-      "sk": "mäkký",
-      "th": "นิ่ม",
-      "czph": "nym",
-      "skph": "nym",
-      "id": 168
-    },
-    {
-      "cz": "dobrý",
-      "sk": "dobrý",
-      "th": "ดี",
-      "czph": "dý",
-      "skph": "dý",
-      "id": 169
-    },
-    {
-      "cz": "špatný",
-      "sk": "zlý",
-      "th": "ไม่ดี",
-      "czph": "maj dý",
-      "skph": "maj dý",
-      "id": 170
-    },
-    {
-      "cz": "špatný",
-      "sk": "zlý",
-      "th": "เลว",
-      "czph": "léu",
-      "skph": "léu",
-      "id": 171
-    },
-    {
-      "cz": "zlý",
-      "sk": "zlý",
-      "th": "ร้าย",
-      "czph": "ráj",
-      "skph": "ráj",
-      "id": 172
-    },
-    {
-      "cz": "úzký",
-      "sk": "úzký",
-      "th": "แคบ",
-      "czph": "khép",
-      "skph": "khép",
-      "id": 173
-    },
-    {
-      "cz": "široký",
-      "sk": "široký",
-      "th": "กว้าง",
-      "czph": "kváng",
-      "skph": "kváng",
-      "id": 174
-    },
-    {
-      "cz": "tlustý",
-      "sk": "tučný",
-      "th": "อ้วน",
-      "czph": "uan",
-      "skph": "uan",
-      "id": 175
-    },
-    {
-      "cz": "hubený",
-      "sk": "štíhly",
-      "th": "ผอม",
-      "czph": "phóm",
-      "skph": "phóm",
-      "id": 176
-    },
-    {
-      "cz": "těžký (váhou)",
-      "sk": "ťažký (váhou)",
-      "th": "หนัก",
-      "czph": "nak",
-      "skph": "nak",
-      "id": 177
-    },
-    {
-      "cz": "lehký (váhou)",
-      "sk": "ľahký (váhou)",
-      "th": "เบา",
-      "czph": "bao",
-      "skph": "bao",
-      "id": 178
-    },
-    {
-      "cz": "zábavný, příjemný",
-      "sk": "zábavný, příjemný",
-      "th": "สนุก",
-      "czph": "sanuk",
-      "skph": "sanuk",
-      "id": 179
-    },
-    {
-      "cz": "volný",
-      "sk": "voľný",
-      "th": "หลวม",
-      "czph": "luam",
-      "skph": "luam",
-      "id": 180
-    },
-    {
-      "cz": "těsný",
-      "sk": "tesný",
-      "th": "คับ",
-      "czph": "khap",
-      "skph": "khap",
-      "id": 181
-    },
-    {
-      "cz": "pálivý",
-      "sk": "pálivý",
-      "th": "เผ็ด",
-      "czph": "phet",
-      "skph": "phet",
-      "id": 182
-    },
-    {
-      "cz": "kyselý",
-      "sk": "kyselý",
-      "th": "เปรี้ยว",
-      "czph": "pryjao",
-      "skph": "pryjao",
-      "id": 183
-    },
-    {
-      "cz": "sladký",
-      "sk": "sladký",
-      "th": "หวาน",
-      "czph": "ván",
-      "skph": "ván",
-      "id": 184
-    },
-    {
-      "cz": "slaný",
-      "sk": "slaný",
-      "th": "เค็ม",
-      "czph": "khem",
-      "skph": "khem",
-      "id": 185
-    },
-    {
-      "cz": "lehký, light",
-      "sk": "ľahký, light",
-      "th": "จืด",
-      "czph": "džút",
-      "skph": "džút",
-      "id": 186
-    },
-    {
-      "cz": "silný",
-      "sk": "silný",
-      "th": "จัด",
-      "czph": "džat",
-      "skph": "džat",
-      "id": 187
-    },
-    {
-      "cz": "ošklivý",
-      "sk": "škaredý",
-      "th": "น่ากลียด",
-      "czph": "ná klijat",
-      "skph": "ná klijat",
-      "id": 188
-    },
-    {
-      "cz": "hezký, krásný",
-      "sk": "pekný, krásny",
-      "th": "สวย",
-      "czph": "suaj",
-      "skph": "suaj",
-      "id": 189
-    },
-    {
-      "cz": "špinavý",
-      "sk": "špinavý",
-      "th": "สกปรก",
-      "czph": "sok kaprok",
-      "skph": "sok kaprok",
-      "id": 190
-    },
-    {
-      "cz": "čistý",
-      "sk": "čistý",
-      "th": "สะอาด",
-      "czph": "sa át",
-      "skph": "sa át",
-      "id": 191
-    },
-    {
-      "cz": "tichý, klidný",
-      "sk": "tichý, pokojný",
-      "th": "เงียบ",
-      "czph": "ngyjap",
-      "skph": "ngyjap",
-      "id": 192
-    },
-    {
-      "cz": "hlučný",
-      "sk": "hlučný",
-      "th": "อึกทึก, จอแจ",
-      "czph": "úk kathúk, džódžé",
-      "skph": "úk kathúk, džódžé",
-      "id": 193
-    },
-    {
-      "cz": "milý",
-      "sk": "milý",
-      "th": "ชอบ",
-      "czph": "čóp",
-      "skph": "čóp",
-      "id": 194
-    },
-    {
-      "cz": "odporný, nenáviděný",
-      "sk": "odporný, nenávidený",
-      "th": "เกลียด",
-      "czph": "klijat",
-      "skph": "klijat",
-      "id": 195
-    },
-    {
-      "cz": "vynikající, výborný",
-      "sk": "vynikajúci, výborný",
-      "th": "เก่ง",
-      "czph": "kéng",
-      "skph": "kéng",
-      "id": 196
-    },
-    {
-      "cz": "špatný (výkon)",
-      "sk": "špatný (výkon)",
-      "th": "ไม่เก่ง",
-      "czph": "maj kéng",
-      "skph": "maj kéng",
-      "id": 197
-    },
-    {
-      "cz": "hladký, rovný",
-      "sk": "hladký, rovný",
-      "th": "เรียบ, ขรึม",
-      "czph": "rýjap, khrúm",
-      "skph": "rýjap, khrúm",
-      "id": 198
-    },
-    {
-      "cz": "nápadný",
-      "sk": "nápadný",
-      "th": "ฉูดฉาด",
-      "czph": "čút čát",
-      "skph": "čút čát",
-      "id": 199
-    },
-    {
-      "cz": "důležitý, významný",
-      "sk": "dôležitý, významný",
-      "th": "สําคัญ",
-      "czph": "samkhan",
-      "skph": "samkhan",
-      "id": 200
-    },
-    {
-      "cz": "slavný, proslulý",
-      "sk": "slávny, preslávny",
-      "th": "มีชื่อเสียง",
-      "czph": "mí čú sijang",
-      "skph": "mí čú sijang",
-      "id": 201
-    },
-    {
-      "cz": "šťastný",
-      "sk": "šťastný",
-      "th": "สุข",
-      "czph": "suk",
-      "skph": "suk",
-      "id": 202
-    },
-    {
-      "cz": "nešťastný",
-      "sk": "nešťastný",
-      "th": "ทุกข์",
-      "czph": "thuk",
-      "skph": "thuk",
-      "id": 203
-    },
-    {
-      "cz": "žárlivý",
-      "sk": "žiarlivý",
-      "th": "หึงหวง",
-      "czph": "hung húang",
-      "skph": "hung húang",
-      "id": 204
-    },
+      "th": "รัก",
+      "cz": "milovat",
+      "sk": "milovať",
+      "czph": "rak"
+    }
+  ],
+  "sentences": [
     {
-      "cz": "nevěrný, záletník",
-      "sk": "neverný, zrádca",
-      "th": "เจ้าชู้",
-      "czph": "džau čú",
-      "skph": "džau čú",
-      "id": 205
+      "th": "ฉันรักครอบครัว",
+      "cz": "Miluji svou rodinu.",
+      "sk": "Milujem svoju rodinu.",
+      "czph": "čan rak khrób khrúa"
     },
     {
-      "cz": "tradiční, starobylý",
-      "sk": "tradičný, starobylý",
-      "th": "โบราณ",
-      "czph": "bó rán",
-      "skph": "bó rán",
-      "id": 206
+      "th": "ผมมีพี่ชาย",
+      "cz": "Mám staršího bratra.",
+      "sk": "Mám staršieho brata.",
+      "czph": "phom mí phý čáj"
     },
     {
-      "cz": "moderní",
-      "sk": "moderný",
-      "th": "สมัย",
-      "czph": "sa maj",
-      "skph": "sa maj",
-      "id": 207
+      "th": "เขามีน้องสาว",
+      "cz": "On má mladší sestru.",
+      "sk": "On má mladšiu sestru.",
+      "czph": "khau mí nóng sáu"
     },
     {
-      "cz": "ostrý",
-      "sk": "ostrý",
-      "th": "คม",
-      "czph": "khom",
-      "skph": "khom",
-      "id": 208
+      "th": "พ่อรักแม่",
+      "cz": "Otec miluje matku.",
+      "sk": "Otec miluje matku.",
+      "czph": "phó rak mé"
     },
     {
-      "cz": "tupý",
-      "sk": "tupý",
-      "th": "ทื่อ",
-      "czph": "thú",
-      "skph": "thú",
-      "id": 209
+      "th": "ตากับยาย",
+      "cz": "Dědeček a babička.",
+      "sk": "Dedko a babka.",
+      "czph": "tá kap jáj"
     },
     {
-      "cz": "chytrý",
-      "sk": "chytrý",
-      "th": "ฉลาด",
-      "czph": "čalád",
-      "skph": "čalád",
-      "id": 210
+      "th": "ฉันมีลูกชายสองคน",
+      "cz": "Mám dva syny.",
+      "sk": "Mám dvoch synov.",
+      "czph": "čan mí lúk čáj sóng khon"
     },
     {
-      "cz": "hloupý",
-      "sk": "hlúpy",
-      "th": "โง่เง่า",
-      "czph": "ngó ngau",
-      "skph": "ngó ngau",
-      "id": 211
+      "th": "แฟนของผม",
+      "cz": "Moje přítelkyně.",
+      "sk": "Moja priateľka.",
+      "czph": "fén khóng phom"
     },
     {
-      "cz": "bláznivý",
-      "sk": "bláznivý",
-      "th": "บ้า",
-      "czph": "bá",
-      "skph": "bá",
-      "id": 212
+      "th": "ครอบครัวของฉัน",
+      "cz": "Moje rodina.",
+      "sk": "Moja rodina.",
+      "czph": "khrób khrúa khóng čan"
     },
     {
-      "cz": "bohatý",
-      "sk": "bohatý",
-      "th": "รวย",
-      "czph": "rúaj",
-      "skph": "rúaj",
-      "id": 213
+      "th": "เราเป็นเพื่อนกัน",
+      "cz": "Jsme přátelé.",
+      "sk": "Sme priatelia.",
+      "czph": "rao pen phúan kan"
     },
     {
-      "cz": "chudý",
-      "sk": "chudý",
-      "th": "คนจน",
-      "czph": "khon džon",
-      "skph": "khon džon",
-      "id": 214
+      "th": "คุณมีพี่น้องไหม",
+      "cz": "Máte sourozence?",
+      "sk": "Máte súrodencov?",
+      "czph": "khun mí phí nóng maj"
     }
   ]
 }

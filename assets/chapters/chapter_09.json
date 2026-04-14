@@ -1,263 +1,191 @@
 {
-  "id": 9,
-  "name": "Slova s aj",
-  "orderIndex": 8,
+  "chapter_id": 9,
+  "title_cz": "Nakupování",
+  "title_sk": "Nakupovanie",
+  "title_th": "การช้อปปิ้ง",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "abeceda",
-      "sk": "abeceda",
-      "th": "อักขระ",
-      "czph": "ak kcha rá",
-      "skph": "ak kcha rá",
-      "id": 367
+      "th": "ซื้อ",
+      "cz": "koupit",
+      "sk": "kúpiť",
+      "czph": "sú"
     },
     {
-      "cz": "slova s „aj“",
-      "sk": "slová s „aj“",
-      "th": "ใ",
-      "czph": "aj máj múan",
-      "skph": "aj máj múan",
-      "id": 368
+      "th": "ขาย",
+      "cz": "prodat",
+      "sk": "predať",
+      "czph": "kháj"
     },
     {
-      "cz": "blízko",
-      "sk": "blízko",
-      "th": "ใกล้",
-      "czph": "klaj",
-      "skph": "klaj",
-      "id": 369
+      "th": "เงิน",
+      "cz": "peníze",
+      "sk": "peniaze",
+      "czph": "gön"
     },
     {
-      "cz": "kdo, někdo",
-      "sk": "kto, niekto",
-      "th": "ใคร",
-      "czph": "khraj",
-      "skph": "khraj",
-      "id": 370
+      "th": "บาท",
+      "cz": "baht",
+      "sk": "baht",
+      "czph": "bát"
     },
     {
-      "cz": "chtít, raději",
-      "sk": "chtít, raději",
-      "th": "ใคร่",
-      "czph": "khraj",
-      "skph": "khraj",
-      "id": 371
+      "th": "แพง",
+      "cz": "drahý",
+      "sk": "drahý",
+      "czph": "phéng"
     },
     {
-      "cz": "srdce, povaha, stav mysli",
-      "sk": "srdce, povaha, stav mysle",
-      "th": "ใจ",
-      "czph": "džaj",
-      "skph": "džaj",
-      "id": 372
+      "th": "ถูก",
+      "cz": "levný",
+      "sk": "lacný",
+      "czph": "thúk"
     },
     {
-      "cz": "ano",
-      "sk": "áno",
-      "th": "ใช่",
-      "czph": "čaj",
-      "skph": "čaj",
-      "id": 373
+      "th": "ราคา",
+      "cz": "cena",
+      "sk": "cena",
+      "czph": "rá khá"
     },
     {
-      "cz": "(po) užívat",
-      "sk": "(po) užívať",
-      "th": "ใช้",
-      "czph": "čaj",
-      "skph": "čaj",
-      "id": 374
+      "th": "เท่าไหร่",
+      "cz": "kolik",
+      "sk": "koľko",
+      "czph": "thao raj"
     },
     {
-      "cz": "ten, kdo, který",
-      "sk": "ten, kto, ktorý",
-      "th": "ใด",
-      "czph": "daj",
-      "skph": "daj",
-      "id": 375
+      "th": "ลดราคา",
+      "cz": "sleva",
+      "sk": "zľava",
+      "czph": "lot rákhá"
     },
     {
-      "cz": "jih",
-      "sk": "juh",
-      "th": "ใต้",
-      "czph": "taj",
-      "skph": "taj",
-      "id": 376
+      "th": "ร้านค้า",
+      "cz": "obchod",
+      "sk": "obchod",
+      "czph": "rán khá"
     },
     {
-      "cz": "v, kde, kam",
-      "sk": "v, kde, kam",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj",
-      "id": 377
+      "th": "ตลาด",
+      "cz": "trh",
+      "sk": "trh",
+      "czph": "talát"
     },
     {
-      "cz": "list",
-      "sk": "list",
+      "th": "กระเป๋า",
+      "cz": "taška",
+      "sk": "taška",
+      "czph": "kona pao"
+    },
+    {
+      "th": "รองเท้า",
+      "cz": "boty",
+      "sk": "topánky",
+      "czph": "róng thau"
+    },
+    {
+      "th": "เสื้อผ้า",
+      "cz": "oblečení",
+      "sk": "oblečenie",
+      "czph": "súa phá"
+    },
+    {
+      "th": "กางเกง",
+      "cz": "kalhoty",
+      "sk": "nohavice",
+      "czph": "káng kéng"
+    },
+    {
+      "th": "จ่าย",
+      "cz": "platit",
+      "sk": "platiť",
+      "czph": "džáj"
+    },
+    {
       "th": "ใบ",
-      "czph": "baj",
-      "skph": "baj",
-      "id": 378
+      "cz": "klasifikátor (věci)",
+      "sk": "klasifikátor (veci)",
+      "czph": "baj"
     },
     {
-      "cz": "němý",
-      "sk": "neúplný",
-      "th": "ใบ้",
-      "czph": "baj",
-      "skph": "baj",
-      "id": 379
+      "th": "ตัว",
+      "cz": "klasifikátor (oblečení, zvířata)",
+      "sk": "klasifikátor (oblečenie, zvieratá)",
+      "czph": "túa"
     },
     {
-      "cz": "uvažovat",
-      "sk": "uvažovať",
-      "th": "ใฝ็",
-      "czph": "faj",
-      "skph": "faj",
-      "id": 380
+      "th": "อยากได้",
+      "cz": "chtít (věc)",
+      "sk": "chcieť (vec)",
+      "czph": "ják daj"
     },
     {
-      "cz": "vlákno",
-      "sk": "vlákno",
-      "th": "ใย",
-      "czph": "jaj",
-      "skph": "jaj",
-      "id": 381
+      "th": "สวย",
+      "cz": "krásný",
+      "sk": "krásny",
+      "czph": "suaj"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ราคาเท่าไหร่ครับ",
+      "cz": "Kolik to stojí?",
+      "sk": "Koľko to stojí?",
+      "czph": "rá khá thao raj khrap"
     },
     {
-      "cz": "přivdaná žena",
-      "sk": "príbraná žena",
-      "th": "สะใภ้",
-      "czph": "sa phaj",
-      "skph": "sa phaj",
-      "id": 382
+      "th": "แพงมาก",
+      "cz": "Velmi drahé.",
+      "sk": "Veľmi drahé.",
+      "czph": "phéng mák"
     },
     {
-      "cz": "čirý",
-      "sk": "čirý",
-      "th": "ใส",
-      "czph": "saj",
-      "skph": "saj",
-      "id": 383
+      "th": "ลดราคาได้ไหม",
+      "cz": "Můžete dát slevu?",
+      "sk": "Môžete dať zľavu?",
+      "czph": "lot rákhá daj maj"
     },
     {
-      "cz": "dát do, vložit",
-      "sk": "dať do, vložiť",
-      "th": "ใส่",
-      "czph": "saj",
-      "skph": "saj",
-      "id": 384
+      "th": "อันนี้ถูก",
+      "cz": "Tohle je levné.",
+      "sk": "Toto je lacné.",
+      "czph": "an ný thúk"
     },
     {
-      "cz": "dát, pro, nechat",
-      "sk": "dať, pre, nechať",
-      "th": "ให้",
-      "czph": "haj",
-      "skph": "haj",
-      "id": 385
+      "th": "ฉันอยากได้กระเป๋า",
+      "cz": "Chci tašku.",
+      "sk": "Chcem tašku.",
+      "czph": "čan ják daj kona pao"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj",
-      "id": 386
+      "th": "ซื้อเสื้อผ้าที่ตลาด",
+      "cz": "Kupovat oblečení na trhu.",
+      "sk": "Kupovať oblečenie na trhu.",
+      "czph": "sú súa phá thí talát"
     },
     {
-      "cz": "nový",
-      "sk": "nový",
-      "th": "ใหม่",
-      "czph": "maj",
-      "skph": "maj",
-      "id": 387
+      "th": "รองเท้าสวย",
+      "cz": "Krásné boty.",
+      "sk": "Krásne topánky.",
+      "czph": "róng thau suaj"
     },
     {
-      "cz": "zamilovat se",
-      "sk": "zamilovat se",
-      "th": "หลงใหล่",
-      "czph": "long laj",
-      "skph": "long laj",
-      "id": 388
+      "th": "จ่ายเงินที่ไหน",
+      "cz": "Kde mohu zaplatit?",
+      "sk": "Kde môžem zaplatiť?",
+      "czph": "džáj gön thí naj"
     },
     {
-      "cz": "opakování slova",
-      "sk": "opakovanie slova",
-      "th": "ๆ",
-      "czph": "jamok",
-      "skph": "jamok",
-      "id": 389
+      "th": "มีเงินร้อยบาท",
+      "cz": "Mám sto bahtů.",
+      "sk": "Mám sto bahtov.",
+      "czph": "mí gön rój bát"
     },
     {
-      "cz": "zkrácení slova",
-      "sk": "skrátenie slova",
-      "th": "ฯ",
-      "czph": "phaján nój",
-      "skph": "phaján nój",
-      "id": 390
-    },
-    {
-      "cz": "a tak dále (atd.)",
-      "sk": "a tak ďalej (atď.)",
-      "th": "ฯลฯ",
-      "czph": "phaján jaj",
-      "skph": "phaján jaj",
-      "id": 391
-    },
-    {
-      "cz": "zamlčení písmena",
-      "sk": "zamlčenie písmena",
-      "th": "อ์",
-      "czph": "káran",
-      "skph": "káran",
-      "id": 392
-    },
-    {
-      "cz": "zkrácení dlouhé samohlásky",
-      "sk": "zkrácení dlouhé samohlásky",
-      "th": "อ็",
-      "czph": "máj taj khú",
-      "skph": "máj taj khú",
-      "id": 393
-    },
-    {
-      "cz": "tónové značky",
-      "sk": "tónové značky",
-      "th": "วรรณยุกต์",
-      "czph": "van najuk",
-      "skph": "van najuk",
-      "id": 394
-    },
-    {
-      "cz": "nízký tón",
-      "sk": "nízky tón",
-      "th": "อ่",
-      "czph": "máj ék",
-      "skph": "máj ék",
-      "id": 395
-    },
-    {
-      "cz": "klesavý tón",
-      "sk": "klesavý tón",
-      "th": "อ้",
-      "czph": "máj thó",
-      "skph": "máj thó",
-      "id": 396
-    },
-    {
-      "cz": "vysoký tón",
-      "sk": "vysoký tón",
-      "th": "อ๊",
-      "czph": "máj trý",
-      "skph": "máj trý",
-      "id": 397
-    },
-    {
-      "cz": "stoupavý tón",
-      "sk": "stúpavý tón",
-      "th": "อ๋",
-      "czph": "máj džat tavá",
-      "skph": "máj džat tavá",
-      "id": 398
+      "th": "ขายดีไหม",
+      "cz": "Prodává se to dobře?",
+      "sk": "Predáva sa to dobre?",
+      "czph": "kháj dý maj"
     }
   ]
 }

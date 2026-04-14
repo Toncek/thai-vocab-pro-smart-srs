@@ -1,375 +1,191 @@
 {
-  "id": 10,
-  "name": "Abeceda - souhlásky",
-  "orderIndex": 9,
+  "chapter_id": 10,
+  "title_cz": "Příroda a počasí",
+  "title_sk": "Príroda a počasie",
+  "title_th": "ธรรมชาติและสภาพอากาศ",
+  "level": "pokročilý začátečník",
   "words": [
     {
-      "cz": "abeceda",
-      "sk": "abeceda",
-      "th": "อักขระ",
-      "czph": "ak kcha rá",
-      "skph": "ak kcha rá",
-      "id": 399
+      "th": "ธรรมชาติ",
+      "cz": "příroda",
+      "sk": "príroda",
+      "czph": "tham čáty"
     },
     {
-      "cz": "souhlásky",
-      "sk": "súhlásky",
-      "th": "อักษร",
-      "czph": "ak son",
-      "skph": "ak son",
-      "id": 400
+      "th": "อากาศ",
+      "cz": "počasí / vzduch",
+      "sk": "počasie / vzduch",
+      "czph": "ákát"
     },
     {
-      "cz": "kó kaj",
-      "sk": "kó kaj",
-      "th": "ก ไก่",
-      "czph": "kuře",
-      "skph": "kuře",
-      "id": 401
+      "th": "ร้อน",
+      "cz": "horko",
+      "sk": "horúco",
+      "czph": "rón"
     },
     {
-      "cz": "khó khaj",
-      "sk": "khó khaj",
-      "th": "ข ไข่",
-      "czph": "vejce",
-      "skph": "vejce",
-      "id": 402
+      "th": "หนาว",
+      "cz": "zima",
+      "sk": "zima",
+      "czph": "náu"
     },
     {
-      "cz": "khó khúat",
-      "sk": "khó khúat",
-      "th": "ฃ ฃวด",
-      "czph": "lahev (neužívá se)",
-      "skph": "lahev (neužívá se)",
-      "id": 403
+      "th": "เย็น",
+      "cz": "chladno",
+      "sk": "chladno",
+      "czph": "jen"
     },
     {
-      "cz": "khó khváj",
-      "sk": "khó khváj",
-      "th": "ค ควาย",
-      "czph": "bůvol",
-      "skph": "bůvol",
-      "id": 404
+      "th": "ฝน",
+      "cz": "déšť",
+      "sk": "dážď",
+      "czph": "fon"
     },
     {
-      "cz": "khó khon",
-      "sk": "khó khon",
-      "th": "ฅ ฅน",
-      "czph": "osoba (neužívá se)",
-      "skph": "osoba (neužívá se)",
-      "id": 405
+      "th": "แดด",
+      "cz": "slunce (svit)",
+      "sk": "slnko (svit)",
+      "czph": "dét"
     },
     {
-      "cz": "khó rakhang",
-      "sk": "khó rakhang",
-      "th": "ฆ ระฆัง",
-      "czph": "zvon",
-      "skph": "zvon",
-      "id": 406
+      "th": "ลม",
+      "cz": "vítr",
+      "sk": "vietor",
+      "czph": "lom"
     },
     {
-      "cz": "ngó ngú",
-      "sk": "ngó ngú",
-      "th": "ง งู",
-      "czph": "had",
-      "skph": "had",
-      "id": 407
+      "th": "ตก",
+      "cz": "padat (pršet)",
+      "sk": "padať (pršať)",
+      "czph": "tok"
     },
     {
-      "cz": "džó džán",
-      "sk": "džó džán",
-      "th": "จ จาน",
-      "czph": "talíř",
-      "skph": "talíř",
-      "id": 408
+      "th": "ทะเล",
+      "cz": "moře",
+      "sk": "more",
+      "czph": "thalé"
     },
     {
-      "cz": "čó čing",
-      "sk": "čó čing",
-      "th": "ฉ ฉิ่ง",
-      "czph": "činel, zvonky",
-      "skph": "činel, zvonky",
-      "id": 409
+      "th": "ภูเขา",
+      "cz": "hora",
+      "sk": "hora",
+      "czph": "phúkhao"
     },
     {
-      "cz": "čó čáng",
-      "sk": "čó čáng",
-      "th": "ช ช้าง",
-      "czph": "slon",
-      "skph": "slon",
-      "id": 410
+      "th": "ต้นไม้",
+      "cz": "strom",
+      "sk": "strom",
+      "czph": "ton máj"
     },
     {
-      "cz": "só só",
-      "sk": "só só",
-      "th": "ซ โซ่",
-      "czph": "řetěz",
-      "skph": "řetěz",
-      "id": 411
+      "th": "ดอกไม้",
+      "cz": "květina",
+      "sk": "kvetina",
+      "czph": "dók maj"
     },
     {
-      "cz": "čó kačé",
-      "sk": "čó kačé",
-      "th": "ฌ กะเฌอ",
-      "czph": "strom, rostlina",
-      "skph": "strom, rostlina",
-      "id": 412
+      "th": "ท้องฟ้า",
+      "cz": "obloha",
+      "sk": "obloha",
+      "czph": "thóng fá"
     },
     {
-      "cz": "jó jing",
-      "sk": "jó jing",
-      "th": "ญ หญิง",
-      "czph": "žena",
-      "skph": "žena",
-      "id": 413
+      "th": "ดวงอาทิตย์",
+      "cz": "slunce",
+      "sk": "slnko",
+      "czph": "duang áthyt"
     },
     {
-      "cz": "dó čadá",
-      "sk": "dó čadá",
-      "th": "ฎ ชฎา",
-      "czph": "koruna tanečnic",
-      "skph": "koruna tanečnic",
-      "id": 414
+      "th": "ดวงจันทร์",
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "czph": "duang džantha"
     },
     {
-      "cz": "tó patak",
-      "sk": "tó patak",
-      "th": "ฏ ปฏัก (ประตัก)",
-      "czph": "kopí, bodec",
-      "skph": "kopí, bodec",
-      "id": 415
+      "th": "ดาว",
+      "cz": "hvězda",
+      "sk": "hviezda",
+      "czph": "dáu"
     },
     {
-      "cz": "tó thán",
-      "sk": "tó thán",
-      "th": "ฐ ฐาน",
-      "czph": "podstavec, základ",
-      "skph": "podstavec, základ",
-      "id": 416
+      "th": "สวย",
+      "cz": "krásný",
+      "sk": "krásny",
+      "czph": "suaj"
     },
     {
-      "cz": "thó monthó",
-      "sk": "thó monthó",
-      "th": "ฑ มณโฑ",
-      "czph": "monthó (bájná postava)",
-      "skph": "monthó (bájná postava)",
-      "id": 417
+      "th": "ฤดู",
+      "cz": "roční období",
+      "sk": "ročné obdobie",
+      "czph": "ridú"
     },
     {
-      "cz": "thó phú thau",
-      "sk": "thó phú thau",
-      "th": "ฒ ผู้เฒ่า",
-      "czph": "starý muž, vážená osoba",
-      "skph": "starý muž, vážená osoba",
-      "id": 418
+      "th": "เที่ยว",
+      "cz": "cestovat / výlet",
+      "sk": "cestovať / výlet",
+      "czph": "thiau"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "วันนี้อากาศร้อน",
+      "cz": "Dnes je horko.",
+      "sk": "Dnes je horúco.",
+      "czph": "van ný ákát rón"
     },
     {
-      "cz": "nó nén",
-      "sk": "nó nén",
-      "th": "ณ เณร",
-      "czph": "novic",
-      "skph": "novic",
-      "id": 419
+      "th": "ฝนตกไหม",
+      "cz": "Prší?",
+      "sk": "Prší?",
+      "czph": "fon tok maj"
     },
     {
-      "cz": "dó dek",
-      "sk": "dó dek",
-      "th": "ด เด็ก",
-      "czph": "dítě",
-      "skph": "dítě",
-      "id": 420
+      "th": "พรุ่งนี้หนาว",
+      "cz": "Zítra bude zima.",
+      "sk": "Zajtra bude zima.",
+      "czph": "phrung ný náu"
     },
     {
-      "cz": "tó tau",
-      "sk": "tó tau",
-      "th": "ต เต่า",
-      "czph": "želva",
-      "skph": "želva",
-      "id": 421
+      "th": "ลมแรงมาก",
+      "cz": "Vítr je velmi silný.",
+      "sk": "Vietor je veľmi silný.",
+      "czph": "lom réng mák"
     },
     {
-      "cz": "thó thung",
-      "sk": "thó thung",
-      "th": "ถ ถุง",
-      "czph": "pytel",
-      "skph": "pytel",
-      "id": 422
+      "th": "ไปเที่ยวทะเล",
+      "cz": "Jet na výlet k moři.",
+      "sk": "Ísť na výlet k moru.",
+      "czph": "paj thiau thalé"
     },
     {
-      "cz": "thó thahán",
-      "sk": "thó thahán",
-      "th": "ท ทหาร",
-      "czph": "voják",
-      "skph": "voják",
-      "id": 423
+      "th": "ภูเขาสวยมาก",
+      "cz": "Hora je velmi krásná.",
+      "sk": "Hora je veľmi krásna.",
+      "czph": "phúkhao suaj mák"
     },
     {
-      "cz": "thó thong",
-      "sk": "thó thong",
-      "th": "ธ ธง",
-      "czph": "vlajka",
-      "skph": "vlajka",
-      "id": 424
+      "th": "แดดร้อน",
+      "cz": "Slunce pálí.",
+      "sk": "Slnko páli.",
+      "czph": "dét rón"
     },
     {
-      "cz": "nó nú",
-      "sk": "nó nú",
-      "th": "น หนู",
-      "czph": "myš",
-      "skph": "myš",
-      "id": 425
+      "th": "ดอกไม้สีแดง",
+      "cz": "Červená květina.",
+      "sk": "Červená kvetina.",
+      "czph": "dók maj sí déng"
     },
     {
-      "cz": "bó baj maj",
-      "sk": "bó baj maj",
-      "th": "บ ใบไม้",
-      "czph": "list",
-      "skph": "list",
-      "id": 426
+      "th": "ท้องฟ้าสวย",
+      "cz": "Krásná obloha.",
+      "sk": "Krásna obloha.",
+      "czph": "thóng fá suaj"
     },
     {
-      "cz": "pó plá",
-      "sk": "pó plá",
-      "th": "ป ปลา",
-      "czph": "ryba",
-      "skph": "ryba",
-      "id": 427
-    },
-    {
-      "cz": "phó phung",
-      "sk": "phó phung",
-      "th": "ผ ผึ้ง",
-      "czph": "včela",
-      "skph": "včela",
-      "id": 428
-    },
-    {
-      "cz": "fó fá",
-      "sk": "fó fá",
-      "th": "ฝ ฝา",
-      "czph": "víko",
-      "skph": "víko",
-      "id": 429
-    },
-    {
-      "cz": "phó phán",
-      "sk": "phó phán",
-      "th": "พ พาน",
-      "czph": "miska, tác",
-      "skph": "miska, tác",
-      "id": 430
-    },
-    {
-      "cz": "fó fan",
-      "sk": "fó fan",
-      "th": "ฟ ฟัน",
-      "czph": "zuby",
-      "skph": "zuby",
-      "id": 431
-    },
-    {
-      "cz": "phó samphau",
-      "sk": "phó samphau",
-      "th": "ภ สําเเถา",
-      "czph": "džunka",
-      "skph": "džunka",
-      "id": 432
-    },
-    {
-      "cz": "mó má",
-      "sk": "mó má",
-      "th": "ม ม้า",
-      "czph": "kůň",
-      "skph": "kůň",
-      "id": 433
-    },
-    {
-      "cz": "jó jak",
-      "sk": "jó jak",
-      "th": "ย ยักษ์",
-      "czph": "obr",
-      "skph": "obr",
-      "id": 434
-    },
-    {
-      "cz": "ró rúa",
-      "sk": "ró rúa",
-      "th": "ร เรือ",
-      "czph": "loď",
-      "skph": "loď",
-      "id": 435
-    },
-    {
-      "cz": "ló ling",
-      "sk": "ló ling",
-      "th": "ล ลิง",
-      "czph": "opice",
-      "skph": "opice",
-      "id": 436
-    },
-    {
-      "cz": "vó vén",
-      "sk": "vó vén",
-      "th": "ว แหวน",
-      "czph": "prsten",
-      "skph": "prsten",
-      "id": 437
-    },
-    {
-      "cz": "só sálá",
-      "sk": "só sálá",
-      "th": "ศ ศาลา",
-      "czph": "sálá (přístřeší)",
-      "skph": "sálá (přístřeší)",
-      "id": 438
-    },
-    {
-      "cz": "só rúsí",
-      "sk": "só rúsí",
-      "th": "ษ ฤษี",
-      "czph": "poustevník",
-      "skph": "poustevník",
-      "id": 439
-    },
-    {
-      "cz": "só súa",
-      "sk": "só súa",
-      "th": "ส เสือ",
-      "czph": "tygr",
-      "skph": "tygr",
-      "id": 440
-    },
-    {
-      "cz": "hó hýb",
-      "sk": "hó hýb",
-      "th": "ห หีบ",
-      "czph": "krabice",
-      "skph": "krabice",
-      "id": 441
-    },
-    {
-      "cz": "ló džulá",
-      "sk": "ló džulá",
-      "th": "ฬ จฬา",
-      "czph": "drak - hvězda",
-      "skph": "drak - hvězda",
-      "id": 442
-    },
-    {
-      "cz": "ó áng",
-      "sk": "ó áng",
-      "th": "อ อ่าง",
-      "czph": "umyvadlo",
-      "skph": "umyvadlo",
-      "id": 443
-    },
-    {
-      "cz": "hó nok húk",
-      "sk": "hó nok húk",
-      "th": "ฮ นกฮุก",
-      "czph": "sova",
-      "skph": "sova",
-      "id": 444
+      "th": "ดาวเยอะมาก",
+      "cz": "Mnoho hvězd.",
+      "sk": "Veľa hviezd.",
+      "czph": "dáu jéóa mák"
     }
   ]
 }
