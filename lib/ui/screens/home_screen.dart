@@ -9,6 +9,20 @@ import 'package:thajcina/ui/screens/smart_study_screen.dart';
 import 'package:thajcina/ui/screens/study_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,6 +33,15 @@ class HomeScreen extends ConsumerWidget {
     final selectedIds = ref.watch(selectedChapterIdsProvider);
     final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
     final streakAsync = ref.watch(streakProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -105,7 +128,7 @@ class HomeScreen extends ConsumerWidget {
                               children: [
                                 if (totalNew > 0)
                                   _QuickActionChip(
-                                    title: 'Nové',
+                                    title: AppTexts.newCards(lang),
                                     count: totalNew,
                                     color: context.statusColors.newCards,
                                     icon: Icons.auto_awesome,
@@ -113,7 +136,7 @@ class HomeScreen extends ConsumerWidget {
                                   ),
                                 if (totalDue > 0)
                                   _QuickActionChip(
-                                    title: 'Opakovanie',
+                                    title: AppTexts.dueCards(lang),
                                     count: totalDue,
                                     color: context.statusColors.reviewDue,
                                     icon: Icons.repeat_rounded,
@@ -180,17 +203,17 @@ class HomeScreen extends ConsumerWidget {
                                 child: Row(
                                   children: [
                                     _MiniStat(
-                                        label: 'Nové',
+                                        label: AppTexts.newCards(lang),
                                         count: stats.newWords,
                                         color: context.statusColors.newCards),
                                     const SizedBox(width: 16),
                                     _MiniStat(
-                                        label: 'Dnes',
+                                        label: AppTexts.dueCards(lang),
                                         count: stats.due,
                                         color: context.statusColors.reviewDue),
                                     const SizedBox(width: 16),
                                     _MiniStat(
-                                        label: 'Naučené',
+                                        label: AppTexts.learnedCards(lang),
                                         count: stats.learned,
                                         color: context.statusColors.learned),
                                   ],
@@ -308,6 +331,14 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
     final words =
         await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
     if (!context.mounted) return;
@@ -315,7 +346,7 @@ class HomeScreen extends ConsumerWidget {
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Nové slovíčka'),
+        builder: (_) => StudyScreen(words: words, chapterName: AppTexts.newWords(lang)),
       ),
     );
     if (result == true) {
@@ -325,13 +356,21 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageNotifierProvider);
     final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Na opakovanie'),
+        builder: (_) => StudyScreen(words: words, chapterName: AppTexts.dueCards(lang)),
       ),
     );
     if (result == true) {

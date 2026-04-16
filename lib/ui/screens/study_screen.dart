@@ -8,6 +8,18 @@ import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 import 'summary_screen.dart';
 
@@ -44,6 +56,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
     if (currentIndex >= widget.words.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && !_completionShown) {
@@ -239,17 +253,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         children: [
           Row(
             children: [
-              _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+              _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444)),
               const SizedBox(width: 12),
-              _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+              _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316)),
             ],
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildRatingButton('OK', 3, context.themePrimary),
+              _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary),
               const SizedBox(width: 12),
-              _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+              _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981)),
             ],
           ),
         ],
@@ -569,6 +583,23 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
   }
 
   Widget _buildFront() {
+    final lang = ref.watch(languageNotifierProvider);
+    final String skText = widget.word.sk;
+    final String czText = widget.word.cz;
+    final primaryText = AppTexts.primaryText(lang, skText, czText);
+    final secondaryText = AppTexts.secondaryText(lang, skText, czText);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final lang = ref.watch(languageNotifierProvider);
+    final String skText = widget.word.sk;
+    final String czText = widget.word.cz;
+    final primaryText = AppTexts.primaryText(lang, skText, czText);
+    final secondaryText = AppTexts.secondaryText(lang, skText, czText);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final lang = ref.watch(languageNotifierProvider);
+    final primaryText = AppTexts.primaryText(lang, secondaryText, widget.word.cz);
+    final secondaryText = AppTexts.secondaryText(lang, secondaryText, widget.word.cz);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32.0),
@@ -576,7 +607,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              widget.word.cz,
+              primaryText,
               style: TextStyle(
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
@@ -584,10 +615,10 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
               ),
               textAlign: TextAlign.center,
             ),
-            if (widget.word.sk != widget.word.cz) ...[
+            if (showSecondary) ...[
               const SizedBox(height: 16),
               Text(
-                widget.word.sk,
+                secondaryText,
                 style: TextStyle(
                   fontSize: 20,
                   fontStyle: FontStyle.italic,
