@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/ui/screens/study_screen.dart';
-import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
-import 'package:thai_vocab_pro/ui/view_models/home_view_model.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/chapter_stats.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/ui/screens/study_screen.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({

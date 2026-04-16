@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
-import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/services/chapter_selection_service.dart';
-import 'package:thai_vocab_pro/services/streak_service.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/data/models/chapter_stats.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/chapter_selection_service.dart';
+import 'package:thajcina/services/streak_service.dart';
 
 /// Chapters with per-chapter due counts; updates when DB changes.
 final homeChaptersProvider = StreamProvider<List<ChapterWithStats>>((ref) {

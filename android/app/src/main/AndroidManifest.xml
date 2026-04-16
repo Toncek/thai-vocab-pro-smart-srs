@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.READ_MEDIA_DOCUMENTS"/>
 
     <application
-        android:label="thai_vocab_pro"
+        android:label="Thajcina"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

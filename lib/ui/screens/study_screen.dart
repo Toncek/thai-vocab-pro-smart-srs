@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/services/srs_service.dart';
-import 'package:thai_vocab_pro/services/streak_service.dart';
-import 'package:thai_vocab_pro/services/tts_service.dart';
-import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/services/streak_service.dart';
+import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 import 'summary_screen.dart';
 

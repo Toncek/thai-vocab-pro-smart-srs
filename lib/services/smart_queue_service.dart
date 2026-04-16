@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/services/srs_service.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/srs_service.dart';
 
 /// The type of a queue item determines its origin and display behavior.
 enum QueueItemType { newCard, review, relearn, reinjected }

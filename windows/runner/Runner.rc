@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "thai_vocab_pro" "\0"
+            VALUE "FileDescription", "thajcina" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "thai_vocab_pro" "\0"
+            VALUE "InternalName", "thajcina" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "thai_vocab_pro.exe" "\0"
-            VALUE "ProductName", "thai_vocab_pro" "\0"
+            VALUE "OriginalFilename", "thajcina.exe" "\0"
+            VALUE "ProductName", "thajcina" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
