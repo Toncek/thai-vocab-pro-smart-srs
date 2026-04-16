@@ -7,6 +7,8 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/ui/screens/study_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -24,10 +26,15 @@ class ChapterDetailScreen extends ConsumerStatefulWidget {
 
 class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageNotifierProvider);
+    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
+    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
     final wordsAsync = ref.watch(chapterWordsProvider(widget.chapterId));
     final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
+    final lang = ref.watch(languageNotifierProvider);
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -120,10 +127,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   physics: const NeverScrollableScrollPhysics(),
                   childAspectRatio: 2.5,
                   children: [
-                    _StatCard(label: 'Nové', count: stats.newWords, color: context.statusColors.newCards),
-                    _StatCard(label: 'Na opakovanie', count: stats.due, color: context.statusColors.reviewDue),
+                    _StatCard(label: AppTexts.newCards(lang), count: stats.newWords, color: context.statusColors.newCards),
+                    _StatCard(label: AppTexts.dueCards(lang), count: stats.due, color: context.statusColors.reviewDue),
                     _StatCard(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
-                    _StatCard(label: 'Naučené', count: stats.learned, color: context.statusColors.learned),
+                    _StatCard(label: AppTexts.learnedCards(lang), count: stats.learned, color: context.statusColors.learned),
                     GestureDetector(
                       onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
                       child: _StatCard(label: 'Skryté', count: stats.hidden, color: context.statusColors.hidden),
@@ -237,7 +244,10 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        final showSk = word.sk != word.cz && word.sk.isNotEmpty;
+        final lang = ref.read(languageNotifierProvider);
+        final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
+        final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+        final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
         return SafeArea(
           child: Padding(
             padding: EdgeInsets.fromLTRB(24, 32, 24, 32),
@@ -276,7 +286,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 const SizedBox(height: 32),
                 Center(
                   child: Text(
-                    word.cz,
+                    primaryText,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -285,11 +295,11 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                if (showSk) ...[
+                if (showSecondary) ...[
                   const SizedBox(height: 8),
                   Center(
                     child: Text(
-                      word.sk,
+                      secondaryText,
                       style: TextStyle(
                         fontSize: 16,
                         fontStyle: FontStyle.italic,
@@ -320,7 +330,11 @@ class _StatCard extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageNotifierProvider);
+    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
+    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -365,7 +379,7 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-class _WordRow extends StatelessWidget {
+class _WordRow extends ConsumerWidget {
   const _WordRow({
     required this.word,
     required this.isHidden,
@@ -377,7 +391,11 @@ class _WordRow extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageNotifierProvider);
+    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
+    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
     return Card(
       elevation: 0,
       color: context.themeSurface,
@@ -399,16 +417,16 @@ class _WordRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        word.cz,
+                        primaryText,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                               decoration: isHidden ? TextDecoration.lineThrough : null,
                             ),
                       ),
-                      if (word.sk != word.cz && word.sk.isNotEmpty) ...[
+                      if (showSecondary) ...[
                         const SizedBox(height: 2),
                         Text(
-                          word.sk,
+                          secondaryText,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 color: context.themeTextSecondary,
                                 fontStyle: FontStyle.italic,
