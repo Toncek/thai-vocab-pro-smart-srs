@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:drift/drift.dart' show OrderingTerm, Value;
+import 'package:drift/drift.dart' show OrderingTerm, Value, leftOuterJoin, TypedResult;
 import 'package:flutter/services.dart' show rootBundle, AssetManifest;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
@@ -129,18 +129,57 @@ class VocabRepository {
   }
 
   Future<List<ChapterWithStats>> _loadChapterStats() async {
+    final now = DateTime.now();
     final chapters = await (_db.select(_db.chapters)
           ..orderBy([(t) => OrderingTerm.asc(t.orderIndex)]))
         .get();
+
+    final query = _db.select(_db.words).join([
+      leftOuterJoin(_db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
+    ]);
+
+    final rows = await query.get();
+
+    final chapterMap = <int, List<TypedResult>>{};
+    for (final row in rows) {
+      final word = row.readTable(_db.words);
+      chapterMap.putIfAbsent(word.chapterId, () => []).add(row);
+    }
+
     final out = <ChapterWithStats>[];
     for (final c in chapters) {
-      final stats = await getChapterStats(c.id);
+      final chapterRows = chapterMap[c.id] ?? [];
+
+      var total = 0;
+      var newWords = 0;
+      var learned = 0;
+      var due = 0;
+
+      for (final row in chapterRows) {
+        final p = row.readTableOrNull(_db.cardProgress);
+        final isHidden = p?.isHidden == true;
+
+        if (!isHidden) {
+          total++;
+          if (p == null || p.lastRating == null) {
+            newWords++;
+          } else {
+            if (p.interval >= 7) {
+              learned++;
+            }
+            if (!p.nextReviewDate.isAfter(now)) {
+              due++;
+            }
+          }
+        }
+      }
+
       out.add(ChapterWithStats(
         chapter: c,
-        dueCount: stats.due,
-        newCount: stats.newWords,
-        learnedCount: stats.learned,
-        totalCount: stats.total,
+        dueCount: due,
+        newCount: newWords,
+        learnedCount: learned,
+        totalCount: total,
       ));
     }
     return out;
