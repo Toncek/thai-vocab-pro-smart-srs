@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/native.dart';
 import 'package:drift/drift.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 
 void main() {
   late AppDatabase db;

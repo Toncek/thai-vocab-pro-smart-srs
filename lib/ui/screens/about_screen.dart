@@ -5,9 +5,9 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
-import 'package:thai_vocab_pro/ui/theme/theme_provider.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/theme/theme_provider.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});

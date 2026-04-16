@@ -1,4 +1,4 @@
-# thai_vocab_pro
+# Thajcina
 
 A new Flutter project.
 

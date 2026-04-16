@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/services/srs_service.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/services/srs_service.dart';
 
 double _easeAfterRating(double ease, int rating) {
   final q = 4 - rating;

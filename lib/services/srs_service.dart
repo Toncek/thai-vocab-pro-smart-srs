@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
+import 'package:thajcina/data/database/app_database.dart';
 
 final srsServiceProvider = Provider<SrsService>((ref) {
   return const SrsService();

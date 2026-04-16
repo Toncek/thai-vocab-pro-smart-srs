@@ -1,4 +1,4 @@
-import 'package:thai_vocab_pro/data/database/app_database.dart';
+import 'package:thajcina/data/database/app_database.dart';
 
 /// Chapter row plus counts used on the home screen.
 class ChapterWithStats {

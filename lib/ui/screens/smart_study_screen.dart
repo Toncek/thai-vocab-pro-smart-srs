@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thai_vocab_pro/data/repositories/vocab_repository.dart';
-import 'package:thai_vocab_pro/services/smart_queue_service.dart';
-import 'package:thai_vocab_pro/services/srs_service.dart';
-import 'package:thai_vocab_pro/services/streak_service.dart';
-import 'package:thai_vocab_pro/ui/screens/study_screen.dart'
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/smart_queue_service.dart';
+import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/services/streak_service.dart';
+import 'package:thajcina/ui/screens/study_screen.dart'
     show FlashcardWidget;
-import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'summary_screen.dart';
 
 /// An infinite, mixed-chapter study session powered by [SmartQueueService].

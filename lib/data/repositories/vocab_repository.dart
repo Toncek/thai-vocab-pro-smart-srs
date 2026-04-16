@@ -6,9 +6,9 @@ import 'package:drift/drift.dart' show OrderingTerm, Value;
 import 'package:flutter/services.dart' show rootBundle, AssetManifest;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/data/models/chapter_with_stats.dart';
-import 'package:thai_vocab_pro/data/models/chapter_stats.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/data/models/chapter_stats.dart';
 
 Future<Map<String, dynamic>> isolateJsonDecode(String json) {
   return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);

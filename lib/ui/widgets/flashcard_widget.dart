@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:thai_vocab_pro/data/database/app_database.dart';
-import 'package:thai_vocab_pro/services/tts_service.dart';
-import 'package:thai_vocab_pro/ui/theme/app_theme.dart';
+import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
 class FlashcardWidget extends ConsumerStatefulWidget {

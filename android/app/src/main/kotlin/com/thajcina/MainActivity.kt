@@ -1,4 +1,4 @@
-package com.example.thai_vocab_pro
+package com.thajcina
 
 import io.flutter.embedding.android.FlutterActivity
 
