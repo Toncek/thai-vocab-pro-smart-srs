@@ -10,16 +10,6 @@ import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
 
 import 'summary_screen.dart';
 
@@ -56,7 +46,6 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(languageNotifierProvider);
     final lang = ref.watch(languageNotifierProvider);
     if (currentIndex >= widget.words.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {

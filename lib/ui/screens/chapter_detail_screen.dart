@@ -9,16 +9,6 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -44,12 +34,6 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final wordsAsync = ref.watch(chapterWordsProvider(widget.chapterId));
     final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
     final lang = ref.watch(languageNotifierProvider);
 
     return Scaffold(

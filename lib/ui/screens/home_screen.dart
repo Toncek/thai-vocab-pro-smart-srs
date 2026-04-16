@@ -11,18 +11,6 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/utils/language_helper.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -33,14 +21,6 @@ class HomeScreen extends ConsumerWidget {
     final selectedIds = ref.watch(selectedChapterIdsProvider);
     final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
     final streakAsync = ref.watch(streakProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
     final lang = ref.watch(languageNotifierProvider);
 
     return Scaffold(
@@ -332,13 +312,6 @@ class HomeScreen extends ConsumerWidget {
 
   Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
     final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
     final words =
         await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
     if (!context.mounted) return;
@@ -356,13 +329,6 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
-    final lang = ref.read(languageNotifierProvider);
     final lang = ref.read(languageNotifierProvider);
     final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
     if (!context.mounted) return;
