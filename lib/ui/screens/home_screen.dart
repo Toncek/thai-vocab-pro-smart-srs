@@ -72,7 +72,7 @@ class HomeScreen extends ConsumerWidget {
                                   error: (_, __) => const SizedBox.shrink(),
                                 ),
                                 IconButton(
-                                  icon: const Icon(Icons.info_outline),
+                                  icon: const Icon(Icons.settings_outlined),
                                   color: context.themeTextSecondary,
                                   onPressed: () {
                                     Navigator.push(

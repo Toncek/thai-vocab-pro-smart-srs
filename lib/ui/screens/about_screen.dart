@@ -4,10 +4,13 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -74,11 +77,12 @@ class AboutScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeNotifierProvider);
+    final lang = ref.watch(languageNotifierProvider);
 
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
-        title: const Text('O aplikácii'),
+        title: Text(AppTexts.settings(lang)),
         backgroundColor: context.themeBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -89,29 +93,127 @@ class AboutScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: context.themePrimary.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.menu_book,
-                  size: 64,
-                  color: context.themePrimary,
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: context.themePrimary.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.temple_buddhist,
+                      size: 64,
+                      color: context.themePrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'สวัสดี',
+                    style: GoogleFonts.sarabun(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w600,
+                      color: context.themePrimary,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Jazyk' : 'Jazyk',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(
+                    value: 'sk',
+                    label: Text('Slovenčina'),
+                  ),
+                  ButtonSegment(
+                    value: 'cs',
+                    label: Text('Čeština'),
+                  ),
+                ],
+                selected: {lang},
+                onSelectionChanged: (Set<String> newSelection) {
+                  ref
+                      .read(languageNotifierProvider.notifier)
+                      .setLanguage(newSelection.first);
+                },
+              ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Vzhľad' : 'Vzhled',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<ThemeMode>(
+                segments: [
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    icon: const Icon(Icons.brightness_auto),
+                    label: Text(lang == 'sk' ? 'Systém' : 'Systém'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    icon: const Icon(Icons.light_mode),
+                    label: Text(lang == 'sk' ? 'Svetlá' : 'Světlá'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    icon: const Icon(Icons.dark_mode),
+                    label: Text(lang == 'sk' ? 'Tmavá' : 'Tmavá'),
+                  ),
+                ],
+                selected: {themeMode},
+                onSelectionChanged: (Set<ThemeMode> newSelection) {
+                  ref
+                      .read(themeModeNotifierProvider.notifier)
+                      .setThemeMode(newSelection.first);
+                },
+              ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Dáta' : 'Data',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => _importChapter(context, ref),
+                icon: const Icon(Icons.folder_open),
+                label: Text(lang == 'sk' ? 'Načítať kapitoly zo súboru' : 'Načíst kapitoly ze souboru'),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
             ),
             const SizedBox(height: 32),
             Text(
-              'O projekte',
+              lang == 'sk' ? 'O projekte' : 'O projektu',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
             ),
             const SizedBox(height: 16),
             Text(
-              'Táto aplikácia je navrhnutá pre Čechov a Slovákov na efektívne učenie sa thajských slovíčok. Funguje plne offline a využíva metódu rozloženého opakovania (Spaced Repetition System - SRS), vďaka ktorej si slovíčka zapamätáte natrvalo.',
+              lang == 'sk' ? 'Táto aplikácia je navrhnutá pre Čechov a Slovákov na efektívne učenie sa thajských slovíčok. Funguje plne offline a využíva metódu rozloženého opakovania (Spaced Repetition System - SRS), vďaka ktorej si slovíčka zapamätáte natrvalo.' : 'Tato aplikace je navržena pro Čechy a Slováky k efektivnímu učení thajských slovíček. Funguje plně offline a využívá metodu rozloženého opakování (Spaced Repetition System - SRS), díky které si slovíčka zapamatujete natrvalo.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: context.themeTextSecondary,
                     height: 1.5,
@@ -119,7 +221,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              'O autorovi',
+              lang == 'sk' ? 'O autorovi' : 'O autorovi',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -133,7 +235,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.',
+              lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: context.themeTextSecondary,
                     height: 1.5,
@@ -153,58 +255,6 @@ class AboutScreen extends ConsumerWidget {
                       ),
                 ),
               ],
-            ),
-            const SizedBox(height: 32),
-            Text(
-              'Vzhľad',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: context.themeTextPrimary,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            SegmentedButton<ThemeMode>(
-              segments: const [
-                ButtonSegment(
-                  value: ThemeMode.system,
-                  icon: Icon(Icons.brightness_auto),
-                  label: Text('Systém'),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.light,
-                  icon: Icon(Icons.light_mode),
-                  label: Text('Svetlá'),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.dark,
-                  icon: Icon(Icons.dark_mode),
-                  label: Text('Tmavá'),
-                ),
-              ],
-              selected: {themeMode},
-              onSelectionChanged: (Set<ThemeMode> newSelection) {
-                ref
-                    .read(themeModeNotifierProvider.notifier)
-                    .setThemeMode(newSelection.first);
-              },
-            ),
-            const SizedBox(height: 32),
-            Text(
-              'Dáta',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: context.themeTextPrimary,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => _importChapter(context, ref),
-                icon: const Icon(Icons.folder_open),
-                label: const Text('Načítať kapitoly zo súboru'),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-              ),
             ),
           ],
         ),
