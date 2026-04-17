@@ -180,18 +180,18 @@ class HomeScreen extends ConsumerWidget {
                               data: (stats) => Padding(
                                 padding:
                                     const EdgeInsets.only(bottom: 16, top: 4),
-                                child: Row(
+                                child: Wrap(
+                                  spacing: 16,
+                                  runSpacing: 8,
                                   children: [
                                     _MiniStat(
                                         label: AppTexts.newCards(lang),
                                         count: stats.newWords,
                                         color: context.statusColors.newCards),
-                                    const SizedBox(width: 16),
                                     _MiniStat(
                                         label: AppTexts.dueCards(lang),
                                         count: stats.due,
                                         color: context.statusColors.reviewDue),
-                                    const SizedBox(width: 16),
                                     _MiniStat(
                                         label: AppTexts.learnedCards(lang),
                                         count: stats.learned,
