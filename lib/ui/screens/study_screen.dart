@@ -149,7 +149,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeOutCubic,
                       child: isFlipped
-                          ? _buildRatingButtons()
+                          ? _buildRatingButtons(lang)
                           : const SizedBox.shrink(),
                     ),
                   ],
@@ -234,7 +234,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
   }
 
-  Widget _buildRatingButtons() {
+  Widget _buildRatingButtons(String lang) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
       child: Column(
@@ -578,16 +578,6 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final primaryText = AppTexts.primaryText(lang, skText, czText);
     final secondaryText = AppTexts.secondaryText(lang, skText, czText);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
-    final lang = ref.watch(languageNotifierProvider);
-    final String skText = widget.word.sk;
-    final String czText = widget.word.cz;
-    final primaryText = AppTexts.primaryText(lang, skText, czText);
-    final secondaryText = AppTexts.secondaryText(lang, skText, czText);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
-    final lang = ref.watch(languageNotifierProvider);
-    final primaryText = AppTexts.primaryText(lang, secondaryText, widget.word.cz);
-    final secondaryText = AppTexts.secondaryText(lang, secondaryText, widget.word.cz);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
 
     return Center(
       child: Padding(
@@ -628,7 +618,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                 children: [
                   Icon(Icons.touch_app,
                       size: 16, color: context.themeTextSecondary),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Text('Ťukni pre otočenie',
                       style: TextStyle(
                           color: context.themeTextSecondary, fontSize: 13)),

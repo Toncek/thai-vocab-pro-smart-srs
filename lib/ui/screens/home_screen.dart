@@ -645,7 +645,7 @@ class _SelectableChapterTile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.check, size: 14, color: context.statusColors.learned),
-                      SizedBox(width: 2),
+                      const SizedBox(width: 2),
                       Text(
                         '0',
                         style: TextStyle(

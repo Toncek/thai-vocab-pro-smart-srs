@@ -15,7 +15,7 @@ void main() {
   setUp(() {
     db = AppDatabase.forTesting(DatabaseConnection(NativeDatabase.memory()));
     repo = VocabRepository(db);
-    srsService = SrsService();
+    srsService = const SrsService();
     queueService = SmartQueueService(repo: repo, srsService: srsService, chapterIds: [1]);
   });
 

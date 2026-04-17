@@ -26,11 +26,7 @@ class ChapterDetailScreen extends ConsumerStatefulWidget {
 
 class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(languageNotifierProvider);
-    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+  Widget build(BuildContext context) {
     final wordsAsync = ref.watch(chapterWordsProvider(widget.chapterId));
     final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
@@ -47,7 +43,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       body: wordsAsync.when(
         data: (words) => progressAsync.when(
           data: (progressMap) => statsAsync.when(
-            data: (stats) => _buildContent(context, words, progressMap, stats),
+            data: (stats) => _buildContent(context, words, progressMap, stats, lang),
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('Error: $e')),
           ),
@@ -65,6 +61,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     List<Word> words,
     Map<int, CardProgressData> progressMap,
     ChapterStats stats,
+    String lang,
   ) {
     final hasWordsToReview = stats.due > 0;
     final canPracticeAll = words.isNotEmpty;
@@ -72,7 +69,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           sliver: SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,7 +104,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  child: Text('Precvičiť celú kategóriu'),
+                  child: const Text('Precvičiť celú kategóriu'),
                 ),
                 const SizedBox(height: 32),
 
@@ -158,7 +155,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
           )
         else
           SliverPadding(
-            padding: EdgeInsets.only(left: 24, right: 24, bottom: 40),
+            padding: const EdgeInsets.only(left: 24, right: 24, bottom: 40),
             sliver: SliverList(
               delegate: SliverChildBuilderDelegate(
                 (context, index) {
@@ -167,7 +164,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   final isHidden = progress?.isHidden == true;
                   
                   return Padding(
-                    padding: EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 12),
                     child: _WordRow(
                       word: word,
                       isHidden: isHidden,
@@ -211,9 +208,9 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text('Obnoviť skryté karty?'),
+          title: const Text('Obnoviť skryté karty?'),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          content: Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
+          content: const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
@@ -224,7 +221,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(0, 48), // Shorter for dialog
               ),
-              child: Text('Obnoviť'),
+              child: const Text('Obnoviť'),
             ),
           ],
         );
@@ -246,11 +243,11 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       builder: (context) {
         final lang = ref.read(languageNotifierProvider);
         final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-        final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+        final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
         final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
         return SafeArea(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(24, 32, 24, 32),
+            padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -282,7 +279,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   ),
                 ],
                 const SizedBox(height: 32),
-                Divider(height: 1, color: Color(0xFFE2E8F0)),
+                const Divider(height: 1, color: Color(0xFFE2E8F0)),
                 const SizedBox(height: 32),
                 Center(
                   child: Text(
@@ -330,13 +327,9 @@ class _StatCard extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(languageNotifierProvider);
-    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
@@ -359,7 +352,7 @@ class _StatCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
@@ -394,7 +387,7 @@ class _WordRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(languageNotifierProvider);
     final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-    final secondaryText = AppTexts.secondaryText(lang, secondaryText, word.cz);
+    final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
     return Card(
       elevation: 0,
@@ -408,7 +401,7 @@ class _WordRow extends ConsumerWidget {
         child: Opacity(
           opacity: isHidden ? 0.5 : 1.0,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Row(
               children: [
                 Expanded(

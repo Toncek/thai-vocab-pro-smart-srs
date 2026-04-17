@@ -79,7 +79,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CircularProgressIndicator(color: context.themePrimary),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Text('Pripravujem karty…',
                   style: TextStyle(color: context.themeTextSecondary)),
             ],
@@ -111,7 +111,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         appBar: _buildAppBar(),
         body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
               'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
               textAlign: TextAlign.center,

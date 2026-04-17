@@ -11,7 +11,7 @@ double _easeAfterRating(double ease, int rating) {
 }
 
 void main() {
-  final svc = SrsService();
+  const svc = SrsService();
   final base = DateTime.utc(2026, 4, 6, 12);
 
   CardProgressData seed({
