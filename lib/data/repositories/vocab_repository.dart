@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:drift/drift.dart' show OrderingTerm, Value, leftOuterJoin, TypedResult;
+import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/services.dart' show rootBundle, AssetManifest;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
@@ -410,6 +410,23 @@ class VocabRepository {
             isSynced: const Value(false),
           ),
         );
+  }
+
+  /// Searches all words across all chapters.
+  Future<List<Word>> searchWords(String query) async {
+    if (query.isEmpty) return [];
+
+    final searchParam = '%${query.toLowerCase()}%';
+    return await (_db.select(_db.words)
+          ..where((w) =>
+            w.cz.like(searchParam) |
+            w.sk.like(searchParam) |
+            w.th.like(searchParam) |
+            w.czph.like(searchParam) |
+            w.skph.like(searchParam)
+          )
+          ..orderBy([(w) => OrderingTerm.asc(w.id)]))
+        .get();
   }
 
   /// Gets all words across multiple chapters.
