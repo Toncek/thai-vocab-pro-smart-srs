@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:drift/drift.dart' show OrderingTerm, Value, leftOuterJoin, TypedResult;
+import 'package:drift/drift.dart' hide Column;
 import 'package:flutter/services.dart' show rootBundle, AssetManifest;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/foundation.dart';
@@ -226,6 +226,21 @@ class VocabRepository {
       final p = progress[w.id];
       return p?.isHidden != true;
     }).toList();
+  }
+
+  Future<List<Word>> searchWords(String query) async {
+    if (query.isEmpty) return [];
+
+    final searchPattern = '%$query%';
+    return await (_db.select(_db.words)
+          ..where((w) =>
+              w.sk.like(searchPattern) |
+              w.cz.like(searchPattern) |
+              w.th.like(searchPattern) |
+              w.skph.like(searchPattern) |
+              w.czph.like(searchPattern))
+          ..orderBy([(w) => OrderingTerm.asc(w.id)]))
+        .get();
   }
 
   /// Gets all new words across all chapters, excluding hidden cards.

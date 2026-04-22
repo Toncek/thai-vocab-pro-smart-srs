@@ -9,6 +9,7 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -168,7 +169,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                     child: _WordRow(
                       word: word,
                       isHidden: isHidden,
-                      onTap: () => _showWordBottomSheet(context, word),
+                      onTap: () => WordBottomSheet.show(context, ref, word),
                     ),
                   );
                 },
@@ -233,86 +234,6 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     });
   }
 
-  void _showWordBottomSheet(BuildContext context, Word word) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: context.themeSurface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) {
-        final lang = ref.read(languageNotifierProvider);
-        final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-        final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
-        final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: Text(
-                    word.czph,
-                    style: TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      color: context.themePrimary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                if (word.th.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Center(
-                    child: Text(
-                      word.th,
-                      style: GoogleFonts.sarabun(
-                        fontSize: 24,
-                        color: context.themeTextSecondary,
-                        fontWeight: FontWeight.w500,
-                        height: 1.8,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 32),
-                const Divider(height: 1, color: Color(0xFFE2E8F0)),
-                const SizedBox(height: 32),
-                Center(
-                  child: Text(
-                    primaryText,
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: context.themeTextPrimary,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-                if (showSecondary) ...[
-                  const SizedBox(height: 8),
-                  Center(
-                    child: Text(
-                      secondaryText,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontStyle: FontStyle.italic,
-                        color: context.themeTextSecondary,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 }
 
 class _StatCard extends StatelessWidget {
