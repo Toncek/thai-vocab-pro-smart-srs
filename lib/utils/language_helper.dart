@@ -31,9 +31,12 @@ class AppTexts {
 
   // Paywall
   static String paywallTitle(String lang) => 'Premium';
+  static String paywallUpgradeTitle(String lang) => lang == 'sk' ? 'Odomkni zvyšok thajčiny' : 'Odemkni zbytek thajštiny';
   static String paywallUnlockAll(String lang) => lang == 'sk' ? 'Odomknite všetok obsah' : 'Odemkněte veškerý obsah';
   static String paywallDescription(String lang) => lang == 'sk' ? 'Získajte prístup k Core a Premium lekciám a posuňte svoju thajčinu na vyššiu úroveň.' : 'Získejte přístup ke Core a Premium lekcím a posuňte svou thajštinu na vyšší úroveň.';
+  static String paywallUpgradeDescription(String lang) => lang == 'sk' ? 'Máš Core. Dokúp Full Premium a získaj všetky kapitoly.' : 'Máš Core. Dokup Full Premium a získej všechny kapitoly.';
 
+  static String freeTierName(String lang) => 'Free';
   static String coreTierName(String lang) => 'Core';
   static String coreTierDesc(String lang) => lang == 'sk' ? 'Základná slovná zásoba' : 'Základní slovní zásoba';
   static String coreBenefit1(String lang) => lang == 'sk' ? 'Lekcie 9-30' : 'Lekce 9-30';
@@ -46,7 +49,13 @@ class AppTexts {
   static String premiumBenefit3(String lang) => lang == 'sk' ? 'Všetky budúce aktualizácie' : 'Všechny budoucí aktualizace';
 
   static String buyButton(String lang) => lang == 'sk' ? 'Kúpiť' : 'Koupit';
+  static String upgradeButton(String lang) => lang == 'sk' ? 'Upgradovať na Full Premium' : 'Upgradovat na Full Premium';
+  static String alreadyOwned(String lang) => lang == 'sk' ? 'Už vlastníte' : 'Již vlastníte';
   static String restorePurchases(String lang) => lang == 'sk' ? 'Obnoviť nákupy' : 'Obnovit nákupy';
+
+  static String restoreSuccess(String lang) => lang == 'sk' ? 'Nákupy boli úspešne obnovené.' : 'Nákupy byly úspěšně obnoveny.';
+  static String restoreNoChange(String lang, String tier) => lang == 'sk' ? 'Všetko je v poriadku, máš $tier.' : 'Vše je v pořádku, máš $tier.';
+  static String restoreInternetError(String lang) => lang == 'sk' ? 'Skontroluj pripojenie a skús znovu.' : 'Zkontroluj připojení a zkus znovu.';
 
   static String errorStoreCommunication(String lang) => lang == 'sk' ? 'Chyba pri komunikácii s obchodom.' : 'Chyba při komunikaci s obchodem.';
   static String errorPurchaseFailed(String lang) => lang == 'sk' ? 'Nákup sa nepodaril.' : 'Nákup se nezdařil.';

@@ -76,7 +76,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
-          AppTexts.paywallTitle(lang),
+          mode == PaywallMode.upgradeFromCore
+              ? AppTexts.paywallUpgradeTitle(lang)
+              : AppTexts.paywallTitle(lang),
           style: TextStyle(color: context.themeTextPrimary),
         ),
       ),
@@ -98,7 +100,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                       ),
                   const SizedBox(height: 24),
                   Text(
-                    AppTexts.paywallUnlockAll(lang),
+                    mode == PaywallMode.upgradeFromCore
+                        ? AppTexts.paywallUpgradeTitle(lang)
+                        : AppTexts.paywallUnlockAll(lang),
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           color: context.themeTextPrimary,
                         ),
@@ -106,16 +110,19 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    AppTexts.paywallDescription(lang),
+                    mode == PaywallMode.upgradeFromCore
+                        ? AppTexts.paywallUpgradeDescription(lang)
+                        : AppTexts.paywallDescription(lang),
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: context.themeTextSecondary,
                         ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 32),
-                      if (billingState.tier == AccessTier.free)
+                      if (mode == PaywallMode.full && billingState.tier == AccessTier.free)
                         _buildPricingCard(
                           context,
+                          lang: lang,
                           title: AppTexts.coreTierName(lang),
                           description: AppTexts.coreTierDesc(lang),
                           benefits: [
@@ -129,10 +136,26 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                           },
                           isPremium: false,
                         ),
-                      if (billingState.tier == AccessTier.free)
+                      if (mode == PaywallMode.upgradeFromCore)
+                        _buildPricingCard(
+                          context,
+                          lang: lang,
+                          title: AppTexts.coreTierName(lang),
+                          description: AppTexts.coreTierDesc(lang),
+                          benefits: [
+                            AppTexts.coreBenefit1(lang),
+                            AppTexts.coreBenefit2(lang),
+                          ],
+                          buttonText: AppTexts.buyButton(lang), // Not reachable
+                          onTap: () {},
+                          isPremium: false,
+                          isOwned: true,
+                        ),
+                      if (billingState.tier == AccessTier.free || mode == PaywallMode.upgradeFromCore)
                         const SizedBox(height: 16),
                       _buildPricingCard(
                         context,
+                        lang: lang,
                         title: AppTexts.premiumTierName(lang),
                         description: AppTexts.premiumTierDesc(lang),
                         benefits: [
@@ -190,21 +213,25 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   Widget _buildPricingCard(
     BuildContext context, {
+    required String lang,
     required String title,
     required String description,
     required List<String> benefits,
     required String buttonText,
     required VoidCallback onTap,
     required bool isPremium,
+    bool isOwned = false,
   }) {
     final cardColor = isPremium
         ? context.themePrimary.withValues(alpha: 0.1)
-        : context.themeSurface;
+        : (isOwned ? context.themeSurface.withValues(alpha: 0.5) : context.themeSurface);
     final borderColor = isPremium
         ? context.themePrimary
-        : context.themeTextSecondary.withValues(alpha: 0.2);
+        : (isOwned ? Colors.transparent : context.themeTextSecondary.withValues(alpha: 0.2));
 
-    return Container(
+    return Opacity(
+      opacity: isOwned ? 0.6 : 1.0,
+      child: Container(
       width: double.infinity,
       decoration: BoxDecoration(
         color: cardColor,
@@ -273,32 +300,56 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 ),
               )),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: isPremium
-                ? ElevatedButton(
-                    onPressed: onTap,
-                    child: Text(buttonText),
-                  )
-                : OutlinedButton(
-                    onPressed: onTap,
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: context.themePrimary,
-                      side: BorderSide(color: context.themePrimary),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(28),
+          if (!isOwned)
+            SizedBox(
+              width: double.infinity,
+              child: isPremium
+                  ? ElevatedButton(
+                      onPressed: onTap,
+                      child: Text(buttonText),
+                    )
+                  : OutlinedButton(
+                      onPressed: onTap,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: context.themePrimary,
+                        side: BorderSide(color: context.themePrimary),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        minimumSize: const Size.fromHeight(56),
+                        textStyle: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                      minimumSize: const Size.fromHeight(56),
-                      textStyle: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      child: Text(buttonText),
                     ),
-                    child: Text(buttonText),
+            )
+          else
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              decoration: BoxDecoration(
+                color: context.statusColors.learned.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.check_circle, color: context.statusColors.learned, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    AppTexts.alreadyOwned(lang),
+                    style: TextStyle(
+                      color: context.statusColors.learned,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-          ),
+                ],
+              ),
+            ),
         ],
       ),
-    );
+    ));
   }
 }
