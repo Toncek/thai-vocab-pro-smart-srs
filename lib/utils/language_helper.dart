@@ -47,4 +47,9 @@ class AppTexts {
 
   static String buyButton(String lang) => lang == 'sk' ? 'Kúpiť' : 'Koupit';
   static String restorePurchases(String lang) => lang == 'sk' ? 'Obnoviť nákupy' : 'Obnovit nákupy';
+
+  static String errorStoreCommunication(String lang) => lang == 'sk' ? 'Chyba pri komunikácii s obchodom.' : 'Chyba při komunikaci s obchodem.';
+  static String errorPurchaseFailed(String lang) => lang == 'sk' ? 'Nákup sa nepodaril.' : 'Nákup se nezdařil.';
+  static String errorProductNotFound(String lang) => lang == 'sk' ? 'Produkt nebol nájdený.' : 'Produkt nebyl nalezen.';
+  static String errorRestoreFailed(String lang) => lang == 'sk' ? 'Obnovenie nákupov zlyhalo.' : 'Obnovení nákupů selhalo.';
 }

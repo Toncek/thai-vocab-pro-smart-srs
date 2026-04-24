@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
@@ -10,6 +12,21 @@ class PaywallScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(languageNotifierProvider);
+    final billingState = ref.watch(billingProvider);
+    final billingNotifier = ref.read(billingProvider.notifier);
+
+    // Close screen on successful purchase
+    ref.listen(billingProvider, (previous, next) {
+      if (previous?.tier != next.tier) {
+        Navigator.of(context).pop();
+      }
+      if (next.errorMessage != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(next.errorMessage!)),
+        );
+        billingNotifier.clearError();
+      }
+    });
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -25,20 +42,22 @@ class PaywallScreen extends ConsumerWidget {
           style: TextStyle(color: context.themeTextPrimary),
         ),
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.lock_outline,
-                    size: 80,
-                    color: context.themePrimary,
-                  ),
+      body: Stack(
+        children: [
+          CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.lock_outline,
+                        size: 80,
+                        color: context.themePrimary,
+                      ),
                   const SizedBox(height: 24),
                   Text(
                     AppTexts.paywallUnlockAll(lang),
@@ -56,53 +75,58 @@ class PaywallScreen extends ConsumerWidget {
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 32),
-                  _buildPricingCard(
-                    context,
-                    title: AppTexts.coreTierName(lang),
-                    description: AppTexts.coreTierDesc(lang),
-                    benefits: [
-                      AppTexts.coreBenefit1(lang),
-                      AppTexts.coreBenefit2(lang),
-                    ],
-                    buttonText: AppTexts.buyButton(lang),
-                    onTap: () {
-                      // Placeholder for Core purchase logic
-                    },
-                    isPremium: false,
-                  ),
-                  const SizedBox(height: 16),
-                  _buildPricingCard(
-                    context,
-                    title: AppTexts.premiumTierName(lang),
-                    description: AppTexts.premiumTierDesc(lang),
-                    benefits: [
-                      AppTexts.premiumBenefit1(lang),
-                      AppTexts.premiumBenefit2(lang),
-                      AppTexts.premiumBenefit3(lang),
-                    ],
-                    buttonText: AppTexts.buyButton(lang),
-                    onTap: () {
-                      // Placeholder for Premium purchase logic
-                    },
-                    isPremium: true,
-                  ),
-                  const SizedBox(height: 24),
-                  TextButton(
-                    onPressed: () {
-                      // Placeholder for restore purchases logic
-                    },
-                    child: Text(
-                      AppTexts.restorePurchases(lang),
-                      style: TextStyle(
-                        color: context.themePrimary,
-                        fontWeight: FontWeight.w600,
+                      if (billingState.tier == AccessTier.free)
+                        _buildPricingCard(
+                          context,
+                          title: AppTexts.coreTierName(lang),
+                          description: AppTexts.coreTierDesc(lang),
+                          benefits: [
+                            AppTexts.coreBenefit1(lang),
+                            AppTexts.coreBenefit2(lang),
+                          ],
+                          buttonText: AppTexts.buyButton(lang),
+                          onTap: () => billingNotifier.buyCore(),
+                          isPremium: false,
+                        ),
+                      if (billingState.tier == AccessTier.free)
+                        const SizedBox(height: 16),
+                      _buildPricingCard(
+                        context,
+                        title: AppTexts.premiumTierName(lang),
+                        description: AppTexts.premiumTierDesc(lang),
+                        benefits: [
+                          AppTexts.premiumBenefit1(lang),
+                          AppTexts.premiumBenefit2(lang),
+                          AppTexts.premiumBenefit3(lang),
+                        ],
+                        buttonText: AppTexts.buyButton(lang),
+                        onTap: () => billingNotifier.buyPremium(),
+                        isPremium: true,
                       ),
-                    ),
+                      const SizedBox(height: 24),
+                      TextButton(
+                        onPressed: () => billingNotifier.restorePurchases(),
+                        child: Text(
+                          AppTexts.restorePurchases(lang),
+                          style: TextStyle(
+                            color: context.themePrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
+              ),
+            ],
+          ),
+          if (billingState.isLoading)
+            Container(
+              color: Colors.black.withValues(alpha: 0.3),
+              child: const Center(
+                child: CircularProgressIndicator(),
               ),
             ),
-          ),
         ],
       ),
     );
