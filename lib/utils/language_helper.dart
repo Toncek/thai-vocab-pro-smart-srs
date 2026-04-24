@@ -28,4 +28,23 @@ class AppTexts {
       return sk;
     }
   }
+
+  // Paywall
+  static String paywallTitle(String lang) => 'Premium';
+  static String paywallUnlockAll(String lang) => lang == 'sk' ? 'Odomknite všetok obsah' : 'Odemkněte veškerý obsah';
+  static String paywallDescription(String lang) => lang == 'sk' ? 'Získajte prístup k Core a Premium lekciám a posuňte svoju thajčinu na vyššiu úroveň.' : 'Získejte přístup ke Core a Premium lekcím a posuňte svou thajštinu na vyšší úroveň.';
+
+  static String coreTierName(String lang) => 'Core';
+  static String coreTierDesc(String lang) => lang == 'sk' ? 'Základná slovná zásoba' : 'Základní slovní zásoba';
+  static String coreBenefit1(String lang) => lang == 'sk' ? 'Lekcie 9-30' : 'Lekce 9-30';
+  static String coreBenefit2(String lang) => lang == 'sk' ? 'Základy konverzácie' : 'Základy konverzace';
+
+  static String premiumTierName(String lang) => 'Premium';
+  static String premiumTierDesc(String lang) => lang == 'sk' ? 'Kompletný kurz' : 'Kompletní kurz';
+  static String premiumBenefit1(String lang) => lang == 'sk' ? 'Všetky lekcie (1-80)' : 'Všechny lekce (1-80)';
+  static String premiumBenefit2(String lang) => lang == 'sk' ? 'Pokročilé fráze' : 'Pokročilé fráze';
+  static String premiumBenefit3(String lang) => lang == 'sk' ? 'Všetky budúce aktualizácie' : 'Všechny budoucí aktualizace';
+
+  static String buyButton(String lang) => lang == 'sk' ? 'Kúpiť' : 'Koupit';
+  static String restorePurchases(String lang) => lang == 'sk' ? 'Obnoviť nákupy' : 'Obnovit nákupy';
 }
