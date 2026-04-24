@@ -7,6 +7,7 @@ import 'package:thajcina/ui/screens/about_screen.dart';
 import 'package:thajcina/ui/screens/chapter_detail_screen.dart';
 import 'package:thajcina/ui/screens/smart_study_screen.dart';
 import 'package:thajcina/ui/screens/study_screen.dart';
+import 'package:thajcina/ui/screens/search_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
@@ -70,6 +71,19 @@ class HomeScreen extends ConsumerWidget {
                                       _StreakBadge(streak: streak),
                                   loading: () => const SizedBox.shrink(),
                                   error: (_, __) => const SizedBox.shrink(),
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.search),
+                                  color: context.themeTextSecondary,
+                                  onPressed: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const SearchScreen(),
+                                      ),
+                                    );
+                                  },
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.settings_outlined),
