@@ -276,7 +276,11 @@ class HomeScreen extends ConsumerWidget {
                                     if (isLocked) {
                                       Navigator.of(context).push(
                                         MaterialPageRoute<void>(
-                                          builder: (_) => const PaywallScreen(),
+                                          builder: (_) => PaywallScreen(
+                                            mode: (userTier == AccessTier.core && tier == AccessTier.premium)
+                                                ? PaywallMode.upgradeFromCore
+                                                : PaywallMode.full,
+                                          ),
                                         ),
                                       );
                                       return;

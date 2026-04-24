@@ -165,7 +165,18 @@ class Billing extends _$Billing {
 
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
+      final bool available = await _inAppPurchase.isAvailable();
+      if (!available) {
+        final lang = ref.read(languageNotifierProvider);
+        state = state.copyWith(
+          isLoading: false,
+          errorMessage: AppTexts.restoreInternetError(lang),
+        );
+        return;
+      }
       await _inAppPurchase.restorePurchases();
+      // On iOS, we might need a small delay or trust the stream will eventually update it.
+      // But for the sake of isLoading, we should ensure it's reset.
     } catch (e) {
       final lang = ref.read(languageNotifierProvider);
       state = state.copyWith(errorMessage: AppTexts.errorRestoreFailed(lang));
