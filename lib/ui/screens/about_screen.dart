@@ -77,58 +77,6 @@ class AboutScreen extends ConsumerWidget {
     }
   }
 
-  Future<void> _restorePurchases(BuildContext context, WidgetRef ref) async {
-    final lang = ref.read(languageNotifierProvider);
-    final initialTier = ref.read(billingProvider).tier;
-
-    // Show loading overlay
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => const Center(child: CircularProgressIndicator()),
-    );
-
-    try {
-      await ref.read(billingProvider.notifier).restorePurchases();
-      if (context.mounted) Navigator.pop(context); // Close loading
-
-      final finalTier = ref.read(billingProvider).tier;
-      final errorMessage = ref.read(billingProvider).errorMessage;
-
-      if (context.mounted) {
-        if (errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage)),
-          );
-          ref.read(billingProvider.notifier).clearError();
-        } else if (finalTier != initialTier) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppTexts.restoreSuccess(lang)),
-              backgroundColor: Colors.green,
-            ),
-          );
-        } else {
-          final tierName = finalTier == AccessTier.premium
-              ? AppTexts.premiumTierName(lang)
-              : finalTier == AccessTier.core
-                  ? AppTexts.coreTierName(lang)
-                  : AppTexts.freeTierName(lang);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppTexts.restoreNoChange(lang, tierName))),
-          );
-        }
-      }
-    } catch (e) {
-      if (context.mounted) {
-        Navigator.pop(context); // Close loading
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppTexts.errorRestoreFailed(lang))),
-        );
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeNotifierProvider);
@@ -325,18 +273,6 @@ class AboutScreen extends ConsumerWidget {
                 icon: const Icon(Icons.folder_open),
                 label: Text(lang == 'sk' ? 'Načítať kapitoly zo súboru' : 'Načíst kapitoly ze souboru'),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () => _restorePurchases(context, ref),
-                icon: const Icon(Icons.restore),
-                label: Text(AppTexts.restorePurchases(lang)),
-                style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),

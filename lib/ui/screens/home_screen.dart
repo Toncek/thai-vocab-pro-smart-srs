@@ -286,9 +286,6 @@ class HomeScreen extends ConsumerWidget {
                                           builder: (_) => PaywallScreen(
                                             source: 'chapter_tap',
                                             requiredTier: tier,
-                                            mode: (userTier == AccessTier.core && tier == AccessTier.premium)
-                                                ? PaywallMode.upgradeFromCore
-                                                : PaywallMode.full,
                                           ),
                                         ),
                                       );
