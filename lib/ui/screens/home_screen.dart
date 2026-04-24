@@ -12,6 +12,9 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/chapter_access_service.dart';
+import 'package:thajcina/ui/screens/paywall_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -23,6 +26,8 @@ class HomeScreen extends ConsumerWidget {
     final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
     final streakAsync = ref.watch(streakProvider);
     final lang = ref.watch(languageNotifierProvider);
+    final accessService = ref.watch(chapterAccessServiceProvider);
+    final userTier = accessService.currentUserTier;
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -164,15 +169,25 @@ class HomeScreen extends ConsumerWidget {
                                 ),
                                 TextButton(
                                   onPressed: () {
-                                    final allIds = chapters
+                                    final accessibleIds = chapters
+                                        .where((c) => accessService.canAccess(
+                                            c.chapter.id, userTier))
                                         .map((c) => c.chapter.id)
                                         .toList();
                                     final notifier = ref.read(
                                         selectedChapterIdsProvider.notifier);
-                                    if (selectedIds.length == chapters.length) {
+
+                                    // If all accessible are already selected, deselect all.
+                                    // Otherwise, select all accessible.
+                                    final allAccessibleSelected =
+                                        accessibleIds.every((id) =>
+                                            selectedIds.contains(id));
+
+                                    if (allAccessibleSelected &&
+                                        selectedIds.isNotEmpty) {
                                       notifier.deselectAll();
                                     } else {
-                                      notifier.selectAll(allIds);
+                                      notifier.selectAll(accessibleIds);
                                     }
                                   },
                                   child: Text(
@@ -239,11 +254,18 @@ class HomeScreen extends ConsumerWidget {
                               final item = chapters[index];
                               final isSelected =
                                   selectedIds.contains(item.chapter.id);
+                              final isLocked = !accessService.canAccess(
+                                  item.chapter.id, userTier);
+                              final tier = accessService
+                                  .getTierForChapter(item.chapter.id);
+
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 12),
                                 child: _SelectableChapterTile(
                                   item: item,
                                   isSelected: isSelected,
+                                  isLocked: isLocked,
+                                  tier: tier,
                                   onCheckboxChanged: () {
                                     ref
                                         .read(
@@ -251,6 +273,14 @@ class HomeScreen extends ConsumerWidget {
                                         .toggle(item.chapter.id);
                                   },
                                   onTap: () {
+                                    if (isLocked) {
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => const PaywallScreen(),
+                                        ),
+                                      );
+                                      return;
+                                    }
                                     Navigator.of(context).push(
                                       MaterialPageRoute<void>(
                                         builder: (_) => ChapterDetailScreen(
@@ -558,12 +588,16 @@ class _SelectableChapterTile extends StatelessWidget {
     required this.isSelected,
     required this.onCheckboxChanged,
     required this.onTap,
+    required this.isLocked,
+    required this.tier,
   });
 
   final ChapterWithStats item;
   final bool isSelected;
   final VoidCallback onCheckboxChanged;
   final VoidCallback onTap;
+  final bool isLocked;
+  final AccessTier tier;
 
   @override
   Widget build(BuildContext context) {
@@ -584,94 +618,117 @@ class _SelectableChapterTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-          child: Row(
-            children: [
-              // Checkbox
-              SizedBox(
-                width: 40,
-                height: 40,
-                child: Checkbox(
-                  value: isSelected,
-                  onChanged: (_) => onCheckboxChanged(),
-                  activeColor: context.themePrimary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 4),
-              // Chapter icon
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: context.themePrimary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(
-                  Icons.folder_outlined,
-                  color: context.themePrimary,
-                  size: 20,
-                ),
-              ),
-              const SizedBox(width: 12),
-              // Chapter name
-              Expanded(
-                child: Text(
-                  item.chapter.name,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontSize: 16,
-                      ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 8),
-              // Word count badge
-              if (wordCount > 0)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: context.themePrimary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    '$wordCount',
-                    style: TextStyle(
-                      color: context.themePrimary,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
+        child: Opacity(
+          opacity: isLocked ? 0.5 : 1.0,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+            child: Row(
+              children: [
+                // Checkbox
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: Checkbox(
+                    value: isSelected,
+                    onChanged: isLocked ? null : (_) => onCheckboxChanged(),
+                    activeColor: context.themePrimary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(6),
                     ),
                   ),
-                )
-              else
+                ),
+                const SizedBox(width: 4),
+                // Chapter icon
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  width: 40,
+                  height: 40,
                   decoration: BoxDecoration(
-                    color: context.statusColors.learned.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
+                    color: context.themePrimary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.check, size: 14, color: context.statusColors.learned),
-                      const SizedBox(width: 2),
-                      Text(
-                        '0',
-                        style: TextStyle(
-                          color: context.statusColors.learned,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
+                  child: Icon(
+                    isLocked ? Icons.lock_outline : Icons.folder_outlined,
+                    color: context.themePrimary,
+                    size: 20,
                   ),
                 ),
-            ],
+                const SizedBox(width: 12),
+                // Chapter name
+                Expanded(
+                  child: Text(
+                    item.chapter.name,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontSize: 16,
+                        ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 8),
+
+                // Lock tier label
+                if (isLocked)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: context.themeTextSecondary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      tier == AccessTier.core ? 'Core' : 'Premium',
+                      style: TextStyle(
+                        color: context.themeTextSecondary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 11,
+                      ),
+                    ),
+                  )
+                else if (wordCount > 0)
+                  // Word count badge
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: context.themePrimary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '$wordCount',
+                      style: TextStyle(
+                        color: context.themePrimary,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                  )
+                else
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: context.statusColors.learned.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.check,
+                            size: 14, color: context.statusColors.learned),
+                        const SizedBox(width: 2),
+                        Text(
+                          '0',
+                          style: TextStyle(
+                            color: context.statusColors.learned,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
