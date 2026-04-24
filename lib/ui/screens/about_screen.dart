@@ -7,7 +7,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
@@ -184,6 +187,76 @@ class AboutScreen extends ConsumerWidget {
                       .setThemeMode(newSelection.first);
                 },
               ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Predplatné' : 'Předplatné',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            Consumer(
+              builder: (context, ref, child) {
+                final billing = ref.watch(billingProvider);
+                final isPremium = billing.tier == AccessTier.premium;
+
+                return Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: context.themePrimary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            isPremium ? Icons.star : Icons.lock_outline,
+                            color: context.themePrimary,
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            isPremium
+                                ? (lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet')
+                                : (billing.tier == AccessTier.core
+                                    ? 'Core účet'
+                                    : (lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze')),
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: context.themeTextPrimary,
+                                ),
+                          ),
+                        ],
+                      ),
+                      if (!isPremium) ...[
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => PaywallScreen(
+                                    source: 'settings',
+                                    requiredTier: billing.tier == AccessTier.free
+                                        ? AccessTier.core
+                                        : AccessTier.premium,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Text(lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti'),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
             ),
             const SizedBox(height: 32),
             Text(

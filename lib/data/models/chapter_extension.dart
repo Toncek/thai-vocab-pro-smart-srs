@@ -7,6 +7,6 @@ extension ChapterAccessTierX on Chapter {
     // The ChapterAccessService already has the logic to map ID to AccessTier.
     // We use a temporary instance since Chapter is a simple DataClass and
     // accessTier is derived from the ID.
-    return ChapterAccessService().getTierForChapter(id);
+    return ChapterAccessService(AccessTier.free).getTierForChapter(id);
   }
 }
