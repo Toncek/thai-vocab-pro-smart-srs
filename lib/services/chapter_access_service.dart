@@ -1,12 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/billing_service.dart';
 
 final chapterAccessServiceProvider = Provider<ChapterAccessService>((ref) {
-  return ChapterAccessService();
+  final billingState = ref.watch(billingProvider);
+  return ChapterAccessService(billingState.tier);
 });
 
 class ChapterAccessService {
-  AccessTier get currentUserTier => AccessTier.free;
+  final AccessTier currentUserTier;
+
+  ChapterAccessService(this.currentUserTier);
 
   AccessTier getTierForChapter(int chapterId) {
     if (chapterId <= 8) {

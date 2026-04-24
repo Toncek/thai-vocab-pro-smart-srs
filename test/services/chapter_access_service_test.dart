@@ -6,7 +6,7 @@ void main() {
   late ChapterAccessService service;
 
   setUp(() {
-    service = ChapterAccessService();
+    service = ChapterAccessService(AccessTier.free);
   });
 
   group('ChapterAccessService', () {
