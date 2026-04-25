@@ -10,6 +10,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
@@ -71,58 +72,6 @@ class AboutScreen extends ConsumerWidget {
             content: Text('❌ Neplatný formát súboru'),
             backgroundColor: Colors.red,
           ),
-        );
-      }
-    }
-  }
-
-  Future<void> _restorePurchases(BuildContext context, WidgetRef ref) async {
-    final lang = ref.read(languageNotifierProvider);
-    final initialTier = ref.read(billingProvider).tier;
-
-    // Show loading overlay
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => const Center(child: CircularProgressIndicator()),
-    );
-
-    try {
-      await ref.read(billingProvider.notifier).restorePurchases();
-      if (context.mounted) Navigator.pop(context); // Close loading
-
-      final finalTier = ref.read(billingProvider).tier;
-      final errorMessage = ref.read(billingProvider).errorMessage;
-
-      if (context.mounted) {
-        if (errorMessage != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(errorMessage)),
-          );
-          ref.read(billingProvider.notifier).clearError();
-        } else if (finalTier != initialTier) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppTexts.restoreSuccess(lang)),
-              backgroundColor: Colors.green,
-            ),
-          );
-        } else {
-          final tierName = finalTier == AccessTier.premium
-              ? AppTexts.premiumTierName(lang)
-              : finalTier == AccessTier.core
-                  ? AppTexts.coreTierName(lang)
-                  : AppTexts.freeTierName(lang);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppTexts.restoreNoChange(lang, tierName))),
-          );
-        }
-      }
-    } catch (e) {
-      if (context.mounted) {
-        Navigator.pop(context); // Close loading
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppTexts.errorRestoreFailed(lang))),
         );
       }
     }
@@ -241,6 +190,76 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
+              lang == 'sk' ? 'Predplatné' : 'Předplatné',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            Consumer(
+              builder: (context, ref, child) {
+                final billing = ref.watch(billingProvider);
+                final isPremium = billing.tier == AccessTier.premium;
+
+                return Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: context.themePrimary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            isPremium ? Icons.star : Icons.lock_outline,
+                            color: context.themePrimary,
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            isPremium
+                                ? (lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet')
+                                : (billing.tier == AccessTier.core
+                                    ? 'Core účet'
+                                    : (lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze')),
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: context.themeTextPrimary,
+                                ),
+                          ),
+                        ],
+                      ),
+                      if (!isPremium) ...[
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => PaywallScreen(
+                                    source: 'settings',
+                                    requiredTier: billing.tier == AccessTier.free
+                                        ? AccessTier.core
+                                        : AccessTier.premium,
+                                  ),
+                                ),
+                              );
+                            },
+                            child: Text(lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti'),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 32),
+            Text(
               lang == 'sk' ? 'Dáta' : 'Data',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
@@ -254,18 +273,6 @@ class AboutScreen extends ConsumerWidget {
                 icon: const Icon(Icons.folder_open),
                 label: Text(lang == 'sk' ? 'Načítať kapitoly zo súboru' : 'Načíst kapitoly ze souboru'),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                onPressed: () => _restorePurchases(context, ref),
-                icon: const Icon(Icons.restore),
-                label: Text(AppTexts.restorePurchases(lang)),
-                style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),

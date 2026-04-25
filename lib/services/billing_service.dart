@@ -3,6 +3,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/analytics_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -100,13 +101,36 @@ class Billing extends _$Billing {
       } else {
         if (purchaseDetails.status == PurchaseStatus.error) {
           final lang = ref.read(languageNotifierProvider);
+          ref.read(analyticsServiceProvider).logPurchaseError(
+                errorCode: purchaseDetails.error?.code ?? 'unknown',
+              );
           state = state.copyWith(
             isLoading: false,
             errorMessage: AppTexts.errorPurchaseFailed(lang),
           );
         } else if (purchaseDetails.status == PurchaseStatus.purchased ||
-                   purchaseDetails.status == PurchaseStatus.restored) {
+            purchaseDetails.status == PurchaseStatus.restored) {
+          if (purchaseDetails.status == PurchaseStatus.purchased) {
+            ref.read(analyticsServiceProvider).logPurchaseSuccess(
+                  productId: purchaseDetails.productID,
+                );
+          }
+
+          final previousTier = state.tier;
           await _verifyAndUpgrade(purchaseDetails);
+
+          if (purchaseDetails.status == PurchaseStatus.restored) {
+            // Only log restore_success if it actually changed the tier or if we confirmed it's complete.
+            // Since _verifyAndUpgrade updates the state, we can check if it changed.
+            if (state.tier != previousTier ||
+                purchaseDetails.status == PurchaseStatus.restored) {
+              ref.read(analyticsServiceProvider).logRestoreSuccess(
+                    restoredTier: state.tier == AccessTier.free
+                        ? 'none'
+                        : state.tier.name,
+                  );
+            }
+          }
         }
 
         if (purchaseDetails.pendingCompletePurchase) {
@@ -165,18 +189,7 @@ class Billing extends _$Billing {
 
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
-      final bool available = await _inAppPurchase.isAvailable();
-      if (!available) {
-        final lang = ref.read(languageNotifierProvider);
-        state = state.copyWith(
-          isLoading: false,
-          errorMessage: AppTexts.restoreInternetError(lang),
-        );
-        return;
-      }
       await _inAppPurchase.restorePurchases();
-      // On iOS, we might need a small delay or trust the stream will eventually update it.
-      // But for the sake of isLoading, we should ensure it's reset.
     } catch (e) {
       final lang = ref.read(languageNotifierProvider);
       state = state.copyWith(errorMessage: AppTexts.errorRestoreFailed(lang));

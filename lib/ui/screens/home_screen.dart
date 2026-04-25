@@ -13,6 +13,7 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/models/access_tier.dart';
+import 'package:thajcina/services/analytics_service.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
 import 'package:thajcina/ui/screens/paywall_screen.dart';
 
@@ -274,12 +275,17 @@ class HomeScreen extends ConsumerWidget {
                                   },
                                   onTap: () {
                                     if (isLocked) {
+                                      ref
+                                          .read(analyticsServiceProvider)
+                                          .logChapterLockedTap(
+                                            chapterId: item.chapter.id,
+                                            requiredTier: tier,
+                                          );
                                       Navigator.of(context).push(
                                         MaterialPageRoute<void>(
                                           builder: (_) => PaywallScreen(
-                                            mode: (userTier == AccessTier.core && tier == AccessTier.premium)
-                                                ? PaywallMode.upgradeFromCore
-                                                : PaywallMode.full,
+                                            source: 'chapter_tap',
+                                            requiredTier: tier,
                                           ),
                                         ),
                                       );
