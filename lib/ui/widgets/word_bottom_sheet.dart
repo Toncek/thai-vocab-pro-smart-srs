@@ -20,7 +20,8 @@ class WordBottomSheet {
         final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
         final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
+            child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 32, 24, 32),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -81,6 +82,7 @@ class WordBottomSheet {
                   ),
                 ],
               ],
+            ),
             ),
           ),
         );

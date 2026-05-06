@@ -422,8 +422,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: const Text('Ukončiť učenie?'),
-          content: const Text(
-              'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          content: const SingleChildScrollView(
+            child: Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          ),
           actionsPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           actions: [
