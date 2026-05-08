@@ -26,6 +26,13 @@ final vocabRepositoryProvider = Provider<VocabRepository>((ref) {
   return VocabRepository(ref.watch(appDatabaseProvider));
 });
 
+bool isNewCard(CardProgressData? p) => p == null || p.lastRating == null;
+bool isLearningCard(CardProgressData p) => !isNewCard(p) && p.interval < 7;
+bool isLearnedCard(CardProgressData p) => !isNewCard(p) && p.interval >= 7;
+bool isDueCard(CardProgressData p, DateTime now) =>
+    !isNewCard(p) && !p.nextReviewDate.isAfter(now);
+
+
 class VocabRepository {
   VocabRepository(this._db);
 
@@ -152,6 +159,7 @@ class VocabRepository {
 
       var total = 0;
       var newWords = 0;
+      var learning = 0;
       var learned = 0;
       var due = 0;
 
@@ -161,13 +169,15 @@ class VocabRepository {
 
         if (!isHidden) {
           total++;
-          if (p == null || p.lastRating == null) {
+          if (isNewCard(p)) {
             newWords++;
           } else {
-            if (p.interval >= 7) {
+            if (isLearningCard(p!)) {
+              learning++;
+            } else if (isLearnedCard(p)) {
               learned++;
             }
-            if (!p.nextReviewDate.isAfter(now)) {
+            if (isDueCard(p, now)) {
               due++;
             }
           }
@@ -178,6 +188,7 @@ class VocabRepository {
         chapter: c,
         dueCount: due,
         newCount: newWords,
+        learningCount: learning,
         learnedCount: learned,
         totalCount: total,
       ));
@@ -252,7 +263,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     final newWords = words.where((w) {
       final p = progress[w.id];
-      return p?.isHidden != true && (p == null || p.lastRating == null);
+      if (p?.isHidden == true) return false;
+      return isNewCard(p);
     }).toList();
 
     newWords.shuffle(Random());
@@ -269,10 +281,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     return words.where((w) {
       final p = progress[w.id];
-      // A word is due if it has been seen (not new) and nextReviewDate is reached.
-      // New words are identified by p == null or p.lastRating == null.
-      // Words with interval < 7 are learning, > 7 learned. They all count as due if nextReviewDate <= now.
-      return p != null && !p.isHidden && p.lastRating != null && !p.nextReviewDate.isAfter(now);
+      if (p == null || p.isHidden) return false;
+      return isDueCard(p, now);
     }).toList();
   }
 
@@ -285,7 +295,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     final learnedWords = words.where((w) {
       final p = progress[w.id];
-      return p != null && !p.isHidden && p.interval >= 7;
+      if (p == null || p.isHidden) return false;
+      return isLearnedCard(p);
     }).toList();
 
     learnedWords.shuffle(Random());
@@ -329,16 +340,15 @@ class VocabRepository {
 
       if (isHidden) {
         hidden++;
-      } else if (p == null || p.lastRating == null) {
+      } else if (isNewCard(p)) {
         newWords++;
-      } else if (p.interval < 7) {
-        learning++;
-        if (!p.nextReviewDate.isAfter(now)) {
-          due++;
-        }
       } else {
-        learned++;
-        if (!p.nextReviewDate.isAfter(now)) {
+        if (isLearningCard(p!)) {
+          learning++;
+        } else if (isLearnedCard(p)) {
+          learned++;
+        }
+        if (isDueCard(p, now)) {
           due++;
         }
       }
@@ -447,9 +457,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     return words.where((w) {
       final p = progress[w.id];
-      // A word is due if it has been seen (not new) and nextReviewDate is reached.
-      // New words are identified by p == null or p.lastRating == null.
-      return p != null && !p.isHidden && p.lastRating != null && !p.nextReviewDate.isAfter(now);
+      if (p == null || p.isHidden) return false;
+      return isDueCard(p, now);
     }).toList();
   }
 
@@ -463,7 +472,8 @@ class VocabRepository {
     final progress = await getProgressForWords(ids);
     final newWords = words.where((w) {
       final p = progress[w.id];
-      return p?.isHidden != true && (p == null || p.lastRating == null);
+      if (p?.isHidden == true) return false;
+      return isNewCard(p);
     }).toList();
 
     newWords.shuffle(Random());
