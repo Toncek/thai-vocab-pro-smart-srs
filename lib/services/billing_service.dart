@@ -110,26 +110,42 @@ class Billing extends _$Billing {
           );
         } else if (purchaseDetails.status == PurchaseStatus.purchased ||
             purchaseDetails.status == PurchaseStatus.restored) {
-          if (purchaseDetails.status == PurchaseStatus.purchased) {
-            ref.read(analyticsServiceProvider).logPurchaseSuccess(
-                  productId: purchaseDetails.productID,
-                );
+
+          bool isValid = true;
+          // In a real app we'd verify the receipt server-side.
+          // For now, we perform local validation.
+          if (purchaseDetails.verificationData.localVerificationData.isEmpty && purchaseDetails.verificationData.serverVerificationData.isEmpty) {
+            isValid = false;
           }
 
-          final previousTier = state.tier;
-          await _verifyAndUpgrade(purchaseDetails);
-
-          if (purchaseDetails.status == PurchaseStatus.restored) {
-            // Only log restore_success if it actually changed the tier or if we confirmed it's complete.
-            // Since _verifyAndUpgrade updates the state, we can check if it changed.
-            if (state.tier != previousTier ||
-                purchaseDetails.status == PurchaseStatus.restored) {
-              ref.read(analyticsServiceProvider).logRestoreSuccess(
-                    restoredTier: state.tier == AccessTier.free
-                        ? 'none'
-                        : state.tier.name,
+          if (isValid) {
+            if (purchaseDetails.status == PurchaseStatus.purchased) {
+              ref.read(analyticsServiceProvider).logPurchaseSuccess(
+                    productId: purchaseDetails.productID,
                   );
             }
+
+            final previousTier = state.tier;
+            await _verifyAndUpgrade(purchaseDetails);
+
+            if (purchaseDetails.status == PurchaseStatus.restored) {
+              // Only log restore_success if it actually changed the tier or if we confirmed it's complete.
+              // Since _verifyAndUpgrade updates the state, we can check if it changed.
+              if (state.tier != previousTier ||
+                  purchaseDetails.status == PurchaseStatus.restored) {
+                ref.read(analyticsServiceProvider).logRestoreSuccess(
+                      restoredTier: state.tier == AccessTier.free
+                          ? 'none'
+                          : state.tier.name,
+                    );
+              }
+            }
+          } else {
+             final lang = ref.read(languageProvider);
+             state = state.copyWith(
+                isLoading: false,
+                errorMessage: AppTexts.errorPurchaseFailed(lang),
+             );
           }
         }
 
@@ -144,6 +160,16 @@ class Billing extends _$Billing {
 
   Future<void> _verifyAndUpgrade(PurchaseDetails purchaseDetails) async {
     AccessTier newTier = state.tier;
+
+    // Server-side validation should happen before this step.
+    // If we're relying only on local verification, we must verify that the
+    // purchase verification data is present to prevent trivial bypasses
+    if (purchaseDetails.verificationData.localVerificationData.isEmpty &&
+        purchaseDetails.verificationData.serverVerificationData.isEmpty) {
+      // Local bypass attempt, missing verification data
+      return;
+    }
+
     if (purchaseDetails.productID == _premiumUnlockId) {
       newTier = AccessTier.premium;
     } else if (purchaseDetails.productID == _coreUnlockId) {
