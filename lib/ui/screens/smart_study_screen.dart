@@ -68,6 +68,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     if (_isLoading) {
       return _buildLoadingView(context);
     }
@@ -158,6 +159,120 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     );
   }
 
+    return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
+          _showExitDialog();
+        },
+        child: Scaffold(
+          backgroundColor: context.themeBackground,
+          appBar: _buildAppBar(),
+          body: SafeArea(
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    _buildProgressBar(),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24, vertical: isLandscape ? 8 : 32),
+                        child: Center(
+                          child: Stack(
+                            children: [
+                              FlashcardWidget(
+                                key: ValueKey(
+                                    '${currentItem.word.id}_${currentItem.timesSeenInSession}'),
+                                word: currentItem.word,
+                                isFlipped: _isFlipped,
+                                onTap: () =>
+                                    setState(() => _isFlipped = !_isFlipped),
+                              ),
+                              // "New" badge for brand new words
+                              if (currentItem.type == QueueItemType.newCard &&
+                                  currentItem.timesSeenInSession == 0)
+                                Positioned(
+                                  top: 16,
+                                  left: 16,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      color: context.statusColors.newCards,
+                                      borderRadius: BorderRadius.circular(20),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(Icons.auto_awesome,
+                                            size: 14, color: Colors.white),
+                                        SizedBox(width: 4),
+                                        Text('Nové',
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w700)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    AnimatedSize(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: _isFlipped
+                          ? _buildRatingButtons(isLandscape: isLandscape)
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
+                // Animated banner
+                if (_showBanner)
+                  Positioned(
+                    top: 60,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0.0, end: 1.0),
+                        duration: const Duration(milliseconds: 400),
+                        curve: Curves.elasticOut,
+                        builder: (context, value, child) {
+                          return Transform.scale(
+                            scale: value,
+                            child: child,
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF97316),
+                            borderRadius: BorderRadius.circular(24),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFFF97316)
+                                    .withValues(alpha: 0.3),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                          child: const Text(
+                            '10 kariet za vami.',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
   Widget _buildEmptyQueueView(BuildContext context) {
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -432,33 +547,45 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     );
   }
 
-  Widget _buildRatingButtons() {
+  Widget _buildRatingButtons({bool isLandscape = false}) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
-              const SizedBox(width: 12),
-              _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildRatingButton('OK', 3, context.themePrimary),
-              const SizedBox(width: 12),
-              _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
-            ],
-          ),
-        ],
-      ),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, isLandscape ? 8 : 32),
+      child: isLandscape
+          ? Row(
+              children: [
+                _buildRatingButton('Znovu', 0, const Color(0xFFEF4444), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('Náročné', 2, const Color(0xFFF97316), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('OK', 3, context.themePrimary, isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('Ľahké', 4, const Color(0xFF10B981), isLandscape: true),
+              ],
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+                    const SizedBox(width: 12),
+                    _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    _buildRatingButton('OK', 3, context.themePrimary),
+                    const SizedBox(width: 12),
+                    _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 
-  Widget _buildRatingButton(String text, int rating, Color color) {
+  Widget _buildRatingButton(String text, int rating, Color color, {bool isLandscape = false}) {
     return Expanded(
       child: ElevatedButton(
         onPressed: () => _onRatingPressed(rating),
@@ -466,7 +593,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: EdgeInsets.symmetric(vertical: isLandscape ? 12 : 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),

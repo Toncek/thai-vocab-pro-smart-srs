@@ -13,6 +13,8 @@ import 'package:thajcina/utils/language_helper.dart';
 
 import 'summary_screen.dart';
 
+const _cardPadding = EdgeInsets.all(32.0);
+
 class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({
     required this.words,
@@ -46,6 +48,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     final lang = ref.watch(languageProvider);
     if (currentIndex >= widget.words.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -133,8 +136,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     _buildProgressIndicator(progress),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 32),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24, vertical: isLandscape ? 8 : 32),
                         child: Center(
                           child: FlashcardWidget(
                             key: ValueKey(currentWord.id),
@@ -149,7 +152,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeOutCubic,
                       child: isFlipped
-                          ? _buildRatingButtons(lang)
+                          ? _buildRatingButtons(lang, isLandscape: isLandscape)
                           : const SizedBox.shrink(),
                     ),
                   ],
@@ -234,33 +237,45 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
   }
 
-  Widget _buildRatingButtons(String lang) {
+  Widget _buildRatingButtons(String lang, {bool isLandscape = false}) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444)),
-              const SizedBox(width: 12),
-              _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary),
-              const SizedBox(width: 12),
-              _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981)),
-            ],
-          ),
-        ],
-      ),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, isLandscape ? 8 : 32),
+      child: isLandscape
+          ? Row(
+              children: [
+                _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary, isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981), isLandscape: true),
+              ],
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444)),
+                    const SizedBox(width: 12),
+                    _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary),
+                    const SizedBox(width: 12),
+                    _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981)),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 
-  Widget _buildRatingButton(String text, int rating, Color color) {
+  Widget _buildRatingButton(String text, int rating, Color color, {bool isLandscape = false}) {
     return Expanded(
       child: ElevatedButton(
         onPressed: () => _onRatingPressed(rating),
@@ -268,7 +283,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: EdgeInsets.symmetric(vertical: isLandscape ? 12 : 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
@@ -581,8 +596,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32.0),
+      child: SingleChildScrollView(
+        padding: _cardPadding,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -636,8 +651,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     return Stack(
       children: [
         Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32.0),
+          child: SingleChildScrollView(
+            padding: _cardPadding,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
