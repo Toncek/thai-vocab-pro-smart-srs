@@ -71,6 +71,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     if (_isLoading) {
       return Scaffold(
         backgroundColor: context.themeBackground,
@@ -139,8 +140,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     _buildProgressBar(),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 32),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24, vertical: isLandscape ? 8 : 32),
                         child: Center(
                           child: Stack(
                             children: [
@@ -189,7 +190,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeOutCubic,
                       child: _isFlipped
-                          ? _buildRatingButtons()
+                          ? _buildRatingButtons(isLandscape: isLandscape)
                           : const SizedBox.shrink(),
                     ),
                   ],
@@ -413,33 +414,45 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     );
   }
 
-  Widget _buildRatingButtons() {
+  Widget _buildRatingButtons({bool isLandscape = false}) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
-              const SizedBox(width: 12),
-              _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildRatingButton('OK', 3, context.themePrimary),
-              const SizedBox(width: 12),
-              _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
-            ],
-          ),
-        ],
-      ),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, isLandscape ? 8 : 32),
+      child: isLandscape
+          ? Row(
+              children: [
+                _buildRatingButton('Znovu', 0, const Color(0xFFEF4444), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('Náročné', 2, const Color(0xFFF97316), isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('OK', 3, context.themePrimary, isLandscape: true),
+                const SizedBox(width: 8),
+                _buildRatingButton('Ľahké', 4, const Color(0xFF10B981), isLandscape: true),
+              ],
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    _buildRatingButton('Znovu', 0, const Color(0xFFEF4444)),
+                    const SizedBox(width: 12),
+                    _buildRatingButton('Náročné', 2, const Color(0xFFF97316)),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    _buildRatingButton('OK', 3, context.themePrimary),
+                    const SizedBox(width: 12),
+                    _buildRatingButton('Ľahké', 4, const Color(0xFF10B981)),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 
-  Widget _buildRatingButton(String text, int rating, Color color) {
+  Widget _buildRatingButton(String text, int rating, Color color, {bool isLandscape = false}) {
     return Expanded(
       child: ElevatedButton(
         onPressed: () => _onRatingPressed(rating),
@@ -447,7 +460,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: EdgeInsets.symmetric(vertical: isLandscape ? 12 : 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
             side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
