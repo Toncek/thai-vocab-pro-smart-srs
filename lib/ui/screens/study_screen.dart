@@ -79,6 +79,141 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
         ));
   }
 
+  PreferredSizeWidget _buildAppBar(BuildContext context) {
+    return AppBar(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      leading: BackButton(
+        onPressed: () => _showSaveExitDialog(context),
+        color: context.themeTextPrimary,
+      ),
+      title: Text(
+        widget.chapterName,
+        style: TextStyle(
+          color: context.themeTextPrimary,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+      centerTitle: true,
+      actions: [
+        PopupMenuButton<String>(
+          icon: Icon(Icons.more_vert, color: context.themeTextPrimary),
+          onSelected: (value) {
+            if (value == 'hide') {
+              _hideCurrentCard();
+            } else if (value == 'reset') {
+              _deleteCurrentProgress();
+            }
+          },
+          itemBuilder: (context) => [
+            const PopupMenuItem(
+              value: 'hide',
+              child: Row(
+                children: [
+                  Icon(Icons.visibility_off, size: 20),
+                  SizedBox(width: 12),
+                  Text('Skryť túto kartu'),
+                ],
+              ),
+            ),
+            const PopupMenuItem(
+              value: 'reset',
+              child: Row(
+                children: [
+                  Icon(Icons.refresh, size: 20),
+                  SizedBox(width: 12),
+                  Text('Vynulovať progres'),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBody(Word currentWord, double progress, String lang) {
+    return SafeArea(
+      child: Stack(
+        children: [
+          Column(
+            children: [
+              _buildProgressIndicator(progress),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 24, vertical: 32),
+                  child: Center(
+                    child: FlashcardWidget(
+                      key: ValueKey(currentWord.id),
+                      word: currentWord,
+                      isFlipped: isFlipped,
+                      onTap: () => setState(() => isFlipped = !isFlipped),
+                    ),
+                  ),
+                ),
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOutCubic,
+                child: isFlipped
+                    ? _buildRatingButtons(lang)
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+          if (_showBanner) _buildBanner(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBanner() {
+    return Positioned(
+      top: 60,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.0, end: 1.0),
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.elasticOut,
+          builder: (context, value, child) {
+            return Transform.scale(
+              scale: value,
+              child: child,
+            );
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+                horizontal: 20, vertical: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF97316),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFF97316)
+                      .withValues(alpha: 0.3),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Text(
+              '10 kariet za vami.',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildProgressIndicator(double progress) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
