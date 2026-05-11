@@ -58,6 +58,7 @@ android {
                 signingConfig = signingConfigs.getByName("debug")
             }
 
+            isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
