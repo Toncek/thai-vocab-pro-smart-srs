@@ -4,8 +4,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/services/streak_service.dart';
-import 'package:thajcina/ui/screens/study_screen.dart'
-    show FlashcardWidget;
+import 'package:thajcina/ui/screens/study_screen.dart' show FlashcardWidget;
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'summary_screen.dart';
 
@@ -14,10 +13,7 @@ import 'summary_screen.dart';
 /// Cards are never permanently removed — they recycle with progressive spacing.
 /// The session continues until the user exits.
 class SmartStudyScreen extends ConsumerStatefulWidget {
-  const SmartStudyScreen({
-    required this.selectedChapterIds,
-    super.key,
-  });
+  const SmartStudyScreen({required this.selectedChapterIds, super.key});
 
   final List<int> selectedChapterIds;
 
@@ -63,7 +59,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _errorMessage = 'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
+          _errorMessage =
+              'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
         });
       }
     }
@@ -73,55 +70,94 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   Widget build(BuildContext context) {
     final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
     if (_isLoading) {
-      return Scaffold(
-        backgroundColor: context.themeBackground,
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircularProgressIndicator(color: context.themePrimary),
-              const SizedBox(height: 16),
-              Text('Pripravujem karty…',
-                  style: TextStyle(color: context.themeTextSecondary)),
-            ],
-          ),
-        ),
-      );
+      return _buildLoadingView(context);
     }
 
     if (_errorMessage != null) {
-      return Scaffold(
-        backgroundColor: context.themeBackground,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(_errorMessage!,
-                style: const TextStyle(color: Colors.red)),
-          ),
-        ),
-      );
+      return _buildErrorView(context);
     }
 
     final service = _queueService!;
     final currentItem = service.currentCard;
 
     if (currentItem == null) {
-      // No cards available at all
-      return Scaffold(
+      return _buildEmptyQueueView(context);
+    }
+
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        _showExitDialog();
+      },
+      child: Scaffold(
         backgroundColor: context.themeBackground,
         appBar: _buildAppBar(),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, color: context.themeTextSecondary),
-            ),
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Column(
+                children: [
+                  _buildProgressBar(),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 32,
+                      ),
+                      child: Center(child: _buildFlashcardArea(currentItem)),
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeOutCubic,
+                    child: _isFlipped
+                        ? _buildRatingButtons()
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+              if (_showBanner) _buildCongratsBanner(),
+            ],
           ),
         ),
-      );
-    }
+      ),
+    );
+  }
+
+  Widget _buildLoadingView(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.themeBackground,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularProgressIndicator(color: context.themePrimary),
+            const SizedBox(height: 16),
+            Text(
+              'Pripravujem karty…',
+              style: TextStyle(color: context.themeTextSecondary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorView(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.themeBackground,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            _errorMessage!,
+            style: const TextStyle(color: Colors.red),
+          ),
+        ),
+      ),
+    );
+  }
 
     return PopScope(
         canPop: false,
@@ -237,12 +273,104 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                           ),
                         ),
                       ),
+  Widget _buildEmptyQueueView(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.themeBackground,
+      appBar: _buildAppBar(),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 18, color: context.themeTextSecondary),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFlashcardArea(QueueItem currentItem) {
+    return Stack(
+      children: [
+        FlashcardWidget(
+          key: ValueKey(
+            '${currentItem.word.id}_${currentItem.timesSeenInSession}',
+          ),
+          word: currentItem.word,
+          isFlipped: _isFlipped,
+          onTap: () => setState(() => _isFlipped = !_isFlipped),
+        ),
+        if (currentItem.type == QueueItemType.newCard &&
+            currentItem.timesSeenInSession == 0)
+          Positioned(
+            top: 16,
+            left: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: context.statusColors.newCards,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.auto_awesome, size: 14, color: Colors.white),
+                  SizedBox(width: 4),
+                  Text(
+                    'Nové',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-              ],
+                ],
+              ),
             ),
           ),
-        ));
+      ],
+    );
+  }
+
+  Widget _buildCongratsBanner() {
+    return Positioned(
+      top: 60,
+      left: 0,
+      right: 0,
+      child: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.0, end: 1.0),
+          duration: const Duration(milliseconds: 400),
+          curve: Curves.elasticOut,
+          builder: (context, value, child) {
+            return Transform.scale(scale: value, child: child);
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF97316),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFF97316).withValues(alpha: 0.3),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: const Text(
+              '10 kariet za vami.',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   AppBar _buildAppBar() {
@@ -323,14 +451,19 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
           title: const Text('Ukončiť učenie?'),
           content: const SingleChildScrollView(
-            child: Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+            child: Text(
+              'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?',
+            ),
           ),
-          actionsPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          actionsPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 16,
+          ),
           actions: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -343,16 +476,15 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   child: const Text('Uložiť a ukončiť'),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop('discard'),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.red,
-                  ),
+                  style: TextButton.styleFrom(foregroundColor: Colors.red),
                   child: const Text('Zahodiť progres a ukončiť'),
                 ),
                 const SizedBox(height: 8),
@@ -394,9 +526,10 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     ? 0
                     : (stats.cardsStudied % 20) / 20, // cycles every 20 cards
                 minHeight: 8,
-                backgroundColor: context.themeTextSecondary.withValues(alpha: 0.2),
-                valueColor:
-                    AlwaysStoppedAnimation<Color>(context.themePrimary),
+                backgroundColor: context.themeTextSecondary.withValues(
+                  alpha: 0.2,
+                ),
+                valueColor: AlwaysStoppedAnimation<Color>(context.themePrimary),
               ),
             ),
           ),
