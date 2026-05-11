@@ -46,6 +46,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
     final lang = ref.watch(languageProvider);
     if (currentIndex >= widget.words.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -133,8 +135,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     _buildProgressIndicator(progress),
                     Expanded(
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 32),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24, vertical: isLandscape ? 8 : 32),
                         child: Center(
                           child: FlashcardWidget(
                             key: ValueKey(currentWord.id),
@@ -235,32 +237,47 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Widget _buildRatingButtons(String lang) {
+    final isLandscape =
+        MediaQuery.of(context).orientation == Orientation.landscape;
+
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444)),
-              const SizedBox(width: 12),
-              _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316)),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary),
-              const SizedBox(width: 12),
-              _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981)),
-            ],
-          ),
-        ],
-      ),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, isLandscape ? 16 : 32),
+      child: isLandscape
+          ? Row(
+              children: [
+                _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444), isLandscape),
+                const SizedBox(width: 12),
+                _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316), isLandscape),
+                const SizedBox(width: 12),
+                _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary, isLandscape),
+                const SizedBox(width: 12),
+                _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981), isLandscape),
+              ],
+            )
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444), isLandscape),
+                    const SizedBox(width: 12),
+                    _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316), isLandscape),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary, isLandscape),
+                    const SizedBox(width: 12),
+                    _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981), isLandscape),
+                  ],
+                ),
+              ],
+            ),
     );
   }
 
-  Widget _buildRatingButton(String text, int rating, Color color) {
+  Widget _buildRatingButton(String text, int rating, Color color, bool isLandscape) {
     return Expanded(
       child: ElevatedButton(
         onPressed: () => _onRatingPressed(rating),
@@ -268,20 +285,23 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 24),
+          padding: EdgeInsets.symmetric(vertical: isLandscape ? 12 : 24),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(isLandscape ? 16 : 20),
             side: BorderSide(color: color.withValues(alpha: 0.3), width: 1.5),
           ),
         ),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: color,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+            softWrap: false,
           ),
-          softWrap: false,
         ),
       ),
     );
@@ -581,52 +601,54 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              primaryText,
-              style: TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.bold,
-                color: context.themeTextPrimary,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            if (showSecondary) ...[
-              const SizedBox(height: 16),
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(32.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
               Text(
-                secondaryText,
+                primaryText,
                 style: TextStyle(
-                  fontSize: 20,
-                  fontStyle: FontStyle.italic,
-                  color: context.themeTextSecondary,
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  color: context.themeTextPrimary,
                 ),
                 textAlign: TextAlign.center,
               ),
+              if (showSecondary) ...[
+                const SizedBox(height: 16),
+                Text(
+                  secondaryText,
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontStyle: FontStyle.italic,
+                    color: context.themeTextSecondary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+              const SizedBox(height: 48),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(
+                  color: context.themeBackground,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.touch_app,
+                        size: 16, color: context.themeTextSecondary),
+                    const SizedBox(width: 8),
+                    Text('Ťukni pre otočenie',
+                        style: TextStyle(
+                            color: context.themeTextSecondary, fontSize: 13)),
+                  ],
+                ),
+              ),
             ],
-            const SizedBox(height: 48),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: context.themeBackground,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.touch_app,
-                      size: 16, color: context.themeTextSecondary),
-                  const SizedBox(width: 8),
-                  Text('Ťukni pre otočenie',
-                      style: TextStyle(
-                          color: context.themeTextSecondary, fontSize: 13)),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -636,32 +658,34 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     return Stack(
       children: [
         Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  widget.word.czph,
-                  style: TextStyle(
-                    fontSize: 48,
-                    height: 1.2,
-                    fontWeight: FontWeight.bold,
-                    color: context.themePrimary,
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(32.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    widget.word.czph,
+                    style: TextStyle(
+                      fontSize: 48,
+                      height: 1.2,
+                      fontWeight: FontWeight.bold,
+                      color: context.themePrimary,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  widget.word.th,
-                  style: GoogleFonts.sarabun(
-                    fontSize: 28,
-                    color: context.themeTextSecondary,
-                    height: 1.8,
+                  const SizedBox(height: 24),
+                  Text(
+                    widget.word.th,
+                    style: GoogleFonts.sarabun(
+                      fontSize: 28,
+                      color: context.themeTextSecondary,
+                      height: 1.8,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
