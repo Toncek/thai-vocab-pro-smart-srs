@@ -20,14 +20,17 @@ class ChapterSelectionService {
 }
 
 /// Reactive state notifier for chapter selection, backed by SharedPreferences.
-class SelectedChaptersNotifier extends StateNotifier<List<int>> {
-  SelectedChaptersNotifier(this._service) : super([]);
-
-  final ChapterSelectionService _service;
+class SelectedChaptersNotifier extends Notifier<List<int>> {
+  @override
+  List<int> build() {
+    Future.microtask(() => load());
+    return [];
+  }
 
   /// Loads persisted selection.
   Future<void> load() async {
-    state = await _service.getSelectedIds();
+    final service = ref.read(chapterSelectionServiceProvider);
+    state = await service.getSelectedIds();
   }
 
   /// Toggles a chapter's selection state.
@@ -37,19 +40,19 @@ class SelectedChaptersNotifier extends StateNotifier<List<int>> {
     } else {
       state = [...state, chapterId];
     }
-    await _service.saveSelectedIds(state);
+    await ref.read(chapterSelectionServiceProvider).saveSelectedIds(state);
   }
 
   /// Selects all given chapter IDs.
   Future<void> selectAll(List<int> allIds) async {
     state = List.from(allIds);
-    await _service.saveSelectedIds(state);
+    await ref.read(chapterSelectionServiceProvider).saveSelectedIds(state);
   }
 
   /// Deselects all chapters.
   Future<void> deselectAll() async {
     state = [];
-    await _service.saveSelectedIds(state);
+    await ref.read(chapterSelectionServiceProvider).saveSelectedIds(state);
   }
 
   /// Whether a chapter is currently selected.
@@ -63,10 +66,4 @@ final chapterSelectionServiceProvider = Provider<ChapterSelectionService>((ref) 
 
 /// Provides reactive chapter selection state.
 final selectedChapterIdsProvider =
-    StateNotifierProvider<SelectedChaptersNotifier, List<int>>((ref) {
-  final service = ref.watch(chapterSelectionServiceProvider);
-  final notifier = SelectedChaptersNotifier(service);
-  // Load persisted state on creation
-  notifier.load();
-  return notifier;
-});
+    NotifierProvider<SelectedChaptersNotifier, List<int>>(SelectedChaptersNotifier.new);

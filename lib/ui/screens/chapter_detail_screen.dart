@@ -31,7 +31,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final wordsAsync = ref.watch(chapterWordsProvider(widget.chapterId));
     final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -306,7 +306,7 @@ class _WordRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
     final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
     final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;

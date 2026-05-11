@@ -6,19 +6,53 @@ part of 'billing_service.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$billingHash() => r'd84331ad80a079fed98050f46f1544913e8b818c';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 
-/// See also [Billing].
 @ProviderFor(Billing)
-final billingProvider = NotifierProvider<Billing, BillingState>.internal(
-  Billing.new,
-  name: r'billingProvider',
-  debugGetCreateSourceHash:
-      const bool.fromEnvironment('dart.vm.product') ? null : _$billingHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final billingProvider = BillingProvider._();
 
-typedef _$Billing = Notifier<BillingState>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+final class BillingProvider extends $NotifierProvider<Billing, BillingState> {
+  BillingProvider._()
+      : super(
+          from: null,
+          argument: null,
+          retry: null,
+          name: r'billingProvider',
+          isAutoDispose: false,
+          dependencies: null,
+          $allTransitiveDependencies: null,
+        );
+
+  @override
+  String debugGetCreateSourceHash() => _$billingHash();
+
+  @$internal
+  @override
+  Billing create() => Billing();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BillingState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BillingState>(value),
+    );
+  }
+}
+
+String _$billingHash() => r'6a2a42329289e663cf06c2689032c47d3109d444';
+
+abstract class _$Billing extends $Notifier<BillingState> {
+  BillingState build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref = this.ref as $Ref<BillingState, BillingState>;
+    final element = ref.element as $ClassProviderElement<
+        AnyNotifier<BillingState, BillingState>,
+        BillingState,
+        Object?,
+        Object?>;
+    element.handleCreate(ref, build);
+  }
+}

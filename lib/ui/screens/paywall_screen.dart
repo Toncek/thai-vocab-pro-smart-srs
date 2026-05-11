@@ -39,7 +39,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
     final billingState = ref.watch(billingProvider);
     final billingNotifier = ref.read(billingProvider.notifier);
 

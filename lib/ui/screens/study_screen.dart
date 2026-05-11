@@ -46,7 +46,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
     if (currentIndex >= widget.words.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted && !_completionShown) {
@@ -573,7 +573,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
   }
 
   Widget _buildFront() {
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
     final String skText = widget.word.sk;
     final String czText = widget.word.cz;
     final primaryText = AppTexts.primaryText(lang, skText, czText);

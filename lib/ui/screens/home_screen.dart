@@ -26,7 +26,7 @@ class HomeScreen extends ConsumerWidget {
     final selectedIds = ref.watch(selectedChapterIdsProvider);
     final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
     final streakAsync = ref.watch(streakProvider);
-    final lang = ref.watch(languageNotifierProvider);
+    final lang = ref.watch(languageProvider);
     final accessService = ref.watch(chapterAccessServiceProvider);
     final userTier = accessService.currentUserTier;
 
@@ -365,7 +365,7 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
-    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageProvider);
     final words =
         await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
     if (!context.mounted) return;
@@ -383,7 +383,7 @@ class HomeScreen extends ConsumerWidget {
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
-    final lang = ref.read(languageNotifierProvider);
+    final lang = ref.read(languageProvider);
     final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
     if (!context.mounted) return;
     if (words.isEmpty) return;

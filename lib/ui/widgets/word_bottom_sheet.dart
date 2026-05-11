@@ -15,7 +15,7 @@ class WordBottomSheet {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (context) {
-        final lang = ref.read(languageNotifierProvider);
+        final lang = ref.read(languageProvider);
         final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
         final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
         final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;

@@ -79,8 +79,8 @@ class AboutScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(themeModeNotifierProvider);
-    final lang = ref.watch(languageNotifierProvider);
+    final themeMode = ref.watch(themeModeProvider);
+    final lang = ref.watch(languageProvider);
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -147,7 +147,7 @@ class AboutScreen extends ConsumerWidget {
                 selected: {lang},
                 onSelectionChanged: (Set<String> newSelection) {
                   ref
-                      .read(languageNotifierProvider.notifier)
+                      .read(languageProvider.notifier)
                       .setLanguage(newSelection.first);
                 },
               ),
@@ -183,7 +183,7 @@ class AboutScreen extends ConsumerWidget {
                 selected: {themeMode},
                 onSelectionChanged: (Set<ThemeMode> newSelection) {
                   ref
-                      .read(themeModeNotifierProvider.notifier)
+                      .read(themeModeProvider.notifier)
                       .setThemeMode(newSelection.first);
                 },
               ),

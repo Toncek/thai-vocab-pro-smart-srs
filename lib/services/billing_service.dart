@@ -66,7 +66,7 @@ class Billing extends _$Billing {
       _onPurchaseUpdate,
       onDone: () => _subscription?.cancel(),
       onError: (error) {
-        final lang = ref.read(languageNotifierProvider);
+        final lang = ref.read(languageProvider);
         state = state.copyWith(errorMessage: AppTexts.errorStoreCommunication(lang));
       },
     );
@@ -100,7 +100,7 @@ class Billing extends _$Billing {
         state = state.copyWith(isLoading: true, errorMessage: null);
       } else {
         if (purchaseDetails.status == PurchaseStatus.error) {
-          final lang = ref.read(languageNotifierProvider);
+          final lang = ref.read(languageProvider);
           ref.read(analyticsServiceProvider).logPurchaseError(
                 errorCode: purchaseDetails.error?.code ?? 'unknown',
               );
@@ -179,7 +179,7 @@ class Billing extends _$Billing {
       final PurchaseParam purchaseParam = PurchaseParam(productDetails: product);
       await _inAppPurchase.buyNonConsumable(purchaseParam: purchaseParam);
     } catch (e) {
-      final lang = ref.read(languageNotifierProvider);
+      final lang = ref.read(languageProvider);
       state = state.copyWith(errorMessage: AppTexts.errorProductNotFound(lang));
     }
   }
@@ -191,7 +191,7 @@ class Billing extends _$Billing {
     try {
       await _inAppPurchase.restorePurchases();
     } catch (e) {
-      final lang = ref.read(languageNotifierProvider);
+      final lang = ref.read(languageProvider);
       state = state.copyWith(errorMessage: AppTexts.errorRestoreFailed(lang));
     } finally {
       state = state.copyWith(isLoading: false);

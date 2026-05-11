@@ -41,7 +41,7 @@ final selectedChaptersStatsProvider = FutureProvider<ChapterStats>((ref) async {
   final chaptersAsync = ref.watch(homeChaptersProvider);
   final selectedIds = ref.watch(selectedChapterIdsProvider);
 
-  final chapters = chaptersAsync.valueOrNull ?? [];
+  final chapters = chaptersAsync.value ?? [];
   if (selectedIds.isEmpty || chapters.isEmpty) {
     // No selection: show global totals
     return ChapterStats(
