@@ -29,8 +29,16 @@ dev_dependencies:
   riverpod_generator: ^4.0.3
   build_runner: ^2.4.15
   drift_dev: ^2.28.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/chapters/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon.png"
+  min_sdk_android: 21
