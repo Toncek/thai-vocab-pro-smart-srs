@@ -60,6 +60,14 @@ class Billing extends _$Billing {
     final savedTier = AccessTier.values[savedTierIndex];
     state = state.copyWith(tier: savedTier);
 
+    // Check availability before initializing store-dependent logic
+    try {
+      final bool available = await _inAppPurchase.isAvailable();
+      if (!available) return;
+    } catch (_) {
+      return;
+    }
+
     // 2. Initialize IAP stream
     final Stream<List<PurchaseDetails>> purchaseUpdated = _inAppPurchase.purchaseStream;
     _subscription = purchaseUpdated.listen(
@@ -110,11 +118,14 @@ class Billing extends _$Billing {
           );
         } else if (purchaseDetails.status == PurchaseStatus.purchased ||
             purchaseDetails.status == PurchaseStatus.restored) {
-
           bool isValid = true;
           // In a real app we'd verify the receipt server-side.
           // For now, we perform local validation.
-          if (purchaseDetails.verificationData.localVerificationData.isEmpty && purchaseDetails.verificationData.serverVerificationData.isEmpty) {
+          // Defensive check for verificationData presence
+          // ignore: unnecessary_null_comparison
+          if (purchaseDetails.verificationData == null ||
+              (purchaseDetails.verificationData.localVerificationData.isEmpty &&
+                  purchaseDetails.verificationData.serverVerificationData.isEmpty)) {
             isValid = false;
           }
 

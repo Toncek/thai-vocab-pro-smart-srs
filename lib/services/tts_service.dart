@@ -20,7 +20,9 @@ class TtsService {
       await _flutterTts.setSpeechRate(0.4);
       _isInitialized = true;
     } catch (e, st) {
-      debugPrint('Failed to initialize TTS: $e\n$st');
+      if (kDebugMode) {
+        debugPrint('Failed to initialize TTS: $e\n$st');
+      }
     }
   }
 
@@ -34,7 +36,9 @@ class TtsService {
     try {
       await _flutterTts.speak(text);
     } catch (e, st) {
-      debugPrint('Error playing TTS: $e\n$st');
+      if (kDebugMode) {
+        debugPrint('Error playing TTS: $e\n$st');
+      }
     }
   }
 }

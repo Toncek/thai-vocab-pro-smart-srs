@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
@@ -55,7 +56,9 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         });
       }
     } catch (e, st) {
-      debugPrint('Initialization error: $e\n$st');
+      if (kDebugMode) {
+        debugPrint('Initialization error: $e\n$st');
+      }
       if (mounted) {
         setState(() {
           _isLoading = false;

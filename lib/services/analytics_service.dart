@@ -46,55 +46,73 @@ class StubAnalyticsService implements AnalyticsService {
     required AccessTier requiredTier,
     required AccessTier userTier,
   }) {
-    debugPrint('Analytics: paywall_open (source: $source, required_tier: ${requiredTier.name}, user_tier: ${userTier.name})');
+    if (kDebugMode) {
+      debugPrint('Analytics: paywall_open (source: $source, required_tier: ${requiredTier.name}, user_tier: ${userTier.name})');
+    }
   }
 
   @override
   void logPaywallClose({
     required AccessTier userTier,
   }) {
-    debugPrint('Analytics: paywall_close (user_tier: ${userTier.name})');
+    if (kDebugMode) {
+      debugPrint('Analytics: paywall_close (user_tier: ${userTier.name})');
+    }
   }
 
   @override
   void logTapCoreBuy() {
-    debugPrint('Analytics: tap_core_buy');
+    if (kDebugMode) {
+      debugPrint('Analytics: tap_core_buy');
+    }
   }
 
   @override
   void logTapPremiumBuy() {
-    debugPrint('Analytics: tap_premium_buy');
+    if (kDebugMode) {
+      debugPrint('Analytics: tap_premium_buy');
+    }
   }
 
   @override
   void logTapUpgradeBuy() {
-    debugPrint('Analytics: tap_upgrade_buy');
+    if (kDebugMode) {
+      debugPrint('Analytics: tap_upgrade_buy');
+    }
   }
 
   @override
   void logPurchaseSuccess({
     required String productId,
   }) {
-    debugPrint('Analytics: purchase_success (product_id: $productId)');
+    if (kDebugMode) {
+      debugPrint('Analytics: purchase_success (product_id: $productId)');
+    }
   }
 
   @override
   void logPurchaseError({
     required String errorCode,
   }) {
-    debugPrint('Analytics: purchase_error (error_code: $errorCode)');
+    if (kDebugMode) {
+      debugPrint('Analytics: purchase_error (error_code: $errorCode)');
+    }
   }
 
   @override
   void logRestoreTapped() {
-    debugPrint('Analytics: restore_tapped');
+    if (kDebugMode) {
+      debugPrint('Analytics: restore_tapped');
+    }
   }
 
   @override
   void logRestoreSuccess({
     required String restoredTier,
   }) {
-    debugPrint('Analytics: restore_success (restored_tier: $restoredTier)');
+    if (kDebugMode) {
+      debugPrint('Analytics: restore_success (restored_tier: $restoredTier)');
+    }
   }
 
   @override
@@ -102,7 +120,9 @@ class StubAnalyticsService implements AnalyticsService {
     required int chapterId,
     required AccessTier requiredTier,
   }) {
-    debugPrint('Analytics: chapter_locked_tap (chapter_id: $chapterId, required_tier: ${requiredTier.name})');
+    if (kDebugMode) {
+      debugPrint('Analytics: chapter_locked_tap (chapter_id: $chapterId, required_tier: ${requiredTier.name})');
+    }
   }
 }
 
