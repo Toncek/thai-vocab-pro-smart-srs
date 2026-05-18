@@ -14,6 +14,7 @@ import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/ui/screens/notification_settings_screen.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -272,6 +273,32 @@ class AboutScreen extends ConsumerWidget {
                 onPressed: () => _importChapter(context, ref),
                 icon: const Icon(Icons.folder_open),
                 label: Text(lang == 'sk' ? 'Načítať kapitoly zo súboru' : 'Načíst kapitoly ze souboru'),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Upozornenia' : 'Upozornění',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const NotificationSettingsScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.notifications_active),
+                label: Text(lang == 'sk' ? 'Nastavenia upozornení' : 'Nastavení upozornění'),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),

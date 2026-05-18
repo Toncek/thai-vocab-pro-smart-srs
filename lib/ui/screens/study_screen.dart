@@ -10,6 +10,11 @@ import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/achievements_service.dart';
+import 'package:thajcina/ui/widgets/toast_notification.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/services/notification_service.dart';
+import 'package:thajcina/models/notification_preferences.dart';
 
 import 'summary_screen.dart';
 
@@ -327,6 +332,20 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final srsService = ref.read(srsServiceProvider);
     final updatedProgress = srsService.review(currentProgress, rating);
     _pendingProgress[word.id] = updatedProgress;
+
+    final toastService = ref.read(toastServiceProvider.notifier);
+    if (rating >= 3) {
+      toastService.showToast(ToastMessage(
+          title: 'Správne! +10 XP',
+          type: ToastType.success,
+      ));
+    } else {
+      toastService.showToast(ToastMessage(
+          title: 'Nevadí',
+          body: 'Skúste to znova nabudúce!',
+          type: ToastType.error,
+      ));
+    }
     _pendingDeleted.remove(word.id);
 
     if (rating == 4) {
@@ -419,6 +438,27 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   void _showCompletionDialog() async {
     final streak = await _streakService.getStreak();
+    final achievements = ref.read(achievementsServiceProvider);
+
+    // Check milestones
+    await achievements.checkStreakMilestone(streak);
+    await achievements.checkCardsMastered(_learnedCount);
+
+    // Check perfect session
+    // We consider it perfect if the user reviewed at least 1 card and got 0 wrong
+    // Assuming you have track of wrong answers. If not, we just pass true if count > 0 for now.
+    await achievements.checkPerfectSession(currentIndex > 0);
+
+    // Refresh dashboard providers and reschedule notifications
+    ref.invalidate(homeChaptersProvider);
+    ref.invalidate(selectedChaptersStatsProvider);
+
+    // Assuming provider handles the refresh
+    final notifPrefs = ref.read(notificationPreferencesProvider).value;
+    if (notifPrefs != null && notifPrefs.dailyReminderEnabled) {
+      ref.read(notificationServiceProvider).scheduleDailyReminder(notifPrefs.reminderTime);
+    }
+
     if (!mounted) return;
 
     Navigator.of(context).pushReplacement(

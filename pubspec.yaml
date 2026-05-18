@@ -11,7 +11,7 @@ dependencies:
   flutter_riverpod: ^3.3.1
   riverpod_annotation: ^4.0.2
   drift: ^2.28.2
-  sqlite3_flutter_libs: ^0.6.0+eol    # ← zmeň z 0.6.0+eol na 0.5.25
+  sqlite3_flutter_libs: ^0.5.25
   path_provider: ^2.1.5
   path: ^1.9.0                    
   google_fonts: ^8.1.0           
@@ -21,6 +21,9 @@ dependencies:
 
   file_picker: ^11.0.2
   permission_handler: ^12.0.1
+  flutter_local_notifications: ^21.0.0
+  timezone: ^0.11.0
+  collection: ^1.19.1
 
 dev_dependencies:
   flutter_test:
