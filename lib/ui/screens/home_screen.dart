@@ -16,6 +16,7 @@ import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/analytics_service.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
 import 'package:thajcina/ui/screens/paywall_screen.dart';
+import 'package:thajcina/ui/widgets/study_workload_widget.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -117,6 +118,7 @@ class HomeScreen extends ConsumerWidget {
                                   ),
                             ),
                             const SizedBox(height: 24),
+                            const StudyWorkloadWidget(),
                             // Compact Quick Actions
                             GridView.count(
                               crossAxisCount: 2,
@@ -144,10 +146,11 @@ class HomeScreen extends ConsumerWidget {
                                   ),
                                 _QuickActionChip(
                                   title: 'Precvičiť',
-                                  count: 0,
+                                  count: totalDue,
                                   countText: '∞',
                                   color: context.statusColors.learned,
                                   icon: Icons.school_rounded,
+                                  showBadge: totalDue > 0,
                                   onTap: () => _openPracticeWords(context, ref),
                                 ),
                               ],
@@ -485,6 +488,7 @@ class _QuickActionChip extends StatelessWidget {
     this.countText,
     required this.color,
     required this.icon,
+    this.showBadge = false,
     required this.onTap,
   });
 
@@ -493,6 +497,7 @@ class _QuickActionChip extends StatelessWidget {
   final String? countText;
   final Color color;
   final IconData icon;
+  final bool showBadge;
   final VoidCallback? onTap;
 
   @override
@@ -513,7 +518,26 @@ class _QuickActionChip extends StatelessWidget {
                   color: color.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, color: color, size: 18),
+                child: Stack(
+                  alignment: Alignment.center,
+                  clipBehavior: Clip.none,
+                  children: [
+                    Icon(icon, color: color, size: 18),
+                    if (showBadge)
+                      Positioned(
+                        top: -4,
+                        right: -4,
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
