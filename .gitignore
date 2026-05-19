@@ -43,3 +43,4 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 venv/
+\n# Android Release Keystore\nandroid/key.properties\nandroid/*.jks\nandroid/app/*.jks
