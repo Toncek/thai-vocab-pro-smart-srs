@@ -1,0 +1,181 @@
+{
+  "chapter_id": 42,
+  "title_cz": "Ovoce",
+  "title_sk": "Ovoce",
+  "title_th": "Ovoce",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "ovoce",
+      "sk": "ovocie",
+      "th": "ผลไม้",
+      "czph": "phonlamáj",
+      "skph": "phonlamáj"
+    },
+    {
+      "cz": "jablko",
+      "sk": "jablko",
+      "th": "แอปเปู๊ล",
+      "czph": "éppen",
+      "skph": "éppen"
+    },
+    {
+      "cz": "meloun",
+      "sk": "meloun",
+      "th": "แตงโม",
+      "czph": "téngmó",
+      "skph": "téngmó"
+    },
+    {
+      "cz": "hruška",
+      "sk": "hruška",
+      "th": "สาลื่",
+      "czph": "sálí",
+      "skph": "sálí"
+    },
+    {
+      "cz": "pomeranč",
+      "sk": "pomaranč",
+      "th": "ส้ม",
+      "czph": "som",
+      "skph": "som"
+    },
+    {
+      "cz": "broskev",
+      "sk": "broskyňa",
+      "th": "ลูกท้อ",
+      "czph": "lúkthó",
+      "skph": "lúkthó"
+    },
+    {
+      "cz": "pecka ovoce",
+      "sk": "jadrovina ovocia",
+      "th": "เมล็ด",
+      "czph": "malet",
+      "skph": "malet"
+    },
+    {
+      "cz": "víno (hroznové)",
+      "sk": "víno (hroznové)",
+      "th": "องุ่น",
+      "czph": "angun",
+      "skph": "angun"
+    },
+    {
+      "cz": "banán",
+      "sk": "banán",
+      "th": "กล้วยหอม",
+      "czph": "kluaj hóm",
+      "skph": "kluaj hóm"
+    },
+    {
+      "cz": "ananas",
+      "sk": "ananas",
+      "th": "สับปะรด",
+      "czph": "sapparot",
+      "skph": "sapparot"
+    },
+    {
+      "cz": "švestka",
+      "sk": "slivka",
+      "th": "ลูกบ๊วย",
+      "czph": "lúk buaj",
+      "skph": "lúk buaj"
+    },
+    {
+      "cz": "fík",
+      "sk": "fig",
+      "th": "มะเดื่อ",
+      "czph": "madúa",
+      "skph": "madúa"
+    },
+    {
+      "cz": "granátové jablko",
+      "sk": "granátové jablko",
+      "th": "ทับทิม",
+      "czph": "thapthym",
+      "skph": "thapthym"
+    },
+    {
+      "cz": "meruňka",
+      "sk": "marhuľa",
+      "th": "แอบปริคอต",
+      "czph": "épprykhot",
+      "skph": "épprykhot"
+    },
+    {
+      "cz": "persimmon",
+      "sk": "persimmon",
+      "th": "พลับ",
+      "czph": "phlap",
+      "skph": "phlap"
+    },
+    {
+      "cz": "meloun (žlutý)",
+      "sk": "melón (žltý)",
+      "th": "แคนตาลูบ",
+      "czph": "khéntálúp",
+      "skph": "khéntálúp"
+    },
+    {
+      "cz": "citrón",
+      "sk": "citrón",
+      "th": "เลมอน",
+      "czph": "lémon",
+      "skph": "lémon"
+    },
+    {
+      "cz": "limeta (citrus)",
+      "sk": "limetka (citrus)",
+      "th": "มะนาว",
+      "czph": "manáo",
+      "skph": "manáo"
+    },
+    {
+      "cz": "třešeň",
+      "sk": "čerešňa",
+      "th": "เชอรี่",
+      "czph": "čérý",
+      "skph": "čérý"
+    },
+    {
+      "cz": "jahoda",
+      "sk": "jahoda",
+      "th": "สตรอเบอรี่",
+      "czph": "satróbérý",
+      "skph": "satróbérý"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันชอบกินมะม่วงสุกค่ะ",
+      "cz": "Ráda jím zralé mango.",
+      "sk": "Rada jem zrelé mango.",
+      "czph": "čan čóp kin mamuang suk kha"
+    },
+    {
+      "th": "ทุเรียนมีกลิ่นแรงแต่รสชาติอร่อย",
+      "cz": "Durian má silný zápach, ale chutná lahodně.",
+      "sk": "Durian má silný zápach, ale chutná lahodne.",
+      "czph": "thuryjan mí klin réng té rot čáty arój"
+    },
+    {
+      "th": "กล้วยหวีนี้ราคาเท่าไหร่ครับ",
+      "cz": "Kolik stojí tento trs banánů?",
+      "sk": "Koľko stojí tento trs banánov?",
+      "czph": "kluaj ví ný rá khá thao raj khrap"
+    },
+    {
+      "th": "น้ำส้มคั้นสดๆ ดื่มแล้วชื่นใจค่ะ",
+      "cz": "Čerstvě vymačkaný pomerančový džus je osvěžující.",
+      "sk": "Čerstvo vyžmýkaný pomarančový džús je osviežujúci.",
+      "czph": "nam som khan sot sot dúm léu čún džaj kha"
+    },
+    {
+      "th": "แตงโมลูกใหญ่น่ากินมากครับ",
+      "cz": "Ten velký meloun vypadá chutně.",
+      "sk": "Ten veľký melón vyzerá chutne.",
+      "czph": "téngmó lúk jaj ná kin mák khrap"
+    }
+  ]
+}

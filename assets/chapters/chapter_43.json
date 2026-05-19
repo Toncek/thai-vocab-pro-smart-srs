@@ -1,0 +1,181 @@
+{
+  "chapter_id": 43,
+  "title_cz": "Zelenina",
+  "title_sk": "Zelenina",
+  "title_th": "Zelenina",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "zelenina",
+      "sk": "zelenina",
+      "th": "ผัก",
+      "czph": "phak",
+      "skph": "phak"
+    },
+    {
+      "cz": "zelí (čínské)",
+      "sk": "kapusta (čínska)",
+      "th": "ผักกาดขาว",
+      "czph": "phak kát kháu",
+      "skph": "phak kát kháu"
+    },
+    {
+      "cz": "zelí",
+      "sk": "zelí",
+      "th": "กะหลํ่าปลี",
+      "czph": "kalamplí",
+      "skph": "kalamplí"
+    },
+    {
+      "cz": "květák",
+      "sk": "kveták",
+      "th": "ดอกกะหลํ่า",
+      "czph": "dók kalam",
+      "skph": "dók kalam"
+    },
+    {
+      "cz": "hlávkový salát",
+      "sk": "hlávkový šalát",
+      "th": "ผักกาดหอม",
+      "czph": "phak kát hóm",
+      "skph": "phak kát hóm"
+    },
+    {
+      "cz": "brokolice",
+      "sk": "brokolica",
+      "th": "บรอคเคอลี่",
+      "czph": "brók khélí",
+      "skph": "brók khélí"
+    },
+    {
+      "cz": "špenát",
+      "sk": "špenát",
+      "th": "ผักขม",
+      "czph": "phak khom",
+      "skph": "phak khom"
+    },
+    {
+      "cz": "celer",
+      "sk": "celer",
+      "th": "คื่นฉาย",
+      "czph": "khúnčáj",
+      "skph": "khúnčáj"
+    },
+    {
+      "cz": "petržel",
+      "sk": "petržel",
+      "th": "พักชีฝรั่ง",
+      "czph": "phak čí farang",
+      "skph": "phak čí farang"
+    },
+    {
+      "cz": "koriandr",
+      "sk": "koriander",
+      "th": "ผักชี",
+      "czph": "phak čí",
+      "skph": "phak čí"
+    },
+    {
+      "cz": "ředkev",
+      "sk": "reďkovka",
+      "th": "หัวผักกาด",
+      "czph": "húa phak kát",
+      "skph": "húa phak kát"
+    },
+    {
+      "cz": "červená řepa",
+      "sk": "červená repa",
+      "th": "หัวผักกาดหวาน",
+      "czph": "húa phak kát ván",
+      "skph": "húa phak kát ván"
+    },
+    {
+      "cz": "tuřín",
+      "sk": "tuřín",
+      "th": "หัวผักกาดฝรั่ง",
+      "czph": "húa phak kát farang",
+      "skph": "húa phak kát farang"
+    },
+    {
+      "cz": "mrkev, karotka",
+      "sk": "mrkva, karotka",
+      "th": "แครอท",
+      "czph": "khérót",
+      "skph": "khérót"
+    },
+    {
+      "cz": "cibule (červená)",
+      "sk": "cibule (červená)",
+      "th": "หวั หอมแดง",
+      "czph": "húa hóm déng",
+      "skph": "húa hóm déng"
+    },
+    {
+      "cz": "cibule",
+      "sk": "cibuľa",
+      "th": "หัวหอมใหญ่",
+      "czph": "húa hóm jaj",
+      "skph": "húa hóm jaj"
+    },
+    {
+      "cz": "cibule (mladá)",
+      "sk": "cibuľa (mladá)",
+      "th": "ต้นหอม",
+      "czph": "ton hóm",
+      "skph": "ton hóm"
+    },
+    {
+      "cz": "chřest",
+      "sk": "špargľa",
+      "th": "หน่อไม้ฝรั่ง",
+      "czph": "nó maj farang",
+      "skph": "nó maj farang"
+    },
+    {
+      "cz": "okurka",
+      "sk": "uhorka",
+      "th": "แตงกวา",
+      "czph": "téngkvá",
+      "skph": "téngkvá"
+    },
+    {
+      "cz": "dýně, tykev",
+      "sk": "tekvica, tekvica",
+      "th": "ฟักทอง",
+      "czph": "fak thóng",
+      "skph": "fak thóng"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ผักกาดขาวเอามาทำซุปอร่อยค่ะ",
+      "cz": "Čínské zelí je výborné do polévky.",
+      "sk": "Čínska kapusta je výborná do polievky.",
+      "czph": "phak kát kháu ao má tham sup arój kha"
+    },
+    {
+      "th": "ฉันชอบกินมะเขือเทศสด",
+      "cz": "Rád jím čerstvá rajčata.",
+      "sk": "Rád jem čerstvé paradajky.",
+      "czph": "čan čóp kin makhúa thét sot"
+    },
+    {
+      "th": "ใส่กระเทียมลงไปผัดให้หอมครับ",
+      "cz": "Přidejte česnek a osmahněte, aby voněl.",
+      "sk": "Pridajte cesnak a osmažte, aby voňal.",
+      "czph": "saj krathyjam long paj phat haj hóm khrap"
+    },
+    {
+      "th": "หอมใหญ่ใช้ทำอาหารได้หลายอย่างค่ะ",
+      "cz": "Cibuli lze použít v mnoha pokrmech.",
+      "sk": "Cibuľu možno použiť v mnohých pokrmoch.",
+      "czph": "hóm jaj čaj tham á hán daj láj jáng kha"
+    },
+    {
+      "th": "พริกขี้หนูเผ็ดมากระวังนะครับ",
+      "cz": "Malé chilli papričky jsou velmi pálivé, buďte opatrní.",
+      "sk": "Malé čili papričky sú veľmi pikantné, buďte opatrní.",
+      "czph": "phrik khí nú phet mák ra vang na khrap"
+    }
+  ]
+}

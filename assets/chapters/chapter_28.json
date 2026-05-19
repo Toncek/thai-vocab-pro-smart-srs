@@ -1,0 +1,146 @@
+{
+  "chapter_id": 28,
+  "title_cz": "Byt",
+  "title_sk": "Byt",
+  "title_th": "Byt",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "pokoj, místnost",
+      "sk": "izba, miestnosť",
+      "th": "ห้อง",
+      "czph": "hóng",
+      "skph": "hóng"
+    },
+    {
+      "cz": "salón",
+      "sk": "salón",
+      "th": "ห้องรับแขก",
+      "czph": "hóng rap khék",
+      "skph": "hóng rap khék"
+    },
+    {
+      "cz": "záchod",
+      "sk": "záchod",
+      "th": "ห้องส้วม",
+      "czph": "hóng súam",
+      "skph": "hóng súam"
+    },
+    {
+      "cz": "záchod (veřejný)",
+      "sk": "verejný záchod",
+      "th": "ห้องสุขา",
+      "czph": "hóng sukhá",
+      "skph": "hóng sukhá"
+    },
+    {
+      "cz": "toaleta, záchod",
+      "sk": "toaleta, záchod",
+      "th": "ห้องนํ้",
+      "czph": "hóng nám",
+      "skph": "hóng nám"
+    },
+    {
+      "cz": "jídelna",
+      "sk": "jedáleň",
+      "th": "ห้องทานข้าว",
+      "czph": "hóng thán kháu",
+      "skph": "hóng thán kháu"
+    },
+    {
+      "cz": "kuchyně",
+      "sk": "kuchyňa",
+      "th": "ห้องครัว",
+      "czph": "hóng khrúa",
+      "skph": "hóng khrúa"
+    },
+    {
+      "cz": "komora",
+      "sk": "komora",
+      "th": "ห้องเก็บของ",
+      "czph": "hóng kep khong",
+      "skph": "hóng kep khong"
+    },
+    {
+      "cz": "obývací pokoj",
+      "sk": "obývací pokoj",
+      "th": "ห้องนั่งล่น",
+      "czph": "hóng nang len",
+      "skph": "hóng nang len"
+    },
+    {
+      "cz": "studovna",
+      "sk": "študovňa",
+      "th": "ห้องหนังสือ",
+      "czph": "hóng nangsú",
+      "skph": "hóng nangsú"
+    },
+    {
+      "cz": "knihovna (místnost)",
+      "sk": "knižnica (miestnosť)",
+      "th": "ห้องสมุด",
+      "czph": "hóng samut",
+      "skph": "hóng samut"
+    },
+    {
+      "cz": "dětský pokoj",
+      "sk": "detská izba",
+      "th": "ห้องด็ก",
+      "czph": "hóng dek",
+      "skph": "hóng dek"
+    },
+    {
+      "cz": "ložnice",
+      "sk": "spálňa",
+      "th": "ห้องนอน",
+      "czph": "hóng nón",
+      "skph": "hóng nón"
+    },
+    {
+      "cz": "koupelna",
+      "sk": "kúpeľňa",
+      "th": "ห้องอาบนํ้า",
+      "czph": "hóng ápnám",
+      "skph": "hóng ápnám"
+    },
+    {
+      "cz": "chodba",
+      "sk": "chodba",
+      "th": "ทางเดิน",
+      "czph": "tháng dén",
+      "skph": "tháng dén"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันเช่าอพาร์ตเมนต์อยู่ค่ะ",
+      "cz": "Pronajímám si byt.",
+      "sk": "Prenajímam si byt.",
+      "czph": "čan čao apháta mén jú kha"
+    },
+    {
+      "th": "ห้องพักของฉันอยู่ชั้นห้าครับ",
+      "cz": "Můj byt je v pátém patře.",
+      "sk": "Môj byt je na piatom poschodí.",
+      "czph": "hóng phak khóng čan jú čan há khrap"
+    },
+    {
+      "th": "ลิฟต์ในตึกนี้เสียบ่อย",
+      "cz": "Výtah v této budově se často rozbíjí.",
+      "sk": "Výťah v tejto budove sa často kazí.",
+      "czph": "lyp naj tuk ný sia bój"
+    },
+    {
+      "th": "ระเบียงห้องฉันกว้างมากค่ะ",
+      "cz": "Balkon mého bytu je velmi široký.",
+      "sk": "Balkón môjho bytu je veľmi široký.",
+      "czph": "rabíjang hóng čan kváng mák kha"
+    },
+    {
+      "th": "ค่าเช่าห้องเดือนละเท่าไหร่ครับ",
+      "cz": "Kolik činí měsíční nájem?",
+      "sk": "Koľko je mesačný nájom?",
+      "czph": "khá čao hóng dúan la thao raj khrap"
+    }
+  ]
+}

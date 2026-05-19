@@ -1,0 +1,181 @@
+{
+  "chapter_id": 26,
+  "title_cz": "Rodina, příbuzenské vztahy",
+  "title_sk": "Rodina, příbuzenské vztahy",
+  "title_th": "Rodina, příbuzenské vztahy",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "rodina",
+      "sk": "rodina",
+      "th": "ครอบครัว",
+      "czph": "khrób khrúa",
+      "skph": "khrób khrúa"
+    },
+    {
+      "cz": "dědeček (z otcovy strany)",
+      "sk": "dedko (z otcovej strany)",
+      "th": "ปู็",
+      "czph": "pú",
+      "skph": "pú"
+    },
+    {
+      "cz": "babička (z otcovy strany)",
+      "sk": "babička (z otcovy strany)",
+      "th": "ย่า",
+      "czph": "já",
+      "skph": "já"
+    },
+    {
+      "cz": "dědeček (z matčiny strany)",
+      "sk": "dedko (z matkiny strany)",
+      "th": "ตา",
+      "czph": "tá",
+      "skph": "tá"
+    },
+    {
+      "cz": "babička (z matčiny strany)",
+      "sk": "babička (z matkiny strany)",
+      "th": "ยาย",
+      "czph": "jáj",
+      "skph": "jáj"
+    },
+    {
+      "cz": "strýc (starší bratr rodičů)",
+      "sk": "strýko (starší brat rodičov)",
+      "th": "ลุง",
+      "czph": "lung",
+      "skph": "lung"
+    },
+    {
+      "cz": "teta (starší sestra rodičů)",
+      "sk": "teta (staršia sestra rodičov)",
+      "th": "ปา",
+      "czph": "pá",
+      "skph": "pá"
+    },
+    {
+      "cz": "teta, strýc (ml.bratr nebo sestra matky)",
+      "sk": "teta, strýc (ml.bratr nebo sestra matky)",
+      "th": "น้า",
+      "czph": "ná",
+      "skph": "ná"
+    },
+    {
+      "cz": "teta, strýc (ml.bratr nebo sestra otce)",
+      "sk": "teta, strýc (ml.bratr nebo sestra otce)",
+      "th": "อา",
+      "czph": "á",
+      "skph": "á"
+    },
+    {
+      "cz": "otec",
+      "sk": "otec",
+      "th": "พ่อ",
+      "czph": "phó",
+      "skph": "phó"
+    },
+    {
+      "cz": "matka",
+      "sk": "matka",
+      "th": "แม่",
+      "czph": "mé",
+      "skph": "mé"
+    },
+    {
+      "cz": "syn",
+      "sk": "syn",
+      "th": "ลูกชาย",
+      "czph": "lúk čáj",
+      "skph": "lúk čáj"
+    },
+    {
+      "cz": "dcera",
+      "sk": "dcéra",
+      "th": "ลูกสาว",
+      "czph": "lúk sáu",
+      "skph": "lúk sáu"
+    },
+    {
+      "cz": "bratr (starší)",
+      "sk": "brat (starší)",
+      "th": "พี่ชาย",
+      "czph": "phý čáj",
+      "skph": "phý čáj"
+    },
+    {
+      "cz": "sestra (starší)",
+      "sk": "sestra (starší)",
+      "th": "พี่สาว",
+      "czph": "phý sáu",
+      "skph": "phý sáu"
+    },
+    {
+      "cz": "bratr (mladší)",
+      "sk": "brat (mladší)",
+      "th": "น้องชาย",
+      "czph": "nóng čáj",
+      "skph": "nóng čáj"
+    },
+    {
+      "cz": "sestra (mladší)",
+      "sk": "sestra (mladší)",
+      "th": "น้องสาว",
+      "czph": "nóng sáu",
+      "skph": "nóng sáu"
+    },
+    {
+      "cz": "sestřenice, bratranec",
+      "sk": "sesternica, bratranec",
+      "th": "ลูกพี่ ลูกน้อง",
+      "czph": "lúk phý, lúk nóng",
+      "skph": "lúk phý, lúk nóng"
+    },
+    {
+      "cz": "vnouče",
+      "sk": "vnuk",
+      "th": "หลาน",
+      "czph": "lán",
+      "skph": "lán"
+    },
+    {
+      "cz": "synovec",
+      "sk": "synovec",
+      "th": "หลานชาย",
+      "czph": "lán čáj",
+      "skph": "lán čáj"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ครอบครัวของฉันมีสี่คนค่ะ",
+      "cz": "Moje rodina má čtyři členy.",
+      "sk": "Moja rodina má štyroch členov.",
+      "czph": "khrób khrúa khóng čan mí sí khon kha"
+    },
+    {
+      "th": "พ่อของเขาเป็นหมอครับ",
+      "cz": "Jeho otec je lékař.",
+      "sk": "Jeho otec je lekár.",
+      "czph": "phó khóng khau pen mó khrap"
+    },
+    {
+      "th": "คุณมีพี่น้องกี่คนคะ",
+      "cz": "Kolik máte sourozenců?",
+      "sk": "Koľko máte súrodencov?",
+      "czph": "khun mí phí nóng kí khon kha"
+    },
+    {
+      "th": "แม่กำลังทำอาหารในครัว",
+      "cz": "Matka vaří v kuchyni.",
+      "sk": "Matka varí v kuchyni.",
+      "czph": "mé kam lang tham á hán naj khrúa"
+    },
+    {
+      "th": "พี่ชายของฉันเรียนอยู่มหาวิทยาลัย",
+      "cz": "Můj starší bratr studuje na univerzitě.",
+      "sk": "Môj starší brat študuje na univerzite.",
+      "czph": "phý čáj khóng čan rýjan jú mahá vit thajálaj"
+    }
+  ]
+}

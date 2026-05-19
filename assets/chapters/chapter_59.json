@@ -1,0 +1,181 @@
+{
+  "chapter_id": 59,
+  "title_cz": "Zdravotní péče - v ordinaci",
+  "title_sk": "Zdravotní péče - v ordinaci",
+  "title_th": "Zdravotní péče - v ordinaci",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "zdravotní péče",
+      "sk": "zdravotná starostlivosť",
+      "th": "การรักษาพยาบาล",
+      "czph": "kánraksá phajábán",
+      "skph": "kán raksá phajábán"
+    },
+    {
+      "cz": "v ordinaci",
+      "sk": "v ordinácii",
+      "th": "ในห้องตรวจโรค",
+      "czph": "naj hóng truat rók",
+      "skph": "naj hóng truat rók"
+    },
+    {
+      "cz": "zdravotní sestra",
+      "sk": "zdravotní sestra",
+      "th": "นางพยาบาล",
+      "czph": "náng phajábán",
+      "skph": "náng phajábán"
+    },
+    {
+      "cz": "pacient, nemocný",
+      "sk": "pacient, chorý",
+      "th": "ผู้ป็วย / คนไข้",
+      "czph": "phú puaj / khon khaj",
+      "skph": "phú puaj / khon khaj"
+    },
+    {
+      "cz": "doktor, lékař",
+      "sk": "doktor, lekár",
+      "th": "หมอ / นายแพทย์",
+      "czph": "mó / náj phét",
+      "skph": "mó / náj phét"
+    },
+    {
+      "cz": "sešít ránu",
+      "sk": "zašitou ranu",
+      "th": "การเย็บแผล",
+      "czph": "kán jep phlé",
+      "skph": "kán jep phlé"
+    },
+    {
+      "cz": "rána, zranění",
+      "sk": "rana, zranenie",
+      "th": "บาดแผล",
+      "czph": "bát phlé",
+      "skph": "bát phlé"
+    },
+    {
+      "cz": "alkohol",
+      "sk": "alkohol",
+      "th": "แอลกอฮอล์",
+      "czph": "élkóhó",
+      "skph": "élkóhó"
+    },
+    {
+      "cz": "injekční stříkačka",
+      "sk": "injekční stříkačka",
+      "th": "เข็มฉีดยา",
+      "czph": "khem čít já",
+      "skph": "khem čít já"
+    },
+    {
+      "cz": "skalpel",
+      "sk": "skalpel",
+      "th": "มีดผ่าตัด",
+      "czph": "mít phátat",
+      "skph": "mít phátat"
+    },
+    {
+      "cz": "obvaz",
+      "sk": "obväz",
+      "th": "ผ้าพันแผล",
+      "czph": "phá phan phlé",
+      "skph": "phá phan phlé"
+    },
+    {
+      "cz": "gáza",
+      "sk": "gáza",
+      "th": "แผ่นผ้าก็อต",
+      "czph": "phén phákót",
+      "skph": "phén phákót"
+    },
+    {
+      "cz": "leukoplast, náplast",
+      "sk": "leukoplast, náplasť",
+      "th": "พลาสเตอร์ปูดแผล",
+      "czph": "phlásté pit phlé",
+      "skph": "phlásté pit phlé"
+    },
+    {
+      "cz": "vata (mul)",
+      "sk": "vata (mul)",
+      "th": "ก้อนสําลี",
+      "czph": "kón samlí",
+      "skph": "kón samlí"
+    },
+    {
+      "cz": "náplast, leukoplast",
+      "sk": "náplast, leukoplast",
+      "th": "เทป",
+      "czph": "thép",
+      "skph": "thép"
+    },
+    {
+      "cz": "zubař",
+      "sk": "zubár",
+      "th": "หมอฟัน / ทันตแพทย์",
+      "czph": "mó fan / thantaphét",
+      "skph": "mó fan / thantaphét"
+    },
+    {
+      "cz": "zubní laborant",
+      "sk": "zubný laborant",
+      "th": "ผู้ช่วยหมอฟัน",
+      "czph": "phú čúaj mó fan",
+      "skph": "phú čúaj mó fan"
+    },
+    {
+      "cz": "zubařské křeslo",
+      "sk": "zubárske kreslo",
+      "th": "เก้าอี้ทําฟัน",
+      "czph": "kau í tham fan",
+      "skph": "kau í tham fan"
+    },
+    {
+      "cz": "zubní vrtačka",
+      "sk": "zubná vrtačka",
+      "th": "เครื่องเจาะกรอฟัน",
+      "czph": "khrúang džo kró fan",
+      "skph": "khrúang džo kró fan"
+    },
+    {
+      "cz": "miska na výplach (med.)",
+      "sk": "miska na výplach (med.)",
+      "th": "อ่างบ้วนปาก",
+      "czph": "áng buan pák",
+      "skph": "áng buan pák"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "คุณหมอขอวัดความดันหน่อยครับ",
+      "cz": "Lékař chce změřit krevní tlak.",
+      "sk": "Lekár chce zmerať krvný tlak.",
+      "czph": "khun mó khó vat khvám dan nój khrap"
+    },
+    {
+      "th": "อ้าปากกว้างๆ นะคะ",
+      "cz": "Otevřete široce ústa.",
+      "sk": "Otvorte doširoka ústa.",
+      "czph": "á pák kváng kváng na kha"
+    },
+    {
+      "th": "พยาบาลจะฉีดยาให้ครับ",
+      "cz": "Sestřička vám dá injekci.",
+      "sk": "Sestrička vám dá injekciu.",
+      "czph": "phajá bán dža čít já haj khrap"
+    },
+    {
+      "th": "รอผลตรวจเลือดข้างนอกค่ะ",
+      "cz": "Počkejte venku na výsledky krevních testů.",
+      "sk": "Počkajte vonku na výsledky krvných testov.",
+      "czph": "ró phon truat lúat kháng nók kha"
+    },
+    {
+      "th": "หายใจเข้าลึกๆ ครับ",
+      "cz": "Zhluboka se nadechněte.",
+      "sk": "Zhlboka sa nadýchnite.",
+      "czph": "háj džaj khao luk luk khrap"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "chapter_id": 47,
+  "title_cz": "Divadlo, kino",
+  "title_sk": "Divadlo, kino",
+  "title_th": "Divadlo, kino",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "divadlo",
+      "sk": "divadlo",
+      "th": "โรงละคร",
+      "czph": "róng lakhón",
+      "skph": "róng lakhón"
+    },
+    {
+      "cz": "vstupenka",
+      "sk": "vstupenka",
+      "th": "ตั๋ว",
+      "czph": "tua",
+      "skph": "tua"
+    },
+    {
+      "cz": "jeviště",
+      "sk": "javisko",
+      "th": "เวที",
+      "czph": "véthý",
+      "skph": "véthý"
+    },
+    {
+      "cz": "opona",
+      "sk": "opona",
+      "th": "ม่าน",
+      "czph": "mán",
+      "skph": "mán"
+    },
+    {
+      "cz": "publikum",
+      "sk": "publikum",
+      "th": "ผู้ชม",
+      "czph": "phú čom",
+      "skph": "phúčom"
+    },
+    {
+      "cz": "světlo",
+      "sk": "svetlo",
+      "th": "แสงสว่าง",
+      "czph": "séngsaváng",
+      "skph": "séngsaváng"
+    },
+    {
+      "cz": "světlo (svítilna)",
+      "sk": "svetlo (baterka)",
+      "th": "ไฟ",
+      "czph": "faj",
+      "skph": "faj"
+    },
+    {
+      "cz": "křeslo",
+      "sk": "křeslo",
+      "th": "ที่นั่งชม",
+      "czph": "thý nang čom",
+      "skph": "thý nang čom"
+    },
+    {
+      "cz": "herec",
+      "sk": "herec",
+      "th": "นักแสดง",
+      "czph": "nak sadéng",
+      "skph": "nak sadéng"
+    },
+    {
+      "cz": "herečka (hvězda)",
+      "sk": "herečka (hviezda)",
+      "th": "ดารา",
+      "czph": "dárá",
+      "skph": "dárá"
+    },
+    {
+      "cz": "kino",
+      "sk": "kino",
+      "th": "โรงหนัง",
+      "czph": "róng nang",
+      "skph": "róng nang"
+    },
+    {
+      "cz": "kino",
+      "sk": "kino",
+      "th": "โรงภาพยนตร ์",
+      "czph": "róng pháp phajon",
+      "skph": "róng pháp phajon"
+    },
+    {
+      "cz": "pokladna",
+      "sk": "pokladna",
+      "th": "ที่ขายตั๋ว",
+      "czph": "thý kháj tua",
+      "skph": "thý kháj tua"
+    },
+    {
+      "cz": "filmové plátno",
+      "sk": "filmové plátno",
+      "th": "จอหนัง",
+      "czph": "džó nang",
+      "skph": "džó nang"
+    },
+    {
+      "cz": "režisér",
+      "sk": "režisér",
+      "th": "ผู้กํากับ",
+      "czph": "phú kampak",
+      "skph": "phú kampak"
+    },
+    {
+      "cz": "filmový projektor",
+      "sk": "filmový projektor",
+      "th": "เครืองฉายหนัง",
+      "czph": "khrúang čáj nang",
+      "skph": "khrúang čáj nang"
+    },
+    {
+      "cz": "projekční místnost",
+      "sk": "projekčná miestnosť",
+      "th": "ห้องฉายหนัง",
+      "czph": "hóng čáj nang",
+      "skph": "hóng čáj nang"
+    },
+    {
+      "cz": "film (představení)",
+      "sk": "film (predstavenie)",
+      "th": "หนัง",
+      "czph": "nang",
+      "skph": "nang"
+    },
+    {
+      "cz": "film (představení)",
+      "sk": "film (predstavenie)",
+      "th": "ภาพยนตร์",
+      "czph": "pháp phajon",
+      "skph": "pháp phajon"
+    },
+    {
+      "cz": "uvaděč",
+      "sk": "uvádzač",
+      "th": "พนักงานเดินตั๋ว",
+      "czph": "phanak ngán dén tua",
+      "skph": "phanak ngán dén tua"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "เราจะไปดูหนังเรื่องอะไรดีครับ",
+      "cz": "Na jaký film se půjdeme podívat?",
+      "sk": "Na aký film sa pôjdeme pozrieť?",
+      "czph": "rao dža paj dú nang rúang a raj dý khrap"
+    },
+    {
+      "th": "ตั๋วหนังราคาเท่าไหร่คะ",
+      "cz": "Kolik stojí lístek do kina?",
+      "sk": "Koľko stojí lístok do kina?",
+      "czph": "tua nang rá khá thao raj kha"
+    },
+    {
+      "th": "โรงละครอยู่ที่ไหนครับ",
+      "cz": "Kde se nachází divadlo?",
+      "sk": "Kde sa nachádza divadlo?",
+      "czph": "róng lakhón jú thí naj khrap"
+    },
+    {
+      "th": "การแสดงสนุกมากเลยค่ะ",
+      "cz": "Představení bylo velmi zábavné.",
+      "sk": "Predstavenie bolo veľmi zábavné.",
+      "czph": "kán sédng sanuk mák loéj kha"
+    },
+    {
+      "th": "ฉันชอบกินป๊อปคอร์นเวลาดูหนัง",
+      "cz": "Ráda jím popcorn při sledování filmu.",
+      "sk": "Rada jem pukance pri sledovaní filmu.",
+      "czph": "čan čóp kin póp khóna velá dú nang"
+    }
+  ]
+}

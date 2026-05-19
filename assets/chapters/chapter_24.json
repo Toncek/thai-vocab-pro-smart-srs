@@ -1,0 +1,181 @@
+{
+  "chapter_id": 24,
+  "title_cz": "Kalendář",
+  "title_sk": "Kalendář",
+  "title_th": "Kalendář",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "kalendář",
+      "sk": "kalendár",
+      "th": "ปฏิทิน",
+      "czph": "patythyn",
+      "skph": "patythyn"
+    },
+    {
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "th": "เดือน",
+      "czph": "dúan",
+      "skph": "dúan"
+    },
+    {
+      "cz": "leden",
+      "sk": "leden",
+      "th": "เดือนมกราคม",
+      "czph": "dúan makarákhom",
+      "skph": "dúan makarákhom"
+    },
+    {
+      "cz": "únor",
+      "sk": "február",
+      "th": "เดือนกุมภาพันธ์",
+      "czph": "dúan kumpcháphan",
+      "skph": "dúan kumpcháphan"
+    },
+    {
+      "cz": "březen",
+      "sk": "marec",
+      "th": "เดือนมีนาคม",
+      "czph": "dúan mínákhom",
+      "skph": "dúan mínákhom"
+    },
+    {
+      "cz": "duben",
+      "sk": "apríl",
+      "th": "เดือนเมษายน",
+      "czph": "dúan mésájon",
+      "skph": "dúan mésájon"
+    },
+    {
+      "cz": "květen",
+      "sk": "máj",
+      "th": "เดือนพฦษภาคม",
+      "czph": "dúan pht phá khom",
+      "skph": "dúan prútsaphákhom"
+    },
+    {
+      "cz": "červen",
+      "sk": "jún",
+      "th": "เดือนมิถุนายน",
+      "czph": "dúan mithunájon",
+      "skph": "dúan mithunájon"
+    },
+    {
+      "cz": "červenec",
+      "sk": "červenec",
+      "th": "เดือนกรกฎาคม",
+      "czph": "dúan karakadákhom",
+      "skph": "dúan karakadákhom"
+    },
+    {
+      "cz": "srpen",
+      "sk": "august",
+      "th": "เดือนสิงหาคม",
+      "czph": "dúan singhákhom",
+      "skph": "dúan singhákhom"
+    },
+    {
+      "cz": "září",
+      "sk": "september",
+      "th": "เดือนกันยายน",
+      "czph": "dúan kanjájon",
+      "skph": "dúan kanjájon"
+    },
+    {
+      "cz": "říjen",
+      "sk": "október",
+      "th": "เดือนตุลาคม",
+      "czph": "dúan tulákhom",
+      "skph": "dúan tulákhom"
+    },
+    {
+      "cz": "listopad",
+      "sk": "november",
+      "th": "เดือนพฦศจิกายน",
+      "czph": "dúan phrutsadžikájon",
+      "skph": "dúan phrutsadžikájon"
+    },
+    {
+      "cz": "prosinec",
+      "sk": "december",
+      "th": "เดือนธันวาคม",
+      "czph": "dúan thanvákhom",
+      "skph": "dúan thanvákhom"
+    },
+    {
+      "cz": "den",
+      "sk": "deň",
+      "th": "วัน",
+      "czph": "van",
+      "skph": "van"
+    },
+    {
+      "cz": "neděle",
+      "sk": "nedeľa",
+      "th": "วันอาทิตย์",
+      "czph": "van áthyt",
+      "skph": "van áthyt"
+    },
+    {
+      "cz": "pondělí",
+      "sk": "pondelok",
+      "th": "วันจันทร์",
+      "czph": "van džan",
+      "skph": "van džan"
+    },
+    {
+      "cz": "úterý",
+      "sk": "utorok",
+      "th": "วันอังคาร",
+      "czph": "van anghán",
+      "skph": "van anghán"
+    },
+    {
+      "cz": "středa",
+      "sk": "streda",
+      "th": "วันพุธ",
+      "czph": "van phut",
+      "skph": "van phut"
+    },
+    {
+      "cz": "čtvrtek",
+      "sk": "čtvrtek",
+      "th": "วันพฦหัสบดี",
+      "czph": "van pharuhat sabodý",
+      "skph": "van pharuhat sabodý"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "วันนี้เป็นวันจันทร์ครับ",
+      "cz": "Dnes je pondělí.",
+      "sk": "Dnes je pondelok.",
+      "czph": "van ný pen van džan khrap"
+    },
+    {
+      "th": "ฉันเกิดเดือนมกราคมค่ะ",
+      "cz": "Narodila jsem se v lednu.",
+      "sk": "Narodila som sa v januári.",
+      "czph": "čan köt dúan makarákhom kha"
+    },
+    {
+      "th": "พรุ่งนี้เป็นวันหยุดครับ",
+      "cz": "Zítra je svátek.",
+      "sk": "Zajtra je sviatok.",
+      "czph": "phrung ný pen van jut khrap"
+    },
+    {
+      "th": "ปีหน้าเราจะไปเที่ยว",
+      "cz": "Příští rok pojedeme na výlet.",
+      "sk": "Budúci rok pôjdeme na výlet.",
+      "czph": "pí ná rao dža paj thiau"
+    },
+    {
+      "th": "สัปดาห์นี้ฉันยุ่งมากค่ะ",
+      "cz": "Tento týden jsem velmi zaneprázdněná.",
+      "sk": "Tento týždeň som veľmi zaneprázdnená.",
+      "czph": "sapadá ný čan jung mák kha"
+    }
+  ]
+}

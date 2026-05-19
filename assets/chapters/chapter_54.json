@@ -1,0 +1,181 @@
+{
+  "chapter_id": 54,
+  "title_cz": "Lidské tělo - ruka, noha, orgány",
+  "title_sk": "Lidské tělo - ruka, noha, orgány",
+  "title_th": "Lidské tělo - ruka, noha, orgány",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "lidské tělo",
+      "sk": "ľudské telo",
+      "th": "ร่างกายมนุษย์",
+      "czph": "ráng káj manut",
+      "skph": "ráng káj manut"
+    },
+    {
+      "cz": "ruka, chodidlo",
+      "sk": "ruka, chodidlo",
+      "th": "มือ, เ ทา",
+      "czph": "mú, tháu",
+      "skph": "mú, tháu"
+    },
+    {
+      "cz": "zápěstí",
+      "sk": "zápěstí",
+      "th": "ข้อมือ",
+      "czph": "khó mú",
+      "skph": "khó mú"
+    },
+    {
+      "cz": "kotník na ruce",
+      "sk": "kĺb na ruke",
+      "th": "ข้อนิ้วมือ",
+      "czph": "khó njú mú",
+      "skph": "khó njú mú"
+    },
+    {
+      "cz": "palec",
+      "sk": "palec",
+      "th": "นิ้วโปง",
+      "czph": "njú póng",
+      "skph": "njú póng"
+    },
+    {
+      "cz": "ukazovák",
+      "sk": "ukazovák",
+      "th": "นิ้วชี้",
+      "czph": "njú čí",
+      "skph": "njú čí"
+    },
+    {
+      "cz": "prostředník",
+      "sk": "prostredník",
+      "th": "นิ้วกลาง",
+      "czph": "njú kláng",
+      "skph": "njú kláng"
+    },
+    {
+      "cz": "prsteník",
+      "sk": "prsteno",
+      "th": "นิ้วนาง",
+      "czph": "njú náng",
+      "skph": "njú náng"
+    },
+    {
+      "cz": "malík, malíček",
+      "sk": "malík, malíček",
+      "th": "นิ้วก้อย",
+      "czph": "njú kój",
+      "skph": "njú kój"
+    },
+    {
+      "cz": "nehet",
+      "sk": "nehet",
+      "th": "เล็บ",
+      "czph": "lep",
+      "skph": "lep"
+    },
+    {
+      "cz": "nehet na noze",
+      "sk": "nehet na nohe",
+      "th": "เล็บเท้า",
+      "czph": "lep tháu",
+      "skph": "lep tháu"
+    },
+    {
+      "cz": "palec na noze",
+      "sk": "palec na nohe",
+      "th": "นิ้วหัวแม่เท้า",
+      "czph": "njú hua mé tháu",
+      "skph": "njú hua mé tháu"
+    },
+    {
+      "cz": "prst na noze",
+      "sk": "prst na nohe",
+      "th": "นิ้วเท้า",
+      "czph": "njú tháu",
+      "skph": "njú tháu"
+    },
+    {
+      "cz": "kotník na noze",
+      "sk": "kĺb na nohe",
+      "th": "ข้อเท้า",
+      "czph": "khó tháu",
+      "skph": "khó tháu"
+    },
+    {
+      "cz": "pata",
+      "sk": "pata",
+      "th": "ส้นเท้า",
+      "czph": "son tháu",
+      "skph": "son tháu"
+    },
+    {
+      "cz": "klenba nohy",
+      "sk": "klenba nohy",
+      "th": "หลังเท้า",
+      "czph": "lang tháu",
+      "skph": "lang tháu"
+    },
+    {
+      "cz": "chodidlo",
+      "sk": "chodidlo",
+      "th": "ฝ็าเท้า",
+      "czph": "fá tháu",
+      "skph": "fá tháu"
+    },
+    {
+      "cz": "vnitřní orgány",
+      "sk": "vnútorné orgány",
+      "th": "อวัยวะภายใน",
+      "czph": "avaj java pháj naj",
+      "skph": "avaj java pháj naj"
+    },
+    {
+      "cz": "srdce",
+      "sk": "srdce",
+      "th": "หัวใจ",
+      "czph": "húa džaj",
+      "skph": "húa džaj"
+    },
+    {
+      "cz": "plíce",
+      "sk": "plíce",
+      "th": "ปอด",
+      "czph": "pót",
+      "skph": "pót"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันเจ็บแขนข้างขวาค่ะ",
+      "cz": "Bolí mě pravá ruka.",
+      "sk": "Bolí ma pravá ruka.",
+      "czph": "čan džep khén kháng khvá kha"
+    },
+    {
+      "th": "เขาเตะฟุตบอลจนเจ็บขาครับ",
+      "cz": "Kopal do míče, až ho bolela noha.",
+      "sk": "Kopal do lopty, až ho bolela noha.",
+      "czph": "khau te futbón džon džep khá khrap"
+    },
+    {
+      "th": "หัวใจเต้นแรงมาก",
+      "cz": "Srdce mi bije velmi silně.",
+      "sk": "Srdce mi bije veľmi silno.",
+      "czph": "húa džaj tén réng mák"
+    },
+    {
+      "th": "กรุณาล้างมือให้สะอาดค่ะ",
+      "cz": "Prosím, umyjte si ruce.",
+      "sk": "Prosím, umyte si ruky.",
+      "czph": "kun ná láng mü haj sa át kha"
+    },
+    {
+      "th": "นิ้วมือของฉันเป็นแผลครับ",
+      "cz": "Mám zranění na prstu.",
+      "sk": "Mám zranenie na prste.",
+      "czph": "nyu mü khóng čan pen phén khrap"
+    }
+  ]
+}

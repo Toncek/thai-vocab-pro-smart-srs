@@ -1,0 +1,181 @@
+{
+  "chapter_id": 36,
+  "title_cz": "Koníčky, záliby",
+  "title_sk": "Koníčky, záliby",
+  "title_th": "Koníčky, záliby",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "hobby, koníčky",
+      "sk": "hobby, koníčky",
+      "th": "งานอดิเรก",
+      "czph": "ngán adýrek",
+      "skph": "ngán adýrek"
+    },
+    {
+      "cz": "sbírat známky (pošt.)",
+      "sk": "zbierať známky (pošt.)",
+      "th": "สะสมแสตมป",
+      "czph": "sasom satém",
+      "skph": "sasom satém"
+    },
+    {
+      "cz": "číst knihu",
+      "sk": "číst knihu",
+      "th": "อ่านหนังสือ",
+      "czph": "án nangsú",
+      "skph": "án nangsú"
+    },
+    {
+      "cz": "poslouchat hudbu",
+      "sk": "počúvať hudbu",
+      "th": "ฟังดนตรี",
+      "czph": "fang dontrý",
+      "skph": "fang dontrý"
+    },
+    {
+      "cz": "sledovat film (dívat se)",
+      "sk": "sledovať film (pozerať sa)",
+      "th": "ดูภาพยนตร์",
+      "czph": "dú pháphajon",
+      "skph": "dú pháphajon"
+    },
+    {
+      "cz": "vařit",
+      "sk": "variť",
+      "th": "ทําอาหาร",
+      "czph": "tham áhán",
+      "skph": "tham áhán"
+    },
+    {
+      "cz": "psát (kaligraficky)",
+      "sk": "písať (kaligraficky)",
+      "th": "เขียนพู่กันจีน",
+      "czph": "khýjan phúkan džín",
+      "skph": "khýjan phúkan džín"
+    },
+    {
+      "cz": "aranžovat květiny",
+      "sk": "aranžovať kvety",
+      "th": "จัดดอกไม้",
+      "czph": "džat dókmáj",
+      "skph": "džat dókmáj"
+    },
+    {
+      "cz": "vodní sporty (dělat)",
+      "sk": "vodní sporty (dělat)",
+      "th": "กีฬาทางนํ้า",
+      "czph": "kýlá tháng nám",
+      "skph": "kýlá tháng nám"
+    },
+    {
+      "cz": "hrát go",
+      "sk": "hrať go",
+      "th": "หมากล้อม",
+      "czph": "mák lóm",
+      "skph": "mák lóm"
+    },
+    {
+      "cz": "hrát šachy",
+      "sk": "hrať šachy",
+      "th": "หมากรุก",
+      "czph": "mák ruk",
+      "skph": "mák ruk"
+    },
+    {
+      "cz": "hrát dámu",
+      "sk": "hrať dámy",
+      "th": "หมากฮอส",
+      "czph": "mák hót",
+      "skph": "mák hót"
+    },
+    {
+      "cz": "potápět se",
+      "sk": "potápať sa",
+      "th": "ดํานํ้า",
+      "czph": "dam nám",
+      "skph": "dam nám"
+    },
+    {
+      "cz": "surfovat",
+      "sk": "surfovať",
+      "th": "กระดานโต้คลื่น",
+      "czph": "kradán tó khlún",
+      "skph": "kradán tó khlún"
+    },
+    {
+      "cz": "sbírat mince",
+      "sk": "sbírat mince",
+      "th": "สะสมเหรียญ",
+      "czph": "sasom rýjan",
+      "skph": "sasom rýjan"
+    },
+    {
+      "cz": "sledovat TV (dívat se)",
+      "sk": "sledovať TV (pozerať sa)",
+      "th": "ดูโทรทัศน์",
+      "czph": "dú thórathat",
+      "skph": "dú thórathat"
+    },
+    {
+      "cz": "rybařit",
+      "sk": "rybárčiť",
+      "th": "ตกปลา",
+      "czph": "tok plá",
+      "skph": "tok plá"
+    },
+    {
+      "cz": "zahradničit",
+      "sk": "záhradkárčiť",
+      "th": "ปลูกต้นไม้",
+      "czph": "plúk tonmáj",
+      "skph": "plúk tonmáj"
+    },
+    {
+      "cz": "chovat zvířata",
+      "sk": "chovať zvieratá",
+      "th": "เลี้ยงสัตว์",
+      "czph": "líjang sat",
+      "skph": "líjang sat"
+    },
+    {
+      "cz": "cestovat",
+      "sk": "cestovať",
+      "th": "ท่องเที่ยว",
+      "czph": "thóng thýjau",
+      "skph": "thóng thýjau"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "งานอดิเรกของฉันคือการวาดภาพค่ะ",
+      "cz": "Mým koníčkem je malování.",
+      "sk": "Mojím koníčkom je maľovanie.",
+      "czph": "ngán adýrek khóng čan khü kán vát pháp kha"
+    },
+    {
+      "th": "เขาชอบอ่านหนังสือเวลาว่างครับ",
+      "cz": "Ve volném čase rád čte knihy.",
+      "sk": "Vo voľnom čase rád číta knihy.",
+      "czph": "khau čóp án nangsú velá váng khrap"
+    },
+    {
+      "th": "ฉันชอบถ่ายรูปวิวสวยๆ",
+      "cz": "Ráda fotím krásné scenérie.",
+      "sk": "Rada fotím krásne scenérie.",
+      "czph": "čan čóp tháj rúp viu suaj suaj"
+    },
+    {
+      "th": "เราไปตกปลากันวันหยุดครับ",
+      "cz": "Ve svátek jezdíme na ryby.",
+      "sk": "Cez sviatok chodíme na ryby.",
+      "czph": "rao paj tok plá kan van jut khrap"
+    },
+    {
+      "th": "คุณชอบทำสวนไหมคะ",
+      "cz": "Baví tě zahradničení?",
+      "sk": "Baví ťa záhradníčenie?",
+      "czph": "khun čóp tham suan maj kha"
+    }
+  ]
+}

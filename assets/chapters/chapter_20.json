@@ -1,191 +1,181 @@
 {
   "chapter_id": 20,
-  "title_cz": "Praxe 4: Ve městě",
-  "title_sk": "Prax 4: V meste",
-  "title_th": "ฝึกหัด 4: ในเมือง",
+  "title_cz": "Čas",
+  "title_sk": "Čas",
+  "title_th": "Čas",
   "level": "mírně pokročilý",
   "words": [
     {
-      "th": "เมือง",
-      "cz": "město",
-      "sk": "mesto",
-      "czph": "múang"
+      "cz": "čas",
+      "sk": "čas",
+      "th": "เวลา",
+      "czph": "velá",
+      "skph": "velá"
     },
     {
-      "th": "โรงเรียน",
-      "cz": "škola",
-      "sk": "škola",
-      "czph": "róng rýjan"
+      "cz": "hodiny (nky) (…hodin)",
+      "sk": "hodiny (nky) (…hodín)",
+      "th": "นาฬิกา",
+      "czph": "náliká",
+      "skph": "náliká"
     },
     {
-      "th": "โรงแรม",
-      "cz": "hotel",
-      "sk": "hotel",
-      "czph": "róng rém"
+      "cz": "hodina",
+      "sk": "hodina",
+      "th": "ชั่วโนง",
+      "czph": "čúa móng",
+      "skph": "čúa móng"
     },
     {
-      "th": "สถานีรถไฟ",
-      "cz": "vlakové nádraží",
-      "sk": "vlaková stanica",
-      "czph": "satháný rot faj"
+      "cz": "minuta",
+      "sk": "minúta",
+      "th": "นาที",
+      "czph": "náthý",
+      "skph": "náthý"
     },
     {
-      "th": "ตั๋ว",
-      "cz": "jízdenka",
-      "sk": "lístok",
-      "czph": "tua"
+      "cz": "vteřina",
+      "sk": "sekunda",
+      "th": "วินาที",
+      "czph": "vináthý",
+      "skph": "vináthý"
     },
     {
-      "th": "แผนที่",
-      "cz": "mapa",
-      "sk": "mapa",
-      "czph": "phén thý"
+      "cz": "jedna hodina",
+      "sk": "jedna hodina",
+      "th": "ตีหนฃ่ง",
+      "czph": "tý nung",
+      "skph": "tý nung"
     },
     {
-      "th": "ใน",
-      "cz": "v, uvnitř",
-      "sk": "v, vnútri",
-      "czph": "naj"
+      "cz": "dvě hodiny",
+      "sk": "dve hodiny",
+      "th": "ตีสอง",
+      "czph": "tý sóng",
+      "skph": "tý sóng"
     },
     {
-      "th": "นอก",
-      "cz": "ven, venku",
-      "sk": "von, vonku",
-      "czph": "nók"
+      "cz": "tři hodiny",
+      "sk": "tři hodiny",
+      "th": "ตีสาม",
+      "czph": "tý sám",
+      "skph": "tý sám"
     },
     {
-      "th": "ไซส์",
-      "cz": "velikost",
-      "sk": "veľkosť",
-      "czph": "saj"
+      "cz": "čtyři hodiny",
+      "sk": "štyri hodiny",
+      "th": "ตีสี",
+      "czph": "tý sí",
+      "skph": "tý sí"
     },
     {
-      "th": "ลอง",
-      "cz": "zkusit",
-      "sk": "skúsiť",
-      "czph": "lóng"
+      "cz": "pět hodin",
+      "sk": "päť hodín",
+      "th": "ตีห้า",
+      "czph": "tý há",
+      "skph": "tý há"
     },
     {
-      "th": "เสมอ",
-      "cz": "vždy",
-      "sk": "vždy",
-      "czph": "samoé"
+      "cz": "šest hodin",
+      "sk": "šesť hodín",
+      "th": "หกโมงเช้า",
+      "czph": "hok móng čau",
+      "skph": "hok móng čau"
     },
     {
-      "th": "ไม่เคย",
-      "cz": "nikdy",
-      "sk": "nikdy",
-      "czph": "maj khoéj"
+      "cz": "sedm hodin",
+      "sk": "sedem hodín",
+      "th": "เจ็ดโมงเช้า",
+      "czph": "džet móng čau",
+      "skph": "džet móng čau"
     },
     {
-      "th": "ด้วยกัน",
-      "cz": "spolu",
-      "sk": "spolu",
-      "czph": "dúaj kan"
+      "cz": "osm hodin",
+      "sk": "osem hodín",
+      "th": "แปดโมงเช้า",
+      "czph": "paét móng čau",
+      "skph": "paét móng čau"
     },
     {
-      "th": "จ่าย",
-      "cz": "platit",
-      "sk": "platiť",
-      "czph": "džáj"
+      "cz": "devět hodin",
+      "sk": "devět hodin",
+      "th": "เก้าโมงเช้า",
+      "czph": "kau móng čau",
+      "skph": "kau móng čau"
     },
     {
-      "th": "เงินสด",
-      "cz": "hotovost",
-      "sk": "hotovosť",
-      "czph": "ngén sot"
+      "cz": "deset hodin",
+      "sk": "desať hodín",
+      "th": "สิบโมงเช้า",
+      "czph": "sip móng čau",
+      "skph": "sip móng čau"
     },
     {
-      "th": "บัตรเครดิต",
-      "cz": "kreditní karta",
-      "sk": "kreditná karta",
-      "czph": "bat khrédyt"
+      "cz": "jedenáct hodin",
+      "sk": "jedenásť hodín",
+      "th": "สิบเอ็ดโมงเช้า",
+      "czph": "sip et móng čau",
+      "skph": "sip et móng čau"
     },
     {
-      "th": "ออก",
-      "cz": "odjet",
-      "sk": "odísť",
-      "czph": "aok"
+      "cz": "dvanáct hod., poledne",
+      "sk": "dvanásť hod., polednie",
+      "th": "เทียง",
+      "czph": "thýjang",
+      "skph": "thýjang"
     },
     {
-      "th": "ถึง",
-      "cz": "dorazit",
-      "sk": "doraziť",
-      "czph": "thúng"
+      "cz": "třináct hodin",
+      "sk": "trinásť hodín",
+      "th": "บ่ายโมง",
+      "czph": "báj móng",
+      "skph": "báj móng"
     },
     {
-      "th": "ช้า",
-      "cz": "pozdě",
-      "sk": "neskoro",
-      "czph": "čá"
+      "cz": "čtrnáct hodin",
+      "sk": "štrnásť hodín",
+      "th": "บ่ายสองโมง",
+      "czph": "báj sóng móng",
+      "skph": "báj sóng móng"
     },
     {
-      "th": "เร็ว",
-      "cz": "rychle",
-      "sk": "rýchlo",
-      "czph": "reu"
+      "cz": "patnáct hodin",
+      "sk": "patnáct hodin",
+      "th": "บ่ายสามโนง",
+      "czph": "báj sám móng",
+      "skph": "báj sám móng"
     }
   ],
   "sentences": [
     {
-      "th": "เมืองนี้ใหญ่มาก",
-      "cz": "Toto město je velmi velké.",
-      "sk": "Toto mesto je veľmi veľké.",
-      "czph": "múang ný jaj mák"
+      "th": "คำนี้แปลว่าอะไรครับ",
+      "cz": "Co znamená toto slovo?",
+      "sk": "Čo znamená toto slovo?",
+      "czph": "kham ný pén vá a raj khrap"
     },
     {
-      "th": "โรงแรมอยู่ใกล้สถานีรถไฟ",
-      "cz": "Hotel je blízko vlakového nádraží.",
-      "sk": "Hotel je blízko vlakovej stanice.",
-      "czph": "róng rém jú klaj (vyslov klesající tón) satháný rot faj"
+      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
+      "cz": "Učím se thajsky.",
+      "sk": "Učím sa po thajsky.",
+      "czph": "čan kam lang rýjan phá sá thaj kha"
     },
     {
-      "th": "ขอซื้อตั๋วครับ",
-      "cz": "Rád bych koupil jízdenku.",
-      "sk": "Rád by som kúpil lístok.",
-      "czph": "khó sú tua khrap"
+      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
+      "cz": "Thajská výslovnost je trochu těžká.",
+      "sk": "Thajská výslovnosť je trochu ťažká.",
+      "czph": "phá sá thaj aok siang ják nyt nój"
     },
     {
-      "th": "จ่ายด้วยบัตรเครดิต",
-      "cz": "Platit kreditní kartou.",
-      "sk": "Platiť kreditnou kartou.",
-      "czph": "džáj dúaj bat khrédyt"
+      "th": "ฉันเข้าใจแล้วครับ",
+      "cz": "Už rozumím.",
+      "sk": "Už rozumiem.",
+      "czph": "čan khao džaj léu khrap"
     },
     {
-      "th": "ขอลองไซส์ใหญ่",
-      "cz": "Mohu zkusit větší velikost?",
-      "sk": "Môžem skúsiť väčšiu veľkosť?",
-      "czph": "khó lóng saj jaj"
-    },
-    {
-      "th": "ฉันไม่เคยไปเมืองนี้",
-      "cz": "Nikdy jsem v tomto městě nebyla.",
-      "sk": "Nikdy som v tomto meste nebola.",
-      "czph": "čan maj khoéj paj múang ný"
-    },
-    {
-      "th": "เราเดินทางด้วยกัน",
-      "cz": "Cestujeme spolu.",
-      "sk": "Cestujeme spolu.",
-      "czph": "rao dön tháng dúaj kan"
-    },
-    {
-      "th": "รถไฟออกเร็ว",
-      "cz": "Vlak odjíždí rychle.",
-      "sk": "Vlak odchádza rýchlo.",
-      "czph": "rot faj aok reu"
-    },
-    {
-      "th": "แผนที่อยู่ในกระเป๋า",
-      "cz": "Mapa je v tašce.",
-      "sk": "Mapa je v taške.",
-      "czph": "phén thý jú naj kona pao"
-    },
-    {
-      "th": "รถไฟถึงช้า",
-      "cz": "Vlak přijel pozdě.",
-      "sk": "Vlak prišiel neskoro.",
-      "czph": "rot faj thúng čá"
+      "th": "ขอบคุณที่สอนฉันค่ะ",
+      "cz": "Děkuji, že mě učíte.",
+      "sk": "Ďakujem, že ma učíte.",
+      "czph": "khóp khun thí són čan kha"
     }
   ]
 }

@@ -1,0 +1,181 @@
+{
+  "chapter_id": 45,
+  "title_cz": "Restaurace II",
+  "title_sk": "Restaurace II",
+  "title_th": "Restaurace II",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "noční klub",
+      "sk": "nočný klub",
+      "th": "ไนท์คลับ",
+      "czph": "naj khlab",
+      "skph": "naj khlab"
+    },
+    {
+      "cz": "víčko, uzávěr",
+      "sk": "víčko, uzávěr",
+      "th": "ฝา",
+      "czph": "fá",
+      "skph": "fá"
+    },
+    {
+      "cz": "pivo (točené)",
+      "sk": "pivo (čapované)",
+      "th": "เบียร์สด",
+      "czph": "bija sot",
+      "skph": "bija sot"
+    },
+    {
+      "cz": "barman",
+      "sk": "barman",
+      "th": "บาร์เทนเดอร์",
+      "czph": "báthendé",
+      "skph": "báthendé"
+    },
+    {
+      "cz": "barový pult",
+      "sk": "barový pult",
+      "th": "เคาน์เตอร์",
+      "czph": "kháu té",
+      "skph": "kháu té"
+    },
+    {
+      "cz": "stolička (barová)",
+      "sk": "stolička (barová)",
+      "th": "เก้าอี้หน้าเคาน์เตอร์",
+      "czph": "kau í ná kháu té",
+      "skph": "kau í ná kháu té"
+    },
+    {
+      "cz": "soft drink",
+      "sk": "nealkoholický nápoj",
+      "th": "นํ้าอัดลม",
+      "czph": "nám atlom",
+      "skph": "nám atlom"
+    },
+    {
+      "cz": "džus (ovocný)",
+      "sk": "džus (ovocný)",
+      "th": "นํ้าผลไม้",
+      "czph": "nám phonlamáj",
+      "skph": "nám phonlamáj"
+    },
+    {
+      "cz": "soda",
+      "sk": "sóda",
+      "th": "นํ้าโซดา",
+      "czph": "nam sódá",
+      "skph": "nam sódá"
+    },
+    {
+      "cz": "lihovina, likér",
+      "sk": "liehovina, likér",
+      "th": "เหล้าฝรั่ง",
+      "czph": "lao farang",
+      "skph": "lao farang"
+    },
+    {
+      "cz": "brčko (na pití)",
+      "sk": "slamka (na pitie)",
+      "th": "หลอด",
+      "czph": "lót",
+      "skph": "lót"
+    },
+    {
+      "cz": "led",
+      "sk": "ľad",
+      "th": "นํ้าแข็ง",
+      "czph": "nám kheng",
+      "skph": "nám kheng"
+    },
+    {
+      "cz": "biftek",
+      "sk": "biftek",
+      "th": "สเต็คเนึ้อ",
+      "czph": "saték núa",
+      "skph": "saték núa"
+    },
+    {
+      "cz": "hamburger",
+      "sk": "hamburger",
+      "th": "แฮมเบอร์เกอร์",
+      "czph": "hémbéké",
+      "skph": "hémbéké"
+    },
+    {
+      "cz": "špagety",
+      "sk": "špagety",
+      "th": "สปาเกตตี้",
+      "czph": "sapáket tý",
+      "skph": "sapáket tý"
+    },
+    {
+      "cz": "biftek dušený",
+      "sk": "biftek dusený",
+      "th": "สตูเนึ้อ",
+      "czph": "satú núa",
+      "skph": "satú núa"
+    },
+    {
+      "cz": "omeleta",
+      "sk": "omeleta",
+      "th": "ไข่เจียว",
+      "czph": "khaj džijao",
+      "skph": "khaj džijao"
+    },
+    {
+      "cz": "salát",
+      "sk": "šalát",
+      "th": "สลัด",
+      "czph": "salat",
+      "skph": "salat"
+    },
+    {
+      "cz": "rýže s duš.mas. na kari (Jap)",
+      "sk": "ryža s duš. mäsom na kari (Jap)",
+      "th": "ข้าวแกงกะหรี่",
+      "czph": "kháo kéng karý",
+      "skph": "kháo kéng karý"
+    },
+    {
+      "cz": "smažené ústřice",
+      "sk": "smažené ústřice",
+      "th": "หอยนางรนชุบแปงทอด",
+      "czph": "hój náng rom čup péng thót",
+      "skph": "hój náng rom čup péng thót"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "จองโต๊ะสำหรับสองที่ครับ",
+      "cz": "Mám rezervaci pro dva.",
+      "sk": "Mám rezerváciu pre dvoch.",
+      "czph": "džóng to sam rap sóng thí khrap"
+    },
+    {
+      "th": "มีโต๊ะว่างไหมคะ",
+      "cz": "Máte volný stůl?",
+      "sk": "Máte voľný stôl?",
+      "czph": "mí to váng maj kha"
+    },
+    {
+      "th": "ห้องน้ำอยู่ทางไหนครับ",
+      "cz": "Kde je toaleta?",
+      "sk": "Kde je toaleta?",
+      "czph": "hóng nam jú tháng naj khrap"
+    },
+    {
+      "th": "ขอส้อมและมีดเพิ่มได้ไหมคะ",
+      "cz": "Mohu dostat další nůž a vidličku?",
+      "sk": "Môžem dostať ďalší nôž a vidličku?",
+      "czph": "khó sóm le mít phöm daj maj kha"
+    },
+    {
+      "th": "อาหารอร่อยมาก ขอบคุณครับ",
+      "cz": "Jídlo bylo výborné, děkuji.",
+      "sk": "Jedlo bolo výborné, ďakujem.",
+      "czph": "á hán arój mák khóp khun khrap"
+    }
+  ]
+}

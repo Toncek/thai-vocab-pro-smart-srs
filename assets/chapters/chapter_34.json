@@ -1,0 +1,181 @@
+{
+  "chapter_id": 34,
+  "title_cz": "Úklid",
+  "title_sk": "Úklid",
+  "title_th": "Úklid",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "úklid, praní",
+      "sk": "upratovanie, pranie",
+      "th": "ชําระล้าง",
+      "czph": "čam ra láng",
+      "skph": "čam ra láng"
+    },
+    {
+      "cz": "žehlící prkno",
+      "sk": "žehliaca doska",
+      "th": "ที่รองรีด",
+      "czph": "thý róng rýt",
+      "skph": "thý róng rýt"
+    },
+    {
+      "cz": "pračka",
+      "sk": "pračka",
+      "th": "เครื่องซักผ้า",
+      "czph": "khrúang sak phá",
+      "skph": "khrúang sak phá"
+    },
+    {
+      "cz": "ždímačka",
+      "sk": "šťavač",
+      "th": "เครื่องอบผ้า",
+      "czph": "khrúang op phá",
+      "skph": "khrúang op phá"
+    },
+    {
+      "cz": "vědro, kbelík",
+      "sk": "vedro, kýbeľ",
+      "th": "ถังนํ้า",
+      "czph": "tháng nám",
+      "skph": "thang nám"
+    },
+    {
+      "cz": "koště, smeták",
+      "sk": "metla, zametač",
+      "th": "ไม้กวาด",
+      "czph": "máj kvát",
+      "skph": "máj kvát"
+    },
+    {
+      "cz": "mop (hadrový smeták)",
+      "sk": "mop (handrový zametač)",
+      "th": "ไม้ฦ๊พึ้น",
+      "czph": "máj thú phún",
+      "skph": "máj thú phún"
+    },
+    {
+      "cz": "smeták z peří",
+      "sk": "zametač z pier",
+      "th": "ไม้ขนไก่",
+      "czph": "máj khon kaj",
+      "skph": "máj khon kaj"
+    },
+    {
+      "cz": "žehlička",
+      "sk": "žehlička",
+      "th": "เตารีด",
+      "czph": "tau rýt",
+      "skph": "tau rýt"
+    },
+    {
+      "cz": "kartáč",
+      "sk": "kefa",
+      "th": "แปรง",
+      "czph": "préng",
+      "skph": "préng"
+    },
+    {
+      "cz": "hadr (na mytí)",
+      "sk": "handra (na umývanie)",
+      "th": "ผ้าขี้ริ้ว",
+      "czph": "phá khý ryu",
+      "skph": "phá khý ryu"
+    },
+    {
+      "cz": "kolík na prádlo",
+      "sk": "špendlík na prádlo",
+      "th": "ไม้หนีบผ้า",
+      "czph": "máj nýp phá",
+      "skph": "máj nýp phá"
+    },
+    {
+      "cz": "vysavač",
+      "sk": "vysávač",
+      "th": "เครื่องดูดฝุ็น",
+      "czph": "khrúang dút fun",
+      "skph": "khrúang dút fun"
+    },
+    {
+      "cz": "lopatka na smetí",
+      "sk": "lopatka na smetí",
+      "th": "ที่ตักผง",
+      "czph": "thý tak phong",
+      "skph": "thý tak phong"
+    },
+    {
+      "cz": "hadice",
+      "sk": "hadice",
+      "th": "สายยาง",
+      "czph": "sáj jáng",
+      "skph": "sáj jáng"
+    },
+    {
+      "cz": "bělicí prostředek",
+      "sk": "bieliaci prostriedok",
+      "th": "นํ้ายาฟอกขาว",
+      "czph": "nám já fók kháu",
+      "skph": "nám já fók kháu"
+    },
+    {
+      "cz": "rozprašovač",
+      "sk": "rozprašovač",
+      "th": "สเปรย์อัดกลีบ",
+      "czph": "sapré at klíp",
+      "skph": "sapré at klíp"
+    },
+    {
+      "cz": "suchý čistič (chem.)",
+      "sk": "suchý čistič (chem.)",
+      "th": "นํ้ายาซักแห้ง",
+      "czph": "nám já sak héng",
+      "skph": "nám já sak héng"
+    },
+    {
+      "cz": "čistič oken (chem.)",
+      "sk": "čistič okien (chem.)",
+      "th": "นํ้ายาเช็ดกระจก",
+      "czph": "nám já čet kradžok",
+      "skph": "nám já čet kradžok"
+    },
+    {
+      "cz": "změkčovadlo (chem.)",
+      "sk": "zmierňovač (chem.)",
+      "th": "นํ้ายาปรับผ้านุ่ม",
+      "czph": "nam já prap phá num",
+      "skph": "nám já prap phá num"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันกำลังกวาดพื้นอยู่ค่ะ",
+      "cz": "Právě zametám podlahu.",
+      "sk": "Práve zametám podlahu.",
+      "czph": "čan kam lang kvát phún jú kha"
+    },
+    {
+      "th": "คุณช่วยถูบ้านหน่อยได้ไหมครับ",
+      "cz": "Můžeš, prosím, vytřít dům?",
+      "sk": "Môžeš, prosím, zotrieť dom?",
+      "czph": "khun čuaj thú bán nój daj maj khrap"
+    },
+    {
+      "th": "ถังขยะเต็มแล้ว",
+      "cz": "Odpadkový koš je plný.",
+      "sk": "Odpadkový kôš je plný.",
+      "czph": "thang khaja tem léu"
+    },
+    {
+      "th": "ไม้กวาดอยู่หลังประตูค่ะ",
+      "cz": "Koště je za dveřmi.",
+      "sk": "Metla je za dverami.",
+      "czph": "máj kvát jú lang pona tú kha"
+    },
+    {
+      "th": "เราต้องล้างจานทุกวันครับ",
+      "cz": "Musíme mýt nádobí každý den.",
+      "sk": "Musíme umývať riad každý deň.",
+      "czph": "rao tóng láng džán thuk van khrap"
+    }
+  ]
+}

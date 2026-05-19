@@ -1,0 +1,181 @@
+{
+  "chapter_id": 80,
+  "title_cz": "Náboženství",
+  "title_sk": "Náboženství",
+  "title_th": "Náboženství",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "náboženství",
+      "sk": "náboženstvo",
+      "th": "ศาสนา",
+      "czph": "sátsaná",
+      "skph": "sátsaná"
+    },
+    {
+      "cz": "modlit se",
+      "sk": "modliť sa",
+      "th": "สวดมนต์",
+      "czph": "súat mon",
+      "skph": "súat mon"
+    },
+    {
+      "cz": "věřit (obecně)",
+      "sk": "věřit (obecně)",
+      "th": "เชื่อ",
+      "czph": "čúa",
+      "skph": "čúa"
+    },
+    {
+      "cz": "milodar (církvi)",
+      "sk": "milodar (cirkev)",
+      "th": "ทําบุญ",
+      "czph": "tham bun",
+      "skph": "tham bun"
+    },
+    {
+      "cz": "dar (almužna buddh. mnichovi)",
+      "sk": "dar (almužna buddh. mnichovi)",
+      "th": "ตักบาตร",
+      "czph": "tak bát",
+      "skph": "tak bát"
+    },
+    {
+      "cz": "dar (peněžní, církvi, mnichům)",
+      "sk": "dar (peněžní, církvi, mnichům)",
+      "th": "ปัจจัย",
+      "czph": "pat džaj",
+      "skph": "pat džaj"
+    },
+    {
+      "cz": "obětovat (dát dary na oltář)",
+      "sk": "obětovat (dát dary na oltář)",
+      "th": "บวงสรวง",
+      "czph": "búang súang",
+      "skph": "búang súang"
+    },
+    {
+      "cz": "obětovat (dát dary mnichům)",
+      "sk": "obětovat (dát dary mnichům)",
+      "th": "ถวาย",
+      "czph": "tha váj",
+      "skph": "tha váj"
+    },
+    {
+      "cz": "Mahajana (nábož.)",
+      "sk": "Mahajana (nábož.)",
+      "th": "นิกายมหายาน",
+      "czph": "nykáj maháján",
+      "skph": "nykáj maháján"
+    },
+    {
+      "cz": "Hinajana (nábož.)",
+      "sk": "Hinajana (nábož.)",
+      "th": "นิกายหินยาน",
+      "czph": "nykáj hynaján",
+      "skph": "nykáj hynaján"
+    },
+    {
+      "cz": "protestantství",
+      "sk": "protestantizmus",
+      "th": "นิกายโปรแตสแตนท์",
+      "czph": "nykáj prótéstén",
+      "skph": "nykáj prótéstén"
+    },
+    {
+      "cz": "katolicismus",
+      "sk": "katolicizmus",
+      "th": "นิกายแคธอลิก",
+      "czph": "nykáj khéthólik",
+      "skph": "nykáj khéthólik"
+    },
+    {
+      "cz": "buddhismus",
+      "sk": "buddhizmus",
+      "th": "ศาสนาพุทธ",
+      "czph": "sátsaná phut",
+      "skph": "sátsaná phut"
+    },
+    {
+      "cz": "chrám",
+      "sk": "chrám",
+      "th": "วัด",
+      "czph": "vat",
+      "skph": "vat"
+    },
+    {
+      "cz": "mnich",
+      "sk": "mnich",
+      "th": "พระ",
+      "czph": "phra",
+      "skph": "phra"
+    },
+    {
+      "cz": "mniška",
+      "sk": "mníška",
+      "th": "ชี",
+      "czph": "čí",
+      "skph": "čí"
+    },
+    {
+      "cz": "oltář, svatyně",
+      "sk": "oltár, svätyňa",
+      "th": "หิ้งพระ",
+      "czph": "hyng phra",
+      "skph": "hyng phra"
+    },
+    {
+      "cz": "svíčka",
+      "sk": "sviečka",
+      "th": "เทียน",
+      "czph": "thýjan",
+      "skph": "thýjan"
+    },
+    {
+      "cz": "tyčinka (vonná)",
+      "sk": "tyčinka (voňavá)",
+      "th": "ธูป",
+      "czph": "thúp",
+      "skph": "thúp"
+    },
+    {
+      "cz": "obraz Buddhy",
+      "sk": "obraz Buddhu",
+      "th": "พระพุทธรูป",
+      "czph": "phra phut tha rúp",
+      "skph": "phra phut tha rúp"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "คนไทยส่วนใหญ่นับถือศาสนาพุทธครับ",
+      "cz": "Většina Thajců jsou buddhisté.",
+      "sk": "Väčšina Thajčanov sú budhisti.",
+      "czph": "khon thaj suan jaj nap thü sátsaná phut khrap"
+    },
+    {
+      "th": "ฉันไปสวดมนต์ที่วัดทุกวันอาทิตย์ค่ะ",
+      "cz": "Každou neděli chodím do chrámu odříkávat modlitby.",
+      "sk": "Každú nedeľu chodím do chrámu odriekať modlitby.",
+      "czph": "čan paj súat mon thí vat thuk van áthyt kha"
+    },
+    {
+      "th": "พระสงฆ์กำลังบิณฑบาตตอนเช้า",
+      "cz": "Mniši vybírají ranní almužny.",
+      "sk": "Mnísi vyberajú ranné almužny.",
+      "czph": "phra song kam lang bintha bát tón čao"
+    },
+    {
+      "th": "โบสถ์คริสต์อยู่ใกล้กับโรงเรียนครับ",
+      "cz": "Křesťanský kostel je blízko školy.",
+      "sk": "Kresťanský kostol je blízko školy.",
+      "czph": "bót khrit jú klaj (vyslov klesající tón) kap róng rýjan khrap"
+    },
+    {
+      "th": "เราเคารพศาสนาของทุกคนค่ะ",
+      "cz": "Respektujeme náboženství všech.",
+      "sk": "Rešpektujeme náboženstvo všetkých.",
+      "czph": "rao khao rop sátsaná khóng thuk khon kha"
+    }
+  ]
+}

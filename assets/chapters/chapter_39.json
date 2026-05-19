@@ -1,0 +1,181 @@
+{
+  "chapter_id": 39,
+  "title_cz": "Počasí",
+  "title_sk": "Počasí",
+  "title_th": "Počasí",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "počasí",
+      "sk": "počasie",
+      "th": "อากาศ",
+      "czph": "ákát",
+      "skph": "ákát"
+    },
+    {
+      "cz": "jaro",
+      "sk": "jar",
+      "th": "ฦดูใบไม้ผลิ",
+      "czph": "rudú bajmáj phli",
+      "skph": "rudú bajmáj phli"
+    },
+    {
+      "cz": "léto",
+      "sk": "léto",
+      "th": "ฦดูร้อน",
+      "czph": "rudú rón",
+      "skph": "rudú rón"
+    },
+    {
+      "cz": "období dešťů",
+      "sk": "dážďové obdobie",
+      "th": "ฦดูฝน",
+      "czph": "rudú fon",
+      "skph": "rudú fon"
+    },
+    {
+      "cz": "podzim",
+      "sk": "jeseň",
+      "th": "ฦดูใบไม้ร่วง",
+      "czph": "rudú bajmáj ruang",
+      "skph": "rudú bajmáj ruang"
+    },
+    {
+      "cz": "zima",
+      "sk": "zima",
+      "th": "ฦดูหนาว",
+      "czph": "rudú náu",
+      "skph": "rudú náu"
+    },
+    {
+      "cz": "oblačno",
+      "sk": "oblačno",
+      "th": "มีเมฆ",
+      "czph": "mí mék",
+      "skph": "mí mék"
+    },
+    {
+      "cz": "deštivo",
+      "sk": "daždivo",
+      "th": "มีฝน",
+      "czph": "mí fon",
+      "skph": "mí fon"
+    },
+    {
+      "cz": "jasno",
+      "sk": "jasno",
+      "th": "ท้องฟาแจ่มใส",
+      "czph": "thóng fá džemsaj",
+      "skph": "thóng fá džemsaj"
+    },
+    {
+      "cz": "větrno",
+      "sk": "veterno",
+      "th": "มีลม",
+      "czph": "mí lom",
+      "skph": "mí lom"
+    },
+    {
+      "cz": "sněžení",
+      "sk": "snehové zrážky",
+      "th": "มีหิมะ",
+      "czph": "mí hyma",
+      "skph": "mí hyma"
+    },
+    {
+      "cz": "hrom, hromobití",
+      "sk": "hromy",
+      "th": "ฟาร้อง",
+      "czph": "fá róng",
+      "skph": "fá róng"
+    },
+    {
+      "cz": "blesk",
+      "sk": "blesk",
+      "th": "ฟาผ่า",
+      "czph": "fá phá",
+      "skph": "fá phá"
+    },
+    {
+      "cz": "bouře",
+      "sk": "búrka",
+      "th": "พาย ุ",
+      "czph": "pháju",
+      "skph": "pháju"
+    },
+    {
+      "cz": "krupobití",
+      "sk": "krupobití",
+      "th": "ลูกเห็บ",
+      "czph": "lúkhep",
+      "skph": "lúkhep"
+    },
+    {
+      "cz": "teplota",
+      "sk": "teplota",
+      "th": "อุณหภูนิ",
+      "czph": "unhaphúm",
+      "skph": "unhaphúm"
+    },
+    {
+      "cz": "vysoký tlak, tlaková výše",
+      "sk": "vysoký tlak",
+      "th": "ความกดอากาศสูง",
+      "czph": "khvám kot ákát súng",
+      "skph": "khvám kot ákát súng"
+    },
+    {
+      "cz": "nízký tlak, tlaková níže",
+      "sk": "nízky tlak",
+      "th": "ความกดอากาศตํ่า",
+      "czph": "khvám kot ákát tam",
+      "skph": "khvám kot ákát tam"
+    },
+    {
+      "cz": "vlhkost",
+      "sk": "vlhkosť",
+      "th": "ความชื้น",
+      "czph": "khvám čún",
+      "skph": "khvám čún"
+    },
+    {
+      "cz": "vlažný",
+      "sk": "vlažný",
+      "th": "อุ่น",
+      "czph": "un",
+      "skph": "un"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "วันนี้อากาศดีมากเลยครับ",
+      "cz": "Dnes je velmi pěkné počasí.",
+      "sk": "Dnes je veľmi pekné počasie.",
+      "czph": "van ný ákát dý mák loéj khrap"
+    },
+    {
+      "th": "ฝนตกหนักมากเมื่อคืนนี้",
+      "cz": "Včera v noci silně pršelo.",
+      "sk": "Včera v noci silno pršalo.",
+      "czph": "fon tok nak mák múa khún ný"
+    },
+    {
+      "th": "ฉันไม่ชอบอากาศหนาวค่ะ",
+      "cz": "Nemám ráda chladné počasí.",
+      "sk": "Nemám rada chladné počasie.",
+      "czph": "čan maj čóp ákát náu kha"
+    },
+    {
+      "th": "แดดร้อนจัดตอนบ่าย",
+      "cz": "Odpoledne pálí slunce.",
+      "sk": "Popoludní páli slnko.",
+      "czph": "dét rón džat tón báj"
+    },
+    {
+      "th": "มีพายุพัดแรงมากครับ",
+      "cz": "Foukal velmi silný vítr od bouře.",
+      "sk": "Fúkal veľmi silný vietor od búrky.",
+      "czph": "mí phá ju phat réng mák khrap"
+    }
+  ]
+}

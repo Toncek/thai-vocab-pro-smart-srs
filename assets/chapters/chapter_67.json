@@ -1,0 +1,181 @@
+{
+  "chapter_id": 67,
+  "title_cz": "Banka",
+  "title_sk": "Banka",
+  "title_th": "Banka",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "banka",
+      "sk": "banka",
+      "th": "ธนาคาร",
+      "czph": "thanákhán",
+      "skph": "thanákhán"
+    },
+    {
+      "cz": "přepážka, pult",
+      "sk": "prepážka, pult",
+      "th": "เคาน์เตอร์ / ช่อง",
+      "czph": "kháuté, čóng",
+      "skph": "kháuté, čóng"
+    },
+    {
+      "cz": "bankovní úředník",
+      "sk": "bankovní úředník",
+      "th": "พนักงานธนาคาร",
+      "czph": "phanak ngán thanákhán",
+      "skph": "phanak ngán thanákhán"
+    },
+    {
+      "cz": "vkladní knížka",
+      "sk": "vkladová knižka",
+      "th": "สมุดฝากเงิน",
+      "czph": "samut fák ngén",
+      "skph": "samut fák ngén"
+    },
+    {
+      "cz": "vkladní knížka",
+      "sk": "vkladová knižka",
+      "th": "สมุดบัญชี",
+      "czph": "samut bančí",
+      "skph": "samut bančí"
+    },
+    {
+      "cz": "jméno účtu",
+      "sk": "názov účtu",
+      "th": "ชื่อบัญชี",
+      "czph": "čú bančí",
+      "skph": "čú bančí"
+    },
+    {
+      "cz": "filiálka, expozitura",
+      "sk": "pobočka, výdaj",
+      "th": "สาขา",
+      "czph": "sákhá",
+      "skph": "sákhá"
+    },
+    {
+      "cz": "číslo účtu",
+      "sk": "číslo účtu",
+      "th": "เลขที่บัญชี",
+      "czph": "lékthý bančí",
+      "skph": "lékthý bančí"
+    },
+    {
+      "cz": "adresa",
+      "sk": "adresa",
+      "th": "ที่อยู่",
+      "czph": "thý jú",
+      "skph": "thý jú"
+    },
+    {
+      "cz": "vklad (peněz)",
+      "sk": "vklad (peňazí)",
+      "th": "ฝากเงิน",
+      "czph": "fák ngén",
+      "skph": "fák ngén"
+    },
+    {
+      "cz": "výběr (peněz)",
+      "sk": "výber (peňazí)",
+      "th": "ถอนเงิน",
+      "czph": "thón ngén",
+      "skph": "thón ngén"
+    },
+    {
+      "cz": "zůstatek na účtu",
+      "sk": "zostatok na účte",
+      "th": "ยอดคงเหลือในบัญชี",
+      "czph": "jót khong lúa naj bančí",
+      "skph": "jót khong lúa naj bančí"
+    },
+    {
+      "cz": "kreditní karta ATM",
+      "sk": "kreditná karta ATM",
+      "th": "บัตรเอทีเอ็ม",
+      "czph": "bat é thý em",
+      "skph": "bat é thý em"
+    },
+    {
+      "cz": "bankomat ATM",
+      "sk": "bankomat ATM",
+      "th": "ตู้เอทีเอ็ม",
+      "czph": "tú é thý em",
+      "skph": "tú é thý em"
+    },
+    {
+      "cz": "bankomat ATM",
+      "sk": "bankomat ATM",
+      "th": "เครื่องเอทีเอ็ม",
+      "czph": "khrúang é thý em",
+      "skph": "khrúang é thý em"
+    },
+    {
+      "cz": "kreditní karta",
+      "sk": "kreditná karta",
+      "th": "บัตรเครดิต",
+      "czph": "bat khrédyt",
+      "skph": "bat khrédyt"
+    },
+    {
+      "cz": "podpis",
+      "sk": "podpis",
+      "th": "ลายเซ็น",
+      "czph": "láj sen",
+      "skph": "láj sen"
+    },
+    {
+      "cz": "šek",
+      "sk": "šek",
+      "th": "เช็ค",
+      "czph": "čék",
+      "skph": "čék"
+    },
+    {
+      "cz": "trezor",
+      "sk": "trezor",
+      "th": "ตู้นิรภัย",
+      "czph": "tú nyraphaj",
+      "skph": "tú nyraphaj"
+    },
+    {
+      "cz": "hotovost, peníze",
+      "sk": "hotovosť, peniaze",
+      "th": "เงินสด",
+      "czph": "ngén sot",
+      "skph": "ngén sot"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันต้องการเปิดบัญชีใหม่ค่ะ",
+      "cz": "Chtěla bych si otevřít nový účet.",
+      "sk": "Chcela by som si otvoriť nový účet.",
+      "czph": "čan tóng kán pöt ban čí maj kha"
+    },
+    {
+      "th": "ตู้เอทีเอ็มอยู่ข้างนอกครับ",
+      "cz": "Bankomat je venku.",
+      "sk": "Bankomat je vonku.",
+      "czph": "tú é thý em jú kháng nók khrap"
+    },
+    {
+      "th": "ขอถอนเงินสองพันบาทนะคะ",
+      "cz": "Chtěla bych vybrat dva tisíce bahtů.",
+      "sk": "Chcela by som vybrať dvetisíc bahtov.",
+      "czph": "khó thón ngén sóng phan bát na kha"
+    },
+    {
+      "th": "อัตราแลกเปลี่ยนวันนี้เท่าไหร่ครับ",
+      "cz": "Jaký je dnešní směnný kurz?",
+      "sk": "Aký je dnešný výmenný kurz?",
+      "czph": "atrá lék plíjan van ný thao raj khrap"
+    },
+    {
+      "th": "รับบัตรเครดิตไหมคะ",
+      "cz": "Přijímáte kreditní karty?",
+      "sk": "Prijímate kreditné karty?",
+      "czph": "rap bat khrédyt maj kha"
+    }
+  ]
+}

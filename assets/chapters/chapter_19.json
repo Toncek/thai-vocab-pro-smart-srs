@@ -1,191 +1,181 @@
 {
   "chapter_id": 19,
-  "title_cz": "Předložky a příslovce",
-  "title_sk": "Predložky a príslovky",
-  "title_th": "คำบุพบทและคำวิเศษณ์",
+  "title_cz": "Barvy",
+  "title_sk": "Barvy",
+  "title_th": "Barvy",
   "level": "mírně pokročilý",
   "words": [
     {
-      "th": "ใน",
-      "cz": "v, uvnitř",
-      "sk": "v, vnútri",
-      "czph": "naj"
+      "cz": "barvy",
+      "sk": "farby",
+      "th": "สี",
+      "czph": "sí",
+      "skph": "sí"
     },
     {
-      "th": "นอก",
-      "cz": "ven, venku",
-      "sk": "von, vonku",
-      "czph": "nók"
+      "cz": "bílý",
+      "sk": "biely",
+      "th": "สีขาว",
+      "czph": "sí kháu",
+      "skph": "sí kháu"
     },
     {
-      "th": "บน",
-      "cz": "na (povrchu)",
-      "sk": "na (povrchu)",
-      "czph": "bon"
+      "cz": "žlutý",
+      "sk": "žltý",
+      "th": "สีเหลือง",
+      "czph": "sí lúang",
+      "skph": "sí lúang"
     },
     {
-      "th": "ใต้",
-      "cz": "pod",
-      "sk": "pod",
-      "czph": "táj"
+      "cz": "béžový",
+      "sk": "béžový",
+      "th": "สีกากี",
+      "czph": "sí káký",
+      "skph": "sí káký"
     },
     {
-      "th": "หน้า",
-      "cz": "před",
-      "sk": "pred",
-      "czph": "ná"
+      "cz": "oranžový, pomeranč.",
+      "sk": "oranžový, pomarančový",
+      "th": "สีส้ม",
+      "czph": "sí som",
+      "skph": "sí som"
     },
     {
-      "th": "หลัง",
-      "cz": "za",
-      "sk": "za",
-      "czph": "lang"
+      "cz": "růžový",
+      "sk": "ružový",
+      "th": "สีชมพ ู",
+      "czph": "sí čomphú",
+      "skph": "sí čomphú"
     },
     {
-      "th": "ข้าง",
-      "cz": "vedle",
-      "sk": "vedľa",
-      "czph": "kháng"
+      "cz": "červený",
+      "sk": "červený",
+      "th": "สีแดง",
+      "czph": "sí déng",
+      "skph": "sí déng"
     },
     {
-      "th": "ระหว่าง",
-      "cz": "mezi",
-      "sk": "medzi",
-      "czph": "ra váng"
+      "cz": "fialový, purpurový",
+      "sk": "fialový, purpurový",
+      "th": "สีม่วง",
+      "czph": "sí muang",
+      "skph": "sí muang"
     },
     {
-      "th": "เสมอ",
-      "cz": "vždy",
-      "sk": "vždy",
-      "czph": "samoé"
+      "cz": "modrý, světle",
+      "sk": "modrý, svetlý",
+      "th": "สีนํ้า",
+      "czph": "sí nám",
+      "skph": "sí nám"
     },
     {
-      "th": "บ่อยๆ",
-      "cz": "často",
-      "sk": "často",
-      "czph": "bój bój"
+      "cz": "modrý",
+      "sk": "modrý",
+      "th": "สีฟา",
+      "czph": "sí fá",
+      "skph": "sí fá"
     },
     {
-      "th": "บางครั้ง",
-      "cz": "někdy",
-      "sk": "niekedy",
-      "czph": "báng khrang"
+      "cz": "modrý, tmavě",
+      "sk": "modrý, tmavý",
+      "th": "สีนํ้าเงิน",
+      "czph": "sí nám ngoén",
+      "skph": "sí nám ngoén"
     },
     {
-      "th": "ไม่เคย",
-      "cz": "nikdy",
-      "sk": "nikdy",
-      "czph": "maj khoéj"
+      "cz": "zelený",
+      "sk": "zelený",
+      "th": "สีเขียว",
+      "czph": "sí khýjau",
+      "skph": "sí khýjau"
     },
     {
-      "th": "ด้วยกัน",
-      "cz": "spolu",
-      "sk": "spolu",
-      "czph": "dúaj kan"
+      "cz": "hnědý",
+      "sk": "hnedý",
+      "th": "สีนํ้าตาล",
+      "czph": "sí nám tán",
+      "skph": "sí nám tán"
     },
     {
-      "th": "คนเดียว",
-      "cz": "sám",
-      "sk": "sám",
-      "czph": "khon dyau"
+      "cz": "šedý",
+      "sk": "šedý",
+      "th": "สีเทา",
+      "czph": "sí thau",
+      "skph": "sí thau"
     },
     {
-      "th": "ก่อน",
-      "cz": "dříve, před (časem)",
-      "sk": "skôr, pred (časom)",
-      "czph": "kón"
+      "cz": "černý",
+      "sk": "čierny",
+      "th": "สีดํา",
+      "czph": "sí dam",
+      "skph": "sí dam"
     },
     {
-      "th": "หลัง",
-      "cz": "poté, po (čase)",
-      "sk": "potom, po (čase)",
-      "czph": "lang"
+      "cz": "tmavý",
+      "sk": "tmavý",
+      "th": "มืด",
+      "czph": "mút",
+      "skph": "mút"
     },
     {
-      "th": "ตอนนี้",
-      "cz": "teď",
-      "sk": "teraz",
-      "czph": "tón ný"
+      "cz": "tmavší barva (odstín)",
+      "sk": "tmavší farba (odtieň)",
+      "th": "สีเข้ม",
+      "czph": "sí khém",
+      "skph": "sí khém"
     },
     {
-      "th": "เดี๋ยวนี้",
-      "cz": "hned teď",
-      "sk": "hneď teraz",
-      "czph": "dyau ný"
+      "cz": "světlý (barva)",
+      "sk": "svetlá (farba)",
+      "th": "สีอ่อน",
+      "czph": "sí ón",
+      "skph": "sí ón"
     },
     {
-      "th": "แล้ว",
-      "cz": "už",
-      "sk": "už",
-      "czph": "léu"
+      "cz": "světlezelený",
+      "sk": "svetlozelený",
+      "th": "เขียวอ่อน",
+      "czph": "khiau aon",
+      "skph": "khýjau ón"
     },
     {
-      "th": "ยัง",
-      "cz": "ještě",
-      "sk": "ešte",
-      "czph": "jang"
+      "cz": "zelený, sytě, čerstvě",
+      "sk": "zelený, sýty, čerstvý",
+      "th": "เขียวขจี",
+      "czph": "khýjau khadží",
+      "skph": "khýjau khadží"
     }
   ],
   "sentences": [
     {
-      "th": "แมวอยู่ใต้โต๊ะ",
-      "cz": "Kočka je pod stolem.",
-      "sk": "Mačka je pod stolom.",
-      "czph": "maéu jú táj to"
+      "th": "คำนี้แปลว่าอะไรครับ",
+      "cz": "Co znamená toto slovo?",
+      "sk": "Čo znamená toto slovo?",
+      "czph": "kham ný pén vá a raj khrap"
     },
     {
-      "th": "หมาอยู่หน้าบ้าน",
-      "cz": "Pes je před domem.",
-      "sk": "Pes je pred domom.",
-      "czph": "má jú ná bán"
+      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
+      "cz": "Učím se thajsky.",
+      "sk": "Učím sa po thajsky.",
+      "czph": "čan kam lang rýjan phá sá thaj kha"
     },
     {
-      "th": "ผมไปบ่อยๆ",
-      "cz": "Chodím tam často.",
-      "sk": "Chodím tam často.",
-      "czph": "phom paj bój bój"
+      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
+      "cz": "Thajská výslovnost je trochu těžká.",
+      "sk": "Thajská výslovnosť je trochu ťažká.",
+      "czph": "phá sá thaj aok siang ják nyt nój"
     },
     {
-      "th": "ฉันไม่เคยไป",
-      "cz": "Nikdy jsem tam nebyla.",
-      "sk": "Nikdy som tam nebola.",
-      "czph": "čan maj khoéj paj"
+      "th": "ฉันเข้าใจแล้วครับ",
+      "cz": "Už rozumím.",
+      "sk": "Už rozumiem.",
+      "czph": "čan khao džaj léu khrap"
     },
     {
-      "th": "เราไปด้วยกัน",
-      "cz": "Půjdeme spolu.",
-      "sk": "Pôjdeme spolu.",
-      "czph": "rao paj dúaj kan"
-    },
-    {
-      "th": "เขาอยู่คนเดียว",
-      "cz": "On je sám.",
-      "sk": "On je sám.",
-      "czph": "khau jú khon dyau"
-    },
-    {
-      "th": "กินข้าวก่อน",
-      "cz": "Sněz jídlo nejdříve.",
-      "sk": "Zjedz jedlo najskôr.",
-      "czph": "kin kháu kón"
-    },
-    {
-      "th": "ยังไม่ได้กิน",
-      "cz": "Ještě jsem nejedl.",
-      "sk": "Ešte som nejedol.",
-      "czph": "jang maj daj kin"
-    },
-    {
-      "th": "ไปเดี๋ยวนี้",
-      "cz": "Jdi hned teď.",
-      "sk": "Choď hneď teraz.",
-      "czph": "paj dyau ný"
-    },
-    {
-      "th": "เขานอนแล้ว",
-      "cz": "On už spí.",
-      "sk": "On už spí.",
-      "czph": "khau nón léu"
+      "th": "ขอบคุณที่สอนฉันค่ะ",
+      "cz": "Děkuji, že mě učíte.",
+      "sk": "Ďakujem, že ma učíte.",
+      "czph": "khóp khun thí són čan kha"
     }
   ]
 }

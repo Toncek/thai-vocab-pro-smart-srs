@@ -1,0 +1,181 @@
+{
+  "chapter_id": 48,
+  "title_cz": "Město",
+  "title_sk": "Město",
+  "title_th": "Město",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "město",
+      "sk": "mesto",
+      "th": "เมือง",
+      "czph": "múang",
+      "skph": "múang"
+    },
+    {
+      "cz": "křižovatka (4 cest)",
+      "sk": "krížovatka (4 cesty)",
+      "th": "สี่แยก",
+      "czph": "sí jék",
+      "skph": "sí jék"
+    },
+    {
+      "cz": "křižovatka (obecně)",
+      "sk": "křižovatka (obecně)",
+      "th": "ทางแยก",
+      "czph": "tháng jék",
+      "skph": "tháng jék"
+    },
+    {
+      "cz": "semafor",
+      "sk": "semafor",
+      "th": "สัญญาณไฟจราจร",
+      "czph": "sanján faj džarádžon",
+      "skph": "sanján faj džarádžon"
+    },
+    {
+      "cz": "silnice, ulice",
+      "sk": "cesta, ulica",
+      "th": "ถนน",
+      "czph": "thanon",
+      "skph": "thanon"
+    },
+    {
+      "cz": "chodník",
+      "sk": "chodník",
+      "th": "ทางเดินเท้า",
+      "czph": "tháng dén tháu",
+      "skph": "tháng dén tháu"
+    },
+    {
+      "cz": "přechod (zebra)",
+      "sk": "prechod (zebra)",
+      "th": "ทางข้าม",
+      "czph": "tháng khám",
+      "skph": "tháng khám"
+    },
+    {
+      "cz": "světlo pouliční",
+      "sk": "ulicové svetlo",
+      "th": "ไฟถนน",
+      "czph": "faj thanon",
+      "skph": "faj thanon"
+    },
+    {
+      "cz": "sloup elektrický",
+      "sk": "sloup elektrický",
+      "th": "เสาไฟฟา",
+      "czph": "sau faj fá",
+      "skph": "sau faj fá"
+    },
+    {
+      "cz": "telefonní budka",
+      "sk": "telefonná búdka",
+      "th": "ตู้โทรศัพท์สาธารณะ",
+      "czph": "tú thórasap sáthárana",
+      "skph": "tú thórasap sáthárana"
+    },
+    {
+      "cz": "nadchod",
+      "sk": "nadchod",
+      "th": "สะพานลอย (คนข้ม)",
+      "czph": "saphán lój (khon khám)",
+      "skph": "saphán lój (khon khám)"
+    },
+    {
+      "cz": "pochod",
+      "sk": "pochod",
+      "th": "สะพานข้ามทางแยก",
+      "czph": "saphán khám tháng jék",
+      "skph": "saphán khám tháng jék"
+    },
+    {
+      "cz": "obchodní dům",
+      "sk": "obchodný dom",
+      "th": "ห้างสรรพสินค้า",
+      "czph": "hángsapphasin khá",
+      "skph": "hángsapphasin khá"
+    },
+    {
+      "cz": "obchod",
+      "sk": "obchod",
+      "th": "ร้านขายของ",
+      "czph": "rán kháj khóng",
+      "skph": "rán kháj khóng"
+    },
+    {
+      "cz": "výkladní skříň",
+      "sk": "výkladní skříň",
+      "th": "ตู้โชว์",
+      "czph": "tú čó",
+      "skph": "tú čó"
+    },
+    {
+      "cz": "hotel",
+      "sk": "hotel",
+      "th": "โรงแรม",
+      "czph": "róng rém",
+      "skph": "róng rém"
+    },
+    {
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "th": "โรงพยาบาล",
+      "czph": "róng pha já bán",
+      "skph": "róng phajábán"
+    },
+    {
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "th": "ตู้จดหมาย",
+      "czph": "tú džotmáj",
+      "skph": "tú džotmáj"
+    },
+    {
+      "cz": "úřad (budova)",
+      "sk": "úrad (budova)",
+      "th": "อาคารสํานักงาน",
+      "czph": "ákhán samnak ngán",
+      "skph": "ákhán samnak ngán"
+    },
+    {
+      "cz": "parkoviště",
+      "sk": "parkovisko",
+      "th": "ที่จอดรถ",
+      "czph": "thý džót rot",
+      "skph": "thý džót rot"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "กรุงเทพฯ เป็นเมืองที่ใหญ่มากครับ",
+      "cz": "Bangkok je velmi velké město.",
+      "sk": "Bangkok je veľmi veľké mesto.",
+      "czph": "krung thép phaján nój pen múang thí jaj mák khrap"
+    },
+    {
+      "th": "รถติดมากบนถนนเส้นนี้ค่ะ",
+      "cz": "Na této ulici je velká dopravní zácpa.",
+      "sk": "Na tejto ulici je veľká dopravná zápcha.",
+      "czph": "rot tyt mák bon thanon sén ný kha"
+    },
+    {
+      "th": "ป้ายรถเมล์อยู่ตรงไหนครับ",
+      "cz": "Kde je autobusová zastávka?",
+      "sk": "Kde je autobusová zastávka?",
+      "czph": "páj rot mé jú trong naj khrap"
+    },
+    {
+      "th": "ตึกสูงในเมืองสวยดีตอนกลางคืน",
+      "cz": "Vysoké budovy ve městě jsou v noci krásné.",
+      "sk": "Vysoké budovy v meste sú v noci krásne.",
+      "czph": "tuk súng naj múang suaj dý tón kláng khún"
+    },
+    {
+      "th": "ฉันชอบเดินในสวนสาธารณะค่ะ",
+      "cz": "Ráda se procházím v parku.",
+      "sk": "Rada sa prechádzam v parku.",
+      "czph": "čan čóp dön naj suan sá thán na kha"
+    }
+  ]
+}

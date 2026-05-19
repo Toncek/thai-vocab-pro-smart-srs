@@ -1,0 +1,181 @@
+{
+  "chapter_id": 56,
+  "title_cz": "Zdravotní péče - nemocnice",
+  "title_sk": "Zdravotní péče - nemocnice",
+  "title_th": "Zdravotní péče - nemocnice",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "zdravotní péče",
+      "sk": "zdravotná starostlivosť",
+      "th": "การรักษาพยาบาล",
+      "czph": "kánraksá phajábán",
+      "skph": "kán raksá phajábán"
+    },
+    {
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "th": "โรงพยาบาล",
+      "czph": "róng pha já bán",
+      "skph": "róng phajábán"
+    },
+    {
+      "cz": "oční (oddělení)",
+      "sk": "oční (oddělení)",
+      "th": "แผนกตา",
+      "czph": "phanék tá",
+      "skph": "phanék tá"
+    },
+    {
+      "cz": "chirurgie",
+      "sk": "chirurgia",
+      "th": "แผนกศัลยกรรม",
+      "czph": "phanék sanjakam",
+      "skph": "phanék sanjakam"
+    },
+    {
+      "cz": "vnitřní lék.(interna)",
+      "sk": "vnútorná lek. (interná)",
+      "th": "แผนกอายุรกรรม",
+      "czph": "phanék ájurakam",
+      "skph": "phanék ájurakam"
+    },
+    {
+      "cz": "porodnictví a gynekol.",
+      "sk": "porodníctvo a gynekológia",
+      "th": "แผนกสูตินารีเวช",
+      "czph": "phanék sútynárývét",
+      "skph": "phanék sútynárývét"
+    },
+    {
+      "cz": "zubní (oddělení)",
+      "sk": "zubné (oddelenie)",
+      "th": "แผนกทันตกรรม",
+      "czph": "phanék thantakam",
+      "skph": "phanék thantakam"
+    },
+    {
+      "cz": "kožní (oddělení)",
+      "sk": "kožné (oddelenie)",
+      "th": "แผนกโรคผิวหนัง",
+      "czph": "phanék rók phjú nang",
+      "skph": "phanék rók phjú nang"
+    },
+    {
+      "cz": "dětské (oddělení)",
+      "sk": "dětské (oddělení)",
+      "th": "แผนกเด็ก",
+      "czph": "phanék dek",
+      "skph": "phanék dek"
+    },
+    {
+      "cz": "plastická chirurgie",
+      "sk": "plastická chirurgia",
+      "th": "แผนกศัลยกรรมตกแต่ง",
+      "czph": "phanék sanjakam tokténg",
+      "skph": "phanék sanjakam tokténg"
+    },
+    {
+      "cz": "ušní, krční, nosní",
+      "sk": "ušné, krčné, nosné",
+      "th": "แผนกหู คอ จมูก",
+      "czph": "phanék hú, khó, džamúk",
+      "skph": "phanék hú, khó, džamúk"
+    },
+    {
+      "cz": "urologie",
+      "sk": "urológia",
+      "th": "แผนกโรคทางเดินปัสสาวะ",
+      "czph": "phanék rókthángdén patsáva",
+      "skph": "phanék rókthángdén patsáva"
+    },
+    {
+      "cz": "neurologie",
+      "sk": "neurológia",
+      "th": "แผนกประสาทวิทยา",
+      "czph": "phanék prasát vythajá",
+      "skph": "phanék prasát vythajá"
+    },
+    {
+      "cz": "operace",
+      "sk": "operácia",
+      "th": "การผ่าตัด",
+      "czph": "kánphátat",
+      "skph": "kánphátat"
+    },
+    {
+      "cz": "vyšetřovna",
+      "sk": "vyšetřovna",
+      "th": "ห้องตรวจโรค",
+      "czph": "hong truat rók",
+      "skph": "hong truat rók"
+    },
+    {
+      "cz": "klinika",
+      "sk": "klinika",
+      "th": "คลีนิค",
+      "czph": "khlínyk",
+      "skph": "khlínyk"
+    },
+    {
+      "cz": "zdravotní pojištění",
+      "sk": "zdravotné poistenie",
+      "th": "การประกันสขุ ภาพ",
+      "czph": "kánprakan sukhapháp",
+      "skph": "kánprakan sukhapháp"
+    },
+    {
+      "cz": "nemocniční léčba",
+      "sk": "nemocničná liečba",
+      "th": "การรักษาพยาบาล",
+      "czph": "kánraksá phajábán",
+      "skph": "kánraksá phajábán"
+    },
+    {
+      "cz": "nemocný",
+      "sk": "chorý",
+      "th": "ป็วย/ไม่สบาย",
+      "czph": "puaj / majsabáj",
+      "skph": "puaj / majsabáj"
+    },
+    {
+      "cz": "uzdravit",
+      "sk": "vyliečiť",
+      "th": "หายป็วย",
+      "czph": "háj puaj",
+      "skph": "háj puaj"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "โรงพยาบาลอยู่ไกลจากที่นี่ไหมครับ",
+      "cz": "Je nemocnice daleko odsud?",
+      "sk": "Je nemocnica ďaleko odtiaľto?",
+      "czph": "róng pha já bán jú klaj džák thí ný maj khrap"
+    },
+    {
+      "th": "ฉันจะไปเยี่ยมเพื่อนที่โรงพยาบาลค่ะ",
+      "cz": "Jdu navštívit přítele v nemocnici.",
+      "sk": "Idem navštíviť priateľa v nemocnici.",
+      "czph": "čan dža paj jiam phúan thí róng pha já bán kha"
+    },
+    {
+      "th": "หมออยู่ในห้องฉุกเฉินครับ",
+      "cz": "Lékař je na pohotovosti.",
+      "sk": "Lekár je na pohotovosti.",
+      "czph": "mó jú naj hóng čuk čön khrap"
+    },
+    {
+      "th": "พยาบาลใจดีมาก",
+      "cz": "Zdravotní sestra je velmi milá.",
+      "sk": "Zdravotná sestra je veľmi milá.",
+      "czph": "phajá bán džaj dý mák"
+    },
+    {
+      "th": "กรุณากรอกประวัติผู้ป่วยค่ะ",
+      "cz": "Prosím, vyplňte kartu pacienta.",
+      "sk": "Prosím, vyplňte kartu pacienta.",
+      "czph": "kun ná krók pona vaty phú puaj kha"
+    }
+  ]
+}

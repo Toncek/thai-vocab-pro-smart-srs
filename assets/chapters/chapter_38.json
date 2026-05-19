@@ -1,0 +1,181 @@
+{
+  "chapter_id": 38,
+  "title_cz": "Hudební nástroje",
+  "title_sk": "Hudební nástroje",
+  "title_th": "Hudební nástroje",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "hudební nástroje",
+      "sk": "hudobné nástroje",
+      "th": "เครื่องดนตรี",
+      "czph": "khrúang dontrý",
+      "skph": "khrúang dontrý"
+    },
+    {
+      "cz": "xylofon",
+      "sk": "xylofón",
+      "th": "ระนาด",
+      "czph": "ranát",
+      "skph": "ranát"
+    },
+    {
+      "cz": "gong",
+      "sk": "gong",
+      "th": "ฆ้อง",
+      "czph": "khóng",
+      "skph": "khóng"
+    },
+    {
+      "cz": "buben (hudeb.)",
+      "sk": "bubon (hudeb.)",
+      "th": "กลองไทย",
+      "czph": "klóng thaj",
+      "skph": "klóng thaj"
+    },
+    {
+      "cz": "činely (malé)",
+      "sk": "cimbrá (malé)",
+      "th": "ฉิ่ง",
+      "czph": "čing",
+      "skph": "čing"
+    },
+    {
+      "cz": "housle (thajské)",
+      "sk": "husle (thajské)",
+      "th": "ซอ",
+      "czph": "só",
+      "skph": "só"
+    },
+    {
+      "cz": "citera",
+      "sk": "cetera",
+      "th": "ขิม",
+      "czph": "khym",
+      "skph": "khym"
+    },
+    {
+      "cz": "loutna",
+      "sk": "loutna",
+      "th": "จะเข้",
+      "czph": "džakhé",
+      "skph": "džakhé"
+    },
+    {
+      "cz": "flétna",
+      "sk": "flétna",
+      "th": "ขสุ่ย",
+      "czph": "khluj",
+      "skph": "khluj"
+    },
+    {
+      "cz": "koto (thaj. hud. nástroj)",
+      "sk": "koto (thaj. hud. nástroj)",
+      "th": "โกะโตะ",
+      "czph": "koto",
+      "skph": "koto"
+    },
+    {
+      "cz": "sámiseng (thaj. hud. nás.)",
+      "sk": "sámiseng (thaj. hud. nás.)",
+      "th": "ซามิเซง",
+      "czph": "sámiseng",
+      "skph": "sámiseng"
+    },
+    {
+      "cz": "biva (thaj.hud.nástroj)",
+      "sk": "biva (thaj.hud.nástroj)",
+      "th": "บิวะ",
+      "czph": "biva",
+      "skph": "biva"
+    },
+    {
+      "cz": "klavír, piano",
+      "sk": "klavír, piano",
+      "th": "เปฺยโน",
+      "czph": "pianó",
+      "skph": "pianó"
+    },
+    {
+      "cz": "housle",
+      "sk": "husle",
+      "th": "ไวโอลิน",
+      "czph": "vajólin",
+      "skph": "vajólin"
+    },
+    {
+      "cz": "kytara",
+      "sk": "kytara",
+      "th": "กีตาร์",
+      "czph": "kýtá",
+      "skph": "kýtá"
+    },
+    {
+      "cz": "trubka (hud. nástroj)",
+      "sk": "trúba (hud. nástroj)",
+      "th": "ทรัมเพ็ต",
+      "czph": "thramphet",
+      "skph": "thramphet"
+    },
+    {
+      "cz": "saxofon",
+      "sk": "saxofón",
+      "th": "แซกโซโฟน",
+      "czph": "séksófón",
+      "skph": "séksófón"
+    },
+    {
+      "cz": "varhany",
+      "sk": "varhany",
+      "th": "ออร์แกน",
+      "czph": "ókén",
+      "skph": "ókén"
+    },
+    {
+      "cz": "harmonika (foukací)",
+      "sk": "harmonika (fúkaná)",
+      "th": "หีบเพลงเป็า",
+      "czph": "hýp phléng pau",
+      "skph": "hýp phléng pau"
+    },
+    {
+      "cz": "tamburína, bubínek",
+      "sk": "tamburína, bubínek",
+      "th": "กลองซัด",
+      "czph": "klóng sat",
+      "skph": "klóng sat"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันเล่นเปียโนได้นิดหน่อยค่ะ",
+      "cz": "Umím trochu hrát na klavír.",
+      "sk": "Viem trochu hrať na klavíri.",
+      "czph": "čan lén pia nó daj nyt nój kha"
+    },
+    {
+      "th": "เขาเล่นกีตาร์เก่งมากครับ",
+      "cz": "Hraje na kytaru velmi dobře.",
+      "sk": "Hrá na gitaru veľmi dobre.",
+      "czph": "khau lén kýtá kéng mák khrap"
+    },
+    {
+      "th": "เสียงไวโอลินเพราะจัง",
+      "cz": "Zvuk houslí je nádherný.",
+      "sk": "Zvuk huslí je nádherný.",
+      "czph": "siang vajólin phro džang"
+    },
+    {
+      "th": "คุณเป่าขลุ่ยเป็นไหมคะ",
+      "cz": "Umíš hrát na flétnu?",
+      "sk": "Vieš hrať na flaute?",
+      "czph": "khun pao khluj pen maj kha"
+    },
+    {
+      "th": "เราจะไปเรียนตีกลองพรุ่งนี้ครับ",
+      "cz": "Zítra jdeme na lekci hry na bubny.",
+      "sk": "Zajtra ideme na lekciu hry na bubny.",
+      "czph": "rao dža paj rýjan tý klóng phrung ný khrap"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "chapter_id": 77,
+  "title_cz": "Svět - hory, řeky, světové strany",
+  "title_sk": "Svět - hory, řeky, světové strany",
+  "title_th": "Svět - hory, řeky, světové strany",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "svět",
+      "sk": "svet",
+      "th": "โลก",
+      "czph": "lók",
+      "skph": "lók"
+    },
+    {
+      "cz": "pohoří",
+      "sk": "pohorie",
+      "th": "เทือกเขา",
+      "czph": "thúak khau",
+      "skph": "thúak khau"
+    },
+    {
+      "cz": "Rocky Mountains",
+      "sk": "Rocky Mountains",
+      "th": "เทือกเขาร็อคกี้",
+      "czph": "thúak khau rokký",
+      "skph": "thúak khau rokký"
+    },
+    {
+      "cz": "Andy",
+      "sk": "Andy",
+      "th": "เทือกเขาแอนดีส",
+      "czph": "thúak khau éndýs",
+      "skph": "thúak khau éndýs"
+    },
+    {
+      "cz": "Alpy",
+      "sk": "Alpy",
+      "th": "เทือกเขาแอลปส",
+      "czph": "thúak khau élp",
+      "skph": "thúak khau élp"
+    },
+    {
+      "cz": "Ural",
+      "sk": "Urál",
+      "th": "เทือกเขายูราล",
+      "czph": "thúak khau júrán",
+      "skph": "thúak khau júrán"
+    },
+    {
+      "cz": "Himaláje",
+      "sk": "Himaláje",
+      "th": "เทือกเขาหิมาลัย",
+      "czph": "thúak khau hymálaj",
+      "skph": "thúak khau hymálaj"
+    },
+    {
+      "cz": "pouštˇ",
+      "sk": "púšť",
+      "th": "ทะเลทราย",
+      "czph": "thalé sáj",
+      "skph": "thalé sáj"
+    },
+    {
+      "cz": "Sahara",
+      "sk": "Sahara",
+      "th": "ทะเลทรายชาฮาร่า",
+      "czph": "thalé sáj sáhárá",
+      "skph": "thalé sáj sáhárá"
+    },
+    {
+      "cz": "Rub´al Khali",
+      "sk": "Rub´al Khali",
+      "th": "ทะเลทรายรุบแอลคาลี",
+      "czph": "thalé sáj rúp él khálí",
+      "skph": "thalé sáj rúp él khálí"
+    },
+    {
+      "cz": "řeka",
+      "sk": "řeka",
+      "th": "แม่นํ้า",
+      "czph": "mé nám",
+      "skph": "ménám"
+    },
+    {
+      "cz": "Mississippi",
+      "sk": "Mississippi",
+      "th": "แม่นํ้ามิสซิสซิปปฺ๊",
+      "czph": "ménám míssíssíppí",
+      "skph": "ménám míssíssíppí"
+    },
+    {
+      "cz": "Amazonka",
+      "sk": "Amazonka",
+      "th": "แม่นํ้าอะเมซอน",
+      "czph": "ménám ameson",
+      "skph": "ménám ameson"
+    },
+    {
+      "cz": "Dunaj",
+      "sk": "Dunaj",
+      "th": "แม่นํ้าดานูบ",
+      "czph": "ménám dánúp",
+      "skph": "ménám dánúp"
+    },
+    {
+      "cz": "Nil",
+      "sk": "Níl",
+      "th": "แม่นํ้าไนล์",
+      "czph": "ménám náj",
+      "skph": "ménám náj"
+    },
+    {
+      "cz": "Niger",
+      "sk": "Niger",
+      "th": "แม่นํ้าไนเจอร์",
+      "czph": "ménám najdžé",
+      "skph": "ménám najdžé"
+    },
+    {
+      "cz": "Kongo",
+      "sk": "Kongo",
+      "th": "แม่นํ้าคองโก",
+      "czph": "ménám khongkó",
+      "skph": "ménám khongkó"
+    },
+    {
+      "cz": "Indus",
+      "sk": "Indus",
+      "th": "แม่นํ้าสินธุ",
+      "czph": "ménám sinthu",
+      "skph": "ménám sinthu"
+    },
+    {
+      "cz": "Ganga",
+      "sk": "Ganga",
+      "th": "แม่นํ้าคงคา",
+      "czph": "ménám khongkhá",
+      "skph": "ménám khongkhá"
+    },
+    {
+      "cz": "Mekong",
+      "sk": "Mekong",
+      "th": "แม่นํ้าโขง",
+      "czph": "ménám khóng",
+      "skph": "ménám khóng"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "เทือกเขาหิมาลัยสูงมากครับ",
+      "cz": "Himaláje jsou velmi vysoké.",
+      "sk": "Himaláje sú veľmi vysoké.",
+      "czph": "thúak khau hymálaj súng mák khrap"
+    },
+    {
+      "th": "พระอาทิตย์ขึ้นทางทิศตะวันออกค่ะ",
+      "cz": "Slunce vychází na východě.",
+      "sk": "Slnko vychádza na východe.",
+      "czph": "phra áthyt khun tháng thyt tavan ók kha"
+    },
+    {
+      "th": "แม่น้ำโขงไหลผ่านหลายประเทศ",
+      "cz": "Řeka Mekong protéká mnoha zeměmi.",
+      "sk": "Rieka Mekong preteká mnohými krajinami.",
+      "czph": "mé nam khóng laj phán láj prathét"
+    },
+    {
+      "th": "ลมหนาวพัดมาจากทิศเหนือครับ",
+      "cz": "Studený vítr fouká ze severu.",
+      "sk": "Studený vietor fúka zo severu.",
+      "czph": "lom náu phat má džák thyt núa khrap"
+    },
+    {
+      "th": "เรากำลังมุ่งหน้าไปทางทิศใต้ค่ะ",
+      "cz": "Míříme na jih.",
+      "sk": "Mierime na juh.",
+      "czph": "rao kam lang mung ná paj tháng thyt táj kha"
+    }
+  ]
+}

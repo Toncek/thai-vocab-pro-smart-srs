@@ -1,0 +1,181 @@
+{
+  "chapter_id": 44,
+  "title_cz": "Restaurace I",
+  "title_sk": "Restaurace I",
+  "title_th": "Restaurace I",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "v restauraci",
+      "sk": "v reštaurácii",
+      "th": "ภายในภัตตาคาร",
+      "czph": "paj naj phat thákhán",
+      "skph": "paj naj phat thákhán"
+    },
+    {
+      "cz": "jídelní lístek",
+      "sk": "jídelní lístek",
+      "th": "รายการอาหาร",
+      "czph": "rájkán áhán",
+      "skph": "rájkán áhán"
+    },
+    {
+      "cz": "menu",
+      "sk": "jedálny lístok",
+      "th": "เมนู",
+      "czph": "ménú",
+      "skph": "ménú"
+    },
+    {
+      "cz": "číšník",
+      "sk": "číšnik",
+      "th": "พนักงานเสิร์ฟชาย",
+      "czph": "phanak ngán sép čáj",
+      "skph": "phanak ngán sép čáj"
+    },
+    {
+      "cz": "číšnice",
+      "sk": "číšnica",
+      "th": "พนักงานเสิร์ฟหญง",
+      "czph": "phanak ngán sép jing",
+      "skph": "phanak ngán sép jing"
+    },
+    {
+      "cz": "zástěra",
+      "sk": "zástera",
+      "th": "ผ้ากันเป฿๊อน",
+      "czph": "phá kan phúan",
+      "skph": "phá kan phúan"
+    },
+    {
+      "cz": "stůl",
+      "sk": "stôl",
+      "th": "โต๊ะ",
+      "czph": "to",
+      "skph": "to"
+    },
+    {
+      "cz": "židle",
+      "sk": "židle",
+      "th": "เก้าอี้",
+      "czph": "kau í",
+      "skph": "kau í"
+    },
+    {
+      "cz": "ubrousek",
+      "sk": "ubrus",
+      "th": "ผ้าเช็ดปาก",
+      "czph": "phá čet pák",
+      "skph": "phá čet pák"
+    },
+    {
+      "cz": "vlhká utěrka",
+      "sk": "vlhká utierka",
+      "th": "ผ้าเช็ดมือ",
+      "czph": "phá čet mú",
+      "skph": "phá čet mú"
+    },
+    {
+      "cz": "lžíce",
+      "sk": "lyžica",
+      "th": "ช้อน",
+      "czph": "čón",
+      "skph": "čón"
+    },
+    {
+      "cz": "vidlička",
+      "sk": "vidlička",
+      "th": "ส้อม",
+      "czph": "sóm",
+      "skph": "sóm"
+    },
+    {
+      "cz": "nůž",
+      "sk": "nôž",
+      "th": "มีด",
+      "czph": "mít",
+      "skph": "mít"
+    },
+    {
+      "cz": "chléb",
+      "sk": "chléb",
+      "th": "ขนมปัง",
+      "czph": "khanom pang",
+      "skph": "khanom pang"
+    },
+    {
+      "cz": "šálek",
+      "sk": "šálik",
+      "th": "ถ้งย",
+      "czph": "thuaj",
+      "skph": "thuaj"
+    },
+    {
+      "cz": "talíř",
+      "sk": "tanier",
+      "th": "จาน",
+      "czph": "džán",
+      "skph": "džán"
+    },
+    {
+      "cz": "popelník",
+      "sk": "popelník",
+      "th": "ที่เขี่ยบุหรี่",
+      "czph": "thý khyja burý",
+      "skph": "thý khyja burý"
+    },
+    {
+      "cz": "zápalky",
+      "sk": "zapaľky",
+      "th": "ไม้ขีดไฟ",
+      "czph": "máj kchýt faj",
+      "skph": "máj kchýt faj"
+    },
+    {
+      "cz": "zapalovač",
+      "sk": "zapaľovač",
+      "th": "ไฟแช็ค",
+      "czph": "fajčék",
+      "skph": "fajčék"
+    },
+    {
+      "cz": "cigarety",
+      "sk": "cigarety",
+      "th": "บุหรี่",
+      "czph": "burý",
+      "skph": "burý"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ขอเมนูหน่อยครับ",
+      "cz": "Mohu poprosit o jídelní lístek?",
+      "sk": "Môžem poprosiť o jedálny lístok?",
+      "czph": "khó ménú nój khrap"
+    },
+    {
+      "th": "อยากสั่งอาหารค่ะ",
+      "cz": "Chtěla bych si objednat.",
+      "sk": "Chcela by som si objednať.",
+      "czph": "ják sang á hán kha"
+    },
+    {
+      "th": "อาหารไทยจานนี้เผ็ดมาก",
+      "cz": "Tohle thajské jídlo je velmi pálivé.",
+      "sk": "Toto thajské jedlo je veľmi pikantné.",
+      "czph": "á hán thaj džán ný phet mák"
+    },
+    {
+      "th": "มีน้ำแข็งไหมครับ",
+      "cz": "Máte led?",
+      "sk": "Máte ľad?",
+      "czph": "mí nam khéng maj khrap"
+    },
+    {
+      "th": "เก็บเงินด้วยครับ",
+      "cz": "Účet, prosím.",
+      "sk": "Účet, prosím.",
+      "czph": "kep gön dúaj khrap"
+    }
+  ]
+}

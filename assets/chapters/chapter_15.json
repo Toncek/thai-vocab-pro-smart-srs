@@ -1,191 +1,181 @@
 {
   "chapter_id": 15,
-  "title_cz": "Praxe 3: Doma a při jídle",
-  "title_sk": "Prax 3: Doma a pri jedle",
-  "title_th": "ฝึกหัด 3: ที่บ้านและเวลาอาหาร",
+  "title_cz": "Přídavná jména I",
+  "title_sk": "Přídavná jména I",
+  "title_th": "Přídavná jména I",
   "level": "mírně pokročilý",
   "words": [
     {
-      "th": "บ้าน",
-      "cz": "dům",
-      "sk": "dom",
-      "czph": "bán"
+      "cz": "přídavná jména",
+      "sk": "prídavné mená",
+      "th": "คุณศัพท์",
+      "czph": "khunasap",
+      "skph": "khunasap"
     },
     {
-      "th": "ห้องครัว",
-      "cz": "kuchyně",
-      "sk": "kuchyňa",
-      "czph": "hóng khrúa"
+      "cz": "velký",
+      "sk": "veľký",
+      "th": "ใหญ่",
+      "czph": "jaj",
+      "skph": "jaj"
     },
     {
-      "th": "แอปเปิ้ล",
-      "cz": "jablko",
-      "sk": "jablko",
-      "czph": "ép pön"
+      "cz": "malý",
+      "sk": "malý",
+      "th": "เล็ก",
+      "czph": "lek",
+      "skph": "lek"
     },
     {
-      "th": "ร้านอาหาร",
-      "cz": "restaurace",
-      "sk": "reštaurácia",
-      "czph": "rán á hán"
+      "cz": "drahý",
+      "sk": "drahý",
+      "th": "แพง",
+      "czph": "phéng",
+      "skph": "phéng"
     },
     {
-      "th": "เช็คบิล",
-      "cz": "účet (zaplatit)",
-      "sk": "účet (zaplatiť)",
-      "czph": "čék bin"
+      "cz": "levný",
+      "sk": "lacný",
+      "th": "ถูก",
+      "czph": "thúk",
+      "skph": "thúk"
     },
     {
-      "th": "สะอาด",
-      "cz": "čistý",
-      "sk": "čistý",
-      "czph": "sa át"
+      "cz": "horký",
+      "sk": "horúci",
+      "th": "ร้อน",
+      "czph": "rón",
+      "skph": "rón"
     },
     {
-      "th": "อร่อย",
-      "cz": "chutný",
-      "sk": "chutný",
-      "czph": "arój"
+      "cz": "studený",
+      "sk": "studený",
+      "th": "หนาว",
+      "czph": "náu",
+      "skph": "náu"
     },
     {
-      "th": "ห้องน้ำ",
-      "cz": "koupelna",
-      "sk": "kúpeľňa",
-      "czph": "hóng nam"
+      "cz": "chladný",
+      "sk": "chladný",
+      "th": "เย็น",
+      "czph": "jen",
+      "skph": "jen"
     },
     {
-      "th": "กล้วย",
-      "cz": "banán",
-      "sk": "banán",
-      "czph": "kluaj"
+      "cz": "teplý, vlažný",
+      "sk": "teplý, vlažný",
+      "th": "อุ่น",
+      "czph": "un",
+      "skph": "un"
     },
     {
-      "th": "สั่ง",
-      "cz": "objednat",
-      "sk": "objednať",
-      "czph": "sang"
+      "cz": "vysoký",
+      "sk": "vysoký",
+      "th": "สูง",
+      "czph": "súng",
+      "skph": "súng"
     },
     {
-      "th": "ผัก",
-      "cz": "zelenina",
-      "sk": "zelenina",
-      "czph": "phak"
+      "cz": "nízký",
+      "sk": "nízky",
+      "th": "เตี้ย",
+      "czph": "tyja",
+      "skph": "tyja"
     },
     {
-      "th": "ขอ",
-      "cz": "prosit o (dejte mi)",
-      "sk": "prosiť o (dajte mi)",
-      "czph": "khó"
+      "cz": "dlouhý",
+      "sk": "dlhý",
+      "th": "ยาว",
+      "czph": "jáu",
+      "skph": "jáu"
     },
     {
-      "th": "ไม่เอา",
-      "cz": "nechci",
-      "sk": "nechcem",
-      "czph": "maj ao"
+      "cz": "krátký",
+      "sk": "krátky",
+      "th": "สั้น",
+      "czph": "san",
+      "skph": "san"
     },
     {
-      "th": "เผ็ด",
-      "cz": "pálivé",
-      "sk": "pikantné",
-      "czph": "phet"
+      "cz": "rychlý",
+      "sk": "rýchly",
+      "th": "เร็ว",
+      "czph": "reu",
+      "skph": "reu"
     },
     {
-      "th": "เตียง",
-      "cz": "postel",
-      "sk": "posteľ",
-      "czph": "týjang"
+      "cz": "pomalý",
+      "sk": "pomalý",
+      "th": "ช้า",
+      "czph": "čá",
+      "skph": "čá"
     },
     {
-      "th": "ซัก",
-      "cz": "prát",
-      "sk": "prať",
-      "czph": "sak"
+      "cz": "nový",
+      "sk": "nový",
+      "th": "ใหม่",
+      "czph": "maj",
+      "skph": "maj"
     },
     {
-      "th": "ประตู",
-      "cz": "dveře",
-      "sk": "dvere",
-      "czph": "pona tú"
+      "cz": "starý",
+      "sk": "starý",
+      "th": "เก่า",
+      "czph": "kau",
+      "skph": "kau"
     },
     {
-      "th": "จาน",
-      "cz": "talíř",
-      "sk": "tanier",
-      "czph": "džán"
+      "cz": "snadný",
+      "sk": "ľahký",
+      "th": "ง่าย",
+      "czph": "ngáj",
+      "skph": "ngáj"
     },
     {
-      "th": "สด",
-      "cz": "čerstvý",
-      "sk": "čerstvý",
-      "czph": "sot"
+      "cz": "těžký, obtížný",
+      "sk": "ťažký, náročný",
+      "th": "ยาก",
+      "czph": "ják",
+      "skph": "ják"
     },
     {
-      "th": "ทำความสะอาด",
-      "cz": "uklízet",
-      "sk": "upratovať",
-      "czph": "tham khuaám sa át"
+      "cz": "světlý",
+      "sk": "svetlý",
+      "th": "สว่าง",
+      "czph": "saváng",
+      "skph": "saváng"
     }
   ],
   "sentences": [
     {
-      "th": "บ้านของฉันสะอาด",
-      "cz": "Můj dům je čistý.",
-      "sk": "Môj dom je čistý.",
-      "czph": "bán khóng čan sa át"
+      "th": "บ้านของเขาสวยมากครับ",
+      "cz": "Jeho dům je velmi krásný.",
+      "sk": "Jeho dom je veľmi krásny.",
+      "czph": "bán khóng khau suaj mák khrap"
     },
     {
-      "th": "สั่งอาหารในห้องครัว",
-      "cz": "Objednat jídlo v kuchyni.",
-      "sk": "Objednať jedlo v kuchyni.",
-      "czph": "sang á hán naj hóng khrúa"
+      "th": "อาหารร้านนี้อร่อยที่สุด",
+      "cz": "Jídlo v této restauraci je nejchutnější.",
+      "sk": "Jedlo v tejto reštaurácii je najchutnejšie.",
+      "czph": "á hán rán ný arój thí sut"
     },
     {
-      "th": "ขอแอปเปิ้ลสองลูก",
-      "cz": "Prosím dvě jablka.",
-      "sk": "Prosím dve jablká.",
-      "czph": "khó ép pön sóng lúk"
+      "th": "วันนี้อากาศร้อนมากค่ะ",
+      "cz": "Dnes je velmi horké počasí.",
+      "sk": "Dnes je veľmi horúce počasie.",
+      "czph": "van ný ákát rón mák kha"
     },
     {
-      "th": "ผมอยากได้กล้วยสด",
-      "cz": "Chci čerstvé banány.",
-      "sk": "Chcem čerstvé banány.",
-      "czph": "phom ják daj kluaj sot"
+      "th": "แมวตัวนั้นน่ารักจัง",
+      "cz": "Ta kočka je tak roztomilá.",
+      "sk": "Tá mačka je taká roztomilá.",
+      "czph": "maéu túa nan ná rak džang"
     },
     {
-      "th": "แม่ทำความสะอาดห้องน้ำ",
-      "cz": "Matka uklízí koupelnu.",
-      "sk": "Matka upratuje kúpeľňu.",
-      "czph": "mé tham khuaám sa át hóng nam"
-    },
-    {
-      "th": "ไม่เอาผักครับ",
-      "cz": "Nechci zeleninu.",
-      "sk": "Nechcem zeleninu.",
-      "czph": "maj ao phak khrap"
-    },
-    {
-      "th": "พ่อซักเสื้อผ้า",
-      "cz": "Otec pere oblečení.",
-      "sk": "Otec perie oblečenie.",
-      "czph": "phó sak súa phá"
-    },
-    {
-      "th": "อาหารร้านนี้อร่อย",
-      "cz": "Jídlo v této restauraci je chutné.",
-      "sk": "Jedlo v tejto reštaurácii je chutné.",
-      "czph": "á hán rán ný arój"
-    },
-    {
-      "th": "ปิดประตูห้องน้ำ",
-      "cz": "Zavři dveře od koupelny.",
-      "sk": "Zatvor dvere od kúpeľne.",
-      "czph": "pit pona tú hóng nam"
-    },
-    {
-      "th": "เช็คบิลด้วยครับ",
-      "cz": "Účet, prosím.",
-      "sk": "Účet, prosím.",
-      "czph": "čék bin dúaj khrap"
+      "th": "กระเป๋าใบนี้ราคาแพงเกินไปครับ",
+      "cz": "Tato taška je příliš drahá.",
+      "sk": "Táto taška je príliš drahá.",
+      "czph": "kona pao baj ný rá khá phéng kön paj khrap"
     }
   ]
 }

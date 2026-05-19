@@ -1,0 +1,181 @@
+{
+  "chapter_id": 33,
+  "title_cz": "Koupelna",
+  "title_sk": "Koupelna",
+  "title_th": "Koupelna",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "koupelna",
+      "sk": "kúpeľňa",
+      "th": "ห้องนํ้า",
+      "czph": "hóng nám",
+      "skph": "hóng nám"
+    },
+    {
+      "cz": "vana",
+      "sk": "vaňa",
+      "th": "อ่างอาบนํ้า",
+      "czph": "áng ápnám",
+      "skph": "áng ápnám"
+    },
+    {
+      "cz": "kohoutek (vodovodní)",
+      "sk": "kohoutek (vodovodní)",
+      "th": "ก๊อกปรับทางนํ้า",
+      "czph": "kók phrap thang nám",
+      "skph": "kók phrap thang nám"
+    },
+    {
+      "cz": "zátka, špunt",
+      "sk": "zátka, kolík",
+      "th": "จุก",
+      "czph": "džuk",
+      "skph": "džuk"
+    },
+    {
+      "cz": "odpad (např. u vany)",
+      "sk": "odpad (napr. pri vani)",
+      "th": "ท่อนํ้าทิ้ง",
+      "czph": "thó nám thyg",
+      "skph": "thó nám thyg"
+    },
+    {
+      "cz": "sprcha (hlavice,tryska)",
+      "sk": "sprcha (hlavice, tryska)",
+      "th": "ฝกบัว",
+      "czph": "fak bua",
+      "skph": "fak bua"
+    },
+    {
+      "cz": "mýdlo",
+      "sk": "mydlo",
+      "th": "สปู็",
+      "czph": "sabú",
+      "skph": "sabú"
+    },
+    {
+      "cz": "houba (mycí)",
+      "sk": "hubka (čistiaca)",
+      "th": "ฟองนํ้า",
+      "czph": "fóng nám",
+      "skph": "fóng nám"
+    },
+    {
+      "cz": "kartáček (na nehty)",
+      "sk": "kartáček (na nehty)",
+      "th": "แปรงขัดเล็บ",
+      "czph": "préng khat lep",
+      "skph": "préng khat lep"
+    },
+    {
+      "cz": "pleťová voda (lotion)",
+      "sk": "pleťová voda (lotion)",
+      "th": "โลชั่น",
+      "czph": "lóčan",
+      "skph": "lóčan"
+    },
+    {
+      "cz": "mýdlo (tekuté)",
+      "sk": "mydlo (tekuté)",
+      "th": "สบู่หลว",
+      "czph": "sabú léu",
+      "skph": "sabú léu"
+    },
+    {
+      "cz": "kondicionér (na vlasy)",
+      "sk": "kondicionér (na vlasy)",
+      "th": "ครีมนวดผม",
+      "czph": "khrým nuat phom",
+      "skph": "khrým nuat phom"
+    },
+    {
+      "cz": "šampón",
+      "sk": "šampón",
+      "th": "แชมพู",
+      "czph": "čemphú",
+      "skph": "čemphú"
+    },
+    {
+      "cz": "závěs okolo sprchy",
+      "sk": "záves okolo sprchy",
+      "th": "ม่านห้องนํ้า",
+      "czph": "mán hóng nám",
+      "skph": "mán hóng nám"
+    },
+    {
+      "cz": "tyč na závěs",
+      "sk": "tyč na závěs",
+      "th": "ราวผ้าม่าน",
+      "czph": "ráu phá mán",
+      "skph": "ráu phá mán"
+    },
+    {
+      "cz": "zrcadlo",
+      "sk": "zrkadlo",
+      "th": "กระจก",
+      "czph": "kradžok",
+      "skph": "kradžok"
+    },
+    {
+      "cz": "štětka na holení",
+      "sk": "štetka na holenie",
+      "th": "แปรงโกมหนวด",
+      "czph": "préng kón nuat",
+      "skph": "préng kón nuat"
+    },
+    {
+      "cz": "pasta na zuby",
+      "sk": "zubná pasta",
+      "th": "ยาสีฟัน",
+      "czph": "já sí fan",
+      "skph": "já sí fan"
+    },
+    {
+      "cz": "kartáček na zuby",
+      "sk": "zubná kefka",
+      "th": "แปรงสีฟัน",
+      "czph": "préng sí fan",
+      "skph": "préng sí fan"
+    },
+    {
+      "cz": "holicí strojek",
+      "sk": "holiaci strojček",
+      "th": "มีดโกน",
+      "czph": "mít kón",
+      "skph": "mít kón"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ห้องน้ำอยู่ทางไหนครับ",
+      "cz": "Kde je koupelna?",
+      "sk": "Kde je kúpeľňa?",
+      "czph": "hóng nam jú tháng naj khrap"
+    },
+    {
+      "th": "ฉันกำลังจะไปอาบน้ำค่ะ",
+      "cz": "Jdu se osprchovat.",
+      "sk": "Idem sa osprchovať.",
+      "czph": "čan kam lang dža paj áp nam kha"
+    },
+    {
+      "th": "สบู่อยู่ในตู้ครับ",
+      "cz": "Mýdlo je ve skříňce.",
+      "sk": "Mydlo je v skrinke.",
+      "czph": "sabú jú naj tú khrap"
+    },
+    {
+      "th": "ขอยืมผ้าเช็ดตัวหน่อยได้ไหม",
+      "cz": "Mohu si půjčit ručník?",
+      "sk": "Môžem si požičať uterák?",
+      "czph": "khó júm phá čet tua nój daj maj"
+    },
+    {
+      "th": "ยาสีฟันหมดแล้วค่ะ",
+      "cz": "Zubní pasta došla.",
+      "sk": "Zubná pasta došla.",
+      "czph": "já sí fan mot léu kha"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/billing_service.dart';
@@ -23,6 +24,10 @@ class ChapterAccessService {
   }
 
   bool canAccess(int chapterId, AccessTier userTier) {
+    if (kDebugMode) {
+      return true;
+    }
+    
     final requiredTier = getTierForChapter(chapterId);
 
     switch (userTier) {

@@ -1,0 +1,181 @@
+{
+  "chapter_id": 51,
+  "title_cz": "Letiště",
+  "title_sk": "Letiště",
+  "title_th": "Letiště",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "na letišti",
+      "sk": "na letisku",
+      "th": "ที่สนามบิน",
+      "czph": "thý sanám bin",
+      "skph": "thý sanám bin"
+    },
+    {
+      "cz": "odlet",
+      "sk": "odlet",
+      "th": "ออกเดินทาง",
+      "czph": "ók dént háng",
+      "skph": "ók dént háng"
+    },
+    {
+      "cz": "přílet",
+      "sk": "přílet",
+      "th": "ถึง",
+      "czph": "thúng",
+      "skph": "thúng"
+    },
+    {
+      "cz": "čekat na přílet",
+      "sk": "čakať na prílet",
+      "th": "รับผู้โดยสาร",
+      "czph": "rap phú dój sán",
+      "skph": "rap phú dój sán"
+    },
+    {
+      "cz": "vyprovodit",
+      "sk": "odviezť",
+      "th": "ส่ง",
+      "czph": "song",
+      "skph": "song"
+    },
+    {
+      "cz": "letadlo",
+      "sk": "lietadlo",
+      "th": "เครื่องบิน",
+      "czph": "khrúang bin",
+      "skph": "khrúang bin"
+    },
+    {
+      "cz": "letadlo osobní",
+      "sk": "osobné lietadlo",
+      "th": "เครื่องบินโดยสาร",
+      "czph": "khrúang bin dój sán",
+      "skph": "khrúang bin dój sán"
+    },
+    {
+      "cz": "letiště",
+      "sk": "letisko",
+      "th": "สนามบิน",
+      "czph": "sanám bin",
+      "skph": "sanám bin"
+    },
+    {
+      "cz": "departure lobby",
+      "sk": "departure lobby",
+      "th": "ลอบบี้ขาออก",
+      "czph": "lopbí khá ók",
+      "skph": "lopbí khá ók"
+    },
+    {
+      "cz": "arrival lobby",
+      "sk": "arrival lobby",
+      "th": "ลอบบี้ขาเข้า",
+      "czph": "lopbí khá khao",
+      "skph": "lopbí khá khao"
+    },
+    {
+      "cz": "letový řád",
+      "sk": "letový rozpis",
+      "th": "ตารางการบิน",
+      "czph": "taráng kán bin",
+      "skph": "taráng kán bin"
+    },
+    {
+      "cz": "let, letět",
+      "sk": "let, lietať",
+      "th": "บิน",
+      "czph": "bin",
+      "skph": "bin"
+    },
+    {
+      "cz": "letecká linka",
+      "sk": "letecká linka",
+      "th": "สายการบิน",
+      "czph": "sáj kán bin",
+      "skph": "sáj kán bin"
+    },
+    {
+      "cz": "letuška",
+      "sk": "letuška",
+      "th": "กราวนดํโฮสเตส",
+      "czph": "kráu hóstes",
+      "skph": "kráu hóstes"
+    },
+    {
+      "cz": "stevardka",
+      "sk": "stevardka",
+      "th": "แอรํโฮสเตส",
+      "czph": "éhóstét",
+      "skph": "éhóstét"
+    },
+    {
+      "cz": "stevard",
+      "sk": "stevard",
+      "th": "สจ๊วต",
+      "czph": "sadžuat",
+      "skph": "sadžuat"
+    },
+    {
+      "cz": "pilot, kapitán",
+      "sk": "pilot, kapitán",
+      "th": "กัปตัน",
+      "czph": "kaptan",
+      "skph": "kaptan"
+    },
+    {
+      "cz": "letenka",
+      "sk": "letenka",
+      "th": "ตั๋วเครื่องบิน",
+      "czph": "tua khrúang bin",
+      "skph": "tua khrúang bin"
+    },
+    {
+      "cz": "palubní lístek",
+      "sk": "palubný lístok",
+      "th": "บัตรขึ้นเครื่อง",
+      "czph": "bat khun khrúang",
+      "skph": "bat khun khrúang"
+    },
+    {
+      "cz": "přistávací dráha",
+      "sk": "pristávacia dráha",
+      "th": "ลานบิน",
+      "czph": "lán bin",
+      "skph": "lán bin"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "สนามบินสุวรรณภูมิใหญ่มากครับ",
+      "cz": "Letiště Suvarnabhumi je velmi velké.",
+      "sk": "Letisko Suvarnabhumi je veľmi veľké.",
+      "czph": "sanám bin su van phúmi jaj mák khrap"
+    },
+    {
+      "th": "กรุณาแสดงหนังสือเดินทางค่ะ",
+      "cz": "Prosím, ukažte svůj cestovní pas.",
+      "sk": "Prosím, ukážte svoj cestovný pas.",
+      "czph": "kun ná sédng nangsú dön tháng kha"
+    },
+    {
+      "th": "เครื่องบินจะลงจอดเวลาไหนครับ",
+      "cz": "V kolik hodin letadlo přistane?",
+      "sk": "O koľkej hodine lietadlo pristane?",
+      "czph": "khrúang bin dža long džót velá naj khrap"
+    },
+    {
+      "th": "กระเป๋าใบนี้หนักเกินไปค่ะ",
+      "cz": "Toto zavazadlo má nadváhu.",
+      "sk": "Táto batožina má nadváhu.",
+      "czph": "kona pao baj ný nak kön paj kha"
+    },
+    {
+      "th": "เราต้องไปรอที่ประตูทางออกครับ",
+      "cz": "Musíme jít čekat k odletové bráně.",
+      "sk": "Musíme ísť čakať k odletovej bráne.",
+      "czph": "rao tóng paj ró thí pratú thángók khrap"
+    }
+  ]
+}

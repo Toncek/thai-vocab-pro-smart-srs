@@ -1,0 +1,181 @@
+{
+  "chapter_id": 55,
+  "title_cz": "Lidské tělo - kostra",
+  "title_sk": "Lidské tělo - kostra",
+  "title_th": "Lidské tělo - kostra",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "lidské tělo",
+      "sk": "ľudské telo",
+      "th": "ร่างกายมนุษย์",
+      "czph": "ráng káj manut",
+      "skph": "ráng káj manut"
+    },
+    {
+      "cz": "kostra",
+      "sk": "kostra",
+      "th": "โครงกระดกู",
+      "czph": "khrong kradúk",
+      "skph": "khrong kradúk"
+    },
+    {
+      "cz": "lebka",
+      "sk": "lebka",
+      "th": "กระโหลกศีรษะ",
+      "czph": "kralók sísa",
+      "skph": "kralók sísa"
+    },
+    {
+      "cz": "lopatka",
+      "sk": "lopatka",
+      "th": "กระดูกสะบัก",
+      "czph": "kradúk sabak",
+      "skph": "kradúk sabak"
+    },
+    {
+      "cz": "klíční kost",
+      "sk": "klíčna kost",
+      "th": "กระดูกไหปลาร้า",
+      "czph": "kradúk hajplárá",
+      "skph": "kradúk hajplárá"
+    },
+    {
+      "cz": "prsní kost",
+      "sk": "prsná kost",
+      "th": "กระดูกหน้าอก",
+      "czph": "kradúk náok",
+      "skph": "kradúk náok"
+    },
+    {
+      "cz": "žebro",
+      "sk": "žebro",
+      "th": "กระดูกซี่โครง",
+      "czph": "kradúk síkhróng",
+      "skph": "kradúk síkhróng"
+    },
+    {
+      "cz": "páteř",
+      "sk": "chrbtica",
+      "th": "กระดูกสันหลัง",
+      "czph": "kradúk sanlang",
+      "skph": "kradúk sanlang"
+    },
+    {
+      "cz": "pánev",
+      "sk": "pánev",
+      "th": "กระดูกบั้นเอว",
+      "czph": "kradúk ban éu",
+      "skph": "kradúk ban éu"
+    },
+    {
+      "cz": "koleno (jablko)",
+      "sk": "koleno (jablko)",
+      "th": "ลูกสะบ้า",
+      "czph": "lúk sabá",
+      "skph": "lúk sabá"
+    },
+    {
+      "cz": "tělo",
+      "sk": "telo",
+      "th": "ร่างกาย",
+      "czph": "ráng káj",
+      "skph": "ráng káj"
+    },
+    {
+      "cz": "vlasy",
+      "sk": "vlasy",
+      "th": "เส้นผม",
+      "czph": "sen phom",
+      "skph": "sen phom"
+    },
+    {
+      "cz": "obličej",
+      "sk": "tvár",
+      "th": "ใบหน้า",
+      "czph": "baj ná",
+      "skph": "baj ná"
+    },
+    {
+      "cz": "ústa",
+      "sk": "ústa",
+      "th": "ปาก",
+      "czph": "pák",
+      "skph": "pák"
+    },
+    {
+      "cz": "brada",
+      "sk": "brada",
+      "th": "คาง",
+      "czph": "kháng",
+      "skph": "kháng"
+    },
+    {
+      "cz": "krk",
+      "sk": "krk",
+      "th": "คอ",
+      "czph": "khó",
+      "skph": "khó"
+    },
+    {
+      "cz": "ohryzek",
+      "sk": "ohryzek",
+      "th": "ลูกกระเดือก",
+      "czph": "lúk kradúak",
+      "skph": "lúk kradúak"
+    },
+    {
+      "cz": "rameno",
+      "sk": "rameno",
+      "th": "ไหล่ / บ่า",
+      "czph": "laj / bá",
+      "skph": "laj / bá"
+    },
+    {
+      "cz": "paže (celá)",
+      "sk": "ruka (celá)",
+      "th": "แขน",
+      "czph": "khén",
+      "skph": "khén"
+    },
+    {
+      "cz": "paže (horní část)",
+      "sk": "paže (horní část)",
+      "th": "ต้นแขน",
+      "czph": "ton khén",
+      "skph": "ton khén"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "กระดูกแขนหักครับ",
+      "cz": "Kost v paži je zlomená.",
+      "sk": "Kosť v ruke je zlomená.",
+      "czph": "kona dúk khén hak khrap"
+    },
+    {
+      "th": "คุณหมอจะเอกซเรย์กระดูกสันหลังค่ะ",
+      "cz": "Doktor udělá rentgen páteře.",
+      "sk": "Doktor urobí röntgen chrbtice.",
+      "czph": "khun mó dža ékt ré kradúk sanlang kha"
+    },
+    {
+      "th": "ดื่มนมช่วยให้กระดูกแข็งแรง",
+      "cz": "Pití mléka pomáhá posilovat kosti.",
+      "sk": "Pitie mlieka pomáha posilňovať kosti.",
+      "czph": "dúm nom čuaj haj kona dúk khéng réng"
+    },
+    {
+      "th": "กระโหลกศีรษะป้องกันสมองครับ",
+      "cz": "Lebka chrání mozek.",
+      "sk": "Lebka chráni mozog.",
+      "czph": "kralók sísa póng kan samóng khrap"
+    },
+    {
+      "th": "ฉันปวดข้อเข่ามากค่ะ",
+      "cz": "Velmi mě bolí kolenní kloub.",
+      "sk": "Veľmi ma bolí kolenný kĺb.",
+      "czph": "čan puat khó khao mák kha"
+    }
+  ]
+}

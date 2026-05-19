@@ -1,0 +1,181 @@
+{
+  "chapter_id": 50,
+  "title_cz": "Železnice",
+  "title_sk": "Železnice",
+  "title_th": "Železnice",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "železnice",
+      "sk": "železnica",
+      "th": "การรถไฟ",
+      "czph": "kán rot faj",
+      "skph": "kán rot faj"
+    },
+    {
+      "cz": "nádraží",
+      "sk": "stanica",
+      "th": "สถานีรถไฟ",
+      "czph": "satháný rot faj",
+      "skph": "satháný rot faj"
+    },
+    {
+      "cz": "pokladna (na jízdenky)",
+      "sk": "pokladna (na jízdenky)",
+      "th": "ที่ขายตั๋ว",
+      "czph": "thý kháj tua",
+      "skph": "thý kháj tua"
+    },
+    {
+      "cz": "jízdní řád",
+      "sk": "jazdný poriadok",
+      "th": "ตารางเวลาเดินรถ",
+      "czph": "táráng vélá dén rot",
+      "skph": "táráng vélá dén rot"
+    },
+    {
+      "cz": "východ (brána)",
+      "sk": "východ (brána)",
+      "th": "ทางเข้าชานชลา",
+      "czph": "tháng khao čánčalá",
+      "skph": "tháng khao čánčalá"
+    },
+    {
+      "cz": "nástupiště",
+      "sk": "nástupište",
+      "th": "ชานชลา",
+      "czph": "čánčalá",
+      "skph": "čánčalá"
+    },
+    {
+      "cz": "kolejnice",
+      "sk": "koľaje",
+      "th": "รางรถไฟ",
+      "czph": "ráng rot faj",
+      "skph": "ráng rot faj"
+    },
+    {
+      "cz": "vlak",
+      "sk": "vlak",
+      "th": "รถไฟ",
+      "czph": "rot faj",
+      "skph": "rot faj"
+    },
+    {
+      "cz": "první třída",
+      "sk": "první třída",
+      "th": "ชั้นหนึ่ง",
+      "czph": "čan núng",
+      "skph": "čan núng"
+    },
+    {
+      "cz": "druhá třída",
+      "sk": "druhá trieda",
+      "th": "ชั้นสอง",
+      "czph": "čan sóng",
+      "skph": "čan sóng"
+    },
+    {
+      "cz": "třetí třída",
+      "sk": "tretia trieda",
+      "th": "ชั้นสาม",
+      "czph": "čan sám",
+      "skph": "čan sám"
+    },
+    {
+      "cz": "expres",
+      "sk": "expres",
+      "th": "รถด่วน",
+      "czph": "rot duan",
+      "skph": "rot duan"
+    },
+    {
+      "cz": "osobní vlak",
+      "sk": "osobný vlak",
+      "th": "รถธรรมดา",
+      "czph": "rot tham madá",
+      "skph": "rot tham madá"
+    },
+    {
+      "cz": "spací vagón",
+      "sk": "spací vagon",
+      "th": "รถนอน",
+      "czph": "rot nón",
+      "skph": "rot nón"
+    },
+    {
+      "cz": "jídelní vagón",
+      "sk": "jídelní vagón",
+      "th": "รถเสบียง",
+      "czph": "rot sabijang",
+      "skph": "rot sabijang"
+    },
+    {
+      "cz": "nákladní vagón",
+      "sk": "nákladný vagon",
+      "th": "รถสินค้า",
+      "czph": "rot sinkhá",
+      "skph": "rot sinkhá"
+    },
+    {
+      "cz": "vlak",
+      "sk": "vlak",
+      "th": "ขบวนรถ",
+      "czph": "khabuan rot",
+      "skph": "khabuan rot"
+    },
+    {
+      "cz": "jízdenka",
+      "sk": "jízdenka",
+      "th": "ตั๋ว",
+      "czph": "tua",
+      "skph": "tua"
+    },
+    {
+      "cz": "sedadlo",
+      "sk": "sedadlo",
+      "th": "ที่นั่ง",
+      "czph": "thý nang",
+      "skph": "thý nang"
+    },
+    {
+      "cz": "cestující, pasažér",
+      "sk": "cestujúci, pasažier",
+      "th": "ผู้โดยสาร",
+      "czph": "phú dój sán",
+      "skph": "phú dój sán"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "สถานีรถไฟอยู่ไกลไหมครับ",
+      "cz": "Je vlakové nádraží daleko?",
+      "sk": "Je vlaková stanica ďaleko?",
+      "czph": "satháný rot faj jú klaj maj khrap"
+    },
+    {
+      "th": "รถไฟจะออกเวลาแปดโมงเช้าค่ะ",
+      "cz": "Vlak odjíždí v osm hodin ráno.",
+      "sk": "Vlak odchádza o ôsmej hodine ráno.",
+      "czph": "rot faj dža aok velá paét móng čau kha"
+    },
+    {
+      "th": "ซื้อตั๋วรถไฟที่ช่องไหนครับ",
+      "cz": "U které přepážky mohu koupit jízdenku na vlak?",
+      "sk": "Pri ktorej priehradke môžem kúpiť lístok na vlak?",
+      "czph": "sú tua rot faj thí čóng naj khrap"
+    },
+    {
+      "th": "ชานชาลาที่สามอยู่ทางซ้ายมือ",
+      "cz": "Nástupiště tři je na levé straně.",
+      "sk": "Nástupište tri je na ľavej strane.",
+      "czph": "čán čá lá thí sám jú tháng sáj mü"
+    },
+    {
+      "th": "ฉันชอบนั่งรถไฟตู้นอนค่ะ",
+      "cz": "Ráda jezdím lůžkovým vlakem.",
+      "sk": "Rada cestujem lôžkovým vlakom.",
+      "czph": "čan čóp nang rot faj tú nón kha"
+    }
+  ]
+}

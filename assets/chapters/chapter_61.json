@@ -1,0 +1,181 @@
+{
+  "chapter_id": 61,
+  "title_cz": "Zvířata - plazi, savci",
+  "title_sk": "Zvířata - plazi, savci",
+  "title_th": "Zvířata - plazi, savci",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "zvířata",
+      "sk": "zvieratá",
+      "th": "สัตว์",
+      "czph": "sat",
+      "skph": "sat"
+    },
+    {
+      "cz": "plazi",
+      "sk": "plazy",
+      "th": "สัตว์เลื้อยคลาน",
+      "czph": "sat luaj khlán",
+      "skph": "sat luaj khlán"
+    },
+    {
+      "cz": "krokodýl",
+      "sk": "krokodýl",
+      "th": "จระเข้",
+      "czph": "džarakhé",
+      "skph": "džarakhé"
+    },
+    {
+      "cz": "želva (sladkovodní)",
+      "sk": "korytnačka (sladkovodná)",
+      "th": "เต่าบก",
+      "czph": "tau bok",
+      "skph": "tau bok"
+    },
+    {
+      "cz": "želva (mořská)",
+      "sk": "korytnačka (morská)",
+      "th": "เต่าทะเล",
+      "czph": "tau thalé",
+      "skph": "tau thalé"
+    },
+    {
+      "cz": "krunýř, ulita (zoo)",
+      "sk": "krunýř, ulita (zoo)",
+      "th": "กระดอง",
+      "czph": "kradóng",
+      "skph": "kradóng"
+    },
+    {
+      "cz": "úhoř",
+      "sk": "úhor",
+      "th": "ปลาไหล",
+      "czph": "plálai",
+      "skph": "plálai"
+    },
+    {
+      "cz": "had",
+      "sk": "had",
+      "th": "งู",
+      "czph": "ngú",
+      "skph": "ngú"
+    },
+    {
+      "cz": "kobra",
+      "sk": "kobra",
+      "th": "งูเห่า",
+      "czph": "ngú háu",
+      "skph": "ngú háu"
+    },
+    {
+      "cz": "chameleon",
+      "sk": "chameleon",
+      "th": "กิ้งก่า",
+      "czph": "kyng ká",
+      "skph": "kyng ká"
+    },
+    {
+      "cz": "iguana",
+      "sk": "iguana",
+      "th": "ตะกวด",
+      "czph": "takuat",
+      "skph": "takuat"
+    },
+    {
+      "cz": "ještěrka",
+      "sk": "jašterica",
+      "th": "จิ้งจก",
+      "czph": "džingdžok",
+      "skph": "džingdžok"
+    },
+    {
+      "cz": "žába",
+      "sk": "žaba",
+      "th": "กบ",
+      "czph": "kop",
+      "skph": "kop"
+    },
+    {
+      "cz": "pulec",
+      "sk": "pulec",
+      "th": "ลูกอ๊อด",
+      "czph": "lúk ót",
+      "skph": "lúk ót"
+    },
+    {
+      "cz": "savci",
+      "sk": "savce",
+      "th": "สัตว์เลี้ยงลกู ด้วยนม",
+      "czph": "sat líjang lúk duaj nom",
+      "skph": "sat líjang lúk duaj nom"
+    },
+    {
+      "cz": "slon",
+      "sk": "slon",
+      "th": "ช้าง",
+      "czph": "čáng",
+      "skph": "čáng"
+    },
+    {
+      "cz": "chobot",
+      "sk": "chobot",
+      "th": "งวง",
+      "czph": "nguang",
+      "skph": "nguang"
+    },
+    {
+      "cz": "kel (sloní)",
+      "sk": "kel (sloní)",
+      "th": "งา",
+      "czph": "ngá",
+      "skph": "ngá"
+    },
+    {
+      "cz": "žirafa",
+      "sk": "žirafa",
+      "th": "ยีราฟ",
+      "czph": "jíráf",
+      "skph": "jíráf"
+    },
+    {
+      "cz": "zebra",
+      "sk": "zebra",
+      "th": "ม้าลาย",
+      "czph": "má láj",
+      "skph": "má láj"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "งูตัวนั้นมีพิษอันตรายมากครับ",
+      "cz": "Tento had je velmi jedovatý a nebezpečný.",
+      "sk": "Tento had je veľmi jedovatý a nebezpečný.",
+      "czph": "ngú túa nan mí phit an tráj mák khrap"
+    },
+    {
+      "th": "ฉันไปดูช้างที่สวนสัตว์ค่ะ",
+      "cz": "Šla jsem se podívat na slony v zoo.",
+      "sk": "Išla som sa pozrieť na slony v zoo.",
+      "czph": "čan paj dú čáng thí suan sat kha"
+    },
+    {
+      "th": "เสือวิ่งเร็วมาก",
+      "cz": "Tygr běží velmi rychle.",
+      "sk": "Tiger beží veľmi rýchlo.",
+      "czph": "súa ving reu mák"
+    },
+    {
+      "th": "เต่าคลานช้าๆ บนพื้นทรายครับ",
+      "cz": "Želva se plazí pomalu po písku.",
+      "sk": "Korytnačka sa plazí pomaly po piesku.",
+      "czph": "tao khlán čá čá bon phún sáj khrap"
+    },
+    {
+      "th": "ลิงชอบกินกล้วยค่ะ",
+      "cz": "Opice rády jedí banány.",
+      "sk": "Opice rady jedia banány.",
+      "czph": "ling čóp kin kluaj kha"
+    }
+  ]
+}

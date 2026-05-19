@@ -1,0 +1,181 @@
+{
+  "chapter_id": 29,
+  "title_cz": "Vstupní hala",
+  "title_sk": "Vstupní hala",
+  "title_th": "Vstupní hala",
+  "level": "mírně pokročilý",
+  "words": [
+    {
+      "cz": "vstupní hala",
+      "sk": "vstupná hala",
+      "th": "ห้องโถง",
+      "czph": "hóng thóng",
+      "skph": "hóng thóng"
+    },
+    {
+      "cz": "dveře",
+      "sk": "dvere",
+      "th": "ประต ู",
+      "czph": "pratú",
+      "skph": "pratú"
+    },
+    {
+      "cz": "zástrčka",
+      "sk": "zástrčka",
+      "th": "กลอน",
+      "czph": "klón",
+      "skph": "klón"
+    },
+    {
+      "cz": "zámek (na klíč)",
+      "sk": "zámok (na kľúč)",
+      "th": "แม่กุญแง",
+      "czph": "maé kundžaé",
+      "skph": "maé kundžaé"
+    },
+    {
+      "cz": "zámek (visací)",
+      "sk": "visací zámok",
+      "th": "ล็อค",
+      "czph": "lok",
+      "skph": "lok"
+    },
+    {
+      "cz": "klika (kulovitá u dveří)",
+      "sk": "klinka (guľatá pri dverách)",
+      "th": "ลูกบิด",
+      "czph": "lúk bit",
+      "skph": "lúk bit"
+    },
+    {
+      "cz": "závěs (u dveří)",
+      "sk": "záves (pri dverách)",
+      "th": "บานพับ",
+      "czph": "bán phap",
+      "skph": "bán phap"
+    },
+    {
+      "cz": "klíč",
+      "sk": "kľúč",
+      "th": "กุญแจ",
+      "czph": "kundžaé",
+      "skph": "kundžaé"
+    },
+    {
+      "cz": "vypínač",
+      "sk": "vypínač",
+      "th": "สวิตช์ไฟ",
+      "czph": "savit faj",
+      "skph": "savit faj"
+    },
+    {
+      "cz": "věšák",
+      "sk": "vesták",
+      "th": "ตะขอแขวนเ อ",
+      "czph": "takhó khvén súa",
+      "skph": "takhó khvén súa"
+    },
+    {
+      "cz": "světlo (lampa)",
+      "sk": "svetlo (lampa)",
+      "th": "ดวงไฟ",
+      "czph": "duang faj",
+      "skph": "duang faj"
+    },
+    {
+      "cz": "obraz",
+      "sk": "obraz",
+      "th": "รูปภาพ",
+      "czph": "rúp pháp",
+      "skph": "rúp pháp"
+    },
+    {
+      "cz": "schodiště",
+      "sk": "schodisko",
+      "th": "บันได",
+      "czph": "bandaj",
+      "skph": "bandaj"
+    },
+    {
+      "cz": "zábradlí",
+      "sk": "zábradlie",
+      "th": "ราวบันได",
+      "czph": "ráu bandaj",
+      "skph": "ráu bandaj"
+    },
+    {
+      "cz": "schod, stupeň",
+      "sk": "schod, stupeň",
+      "th": "ขั้นบันได",
+      "czph": "khán bandaj",
+      "skph": "khán bandaj"
+    },
+    {
+      "cz": "dolní patro, přízemí",
+      "sk": "dolné poschodie, prízemie",
+      "th": "ชั้นล่าง",
+      "czph": "čan láng",
+      "skph": "čan láng"
+    },
+    {
+      "cz": "horní patro",
+      "sk": "horné poschodie",
+      "th": "ชั้นบน",
+      "czph": "čan bon",
+      "skph": "čan bon"
+    },
+    {
+      "cz": "podlaha",
+      "sk": "podlaha",
+      "th": "พื้นห้อง",
+      "czph": "phún hóng",
+      "skph": "phún hóng"
+    },
+    {
+      "cz": "rohožka",
+      "sk": "rohožka",
+      "th": "พรมเช๊ดเท้า",
+      "czph": "phrom čét tháu",
+      "skph": "phrom čét tháu"
+    },
+    {
+      "cz": "koberec",
+      "sk": "koberec",
+      "th": "พรมห้อง",
+      "czph": "phrom hóng",
+      "skph": "phrom hóng"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "กรุณาถอดรองเท้าก่อนเข้าบ้านครับ",
+      "cz": "Před vstupem do domu si prosím zujte boty.",
+      "sk": "Pred vstupom do domu si prosím vyzujte topánky.",
+      "czph": "kun ná thót róng thau kón khao bán khrap"
+    },
+    {
+      "th": "วางกุญแจไว้บนโต๊ะนะคะ",
+      "cz": "Položte klíče na stůl.",
+      "sk": "Položte kľúče na stôl.",
+      "czph": "váng kundžaé vaj bon to na kha"
+    },
+    {
+      "th": "ฉันแขวนเสื้อโค้ทไว้ที่นี่ค่ะ",
+      "cz": "Tady jsem si pověsila kabát.",
+      "sk": "Tu som si zavesila kabát.",
+      "czph": "čan khéuan súa khót vaj thí ný kha"
+    },
+    {
+      "th": "ไฟในโถงทางเดินสว่างดีครับ",
+      "cz": "Světlo na chodbě je jasné.",
+      "sk": "Svetlo na chodbe je jasné.",
+      "czph": "faj naj thóng tháng dén saváng dý khrap"
+    },
+    {
+      "th": "เช็ดเท้าที่พรมก่อนนะคะ",
+      "cz": "Otřete si nohy o rohožku.",
+      "sk": "Utrite si nohy o rohožku.",
+      "czph": "čet thao thí phrom kón na kha"
+    }
+  ]
+}

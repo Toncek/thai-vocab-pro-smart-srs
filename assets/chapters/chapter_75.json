@@ -1,0 +1,181 @@
+{
+  "chapter_id": 75,
+  "title_cz": "Zeměpis",
+  "title_sk": "Zeměpis",
+  "title_th": "Zeměpis",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "zeměpis",
+      "sk": "geografia",
+      "th": "ภูมิศาสตร์",
+      "czph": "phúmisásat",
+      "skph": "phúmisásat"
+    },
+    {
+      "cz": "mapa",
+      "sk": "mapa",
+      "th": "แผนที่",
+      "czph": "phén thý",
+      "skph": "phén thý"
+    },
+    {
+      "cz": "atlas",
+      "sk": "atlas",
+      "th": "สมุดแผนที่",
+      "czph": "samut phén thý",
+      "skph": "samut phén thý"
+    },
+    {
+      "cz": "globus",
+      "sk": "guľa",
+      "th": "ลูกกลม",
+      "czph": "lúk klom",
+      "skph": "lúk klom"
+    },
+    {
+      "cz": "stát, země",
+      "sk": "štát, krajina",
+      "th": "ประเทศ",
+      "czph": "prathét",
+      "skph": "prathét"
+    },
+    {
+      "cz": "město",
+      "sk": "mesto",
+      "th": "เมือง",
+      "czph": "múang",
+      "skph": "múang"
+    },
+    {
+      "cz": "město, hlavní",
+      "sk": "mesto, hlavné",
+      "th": "เมืองหลวง",
+      "czph": "múang lúang",
+      "skph": "múang lúang"
+    },
+    {
+      "cz": "město, metropole",
+      "sk": "město, metropole",
+      "th": "กรุง",
+      "czph": "krung",
+      "skph": "krung"
+    },
+    {
+      "cz": "město (samosprávní)",
+      "sk": "mesto (samosprávne)",
+      "th": "นคร",
+      "czph": "nakhon",
+      "skph": "nakhon"
+    },
+    {
+      "cz": "město (velké)",
+      "sk": "mesto (veľké)",
+      "th": "บุรี",
+      "czph": "burý",
+      "skph": "burý"
+    },
+    {
+      "cz": "vesnice",
+      "sk": "dedina",
+      "th": "หมู่บ้าน",
+      "czph": "mú bán",
+      "skph": "mú bán"
+    },
+    {
+      "cz": "kraj, provincie",
+      "sk": "kraj, provincia",
+      "th": "จังหวัด",
+      "czph": "džang vat",
+      "skph": "džang vat"
+    },
+    {
+      "cz": "okres",
+      "sk": "okres",
+      "th": "อําเภอ",
+      "czph": "amphé",
+      "skph": "amphé"
+    },
+    {
+      "cz": "hranice",
+      "sk": "hranice",
+      "th": "เขตแดน",
+      "czph": "khét dén",
+      "skph": "khét dén"
+    },
+    {
+      "cz": "cesta, komunikace",
+      "sk": "cesta, komunikácia",
+      "th": "ถนน",
+      "czph": "thanon",
+      "skph": "thanon"
+    },
+    {
+      "cz": "cesta",
+      "sk": "cesta",
+      "th": "ทาง",
+      "czph": "tháng",
+      "skph": "tháng"
+    },
+    {
+      "cz": "dálnice",
+      "sk": "diaľnica",
+      "th": "ทางด่วน",
+      "czph": "tháng duan",
+      "skph": "tháng dúan"
+    },
+    {
+      "cz": "dálnice, výpadovka",
+      "sk": "diaľnica, výjazd",
+      "th": "ทางหลวง",
+      "czph": "tháng lúang",
+      "skph": "tháng lúang"
+    },
+    {
+      "cz": "železnice",
+      "sk": "železnice",
+      "th": "ทางรถไฟ",
+      "czph": "tháng rot faj",
+      "skph": "tháng rot faj"
+    },
+    {
+      "cz": "řeka",
+      "sk": "rieka",
+      "th": "แม่นํ้า",
+      "czph": "mé nám",
+      "skph": "mé nám"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ประเทศไทยอยู่ในทวีปเอเชียครับ",
+      "cz": "Thajsko se nachází v Asii.",
+      "sk": "Thajsko sa nachádza v Ázii.",
+      "czph": "prathét thaj jú naj thvíp é čia khrap"
+    },
+    {
+      "th": "แผนที่บอกทางไปภูเขาค่ะ",
+      "cz": "Mapa ukazuje cestu k hoře.",
+      "sk": "Mapa ukazuje cestu k hore.",
+      "czph": "phén thý bók tháng paj phúkhao kha"
+    },
+    {
+      "th": "แม่น้ำสายนี้ยาวมาก",
+      "cz": "Tato řeka je velmi dlouhá.",
+      "sk": "Táto rieka je veľmi dlhá.",
+      "czph": "mé nam sáj ný jáu mák"
+    },
+    {
+      "th": "ทะเลสวยงามมากในฤดูร้อนครับ",
+      "cz": "Moře je v létě velmi krásné.",
+      "sk": "More je v lete veľmi krásne.",
+      "czph": "thalé suaj gám mák naj ridú rón khrap"
+    },
+    {
+      "th": "เกาะนี้มีนักท่องเที่ยวเยอะมากค่ะ",
+      "cz": "Na tomto ostrově je spousta turistů.",
+      "sk": "Na tomto ostrove je veľa turistov.",
+      "czph": "kaoa ný mí nak thóng thýjau jéóa mák kha"
+    }
+  ]
+}

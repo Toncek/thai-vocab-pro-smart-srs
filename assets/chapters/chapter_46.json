@@ -1,0 +1,181 @@
+{
+  "chapter_id": 46,
+  "title_cz": "Nákupy, obchod",
+  "title_sk": "Nákupy, obchod",
+  "title_th": "Nákupy, obchod",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "nákupy",
+      "sk": "nákupy",
+      "th": "ซื้อของ",
+      "czph": "sú khóng",
+      "skph": "sú khóng"
+    },
+    {
+      "cz": "zaměstnanec obchodu",
+      "sk": "zamestnanec obchodu",
+      "th": "พนักงานขายของ",
+      "czph": "phanak ngán kháj khóng",
+      "skph": "phanak ngán kháj khóng"
+    },
+    {
+      "cz": "pokladní",
+      "sk": "pokladní",
+      "th": "แคชเชียร์",
+      "czph": "khétčíja",
+      "skph": "khétčíja"
+    },
+    {
+      "cz": "zákazník",
+      "sk": "zákazník",
+      "th": "ลูกค้า",
+      "czph": "lúk khá",
+      "skph": "lúk khá"
+    },
+    {
+      "cz": "taška (nákupní)",
+      "sk": "taška (nákupná)",
+      "th": "ถุง",
+      "czph": "thung",
+      "skph": "thung"
+    },
+    {
+      "cz": "košík (nákupní)",
+      "sk": "košík (nákupný)",
+      "th": "ตะกร้า",
+      "czph": "takrá",
+      "skph": "takrá"
+    },
+    {
+      "cz": "vozík (nákupní)",
+      "sk": "vozík (nákupný)",
+      "th": "รถเข็น",
+      "czph": "rot khen",
+      "skph": "rot khen"
+    },
+    {
+      "cz": "chléb",
+      "sk": "chlieb",
+      "th": "ขนมปัง",
+      "czph": "khanom pang",
+      "skph": "khanom pang"
+    },
+    {
+      "cz": "pečivo",
+      "sk": "pečivo",
+      "th": "คุ้กกี้",
+      "czph": "khuk ký",
+      "skph": "khuk ký"
+    },
+    {
+      "cz": "moučník",
+      "sk": "múčník",
+      "th": "เค้ก",
+      "czph": "khék",
+      "skph": "khék"
+    },
+    {
+      "cz": "sušenky",
+      "sk": "sušienky",
+      "th": "ขนมปังกรอบ",
+      "czph": "khanom pang króp",
+      "skph": "khanom pang króp"
+    },
+    {
+      "cz": "šunka",
+      "sk": "šunka",
+      "th": "แฮม",
+      "czph": "hém",
+      "skph": "hém"
+    },
+    {
+      "cz": "slanina",
+      "sk": "slanina",
+      "th": "เบคอน",
+      "czph": "békhón",
+      "skph": "békhón"
+    },
+    {
+      "cz": "klobása",
+      "sk": "klobása",
+      "th": "ไส้กรอก",
+      "czph": "sajkrók",
+      "skph": "sajkrók"
+    },
+    {
+      "cz": "marmeláda",
+      "sk": "marmeláda",
+      "th": "แยม",
+      "czph": "jém",
+      "skph": "jém"
+    },
+    {
+      "cz": "máslo",
+      "sk": "maslo",
+      "th": "เนย",
+      "czph": "néj",
+      "skph": "néj"
+    },
+    {
+      "cz": "sýr",
+      "sk": "syr",
+      "th": "เนยแข็ง",
+      "czph": "néj khéng",
+      "skph": "néj khéng"
+    },
+    {
+      "cz": "džus",
+      "sk": "džús",
+      "th": "นํ้าผลไม้",
+      "czph": "nám phonlamáj",
+      "skph": "nám phonlamáj"
+    },
+    {
+      "cz": "mléko",
+      "sk": "mlieko",
+      "th": "นม",
+      "czph": "nom",
+      "skph": "nom"
+    },
+    {
+      "cz": "zmrzlina",
+      "sk": "zmrzlina",
+      "th": "ไอศกรีม",
+      "czph": "ajskrým",
+      "skph": "ajskrým"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันอยากไปเดินห้างสรรพสินค้าค่ะ",
+      "cz": "Chci se projít po nákupním centru.",
+      "sk": "Chcem sa prejsť po nákupnom centre.",
+      "czph": "čan ják paj dön hángsapphasin khá kha"
+    },
+    {
+      "th": "เสื้อตัวนี้ลดราคาไหมครับ",
+      "cz": "Je tato košile ve slevě?",
+      "sk": "Je táto košeľa v zľave?",
+      "czph": "súa túa ný lot rákhá maj khrap"
+    },
+    {
+      "th": "ตะกร้าช้อปปิ้งอยู่ตรงไหนคะ",
+      "cz": "Kde jsou nákupní košíky?",
+      "sk": "Kde sú nákupné košíky?",
+      "czph": "takrá čóp ping jú trong naj kha"
+    },
+    {
+      "th": "จ่ายด้วยบัตรเครดิตได้ไหมครับ",
+      "cz": "Mohu platit kreditní kartou?",
+      "sk": "Môžem platiť kreditnou kartou?",
+      "czph": "džáj dúaj bat khrédyt daj maj khrap"
+    },
+    {
+      "th": "ขอใบเสร็จรับเงินด้วยค่ะ",
+      "cz": "Prosím, dejte mi účtenku.",
+      "sk": "Prosím, dajte mi účtenku.",
+      "czph": "khó baj set rap ngen dúaj kha"
+    }
+  ]
+}

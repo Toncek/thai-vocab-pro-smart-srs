@@ -1,0 +1,181 @@
+{
+  "chapter_id": 66,
+  "title_cz": "Poštovní úřad",
+  "title_sk": "Poštovní úřad",
+  "title_th": "Poštovní úřad",
+  "level": "pokročilý",
+  "words": [
+    {
+      "cz": "poštovní úřad",
+      "sk": "poštová úrad",
+      "th": "ที่ไปรษณีย์",
+      "czph": "thý prajsaný",
+      "skph": "thý prajsaný"
+    },
+    {
+      "cz": "pošta",
+      "sk": "pošta",
+      "th": "ไปรษณีย ์",
+      "czph": "prajsaný",
+      "skph": "prajsaný"
+    },
+    {
+      "cz": "úředník (poštovní)",
+      "sk": "úředník (poštovní)",
+      "th": "เจ้าหน้าที่/ไปรษณีย์/",
+      "czph": "džaunáthý (prajsaný)",
+      "skph": "džaunáthý (prajsaný)"
+    },
+    {
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "th": "ตู้ไปรษณีย ์",
+      "czph": "tú prajsaný",
+      "skph": "tú prajsaný"
+    },
+    {
+      "cz": "pošťák",
+      "sk": "pošťák",
+      "th": "บุรุษไปรษณยี ์",
+      "czph": "burut prajsaný",
+      "skph": "burut prajsaný"
+    },
+    {
+      "cz": "dopis",
+      "sk": "list",
+      "th": "จดหมาย",
+      "czph": "džotmáj",
+      "skph": "džotmáj"
+    },
+    {
+      "cz": "dopis (letecká pošta)",
+      "sk": "list (letecká pošta)",
+      "th": "จดหมายอากาศ",
+      "czph": "džotmáj ákát",
+      "skph": "džotmáj ákát"
+    },
+    {
+      "cz": "obálka (dopisní)",
+      "sk": "obalka (listná)",
+      "th": "ซอง",
+      "czph": "sóng",
+      "skph": "sóng"
+    },
+    {
+      "cz": "pohlednice",
+      "sk": "pohlednice",
+      "th": "ไปรษณียบัตร",
+      "czph": "prajsaný jabat",
+      "skph": "prajsaný jabat"
+    },
+    {
+      "cz": "papír (dopisní)",
+      "sk": "papier (listný)",
+      "th": "กระดาษเขียนจดหมาย",
+      "czph": "kradát khýjan džotmáj",
+      "skph": "kradát khýjan džotmáj"
+    },
+    {
+      "cz": "známka (poštovní)",
+      "sk": "známka (poštová)",
+      "th": "แสตมป",
+      "czph": "satém",
+      "skph": "satém"
+    },
+    {
+      "cz": "adresát (jméno příjemce)",
+      "sk": "adresát (meno príjemcu)",
+      "th": "ชื่อผู้รับ",
+      "czph": "čú phúrap",
+      "skph": "čú phúrap"
+    },
+    {
+      "cz": "adresa",
+      "sk": "adresa",
+      "th": "ที่อยู่",
+      "czph": "thý jú",
+      "skph": "thýjú"
+    },
+    {
+      "cz": "odesílatel",
+      "sk": "odosielateľ",
+      "th": "ผู้ส่ง",
+      "czph": "phú song",
+      "skph": "phú song"
+    },
+    {
+      "cz": "PSČ (pošt.směr.číslo)",
+      "sk": "PSČ (pošt.směr.číslo)",
+      "th": "รหัศไปรษณยี ์",
+      "czph": "rahat prajsaný",
+      "skph": "rahat prajsaný"
+    },
+    {
+      "cz": "balík",
+      "sk": "balík",
+      "th": "พัสดุไปรษณยี ์",
+      "czph": "phatsadu prajsaný",
+      "skph": "phatsadu prajsaný"
+    },
+    {
+      "cz": "krabice (papírová)",
+      "sk": "krabica (papierová)",
+      "th": "กล่องกระดาษ",
+      "czph": "klóng kradát",
+      "skph": "klóng kradát"
+    },
+    {
+      "cz": "lepící páska",
+      "sk": "lepiaca páska",
+      "th": "เทปกาว",
+      "czph": "thépkáu",
+      "skph": "thépkáu"
+    },
+    {
+      "cz": "provázek",
+      "sk": "šnúra",
+      "th": "เชือก",
+      "czph": "čúak",
+      "skph": "čúak"
+    },
+    {
+      "cz": "letecká pošta",
+      "sk": "letecká pošta",
+      "th": "ทางอากาศ",
+      "czph": "tháng ákát",
+      "skph": "tháng ákát"
+    }
+  ],
+  "sentences": [
+    {
+      "th": "ฉันอยากส่งพัสดุไปต่างประเทศค่ะ",
+      "cz": "Chci poslat balík do zahraničí.",
+      "sk": "Chcem poslať balík do zahraničia.",
+      "czph": "čan ják song phat du paj táng prathét kha"
+    },
+    {
+      "th": "ซื้อแสตมป์ได้ที่ช่องไหนครับ",
+      "cz": "U které přepážky mohu koupit známky?",
+      "sk": "Pri ktorej priehradke môžem kúpiť známky?",
+      "czph": "sú sétm daj thí čóng naj khrap"
+    },
+    {
+      "th": "จดหมายฉบับนี้ส่งลงทะเบียน",
+      "cz": "Tento dopis je poslán doporučeně.",
+      "sk": "Tento list je poslaný doporučene.",
+      "czph": "džotmáj čabap ný song long thabijan"
+    },
+    {
+      "th": "ค่าส่งเท่าไหร่ครับ",
+      "cz": "Kolik činí poštovné?",
+      "sk": "Koľko stojí poštovné?",
+      "czph": "khá song thao raj khrap"
+    },
+    {
+      "th": "บุรุษไปรษณีย์มาส่งของแล้วค่ะ",
+      "cz": "Pošťák právě doručil balíček.",
+      "sk": "Poštár práve doručil balíček.",
+      "czph": "bu rut pajn saný má song khóng léu kha"
+    }
+  ]
+}

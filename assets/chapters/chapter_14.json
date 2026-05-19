@@ -1,191 +1,181 @@
 {
   "chapter_id": 14,
-  "title_cz": "V restauraci",
-  "title_sk": "V reštaurácii",
-  "title_th": "ในร้านอาหาร",
+  "title_cz": "Slovesa II",
+  "title_sk": "Slovesa II",
+  "title_th": "Slovesa II",
   "level": "mírně pokročilý",
   "words": [
     {
-      "th": "ร้านอาหาร",
-      "cz": "restaurace",
-      "sk": "reštaurácia",
-      "czph": "rán á hán"
+      "cz": "kreslit, malovat",
+      "sk": "kresliť, maľovať",
+      "th": "วาด",
+      "czph": "vát",
+      "skph": "vát"
     },
     {
-      "th": "สั่ง",
-      "cz": "objednat",
-      "sk": "objednať",
-      "czph": "sang"
+      "cz": "mýt",
+      "sk": "umývať",
+      "th": "ล้าง",
+      "czph": "láng",
+      "skph": "láng"
     },
     {
-      "th": "เมนู",
-      "cz": "jídelní lístek",
-      "sk": "jedálny lístok",
-      "czph": "ménú"
+      "cz": "sprchovat se",
+      "sk": "sprchovat se",
+      "th": "อาบนํ้า",
+      "czph": "áp nám",
+      "skph": "áp nám"
     },
     {
-      "th": "ขอ",
-      "cz": "prosit o (dejte mi)",
-      "sk": "prosiť o (dajte mi)",
-      "czph": "khó"
+      "cz": "česat se",
+      "sk": "česať sa",
+      "th": "หวี",
+      "czph": "ví",
+      "skph": "ví"
     },
     {
-      "th": "เช็คบิล",
-      "cz": "účet (zaplatit)",
-      "sk": "účet (zaplatiť)",
-      "czph": "čék bin"
+      "cz": "čistit si zuby",
+      "sk": "čistiť si zuby",
+      "th": "สีฟัน",
+      "czph": "sí fan",
+      "skph": "sí fan"
     },
     {
-      "th": "เอา",
-      "cz": "vzít (chci)",
-      "sk": "vziať (chcem)",
-      "czph": "ao"
+      "cz": "holit se",
+      "sk": "holiť sa",
+      "th": "โกน",
+      "czph": "kón",
+      "skph": "kón"
     },
     {
-      "th": "ไม่เอา",
-      "cz": "nechci",
-      "sk": "nechcem",
-      "czph": "maj ao"
+      "cz": "stříhat, řezat, dělit",
+      "sk": "striháť, rezat, deliť",
+      "th": "ตัด",
+      "czph": "tat",
+      "skph": "tat"
     },
     {
-      "th": "เผ็ด",
-      "cz": "pálivé",
-      "sk": "pikantné",
-      "czph": "phet"
+      "cz": "šít",
+      "sk": "šívať",
+      "th": "เย็บ",
+      "czph": "jep",
+      "skph": "jep"
     },
     {
-      "th": "ไม่เผ็ด",
-      "cz": "nepálivé",
-      "sk": "nepikantné",
-      "czph": "maj phet"
+      "cz": "žehlit",
+      "sk": "žehlit",
+      "th": "รีด",
+      "czph": "rýt",
+      "skph": "rýt"
     },
     {
-      "th": "ใส่",
-      "cz": "dát do, přidat",
-      "sk": "dať do, pridať",
-      "czph": "saj"
+      "cz": "zametat",
+      "sk": "zametáť",
+      "th": "กวาด",
+      "czph": "kvát",
+      "skph": "kvát"
     },
     {
-      "th": "จาน",
-      "cz": "talíř (jako porce)",
-      "sk": "tanier (ako porcia)",
-      "czph": "džán"
+      "cz": "vařit",
+      "sk": "variť",
+      "th": "ต้ม",
+      "czph": "tom",
+      "skph": "tom"
     },
     {
-      "th": "แก้ว",
-      "cz": "sklenice",
-      "sk": "pohár",
-      "czph": "kaéu"
+      "cz": "smažit",
+      "sk": "smažiť",
+      "th": "ทอด",
+      "czph": "thót",
+      "skph": "thót"
     },
     {
-      "th": "ขวด",
-      "cz": "láhev",
-      "sk": "fľaša",
-      "czph": "khúat"
+      "cz": "otevřít",
+      "sk": "otvoriť",
+      "th": "เปูด",
+      "czph": "pét",
+      "skph": "pét"
     },
     {
-      "th": "พนักงาน",
-      "cz": "zaměstnanec / obsluha",
-      "sk": "zamestnanec / obsluha",
-      "czph": "phanak gán"
+      "cz": "zavřít",
+      "sk": "zavrieť",
+      "th": "ปูด",
+      "czph": "pit",
+      "skph": "pit"
     },
     {
-      "th": "รอ",
-      "cz": "čekat",
-      "sk": "čkať",
-      "czph": "ró"
+      "cz": "tlačit",
+      "sk": "tlačit",
+      "th": "ผลัก",
+      "czph": "phlak",
+      "skph": "phlak"
     },
     {
-      "th": "โต๊ะ",
-      "cz": "stůl",
-      "sk": "stôl",
-      "czph": "to"
+      "cz": "prodávat",
+      "sk": "predávať",
+      "th": "ขาย",
+      "czph": "kháj",
+      "skph": "kháj"
     },
     {
-      "th": "ว่าง",
-      "cz": "volný",
-      "sk": "voľný",
-      "czph": "váng"
+      "cz": "kupovat",
+      "sk": "kúpiť",
+      "th": "ซื้อ",
+      "czph": "sú",
+      "skph": "sú"
     },
     {
-      "th": "น้ำแข็ง",
-      "cz": "led",
-      "sk": "ľad",
-      "czph": "nam khéng"
+      "cz": "platit",
+      "sk": "platiť",
+      "th": "จ่าย",
+      "czph": "džáj",
+      "skph": "džáj"
     },
     {
-      "th": "ทั้งหมด",
-      "cz": "všechno, celkem",
-      "sk": "všetko, celkom",
-      "czph": "thang mot"
+      "cz": "chytit, uchopit",
+      "sk": "chytiť, uchopiť",
+      "th": "จับ",
+      "czph": "džap",
+      "skph": "džap"
     },
     {
-      "th": "เพิ่ม",
-      "cz": "přidat (víc)",
-      "sk": "pridať (viac)",
-      "czph": "phöm"
+      "cz": "nést",
+      "sk": "niesť",
+      "th": "หิ้ว",
+      "czph": "hýju",
+      "skph": "hýju"
     }
   ],
   "sentences": [
     {
-      "th": "ขอเมนูครับ",
-      "cz": "Prosím, jídelní lístek.",
-      "sk": "Prosím si jedálny lístok.",
-      "czph": "khó ménú khrap"
+      "th": "เธอพูดเร็วเกินไปค่ะ",
+      "cz": "Mluvíš příliš rychle.",
+      "sk": "Hovoríš príliš rýchlo.",
+      "czph": "thé phút reu kön paj kha"
     },
     {
-      "th": "ผมเอาข้าวผัด",
-      "cz": "Dám si smaženou rýži.",
-      "sk": "Dám si vyprážanú ryžu.",
-      "czph": "phom ao kháu phat"
+      "th": "ช่วยเปิดประตูหน่อยครับ",
+      "cz": "Můžete, prosím, otevřít dveře?",
+      "sk": "Môžete, prosím, otvoriť dvere?",
+      "czph": "čuaj pöt pona tú nój khrap"
     },
     {
-      "th": "ขอไม่เผ็ดนะคะ",
-      "cz": "Prosím nepálivé.",
-      "sk": "Prosím nepikantné.",
-      "czph": "khó maj phet na kha"
+      "th": "ฉันไม่เข้าใจคำนี้เลยค่ะ",
+      "cz": "Vůbec nerozumím tomuto slovu.",
+      "sk": "Vôbec nerozumiem tomuto slovu.",
+      "czph": "čan maj khao džaj kham ný loéj kha"
     },
     {
-      "th": "ไม่เอาผักครับ",
-      "cz": "Nechci zeleninu.",
-      "sk": "Nechcem zeleninu.",
-      "czph": "maj ao phak khrap"
+      "th": "ช่วยปิดหน้าต่างหน่อยครับ",
+      "cz": "Můžete, prosím, zavřít okno?",
+      "sk": "Môžete, prosím, zatvoriť okno?",
+      "czph": "čuaj pit nátáng nój khrap"
     },
     {
-      "th": "ใส่น้ำแข็งไหม",
-      "cz": "Dáte si s ledem?",
-      "sk": "Dáte si s ľadom?",
-      "czph": "saj nam khéng maj"
-    },
-    {
-      "th": "ขอน้ำหนึ่งขวด",
-      "cz": "Prosím jednu láhev vody.",
-      "sk": "Prosím jednu fľašu vody.",
-      "czph": "khó nam nung khúat"
-    },
-    {
-      "th": "รอสักครู่ครับ",
-      "cz": "Počkejte chvíli, prosím.",
-      "sk": "Počkajte chvíľu, prosím.",
-      "czph": "ró sak khún khrap"
-    },
-    {
-      "th": "เช็คบิลด้วยค่ะ",
-      "cz": "Účet, prosím.",
-      "sk": "Účet, prosím.",
-      "czph": "čék bin dúaj kha"
-    },
-    {
-      "th": "ทั้งหมดเท่าไหร่",
-      "cz": "Kolik to je celkem?",
-      "sk": "Koľko to je celkom?",
-      "czph": "thang mot thao raj"
-    },
-    {
-      "th": "โต๊ะว่างไหม",
-      "cz": "Je ten stůl volný?",
-      "sk": "Je ten stôl voľný?",
-      "czph": "to váng maj"
+      "th": "เขาเขียนจดหมายให้ฉัน",
+      "cz": "Napsal mi dopis.",
+      "sk": "Napísal mi list.",
+      "czph": "khau khýjan džotmáj haj čan"
     }
   ]
 }
