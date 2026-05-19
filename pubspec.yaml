@@ -11,7 +11,8 @@ dependencies:
   flutter_riverpod: ^3.3.1
   riverpod_annotation: ^4.0.2
   drift: ^2.28.2
-  sqlite3_flutter_libs: ^0.5.25
+  sqlite3_flutter_libs: ^0.5.42
+  sqlite3: ^2.4.0
   path_provider: ^2.1.5
   path: ^1.9.0                    
   google_fonts: ^8.1.0           
@@ -40,8 +41,10 @@ flutter:
     - assets/chapters/
 
 flutter_launcher_icons:
-  android: "launcher_icon"
+  android: true
   ios: true
   remove_alpha_ios: true
   image_path: "assets/icon.png"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/icon.png"
   min_sdk_android: 21

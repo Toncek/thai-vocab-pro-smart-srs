@@ -30,7 +30,7 @@ class NotificationService {
     // tz.setLocalLocation(tz.getLocation('Europe/Bratislava')); // Handled appropriately later or rely on local.
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-        AndroidInitializationSettings('launcher_icon');
+        AndroidInitializationSettings('@mipmap/ic_launcher');
 
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings(
