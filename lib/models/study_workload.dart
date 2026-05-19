@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/streak_service.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 
 class StudyWorkload {
   final int dueCount;
@@ -21,6 +22,9 @@ class StudyWorkload {
 }
 
 final studyWorkloadProvider = FutureProvider<StudyWorkload>((ref) async {
+  // Watch homeChaptersProvider to rebuild when database changes
+  ref.watch(homeChaptersProvider);
+
   final vocabRepo = ref.watch(vocabRepositoryProvider);
   final streakService = StreakService();
 

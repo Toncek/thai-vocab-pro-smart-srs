@@ -25,7 +25,6 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final chaptersAsync = ref.watch(homeChaptersProvider);
     final selectedIds = ref.watch(selectedChapterIdsProvider);
-    final selectedStatsAsync = ref.watch(selectedChaptersStatsProvider);
     final streakAsync = ref.watch(streakProvider);
     final lang = ref.watch(languageProvider);
     final accessService = ref.watch(chapterAccessServiceProvider);
@@ -208,33 +207,6 @@ class HomeScreen extends ConsumerWidget {
                               ],
                             ),
 
-                            // Selected chapters stats row
-                            selectedStatsAsync.when(
-                              data: (stats) => Padding(
-                                padding:
-                                    const EdgeInsets.only(bottom: 16, top: 4),
-                                child: Wrap(
-                                  spacing: 16,
-                                  runSpacing: 8,
-                                  children: [
-                                    _MiniStat(
-                                        label: AppTexts.newCards(lang),
-                                        count: stats.newWords,
-                                        color: context.statusColors.newCards),
-                                    _MiniStat(
-                                        label: AppTexts.dueCards(lang),
-                                        count: stats.due,
-                                        color: context.statusColors.reviewDue),
-                                    _MiniStat(
-                                        label: AppTexts.learnedCards(lang),
-                                        count: stats.learned,
-                                        color: context.statusColors.learned),
-                                  ],
-                                ),
-                              ),
-                              loading: () => const SizedBox(height: 16),
-                              error: (_, __) => const SizedBox(height: 16),
-                            ),
                           ],
                         ),
                       ),
@@ -570,46 +542,6 @@ class _QuickActionChip extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-// ─── Mini Stat Pill ──────────────────────────────────────────────
-
-class _MiniStat extends StatelessWidget {
-  const _MiniStat({
-    required this.label,
-    required this.count,
-    required this.color,
-  });
-
-  final String label;
-  final int count;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          '$label: $count',
-          style: TextStyle(
-            color: color,
-            fontWeight: FontWeight.w600,
-            fontSize: 13,
-          ),
-        ),
-      ],
     );
   }
 }
