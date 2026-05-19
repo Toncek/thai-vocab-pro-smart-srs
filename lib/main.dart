@@ -9,7 +9,7 @@ import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';
 import 'package:thajcina/services/notification_service.dart';
 
-const String kDataVersion = "1.0.0";
+const String kDataVersion = "1.0.1";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

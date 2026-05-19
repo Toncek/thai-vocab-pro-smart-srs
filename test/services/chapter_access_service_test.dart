@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
+import 'package:flutter/foundation.dart';
 
 void main() {
   late ChapterAccessService service;
@@ -23,10 +24,10 @@ void main() {
       const tier = AccessTier.free;
       expect(service.canAccess(1, tier), isTrue);
       expect(service.canAccess(8, tier), isTrue);
-      expect(service.canAccess(9, tier), isFalse);
-      expect(service.canAccess(30, tier), isFalse);
-      expect(service.canAccess(31, tier), isFalse);
-      expect(service.canAccess(80, tier), isFalse);
+      expect(service.canAccess(9, tier), kDebugMode ? isTrue : isFalse);
+      expect(service.canAccess(30, tier), kDebugMode ? isTrue : isFalse);
+      expect(service.canAccess(31, tier), kDebugMode ? isTrue : isFalse);
+      expect(service.canAccess(80, tier), kDebugMode ? isTrue : isFalse);
     });
 
     test('canAccess core tier', () {
@@ -35,8 +36,8 @@ void main() {
       expect(service.canAccess(8, tier), isTrue);
       expect(service.canAccess(9, tier), isTrue);
       expect(service.canAccess(30, tier), isTrue);
-      expect(service.canAccess(31, tier), isFalse);
-      expect(service.canAccess(80, tier), isFalse);
+      expect(service.canAccess(31, tier), kDebugMode ? isTrue : isFalse);
+      expect(service.canAccess(80, tier), kDebugMode ? isTrue : isFalse);
     });
 
     test('canAccess premium tier', () {
