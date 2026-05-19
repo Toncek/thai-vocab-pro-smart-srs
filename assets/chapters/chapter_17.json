@@ -1,181 +1,193 @@
 {
-  "chapter_id": 17,
-  "title_cz": "Spojky, předložky",
-  "title_sk": "Spojky, předložky",
-  "title_th": "Spojky, předložky",
-  "level": "mírně pokročilý",
+  "title_cz": "Nákupy, obchod",
+  "title_sk": "Nákupy, obchod",
+  "title_th": "Nákupy, obchod",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "spojky,předložky",
-      "sk": "spojky,predložky",
-      "th": "สันธาน, บุพบท",
-      "czph": "san thán, bup bot",
-      "skph": "san thán, bup bot"
+      "cz": "nákupy",
+      "sk": "nákupy",
+      "th": "ซื้อของ",
+      "czph": "sú khóng",
+      "skph": "sú khóng"
     },
     {
-      "cz": "a",
-      "sk": "a",
-      "th": "และ",
-      "czph": "le",
-      "skph": "le"
+      "cz": "zaměstnanec obchodu",
+      "sk": "zamestnanec obchodu",
+      "th": "พนักงานขายของ",
+      "czph": "phanak ngán kháj khóng",
+      "skph": "phanak ngán kháj khóng"
     },
     {
-      "cz": "s",
-      "sk": "s",
-      "th": "กับ",
-      "czph": "kap",
-      "skph": "kap"
+      "cz": "pokladní",
+      "sk": "pokladní",
+      "th": "แคชเชียร์",
+      "czph": "khétčíja",
+      "skph": "khétčíja"
     },
     {
-      "cz": "ale",
-      "sk": "ale",
-      "th": "แต่",
-      "czph": "té",
-      "skph": "té"
+      "cz": "zákazník",
+      "sk": "zákazník",
+      "th": "ลูกค้า",
+      "czph": "lúk khá",
+      "skph": "lúk khá"
     },
     {
-      "cz": "nebo",
-      "sk": "alebo",
-      "th": "หรือ",
-      "czph": "rú",
-      "skph": "rú"
+      "cz": "taška (nákupní)",
+      "sk": "taška (nákupná)",
+      "th": "ถุง",
+      "czph": "thung",
+      "skph": "thung"
     },
     {
-      "cz": "že",
-      "sk": "že",
-      "th": "ว่า",
-      "czph": "vá",
-      "skph": "vá"
+      "cz": "košík (nákupní)",
+      "sk": "košík (nákupný)",
+      "th": "ตะกร้า",
+      "czph": "takrá",
+      "skph": "takrá"
     },
     {
-      "cz": "bez",
-      "sk": "bez",
-      "th": "โดยไม่",
-      "czph": "dój maj",
-      "skph": "dój maj"
+      "cz": "vozík (nákupní)",
+      "sk": "vozík (nákupný)",
+      "th": "รถเข็น",
+      "czph": "rot khen",
+      "skph": "rot khen"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้น",
-      "czph": "vén",
-      "skph": "vén"
+      "cz": "chléb",
+      "sk": "chlieb",
+      "th": "ขนมปัง",
+      "czph": "khanom pang",
+      "skph": "khanom pang"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้นแต่",
-      "czph": "vén té",
-      "skph": "vén té"
+      "cz": "pečivo",
+      "sk": "pečivo",
+      "th": "คุ้กกี้",
+      "czph": "khuk ký",
+      "skph": "khuk ký"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "ยกเว้น",
-      "czph": "jok vén",
-      "skph": "jok vén"
+      "cz": "moučník",
+      "sk": "múčník",
+      "th": "เค้ก",
+      "czph": "khék",
+      "skph": "khék"
     },
     {
-      "cz": "z (odkud)",
-      "sk": "z (odkiaľ)",
-      "th": "จาก",
-      "czph": "džák",
-      "skph": "džák"
+      "cz": "sušenky",
+      "sk": "sušienky",
+      "th": "ขนมปังกรอบ",
+      "czph": "khanom pang króp",
+      "skph": "khanom pang króp"
     },
     {
-      "cz": "v (uvnitř)",
-      "sk": "v (vnútri)",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj"
+      "cz": "šunka",
+      "sk": "šunka",
+      "th": "แฮม",
+      "czph": "hém",
+      "skph": "hém"
     },
     {
-      "cz": "v",
-      "sk": "v",
-      "th": "ภายใน",
-      "czph": "pháj naj",
-      "skph": "pháj naj"
+      "cz": "slanina",
+      "sk": "slanina",
+      "th": "เบคอน",
+      "czph": "békhón",
+      "skph": "békhón"
     },
     {
-      "cz": "na",
-      "sk": "na",
-      "th": "บน",
-      "czph": "bon",
-      "skph": "bon"
+      "cz": "klobása",
+      "sk": "klobása",
+      "th": "ไส้กรอก",
+      "czph": "sajkrók",
+      "skph": "sajkrók"
     },
     {
-      "cz": "pod",
-      "sk": "pod",
-      "th": "ใต้",
-      "czph": "táj",
-      "skph": "taj"
+      "cz": "marmeláda",
+      "sk": "marmeláda",
+      "th": "แยม",
+      "czph": "jém",
+      "skph": "jém"
     },
     {
-      "cz": "do (místně)",
-      "sk": "do (miestne)",
-      "th": "ที",
-      "czph": "thý",
-      "skph": "thý"
+      "cz": "máslo",
+      "sk": "maslo",
+      "th": "เนย",
+      "czph": "néj",
+      "skph": "néj"
     },
     {
-      "cz": "k (směrem k …)",
-      "sk": "k (smerom k …)",
-      "th": "ทิศ",
-      "czph": "thyt",
-      "skph": "thyt"
+      "cz": "sýr",
+      "sk": "syr",
+      "th": "เนยแข็ง",
+      "czph": "néj khéng",
+      "skph": "néj khéng"
     },
     {
-      "cz": "podél, po",
-      "sk": "popri, po",
-      "th": "ตาม",
-      "czph": "thám",
-      "skph": "thám"
+      "cz": "džus",
+      "sk": "džús",
+      "th": "นํ้าผลไม้",
+      "czph": "nám phonlamáj",
+      "skph": "nám phonlamáj"
     },
     {
-      "cz": "čím, s čím, přes, skrz",
-      "sk": "čím, s čím, cez, skrz",
-      "th": "ทาง",
-      "czph": "tháng",
-      "skph": "tháng"
+      "cz": "mléko",
+      "sk": "mlieko",
+      "th": "นม",
+      "czph": "nom",
+      "skph": "nom"
     },
     {
-      "cz": "čím (pomocí čeho)",
-      "sk": "čím (pomocou čoho)",
-      "th": "ด้วย",
-      "czph": "dúaj",
-      "skph": "dúaj"
+      "cz": "zmrzlina",
+      "sk": "zmrzlina",
+      "th": "ไอศกรีม",
+      "czph": "ajskrým",
+      "skph": "ajskrým"
     }
   ],
   "sentences": [
     {
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "czph": "kham ný pén vá a raj khrap"
+      "th": "ตะกร้าช้อปปิ้งอยู่ตรงไหนคะ",
+      "cz": "Kde jsou nákupní košíky?",
+      "sk": "Kde sú nákupné košíky?",
+      "czph": "takrá čóp ping jú trong naj kha"
     },
     {
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "czph": "čan kam lang rýjan phá sá thaj kha"
+      "th": "นี่คือ ซื้อของ",
+      "cz": "Tohle je nákupy.",
+      "sk": "Toto je nákupy.",
+      "czph": "nýkhü sú khóng"
     },
     {
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "czph": "phá sá thaj aok siang ják nyt nój"
+      "th": "มันคือ พนักงานขายของ",
+      "cz": "To je zaměstnanec obchodu.",
+      "sk": "To je zamestnanec obchodu.",
+      "czph": "mankhü phanak ngán kháj khóng"
     },
     {
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "czph": "čan khao džaj léu khrap"
+      "th": "แคชเชียร์ ดีมาก",
+      "cz": "pokladní je velmi dobrý.",
+      "sk": "pokladní je veľmi dobrý.",
+      "czph": "khétčíja dýmák"
     },
     {
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "czph": "khóp khun thí són čan kha"
+      "th": "ลูกค้า สวยมาก",
+      "cz": "zákazník je velmi krásný.",
+      "sk": "zákazník je veľmi krásny.",
+      "czph": "lúk khá suajmák"
+    },
+    {
+      "th": "นั่นคือ ถุง",
+      "cz": "Tamto je taška (nákupní).",
+      "sk": "Tamto je taška (nákupná).",
+      "czph": "nankhü thung"
+    },
+    {
+      "th": "รถเข็น อยู่ที่ไหน",
+      "cz": "Kde je vozík (nákupní)?",
+      "sk": "Kde je vozík (nákupný)?",
+      "czph": "rot khen júthínaj"
     }
-  ]
+  ],
+  "chapter_id": 17
 }

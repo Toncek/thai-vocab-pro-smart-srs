@@ -1,181 +1,193 @@
 {
-  "chapter_id": 45,
-  "title_cz": "Restaurace II",
-  "title_sk": "Restaurace II",
-  "title_th": "Restaurace II",
-  "level": "pokročilý",
+  "title_cz": "Koníčky, záliby",
+  "title_sk": "Koníčky, záliby",
+  "title_th": "Koníčky, záliby",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "noční klub",
-      "sk": "nočný klub",
-      "th": "ไนท์คลับ",
-      "czph": "naj khlab",
-      "skph": "naj khlab"
+      "cz": "hobby, koníčky",
+      "sk": "hobby, koníčky",
+      "th": "งานอดิเรก",
+      "czph": "ngán adýrek",
+      "skph": "ngán adýrek"
     },
     {
-      "cz": "víčko, uzávěr",
-      "sk": "víčko, uzávěr",
-      "th": "ฝา",
-      "czph": "fá",
-      "skph": "fá"
+      "cz": "sbírat známky (pošt.)",
+      "sk": "zbierať známky (pošt.)",
+      "th": "สะสมแสตมป",
+      "czph": "sasom satém",
+      "skph": "sasom satém"
     },
     {
-      "cz": "pivo (točené)",
-      "sk": "pivo (čapované)",
-      "th": "เบียร์สด",
-      "czph": "bija sot",
-      "skph": "bija sot"
+      "cz": "číst knihu",
+      "sk": "číst knihu",
+      "th": "อ่านหนังสือ",
+      "czph": "án nangsú",
+      "skph": "án nangsú"
     },
     {
-      "cz": "barman",
-      "sk": "barman",
-      "th": "บาร์เทนเดอร์",
-      "czph": "báthendé",
-      "skph": "báthendé"
+      "cz": "poslouchat hudbu",
+      "sk": "počúvať hudbu",
+      "th": "ฟังดนตรี",
+      "czph": "fang dontrý",
+      "skph": "fang dontrý"
     },
     {
-      "cz": "barový pult",
-      "sk": "barový pult",
-      "th": "เคาน์เตอร์",
-      "czph": "kháu té",
-      "skph": "kháu té"
+      "cz": "sledovat film (dívat se)",
+      "sk": "sledovať film (pozerať sa)",
+      "th": "ดูภาพยนตร์",
+      "czph": "dú pháphajon",
+      "skph": "dú pháphajon"
     },
     {
-      "cz": "stolička (barová)",
-      "sk": "stolička (barová)",
-      "th": "เก้าอี้หน้าเคาน์เตอร์",
-      "czph": "kau í ná kháu té",
-      "skph": "kau í ná kháu té"
+      "cz": "vařit",
+      "sk": "variť",
+      "th": "ทําอาหาร",
+      "czph": "tham áhán",
+      "skph": "tham áhán"
     },
     {
-      "cz": "soft drink",
-      "sk": "nealkoholický nápoj",
-      "th": "นํ้าอัดลม",
-      "czph": "nám atlom",
-      "skph": "nám atlom"
+      "cz": "psát (kaligraficky)",
+      "sk": "písať (kaligraficky)",
+      "th": "เขียนพู่กันจีน",
+      "czph": "khýjan phúkan džín",
+      "skph": "khýjan phúkan džín"
     },
     {
-      "cz": "džus (ovocný)",
-      "sk": "džus (ovocný)",
-      "th": "นํ้าผลไม้",
-      "czph": "nám phonlamáj",
-      "skph": "nám phonlamáj"
+      "cz": "aranžovat květiny",
+      "sk": "aranžovať kvety",
+      "th": "จัดดอกไม้",
+      "czph": "džat dókmáj",
+      "skph": "džat dókmáj"
     },
     {
-      "cz": "soda",
-      "sk": "sóda",
-      "th": "นํ้าโซดา",
-      "czph": "nam sódá",
-      "skph": "nam sódá"
+      "cz": "vodní sporty (dělat)",
+      "sk": "vodní sporty (dělat)",
+      "th": "กีฬาทางนํ้า",
+      "czph": "kýlá tháng nám",
+      "skph": "kýlá tháng nám"
     },
     {
-      "cz": "lihovina, likér",
-      "sk": "liehovina, likér",
-      "th": "เหล้าฝรั่ง",
-      "czph": "lao farang",
-      "skph": "lao farang"
+      "cz": "hrát go",
+      "sk": "hrať go",
+      "th": "หมากล้อม",
+      "czph": "mák lóm",
+      "skph": "mák lóm"
     },
     {
-      "cz": "brčko (na pití)",
-      "sk": "slamka (na pitie)",
-      "th": "หลอด",
-      "czph": "lót",
-      "skph": "lót"
+      "cz": "hrát šachy",
+      "sk": "hrať šachy",
+      "th": "หมากรุก",
+      "czph": "mák ruk",
+      "skph": "mák ruk"
     },
     {
-      "cz": "led",
-      "sk": "ľad",
-      "th": "นํ้าแข็ง",
-      "czph": "nám kheng",
-      "skph": "nám kheng"
+      "cz": "hrát dámu",
+      "sk": "hrať dámy",
+      "th": "หมากฮอส",
+      "czph": "mák hót",
+      "skph": "mák hót"
     },
     {
-      "cz": "biftek",
-      "sk": "biftek",
-      "th": "สเต็คเนึ้อ",
-      "czph": "saték núa",
-      "skph": "saték núa"
+      "cz": "potápět se",
+      "sk": "potápať sa",
+      "th": "ดํานํ้า",
+      "czph": "dam nám",
+      "skph": "dam nám"
     },
     {
-      "cz": "hamburger",
-      "sk": "hamburger",
-      "th": "แฮมเบอร์เกอร์",
-      "czph": "hémbéké",
-      "skph": "hémbéké"
+      "cz": "surfovat",
+      "sk": "surfovať",
+      "th": "กระดานโต้คลื่น",
+      "czph": "kradán tó khlún",
+      "skph": "kradán tó khlún"
     },
     {
-      "cz": "špagety",
-      "sk": "špagety",
-      "th": "สปาเกตตี้",
-      "czph": "sapáket tý",
-      "skph": "sapáket tý"
+      "cz": "sbírat mince",
+      "sk": "sbírat mince",
+      "th": "สะสมเหรียญ",
+      "czph": "sasom rýjan",
+      "skph": "sasom rýjan"
     },
     {
-      "cz": "biftek dušený",
-      "sk": "biftek dusený",
-      "th": "สตูเนึ้อ",
-      "czph": "satú núa",
-      "skph": "satú núa"
+      "cz": "sledovat TV (dívat se)",
+      "sk": "sledovať TV (pozerať sa)",
+      "th": "ดูโทรทัศน์",
+      "czph": "dú thórathat",
+      "skph": "dú thórathat"
     },
     {
-      "cz": "omeleta",
-      "sk": "omeleta",
-      "th": "ไข่เจียว",
-      "czph": "khaj džijao",
-      "skph": "khaj džijao"
+      "cz": "rybařit",
+      "sk": "rybárčiť",
+      "th": "ตกปลา",
+      "czph": "tok plá",
+      "skph": "tok plá"
     },
     {
-      "cz": "salát",
-      "sk": "šalát",
-      "th": "สลัด",
-      "czph": "salat",
-      "skph": "salat"
+      "cz": "zahradničit",
+      "sk": "záhradkárčiť",
+      "th": "ปลูกต้นไม้",
+      "czph": "plúk tonmáj",
+      "skph": "plúk tonmáj"
     },
     {
-      "cz": "rýže s duš.mas. na kari (Jap)",
-      "sk": "ryža s duš. mäsom na kari (Jap)",
-      "th": "ข้าวแกงกะหรี่",
-      "czph": "kháo kéng karý",
-      "skph": "kháo kéng karý"
+      "cz": "chovat zvířata",
+      "sk": "chovať zvieratá",
+      "th": "เลี้ยงสัตว์",
+      "czph": "líjang sat",
+      "skph": "líjang sat"
     },
     {
-      "cz": "smažené ústřice",
-      "sk": "smažené ústřice",
-      "th": "หอยนางรนชุบแปงทอด",
-      "czph": "hój náng rom čup péng thót",
-      "skph": "hój náng rom čup péng thót"
+      "cz": "cestovat",
+      "sk": "cestovať",
+      "th": "ท่องเที่ยว",
+      "czph": "thóng thýjau",
+      "skph": "thóng thýjau"
     }
   ],
   "sentences": [
     {
-      "th": "จองโต๊ะสำหรับสองที่ครับ",
-      "cz": "Mám rezervaci pro dva.",
-      "sk": "Mám rezerváciu pre dvoch.",
-      "czph": "džóng to sam rap sóng thí khrap"
+      "th": "งานอดิเรกของฉันคือการวาดภาพค่ะ",
+      "cz": "Mým koníčkem je malování.",
+      "sk": "Mojím koníčkom je maľovanie.",
+      "czph": "ngán adýrek khóng čan khü kán vát pháp kha"
     },
     {
-      "th": "มีโต๊ะว่างไหมคะ",
-      "cz": "Máte volný stůl?",
-      "sk": "Máte voľný stôl?",
-      "czph": "mí to váng maj kha"
+      "th": "เขาชอบอ่านหนังสือเวลาว่างครับ",
+      "cz": "Ve volném čase rád čte knihy.",
+      "sk": "Vo voľnom čase rád číta knihy.",
+      "czph": "khau čóp án nangsú velá váng khrap"
     },
     {
-      "th": "ห้องน้ำอยู่ทางไหนครับ",
-      "cz": "Kde je toaleta?",
-      "sk": "Kde je toaleta?",
-      "czph": "hóng nam jú tháng naj khrap"
+      "th": "เราไปตกปลากันวันหยุดครับ",
+      "cz": "Ve svátek jezdíme na ryby.",
+      "sk": "Cez sviatok chodíme na ryby.",
+      "czph": "rao paj tok plá kan van jut khrap"
     },
     {
-      "th": "ขอส้อมและมีดเพิ่มได้ไหมคะ",
-      "cz": "Mohu dostat další nůž a vidličku?",
-      "sk": "Môžem dostať ďalší nôž a vidličku?",
-      "czph": "khó sóm le mít phöm daj maj kha"
+      "th": "นี่คือ สะสมแสตมป",
+      "cz": "Tohle je sbírat známky (pošt.).",
+      "sk": "Toto je zbierať známky (pošt.).",
+      "czph": "nýkhü sasom satém"
     },
     {
-      "th": "อาหารอร่อยมาก ขอบคุณครับ",
-      "cz": "Jídlo bylo výborné, děkuji.",
-      "sk": "Jedlo bolo výborné, ďakujem.",
-      "czph": "á hán arój mák khóp khun khrap"
+      "th": "มันคือ ฟังดนตรี",
+      "cz": "To je poslouchat hudbu.",
+      "sk": "To je počúvať hudbu.",
+      "czph": "mankhü fang dontrý"
+    },
+    {
+      "th": "ดูภาพยนตร์ ดีมาก",
+      "cz": "sledovat film (dívat se) je velmi dobrý.",
+      "sk": "sledovať film (pozerať sa) je veľmi dobrý.",
+      "czph": "dú pháphajon dýmák"
+    },
+    {
+      "th": "ทําอาหาร สวยมาก",
+      "cz": "vařit je velmi krásný.",
+      "sk": "variť je veľmi krásny.",
+      "czph": "tham áhán suajmák"
     }
-  ]
+  ],
+  "chapter_id": 45
 }

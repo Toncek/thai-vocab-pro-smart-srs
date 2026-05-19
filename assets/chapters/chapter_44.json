@@ -1,181 +1,193 @@
 {
-  "chapter_id": 44,
-  "title_cz": "Restaurace I",
-  "title_sk": "Restaurace I",
-  "title_th": "Restaurace I",
+  "title_cz": "Divadlo, kino",
+  "title_sk": "Divadlo, kino",
+  "title_th": "Divadlo, kino",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "v restauraci",
-      "sk": "v reštaurácii",
-      "th": "ภายในภัตตาคาร",
-      "czph": "paj naj phat thákhán",
-      "skph": "paj naj phat thákhán"
+      "cz": "divadlo",
+      "sk": "divadlo",
+      "th": "โรงละคร",
+      "czph": "róng lakhón",
+      "skph": "róng lakhón"
     },
     {
-      "cz": "jídelní lístek",
-      "sk": "jídelní lístek",
-      "th": "รายการอาหาร",
-      "czph": "rájkán áhán",
-      "skph": "rájkán áhán"
+      "cz": "vstupenka",
+      "sk": "vstupenka",
+      "th": "ตั๋ว",
+      "czph": "tua",
+      "skph": "tua"
     },
     {
-      "cz": "menu",
-      "sk": "jedálny lístok",
-      "th": "เมนู",
-      "czph": "ménú",
-      "skph": "ménú"
+      "cz": "jeviště",
+      "sk": "javisko",
+      "th": "เวที",
+      "czph": "véthý",
+      "skph": "véthý"
     },
     {
-      "cz": "číšník",
-      "sk": "číšnik",
-      "th": "พนักงานเสิร์ฟชาย",
-      "czph": "phanak ngán sép čáj",
-      "skph": "phanak ngán sép čáj"
+      "cz": "opona",
+      "sk": "opona",
+      "th": "ม่าน",
+      "czph": "mán",
+      "skph": "mán"
     },
     {
-      "cz": "číšnice",
-      "sk": "číšnica",
-      "th": "พนักงานเสิร์ฟหญง",
-      "czph": "phanak ngán sép jing",
-      "skph": "phanak ngán sép jing"
+      "cz": "publikum",
+      "sk": "publikum",
+      "th": "ผู้ชม",
+      "czph": "phú čom",
+      "skph": "phúčom"
     },
     {
-      "cz": "zástěra",
-      "sk": "zástera",
-      "th": "ผ้ากันเป฿๊อน",
-      "czph": "phá kan phúan",
-      "skph": "phá kan phúan"
+      "cz": "světlo",
+      "sk": "svetlo",
+      "th": "แสงสว่าง",
+      "czph": "séngsaváng",
+      "skph": "séngsaváng"
     },
     {
-      "cz": "stůl",
-      "sk": "stôl",
-      "th": "โต๊ะ",
-      "czph": "to",
-      "skph": "to"
+      "cz": "světlo (svítilna)",
+      "sk": "svetlo (baterka)",
+      "th": "ไฟ",
+      "czph": "faj",
+      "skph": "faj"
     },
     {
-      "cz": "židle",
-      "sk": "židle",
-      "th": "เก้าอี้",
-      "czph": "kau í",
-      "skph": "kau í"
+      "cz": "křeslo",
+      "sk": "křeslo",
+      "th": "ที่นั่งชม",
+      "czph": "thý nang čom",
+      "skph": "thý nang čom"
     },
     {
-      "cz": "ubrousek",
-      "sk": "ubrus",
-      "th": "ผ้าเช็ดปาก",
-      "czph": "phá čet pák",
-      "skph": "phá čet pák"
+      "cz": "herec",
+      "sk": "herec",
+      "th": "นักแสดง",
+      "czph": "nak sadéng",
+      "skph": "nak sadéng"
     },
     {
-      "cz": "vlhká utěrka",
-      "sk": "vlhká utierka",
-      "th": "ผ้าเช็ดมือ",
-      "czph": "phá čet mú",
-      "skph": "phá čet mú"
+      "cz": "herečka (hvězda)",
+      "sk": "herečka (hviezda)",
+      "th": "ดารา",
+      "czph": "dárá",
+      "skph": "dárá"
     },
     {
-      "cz": "lžíce",
-      "sk": "lyžica",
-      "th": "ช้อน",
-      "czph": "čón",
-      "skph": "čón"
+      "cz": "kino",
+      "sk": "kino",
+      "th": "โรงหนัง",
+      "czph": "róng nang",
+      "skph": "róng nang"
     },
     {
-      "cz": "vidlička",
-      "sk": "vidlička",
-      "th": "ส้อม",
-      "czph": "sóm",
-      "skph": "sóm"
+      "cz": "kino",
+      "sk": "kino",
+      "th": "โรงภาพยนตร ์",
+      "czph": "róng pháp phajon",
+      "skph": "róng pháp phajon"
     },
     {
-      "cz": "nůž",
-      "sk": "nôž",
-      "th": "มีด",
-      "czph": "mít",
-      "skph": "mít"
+      "cz": "pokladna",
+      "sk": "pokladna",
+      "th": "ที่ขายตั๋ว",
+      "czph": "thý kháj tua",
+      "skph": "thý kháj tua"
     },
     {
-      "cz": "chléb",
-      "sk": "chléb",
-      "th": "ขนมปัง",
-      "czph": "khanom pang",
-      "skph": "khanom pang"
+      "cz": "filmové plátno",
+      "sk": "filmové plátno",
+      "th": "จอหนัง",
+      "czph": "džó nang",
+      "skph": "džó nang"
     },
     {
-      "cz": "šálek",
-      "sk": "šálik",
-      "th": "ถ้งย",
-      "czph": "thuaj",
-      "skph": "thuaj"
+      "cz": "režisér",
+      "sk": "režisér",
+      "th": "ผู้กํากับ",
+      "czph": "phú kampak",
+      "skph": "phú kampak"
     },
     {
-      "cz": "talíř",
-      "sk": "tanier",
-      "th": "จาน",
-      "czph": "džán",
-      "skph": "džán"
+      "cz": "filmový projektor",
+      "sk": "filmový projektor",
+      "th": "เครืองฉายหนัง",
+      "czph": "khrúang čáj nang",
+      "skph": "khrúang čáj nang"
     },
     {
-      "cz": "popelník",
-      "sk": "popelník",
-      "th": "ที่เขี่ยบุหรี่",
-      "czph": "thý khyja burý",
-      "skph": "thý khyja burý"
+      "cz": "projekční místnost",
+      "sk": "projekčná miestnosť",
+      "th": "ห้องฉายหนัง",
+      "czph": "hóng čáj nang",
+      "skph": "hóng čáj nang"
     },
     {
-      "cz": "zápalky",
-      "sk": "zapaľky",
-      "th": "ไม้ขีดไฟ",
-      "czph": "máj kchýt faj",
-      "skph": "máj kchýt faj"
+      "cz": "film (představení)",
+      "sk": "film (predstavenie)",
+      "th": "หนัง",
+      "czph": "nang",
+      "skph": "nang"
     },
     {
-      "cz": "zapalovač",
-      "sk": "zapaľovač",
-      "th": "ไฟแช็ค",
-      "czph": "fajčék",
-      "skph": "fajčék"
+      "cz": "film (představení)",
+      "sk": "film (predstavenie)",
+      "th": "ภาพยนตร์",
+      "czph": "pháp phajon",
+      "skph": "pháp phajon"
     },
     {
-      "cz": "cigarety",
-      "sk": "cigarety",
-      "th": "บุหรี่",
-      "czph": "burý",
-      "skph": "burý"
+      "cz": "uvaděč",
+      "sk": "uvádzač",
+      "th": "พนักงานเดินตั๋ว",
+      "czph": "phanak ngán dén tua",
+      "skph": "phanak ngán dén tua"
     }
   ],
   "sentences": [
     {
-      "th": "ขอเมนูหน่อยครับ",
-      "cz": "Mohu poprosit o jídelní lístek?",
-      "sk": "Môžem poprosiť o jedálny lístok?",
-      "czph": "khó ménú nój khrap"
+      "th": "เราจะไปดูหนังเรื่องอะไรดีครับ",
+      "cz": "Na jaký film se půjdeme podívat?",
+      "sk": "Na aký film sa pôjdeme pozrieť?",
+      "czph": "rao dža paj dú nang rúang a raj dý khrap"
     },
     {
-      "th": "อยากสั่งอาหารค่ะ",
-      "cz": "Chtěla bych si objednat.",
-      "sk": "Chcela by som si objednať.",
-      "czph": "ják sang á hán kha"
+      "th": "ตั๋วหนังราคาเท่าไหร่คะ",
+      "cz": "Kolik stojí lístek do kina?",
+      "sk": "Koľko stojí lístok do kina?",
+      "czph": "tua nang rá khá thao raj kha"
     },
     {
-      "th": "อาหารไทยจานนี้เผ็ดมาก",
-      "cz": "Tohle thajské jídlo je velmi pálivé.",
-      "sk": "Toto thajské jedlo je veľmi pikantné.",
-      "czph": "á hán thaj džán ný phet mák"
+      "th": "โรงละครอยู่ที่ไหนครับ",
+      "cz": "Kde se nachází divadlo?",
+      "sk": "Kde sa nachádza divadlo?",
+      "czph": "róng lakhón jú thí naj khrap"
     },
     {
-      "th": "มีน้ำแข็งไหมครับ",
-      "cz": "Máte led?",
-      "sk": "Máte ľad?",
-      "czph": "mí nam khéng maj khrap"
+      "th": "ฉันชอบกินป๊อปคอร์นเวลาดูหนัง",
+      "cz": "Ráda jím popcorn při sledování filmu.",
+      "sk": "Rada jem pukance pri sledovaní filmu.",
+      "czph": "čan čóp kin póp khóna velá dú nang"
     },
     {
-      "th": "เก็บเงินด้วยครับ",
-      "cz": "Účet, prosím.",
-      "sk": "Účet, prosím.",
-      "czph": "kep gön dúaj khrap"
+      "th": "นี่คือ เวที",
+      "cz": "Tohle je jeviště.",
+      "sk": "Toto je javisko.",
+      "czph": "nýkhü véthý"
+    },
+    {
+      "th": "มันคือ ม่าน",
+      "cz": "To je opona.",
+      "sk": "To je opona.",
+      "czph": "mankhü mán"
+    },
+    {
+      "th": "ผู้ชม ดีมาก",
+      "cz": "publikum je velmi dobrý.",
+      "sk": "publikum je veľmi dobrý.",
+      "czph": "phútma dýmák"
     }
-  ]
+  ],
+  "chapter_id": 44
 }

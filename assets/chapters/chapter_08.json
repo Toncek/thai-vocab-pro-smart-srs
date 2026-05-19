@@ -1,191 +1,317 @@
 {
-  "chapter_id": 8,
-  "title_cz": "Tělo",
-  "title_sk": "Telo",
-  "title_th": "ร่างกาย",
+  "title_cz": "Čas a dny",
+  "title_sk": "Čas a dni",
+  "title_th": "เวลาและวัน",
   "level": "mírně pokročilý",
   "words": [
     {
-      "th": "ร่างกาย",
-      "cz": "tělo",
-      "sk": "telo",
-      "czph": "ráng káj"
+      "th": "เวลา",
+      "cz": "čas",
+      "sk": "čas",
+      "czph": "velá"
     },
     {
-      "th": "หัว",
-      "cz": "hlava",
-      "sk": "hlava",
-      "czph": "húa"
+      "th": "วัน",
+      "cz": "den",
+      "sk": "deň",
+      "czph": "van"
     },
     {
-      "th": "ตา",
-      "cz": "oko",
-      "sk": "oko",
-      "czph": "tá"
+      "th": "เดือน",
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "czph": "dúan"
     },
     {
-      "th": "หู",
-      "cz": "ucho",
-      "sk": "ucho",
-      "czph": "hú"
+      "th": "วันนี้",
+      "cz": "dnes",
+      "sk": "dnes",
+      "czph": "van ný"
     },
     {
-      "th": "จมูก",
-      "cz": "nos",
-      "sk": "nos",
-      "czph": "džamúk"
+      "th": "พรุ่งนี้",
+      "cz": "zítra",
+      "sk": "zajtra",
+      "czph": "phrung ný"
     },
     {
-      "th": "ปาก",
-      "cz": "ústa",
-      "sk": "ústa",
-      "czph": "pák"
+      "th": "เมื่อวาน",
+      "cz": "včera",
+      "sk": "včera",
+      "czph": "múa ván"
     },
     {
-      "th": "ฟัน",
-      "cz": "zub",
-      "sk": "zub",
-      "czph": "fan"
+      "th": "เช้า",
+      "cz": "ráno",
+      "sk": "ráno",
+      "czph": "čao"
     },
     {
-      "th": "ผม",
-      "cz": "vlasy",
-      "sk": "vlasy",
-      "czph": "phom"
+      "th": "บ่าย",
+      "cz": "odpoledne",
+      "sk": "poobedie",
+      "czph": "báj"
     },
     {
-      "th": "มือ",
-      "cz": "ruka",
-      "sk": "ruka",
-      "czph": "mü"
+      "th": "เย็น",
+      "cz": "večer",
+      "sk": "večer",
+      "czph": "jen"
     },
     {
-      "th": "แขน",
-      "cz": "paže",
-      "sk": "paže",
-      "czph": "khén"
+      "th": "คืน",
+      "cz": "noc",
+      "sk": "noc",
+      "czph": "khún"
     },
     {
-      "th": "ขา",
-      "cz": "noha",
-      "sk": "noha",
-      "czph": "khá"
+      "th": "วันจันทร์",
+      "cz": "pondělí",
+      "sk": "pondelok",
+      "czph": "van džan"
     },
     {
-      "th": "เท้า",
-      "cz": "chodidlo",
-      "sk": "chodidlo",
-      "czph": "thao"
+      "th": "วันอังคาร",
+      "cz": "úterý",
+      "sk": "utorok",
+      "czph": "van anghán"
     },
     {
-      "th": "เจ็บ",
-      "cz": "bolet",
-      "sk": "bolieť",
-      "czph": "džep"
+      "th": "วันพุธ",
+      "cz": "středa",
+      "sk": "streda",
+      "czph": "van phut"
     },
     {
-      "th": "ป่วย",
-      "cz": "být nemocný",
-      "sk": "byť chorý",
-      "czph": "puaj"
+      "th": "วันพฤหัสบดี",
+      "cz": "čtvrtek",
+      "sk": "štvrtok",
+      "czph": "van phin hat bodý"
     },
     {
-      "th": "ยา",
-      "cz": "lék",
-      "sk": "liek",
-      "czph": "já"
+      "th": "วันศุกร์",
+      "cz": "pátek",
+      "sk": "piatok",
+      "czph": "van suk"
     },
     {
-      "th": "หมอ",
-      "cz": "doktor",
-      "sk": "doktor",
-      "czph": "mó"
+      "th": "วันเสาร์",
+      "cz": "sobota",
+      "sk": "sobota",
+      "czph": "van sao"
     },
     {
-      "th": "โรงพยาบาล",
-      "cz": "nemocnice",
-      "sk": "nemocnica",
-      "czph": "róng pha já bán"
+      "th": "วันอาทิตย์",
+      "cz": "neděle",
+      "sk": "nedeľa",
+      "czph": "van áthyt"
     },
     {
-      "th": "เหนื่อย",
-      "cz": "unavený",
-      "sk": "unavený",
-      "czph": "núaj"
+      "th": "ชั่วโมง",
+      "cz": "hodina",
+      "sk": "hodina",
+      "czph": "čúa móng"
     },
     {
-      "th": "พักผ่อน",
-      "cz": "odpočívat",
-      "sk": "odpočívať",
-      "czph": "phak phón"
+      "th": "นาที",
+      "cz": "minuta",
+      "sk": "minúta",
+      "czph": "náthý"
     },
     {
-      "th": "ดีขึ้น",
-      "cz": "zlepšit se",
-      "sk": "zlepšiť sa",
-      "czph": "dý khun"
+      "th": "ตอนนี้",
+      "cz": "teď",
+      "sk": "teraz",
+      "czph": "tón ný"
+    },
+    {
+      "cz": "hodiny (nky) (…hodin)",
+      "sk": "hodiny (nky) (…hodín)",
+      "th": "นาฬิกา",
+      "czph": "náliká",
+      "skph": "náliká"
+    },
+    {
+      "cz": "hodina",
+      "sk": "hodina",
+      "th": "ชั่วโนง",
+      "czph": "čúa móng",
+      "skph": "čúa móng"
+    },
+    {
+      "cz": "vteřina",
+      "sk": "sekunda",
+      "th": "วินาที",
+      "czph": "vináthý",
+      "skph": "vináthý"
+    },
+    {
+      "cz": "jedna hodina",
+      "sk": "jedna hodina",
+      "th": "ตีหนฃ่ง",
+      "czph": "tý nung",
+      "skph": "tý nung"
+    },
+    {
+      "cz": "dvě hodiny",
+      "sk": "dve hodiny",
+      "th": "ตีสอง",
+      "czph": "tý sóng",
+      "skph": "tý sóng"
+    },
+    {
+      "cz": "tři hodiny",
+      "sk": "tři hodiny",
+      "th": "ตีสาม",
+      "czph": "tý sám",
+      "skph": "tý sám"
+    },
+    {
+      "cz": "čtyři hodiny",
+      "sk": "štyri hodiny",
+      "th": "ตีสี",
+      "czph": "tý sí",
+      "skph": "tý sí"
+    },
+    {
+      "cz": "pět hodin",
+      "sk": "päť hodín",
+      "th": "ตีห้า",
+      "czph": "tý há",
+      "skph": "tý há"
+    },
+    {
+      "cz": "šest hodin",
+      "sk": "šesť hodín",
+      "th": "หกโมงเช้า",
+      "czph": "hok móng čau",
+      "skph": "hok móng čau"
+    },
+    {
+      "cz": "sedm hodin",
+      "sk": "sedem hodín",
+      "th": "เจ็ดโมงเช้า",
+      "czph": "džet móng čau",
+      "skph": "džet móng čau"
+    },
+    {
+      "cz": "osm hodin",
+      "sk": "osem hodín",
+      "th": "แปดโมงเช้า",
+      "czph": "paét móng čau",
+      "skph": "paét móng čau"
+    },
+    {
+      "cz": "devět hodin",
+      "sk": "devět hodin",
+      "th": "เก้าโมงเช้า",
+      "czph": "kau móng čau",
+      "skph": "kau móng čau"
+    },
+    {
+      "cz": "deset hodin",
+      "sk": "desať hodín",
+      "th": "สิบโมงเช้า",
+      "czph": "sip móng čau",
+      "skph": "sip móng čau"
+    },
+    {
+      "cz": "jedenáct hodin",
+      "sk": "jedenásť hodín",
+      "th": "สิบเอ็ดโมงเช้า",
+      "czph": "sip et móng čau",
+      "skph": "sip et móng čau"
+    },
+    {
+      "cz": "dvanáct hod., poledne",
+      "sk": "dvanásť hod., polednie",
+      "th": "เทียง",
+      "czph": "thýjang",
+      "skph": "thýjang"
+    },
+    {
+      "cz": "třináct hodin",
+      "sk": "trinásť hodín",
+      "th": "บ่ายโมง",
+      "czph": "báj móng",
+      "skph": "báj móng"
+    },
+    {
+      "cz": "čtrnáct hodin",
+      "sk": "štrnásť hodín",
+      "th": "บ่ายสองโมง",
+      "czph": "báj sóng móng",
+      "skph": "báj sóng móng"
+    },
+    {
+      "cz": "patnáct hodin",
+      "sk": "patnáct hodin",
+      "th": "บ่ายสามโนง",
+      "czph": "báj sám móng",
+      "skph": "báj sám móng"
     }
   ],
   "sentences": [
     {
-      "th": "ผมเจ็บหัว",
-      "cz": "Bolí mě hlava.",
-      "sk": "Bolí ma hlava.",
-      "czph": "phom džep húa"
+      "th": "วันนี้วันจันทร์",
+      "cz": "Dnes je pondělí.",
+      "sk": "Dnes je pondelok.",
+      "czph": "van ný van džan"
     },
     {
-      "th": "ฉันป่วย",
-      "cz": "Jsem nemocná.",
-      "sk": "Som chorá.",
-      "czph": "čan puaj"
+      "th": "พรุ่งนี้วันอังคาร",
+      "cz": "Zítra je úterý.",
+      "sk": "Zajtra je utorok.",
+      "czph": "phrung ný van anghán"
     },
     {
-      "th": "ไปหาหมอ",
-      "cz": "Jít k doktorovi.",
-      "sk": "Ísť k doktorovi.",
-      "czph": "paj há mó"
+      "th": "ตอนเช้า",
+      "cz": "Ráno.",
+      "sk": "Ráno.",
+      "czph": "tón čao"
     },
     {
-      "th": "โรงพยาบาลอยู่ไหน",
-      "cz": "Kde je nemocnice?",
-      "sk": "Kde je nemocnica?",
-      "czph": "róng pha já bán jú naj"
+      "th": "เจอกันตอนบ่าย",
+      "cz": "Uvidíme se odpoledne.",
+      "sk": "Uvidíme sa poobede.",
+      "czph": "džéó kan tón báj"
     },
     {
-      "th": "กินยา",
-      "cz": "Vzít si lék.",
-      "sk": "Vziať si liek.",
-      "czph": "kin já"
+      "th": "เมื่อวานสนุกมาก",
+      "cz": "Včera to byla zábava.",
+      "sk": "Včera to bola zábava.",
+      "czph": "múa ván sanuk mák"
     },
     {
-      "th": "ตาของเขา",
-      "cz": "Jeho oči.",
-      "sk": "Jeho oči.",
-      "czph": "tá khóng khau"
+      "th": "ตอนนี้เวลาเท่าไหร่",
+      "cz": "Kolik je teď hodin?",
+      "sk": "Koľko je teraz hodín?",
+      "czph": "tón ný velá thao raj"
     },
     {
-      "th": "เจ็บฟัน",
-      "cz": "Bolí mě zub.",
-      "sk": "Bolí ma zub.",
-      "czph": "džep fan"
+      "th": "สามชั่วโมง",
+      "cz": "Tři hodiny.",
+      "sk": "Tri hodiny.",
+      "czph": "sám čúa móng"
     },
     {
-      "th": "ผมเหนื่อยมาก",
-      "cz": "Jsem velmi unavený.",
-      "sk": "Som veľmi unavený.",
-      "czph": "phom núaj mák"
+      "th": "เจอกันวันศุกร์",
+      "cz": "Uvidíme se v pátek.",
+      "sk": "Uvidíme sa v piatok.",
+      "czph": "džéó kan van suk"
     },
     {
-      "th": "พักผ่อนหน่อย",
-      "cz": "Trochu si odpočiň.",
-      "sk": "Trochu si odpočiň.",
-      "czph": "phak phón nój"
+      "th": "ตอนเย็นกินข้าว",
+      "cz": "Večer jím jídlo.",
+      "sk": "Večer jem jedlo.",
+      "czph": "tón jen kin kháu"
     },
     {
-      "th": "ดีขึ้นไหม",
-      "cz": "Je to lepší?",
-      "sk": "Je to lepšie?",
-      "czph": "dý khun maj"
+      "th": "เดือนนี้",
+      "cz": "Tento měsíc.",
+      "sk": "Tento mesiac.",
+      "czph": "dúan ný"
     }
-  ]
+  ],
+  "chapter_id": 8
 }

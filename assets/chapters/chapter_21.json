@@ -1,181 +1,193 @@
 {
-  "chapter_id": 21,
-  "title_cz": "Slova s aj",
-  "title_sk": "Slova s aj",
-  "title_th": "Slova s aj",
-  "level": "mírně pokročilý",
+  "title_cz": "Letiště",
+  "title_sk": "Letiště",
+  "title_th": "Letiště",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "abeceda",
-      "sk": "abeceda",
-      "th": "อักขระ",
-      "czph": "ak kcha rá",
-      "skph": "ak kcha rá"
+      "cz": "na letišti",
+      "sk": "na letisku",
+      "th": "ที่สนามบิน",
+      "czph": "thý sanám bin",
+      "skph": "thý sanám bin"
     },
     {
-      "cz": "slova s „aj“",
-      "sk": "slová s „aj“",
-      "th": "ใ",
-      "czph": "aj máj múan",
-      "skph": "aj máj múan"
+      "cz": "odlet",
+      "sk": "odlet",
+      "th": "ออกเดินทาง",
+      "czph": "ók dént háng",
+      "skph": "ók dént háng"
     },
     {
-      "cz": "blízko",
-      "sk": "blízko",
-      "th": "ใกล้",
-      "czph": "klaj (vyslov klesající tón)",
-      "skph": "klaj"
+      "cz": "přílet",
+      "sk": "přílet",
+      "th": "ถึง",
+      "czph": "thúng",
+      "skph": "thúng"
     },
     {
-      "cz": "kdo, někdo",
-      "sk": "kto, niekto",
-      "th": "ใคร",
-      "czph": "khraj",
-      "skph": "khraj"
+      "cz": "čekat na přílet",
+      "sk": "čakať na prílet",
+      "th": "รับผู้โดยสาร",
+      "czph": "rap phú dój sán",
+      "skph": "rap phú dój sán"
     },
     {
-      "cz": "chtít, raději",
-      "sk": "chtít, raději",
-      "th": "ใคร่",
-      "czph": "khraj",
-      "skph": "khraj"
+      "cz": "vyprovodit",
+      "sk": "odviezť",
+      "th": "ส่ง",
+      "czph": "song",
+      "skph": "song"
     },
     {
-      "cz": "srdce, povaha, stav mysli",
-      "sk": "srdce, povaha, stav mysle",
-      "th": "ใจ",
-      "czph": "džaj",
-      "skph": "džaj"
+      "cz": "letadlo",
+      "sk": "lietadlo",
+      "th": "เครื่องบิน",
+      "czph": "khrúang bin",
+      "skph": "khrúang bin"
     },
     {
-      "cz": "ano",
-      "sk": "áno",
-      "th": "ใช่",
-      "czph": "čaj",
-      "skph": "čaj"
+      "cz": "letadlo osobní",
+      "sk": "osobné lietadlo",
+      "th": "เครื่องบินโดยสาร",
+      "czph": "khrúang bin dój sán",
+      "skph": "khrúang bin dój sán"
     },
     {
-      "cz": "(po) užívat",
-      "sk": "(po) užívať",
-      "th": "ใช้",
-      "czph": "čaj",
-      "skph": "čaj"
+      "cz": "letiště",
+      "sk": "letisko",
+      "th": "สนามบิน",
+      "czph": "sanám bin",
+      "skph": "sanám bin"
     },
     {
-      "cz": "ten, kdo, který",
-      "sk": "ten, kto, ktorý",
-      "th": "ใด",
-      "czph": "daj",
-      "skph": "daj"
+      "cz": "departure lobby",
+      "sk": "departure lobby",
+      "th": "ลอบบี้ขาออก",
+      "czph": "lopbí khá ók",
+      "skph": "lopbí khá ók"
     },
     {
-      "cz": "jih",
-      "sk": "juh",
-      "th": "ใต้",
-      "czph": "táj",
-      "skph": "taj"
+      "cz": "arrival lobby",
+      "sk": "arrival lobby",
+      "th": "ลอบบี้ขาเข้า",
+      "czph": "lopbí khá khao",
+      "skph": "lopbí khá khao"
     },
     {
-      "cz": "v, kde, kam",
-      "sk": "v, kde, kam",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj"
+      "cz": "letový řád",
+      "sk": "letový rozpis",
+      "th": "ตารางการบิน",
+      "czph": "taráng kán bin",
+      "skph": "taráng kán bin"
     },
     {
-      "cz": "list",
-      "sk": "list",
-      "th": "ใบ",
-      "czph": "baj",
-      "skph": "baj"
+      "cz": "let, letět",
+      "sk": "let, lietať",
+      "th": "บิน",
+      "czph": "bin",
+      "skph": "bin"
     },
     {
-      "cz": "němý",
-      "sk": "neúplný",
-      "th": "ใบ้",
-      "czph": "baj",
-      "skph": "baj"
+      "cz": "letecká linka",
+      "sk": "letecká linka",
+      "th": "สายการบิน",
+      "czph": "sáj kán bin",
+      "skph": "sáj kán bin"
     },
     {
-      "cz": "uvažovat",
-      "sk": "uvažovať",
-      "th": "ใฝ็",
-      "czph": "faj",
-      "skph": "faj"
+      "cz": "letuška",
+      "sk": "letuška",
+      "th": "กราวนดํโฮสเตส",
+      "czph": "kráu hóstes",
+      "skph": "kráu hóstes"
     },
     {
-      "cz": "vlákno",
-      "sk": "vlákno",
-      "th": "ใย",
-      "czph": "jaj",
-      "skph": "jaj"
+      "cz": "stevardka",
+      "sk": "stevardka",
+      "th": "แอรํโฮสเตส",
+      "czph": "éhóstét",
+      "skph": "éhóstét"
     },
     {
-      "cz": "přivdaná žena",
-      "sk": "príbraná žena",
-      "th": "สะใภ้",
-      "czph": "sa phaj",
-      "skph": "sa phaj"
+      "cz": "stevard",
+      "sk": "stevard",
+      "th": "สจ๊วต",
+      "czph": "sadžuat",
+      "skph": "sadžuat"
     },
     {
-      "cz": "čirý",
-      "sk": "čirý",
-      "th": "ใส",
-      "czph": "saj",
-      "skph": "saj"
+      "cz": "pilot, kapitán",
+      "sk": "pilot, kapitán",
+      "th": "กัปตัน",
+      "czph": "kaptan",
+      "skph": "kaptan"
     },
     {
-      "cz": "dát do, vložit",
-      "sk": "dať do, vložiť",
-      "th": "ใส่",
-      "czph": "saj",
-      "skph": "saj"
+      "cz": "letenka",
+      "sk": "letenka",
+      "th": "ตั๋วเครื่องบิน",
+      "czph": "tua khrúang bin",
+      "skph": "tua khrúang bin"
     },
     {
-      "cz": "dát, pro, nechat",
-      "sk": "dať, pre, nechať",
-      "th": "ให้",
-      "czph": "haj",
-      "skph": "haj"
+      "cz": "palubní lístek",
+      "sk": "palubný lístok",
+      "th": "บัตรขึ้นเครื่อง",
+      "czph": "bat khun khrúang",
+      "skph": "bat khun khrúang"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj"
+      "cz": "přistávací dráha",
+      "sk": "pristávacia dráha",
+      "th": "ลานบิน",
+      "czph": "lán bin",
+      "skph": "lán bin"
     }
   ],
   "sentences": [
     {
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "czph": "kham ný pén vá a raj khrap"
+      "th": "สนามบินสุวรรณภูมิใหญ่มากครับ",
+      "cz": "Letiště Suvarnabhumi je velmi velké.",
+      "sk": "Letisko Suvarnabhumi je veľmi veľké.",
+      "czph": "sanám bin su van phúmi jaj mák khrap"
     },
     {
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "czph": "čan kam lang rýjan phá sá thaj kha"
+      "th": "เครื่องบินจะลงจอดเวลาไหนครับ",
+      "cz": "V kolik hodin letadlo přistane?",
+      "sk": "O koľkej hodine lietadlo pristane?",
+      "czph": "khrúang bin dža long džót velá naj khrap"
     },
     {
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "czph": "phá sá thaj aok siang ják nyt nój"
+      "th": "นี่คือ ที่สนามบิน",
+      "cz": "Tohle je na letišti.",
+      "sk": "Toto je na letisku.",
+      "czph": "nýkhü thý sanám bin"
     },
     {
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "czph": "čan khao džaj léu khrap"
+      "th": "มันคือ ออกเดินทาง",
+      "cz": "To je odlet.",
+      "sk": "To je odlet.",
+      "czph": "mankhü ók dént háng"
     },
     {
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "czph": "khóp khun thí són čan kha"
+      "th": "ถึง ดีมาก",
+      "cz": "přílet je velmi dobrý.",
+      "sk": "přílet je veľmi dobrý.",
+      "czph": "thúng dýmák"
+    },
+    {
+      "th": "รับผู้โดยสาร สวยมาก",
+      "cz": "čekat na přílet je velmi krásný.",
+      "sk": "čakať na prílet je veľmi krásny.",
+      "czph": "rap phú dój sán suajmák"
+    },
+    {
+      "th": "นั่นคือ ส่ง",
+      "cz": "Tamto je vyprovodit.",
+      "sk": "Tamto je odviezť.",
+      "czph": "nankhü song"
     }
-  ]
+  ],
+  "chapter_id": 21
 }

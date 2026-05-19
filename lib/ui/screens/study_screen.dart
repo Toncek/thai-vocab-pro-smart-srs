@@ -11,7 +11,6 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/achievements_service.dart';
-import 'package:thajcina/ui/widgets/toast_notification.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/notification_service.dart';
 import 'package:thajcina/models/notification_preferences.dart';

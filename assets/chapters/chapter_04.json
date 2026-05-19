@@ -1,191 +1,333 @@
 {
-  "chapter_id": 4,
-  "title_cz": "Rodina",
-  "title_sk": "Rodina",
-  "title_th": "ครอบครัว",
-  "level": "začátečník",
+  "title_cz": "Základní slovesa",
+  "title_sk": "Základné slovesá",
+  "title_th": "Slovesa I",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "th": "ครอบครัว",
-      "cz": "rodina",
-      "sk": "rodina",
-      "czph": "khrób khrúa"
+      "cz": "slovesa",
+      "sk": "slovesa",
+      "th": "กริยา",
+      "czph": "kryjá",
+      "skph": "kryjá"
     },
     {
-      "th": "พ่อ",
-      "cz": "otec",
-      "sk": "otec",
-      "czph": "phó"
+      "cz": "být (něčím, někým)",
+      "sk": "byť (niečím, niekým)",
+      "th": "เป่น",
+      "czph": "pen",
+      "skph": "pen"
     },
     {
-      "th": "แม่",
-      "cz": "matka",
-      "sk": "matka",
-      "czph": "mé"
+      "cz": "být (někde)",
+      "sk": "být (někde)",
+      "th": "อยู่",
+      "czph": "jú",
+      "skph": "jú"
     },
     {
-      "th": "ลูก",
-      "cz": "dítě",
-      "sk": "dieťa",
-      "czph": "lúk"
-    },
-    {
-      "th": "ลูกชาย",
-      "cz": "syn",
-      "sk": "syn",
-      "czph": "lúk čáj"
-    },
-    {
-      "th": "ลูกสาว",
-      "cz": "dcera",
-      "sk": "dcéra",
-      "czph": "lúk sáu"
-    },
-    {
-      "th": "พี่ชาย",
-      "cz": "starší bratr",
-      "sk": "starší brat",
-      "czph": "phý čáj"
-    },
-    {
-      "th": "น้องชาย",
-      "cz": "mladší bratr",
-      "sk": "mladší brat",
-      "czph": "nóng čáj"
-    },
-    {
-      "th": "พี่สาว",
-      "cz": "starší sestra",
-      "sk": "staršia sestra",
-      "czph": "phý sáu"
-    },
-    {
-      "th": "น้องสาว",
-      "cz": "mladší sestra",
-      "sk": "mladšia sestra",
-      "czph": "nóng sáu"
-    },
-    {
-      "th": "ปู่",
-      "cz": "dědeček (z otcovy strany)",
-      "sk": "dedko (z otcovej strany)",
-      "czph": "pú"
-    },
-    {
-      "th": "ย่า",
-      "cz": "babička (z otcovy strany)",
-      "sk": "babka (z otcovej strany)",
-      "czph": "já"
-    },
-    {
-      "th": "ตา",
-      "cz": "dědeček (z matčiny strany)",
-      "sk": "dedko (z matkinej strany)",
-      "czph": "tá"
-    },
-    {
-      "th": "ยาย",
-      "cz": "babička (z matčiny strany)",
-      "sk": "babka (z matkinej strany)",
-      "czph": "jáj"
-    },
-    {
-      "th": "สามี",
-      "cz": "manžel",
-      "sk": "manžel",
-      "czph": "sá mí"
-    },
-    {
-      "th": "ภรรยา",
-      "cz": "manželka",
-      "sk": "manželka",
-      "czph": "phanrajá"
-    },
-    {
-      "th": "แฟน",
-      "cz": "přítel / přítelkyně",
-      "sk": "priateľ / priateľka",
-      "czph": "fén"
-    },
-    {
-      "th": "เพื่อน",
-      "cz": "kamarád",
-      "sk": "kamarát",
-      "czph": "phúan"
-    },
-    {
+      "cz": "mít, vlastnit",
+      "sk": "mať, vlastniť",
       "th": "มี",
-      "cz": "mít",
-      "sk": "mať",
-      "czph": "mí"
+      "czph": "mí",
+      "skph": "mí"
     },
     {
-      "th": "รัก",
-      "cz": "milovat",
-      "sk": "milovať",
-      "czph": "rak"
+      "cz": "mít rád, líbit se",
+      "sk": "mať rád, páčiť sa",
+      "th": "ชอบ / รัก",
+      "czph": "čób, rak",
+      "skph": "čób, rak"
+    },
+    {
+      "cz": "chtít",
+      "sk": "chcieť",
+      "th": "อยาก",
+      "czph": "ják",
+      "skph": "ják"
+    },
+    {
+      "cz": "potřebovat",
+      "sk": "potrebovať",
+      "th": "ขอ",
+      "czph": "khó",
+      "skph": "khó"
+    },
+    {
+      "cz": "dělat, pracovat",
+      "sk": "robiť, pracovať",
+      "th": "ทํา (งาน)",
+      "czph": "tham (ngán)",
+      "skph": "tham (ngán)"
+    },
+    {
+      "cz": "vědět, znát",
+      "sk": "vědět, znát",
+      "th": "รู้จัก",
+      "czph": "rú (džak)",
+      "skph": "rú (džak)"
+    },
+    {
+      "cz": "myslet",
+      "sk": "myslieť",
+      "th": "คิด",
+      "czph": "khyd",
+      "skph": "khyd"
+    },
+    {
+      "cz": "hledat",
+      "sk": "hľadať",
+      "th": "หา",
+      "czph": "há",
+      "skph": "há"
+    },
+    {
+      "cz": "jít, jet",
+      "sk": "ísť, jazdiť",
+      "th": "ไป",
+      "czph": "paj",
+      "skph": "paj"
+    },
+    {
+      "cz": "jít, chodit",
+      "sk": "ísť, chodiť",
+      "th": "เดิน (ไป)",
+      "czph": "doén (paj)",
+      "skph": "doén (paj)"
+    },
+    {
+      "cz": "přijít, přicházet",
+      "sk": "prísť, prichádzať",
+      "th": "มา",
+      "czph": "má",
+      "skph": "má"
+    },
+    {
+      "cz": "letět",
+      "sk": "letět",
+      "th": "บิน",
+      "czph": "bin",
+      "skph": "bin"
+    },
+    {
+      "cz": "řídit (auto)",
+      "sk": "riadiť (auto)",
+      "th": "ขับรถ",
+      "czph": "khap rot",
+      "skph": "khap rot"
+    },
+    {
+      "cz": "stát",
+      "sk": "stáť",
+      "th": "ยืน",
+      "czph": "jún",
+      "skph": "jún"
+    },
+    {
+      "cz": "sedět",
+      "sk": "sedieť",
+      "th": "นั่ง",
+      "czph": "nang",
+      "skph": "nang"
+    },
+    {
+      "cz": "běžet",
+      "sk": "bežať",
+      "th": "วิ่ง",
+      "czph": "ving",
+      "skph": "ving"
+    },
+    {
+      "cz": "ležet",
+      "sk": "ležať",
+      "th": "นอน",
+      "czph": "nón",
+      "skph": "nón"
+    },
+    {
+      "cz": "kreslit, malovat",
+      "sk": "kresliť, maľovať",
+      "th": "วาด",
+      "czph": "vát",
+      "skph": "vát"
+    },
+    {
+      "cz": "mýt",
+      "sk": "umývať",
+      "th": "ล้าง",
+      "czph": "láng",
+      "skph": "láng"
+    },
+    {
+      "cz": "sprchovat se",
+      "sk": "sprchovat se",
+      "th": "อาบนํ้า",
+      "czph": "áp nám",
+      "skph": "áp nám"
+    },
+    {
+      "cz": "česat se",
+      "sk": "česať sa",
+      "th": "หวี",
+      "czph": "ví",
+      "skph": "ví"
+    },
+    {
+      "cz": "čistit si zuby",
+      "sk": "čistiť si zuby",
+      "th": "สีฟัน",
+      "czph": "sí fan",
+      "skph": "sí fan"
+    },
+    {
+      "cz": "holit se",
+      "sk": "holiť sa",
+      "th": "โกน",
+      "czph": "kón",
+      "skph": "kón"
+    },
+    {
+      "cz": "stříhat, řezat, dělit",
+      "sk": "striháť, rezat, deliť",
+      "th": "ตัด",
+      "czph": "tat",
+      "skph": "tat"
+    },
+    {
+      "cz": "šít",
+      "sk": "šívať",
+      "th": "เย็บ",
+      "czph": "jep",
+      "skph": "jep"
+    },
+    {
+      "cz": "žehlit",
+      "sk": "žehlit",
+      "th": "รีด",
+      "czph": "rýt",
+      "skph": "rýt"
+    },
+    {
+      "cz": "zametat",
+      "sk": "zametáť",
+      "th": "กวาด",
+      "czph": "kvát",
+      "skph": "kvát"
+    },
+    {
+      "cz": "vařit",
+      "sk": "variť",
+      "th": "ต้ม",
+      "czph": "tom",
+      "skph": "tom"
+    },
+    {
+      "cz": "smažit",
+      "sk": "smažiť",
+      "th": "ทอด",
+      "czph": "thót",
+      "skph": "thót"
+    },
+    {
+      "cz": "otevřít",
+      "sk": "otvoriť",
+      "th": "เปูด",
+      "czph": "pét",
+      "skph": "pét"
+    },
+    {
+      "cz": "zavřít",
+      "sk": "zavrieť",
+      "th": "ปูด",
+      "czph": "pit",
+      "skph": "pit"
+    },
+    {
+      "cz": "tlačit",
+      "sk": "tlačit",
+      "th": "ผลัก",
+      "czph": "phlak",
+      "skph": "phlak"
+    },
+    {
+      "cz": "prodávat",
+      "sk": "predávať",
+      "th": "ขาย",
+      "czph": "kháj",
+      "skph": "kháj"
+    },
+    {
+      "cz": "kupovat",
+      "sk": "kúpiť",
+      "th": "ซื้อ",
+      "czph": "sú",
+      "skph": "sú"
+    },
+    {
+      "cz": "platit",
+      "sk": "platiť",
+      "th": "จ่าย",
+      "czph": "džáj",
+      "skph": "džáj"
+    },
+    {
+      "cz": "chytit, uchopit",
+      "sk": "chytiť, uchopiť",
+      "th": "จับ",
+      "czph": "džap",
+      "skph": "džap"
+    },
+    {
+      "cz": "nést",
+      "sk": "niesť",
+      "th": "หิ้ว",
+      "czph": "hýju",
+      "skph": "hýju"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันรักครอบครัว",
-      "cz": "Miluji svou rodinu.",
-      "sk": "Milujem svoju rodinu.",
-      "czph": "čan rak khrób khrúa"
+      "th": "คุณอยากกินอะไรครับ",
+      "cz": "Co byste chtěli jíst?",
+      "sk": "Čo by ste chceli jesť?",
+      "czph": "khun ják kin a raj khrap"
     },
     {
-      "th": "ผมมีพี่ชาย",
-      "cz": "Mám staršího bratra.",
-      "sk": "Mám staršieho brata.",
-      "czph": "phom mí phý čáj"
+      "th": "เราต้องไปแล้วครับ",
+      "cz": "Už musíme jít.",
+      "sk": "Už musíme ísť.",
+      "czph": "rao tóng paj léu khrap"
     },
     {
-      "th": "เขามีน้องสาว",
-      "cz": "On má mladší sestru.",
-      "sk": "On má mladšiu sestru.",
-      "czph": "khau mí nóng sáu"
+      "th": "ฉันอยากเรียนภาษาไทยค่ะ",
+      "cz": "Chci se učit thajsky.",
+      "sk": "Chcem sa učiť po thajsky.",
+      "czph": "čan ják rýjan phá sá thaj kha"
     },
     {
-      "th": "พ่อรักแม่",
-      "cz": "Otec miluje matku.",
-      "sk": "Otec miluje matku.",
-      "czph": "phó rak mé"
+      "th": "เธอพูดเร็วเกินไปค่ะ",
+      "cz": "Mluvíš příliš rychle.",
+      "sk": "Hovoríš príliš rýchlo.",
+      "czph": "thé phút reu kön paj kha"
     },
     {
-      "th": "ตากับยาย",
-      "cz": "Dědeček a babička.",
-      "sk": "Dedko a babka.",
-      "czph": "tá kap jáj"
+      "th": "เขาเขียนจดหมายให้ฉัน",
+      "cz": "Napsal mi dopis.",
+      "sk": "Napísal mi list.",
+      "czph": "khau khýjan džotmáj haj čan"
     },
     {
-      "th": "ฉันมีลูกชายสองคน",
-      "cz": "Mám dva syny.",
-      "sk": "Mám dvoch synov.",
-      "czph": "čan mí lúk čáj sóng khon"
+      "th": "นี่คือ กริยา",
+      "cz": "Tohle je slovesa.",
+      "sk": "Toto je slovesa.",
+      "czph": "nýkhü kryjá"
     },
     {
-      "th": "แฟนของผม",
-      "cz": "Moje přítelkyně.",
-      "sk": "Moja priateľka.",
-      "czph": "fén khóng phom"
-    },
-    {
-      "th": "ครอบครัวของฉัน",
-      "cz": "Moje rodina.",
-      "sk": "Moja rodina.",
-      "czph": "khrób khrúa khóng čan"
-    },
-    {
-      "th": "เราเป็นเพื่อนกัน",
-      "cz": "Jsme přátelé.",
-      "sk": "Sme priatelia.",
-      "czph": "rao pen phúan kan"
-    },
-    {
-      "th": "คุณมีพี่น้องไหม",
-      "cz": "Máte sourozence?",
-      "sk": "Máte súrodencov?",
-      "czph": "khun mí phí nóng maj"
+      "th": "มันคือ เป่น",
+      "cz": "To je být (něčím, někým).",
+      "sk": "To je byť (niečím, niekým).",
+      "czph": "mankhü pen"
     }
-  ]
+  ],
+  "chapter_id": 4
 }

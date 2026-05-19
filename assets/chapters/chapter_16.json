@@ -1,181 +1,191 @@
 {
-  "chapter_id": 16,
-  "title_cz": "Přídavná jména II",
-  "title_sk": "Přídavná jména II",
-  "title_th": "Přídavná jména II",
+  "title_cz": "Nakupování",
+  "title_sk": "Nakupovanie",
+  "title_th": "การช้อปปิ้ง",
   "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "lehký (váhou)",
-      "sk": "ľahký (váhou)",
-      "th": "เบา",
-      "czph": "bao",
-      "skph": "bao"
+      "th": "ซื้อ",
+      "cz": "koupit",
+      "sk": "kúpiť",
+      "czph": "sú"
     },
     {
-      "cz": "zábavný, příjemný",
-      "sk": "zábavný, příjemný",
-      "th": "สนุก",
-      "czph": "sanuk",
-      "skph": "sanuk"
+      "th": "ขาย",
+      "cz": "prodat",
+      "sk": "predať",
+      "czph": "kháj"
     },
     {
-      "cz": "volný",
-      "sk": "voľný",
-      "th": "หลวม",
-      "czph": "luam",
-      "skph": "luam"
+      "th": "เงิน",
+      "cz": "peníze",
+      "sk": "peniaze",
+      "czph": "gön"
     },
     {
-      "cz": "těsný",
-      "sk": "tesný",
-      "th": "คับ",
-      "czph": "khap",
-      "skph": "khap"
+      "th": "บาท",
+      "cz": "baht",
+      "sk": "baht",
+      "czph": "bát"
     },
     {
-      "cz": "pálivý",
-      "sk": "pálivý",
-      "th": "เผ็ด",
-      "czph": "phet",
-      "skph": "phet"
+      "th": "แพง",
+      "cz": "drahý",
+      "sk": "drahý",
+      "czph": "phéng"
     },
     {
-      "cz": "kyselý",
-      "sk": "kyselý",
-      "th": "เปรี้ยว",
-      "czph": "pryjao",
-      "skph": "pryjao"
+      "th": "ถูก",
+      "cz": "levný",
+      "sk": "lacný",
+      "czph": "thúk"
     },
     {
-      "cz": "sladký",
-      "sk": "sladký",
-      "th": "หวาน",
-      "czph": "ván",
-      "skph": "ván"
+      "th": "ราคา",
+      "cz": "cena",
+      "sk": "cena",
+      "czph": "rá khá"
     },
     {
-      "cz": "slaný",
-      "sk": "slaný",
-      "th": "เค็ม",
-      "czph": "khem",
-      "skph": "khem"
+      "th": "เท่าไหร่",
+      "cz": "kolik",
+      "sk": "koľko",
+      "czph": "thao raj"
     },
     {
-      "cz": "lehký, light",
-      "sk": "ľahký, light",
-      "th": "จืด",
-      "czph": "džút",
-      "skph": "džút"
+      "th": "ลดราคา",
+      "cz": "sleva",
+      "sk": "zľava",
+      "czph": "lot rákhá"
     },
     {
-      "cz": "silný",
-      "sk": "silný",
-      "th": "จัด",
-      "czph": "džat",
-      "skph": "džat"
+      "th": "ร้านค้า",
+      "cz": "obchod",
+      "sk": "obchod",
+      "czph": "rán khá"
     },
     {
-      "cz": "ošklivý",
-      "sk": "škaredý",
-      "th": "น่ากลียด",
-      "czph": "ná klijat",
-      "skph": "ná klijat"
+      "th": "ตลาด",
+      "cz": "trh",
+      "sk": "trh",
+      "czph": "talát"
     },
     {
-      "cz": "hezký, krásný",
-      "sk": "pekný, krásny",
+      "th": "กระเป๋า",
+      "cz": "taška",
+      "sk": "taška",
+      "czph": "kona pao"
+    },
+    {
+      "th": "รองเท้า",
+      "cz": "boty",
+      "sk": "topánky",
+      "czph": "róng thau"
+    },
+    {
+      "th": "เสื้อผ้า",
+      "cz": "oblečení",
+      "sk": "oblečenie",
+      "czph": "súa phá"
+    },
+    {
+      "th": "กางเกง",
+      "cz": "kalhoty",
+      "sk": "nohavice",
+      "czph": "káng kéng"
+    },
+    {
+      "th": "จ่าย",
+      "cz": "platit",
+      "sk": "platiť",
+      "czph": "džáj"
+    },
+    {
+      "th": "ใบ",
+      "cz": "klasifikátor (věci)",
+      "sk": "klasifikátor (veci)",
+      "czph": "baj"
+    },
+    {
+      "th": "ตัว",
+      "cz": "klasifikátor (oblečení, zvířata)",
+      "sk": "klasifikátor (oblečenie, zvieratá)",
+      "czph": "túa"
+    },
+    {
+      "th": "อยากได้",
+      "cz": "chtít (věc)",
+      "sk": "chcieť (vec)",
+      "czph": "ják daj"
+    },
+    {
       "th": "สวย",
-      "czph": "suaj",
-      "skph": "suaj"
-    },
-    {
-      "cz": "špinavý",
-      "sk": "špinavý",
-      "th": "สกปรก",
-      "czph": "sok kaprok",
-      "skph": "sok kaprok"
-    },
-    {
-      "cz": "čistý",
-      "sk": "čistý",
-      "th": "สะอาด",
-      "czph": "sa át",
-      "skph": "sa át"
-    },
-    {
-      "cz": "tichý, klidný",
-      "sk": "tichý, pokojný",
-      "th": "เงียบ",
-      "czph": "ngyjap",
-      "skph": "ngyjap"
-    },
-    {
-      "cz": "hlučný",
-      "sk": "hlučný",
-      "th": "อึกทึก, จอแจ",
-      "czph": "úk kathúk, džódžé",
-      "skph": "úk kathúk, džódžé"
-    },
-    {
-      "cz": "milý",
-      "sk": "milý",
-      "th": "ชอบ",
-      "czph": "čóp",
-      "skph": "čóp"
-    },
-    {
-      "cz": "odporný, nenáviděný",
-      "sk": "odporný, nenávidený",
-      "th": "เกลียด",
-      "czph": "klijat",
-      "skph": "klijat"
-    },
-    {
-      "cz": "vynikající, výborný",
-      "sk": "vynikajúci, výborný",
-      "th": "เก่ง",
-      "czph": "kéng",
-      "skph": "kéng"
-    },
-    {
-      "cz": "špatný (výkon)",
-      "sk": "špatný (výkon)",
-      "th": "ไม่เก่ง",
-      "czph": "maj kéng",
-      "skph": "maj kéng"
+      "cz": "krásný",
+      "sk": "krásny",
+      "czph": "suaj"
     }
   ],
   "sentences": [
     {
-      "th": "ผู้ชายคนนั้นสูงมากครับ",
-      "cz": "Ten muž je velmi vysoký.",
-      "sk": "Ten muž je veľmi vysoký.",
-      "czph": "phú čáj khon nan súng mák khrap"
+      "th": "ราคาเท่าไหร่ครับ",
+      "cz": "Kolik to stojí?",
+      "sk": "Koľko to stojí?",
+      "czph": "rá khá thao raj khrap"
     },
     {
-      "th": "กล่องนี้หนักมาก",
-      "cz": "Tato krabice je velmi těžká.",
-      "sk": "Táto krabica je veľmi ťažká.",
-      "czph": "klóng ný nak mák"
+      "th": "แพงมาก",
+      "cz": "Velmi drahé.",
+      "sk": "Veľmi drahé.",
+      "czph": "phéng mák"
     },
     {
-      "th": "ห้องนี้สว่างดีค่ะ",
-      "cz": "Tento pokoj je pěkně světlý.",
-      "sk": "Táto izba je pekne svetlá.",
-      "czph": "hóng ný saváng dý kha"
+      "th": "ลดราคาได้ไหม",
+      "cz": "Můžete dát slevu?",
+      "sk": "Môžete dať zľavu?",
+      "czph": "lot rákhá daj maj"
     },
     {
-      "th": "นั่นเป็นเรื่องสำคัญมากครับ",
-      "cz": "To je velmi důležitá věc.",
-      "sk": "To je veľmi dôležitá vec.",
-      "czph": "nan pen rúang sam khan mák khrap"
+      "th": "อันนี้ถูก",
+      "cz": "Tohle je levné.",
+      "sk": "Toto je lacné.",
+      "czph": "an ný thúk"
     },
     {
-      "th": "ถนนเส้นนี้แคบจัง",
-      "cz": "Tato ulice je tak úzká.",
-      "sk": "Táto ulica je taká úzka.",
-      "czph": "thanon sén ný khép džang"
+      "th": "ฉันอยากได้กระเป๋า",
+      "cz": "Chci tašku.",
+      "sk": "Chcem tašku.",
+      "czph": "čan ják daj kona pao"
+    },
+    {
+      "th": "ซื้อเสื้อผ้าที่ตลาด",
+      "cz": "Kupovat oblečení na trhu.",
+      "sk": "Kupovať oblečenie na trhu.",
+      "czph": "sú súa phá thí talát"
+    },
+    {
+      "th": "รองเท้าสวย",
+      "cz": "Krásné boty.",
+      "sk": "Krásne topánky.",
+      "czph": "róng thau suaj"
+    },
+    {
+      "th": "จ่ายเงินที่ไหน",
+      "cz": "Kde mohu zaplatit?",
+      "sk": "Kde môžem zaplatiť?",
+      "czph": "džáj gön thí naj"
+    },
+    {
+      "th": "มีเงินร้อยบาท",
+      "cz": "Mám sto bahtů.",
+      "sk": "Mám sto bahtov.",
+      "czph": "mí gön rój bát"
+    },
+    {
+      "th": "ขายดีไหม",
+      "cz": "Prodává se to dobře?",
+      "sk": "Predáva sa to dobre?",
+      "czph": "kháj dý maj"
     }
-  ]
+  ],
+  "chapter_id": 16
 }

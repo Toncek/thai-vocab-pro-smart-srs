@@ -1,191 +1,172 @@
 {
-  "chapter_id": 2,
-  "title_cz": "Čísla 0–20",
-  "title_sk": "Čísla 0–20",
-  "title_th": "ตัวเลข 0–20",
-  "level": "začátečník",
+  "title_cz": "Zájména",
+  "title_sk": "Zájména",
+  "title_th": "Zájména",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "th": "ศูนย์",
-      "cz": "nula",
-      "sk": "nula",
-      "czph": "sún"
+      "cz": "zájména",
+      "sk": "zámená",
+      "th": "สรรพนาม",
+      "czph": "sap phanám",
+      "skph": "sap phanám"
     },
     {
-      "th": "หนึ่ง",
-      "cz": "jedna",
-      "sk": "jeden",
-      "czph": "nung"
+      "cz": "já, (muž)",
+      "sk": "ja, (muž)",
+      "th": "ผม",
+      "czph": "phom",
+      "skph": "phom"
     },
     {
-      "th": "สอง",
-      "cz": "dva",
-      "sk": "dva",
-      "czph": "sóng"
+      "cz": "já, (žena)",
+      "sk": "ja, (žena)",
+      "th": "ฉัน",
+      "czph": "čan",
+      "skph": "čan"
     },
     {
-      "th": "สาม",
-      "cz": "tři",
-      "sk": "tri",
-      "czph": "sám"
+      "cz": "já, (žena)",
+      "sk": "ja, (žena)",
+      "th": "ดิฉัน",
+      "czph": "dy čan",
+      "skph": "dy čan"
     },
     {
-      "th": "สี่",
-      "cz": "čtyři",
-      "sk": "štyri",
-      "czph": "sí"
+      "cz": "ty (tykání i vykání)",
+      "sk": "ty (tykanie i vykání)",
+      "th": "คุณ",
+      "czph": "khun",
+      "skph": "khun"
     },
     {
-      "th": "ห้า",
-      "cz": "pět",
-      "sk": "päť",
-      "czph": "há"
+      "cz": "ty,(intimně)",
+      "sk": "ty,(intímne)",
+      "th": "เธอ",
+      "czph": "thé",
+      "skph": "thé"
     },
     {
-      "th": "หก",
-      "cz": "šest",
-      "sk": "šesť",
-      "czph": "hok"
+      "cz": "vykání, s respektem",
+      "sk": "vykání, s úctou",
+      "th": "ท่าน",
+      "czph": "thán",
+      "skph": "thán"
     },
     {
-      "th": "เจ็ด",
-      "cz": "sedm",
-      "sk": "sedem",
-      "czph": "džet"
+      "cz": "on, ona",
+      "sk": "on, ona",
+      "th": "เขา",
+      "czph": "khau",
+      "skph": "khao"
     },
     {
-      "th": "แปด",
-      "cz": "osm",
-      "sk": "osem",
-      "czph": "paét"
+      "cz": "on",
+      "sk": "on",
+      "th": "เขาผู้ชาย",
+      "czph": "khao phú čáj",
+      "skph": "khao phú čáj"
     },
     {
-      "th": "เก้า",
-      "cz": "devět",
-      "sk": "deväť",
-      "czph": "kau"
+      "cz": "ona",
+      "sk": "ona",
+      "th": "เขาผู้หญิง",
+      "czph": "khao phú jing",
+      "skph": "khao phú jing"
     },
     {
-      "th": "สิบ",
-      "cz": "deset",
-      "sk": "desať",
-      "czph": "sip"
+      "cz": "on, oni, (s respektem)",
+      "sk": "on, oni, (s úctou)",
+      "th": "ท่าน",
+      "czph": "thán",
+      "skph": "thán"
     },
     {
-      "th": "เอ็ด",
-      "cz": "jeden (v číslovkách)",
-      "sk": "jeden (v číslovkách)",
-      "czph": "et"
+      "cz": "ono, to",
+      "sk": "ono, to",
+      "th": "มัน",
+      "czph": "man",
+      "skph": "man"
     },
     {
-      "th": "สิบเอ็ด",
-      "cz": "jedenáct",
-      "sk": "jedenásť",
-      "czph": "sip et"
+      "cz": "my",
+      "sk": "my",
+      "th": "เรา",
+      "czph": "rao",
+      "skph": "rao"
     },
     {
-      "th": "สิบสอง",
-      "cz": "dvanáct",
-      "sk": "dvanásť",
-      "czph": "sip sóng"
+      "cz": "my (více osob)",
+      "sk": "my (viac osôb)",
+      "th": "ผวกเรา",
+      "czph": "phúak rao",
+      "skph": "phúak rao"
     },
     {
-      "th": "สิบสาม",
-      "cz": "třináct",
-      "sk": "trinásť",
-      "czph": "sip sám"
+      "cz": "vy",
+      "sk": "vy",
+      "th": "คุณ",
+      "czph": "khun",
+      "skph": "khun"
     },
     {
-      "th": "สิบสี่",
-      "cz": "čtrnáct",
-      "sk": "štrnásť",
-      "czph": "sip sí"
+      "cz": "vy (více osob)",
+      "sk": "vy (viac osôb)",
+      "th": "ผวกคุณ",
+      "czph": "phúak khun",
+      "skph": "phúak khun"
     },
     {
-      "th": "ยี่สิบ",
-      "cz": "dvacet",
-      "sk": "dvadsať",
-      "czph": "jí sip"
-    },
-    {
-      "th": "เท่าไหร่",
-      "cz": "kolik",
-      "sk": "koľko",
-      "czph": "thao raj"
-    },
-    {
-      "th": "อายุ",
-      "cz": "věk",
-      "sk": "vek",
-      "czph": "á ju"
-    },
-    {
-      "th": "ปี",
-      "cz": "rok",
-      "sk": "rok",
-      "czph": "pí"
+      "cz": "oni",
+      "sk": "oni",
+      "th": "ผวกเขา",
+      "czph": "phúak khao",
+      "skph": "phúak khao"
     }
   ],
   "sentences": [
     {
-      "th": "หนึ่ง สอง สาม",
-      "cz": "Jedna, dva, tři.",
-      "sk": "Jeden, dva, tri.",
-      "czph": "nung sóng sám"
+      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
+      "cz": "Učím se thajsky.",
+      "sk": "Učím sa po thajsky.",
+      "czph": "čan kam lang rýjan phá sá thaj kha"
     },
     {
-      "th": "อายุเท่าไหร่ครับ",
-      "cz": "Kolik je vám let?",
-      "sk": "Koľko máte rokov?",
-      "czph": "á ju thao raj khrap"
+      "th": "ฉันเข้าใจแล้วครับ",
+      "cz": "Už rozumím.",
+      "sk": "Už rozumiem.",
+      "czph": "čan khao džaj léu khrap"
     },
     {
-      "th": "ผมอายุยี่สิบปี",
-      "cz": "Je mi dvacet let.",
-      "sk": "Mám dvadsať rokov.",
-      "czph": "phom á ju jí sip pí"
+      "th": "ขอบคุณที่สอนฉันค่ะ",
+      "cz": "Děkuji, že mě učíte.",
+      "sk": "Ďakujem, že ma učíte.",
+      "czph": "khóp khun thí són čan kha"
     },
     {
-      "th": "มีห้า",
-      "cz": "Mám pět.",
-      "sk": "Mám päť.",
-      "czph": "mí há"
+      "th": "นี่คือ สรรพนาม",
+      "cz": "Tohle je zájména.",
+      "sk": "Toto je zámená.",
+      "czph": "nýkhü sap phanám"
     },
     {
-      "th": "มีสิบสอง",
-      "cz": "Mám dvanáct.",
-      "sk": "Mám dvanásť.",
-      "czph": "mí sip sóng"
+      "th": "มันคือ ผม",
+      "cz": "To je já, (muž).",
+      "sk": "To je ja, (muž).",
+      "czph": "mankhü phom"
     },
     {
-      "th": "เขาอายุสิบแปดปี",
-      "cz": "Je mu osmnáct let.",
-      "sk": "Má osemnásť rokov.",
-      "czph": "khau á ju sip paét pí"
+      "th": "ดิฉัน ดีมาก",
+      "cz": "já, (žena) je velmi dobrý.",
+      "sk": "ja, (žena) je veľmi dobrý.",
+      "czph": "dy čan dýmák"
     },
     {
-      "th": "มีเท่าไหร่",
-      "cz": "Kolik toho máte?",
-      "sk": "Koľko toho máte?",
-      "czph": "mí thao raj"
-    },
-    {
-      "th": "ผมมีสาม",
-      "cz": "Mám tři. (muž)",
-      "sk": "Mám tri. (muž)",
-      "czph": "phom mí sám"
-    },
-    {
-      "th": "คุณมีสิบ",
-      "cz": "Ty máš deset.",
-      "sk": "Ty máš desať.",
-      "czph": "khun mí sip"
-    },
-    {
-      "th": "เขาอายุเก้าปี",
-      "cz": "Je mu devět let.",
-      "sk": "Má deväť rokov.",
-      "czph": "khau á ju kau pí"
+      "th": "เธอ สวยมาก",
+      "cz": "ty,(intimně) je velmi krásný.",
+      "sk": "ty,(intímne) je veľmi krásny.",
+      "czph": "thé suajmák"
     }
-  ]
+  ],
+  "chapter_id": 2
 }

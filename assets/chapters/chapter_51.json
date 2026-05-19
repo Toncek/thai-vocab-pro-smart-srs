@@ -1,181 +1,193 @@
 {
-  "chapter_id": 51,
-  "title_cz": "Letiště",
-  "title_sk": "Letiště",
-  "title_th": "Letiště",
+  "title_cz": "Míry, váhy",
+  "title_sk": "Míry, váhy",
+  "title_th": "Míry, váhy",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "na letišti",
-      "sk": "na letisku",
-      "th": "ที่สนามบิน",
-      "czph": "thý sanám bin",
-      "skph": "thý sanám bin"
+      "cz": "míry, rozměry",
+      "sk": "miery, rozměry",
+      "th": "ส่วนสัด",
+      "czph": "súan sat",
+      "skph": "súan sat"
     },
     {
-      "cz": "odlet",
-      "sk": "odlet",
-      "th": "ออกเดินทาง",
-      "czph": "ók dént háng",
-      "skph": "ók dént háng"
+      "cz": "měřit",
+      "sk": "merať",
+      "th": "วัด",
+      "czph": "vat",
+      "skph": "vat"
     },
     {
-      "cz": "přílet",
-      "sk": "přílet",
-      "th": "ถึง",
-      "czph": "thúng",
-      "skph": "thúng"
+      "cz": "metr (měřidlo)",
+      "sk": "metr (měřidlo)",
+      "th": "มาตร",
+      "czph": "mát",
+      "skph": "mát"
     },
     {
-      "cz": "čekat na přílet",
-      "sk": "čakať na prílet",
-      "th": "รับผู้โดยสาร",
-      "czph": "rap phú dój sán",
-      "skph": "rap phú dój sán"
+      "cz": "metr (krejčovský)",
+      "sk": "meter (krajčírsky)",
+      "th": "สายวัด",
+      "czph": "sáj vat",
+      "skph": "sáj vat"
     },
     {
-      "cz": "vyprovodit",
-      "sk": "odviezť",
-      "th": "ส่ง",
-      "czph": "song",
-      "skph": "song"
+      "cz": "milimetr",
+      "sk": "milimeter",
+      "th": "มิลลิเมตร",
+      "czph": "mitlimét",
+      "skph": "mitlimét"
     },
     {
-      "cz": "letadlo",
-      "sk": "lietadlo",
-      "th": "เครื่องบิน",
-      "czph": "khrúang bin",
-      "skph": "khrúang bin"
+      "cz": "centimetr",
+      "sk": "centimeter",
+      "th": "เซนติเมตร",
+      "czph": "sén ty mét",
+      "skph": "sén ty mét"
     },
     {
-      "cz": "letadlo osobní",
-      "sk": "osobné lietadlo",
-      "th": "เครื่องบินโดยสาร",
-      "czph": "khrúang bin dój sán",
-      "skph": "khrúang bin dój sán"
+      "cz": "metr (100 cm)",
+      "sk": "meter (100 cm)",
+      "th": "เมตร",
+      "czph": "mét",
+      "skph": "mét"
     },
     {
-      "cz": "letiště",
-      "sk": "letisko",
-      "th": "สนามบิน",
-      "czph": "sanám bin",
-      "skph": "sanám bin"
+      "cz": "dva metry (th.míra)",
+      "sk": "dva metry (th.míra)",
+      "th": "วา",
+      "czph": "vá",
+      "skph": "vá"
     },
     {
-      "cz": "departure lobby",
-      "sk": "departure lobby",
-      "th": "ลอบบี้ขาออก",
-      "czph": "lopbí khá ók",
-      "skph": "lopbí khá ók"
+      "cz": "kilometr",
+      "sk": "kilometer",
+      "th": "กิโสเมตร",
+      "czph": "kyló mét",
+      "skph": "kyló mét"
     },
     {
-      "cz": "arrival lobby",
-      "sk": "arrival lobby",
-      "th": "ลอบบี้ขาเข้า",
-      "czph": "lopbí khá khao",
-      "skph": "lopbí khá khao"
+      "cz": "metr čtvereční",
+      "sk": "meter štvorcový",
+      "th": "ตรางเมตร",
+      "czph": "tá ráng mét",
+      "skph": "tá ráng mét"
     },
     {
-      "cz": "letový řád",
-      "sk": "letový rozpis",
-      "th": "ตารางการบิน",
-      "czph": "taráng kán bin",
-      "skph": "taráng kán bin"
+      "cz": "raj (th.plošná míra)",
+      "sk": "raj (th. plošná miera)",
+      "th": "ไร่",
+      "czph": "raj",
+      "skph": "raj"
     },
     {
-      "cz": "let, letět",
-      "sk": "let, lietať",
-      "th": "บิน",
-      "czph": "bin",
-      "skph": "bin"
+      "cz": "váha, hmotnost",
+      "sk": "váha, hmotnosť",
+      "th": "มํ้าหนัก",
+      "czph": "nám nak",
+      "skph": "nám nak"
     },
     {
-      "cz": "letecká linka",
-      "sk": "letecká linka",
-      "th": "สายการบิน",
-      "czph": "sáj kán bin",
-      "skph": "sáj kán bin"
+      "cz": "miligram",
+      "sk": "miligram",
+      "th": "มิลลิกรัม",
+      "czph": "mit li kram",
+      "skph": "mit li kram"
     },
     {
-      "cz": "letuška",
-      "sk": "letuška",
-      "th": "กราวนดํโฮสเตส",
-      "czph": "kráu hóstes",
-      "skph": "kráu hóstes"
+      "cz": "gram",
+      "sk": "gram",
+      "th": "กรัม",
+      "czph": "kram",
+      "skph": "kram"
     },
     {
-      "cz": "stevardka",
-      "sk": "stevardka",
-      "th": "แอรํโฮสเตส",
-      "czph": "éhóstét",
-      "skph": "éhóstét"
+      "cz": "kilogram",
+      "sk": "kilogram",
+      "th": "กิโล",
+      "czph": "kyló",
+      "skph": "kyló"
     },
     {
-      "cz": "stevard",
-      "sk": "stevard",
-      "th": "สจ๊วต",
-      "czph": "sadžuat",
-      "skph": "sadžuat"
+      "cz": "tuna",
+      "sk": "tona",
+      "th": "ตัน",
+      "czph": "tan",
+      "skph": "tan"
     },
     {
-      "cz": "pilot, kapitán",
-      "sk": "pilot, kapitán",
-      "th": "กัปตัน",
-      "czph": "kaptan",
-      "skph": "kaptan"
+      "cz": "vážit (na váze)",
+      "sk": "vážiť (na váhe)",
+      "th": "ชั่งมํ้าหนัก",
+      "czph": "čáng nám nak",
+      "skph": "čáng nám nak"
     },
     {
-      "cz": "letenka",
-      "sk": "letenka",
-      "th": "ตั๋วเครื่องบิน",
-      "czph": "tua khrúang bin",
-      "skph": "tua khrúang bin"
+      "cz": "váha (zařízení)",
+      "sk": "váha (zariadenie)",
+      "th": "เครื่องชั่ง",
+      "czph": "khrúang čang",
+      "skph": "khrúang čang"
     },
     {
-      "cz": "palubní lístek",
-      "sk": "palubný lístok",
-      "th": "บัตรขึ้นเครื่อง",
-      "czph": "bat khun khrúang",
-      "skph": "bat khun khrúang"
+      "cz": "objem, obsah",
+      "sk": "objem, obsah",
+      "th": "ปริมาตร",
+      "czph": "parymát",
+      "skph": "parymát"
     },
     {
-      "cz": "přistávací dráha",
-      "sk": "pristávacia dráha",
-      "th": "ลานบิน",
-      "czph": "lán bin",
-      "skph": "lán bin"
+      "cz": "mililitr",
+      "sk": "mililiter",
+      "th": "มิลลิลิตร",
+      "czph": "mit li lit",
+      "skph": "mit li lit"
     }
   ],
   "sentences": [
     {
-      "th": "สนามบินสุวรรณภูมิใหญ่มากครับ",
-      "cz": "Letiště Suvarnabhumi je velmi velké.",
-      "sk": "Letisko Suvarnabhumi je veľmi veľké.",
-      "czph": "sanám bin su van phúmi jaj mák khrap"
+      "th": "กระเป๋าใบนี้หนักห้ากิโลกรัมครับ",
+      "cz": "Tato taška váží pět kilogramů.",
+      "sk": "Táto taška váži päť kilogramov.",
+      "czph": "kona pao baj ný nak há kyló kram khrap"
     },
     {
-      "th": "กรุณาแสดงหนังสือเดินทางค่ะ",
-      "cz": "Prosím, ukažte svůj cestovní pas.",
-      "sk": "Prosím, ukážte svoj cestovný pas.",
-      "czph": "kun ná sédng nangsú dön tháng kha"
+      "th": "ระยะทางจากที่นี่ไปอีกสองกิโลเมตรค่ะ",
+      "cz": "Vzdálenost odtud je další dva kilometry.",
+      "sk": "Vzdialenosť odtiaľto sú ďalšie dva kilometre.",
+      "czph": "ra ja tháng džák thí ný paj ík sóng kyló mét kha"
     },
     {
-      "th": "เครื่องบินจะลงจอดเวลาไหนครับ",
-      "cz": "V kolik hodin letadlo přistane?",
-      "sk": "O koľkej hodine lietadlo pristane?",
-      "czph": "khrúang bin dža long džót velá naj khrap"
+      "th": "น้ำขวดนี้มีความจุหนึ่งลิตร",
+      "cz": "Tato láhev vody má objem jeden litr.",
+      "sk": "Táto fľaša vody má objem jeden liter.",
+      "czph": "nam khúat ný mí khuaám džu nung lit"
     },
     {
-      "th": "กระเป๋าใบนี้หนักเกินไปค่ะ",
-      "cz": "Toto zavazadlo má nadváhu.",
-      "sk": "Táto batožina má nadváhu.",
-      "czph": "kona pao baj ný nak kön paj kha"
+      "th": "โต๊ะตัวนี้ยาวกี่เมตรครับ",
+      "cz": "Kolik metrů je tento stůl dlouhý?",
+      "sk": "Koľko metrov je tento stôl dlhý?",
+      "czph": "to túa ný jáu kí mét khrap"
     },
     {
-      "th": "เราต้องไปรอที่ประตูทางออกครับ",
-      "cz": "Musíme jít čekat k odletové bráně.",
-      "sk": "Musíme ísť čakať k odletovej bráne.",
-      "czph": "rao tóng paj ró thí pratú thángók khrap"
+      "th": "เนื้อหมูครึ่งกิโลราคาเท่าไหร่คะ",
+      "cz": "Kolik stojí půl kila vepřového masa?",
+      "sk": "Koľko stojí pol kila bravčového mäsa?",
+      "czph": "núa mú khrúng kyló rá khá thao raj kha"
+    },
+    {
+      "th": "นี่คือ ส่วนสัด",
+      "cz": "Tohle je míry, rozměry.",
+      "sk": "Toto je miery, rozměry.",
+      "czph": "nýkhü súan sat"
+    },
+    {
+      "th": "มันคือ วัด",
+      "cz": "To je měřit.",
+      "sk": "To je merať.",
+      "czph": "mankhü vat"
     }
-  ]
+  ],
+  "chapter_id": 51
 }

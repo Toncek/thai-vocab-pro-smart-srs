@@ -1,181 +1,613 @@
 {
-  "chapter_id": 34,
-  "title_cz": "Úklid",
-  "title_sk": "Úklid",
-  "title_th": "Úklid",
+  "title_cz": "Lidské tělo",
+  "title_sk": "Ľudské telo",
+  "title_th": "ร่างกาย",
   "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "úklid, praní",
-      "sk": "upratovanie, pranie",
-      "th": "ชําระล้าง",
-      "czph": "čam ra láng",
-      "skph": "čam ra láng"
+      "th": "ร่างกาย",
+      "cz": "tělo",
+      "sk": "telo",
+      "czph": "ráng káj"
     },
     {
-      "cz": "žehlící prkno",
-      "sk": "žehliaca doska",
-      "th": "ที่รองรีด",
-      "czph": "thý róng rýt",
-      "skph": "thý róng rýt"
+      "th": "หัว",
+      "cz": "hlava",
+      "sk": "hlava",
+      "czph": "húa"
     },
     {
-      "cz": "pračka",
-      "sk": "pračka",
-      "th": "เครื่องซักผ้า",
-      "czph": "khrúang sak phá",
-      "skph": "khrúang sak phá"
+      "th": "ตา",
+      "cz": "oko",
+      "sk": "oko",
+      "czph": "tá"
     },
     {
-      "cz": "ždímačka",
-      "sk": "šťavač",
-      "th": "เครื่องอบผ้า",
-      "czph": "khrúang op phá",
-      "skph": "khrúang op phá"
+      "th": "หู",
+      "cz": "ucho",
+      "sk": "ucho",
+      "czph": "hú"
     },
     {
-      "cz": "vědro, kbelík",
-      "sk": "vedro, kýbeľ",
-      "th": "ถังนํ้า",
-      "czph": "tháng nám",
-      "skph": "thang nám"
+      "th": "จมูก",
+      "cz": "nos",
+      "sk": "nos",
+      "czph": "džamúk"
     },
     {
-      "cz": "koště, smeták",
-      "sk": "metla, zametač",
-      "th": "ไม้กวาด",
-      "czph": "máj kvát",
-      "skph": "máj kvát"
+      "th": "ปาก",
+      "cz": "ústa",
+      "sk": "ústa",
+      "czph": "pák"
     },
     {
-      "cz": "mop (hadrový smeták)",
-      "sk": "mop (handrový zametač)",
-      "th": "ไม้ฦ๊พึ้น",
-      "czph": "máj thú phún",
-      "skph": "máj thú phún"
+      "th": "ฟัน",
+      "cz": "zub",
+      "sk": "zub",
+      "czph": "fan"
     },
     {
-      "cz": "smeták z peří",
-      "sk": "zametač z pier",
-      "th": "ไม้ขนไก่",
-      "czph": "máj khon kaj",
-      "skph": "máj khon kaj"
+      "th": "ผม",
+      "cz": "vlasy",
+      "sk": "vlasy",
+      "czph": "phom"
     },
     {
-      "cz": "žehlička",
-      "sk": "žehlička",
-      "th": "เตารีด",
-      "czph": "tau rýt",
-      "skph": "tau rýt"
+      "th": "มือ",
+      "cz": "ruka",
+      "sk": "ruka",
+      "czph": "mü"
     },
     {
-      "cz": "kartáč",
-      "sk": "kefa",
-      "th": "แปรง",
-      "czph": "préng",
-      "skph": "préng"
+      "th": "แขน",
+      "cz": "paže",
+      "sk": "paže",
+      "czph": "khén"
     },
     {
-      "cz": "hadr (na mytí)",
-      "sk": "handra (na umývanie)",
-      "th": "ผ้าขี้ริ้ว",
-      "czph": "phá khý ryu",
-      "skph": "phá khý ryu"
+      "th": "ขา",
+      "cz": "noha",
+      "sk": "noha",
+      "czph": "khá"
     },
     {
-      "cz": "kolík na prádlo",
-      "sk": "špendlík na prádlo",
-      "th": "ไม้หนีบผ้า",
-      "czph": "máj nýp phá",
-      "skph": "máj nýp phá"
+      "th": "เท้า",
+      "cz": "chodidlo",
+      "sk": "chodidlo",
+      "czph": "thao"
     },
     {
-      "cz": "vysavač",
-      "sk": "vysávač",
-      "th": "เครื่องดูดฝุ็น",
-      "czph": "khrúang dút fun",
-      "skph": "khrúang dút fun"
+      "th": "เจ็บ",
+      "cz": "bolet",
+      "sk": "bolieť",
+      "czph": "džep"
     },
     {
-      "cz": "lopatka na smetí",
-      "sk": "lopatka na smetí",
-      "th": "ที่ตักผง",
-      "czph": "thý tak phong",
-      "skph": "thý tak phong"
+      "th": "ป่วย",
+      "cz": "být nemocný",
+      "sk": "byť chorý",
+      "czph": "puaj"
     },
     {
-      "cz": "hadice",
-      "sk": "hadice",
-      "th": "สายยาง",
-      "czph": "sáj jáng",
-      "skph": "sáj jáng"
+      "th": "ยา",
+      "cz": "lék",
+      "sk": "liek",
+      "czph": "já"
     },
     {
-      "cz": "bělicí prostředek",
-      "sk": "bieliaci prostriedok",
-      "th": "นํ้ายาฟอกขาว",
-      "czph": "nám já fók kháu",
-      "skph": "nám já fók kháu"
+      "th": "หมอ",
+      "cz": "doktor",
+      "sk": "doktor",
+      "czph": "mó"
     },
     {
-      "cz": "rozprašovač",
-      "sk": "rozprašovač",
-      "th": "สเปรย์อัดกลีบ",
-      "czph": "sapré at klíp",
-      "skph": "sapré at klíp"
+      "th": "โรงพยาบาล",
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "czph": "róng pha já bán"
     },
     {
-      "cz": "suchý čistič (chem.)",
-      "sk": "suchý čistič (chem.)",
-      "th": "นํ้ายาซักแห้ง",
-      "czph": "nám já sak héng",
-      "skph": "nám já sak héng"
+      "th": "เหนื่อย",
+      "cz": "unavený",
+      "sk": "unavený",
+      "czph": "núaj"
     },
     {
-      "cz": "čistič oken (chem.)",
-      "sk": "čistič okien (chem.)",
-      "th": "นํ้ายาเช็ดกระจก",
-      "czph": "nám já čet kradžok",
-      "skph": "nám já čet kradžok"
+      "th": "พักผ่อน",
+      "cz": "odpočívat",
+      "sk": "odpočívať",
+      "czph": "phak phón"
     },
     {
-      "cz": "změkčovadlo (chem.)",
-      "sk": "zmierňovač (chem.)",
-      "th": "นํ้ายาปรับผ้านุ่ม",
-      "czph": "nam já prap phá num",
-      "skph": "nám já prap phá num"
+      "th": "ดีขึ้น",
+      "cz": "zlepšit se",
+      "sk": "zlepšiť sa",
+      "czph": "dý khun"
+    },
+    {
+      "cz": "lidské tělo",
+      "sk": "ľudské telo",
+      "th": "ร่างกายมนุษย์",
+      "czph": "ráng káj manut",
+      "skph": "ráng káj manut"
+    },
+    {
+      "cz": "obličej",
+      "sk": "tvár",
+      "th": "ใบหน้า",
+      "czph": "baj ná",
+      "skph": "baj ná"
+    },
+    {
+      "cz": "kotlety (vlasy)",
+      "sk": "kotelky (vlasy)",
+      "th": "จอน",
+      "czph": "džón",
+      "skph": "džón"
+    },
+    {
+      "cz": "pěšinka",
+      "sk": "čelo",
+      "th": "แสกผม",
+      "czph": "sék phom",
+      "skph": "sék phom"
+    },
+    {
+      "cz": "tvář, líc",
+      "sk": "tvár, líca",
+      "th": "แก้ม",
+      "czph": "kém",
+      "skph": "kém"
+    },
+    {
+      "cz": "nosní dírka",
+      "sk": "nosní dírka",
+      "th": "รูจมูก",
+      "czph": "rú džamúk",
+      "skph": "rú džamúk"
+    },
+    {
+      "cz": "čelist",
+      "sk": "čelist",
+      "th": "ขากรรไกร",
+      "czph": "khá kankraj",
+      "skph": "khá kankraj"
+    },
+    {
+      "cz": "knír",
+      "sk": "brk",
+      "th": "หนวด",
+      "czph": "nuat",
+      "skph": "nuat"
+    },
+    {
+      "cz": "bradka",
+      "sk": "bradka",
+      "th": "เครา",
+      "czph": "khrau",
+      "skph": "khrau"
+    },
+    {
+      "cz": "čelo",
+      "sk": "čelo",
+      "th": "หน้าผาก",
+      "czph": "ná phák",
+      "skph": "ná phák"
+    },
+    {
+      "cz": "jazyk",
+      "sk": "jazyk",
+      "th": "ลิ้น",
+      "czph": "lin",
+      "skph": "lin"
+    },
+    {
+      "cz": "rty, ret",
+      "sk": "pery, ret",
+      "th": "ริมฝฺปาก",
+      "czph": "rym fí pák",
+      "skph": "rym fí pák"
+    },
+    {
+      "cz": "obočí",
+      "sk": "obočie",
+      "th": "คิ้ว",
+      "czph": "khýu",
+      "skph": "khýu"
+    },
+    {
+      "cz": "oční víčko",
+      "sk": "očná viečko",
+      "th": "เปลือกตา",
+      "czph": "plúak tá",
+      "skph": "plúak tá"
+    },
+    {
+      "cz": "řasa (oční)",
+      "sk": "řasa (oční)",
+      "th": "ขนตา",
+      "czph": "khon tá",
+      "skph": "khon tá"
+    },
+    {
+      "cz": "duhovka (oční)",
+      "sk": "duhovka (očná)",
+      "th": "ม่านตา",
+      "czph": "mán tá",
+      "skph": "mán tá"
+    },
+    {
+      "cz": "ruka, chodidlo",
+      "sk": "ruka, chodidlo",
+      "th": "มือ, เ ทา",
+      "czph": "mú, tháu",
+      "skph": "mú, tháu"
+    },
+    {
+      "cz": "zápěstí",
+      "sk": "zápěstí",
+      "th": "ข้อมือ",
+      "czph": "khó mú",
+      "skph": "khó mú"
+    },
+    {
+      "cz": "kotník na ruce",
+      "sk": "kĺb na ruke",
+      "th": "ข้อนิ้วมือ",
+      "czph": "khó njú mú",
+      "skph": "khó njú mú"
+    },
+    {
+      "cz": "palec",
+      "sk": "palec",
+      "th": "นิ้วโปง",
+      "czph": "njú póng",
+      "skph": "njú póng"
+    },
+    {
+      "cz": "ukazovák",
+      "sk": "ukazovák",
+      "th": "นิ้วชี้",
+      "czph": "njú čí",
+      "skph": "njú čí"
+    },
+    {
+      "cz": "prostředník",
+      "sk": "prostredník",
+      "th": "นิ้วกลาง",
+      "czph": "njú kláng",
+      "skph": "njú kláng"
+    },
+    {
+      "cz": "prsteník",
+      "sk": "prsteno",
+      "th": "นิ้วนาง",
+      "czph": "njú náng",
+      "skph": "njú náng"
+    },
+    {
+      "cz": "malík, malíček",
+      "sk": "malík, malíček",
+      "th": "นิ้วก้อย",
+      "czph": "njú kój",
+      "skph": "njú kój"
+    },
+    {
+      "cz": "nehet",
+      "sk": "nehet",
+      "th": "เล็บ",
+      "czph": "lep",
+      "skph": "lep"
+    },
+    {
+      "cz": "nehet na noze",
+      "sk": "nehet na nohe",
+      "th": "เล็บเท้า",
+      "czph": "lep tháu",
+      "skph": "lep tháu"
+    },
+    {
+      "cz": "palec na noze",
+      "sk": "palec na nohe",
+      "th": "นิ้วหัวแม่เท้า",
+      "czph": "njú hua mé tháu",
+      "skph": "njú hua mé tháu"
+    },
+    {
+      "cz": "prst na noze",
+      "sk": "prst na nohe",
+      "th": "นิ้วเท้า",
+      "czph": "njú tháu",
+      "skph": "njú tháu"
+    },
+    {
+      "cz": "kotník na noze",
+      "sk": "kĺb na nohe",
+      "th": "ข้อเท้า",
+      "czph": "khó tháu",
+      "skph": "khó tháu"
+    },
+    {
+      "cz": "pata",
+      "sk": "pata",
+      "th": "ส้นเท้า",
+      "czph": "son tháu",
+      "skph": "son tháu"
+    },
+    {
+      "cz": "klenba nohy",
+      "sk": "klenba nohy",
+      "th": "หลังเท้า",
+      "czph": "lang tháu",
+      "skph": "lang tháu"
+    },
+    {
+      "cz": "chodidlo",
+      "sk": "chodidlo",
+      "th": "ฝ็าเท้า",
+      "czph": "fá tháu",
+      "skph": "fá tháu"
+    },
+    {
+      "cz": "vnitřní orgány",
+      "sk": "vnútorné orgány",
+      "th": "อวัยวะภายใน",
+      "czph": "avaj java pháj naj",
+      "skph": "avaj java pháj naj"
+    },
+    {
+      "cz": "srdce",
+      "sk": "srdce",
+      "th": "หัวใจ",
+      "czph": "húa džaj",
+      "skph": "húa džaj"
+    },
+    {
+      "cz": "plíce",
+      "sk": "plíce",
+      "th": "ปอด",
+      "czph": "pót",
+      "skph": "pót"
+    },
+    {
+      "cz": "kostra",
+      "sk": "kostra",
+      "th": "โครงกระดกู",
+      "czph": "khrong kradúk",
+      "skph": "khrong kradúk"
+    },
+    {
+      "cz": "lebka",
+      "sk": "lebka",
+      "th": "กระโหลกศีรษะ",
+      "czph": "kralók sísa",
+      "skph": "kralók sísa"
+    },
+    {
+      "cz": "lopatka",
+      "sk": "lopatka",
+      "th": "กระดูกสะบัก",
+      "czph": "kradúk sabak",
+      "skph": "kradúk sabak"
+    },
+    {
+      "cz": "klíční kost",
+      "sk": "klíčna kost",
+      "th": "กระดูกไหปลาร้า",
+      "czph": "kradúk hajplárá",
+      "skph": "kradúk hajplárá"
+    },
+    {
+      "cz": "prsní kost",
+      "sk": "prsná kost",
+      "th": "กระดูกหน้าอก",
+      "czph": "kradúk náok",
+      "skph": "kradúk náok"
+    },
+    {
+      "cz": "žebro",
+      "sk": "žebro",
+      "th": "กระดูกซี่โครง",
+      "czph": "kradúk síkhróng",
+      "skph": "kradúk síkhróng"
+    },
+    {
+      "cz": "páteř",
+      "sk": "chrbtica",
+      "th": "กระดูกสันหลัง",
+      "czph": "kradúk sanlang",
+      "skph": "kradúk sanlang"
+    },
+    {
+      "cz": "pánev",
+      "sk": "pánev",
+      "th": "กระดูกบั้นเอว",
+      "czph": "kradúk ban éu",
+      "skph": "kradúk ban éu"
+    },
+    {
+      "cz": "koleno (jablko)",
+      "sk": "koleno (jablko)",
+      "th": "ลูกสะบ้า",
+      "czph": "lúk sabá",
+      "skph": "lúk sabá"
+    },
+    {
+      "cz": "vlasy",
+      "sk": "vlasy",
+      "th": "เส้นผม",
+      "czph": "sen phom",
+      "skph": "sen phom"
+    },
+    {
+      "cz": "brada",
+      "sk": "brada",
+      "th": "คาง",
+      "czph": "kháng",
+      "skph": "kháng"
+    },
+    {
+      "cz": "krk",
+      "sk": "krk",
+      "th": "คอ",
+      "czph": "khó",
+      "skph": "khó"
+    },
+    {
+      "cz": "ohryzek",
+      "sk": "ohryzek",
+      "th": "ลูกกระเดือก",
+      "czph": "lúk kradúak",
+      "skph": "lúk kradúak"
+    },
+    {
+      "cz": "rameno",
+      "sk": "rameno",
+      "th": "ไหล่ / บ่า",
+      "czph": "laj / bá",
+      "skph": "laj / bá"
+    },
+    {
+      "cz": "paže (horní část)",
+      "sk": "paže (horní část)",
+      "th": "ต้นแขน",
+      "czph": "ton khén",
+      "skph": "ton khén"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันกำลังกวาดพื้นอยู่ค่ะ",
-      "cz": "Právě zametám podlahu.",
-      "sk": "Práve zametám podlahu.",
-      "czph": "čan kam lang kvát phún jú kha"
+      "th": "ผมเจ็บหัว",
+      "cz": "Bolí mě hlava.",
+      "sk": "Bolí ma hlava.",
+      "czph": "phom džep húa"
     },
     {
-      "th": "คุณช่วยถูบ้านหน่อยได้ไหมครับ",
-      "cz": "Můžeš, prosím, vytřít dům?",
-      "sk": "Môžeš, prosím, zotrieť dom?",
-      "czph": "khun čuaj thú bán nój daj maj khrap"
+      "th": "ฉันป่วย",
+      "cz": "Jsem nemocná.",
+      "sk": "Som chorá.",
+      "czph": "čan puaj"
     },
     {
-      "th": "ถังขยะเต็มแล้ว",
-      "cz": "Odpadkový koš je plný.",
-      "sk": "Odpadkový kôš je plný.",
-      "czph": "thang khaja tem léu"
+      "th": "ไปหาหมอ",
+      "cz": "Jít k doktorovi.",
+      "sk": "Ísť k doktorovi.",
+      "czph": "paj há mó"
     },
     {
-      "th": "ไม้กวาดอยู่หลังประตูค่ะ",
-      "cz": "Koště je za dveřmi.",
-      "sk": "Metla je za dverami.",
-      "czph": "máj kvát jú lang pona tú kha"
+      "th": "โรงพยาบาลอยู่ไหน",
+      "cz": "Kde je nemocnice?",
+      "sk": "Kde je nemocnica?",
+      "czph": "róng pha já bán jú naj"
     },
     {
-      "th": "เราต้องล้างจานทุกวันครับ",
-      "cz": "Musíme mýt nádobí každý den.",
-      "sk": "Musíme umývať riad každý deň.",
-      "czph": "rao tóng láng džán thuk van khrap"
+      "th": "กินยา",
+      "cz": "Vzít si lék.",
+      "sk": "Vziať si liek.",
+      "czph": "kin já"
+    },
+    {
+      "th": "ตาของเขา",
+      "cz": "Jeho oči.",
+      "sk": "Jeho oči.",
+      "czph": "tá khóng khau"
+    },
+    {
+      "th": "เจ็บฟัน",
+      "cz": "Bolí mě zub.",
+      "sk": "Bolí ma zub.",
+      "czph": "džep fan"
+    },
+    {
+      "th": "ผมเหนื่อยมาก",
+      "cz": "Jsem velmi unavený.",
+      "sk": "Som veľmi unavený.",
+      "czph": "phom núaj mák"
+    },
+    {
+      "th": "พักผ่อนหน่อย",
+      "cz": "Trochu si odpočiň.",
+      "sk": "Trochu si odpočiň.",
+      "czph": "phak phón nój"
+    },
+    {
+      "th": "ดีขึ้นไหม",
+      "cz": "Je to lepší?",
+      "sk": "Je to lepšie?",
+      "czph": "dý khun maj"
+    },
+    {
+      "th": "เขาปวดหัวมากครับ",
+      "cz": "Velmi ho bolí hlava.",
+      "sk": "Veľmi ho bolí hlava.",
+      "czph": "khau puat hua mák khrap"
+    },
+    {
+      "th": "ดวงตาของเธอสวยงามมากค่ะ",
+      "cz": "Její oči jsou velmi krásné.",
+      "sk": "Jej oči sú veľmi krásne.",
+      "czph": "duang tá khóng thé suaj gám mák kha"
+    },
+    {
+      "th": "จมูกคัดหายใจไม่ออกครับ",
+      "cz": "Mám ucpaný nos a nemohu dýchat.",
+      "sk": "Mám upchatý nos a nemôžem dýchať.",
+      "czph": "džamúk khat háj džaj maj aok khrap"
+    },
+    {
+      "th": "ช่วยเปิดหูฟังหน่อยครับ",
+      "cz": "Otevřete uši a poslouchejte.",
+      "sk": "Otvorte uši a počúvajte.",
+      "czph": "čuaj pöt hú fang nój khrap"
+    },
+    {
+      "th": "ฉันเจ็บแขนข้างขวาค่ะ",
+      "cz": "Bolí mě pravá ruka.",
+      "sk": "Bolí ma pravá ruka.",
+      "czph": "čan džep khén kháng khvá kha"
+    },
+    {
+      "th": "เขาเตะฟุตบอลจนเจ็บขาครับ",
+      "cz": "Kopal do míče, až ho bolela noha.",
+      "sk": "Kopal do lopty, až ho bolela noha.",
+      "czph": "khau te futbón džon džep khá khrap"
+    },
+    {
+      "th": "หัวใจเต้นแรงมาก",
+      "cz": "Srdce mi bije velmi silně.",
+      "sk": "Srdce mi bije veľmi silno.",
+      "czph": "húa džaj tén réng mák"
+    },
+    {
+      "th": "กรุณาล้างมือให้สะอาดค่ะ",
+      "cz": "Prosím, umyjte si ruce.",
+      "sk": "Prosím, umyte si ruky.",
+      "czph": "kun ná láng mü haj sa át kha"
+    },
+    {
+      "th": "นิ้วมือของฉันเป็นแผลครับ",
+      "cz": "Mám zranění na prstu.",
+      "sk": "Mám zranenie na prste.",
+      "czph": "nyu mü khóng čan pen phén khrap"
+    },
+    {
+      "th": "กระดูกแขนหักครับ",
+      "cz": "Kost v paži je zlomená.",
+      "sk": "Kosť v ruke je zlomená.",
+      "czph": "kona dúk khén hak khrap"
+    },
+    {
+      "th": "คุณหมอจะเอกซเรย์กระดูกสันหลังค่ะ",
+      "cz": "Doktor udělá rentgen páteře.",
+      "sk": "Doktor urobí röntgen chrbtice.",
+      "czph": "khun mó dža ékt ré kradúk sanlang kha"
+    },
+    {
+      "th": "กระโหลกศีรษะป้องกันสมองครับ",
+      "cz": "Lebka chrání mozek.",
+      "sk": "Lebka chráni mozog.",
+      "czph": "kralók sísa póng kan samóng khrap"
     }
-  ]
+  ],
+  "chapter_id": 34
 }

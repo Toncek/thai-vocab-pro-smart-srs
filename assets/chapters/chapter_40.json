@@ -1,181 +1,193 @@
 {
-  "chapter_id": 40,
-  "title_cz": "Šaty",
-  "title_sk": "Šaty",
-  "title_th": "Šaty",
+  "title_cz": "Poštovní úřad",
+  "title_sk": "Poštovní úřad",
+  "title_th": "Poštovní úřad",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "šaty",
-      "sk": "šaty",
-      "th": "ชุด",
-      "czph": "čut",
-      "skph": "čut"
+      "cz": "poštovní úřad",
+      "sk": "poštová úrad",
+      "th": "ที่ไปรษณีย์",
+      "czph": "thý prajsaný",
+      "skph": "thý prajsaný"
     },
     {
-      "cz": "šaty dámské (jednodílné)",
-      "sk": "dámske šaty (jednodielové)",
-      "th": "ชุดแซก",
-      "czph": "čut saék",
-      "skph": "čut saék"
+      "cz": "pošta",
+      "sk": "pošta",
+      "th": "ไปรษณีย ์",
+      "czph": "prajsaný",
+      "skph": "prajsaný"
     },
     {
-      "cz": "šaty dámské (večerní, dlouhé)",
-      "sk": "šaty dámské (večerní, dlouhé)",
-      "th": "ชุดราตรี",
-      "czph": "čut rátrý",
-      "skph": "čut rátrý"
+      "cz": "úředník (poštovní)",
+      "sk": "úředník (poštovní)",
+      "th": "เจ้าหน้าที่/ไปรษณีย์/",
+      "czph": "džaunáthý (prajsaný)",
+      "skph": "džaunáthý (prajsaný)"
     },
     {
-      "cz": "šaty (těhotenské)",
-      "sk": "šaty (tehotenské)",
-      "th": "ชุดคลุมท้อง",
-      "czph": "čut khlum thóng",
-      "skph": "čut khlum thóng"
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "th": "ตู้ไปรษณีย ์",
+      "czph": "tú prajsaný",
+      "skph": "tú prajsaný"
     },
     {
-      "cz": "blůza (dámská)",
-      "sk": "blúzka (dámska)",
-      "th": "เสื้อผู้หณิง",
-      "czph": "súa phújing",
-      "skph": "súa phújing"
+      "cz": "pošťák",
+      "sk": "pošťák",
+      "th": "บุรุษไปรษณยี ์",
+      "czph": "burut prajsaný",
+      "skph": "burut prajsaný"
     },
     {
-      "cz": "sukně",
-      "sk": "sukňa",
-      "th": "กระโปรง",
-      "czph": "krapróng",
-      "skph": "krapróng"
+      "cz": "dopis",
+      "sk": "list",
+      "th": "จดหมาย",
+      "czph": "džotmáj",
+      "skph": "džotmáj"
     },
     {
-      "cz": "košile",
-      "sk": "košeľa",
-      "th": "เสื้อเชิ้ต",
-      "czph": "súa (čoét)",
-      "skph": "súa (čoét)"
+      "cz": "dopis (letecká pošta)",
+      "sk": "list (letecká pošta)",
+      "th": "จดหมายอากาศ",
+      "czph": "džotmáj ákát",
+      "skph": "džotmáj ákát"
     },
     {
-      "cz": "košile s krátkým rukávem",
-      "sk": "košeľa s krátkym rukávom",
-      "th": "เสื้อเชิ้ตแขนสั้น",
-      "czph": "súa čoét khaén san",
-      "skph": "súa čoét khaén san"
+      "cz": "obálka (dopisní)",
+      "sk": "obalka (listná)",
+      "th": "ซอง",
+      "czph": "sóng",
+      "skph": "sóng"
     },
     {
-      "cz": "kravata",
-      "sk": "kravata",
-      "th": "เนคไท",
-      "czph": "nék thaj",
-      "skph": "nék thaj"
+      "cz": "pohlednice",
+      "sk": "pohlednice",
+      "th": "ไปรษณียบัตร",
+      "czph": "prajsaný jabat",
+      "skph": "prajsaný jabat"
     },
     {
-      "cz": "pásek, řemen (u kalhot)",
-      "sk": "pásek, remienok (pri nohaviciach)",
-      "th": "เข็มขัด",
-      "czph": "khem khat",
-      "skph": "khem khat"
+      "cz": "papír (dopisní)",
+      "sk": "papier (listný)",
+      "th": "กระดาษเขียนจดหมาย",
+      "czph": "kradát khýjan džotmáj",
+      "skph": "kradát khýjan džotmáj"
     },
     {
-      "cz": "kalhoty",
-      "sk": "nohavice",
-      "th": "กางเกง",
-      "czph": "káng kéng",
-      "skph": "káng kéng"
+      "cz": "známka (poštovní)",
+      "sk": "známka (poštová)",
+      "th": "แสตมป",
+      "czph": "satém",
+      "skph": "satém"
     },
     {
-      "cz": "kalhoty (krátké)",
-      "sk": "krátke nohavice",
-      "th": "กางเกงขาสั้น",
-      "czph": "káng kéng khá san",
-      "skph": "káng kéng khá san"
+      "cz": "adresát (jméno příjemce)",
+      "sk": "adresát (meno príjemcu)",
+      "th": "ชื่อผู้รับ",
+      "czph": "čú phúrap",
+      "skph": "čú phúrap"
     },
     {
-      "cz": "boty",
-      "sk": "topánky",
-      "th": "รองเท้า",
-      "czph": "róng thau",
-      "skph": "róng thau"
+      "cz": "adresa",
+      "sk": "adresa",
+      "th": "ที่อยู่",
+      "czph": "thý jú",
+      "skph": "thýjú"
     },
     {
-      "cz": "sandály",
-      "sk": "sandále",
-      "th": "รองเท้าแตะ",
-      "czph": "róng thau tae",
-      "skph": "róng thau tae"
+      "cz": "odesílatel",
+      "sk": "odosielateľ",
+      "th": "ผู้ส่ง",
+      "czph": "phú song",
+      "skph": "phú song"
     },
     {
-      "cz": "oblek",
-      "sk": "oblek",
-      "th": "การแต่งกาย",
-      "czph": "kán taéng káj",
-      "skph": "kán taéng káj"
+      "cz": "PSČ (pošt.směr.číslo)",
+      "sk": "PSČ (pošt.směr.číslo)",
+      "th": "รหัศไปรษณยี ์",
+      "czph": "rahat prajsaný",
+      "skph": "rahat prajsaný"
     },
     {
-      "cz": "v obleku (společenském)",
-      "sk": "v obleku (spoločenskom)",
-      "th": "แต่งกายชุดสากถ",
-      "czph": "taéng káj čut sákon",
-      "skph": "taéng káj čut sákon"
+      "cz": "balík",
+      "sk": "balík",
+      "th": "พัสดุไปรษณยี ์",
+      "czph": "phatsadu prajsaný",
+      "skph": "phatsadu prajsaný"
     },
     {
-      "cz": "čepice",
-      "sk": "čapka",
-      "th": "หมวก",
-      "czph": "múak",
-      "skph": "múak"
+      "cz": "krabice (papírová)",
+      "sk": "krabica (papierová)",
+      "th": "กล่องกระดาษ",
+      "czph": "klóng kradát",
+      "skph": "klóng kradát"
     },
     {
-      "cz": "čepice (s kšiltem)",
-      "sk": "čapka (so šiltom)",
-      "th": "หมวกแก๊ป",
-      "czph": "múak kaép",
-      "skph": "múak kaép"
+      "cz": "lepící páska",
+      "sk": "lepiaca páska",
+      "th": "เทปกาว",
+      "czph": "thépkáu",
+      "skph": "thépkáu"
     },
     {
-      "cz": "klobouk",
-      "sk": "klobúk",
-      "th": "หมวกปฺก",
-      "czph": "múak pík",
-      "skph": "múak pík"
+      "cz": "provázek",
+      "sk": "šnúra",
+      "th": "เชือก",
+      "czph": "čúak",
+      "skph": "čúak"
     },
     {
-      "cz": "klobouk (bambusový)",
-      "sk": "klobúk (bambusový)",
-      "th": "งอบ",
-      "czph": "ngóp",
-      "skph": "ngóp"
+      "cz": "letecká pošta",
+      "sk": "letecká pošta",
+      "th": "ทางอากาศ",
+      "czph": "tháng ákát",
+      "skph": "tháng ákát"
     }
   ],
   "sentences": [
     {
-      "th": "เสื้อตัวนี้สวยมากค่ะ",
-      "cz": "Tato košile je velmi krásná.",
-      "sk": "Táto košeľa je veľmi krásna.",
-      "czph": "súa túa ný suaj mák kha"
+      "th": "ซื้อแสตมป์ได้ที่ช่องไหนครับ",
+      "cz": "U které přepážky mohu koupit známky?",
+      "sk": "Pri ktorej priehradke môžem kúpiť známky?",
+      "czph": "sú sétm daj thí čóng naj khrap"
     },
     {
-      "th": "คุณใส่กางเกงไซส์อะไรครับ",
-      "cz": "Jakou velikost kalhot nosíš?",
-      "sk": "Akú veľkosť nohavíc nosíš?",
-      "czph": "khun saj káng kéng saj a raj khrap"
+      "th": "จดหมายฉบับนี้ส่งลงทะเบียน",
+      "cz": "Tento dopis je poslán doporučeně.",
+      "sk": "Tento list je poslaný doporučene.",
+      "czph": "džotmáj čabap ný song long thabijan"
     },
     {
-      "th": "กระโปรงยาวสีดำตัวนั้นราคาเท่าไหร่",
-      "cz": "Kolik stojí ta dlouhá černá sukně?",
-      "sk": "Koľko stojí tá dlhá čierna sukňa?",
-      "czph": "krapróng jáu sí dam túa nan rá khá thao raj"
+      "th": "บุรุษไปรษณีย์มาส่งของแล้วค่ะ",
+      "cz": "Pošťák právě doručil balíček.",
+      "sk": "Poštár práve doručil balíček.",
+      "czph": "bu rut pajn saný má song khóng léu kha"
     },
     {
-      "th": "ฉันอยากซื้อชุดเดรสใหม่ค่ะ",
-      "cz": "Chci si koupit nové šaty.",
-      "sk": "Chcem si kúpiť nové šaty.",
-      "czph": "čan ják sú čut dé rot maj kha"
+      "th": "นี่คือ ที่ไปรษณีย์",
+      "cz": "Tohle je poštovní úřad.",
+      "sk": "Toto je poštová úrad.",
+      "czph": "nýkhü thý prajsaný"
     },
     {
-      "th": "เขาชอบใส่เสื้อยืดในวันหยุดครับ",
-      "cz": "O víkendech rád nosí trička.",
-      "sk": "Cez víkendy rád nosí tričká.",
-      "czph": "khau čóp saj súa jút naj van jut khrap"
+      "th": "มันคือ เจ้าหน้าที่/ไปรษณีย์/",
+      "cz": "To je úředník (poštovní).",
+      "sk": "To je úředník (poštovní).",
+      "czph": "mankhü džaunáthý (prajsaný)"
+    },
+    {
+      "th": "ตู้ไปรษณีย ์ ดีมาก",
+      "cz": "poštovní schránka je velmi dobrý.",
+      "sk": "poštová schránka je veľmi dobrý.",
+      "czph": "túpajrtnýj  dýmák"
+    },
+    {
+      "th": "บุรุษไปรษณยี ์ สวยมาก",
+      "cz": "pošťák je velmi krásný.",
+      "sk": "pošťák je veľmi krásny.",
+      "czph": "burutpajrtnají  suajmák"
     }
-  ]
+  ],
+  "chapter_id": 40
 }

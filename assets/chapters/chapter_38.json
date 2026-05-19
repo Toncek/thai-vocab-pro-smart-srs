@@ -1,181 +1,193 @@
 {
-  "chapter_id": 38,
-  "title_cz": "Hudební nástroje",
-  "title_sk": "Hudební nástroje",
-  "title_th": "Hudební nástroje",
-  "level": "mírně pokročilý",
+  "title_cz": "Škola",
+  "title_sk": "Škola",
+  "title_th": "Škola",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "hudební nástroje",
-      "sk": "hudobné nástroje",
-      "th": "เครื่องดนตรี",
-      "czph": "khrúang dontrý",
-      "skph": "khrúang dontrý"
+      "cz": "škola",
+      "sk": "škola",
+      "th": "โรงเรียน",
+      "czph": "róng rýjan",
+      "skph": "róng rýjan"
     },
     {
-      "cz": "xylofon",
-      "sk": "xylofón",
-      "th": "ระนาด",
-      "czph": "ranát",
-      "skph": "ranát"
+      "cz": "učitel",
+      "sk": "učiteľ",
+      "th": "ครู",
+      "czph": "khrú",
+      "skph": "khrú"
     },
     {
-      "cz": "gong",
-      "sk": "gong",
-      "th": "ฆ้อง",
-      "czph": "khóng",
-      "skph": "khóng"
+      "cz": "učitel, profesor",
+      "sk": "učitel, profesor",
+      "th": "อาจารย์",
+      "czph": "ádžán",
+      "skph": "ádžán"
     },
     {
-      "cz": "buben (hudeb.)",
-      "sk": "bubon (hudeb.)",
-      "th": "กลองไทย",
-      "czph": "klóng thaj",
-      "skph": "klóng thaj"
+      "cz": "žák, student",
+      "sk": "žiak, študent",
+      "th": "นักเรียน",
+      "czph": "nak rýjan",
+      "skph": "nak rýjan"
     },
     {
-      "cz": "činely (malé)",
-      "sk": "cimbrá (malé)",
-      "th": "ฉิ่ง",
-      "czph": "čing",
-      "skph": "čing"
+      "cz": "student, vysokoškolák",
+      "sk": "študent, vysokoškolák",
+      "th": "นักศึกษา",
+      "czph": "nak suksá",
+      "skph": "nak suksá"
     },
     {
-      "cz": "housle (thajské)",
-      "sk": "husle (thajské)",
-      "th": "ซอ",
-      "czph": "só",
-      "skph": "só"
+      "cz": "třída (ve škole)",
+      "sk": "trieda (vo škole)",
+      "th": "ท้องเรียน",
+      "czph": "hóng rýjan",
+      "skph": "hóng rýjan"
     },
     {
-      "cz": "citera",
-      "sk": "cetera",
-      "th": "ขิม",
-      "czph": "khym",
-      "skph": "khym"
+      "cz": "tabule (školní, černá)",
+      "sk": "tabuľa (školská, čierna)",
+      "th": "กระดานดํา",
+      "czph": "kradán dam",
+      "skph": "kradán dam"
     },
     {
-      "cz": "loutna",
-      "sk": "loutna",
-      "th": "จะเข้",
-      "czph": "džakhé",
-      "skph": "džakhé"
+      "cz": "křída",
+      "sk": "krieda",
+      "th": "ชอล์ก",
+      "czph": "čók",
+      "skph": "čók"
     },
     {
-      "cz": "flétna",
-      "sk": "flétna",
-      "th": "ขสุ่ย",
-      "czph": "khluj",
-      "skph": "khluj"
+      "cz": "houba (na tabuli)",
+      "sk": "houba (na tabuli)",
+      "th": "แปรงลบกระดาน",
+      "czph": "préng lop kradán",
+      "skph": "préng lop kradán"
     },
     {
-      "cz": "koto (thaj. hud. nástroj)",
-      "sk": "koto (thaj. hud. nástroj)",
-      "th": "โกะโตะ",
-      "czph": "koto",
-      "skph": "koto"
+      "cz": "nástěnka",
+      "sk": "nástenka",
+      "th": "บอร์ดประกาศ",
+      "czph": "bót prakát",
+      "skph": "bót prakát"
     },
     {
-      "cz": "sámiseng (thaj. hud. nás.)",
-      "sk": "sámiseng (thaj. hud. nás.)",
-      "th": "ซามิเซง",
-      "czph": "sámiseng",
-      "skph": "sámiseng"
+      "cz": "sešit",
+      "sk": "zošit",
+      "th": "สมุด",
+      "czph": "samut",
+      "skph": "samut"
     },
     {
-      "cz": "biva (thaj.hud.nástroj)",
-      "sk": "biva (thaj.hud.nástroj)",
-      "th": "บิวะ",
-      "czph": "biva",
-      "skph": "biva"
+      "cz": "kniha",
+      "sk": "kniha",
+      "th": "หนังสือ",
+      "czph": "nangsú",
+      "skph": "nangsú"
     },
     {
-      "cz": "klavír, piano",
-      "sk": "klavír, piano",
-      "th": "เปฺยโน",
-      "czph": "pianó",
-      "skph": "pianó"
+      "cz": "učebnice",
+      "sk": "učebnica",
+      "th": "ตํารา /เรียน/",
+      "czph": "tamrá (rýjan)",
+      "skph": "tamrá (rýjan)"
     },
     {
-      "cz": "housle",
-      "sk": "husle",
-      "th": "ไวโอลิน",
-      "czph": "vajólin",
-      "skph": "vajólin"
+      "cz": "pero (plnící)",
+      "sk": "pero (plniaci)",
+      "th": "ปากกาหมึกซึน",
+      "czph": "pák ká múksún",
+      "skph": "pák ká múksún"
     },
     {
-      "cz": "kytara",
-      "sk": "kytara",
-      "th": "กีตาร์",
-      "czph": "kýtá",
-      "skph": "kýtá"
+      "cz": "pero (kuličkové)",
+      "sk": "pero (kuličkové)",
+      "th": "ปากกาลูกลื่น",
+      "czph": "pák ká lúk lún",
+      "skph": "pák ká lúk lún"
     },
     {
-      "cz": "trubka (hud. nástroj)",
-      "sk": "trúba (hud. nástroj)",
-      "th": "ทรัมเพ็ต",
-      "czph": "thramphet",
-      "skph": "thramphet"
+      "cz": "inkoust",
+      "sk": "inkoust",
+      "th": "นํ้าหมึก",
+      "czph": "nám múk",
+      "skph": "nám múk"
     },
     {
-      "cz": "saxofon",
-      "sk": "saxofón",
-      "th": "แซกโซโฟน",
-      "czph": "séksófón",
-      "skph": "séksófón"
+      "cz": "tužka",
+      "sk": "ceruzka",
+      "th": "ดินสอ",
+      "czph": "dynsó",
+      "skph": "dynsó"
     },
     {
-      "cz": "varhany",
-      "sk": "varhany",
-      "th": "ออร์แกน",
-      "czph": "ókén",
-      "skph": "ókén"
+      "cz": "krajon (tužka)",
+      "sk": "krajón (ceruzka)",
+      "th": "ปากกาดินสอ",
+      "czph": "pák ká dynsó",
+      "skph": "pák ká dynsó"
     },
     {
-      "cz": "harmonika (foukací)",
-      "sk": "harmonika (fúkaná)",
-      "th": "หีบเพลงเป็า",
-      "czph": "hýp phléng pau",
-      "skph": "hýp phléng pau"
+      "cz": "guma (školní)",
+      "sk": "guma (školská)",
+      "th": "ยางลบ",
+      "czph": "jáng lop",
+      "skph": "jáng lop"
     },
     {
-      "cz": "tamburína, bubínek",
-      "sk": "tamburína, bubínek",
-      "th": "กลองซัด",
-      "czph": "klóng sat",
-      "skph": "klóng sat"
+      "cz": "pravítko",
+      "sk": "pravidlo",
+      "th": "ไม้บรรทัด",
+      "czph": "máj banthat",
+      "skph": "máj banthat"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันเล่นเปียโนได้นิดหน่อยค่ะ",
-      "cz": "Umím trochu hrát na klavír.",
-      "sk": "Viem trochu hrať na klavíri.",
-      "czph": "čan lén pia nó daj nyt nój kha"
+      "th": "นักเรียนกำลังทำการบ้านครับ",
+      "cz": "Studenti si dělají domácí úkoly.",
+      "sk": "Študenti si robia domáce úlohy.",
+      "czph": "nak rýjan kam lang tham kán bán khrap"
     },
     {
-      "th": "เขาเล่นกีตาร์เก่งมากครับ",
-      "cz": "Hraje na kytaru velmi dobře.",
-      "sk": "Hrá na gitaru veľmi dobre.",
-      "czph": "khau lén kýtá kéng mák khrap"
+      "th": "ห้องสมุดปิดกี่โมงคะ",
+      "cz": "V kolik hodin zavírá knihovna?",
+      "sk": "O koľkej hodine zatvára knižnica?",
+      "czph": "hóng samut pit kí móng kha"
     },
     {
-      "th": "เสียงไวโอลินเพราะจัง",
-      "cz": "Zvuk houslí je nádherný.",
-      "sk": "Zvuk huslí je nádherný.",
-      "czph": "siang vajólin phro džang"
+      "th": "ครูประจำชั้นใจดีมาก",
+      "cz": "Třídní učitel je velmi milý.",
+      "sk": "Triedny učiteľ je veľmi milý.",
+      "czph": "khrú pona džam čan džaj dý mák"
     },
     {
-      "th": "คุณเป่าขลุ่ยเป็นไหมคะ",
-      "cz": "Umíš hrát na flétnu?",
-      "sk": "Vieš hrať na flaute?",
-      "czph": "khun pao khluj pen maj kha"
+      "th": "นี่คือ โรงเรียน",
+      "cz": "Tohle je škola.",
+      "sk": "Toto je škola.",
+      "czph": "nýkhü róng rýjan"
     },
     {
-      "th": "เราจะไปเรียนตีกลองพรุ่งนี้ครับ",
-      "cz": "Zítra jdeme na lekci hry na bubny.",
-      "sk": "Zajtra ideme na lekciu hry na bubny.",
-      "czph": "rao dža paj rýjan tý klóng phrung ný khrap"
+      "th": "มันคือ อาจารย์",
+      "cz": "To je učitel, profesor.",
+      "sk": "To je učitel, profesor.",
+      "czph": "mankhü ádžán"
+    },
+    {
+      "th": "นักศึกษา ดีมาก",
+      "cz": "student, vysokoškolák je velmi dobrý.",
+      "sk": "študent, vysokoškolák je veľmi dobrý.",
+      "czph": "nak suksá dýmák"
+    },
+    {
+      "th": "ท้องเรียน สวยมาก",
+      "cz": "třída (ve škole) je velmi krásný.",
+      "sk": "trieda (vo škole) je veľmi krásny.",
+      "czph": "hóng rýjan suajmák"
     }
-  ]
+  ],
+  "chapter_id": 38
 }

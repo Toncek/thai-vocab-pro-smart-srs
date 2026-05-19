@@ -1,181 +1,193 @@
 {
-  "chapter_id": 47,
-  "title_cz": "Divadlo, kino",
-  "title_sk": "Divadlo, kino",
-  "title_th": "Divadlo, kino",
-  "level": "pokročilý",
+  "title_cz": "Hudební nástroje",
+  "title_sk": "Hudební nástroje",
+  "title_th": "Hudební nástroje",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "divadlo",
-      "sk": "divadlo",
-      "th": "โรงละคร",
-      "czph": "róng lakhón",
-      "skph": "róng lakhón"
+      "cz": "hudební nástroje",
+      "sk": "hudobné nástroje",
+      "th": "เครื่องดนตรี",
+      "czph": "khrúang dontrý",
+      "skph": "khrúang dontrý"
     },
     {
-      "cz": "vstupenka",
-      "sk": "vstupenka",
-      "th": "ตั๋ว",
-      "czph": "tua",
-      "skph": "tua"
+      "cz": "xylofon",
+      "sk": "xylofón",
+      "th": "ระนาด",
+      "czph": "ranát",
+      "skph": "ranát"
     },
     {
-      "cz": "jeviště",
-      "sk": "javisko",
-      "th": "เวที",
-      "czph": "véthý",
-      "skph": "véthý"
+      "cz": "gong",
+      "sk": "gong",
+      "th": "ฆ้อง",
+      "czph": "khóng",
+      "skph": "khóng"
     },
     {
-      "cz": "opona",
-      "sk": "opona",
-      "th": "ม่าน",
-      "czph": "mán",
-      "skph": "mán"
+      "cz": "buben (hudeb.)",
+      "sk": "bubon (hudeb.)",
+      "th": "กลองไทย",
+      "czph": "klóng thaj",
+      "skph": "klóng thaj"
     },
     {
-      "cz": "publikum",
-      "sk": "publikum",
-      "th": "ผู้ชม",
-      "czph": "phú čom",
-      "skph": "phúčom"
+      "cz": "činely (malé)",
+      "sk": "cimbrá (malé)",
+      "th": "ฉิ่ง",
+      "czph": "čing",
+      "skph": "čing"
     },
     {
-      "cz": "světlo",
-      "sk": "svetlo",
-      "th": "แสงสว่าง",
-      "czph": "séngsaváng",
-      "skph": "séngsaváng"
+      "cz": "housle (thajské)",
+      "sk": "husle (thajské)",
+      "th": "ซอ",
+      "czph": "só",
+      "skph": "só"
     },
     {
-      "cz": "světlo (svítilna)",
-      "sk": "svetlo (baterka)",
-      "th": "ไฟ",
-      "czph": "faj",
-      "skph": "faj"
+      "cz": "citera",
+      "sk": "cetera",
+      "th": "ขิม",
+      "czph": "khym",
+      "skph": "khym"
     },
     {
-      "cz": "křeslo",
-      "sk": "křeslo",
-      "th": "ที่นั่งชม",
-      "czph": "thý nang čom",
-      "skph": "thý nang čom"
+      "cz": "loutna",
+      "sk": "loutna",
+      "th": "จะเข้",
+      "czph": "džakhé",
+      "skph": "džakhé"
     },
     {
-      "cz": "herec",
-      "sk": "herec",
-      "th": "นักแสดง",
-      "czph": "nak sadéng",
-      "skph": "nak sadéng"
+      "cz": "flétna",
+      "sk": "flétna",
+      "th": "ขสุ่ย",
+      "czph": "khluj",
+      "skph": "khluj"
     },
     {
-      "cz": "herečka (hvězda)",
-      "sk": "herečka (hviezda)",
-      "th": "ดารา",
-      "czph": "dárá",
-      "skph": "dárá"
+      "cz": "koto (thaj. hud. nástroj)",
+      "sk": "koto (thaj. hud. nástroj)",
+      "th": "โกะโตะ",
+      "czph": "koto",
+      "skph": "koto"
     },
     {
-      "cz": "kino",
-      "sk": "kino",
-      "th": "โรงหนัง",
-      "czph": "róng nang",
-      "skph": "róng nang"
+      "cz": "sámiseng (thaj. hud. nás.)",
+      "sk": "sámiseng (thaj. hud. nás.)",
+      "th": "ซามิเซง",
+      "czph": "sámiseng",
+      "skph": "sámiseng"
     },
     {
-      "cz": "kino",
-      "sk": "kino",
-      "th": "โรงภาพยนตร ์",
-      "czph": "róng pháp phajon",
-      "skph": "róng pháp phajon"
+      "cz": "biva (thaj.hud.nástroj)",
+      "sk": "biva (thaj.hud.nástroj)",
+      "th": "บิวะ",
+      "czph": "biva",
+      "skph": "biva"
     },
     {
-      "cz": "pokladna",
-      "sk": "pokladna",
-      "th": "ที่ขายตั๋ว",
-      "czph": "thý kháj tua",
-      "skph": "thý kháj tua"
+      "cz": "klavír, piano",
+      "sk": "klavír, piano",
+      "th": "เปฺยโน",
+      "czph": "pianó",
+      "skph": "pianó"
     },
     {
-      "cz": "filmové plátno",
-      "sk": "filmové plátno",
-      "th": "จอหนัง",
-      "czph": "džó nang",
-      "skph": "džó nang"
+      "cz": "housle",
+      "sk": "husle",
+      "th": "ไวโอลิน",
+      "czph": "vajólin",
+      "skph": "vajólin"
     },
     {
-      "cz": "režisér",
-      "sk": "režisér",
-      "th": "ผู้กํากับ",
-      "czph": "phú kampak",
-      "skph": "phú kampak"
+      "cz": "kytara",
+      "sk": "kytara",
+      "th": "กีตาร์",
+      "czph": "kýtá",
+      "skph": "kýtá"
     },
     {
-      "cz": "filmový projektor",
-      "sk": "filmový projektor",
-      "th": "เครืองฉายหนัง",
-      "czph": "khrúang čáj nang",
-      "skph": "khrúang čáj nang"
+      "cz": "trubka (hud. nástroj)",
+      "sk": "trúba (hud. nástroj)",
+      "th": "ทรัมเพ็ต",
+      "czph": "thramphet",
+      "skph": "thramphet"
     },
     {
-      "cz": "projekční místnost",
-      "sk": "projekčná miestnosť",
-      "th": "ห้องฉายหนัง",
-      "czph": "hóng čáj nang",
-      "skph": "hóng čáj nang"
+      "cz": "saxofon",
+      "sk": "saxofón",
+      "th": "แซกโซโฟน",
+      "czph": "séksófón",
+      "skph": "séksófón"
     },
     {
-      "cz": "film (představení)",
-      "sk": "film (predstavenie)",
-      "th": "หนัง",
-      "czph": "nang",
-      "skph": "nang"
+      "cz": "varhany",
+      "sk": "varhany",
+      "th": "ออร์แกน",
+      "czph": "ókén",
+      "skph": "ókén"
     },
     {
-      "cz": "film (představení)",
-      "sk": "film (predstavenie)",
-      "th": "ภาพยนตร์",
-      "czph": "pháp phajon",
-      "skph": "pháp phajon"
+      "cz": "harmonika (foukací)",
+      "sk": "harmonika (fúkaná)",
+      "th": "หีบเพลงเป็า",
+      "czph": "hýp phléng pau",
+      "skph": "hýp phléng pau"
     },
     {
-      "cz": "uvaděč",
-      "sk": "uvádzač",
-      "th": "พนักงานเดินตั๋ว",
-      "czph": "phanak ngán dén tua",
-      "skph": "phanak ngán dén tua"
+      "cz": "tamburína, bubínek",
+      "sk": "tamburína, bubínek",
+      "th": "กลองซัด",
+      "czph": "klóng sat",
+      "skph": "klóng sat"
     }
   ],
   "sentences": [
     {
-      "th": "เราจะไปดูหนังเรื่องอะไรดีครับ",
-      "cz": "Na jaký film se půjdeme podívat?",
-      "sk": "Na aký film sa pôjdeme pozrieť?",
-      "czph": "rao dža paj dú nang rúang a raj dý khrap"
+      "th": "เขาเล่นกีตาร์เก่งมากครับ",
+      "cz": "Hraje na kytaru velmi dobře.",
+      "sk": "Hrá na gitaru veľmi dobre.",
+      "czph": "khau lén kýtá kéng mák khrap"
     },
     {
-      "th": "ตั๋วหนังราคาเท่าไหร่คะ",
-      "cz": "Kolik stojí lístek do kina?",
-      "sk": "Koľko stojí lístok do kina?",
-      "czph": "tua nang rá khá thao raj kha"
+      "th": "เสียงไวโอลินเพราะจัง",
+      "cz": "Zvuk houslí je nádherný.",
+      "sk": "Zvuk huslí je nádherný.",
+      "czph": "siang vajólin phro džang"
     },
     {
-      "th": "โรงละครอยู่ที่ไหนครับ",
-      "cz": "Kde se nachází divadlo?",
-      "sk": "Kde sa nachádza divadlo?",
-      "czph": "róng lakhón jú thí naj khrap"
+      "th": "นี่คือ เครื่องดนตรี",
+      "cz": "Tohle je hudební nástroje.",
+      "sk": "Toto je hudobné nástroje.",
+      "czph": "nýkhü khrúang dontrý"
     },
     {
-      "th": "การแสดงสนุกมากเลยค่ะ",
-      "cz": "Představení bylo velmi zábavné.",
-      "sk": "Predstavenie bolo veľmi zábavné.",
-      "czph": "kán sédng sanuk mák loéj kha"
+      "th": "มันคือ ระนาด",
+      "cz": "To je xylofon.",
+      "sk": "To je xylofón.",
+      "czph": "mankhü ranát"
     },
     {
-      "th": "ฉันชอบกินป๊อปคอร์นเวลาดูหนัง",
-      "cz": "Ráda jím popcorn při sledování filmu.",
-      "sk": "Rada jem pukance pri sledovaní filmu.",
-      "czph": "čan čóp kin póp khóna velá dú nang"
+      "th": "ฆ้อง ดีมาก",
+      "cz": "gong je velmi dobrý.",
+      "sk": "gong je veľmi dobrý.",
+      "czph": "khóng dýmák"
+    },
+    {
+      "th": "กลองไทย สวยมาก",
+      "cz": "buben (hudeb.) je velmi krásný.",
+      "sk": "bubon (hudeb.) je veľmi krásny.",
+      "czph": "klóng thaj suajmák"
+    },
+    {
+      "th": "นั่นคือ ฉิ่ง",
+      "cz": "Tamto je činely (malé).",
+      "sk": "Tamto je cimbrá (malé).",
+      "czph": "nankhü čing"
     }
-  ]
+  ],
+  "chapter_id": 47
 }

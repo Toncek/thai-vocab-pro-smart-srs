@@ -1,5 +1,4 @@
 {
-  "chapter_id": 1,
   "title_cz": "Pozdravy",
   "title_sk": "Pozdravy",
   "title_th": "การทักทาย",
@@ -187,5 +186,6 @@
       "sk": "Do videnia.",
       "czph": "phop kan maj kha"
     }
-  ]
+  ],
+  "chapter_id": 1
 }

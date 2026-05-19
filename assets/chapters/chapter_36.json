@@ -1,181 +1,459 @@
 {
-  "chapter_id": 36,
-  "title_cz": "Koníčky, záliby",
-  "title_sk": "Koníčky, záliby",
-  "title_th": "Koníčky, záliby",
-  "level": "mírně pokročilý",
+  "title_cz": "Zvířata",
+  "title_sk": "Zvieratá",
+  "title_th": "Zvířata - plazi, savci",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "hobby, koníčky",
-      "sk": "hobby, koníčky",
-      "th": "งานอดิเรก",
-      "czph": "ngán adýrek",
-      "skph": "ngán adýrek"
+      "cz": "zvířata",
+      "sk": "zvieratá",
+      "th": "สัตว์",
+      "czph": "sat",
+      "skph": "sat"
     },
     {
-      "cz": "sbírat známky (pošt.)",
-      "sk": "zbierať známky (pošt.)",
-      "th": "สะสมแสตมป",
-      "czph": "sasom satém",
-      "skph": "sasom satém"
+      "cz": "plazi",
+      "sk": "plazy",
+      "th": "สัตว์เลื้อยคลาน",
+      "czph": "sat luaj khlán",
+      "skph": "sat luaj khlán"
     },
     {
-      "cz": "číst knihu",
-      "sk": "číst knihu",
-      "th": "อ่านหนังสือ",
-      "czph": "án nangsú",
-      "skph": "án nangsú"
+      "cz": "krokodýl",
+      "sk": "krokodýl",
+      "th": "จระเข้",
+      "czph": "džarakhé",
+      "skph": "džarakhé"
     },
     {
-      "cz": "poslouchat hudbu",
-      "sk": "počúvať hudbu",
-      "th": "ฟังดนตรี",
-      "czph": "fang dontrý",
-      "skph": "fang dontrý"
+      "cz": "želva (sladkovodní)",
+      "sk": "korytnačka (sladkovodná)",
+      "th": "เต่าบก",
+      "czph": "tau bok",
+      "skph": "tau bok"
     },
     {
-      "cz": "sledovat film (dívat se)",
-      "sk": "sledovať film (pozerať sa)",
-      "th": "ดูภาพยนตร์",
-      "czph": "dú pháphajon",
-      "skph": "dú pháphajon"
+      "cz": "želva (mořská)",
+      "sk": "korytnačka (morská)",
+      "th": "เต่าทะเล",
+      "czph": "tau thalé",
+      "skph": "tau thalé"
     },
     {
-      "cz": "vařit",
-      "sk": "variť",
-      "th": "ทําอาหาร",
-      "czph": "tham áhán",
-      "skph": "tham áhán"
+      "cz": "krunýř, ulita (zoo)",
+      "sk": "krunýř, ulita (zoo)",
+      "th": "กระดอง",
+      "czph": "kradóng",
+      "skph": "kradóng"
     },
     {
-      "cz": "psát (kaligraficky)",
-      "sk": "písať (kaligraficky)",
-      "th": "เขียนพู่กันจีน",
-      "czph": "khýjan phúkan džín",
-      "skph": "khýjan phúkan džín"
+      "cz": "úhoř",
+      "sk": "úhor",
+      "th": "ปลาไหล",
+      "czph": "plálai",
+      "skph": "plálai"
     },
     {
-      "cz": "aranžovat květiny",
-      "sk": "aranžovať kvety",
-      "th": "จัดดอกไม้",
-      "czph": "džat dókmáj",
-      "skph": "džat dókmáj"
+      "cz": "had",
+      "sk": "had",
+      "th": "งู",
+      "czph": "ngú",
+      "skph": "ngú"
     },
     {
-      "cz": "vodní sporty (dělat)",
-      "sk": "vodní sporty (dělat)",
-      "th": "กีฬาทางนํ้า",
-      "czph": "kýlá tháng nám",
-      "skph": "kýlá tháng nám"
+      "cz": "kobra",
+      "sk": "kobra",
+      "th": "งูเห่า",
+      "czph": "ngú háu",
+      "skph": "ngú háu"
     },
     {
-      "cz": "hrát go",
-      "sk": "hrať go",
-      "th": "หมากล้อม",
-      "czph": "mák lóm",
-      "skph": "mák lóm"
+      "cz": "chameleon",
+      "sk": "chameleon",
+      "th": "กิ้งก่า",
+      "czph": "kyng ká",
+      "skph": "kyng ká"
     },
     {
-      "cz": "hrát šachy",
-      "sk": "hrať šachy",
-      "th": "หมากรุก",
-      "czph": "mák ruk",
-      "skph": "mák ruk"
+      "cz": "iguana",
+      "sk": "iguana",
+      "th": "ตะกวด",
+      "czph": "takuat",
+      "skph": "takuat"
     },
     {
-      "cz": "hrát dámu",
-      "sk": "hrať dámy",
-      "th": "หมากฮอส",
-      "czph": "mák hót",
-      "skph": "mák hót"
+      "cz": "ještěrka",
+      "sk": "jašterica",
+      "th": "จิ้งจก",
+      "czph": "džingdžok",
+      "skph": "džingdžok"
     },
     {
-      "cz": "potápět se",
-      "sk": "potápať sa",
-      "th": "ดํานํ้า",
-      "czph": "dam nám",
-      "skph": "dam nám"
+      "cz": "žába",
+      "sk": "žaba",
+      "th": "กบ",
+      "czph": "kop",
+      "skph": "kop"
     },
     {
-      "cz": "surfovat",
-      "sk": "surfovať",
-      "th": "กระดานโต้คลื่น",
-      "czph": "kradán tó khlún",
-      "skph": "kradán tó khlún"
+      "cz": "pulec",
+      "sk": "pulec",
+      "th": "ลูกอ๊อด",
+      "czph": "lúk ót",
+      "skph": "lúk ót"
     },
     {
-      "cz": "sbírat mince",
-      "sk": "sbírat mince",
-      "th": "สะสมเหรียญ",
-      "czph": "sasom rýjan",
-      "skph": "sasom rýjan"
+      "cz": "savci",
+      "sk": "savce",
+      "th": "สัตว์เลี้ยงลกู ด้วยนม",
+      "czph": "sat líjang lúk duaj nom",
+      "skph": "sat líjang lúk duaj nom"
     },
     {
-      "cz": "sledovat TV (dívat se)",
-      "sk": "sledovať TV (pozerať sa)",
-      "th": "ดูโทรทัศน์",
-      "czph": "dú thórathat",
-      "skph": "dú thórathat"
+      "cz": "slon",
+      "sk": "slon",
+      "th": "ช้าง",
+      "czph": "čáng",
+      "skph": "čáng"
     },
     {
-      "cz": "rybařit",
-      "sk": "rybárčiť",
-      "th": "ตกปลา",
-      "czph": "tok plá",
-      "skph": "tok plá"
+      "cz": "chobot",
+      "sk": "chobot",
+      "th": "งวง",
+      "czph": "nguang",
+      "skph": "nguang"
     },
     {
-      "cz": "zahradničit",
-      "sk": "záhradkárčiť",
-      "th": "ปลูกต้นไม้",
-      "czph": "plúk tonmáj",
-      "skph": "plúk tonmáj"
+      "cz": "kel (sloní)",
+      "sk": "kel (sloní)",
+      "th": "งา",
+      "czph": "ngá",
+      "skph": "ngá"
     },
     {
-      "cz": "chovat zvířata",
-      "sk": "chovať zvieratá",
-      "th": "เลี้ยงสัตว์",
-      "czph": "líjang sat",
-      "skph": "líjang sat"
+      "cz": "žirafa",
+      "sk": "žirafa",
+      "th": "ยีราฟ",
+      "czph": "jíráf",
+      "skph": "jíráf"
     },
     {
-      "cz": "cestovat",
-      "sk": "cestovať",
-      "th": "ท่องเที่ยว",
-      "czph": "thóng thýjau",
-      "skph": "thóng thýjau"
+      "cz": "zebra",
+      "sk": "zebra",
+      "th": "ม้าลาย",
+      "czph": "má láj",
+      "skph": "má láj"
+    },
+    {
+      "cz": "hmyz",
+      "sk": "hmyz",
+      "th": "แมลง",
+      "czph": "maléng",
+      "skph": "maléng"
+    },
+    {
+      "cz": "larva",
+      "sk": "larva",
+      "th": "ตัวหนอนแมลง",
+      "czph": "tua nón maléng",
+      "skph": "tua nón maléng"
+    },
+    {
+      "cz": "kokon, zámotek",
+      "sk": "kokon, zámok",
+      "th": "ปลอกดักแด้",
+      "czph": "plók dak dé",
+      "skph": "plók dak dé"
+    },
+    {
+      "cz": "housenka",
+      "sk": "húsenica",
+      "th": "ตัวบุ้ง",
+      "czph": "tua bung",
+      "skph": "tua bung"
+    },
+    {
+      "cz": "kukla",
+      "sk": "kukla",
+      "th": "ตัวดักแด้",
+      "czph": "tua dak dé",
+      "skph": "tua dak dé"
+    },
+    {
+      "cz": "kobylka (luční)",
+      "sk": "kobylka (lúčna)",
+      "th": "ตั๊กแตน",
+      "czph": "tak katén",
+      "skph": "tak katén"
+    },
+    {
+      "cz": "cvrček",
+      "sk": "cvrček",
+      "th": "จิ้งหรีด",
+      "czph": "džing rýt",
+      "skph": "džing rýt"
+    },
+    {
+      "cz": "saranče",
+      "sk": "saranče",
+      "th": "ตั๊กแตนยักษ์",
+      "czph": "tak katén jak",
+      "skph": "tak katén jak"
+    },
+    {
+      "cz": "mantis (zoo)",
+      "sk": "mantis (zoo)",
+      "th": "ตั๊กแตนตําข้าว",
+      "czph": "tak katén tam khao",
+      "skph": "tak katén tam khao"
+    },
+    {
+      "cz": "brouk",
+      "sk": "brouk",
+      "th": "ด้วง",
+      "czph": "duang",
+      "skph": "duang"
+    },
+    {
+      "cz": "cikáda",
+      "sk": "cikáda",
+      "th": "จักจั่น",
+      "czph": "džak kadžan",
+      "skph": "džak kadžan"
+    },
+    {
+      "cz": "šváb",
+      "sk": "šváb",
+      "th": "แมลงสาบ",
+      "czph": "maléng sáp",
+      "skph": "maléng sáp"
+    },
+    {
+      "cz": "vážka, šídlo",
+      "sk": "vážka, šídlo",
+      "th": "แมลงปอ",
+      "czph": "maléng pó",
+      "skph": "maléng pó"
+    },
+    {
+      "cz": "motýl",
+      "sk": "motýl",
+      "th": "ผีเสื้อ",
+      "czph": "phý súa",
+      "skph": "phý súa"
+    },
+    {
+      "cz": "světluška",
+      "sk": "svietluška",
+      "th": "หิ่งห้อย",
+      "czph": "hyng hój",
+      "skph": "hyng hój"
+    },
+    {
+      "cz": "termit, všekaz",
+      "sk": "termít, všekaz",
+      "th": "ปลวก",
+      "czph": "pluak",
+      "skph": "pluak"
+    },
+    {
+      "cz": "mravenec",
+      "sk": "mravenec",
+      "th": "มด",
+      "czph": "mot",
+      "skph": "mot"
+    },
+    {
+      "cz": "beruška (zoo)",
+      "sk": "beruška (zoo)",
+      "th": "เต่าทอง",
+      "czph": "tau thóng",
+      "skph": "tau thóng"
+    },
+    {
+      "cz": "komár",
+      "sk": "komár",
+      "th": "ยุง",
+      "czph": "jung",
+      "skph": "jung"
+    },
+    {
+      "cz": "ptáci",
+      "sk": "vtáky",
+      "th": "สัตว์ปฺก",
+      "czph": "sat pik",
+      "skph": "sat pik"
+    },
+    {
+      "cz": "orel",
+      "sk": "orel",
+      "th": "นกอินทรี",
+      "czph": "nok insí",
+      "skph": "nok insí"
+    },
+    {
+      "cz": "dráp, pařát",
+      "sk": "dráp, pařát",
+      "th": "อุ้งเล็บ",
+      "czph": "unglep",
+      "skph": "unglep"
+    },
+    {
+      "cz": "zobák",
+      "sk": "zobák",
+      "th": "จะงอยปาก",
+      "czph": "džangój pák",
+      "skph": "džangój pák"
+    },
+    {
+      "cz": "křídlo",
+      "sk": "krídlo",
+      "th": "ปฺก",
+      "czph": "pík",
+      "skph": "pík"
+    },
+    {
+      "cz": "pštros",
+      "sk": "pštros",
+      "th": "นกกระจอกเทศ",
+      "czph": "nok kradžók thét",
+      "skph": "nok kradžók thét"
+    },
+    {
+      "cz": "jestřáb",
+      "sk": "jastrab",
+      "th": "เหยี่ยว",
+      "czph": "íjau",
+      "skph": "íjau"
+    },
+    {
+      "cz": "sova",
+      "sk": "sova",
+      "th": "นกฮูก",
+      "czph": "nok húk",
+      "skph": "nok húk"
+    },
+    {
+      "cz": "plameňák",
+      "sk": "plameniak",
+      "th": "นกฟลามิงโก้",
+      "czph": "nok flámingkó",
+      "skph": "nok flámingkó"
+    },
+    {
+      "cz": "plovací blány",
+      "sk": "plávacie blany",
+      "th": "พังผืดเท้า",
+      "czph": "phangphút tháu",
+      "skph": "phangphút tháu"
+    },
+    {
+      "cz": "páv",
+      "sk": "páv",
+      "th": "นกยูง",
+      "czph": "nok júng",
+      "skph": "nok júng"
+    },
+    {
+      "cz": "hřebínek, chochol",
+      "sk": "hrebienok, chochol",
+      "th": "หงอน",
+      "czph": "ngón",
+      "skph": "ngón"
+    },
+    {
+      "cz": "sup, kondor",
+      "sk": "sup, kondor",
+      "th": "นกแร้ง",
+      "czph": "nok réng",
+      "skph": "nok réng"
+    },
+    {
+      "cz": "tučňák",
+      "sk": "tučňák",
+      "th": "นกเพนกวิน",
+      "czph": "nok phenkvin",
+      "skph": "nok phenkvin"
+    },
+    {
+      "cz": "bažant",
+      "sk": "bažant",
+      "th": "ไก่ฟา",
+      "czph": "kaj fá",
+      "skph": "kaj fá"
+    },
+    {
+      "cz": "krocan",
+      "sk": "krocan",
+      "th": "ไก่งวง",
+      "czph": "kaj nguang",
+      "skph": "kaj nguang"
+    },
+    {
+      "cz": "labuť",
+      "sk": "labuť",
+      "th": "หงส์",
+      "czph": "hong",
+      "skph": "hong"
+    },
+    {
+      "cz": "kanárek",
+      "sk": "kanárek",
+      "th": "นกคีรีบูน",
+      "czph": "nok khýrýbún",
+      "skph": "nok khýrýbún"
+    },
+    {
+      "cz": "papoušek",
+      "sk": "papagáj",
+      "th": "นกแก้ว",
+      "czph": "nok kaéu",
+      "skph": "nok kaéu"
     }
   ],
   "sentences": [
     {
-      "th": "งานอดิเรกของฉันคือการวาดภาพค่ะ",
-      "cz": "Mým koníčkem je malování.",
-      "sk": "Mojím koníčkom je maľovanie.",
-      "czph": "ngán adýrek khóng čan khü kán vát pháp kha"
+      "th": "งูตัวนั้นมีพิษอันตรายมากครับ",
+      "cz": "Tento had je velmi jedovatý a nebezpečný.",
+      "sk": "Tento had je veľmi jedovatý a nebezpečný.",
+      "czph": "ngú túa nan mí phit an tráj mák khrap"
     },
     {
-      "th": "เขาชอบอ่านหนังสือเวลาว่างครับ",
-      "cz": "Ve volném čase rád čte knihy.",
-      "sk": "Vo voľnom čase rád číta knihy.",
-      "czph": "khau čóp án nangsú velá váng khrap"
+      "th": "ยุงกัดฉันที่แขนค่ะ",
+      "cz": "Komár mě kousl do paže.",
+      "sk": "Komár ma uštipol do ruky.",
+      "czph": "jung kat čan thí khén kha"
     },
     {
-      "th": "ฉันชอบถ่ายรูปวิวสวยๆ",
-      "cz": "Ráda fotím krásné scenérie.",
-      "sk": "Rada fotím krásne scenérie.",
-      "czph": "čan čóp tháj rúp viu suaj suaj"
+      "th": "ผีเสื้อสีสันสวยงามมากครับ",
+      "cz": "Motýli jsou velmi pestrobarevní.",
+      "sk": "Motýle sú veľmi pestrofarebné.",
+      "czph": "phý súa sí san suaj gám mák khrap"
     },
     {
-      "th": "เราไปตกปลากันวันหยุดครับ",
-      "cz": "Ve svátek jezdíme na ryby.",
-      "sk": "Cez sviatok chodíme na ryby.",
-      "czph": "rao paj tok plá kan van jut khrap"
+      "th": "มดเดินเป็นแถวเลยค่ะ",
+      "cz": "Mravenci chodí v zástupu.",
+      "sk": "Mravce chodia v zástupe.",
+      "czph": "mot dön pen théu loéj kha"
     },
     {
-      "th": "คุณชอบทำสวนไหมคะ",
-      "cz": "Baví tě zahradničení?",
-      "sk": "Baví ťa záhradníčenie?",
-      "czph": "khun čóp tham suan maj kha"
+      "th": "แมลงวันตอมอาหารครับ",
+      "cz": "Moucha létá kolem jídla.",
+      "sk": "Mucha lieta okolo jedla.",
+      "czph": "maléng van tóm á hán khrap"
+    },
+    {
+      "th": "นกแก้วพูดได้ด้วยครับ",
+      "cz": "Papoušek umí i mluvit.",
+      "sk": "Papagáj vie aj hovoriť.",
+      "czph": "nok kaéu phút daj dúaj khrap"
+    },
+    {
+      "th": "นกกระจอกเทศวิ่งเร็วมากครับ",
+      "cz": "Pštros běží velmi rychle.",
+      "sk": "Pštros beží veľmi rýchlo.",
+      "czph": "nok kradžók thét ving reu mák khrap"
     }
-  ]
+  ],
+  "chapter_id": 36
 }

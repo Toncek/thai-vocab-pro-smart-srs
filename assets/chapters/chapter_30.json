@@ -1,181 +1,193 @@
 {
-  "chapter_id": 30,
-  "title_cz": "Obývací pokoj",
-  "title_sk": "Obývací pokoj",
-  "title_th": "Obývací pokoj",
-  "level": "mírně pokročilý",
+  "title_cz": "Zeměpis",
+  "title_sk": "Zeměpis",
+  "title_th": "Zeměpis",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "obývací pokoj",
-      "sk": "obývačka",
-      "th": "ห้องน่งั ลน่",
-      "czph": "hóng nang len",
-      "skph": "hóng nang len"
+      "cz": "zeměpis",
+      "sk": "geografia",
+      "th": "ภูมิศาสตร์",
+      "czph": "phúmisásat",
+      "skph": "phúmisásat"
     },
     {
-      "cz": "strop",
-      "sk": "strop",
-      "th": "เพดาน",
-      "czph": "phédán",
-      "skph": "phédán"
+      "cz": "mapa",
+      "sk": "mapa",
+      "th": "แผนที่",
+      "czph": "phén thý",
+      "skph": "phén thý"
     },
     {
-      "cz": "stěna",
-      "sk": "stena",
-      "th": "ฝาผนัง",
-      "czph": "fá phanang",
-      "skph": "fá phanang"
+      "cz": "atlas",
+      "sk": "atlas",
+      "th": "สมุดแผนที่",
+      "czph": "samut phén thý",
+      "skph": "samut phén thý"
     },
     {
-      "cz": "záclona",
-      "sk": "záclona",
-      "th": "ม่าน",
-      "czph": "mán",
-      "skph": "mán"
+      "cz": "globus",
+      "sk": "guľa",
+      "th": "ลูกกลม",
+      "czph": "lúk klom",
+      "skph": "lúk klom"
     },
     {
-      "cz": "koberec",
-      "sk": "koberec",
-      "th": "พรม",
-      "czph": "phrom",
-      "skph": "phrom"
+      "cz": "stát, země",
+      "sk": "štát, krajina",
+      "th": "ประเทศ",
+      "czph": "prathét",
+      "skph": "prathét"
     },
     {
-      "cz": "knihovna (skříň)",
-      "sk": "knižnica (skrinka)",
-      "th": "ชั้นหนังสือ",
-      "czph": "čan nangsú",
-      "skph": "čan nangsú"
+      "cz": "město",
+      "sk": "mesto",
+      "th": "เมือง",
+      "czph": "múang",
+      "skph": "múang"
     },
     {
-      "cz": "stojan na časopisy",
-      "sk": "stojan na časopisy",
-      "th": "ที่วางนิตยสาร",
-      "czph": "thý váng nytajasán",
-      "skph": "thý váng nytajasán"
+      "cz": "město, hlavní",
+      "sk": "mesto, hlavné",
+      "th": "เมืองหลวง",
+      "czph": "múang lúang",
+      "skph": "múang lúang"
     },
     {
-      "cz": "časopis",
-      "sk": "časopis",
-      "th": "นิตยสาร",
-      "czph": "nytajasán",
-      "skph": "nytajasán"
+      "cz": "město, metropole",
+      "sk": "město, metropole",
+      "th": "กรุง",
+      "czph": "krung",
+      "skph": "krung"
     },
     {
-      "cz": "pohovka, sofa",
-      "sk": "pohovka, sofa",
-      "th": "โซฟา",
-      "czph": "sófá",
-      "skph": "sófá"
+      "cz": "město (samosprávní)",
+      "sk": "mesto (samosprávne)",
+      "th": "นคร",
+      "czph": "nakhon",
+      "skph": "nakhon"
     },
     {
-      "cz": "polštář, poduška",
-      "sk": "vankúš, vankúšik",
-      "th": "หมอนอิง",
-      "czph": "món ing",
-      "skph": "món ing"
+      "cz": "město (velké)",
+      "sk": "mesto (veľké)",
+      "th": "บุรี",
+      "czph": "burý",
+      "skph": "burý"
     },
     {
-      "cz": "obraz",
-      "sk": "obraz",
-      "th": "รูปภาพ",
-      "czph": "rúp pháp",
-      "skph": "rúp pháp"
+      "cz": "vesnice",
+      "sk": "dedina",
+      "th": "หมู่บ้าน",
+      "czph": "mú bán",
+      "skph": "mú bán"
     },
     {
-      "cz": "křeslo s opěradly",
-      "sk": "stolička s opierkou",
-      "th": "เก้าอี้เท้าแขน",
-      "czph": "kau í tháu khén",
-      "skph": "kau í tháu khén"
+      "cz": "kraj, provincie",
+      "sk": "kraj, provincia",
+      "th": "จังหวัด",
+      "czph": "džang vat",
+      "skph": "džang vat"
     },
     {
-      "cz": "noviny",
-      "sk": "noviny",
-      "th": "หนังสือพิมพ ์",
-      "czph": "nangsú phym",
-      "skph": "nangsú phym"
+      "cz": "okres",
+      "sk": "okres",
+      "th": "อําเภอ",
+      "czph": "amphé",
+      "skph": "amphé"
     },
     {
-      "cz": "popelník",
-      "sk": "popelník",
-      "th": "ที่เขี่ยบุหรี่",
-      "czph": "thý khyja burý",
-      "skph": "thýkhyja burý"
+      "cz": "hranice",
+      "sk": "hranice",
+      "th": "เขตแดน",
+      "czph": "khét dén",
+      "skph": "khét dén"
     },
     {
-      "cz": "police",
-      "sk": "polica",
-      "th": "ชั้น",
-      "czph": "čan",
-      "skph": "čan"
+      "cz": "cesta, komunikace",
+      "sk": "cesta, komunikácia",
+      "th": "ถนน",
+      "czph": "thanon",
+      "skph": "thanon"
     },
     {
-      "cz": "skříň s policemi",
-      "sk": "skriňa s policami",
-      "th": "ชั้นวางของ",
-      "czph": "čán váng khóng",
-      "skph": "čan váng khóng"
+      "cz": "cesta",
+      "sk": "cesta",
+      "th": "ทาง",
+      "czph": "tháng",
+      "skph": "tháng"
     },
     {
-      "cz": "televize (přístroj)",
-      "sk": "televize (přístroj)",
-      "th": "โทรทัศน์",
-      "czph": "thórathat",
-      "skph": "thórathat"
+      "cz": "dálnice",
+      "sk": "diaľnica",
+      "th": "ทางด่วน",
+      "czph": "tháng duan",
+      "skph": "tháng dúan"
     },
     {
-      "cz": "video (obecně)",
-      "sk": "video (všeobecne)",
-      "th": "วีดีโอ",
-      "czph": "vídýó",
-      "skph": "vídýó"
+      "cz": "dálnice, výpadovka",
+      "sk": "diaľnica, výjazd",
+      "th": "ทางหลวง",
+      "czph": "tháng lúang",
+      "skph": "tháng lúang"
     },
     {
-      "cz": "videopřehrávač",
-      "sk": "videoprehrávač",
-      "th": "เครื่องเล่นวีดีโอ",
-      "czph": "khrúang len vídýó",
-      "skph": "khrúang len vídýó"
+      "cz": "železnice",
+      "sk": "železnice",
+      "th": "ทางรถไฟ",
+      "czph": "tháng rot faj",
+      "skph": "tháng rot faj"
     },
     {
-      "cz": "stereo",
-      "sk": "stereo",
-      "th": "สเตอริโอ",
-      "czph": "satéryó",
-      "skph": "satéryó"
+      "cz": "řeka",
+      "sk": "rieka",
+      "th": "แม่นํ้า",
+      "czph": "mé nám",
+      "skph": "mé nám"
     }
   ],
   "sentences": [
     {
-      "th": "เราดูทีวีในห้องนั่งเล่นครับ",
-      "cz": "Díváme se na televizi v obývacím pokoji.",
-      "sk": "Pozeráme televíziu v obývacej izbe.",
-      "czph": "rao dú thý ví naj hóng nang lén khrap"
+      "th": "ประเทศไทยอยู่ในทวีปเอเชียครับ",
+      "cz": "Thajsko se nachází v Asii.",
+      "sk": "Thajsko sa nachádza v Ázii.",
+      "czph": "prathét thaj jú naj thvíp é čia khrap"
     },
     {
-      "th": "โซฟานี้นุ่มและนั่งสบายมากค่ะ",
-      "cz": "Tato pohovka je měkká a velmi pohodlná.",
-      "sk": "Táto pohovka je mäkká a veľmi pohodlná.",
-      "czph": "sófá ný num le nang sabáj mák kha"
+      "th": "แผนที่บอกทางไปภูเขาค่ะ",
+      "cz": "Mapa ukazuje cestu k hoře.",
+      "sk": "Mapa ukazuje cestu k hore.",
+      "czph": "phén thý bók tháng paj phúkhao kha"
     },
     {
-      "th": "มีหมอนอิงสองใบอยู่บนเก้าอี้",
-      "cz": "Na křesle jsou dva polštáře.",
-      "sk": "Na kresle sú dva vankúše.",
-      "czph": "mí món ing sóng baj jú bon kau í"
+      "th": "ทะเลสวยงามมากในฤดูร้อนครับ",
+      "cz": "Moře je v létě velmi krásné.",
+      "sk": "More je v lete veľmi krásne.",
+      "czph": "thalé suaj gám mák naj ridú rón khrap"
     },
     {
-      "th": "พรมปูพื้นสีสวยจังครับ",
-      "cz": "Ten koberec má krásnou barvu.",
-      "sk": "Ten koberec má krásnu farbu.",
-      "czph": "phrom pú phún sí suaj džang khrap"
+      "th": "นี่คือ ภูมิศาสตร์",
+      "cz": "Tohle je zeměpis.",
+      "sk": "Toto je geografia.",
+      "czph": "nýkhü phúmisásat"
     },
     {
-      "th": "ช่วยเปิดพัดลมให้หน่อยค่ะ",
-      "cz": "Můžete, prosím, zapnout ventilátor?",
-      "sk": "Môžete, prosím, zapnúť ventilátor?",
-      "czph": "čuaj pöt phat lom haj nój kha"
+      "th": "มันคือ สมุดแผนที่",
+      "cz": "To je atlas.",
+      "sk": "To je atlas.",
+      "czph": "mankhü samut phén thý"
+    },
+    {
+      "th": "ลูกกลม ดีมาก",
+      "cz": "globus je velmi dobrý.",
+      "sk": "guľa je veľmi dobrý.",
+      "czph": "lúk klom dýmák"
+    },
+    {
+      "th": "เมือง สวยมาก",
+      "cz": "město je velmi krásný.",
+      "sk": "mesto je veľmi krásny.",
+      "czph": "múang suajmák"
     }
-  ]
+  ],
+  "chapter_id": 30
 }

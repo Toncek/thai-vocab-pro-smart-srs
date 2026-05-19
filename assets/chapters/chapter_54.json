@@ -1,181 +1,193 @@
 {
-  "chapter_id": 54,
-  "title_cz": "Lidské tělo - ruka, noha, orgány",
-  "title_sk": "Lidské tělo - ruka, noha, orgány",
-  "title_th": "Lidské tělo - ruka, noha, orgány",
-  "level": "pokročilý",
+  "title_cz": "Zvěrokruh",
+  "title_sk": "Zvěrokruh",
+  "title_th": "Zvěrokruh",
+  "level": "mírně pokročilý",
   "words": [
     {
-      "cz": "lidské tělo",
-      "sk": "ľudské telo",
-      "th": "ร่างกายมนุษย์",
-      "czph": "ráng káj manut",
-      "skph": "ráng káj manut"
+      "cz": "zvěrokruh",
+      "sk": "zverokruh",
+      "th": "ราศี",
+      "czph": "rásí",
+      "skph": "rásí"
     },
     {
-      "cz": "ruka, chodidlo",
-      "sk": "ruka, chodidlo",
-      "th": "มือ, เ ทา",
-      "czph": "mú, tháu",
-      "skph": "mú, tháu"
+      "cz": "jména v 12-ti letém cyklu",
+      "sk": "mená v 12-ročnom cykle",
+      "th": "12 นักษตร",
+      "czph": "sip sóng naksat",
+      "skph": "sip sóng naksat"
     },
     {
-      "cz": "zápěstí",
-      "sk": "zápěstí",
-      "th": "ข้อมือ",
-      "czph": "khó mú",
-      "skph": "khó mú"
+      "cz": "rok",
+      "sk": "rok",
+      "th": "ปฺ",
+      "czph": "pí",
+      "skph": "pí"
     },
     {
-      "cz": "kotník na ruce",
-      "sk": "kĺb na ruke",
-      "th": "ข้อนิ้วมือ",
-      "czph": "khó njú mú",
-      "skph": "khó njú mú"
+      "cz": "rok krysy",
+      "sk": "rok potkana",
+      "th": "ปฺชวด",
+      "czph": "pí čuat",
+      "skph": "pí čuat"
     },
     {
-      "cz": "palec",
-      "sk": "palec",
-      "th": "นิ้วโปง",
-      "czph": "njú póng",
-      "skph": "njú póng"
+      "cz": "rok krávy",
+      "sk": "rok kravy",
+      "th": "ปฺฉลู",
+      "czph": "pí čalú",
+      "skph": "pí čalú"
     },
     {
-      "cz": "ukazovák",
-      "sk": "ukazovák",
-      "th": "นิ้วชี้",
-      "czph": "njú čí",
-      "skph": "njú čí"
+      "cz": "rok tygra",
+      "sk": "rok tigra",
+      "th": "ปฺฃาล",
+      "czph": "pí khán",
+      "skph": "pí khán"
     },
     {
-      "cz": "prostředník",
-      "sk": "prostredník",
-      "th": "นิ้วกลาง",
-      "czph": "njú kláng",
-      "skph": "njú kláng"
+      "cz": "rok králíka",
+      "sk": "rok králika",
+      "th": "ปฺเถาะ",
+      "czph": "pí tho",
+      "skph": "pí tho"
     },
     {
-      "cz": "prsteník",
-      "sk": "prsteno",
-      "th": "นิ้วนาง",
-      "czph": "njú náng",
-      "skph": "njú náng"
+      "cz": "rok draka",
+      "sk": "rok draka",
+      "th": "ปฺมะโรง",
+      "czph": "pí maróng",
+      "skph": "pí maróng"
     },
     {
-      "cz": "malík, malíček",
-      "sk": "malík, malíček",
-      "th": "นิ้วก้อย",
-      "czph": "njú kój",
-      "skph": "njú kój"
+      "cz": "rok hada",
+      "sk": "rok hada",
+      "th": "ปฺมะเส็ง",
+      "czph": "pí maseng",
+      "skph": "pí maseng"
     },
     {
-      "cz": "nehet",
-      "sk": "nehet",
-      "th": "เล็บ",
-      "czph": "lep",
-      "skph": "lep"
+      "cz": "rok koně",
+      "sk": "rok koňa",
+      "th": "ปฺมะมีย",
+      "czph": "pí mamíja",
+      "skph": "pí mamíja"
     },
     {
-      "cz": "nehet na noze",
-      "sk": "nehet na nohe",
-      "th": "เล็บเท้า",
-      "czph": "lep tháu",
-      "skph": "lep tháu"
+      "cz": "rok kozy",
+      "sk": "rok kozy",
+      "th": "ปฺมะแม",
+      "czph": "pí mamaé",
+      "skph": "pí mamaé"
     },
     {
-      "cz": "palec na noze",
-      "sk": "palec na nohe",
-      "th": "นิ้วหัวแม่เท้า",
-      "czph": "njú hua mé tháu",
-      "skph": "njú hua mé tháu"
+      "cz": "rok opice",
+      "sk": "rok opice",
+      "th": "ปฺวอก",
+      "czph": "pí vók",
+      "skph": "pí vók"
     },
     {
-      "cz": "prst na noze",
-      "sk": "prst na nohe",
-      "th": "นิ้วเท้า",
-      "czph": "njú tháu",
-      "skph": "njú tháu"
+      "cz": "rok kohouta",
+      "sk": "rok kohúta",
+      "th": "ปฺระกา",
+      "czph": "pí raká",
+      "skph": "pí raká"
     },
     {
-      "cz": "kotník na noze",
-      "sk": "kĺb na nohe",
-      "th": "ข้อเท้า",
-      "czph": "khó tháu",
-      "skph": "khó tháu"
+      "cz": "rok psa",
+      "sk": "rok psa",
+      "th": "ปฺจอ",
+      "czph": "pí džó",
+      "skph": "pí džó"
     },
     {
-      "cz": "pata",
-      "sk": "pata",
-      "th": "ส้นเท้า",
-      "czph": "son tháu",
-      "skph": "son tháu"
+      "cz": "rok prasete",
+      "sk": "rok prasete",
+      "th": "ปฺกุน",
+      "czph": "pí kun",
+      "skph": "pí kun"
     },
     {
-      "cz": "klenba nohy",
-      "sk": "klenba nohy",
-      "th": "หลังเท้า",
-      "czph": "lang tháu",
-      "skph": "lang tháu"
+      "cz": "znamení zvěrokruhu",
+      "sk": "znamenie zverokruhu",
+      "th": "จักรราศี",
+      "czph": "džaka rásí",
+      "skph": "džaka rásí"
     },
     {
-      "cz": "chodidlo",
-      "sk": "chodidlo",
-      "th": "ฝ็าเท้า",
-      "czph": "fá tháu",
-      "skph": "fá tháu"
+      "cz": "znamení berana",
+      "sk": "znamenie barana",
+      "th": "ราศีเมษ",
+      "czph": "rásí mét",
+      "skph": "rásí mét"
     },
     {
-      "cz": "vnitřní orgány",
-      "sk": "vnútorné orgány",
-      "th": "อวัยวะภายใน",
-      "czph": "avaj java pháj naj",
-      "skph": "avaj java pháj naj"
+      "cz": "znamení býka",
+      "sk": "znamenie býka",
+      "th": "ราศีพฦษภ",
+      "czph": "rásí phrút sop",
+      "skph": "rásí phrút sop"
     },
     {
-      "cz": "srdce",
-      "sk": "srdce",
-      "th": "หัวใจ",
-      "czph": "húa džaj",
-      "skph": "húa džaj"
+      "cz": "znamení blíženců",
+      "sk": "znamenie blížencov",
+      "th": "ราศีเมถุน",
+      "czph": "rásí méthun",
+      "skph": "rásí méthun"
     },
     {
-      "cz": "plíce",
-      "sk": "plíce",
-      "th": "ปอด",
-      "czph": "pót",
-      "skph": "pót"
+      "cz": "znamení raka",
+      "sk": "znamení raka",
+      "th": "ราศีกรกฎ",
+      "czph": "rásí kórakot",
+      "skph": "rásí kórakot"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันเจ็บแขนข้างขวาค่ะ",
-      "cz": "Bolí mě pravá ruka.",
-      "sk": "Bolí ma pravá ruka.",
-      "czph": "čan džep khén kháng khvá kha"
+      "th": "นี่คือ ราศี",
+      "cz": "Tohle je zvěrokruh.",
+      "sk": "Toto je zverokruh.",
+      "czph": "nýkhü rásí"
     },
     {
-      "th": "เขาเตะฟุตบอลจนเจ็บขาครับ",
-      "cz": "Kopal do míče, až ho bolela noha.",
-      "sk": "Kopal do lopty, až ho bolela noha.",
-      "czph": "khau te futbón džon džep khá khrap"
+      "th": "มันคือ 12 นักษตร",
+      "cz": "To je jména v 12-ti letém cyklu.",
+      "sk": "To je mená v 12-ročnom cykle.",
+      "czph": "mankhü 12 nakstn"
     },
     {
-      "th": "หัวใจเต้นแรงมาก",
-      "cz": "Srdce mi bije velmi silně.",
-      "sk": "Srdce mi bije veľmi silno.",
-      "czph": "húa džaj tén réng mák"
+      "th": "ปฺ ดีมาก",
+      "cz": "rok je velmi dobrý.",
+      "sk": "rok je veľmi dobrý.",
+      "czph": "pí dýmák"
     },
     {
-      "th": "กรุณาล้างมือให้สะอาดค่ะ",
-      "cz": "Prosím, umyjte si ruce.",
-      "sk": "Prosím, umyte si ruky.",
-      "czph": "kun ná láng mü haj sa át kha"
+      "th": "ปฺชวด สวยมาก",
+      "cz": "rok krysy je velmi krásný.",
+      "sk": "rok potkana je veľmi krásny.",
+      "czph": "pí čuat suajmák"
     },
     {
-      "th": "นิ้วมือของฉันเป็นแผลครับ",
-      "cz": "Mám zranění na prstu.",
-      "sk": "Mám zranenie na prste.",
-      "czph": "nyu mü khóng čan pen phén khrap"
+      "th": "นั่นคือ ปฺฉลู",
+      "cz": "Tamto je rok krávy.",
+      "sk": "Tamto je rok kravy.",
+      "czph": "nankhü pí čalú"
+    },
+    {
+      "th": "ปฺฃาล อยู่ที่ไหน",
+      "cz": "Kde je rok tygra?",
+      "sk": "Kde je rok tigra?",
+      "czph": "pí khán júthínaj"
+    },
+    {
+      "th": "ฉันชอบ ปฺเถาะ",
+      "cz": "Líbí se mi rok králíka.",
+      "sk": "Páči sa mi rok králika.",
+      "czph": "čančóp pí tho"
     }
-  ]
+  ],
+  "chapter_id": 54
 }

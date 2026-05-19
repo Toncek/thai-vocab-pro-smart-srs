@@ -1,181 +1,193 @@
 {
-  "chapter_id": 15,
-  "title_cz": "Přídavná jména I",
-  "title_sk": "Přídavná jména I",
-  "title_th": "Přídavná jména I",
-  "level": "mírně pokročilý",
+  "title_cz": "Zelenina",
+  "title_sk": "Zelenina",
+  "title_th": "Zelenina",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "přídavná jména",
-      "sk": "prídavné mená",
-      "th": "คุณศัพท์",
-      "czph": "khunasap",
-      "skph": "khunasap"
+      "cz": "zelenina",
+      "sk": "zelenina",
+      "th": "ผัก",
+      "czph": "phak",
+      "skph": "phak"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj"
+      "cz": "zelí (čínské)",
+      "sk": "kapusta (čínska)",
+      "th": "ผักกาดขาว",
+      "czph": "phak kát kháu",
+      "skph": "phak kát kháu"
     },
     {
-      "cz": "malý",
-      "sk": "malý",
-      "th": "เล็ก",
-      "czph": "lek",
-      "skph": "lek"
+      "cz": "zelí",
+      "sk": "zelí",
+      "th": "กะหลํ่าปลี",
+      "czph": "kalamplí",
+      "skph": "kalamplí"
     },
     {
-      "cz": "drahý",
-      "sk": "drahý",
-      "th": "แพง",
-      "czph": "phéng",
-      "skph": "phéng"
+      "cz": "květák",
+      "sk": "kveták",
+      "th": "ดอกกะหลํ่า",
+      "czph": "dók kalam",
+      "skph": "dók kalam"
     },
     {
-      "cz": "levný",
-      "sk": "lacný",
-      "th": "ถูก",
-      "czph": "thúk",
-      "skph": "thúk"
+      "cz": "hlávkový salát",
+      "sk": "hlávkový šalát",
+      "th": "ผักกาดหอม",
+      "czph": "phak kát hóm",
+      "skph": "phak kát hóm"
     },
     {
-      "cz": "horký",
-      "sk": "horúci",
-      "th": "ร้อน",
-      "czph": "rón",
-      "skph": "rón"
+      "cz": "brokolice",
+      "sk": "brokolica",
+      "th": "บรอคเคอลี่",
+      "czph": "brók khélí",
+      "skph": "brók khélí"
     },
     {
-      "cz": "studený",
-      "sk": "studený",
-      "th": "หนาว",
-      "czph": "náu",
-      "skph": "náu"
+      "cz": "špenát",
+      "sk": "špenát",
+      "th": "ผักขม",
+      "czph": "phak khom",
+      "skph": "phak khom"
     },
     {
-      "cz": "chladný",
-      "sk": "chladný",
-      "th": "เย็น",
-      "czph": "jen",
-      "skph": "jen"
+      "cz": "celer",
+      "sk": "celer",
+      "th": "คื่นฉาย",
+      "czph": "khúnčáj",
+      "skph": "khúnčáj"
     },
     {
-      "cz": "teplý, vlažný",
-      "sk": "teplý, vlažný",
-      "th": "อุ่น",
-      "czph": "un",
-      "skph": "un"
+      "cz": "petržel",
+      "sk": "petržel",
+      "th": "พักชีฝรั่ง",
+      "czph": "phak čí farang",
+      "skph": "phak čí farang"
     },
     {
-      "cz": "vysoký",
-      "sk": "vysoký",
-      "th": "สูง",
-      "czph": "súng",
-      "skph": "súng"
+      "cz": "koriandr",
+      "sk": "koriander",
+      "th": "ผักชี",
+      "czph": "phak čí",
+      "skph": "phak čí"
     },
     {
-      "cz": "nízký",
-      "sk": "nízky",
-      "th": "เตี้ย",
-      "czph": "tyja",
-      "skph": "tyja"
+      "cz": "ředkev",
+      "sk": "reďkovka",
+      "th": "หัวผักกาด",
+      "czph": "húa phak kát",
+      "skph": "húa phak kát"
     },
     {
-      "cz": "dlouhý",
-      "sk": "dlhý",
-      "th": "ยาว",
-      "czph": "jáu",
-      "skph": "jáu"
+      "cz": "červená řepa",
+      "sk": "červená repa",
+      "th": "หัวผักกาดหวาน",
+      "czph": "húa phak kát ván",
+      "skph": "húa phak kát ván"
     },
     {
-      "cz": "krátký",
-      "sk": "krátky",
-      "th": "สั้น",
-      "czph": "san",
-      "skph": "san"
+      "cz": "tuřín",
+      "sk": "tuřín",
+      "th": "หัวผักกาดฝรั่ง",
+      "czph": "húa phak kát farang",
+      "skph": "húa phak kát farang"
     },
     {
-      "cz": "rychlý",
-      "sk": "rýchly",
-      "th": "เร็ว",
-      "czph": "reu",
-      "skph": "reu"
+      "cz": "mrkev, karotka",
+      "sk": "mrkva, karotka",
+      "th": "แครอท",
+      "czph": "khérót",
+      "skph": "khérót"
     },
     {
-      "cz": "pomalý",
-      "sk": "pomalý",
-      "th": "ช้า",
-      "czph": "čá",
-      "skph": "čá"
+      "cz": "cibule (červená)",
+      "sk": "cibule (červená)",
+      "th": "หวั หอมแดง",
+      "czph": "húa hóm déng",
+      "skph": "húa hóm déng"
     },
     {
-      "cz": "nový",
-      "sk": "nový",
-      "th": "ใหม่",
-      "czph": "maj",
-      "skph": "maj"
+      "cz": "cibule",
+      "sk": "cibuľa",
+      "th": "หัวหอมใหญ่",
+      "czph": "húa hóm jaj",
+      "skph": "húa hóm jaj"
     },
     {
-      "cz": "starý",
-      "sk": "starý",
-      "th": "เก่า",
-      "czph": "kau",
-      "skph": "kau"
+      "cz": "cibule (mladá)",
+      "sk": "cibuľa (mladá)",
+      "th": "ต้นหอม",
+      "czph": "ton hóm",
+      "skph": "ton hóm"
     },
     {
-      "cz": "snadný",
-      "sk": "ľahký",
-      "th": "ง่าย",
-      "czph": "ngáj",
-      "skph": "ngáj"
+      "cz": "chřest",
+      "sk": "špargľa",
+      "th": "หน่อไม้ฝรั่ง",
+      "czph": "nó maj farang",
+      "skph": "nó maj farang"
     },
     {
-      "cz": "těžký, obtížný",
-      "sk": "ťažký, náročný",
-      "th": "ยาก",
-      "czph": "ják",
-      "skph": "ják"
+      "cz": "okurka",
+      "sk": "uhorka",
+      "th": "แตงกวา",
+      "czph": "téngkvá",
+      "skph": "téngkvá"
     },
     {
-      "cz": "světlý",
-      "sk": "svetlý",
-      "th": "สว่าง",
-      "czph": "saváng",
-      "skph": "saváng"
+      "cz": "dýně, tykev",
+      "sk": "tekvica, tekvica",
+      "th": "ฟักทอง",
+      "czph": "fak thóng",
+      "skph": "fak thóng"
     }
   ],
   "sentences": [
     {
-      "th": "บ้านของเขาสวยมากครับ",
-      "cz": "Jeho dům je velmi krásný.",
-      "sk": "Jeho dom je veľmi krásny.",
-      "czph": "bán khóng khau suaj mák khrap"
+      "th": "ผักกาดขาวเอามาทำซุปอร่อยค่ะ",
+      "cz": "Čínské zelí je výborné do polévky.",
+      "sk": "Čínska kapusta je výborná do polievky.",
+      "czph": "phak kát kháu ao má tham sup arój kha"
     },
     {
-      "th": "อาหารร้านนี้อร่อยที่สุด",
-      "cz": "Jídlo v této restauraci je nejchutnější.",
-      "sk": "Jedlo v tejto reštaurácii je najchutnejšie.",
-      "czph": "á hán rán ný arój thí sut"
+      "th": "นี่คือ กะหลํ่าปลี",
+      "cz": "Tohle je zelí.",
+      "sk": "Toto je zelí.",
+      "czph": "nýkhü kalamplí"
     },
     {
-      "th": "วันนี้อากาศร้อนมากค่ะ",
-      "cz": "Dnes je velmi horké počasí.",
-      "sk": "Dnes je veľmi horúce počasie.",
-      "czph": "van ný ákát rón mák kha"
+      "th": "มันคือ ดอกกะหลํ่า",
+      "cz": "To je květák.",
+      "sk": "To je kveták.",
+      "czph": "mankhü dók kalam"
     },
     {
-      "th": "แมวตัวนั้นน่ารักจัง",
-      "cz": "Ta kočka je tak roztomilá.",
-      "sk": "Tá mačka je taká roztomilá.",
-      "czph": "maéu túa nan ná rak džang"
+      "th": "ผักกาดหอม ดีมาก",
+      "cz": "hlávkový salát je velmi dobrý.",
+      "sk": "hlávkový šalát je veľmi dobrý.",
+      "czph": "phak kát hóm dýmák"
     },
     {
-      "th": "กระเป๋าใบนี้ราคาแพงเกินไปครับ",
-      "cz": "Tato taška je příliš drahá.",
-      "sk": "Táto taška je príliš drahá.",
-      "czph": "kona pao baj ný rá khá phéng kön paj khrap"
+      "th": "บรอคเคอลี่ สวยมาก",
+      "cz": "brokolice je velmi krásný.",
+      "sk": "brokolica je veľmi krásny.",
+      "czph": "brók khélí suajmák"
+    },
+    {
+      "th": "นั่นคือ ผักขม",
+      "cz": "Tamto je špenát.",
+      "sk": "Tamto je špenát.",
+      "czph": "nankhü phak khom"
+    },
+    {
+      "th": "คื่นฉาย อยู่ที่ไหน",
+      "cz": "Kde je celer?",
+      "sk": "Kde je celer?",
+      "czph": "khúnčáj júthínaj"
     }
-  ]
+  ],
+  "chapter_id": 15
 }

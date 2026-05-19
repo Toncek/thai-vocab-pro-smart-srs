@@ -1,181 +1,193 @@
 {
-  "chapter_id": 43,
-  "title_cz": "Zelenina",
-  "title_sk": "Zelenina",
-  "title_th": "Zelenina",
+  "title_cz": "Město",
+  "title_sk": "Město",
+  "title_th": "Město",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "zelenina",
-      "sk": "zelenina",
-      "th": "ผัก",
-      "czph": "phak",
-      "skph": "phak"
+      "cz": "město",
+      "sk": "mesto",
+      "th": "เมือง",
+      "czph": "múang",
+      "skph": "múang"
     },
     {
-      "cz": "zelí (čínské)",
-      "sk": "kapusta (čínska)",
-      "th": "ผักกาดขาว",
-      "czph": "phak kát kháu",
-      "skph": "phak kát kháu"
+      "cz": "křižovatka (4 cest)",
+      "sk": "krížovatka (4 cesty)",
+      "th": "สี่แยก",
+      "czph": "sí jék",
+      "skph": "sí jék"
     },
     {
-      "cz": "zelí",
-      "sk": "zelí",
-      "th": "กะหลํ่าปลี",
-      "czph": "kalamplí",
-      "skph": "kalamplí"
+      "cz": "křižovatka (obecně)",
+      "sk": "křižovatka (obecně)",
+      "th": "ทางแยก",
+      "czph": "tháng jék",
+      "skph": "tháng jék"
     },
     {
-      "cz": "květák",
-      "sk": "kveták",
-      "th": "ดอกกะหลํ่า",
-      "czph": "dók kalam",
-      "skph": "dók kalam"
+      "cz": "semafor",
+      "sk": "semafor",
+      "th": "สัญญาณไฟจราจร",
+      "czph": "sanján faj džarádžon",
+      "skph": "sanján faj džarádžon"
     },
     {
-      "cz": "hlávkový salát",
-      "sk": "hlávkový šalát",
-      "th": "ผักกาดหอม",
-      "czph": "phak kát hóm",
-      "skph": "phak kát hóm"
+      "cz": "silnice, ulice",
+      "sk": "cesta, ulica",
+      "th": "ถนน",
+      "czph": "thanon",
+      "skph": "thanon"
     },
     {
-      "cz": "brokolice",
-      "sk": "brokolica",
-      "th": "บรอคเคอลี่",
-      "czph": "brók khélí",
-      "skph": "brók khélí"
+      "cz": "chodník",
+      "sk": "chodník",
+      "th": "ทางเดินเท้า",
+      "czph": "tháng dén tháu",
+      "skph": "tháng dén tháu"
     },
     {
-      "cz": "špenát",
-      "sk": "špenát",
-      "th": "ผักขม",
-      "czph": "phak khom",
-      "skph": "phak khom"
+      "cz": "přechod (zebra)",
+      "sk": "prechod (zebra)",
+      "th": "ทางข้าม",
+      "czph": "tháng khám",
+      "skph": "tháng khám"
     },
     {
-      "cz": "celer",
-      "sk": "celer",
-      "th": "คื่นฉาย",
-      "czph": "khúnčáj",
-      "skph": "khúnčáj"
+      "cz": "světlo pouliční",
+      "sk": "ulicové svetlo",
+      "th": "ไฟถนน",
+      "czph": "faj thanon",
+      "skph": "faj thanon"
     },
     {
-      "cz": "petržel",
-      "sk": "petržel",
-      "th": "พักชีฝรั่ง",
-      "czph": "phak čí farang",
-      "skph": "phak čí farang"
+      "cz": "sloup elektrický",
+      "sk": "sloup elektrický",
+      "th": "เสาไฟฟา",
+      "czph": "sau faj fá",
+      "skph": "sau faj fá"
     },
     {
-      "cz": "koriandr",
-      "sk": "koriander",
-      "th": "ผักชี",
-      "czph": "phak čí",
-      "skph": "phak čí"
+      "cz": "telefonní budka",
+      "sk": "telefonná búdka",
+      "th": "ตู้โทรศัพท์สาธารณะ",
+      "czph": "tú thórasap sáthárana",
+      "skph": "tú thórasap sáthárana"
     },
     {
-      "cz": "ředkev",
-      "sk": "reďkovka",
-      "th": "หัวผักกาด",
-      "czph": "húa phak kát",
-      "skph": "húa phak kát"
+      "cz": "nadchod",
+      "sk": "nadchod",
+      "th": "สะพานลอย (คนข้ม)",
+      "czph": "saphán lój (khon khám)",
+      "skph": "saphán lój (khon khám)"
     },
     {
-      "cz": "červená řepa",
-      "sk": "červená repa",
-      "th": "หัวผักกาดหวาน",
-      "czph": "húa phak kát ván",
-      "skph": "húa phak kát ván"
+      "cz": "pochod",
+      "sk": "pochod",
+      "th": "สะพานข้ามทางแยก",
+      "czph": "saphán khám tháng jék",
+      "skph": "saphán khám tháng jék"
     },
     {
-      "cz": "tuřín",
-      "sk": "tuřín",
-      "th": "หัวผักกาดฝรั่ง",
-      "czph": "húa phak kát farang",
-      "skph": "húa phak kát farang"
+      "cz": "obchodní dům",
+      "sk": "obchodný dom",
+      "th": "ห้างสรรพสินค้า",
+      "czph": "hángsapphasin khá",
+      "skph": "hángsapphasin khá"
     },
     {
-      "cz": "mrkev, karotka",
-      "sk": "mrkva, karotka",
-      "th": "แครอท",
-      "czph": "khérót",
-      "skph": "khérót"
+      "cz": "obchod",
+      "sk": "obchod",
+      "th": "ร้านขายของ",
+      "czph": "rán kháj khóng",
+      "skph": "rán kháj khóng"
     },
     {
-      "cz": "cibule (červená)",
-      "sk": "cibule (červená)",
-      "th": "หวั หอมแดง",
-      "czph": "húa hóm déng",
-      "skph": "húa hóm déng"
+      "cz": "výkladní skříň",
+      "sk": "výkladní skříň",
+      "th": "ตู้โชว์",
+      "czph": "tú čó",
+      "skph": "tú čó"
     },
     {
-      "cz": "cibule",
-      "sk": "cibuľa",
-      "th": "หัวหอมใหญ่",
-      "czph": "húa hóm jaj",
-      "skph": "húa hóm jaj"
+      "cz": "hotel",
+      "sk": "hotel",
+      "th": "โรงแรม",
+      "czph": "róng rém",
+      "skph": "róng rém"
     },
     {
-      "cz": "cibule (mladá)",
-      "sk": "cibuľa (mladá)",
-      "th": "ต้นหอม",
-      "czph": "ton hóm",
-      "skph": "ton hóm"
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "th": "โรงพยาบาล",
+      "czph": "róng pha já bán",
+      "skph": "róng phajábán"
     },
     {
-      "cz": "chřest",
-      "sk": "špargľa",
-      "th": "หน่อไม้ฝรั่ง",
-      "czph": "nó maj farang",
-      "skph": "nó maj farang"
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "th": "ตู้จดหมาย",
+      "czph": "tú džotmáj",
+      "skph": "tú džotmáj"
     },
     {
-      "cz": "okurka",
-      "sk": "uhorka",
-      "th": "แตงกวา",
-      "czph": "téngkvá",
-      "skph": "téngkvá"
+      "cz": "úřad (budova)",
+      "sk": "úrad (budova)",
+      "th": "อาคารสํานักงาน",
+      "czph": "ákhán samnak ngán",
+      "skph": "ákhán samnak ngán"
     },
     {
-      "cz": "dýně, tykev",
-      "sk": "tekvica, tekvica",
-      "th": "ฟักทอง",
-      "czph": "fak thóng",
-      "skph": "fak thóng"
+      "cz": "parkoviště",
+      "sk": "parkovisko",
+      "th": "ที่จอดรถ",
+      "czph": "thý džót rot",
+      "skph": "thý džót rot"
     }
   ],
   "sentences": [
     {
-      "th": "ผักกาดขาวเอามาทำซุปอร่อยค่ะ",
-      "cz": "Čínské zelí je výborné do polévky.",
-      "sk": "Čínska kapusta je výborná do polievky.",
-      "czph": "phak kát kháu ao má tham sup arój kha"
+      "th": "กรุงเทพฯ เป็นเมืองที่ใหญ่มากครับ",
+      "cz": "Bangkok je velmi velké město.",
+      "sk": "Bangkok je veľmi veľké mesto.",
+      "czph": "krung thép phaján nój pen múang thí jaj mák khrap"
     },
     {
-      "th": "ฉันชอบกินมะเขือเทศสด",
-      "cz": "Rád jím čerstvá rajčata.",
-      "sk": "Rád jem čerstvé paradajky.",
-      "czph": "čan čóp kin makhúa thét sot"
+      "th": "รถติดมากบนถนนเส้นนี้ค่ะ",
+      "cz": "Na této ulici je velká dopravní zácpa.",
+      "sk": "Na tejto ulici je veľká dopravná zápcha.",
+      "czph": "rot tyt mák bon thanon sén ný kha"
     },
     {
-      "th": "ใส่กระเทียมลงไปผัดให้หอมครับ",
-      "cz": "Přidejte česnek a osmahněte, aby voněl.",
-      "sk": "Pridajte cesnak a osmažte, aby voňal.",
-      "czph": "saj krathyjam long paj phat haj hóm khrap"
+      "th": "นี่คือ สี่แยก",
+      "cz": "Tohle je křižovatka (4 cest).",
+      "sk": "Toto je krížovatka (4 cesty).",
+      "czph": "nýkhü sí jék"
     },
     {
-      "th": "หอมใหญ่ใช้ทำอาหารได้หลายอย่างค่ะ",
-      "cz": "Cibuli lze použít v mnoha pokrmech.",
-      "sk": "Cibuľu možno použiť v mnohých pokrmoch.",
-      "czph": "hóm jaj čaj tham á hán daj láj jáng kha"
+      "th": "มันคือ ทางแยก",
+      "cz": "To je křižovatka (obecně).",
+      "sk": "To je křižovatka (obecně).",
+      "czph": "mankhü tháng jék"
     },
     {
-      "th": "พริกขี้หนูเผ็ดมากระวังนะครับ",
-      "cz": "Malé chilli papričky jsou velmi pálivé, buďte opatrní.",
-      "sk": "Malé čili papričky sú veľmi pikantné, buďte opatrní.",
-      "czph": "phrik khí nú phet mák ra vang na khrap"
+      "th": "สัญญาณไฟจราจร ดีมาก",
+      "cz": "semafor je velmi dobrý.",
+      "sk": "semafor je veľmi dobrý.",
+      "czph": "sanján faj džarádžon dýmák"
+    },
+    {
+      "th": "ทางเดินเท้า สวยมาก",
+      "cz": "chodník je velmi krásný.",
+      "sk": "chodník je veľmi krásny.",
+      "czph": "tháng dén tháu suajmák"
+    },
+    {
+      "th": "นั่นคือ ทางข้าม",
+      "cz": "Tamto je přechod (zebra).",
+      "sk": "Tamto je prechod (zebra).",
+      "czph": "nankhü tháng khám"
     }
-  ]
+  ],
+  "chapter_id": 43
 }

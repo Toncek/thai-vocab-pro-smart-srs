@@ -1,139 +1,158 @@
 {
-  "chapter_id": 52,
-  "title_cz": "Přístav",
-  "title_sk": "Přístav",
-  "title_th": "Přístav",
+  "title_cz": "Thajské národní svátky",
+  "title_sk": "Thajské národní svátky",
+  "title_th": "Thajské národní svátky",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "v přístavu",
-      "sk": "v prístave",
-      "th": "ที่ท่าเรือ",
-      "czph": "thý thá rúa",
-      "skph": "thý thá rúa"
+      "cz": "svátek, pracovní volno",
+      "sk": "sviatok, voľno",
+      "th": "วันหยุด",
+      "czph": "van jut",
+      "skph": "van jut"
     },
     {
-      "cz": "loď osobní",
-      "sk": "osobná loď",
-      "th": "เรือโดยสาร",
-      "czph": "rúa dój sán",
-      "skph": "rúa dój sán"
+      "cz": "Nový rok",
+      "sk": "Nový rok",
+      "th": "วันขึ้นปฺใหม่",
+      "czph": "van khun pí máj",
+      "skph": "van khun pí máj"
     },
     {
-      "cz": "rychlý člun (ferry)",
-      "sk": "rychlý člun (ferry)",
-      "th": "เรือข้ามฟาก",
-      "czph": "rúa khám fák",
-      "skph": "rúa khám fák"
+      "cz": "všichni svatí",
+      "sk": "všichni svatí",
+      "th": "วันมาฆบูชา",
+      "czph": "van má khabúčá",
+      "skph": "van má khabúčá"
     },
     {
-      "cz": "loď nákladní",
-      "sk": "nákladná loď",
-      "th": "เรือสินค้า",
-      "czph": "rúa sinkhá",
-      "skph": "rúa sinkhá"
+      "cz": "den dynastie Džakrý",
+      "sk": "deň dynastie Džakrý",
+      "th": "วันจักรี",
+      "czph": "van džakrí",
+      "skph": "van džakrí"
     },
     {
-      "cz": "lodní taxi",
-      "sk": "lodné taxi",
-      "th": "เรือจ้าง",
-      "czph": "rúa džáng",
-      "skph": "rúa džáng"
+      "cz": "den rodiny",
+      "sk": "deň rodiny",
+      "th": "วันครอบครัว",
+      "czph": "van khróp khrúa",
+      "skph": "van khróp khrúa"
     },
     {
-      "cz": "přístav",
-      "sk": "prístav",
-      "th": "ท่าเรือ",
-      "czph": "thá rúa",
-      "skph": "thá rúa"
+      "cz": "svátek práce",
+      "sk": "sviatok práce",
+      "th": "วันแรงงาน",
+      "czph": "van réng ngán",
+      "skph": "van réng ngán"
     },
     {
-      "cz": "molo",
-      "sk": "molo",
-      "th": "ท่าเทียบเรือ",
-      "czph": "thá thyjap rúa",
-      "skph": "thá thyjap rúa"
+      "cz": "den korunovace",
+      "sk": "deň korunovácie",
+      "th": "วันฉัตรมงคล",
+      "czph": "van čat mong khon",
+      "skph": "van čat mong khon"
     },
     {
-      "cz": "kotva",
-      "sk": "kotva",
-      "th": "สมอเรือ",
-      "czph": "samó rúa",
-      "skph": "samó rúa"
+      "cz": "narození, osvícení a",
+      "sk": "narození, osvícení a",
+      "th": "วันวิสาขบูชา",
+      "czph": "van visák kha búčá",
+      "skph": "van visák kha búčá"
     },
     {
-      "cz": "nástupiště, můstek",
-      "sk": "nástupiště, můstek",
-      "th": "เทียบท่า",
-      "czph": "thyjap thá",
-      "skph": "thyjap thá"
+      "cz": "narozeniny královny",
+      "sk": "narozeniny královny",
+      "th": "วนั เฉลิมพระราชินิ",
+      "czph": "van čaloém phra rá činý",
+      "skph": "van čaloém phra rá činý"
     },
     {
-      "cz": "výstup z lodi",
-      "sk": "výstup z lode",
-      "th": "ออกเรือ",
-      "czph": "ók rúa",
-      "skph": "ók rúa"
+      "cz": "den matky (královna)",
+      "sk": "deň matky (kráľovná)",
+      "th": "วันแม่",
+      "czph": "van maé",
+      "skph": "van maé"
     },
     {
-      "cz": "plovací vesta",
-      "sk": "plávacia vesta",
-      "th": "แพชูชีพ",
-      "czph": "phé čúčíp",
-      "skph": "phé čúčíp"
+      "cz": "(výročí úmrtí krále",
+      "sk": "(výročí úmrtí krále",
+      "th": "วันปูยะมหาราช",
+      "czph": "van pijamahárát",
+      "skph": "van pijamahárát"
     },
     {
-      "cz": "potápějící se loď",
-      "sk": "potápačská loď",
-      "th": "เรือล่ม",
-      "czph": "rúa lom",
-      "skph": "rúa lom"
+      "cz": "narozeniny krále",
+      "sk": "narodeniny kráľa",
+      "th": "วันเฉลิมพระเจ้าอยู่ทัว",
+      "czph": "van čaloém phradžau jú húa",
+      "skph": "van čaloém phradžau jú húa"
     },
     {
-      "cz": "kapitán lodi",
-      "sk": "kapitán lode",
-      "th": "กัปตันเรือ",
-      "czph": "kaptan rúa",
-      "skph": "kaptan rúa"
+      "cz": "den otce (krále)",
+      "sk": "deň otca (kráľa)",
+      "th": "วันพ่อ",
+      "czph": "van phó",
+      "skph": "van phó"
     },
     {
-      "cz": "námořník",
-      "sk": "námořník",
-      "th": "ลูกเรือ",
-      "czph": "lúk krúa",
-      "skph": "lúk krúa"
+      "cz": "den ústavy",
+      "sk": "deň ústavy",
+      "th": "วันรัฐธรรมนูญ",
+      "czph": "van rat thatham manún",
+      "skph": "van rat thatham manún"
+    },
+    {
+      "cz": "konec roku (silvestr)",
+      "sk": "konec roku (silvestr)",
+      "th": "วันสิ้นปฺ",
+      "czph": "van sin pí",
+      "skph": "van sin pí"
     }
   ],
   "sentences": [
     {
-      "th": "เรือข้ามฟากมาถึงแล้วครับ",
-      "cz": "Trajekt dorazil.",
-      "sk": "Trajekt dorazil.",
-      "czph": "rúa khám fák má thúng léu khrap"
+      "th": "วันพ่อแห่งชาติคือวันที่ห้าธันวาคม",
+      "cz": "Národní den otců je 5. prosince.",
+      "sk": "Národný deň otcov je 5. decembra.",
+      "czph": "van phó héng čáty khü van thí há than vá khom"
     },
     {
-      "th": "ท่าเรืออยู่ที่ไหนคะ",
-      "cz": "Kde se nachází přístav?",
-      "sk": "Kde sa nachádza prístav?",
-      "czph": "thá rúa jú thí naj kha"
+      "th": "วันหยุดนี้คุณจะไปไหนครับ",
+      "cz": "Kam pojedete během tohoto svátku?",
+      "sk": "Kam pôjdete počas tohto sviatku?",
+      "czph": "van jut ný khun dža paj naj khrap"
     },
     {
-      "th": "ตั๋วเรือราคาเท่าไหร่ครับ",
-      "cz": "Kolik stojí lodní lístek?",
-      "sk": "Koľko stojí lodný lístok?",
-      "czph": "tua rúa rá khá thao raj khrap"
+      "th": "นี่คือ วันขึ้นปฺใหม่",
+      "cz": "Tohle je Nový rok.",
+      "sk": "Toto je Nový rok.",
+      "czph": "nýkhü van khun pí máj"
     },
     {
-      "th": "ลมพัดแรงมากที่ท่าเรือ",
-      "cz": "V přístavu fouká velmi silný vítr.",
-      "sk": "V prístave fúka veľmi silný vietor.",
-      "czph": "lom phat réng mák thý thá rúa"
+      "th": "มันคือ วันมาฆบูชา",
+      "cz": "To je všichni svatí.",
+      "sk": "To je všichni svatí.",
+      "czph": "mankhü van má khabúčá"
     },
     {
-      "th": "ฉันกลัวเมาเรือค่ะ",
-      "cz": "Bojím se, že budu mít mořskou nemoc.",
-      "sk": "Bojím sa, že budem mať morskú chorobu.",
-      "czph": "čan klúa mao rúa kha"
+      "th": "วันจักรี ดีมาก",
+      "cz": "den dynastie Džakrý je velmi dobrý.",
+      "sk": "deň dynastie Džakrý je veľmi dobrý.",
+      "czph": "van džakrí dýmák"
+    },
+    {
+      "th": "วันครอบครัว สวยมาก",
+      "cz": "den rodiny je velmi krásný.",
+      "sk": "deň rodiny je veľmi krásny.",
+      "czph": "van khróp khrúa suajmák"
+    },
+    {
+      "th": "นั่นคือ วันแรงงาน",
+      "cz": "Tamto je svátek práce.",
+      "sk": "Tamto je sviatok práce.",
+      "czph": "nankhü van réng ngán"
     }
-  ]
+  ],
+  "chapter_id": 52
 }

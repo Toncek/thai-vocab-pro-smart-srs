@@ -1,181 +1,193 @@
 {
-  "chapter_id": 24,
-  "title_cz": "Kalendář",
-  "title_sk": "Kalendář",
-  "title_th": "Kalendář",
-  "level": "mírně pokročilý",
+  "title_cz": "Automobil - vně",
+  "title_sk": "Automobil - vně",
+  "title_th": "Automobil - vně",
+  "level": "pokročilý",
   "words": [
     {
-      "cz": "kalendář",
-      "sk": "kalendár",
-      "th": "ปฏิทิน",
-      "czph": "patythyn",
-      "skph": "patythyn"
+      "cz": "auto",
+      "sk": "auto",
+      "th": "รถยนต์",
+      "czph": "rot jon",
+      "skph": "rot jon"
     },
     {
-      "cz": "měsíc",
-      "sk": "mesiac",
-      "th": "เดือน",
-      "czph": "dúan",
-      "skph": "dúan"
+      "cz": "poznávací značka",
+      "sk": "poznávacia značka",
+      "th": "ปายทะเบียนรถ",
+      "czph": "páj thabijan rot",
+      "skph": "páj thabijan rot"
     },
     {
-      "cz": "leden",
-      "sk": "leden",
-      "th": "เดือนมกราคม",
-      "czph": "dúan makarákhom",
-      "skph": "dúan makarákhom"
+      "cz": "světla přední",
+      "sk": "světla přední",
+      "th": "ไฟหน้า",
+      "czph": "faj ná",
+      "skph": "faj ná"
     },
     {
-      "cz": "únor",
-      "sk": "február",
-      "th": "เดือนกุมภาพันธ์",
-      "czph": "dúan kumpcháphan",
-      "skph": "dúan kumpcháphan"
+      "cz": "světla směrová",
+      "sk": "smerové svetlá",
+      "th": "ไฟเลี้ยว",
+      "czph": "faj líjao",
+      "skph": "faj líjao"
     },
     {
-      "cz": "březen",
-      "sk": "marec",
-      "th": "เดือนมีนาคม",
-      "czph": "dúan mínákhom",
-      "skph": "dúan mínákhom"
+      "cz": "světla parkovací",
+      "sk": "parkovacie svetlá",
+      "th": "ไฟจอดรถ",
+      "czph": "faj džót rot",
+      "skph": "faj džót rot"
     },
     {
-      "cz": "duben",
-      "sk": "apríl",
-      "th": "เดือนเมษายน",
-      "czph": "dúan mésájon",
-      "skph": "dúan mésájon"
+      "cz": "nárazník přední",
+      "sk": "predný nárazník",
+      "th": "กันชนหน้า",
+      "czph": "kančon ná",
+      "skph": "kančon ná"
     },
     {
-      "cz": "květen",
-      "sk": "máj",
-      "th": "เดือนพฦษภาคม",
-      "czph": "dúan pht phá khom",
-      "skph": "dúan prútsaphákhom"
+      "cz": "kapota přední",
+      "sk": "predná kapota",
+      "th": "ฝากระโปรงหน้า",
+      "czph": "fá krapróng ná",
+      "skph": "fá krapróng ná"
     },
     {
-      "cz": "červen",
-      "sk": "jún",
-      "th": "เดือนมิถุนายน",
-      "czph": "dúan mithunájon",
-      "skph": "dúan mithunájon"
+      "cz": "anténa",
+      "sk": "anténa",
+      "th": "เสาอากาศ",
+      "czph": "sau ákát",
+      "skph": "sau ákát"
     },
     {
-      "cz": "červenec",
-      "sk": "červenec",
-      "th": "เดือนกรกฎาคม",
-      "czph": "dúan karakadákhom",
-      "skph": "dúan karakadákhom"
+      "cz": "pneumatika / kolo",
+      "sk": "pneumatika / kolo",
+      "th": "ยางรถยนต์ / ล้อรถ",
+      "czph": "jáng rot jon / ló rot",
+      "skph": "jáng rot jon / ló rot"
     },
     {
-      "cz": "srpen",
-      "sk": "august",
-      "th": "เดือนสิงหาคม",
-      "czph": "dúan singhákhom",
-      "skph": "dúan singhákhom"
+      "cz": "disk kola",
+      "sk": "disk kolesa",
+      "th": "ล้อแม็ก",
+      "czph": "ló mék",
+      "skph": "ló mék"
     },
     {
-      "cz": "září",
-      "sk": "september",
-      "th": "เดือนกันยายน",
-      "czph": "dúan kanjájon",
-      "skph": "dúan kanjájon"
+      "cz": "světla brzdová",
+      "sk": "brzdové svetlá",
+      "th": "ไฟเบรค",
+      "czph": "faj brék",
+      "skph": "faj brék"
     },
     {
-      "cz": "říjen",
-      "sk": "október",
-      "th": "เดือนตุลาคม",
-      "czph": "dúan tulákhom",
-      "skph": "dúan tulákhom"
+      "cz": "světla koncová",
+      "sk": "koncové svetlá",
+      "th": "ไฟท้าย",
+      "czph": "faj tháj",
+      "skph": "faj tháj"
     },
     {
-      "cz": "listopad",
-      "sk": "november",
-      "th": "เดือนพฦศจิกายน",
-      "czph": "dúan phrutsadžikájon",
-      "skph": "dúan phrutsadžikájon"
+      "cz": "světla couvací",
+      "sk": "cúvacie svetlá",
+      "th": "ไฟถอยหลัง",
+      "czph": "fai thój lang",
+      "skph": "fai thój lang"
     },
     {
-      "cz": "prosinec",
-      "sk": "december",
-      "th": "เดือนธันวาคม",
-      "czph": "dúan thanvákhom",
-      "skph": "dúan thanvákhom"
+      "cz": "nádrž palivová",
+      "sk": "palivová nádrž",
+      "th": "ถงั นํ้ามัน",
+      "czph": "thang nam man",
+      "skph": "thang nam man"
     },
     {
-      "cz": "den",
-      "sk": "deň",
-      "th": "วัน",
-      "czph": "van",
-      "skph": "van"
+      "cz": "zavazadlový prostor",
+      "sk": "zavazadlový prostor",
+      "th": "ที่เก็บของท้ายรถ",
+      "czph": "thý kep khóng tháj rot",
+      "skph": "thý kep khóng tháj rot"
     },
     {
-      "cz": "neděle",
-      "sk": "nedeľa",
-      "th": "วันอาทิตย์",
-      "czph": "van áthyt",
-      "skph": "van áthyt"
+      "cz": "spoiler zadní",
+      "sk": "zadný spoiler",
+      "th": "สปอยเลอร์ท้าย",
+      "czph": "sapójlé tháj",
+      "skph": "sapójlé tháj"
     },
     {
-      "cz": "pondělí",
-      "sk": "pondelok",
-      "th": "วันจันทร์",
-      "czph": "van džan",
-      "skph": "van džan"
+      "cz": "výfuk",
+      "sk": "výfuk",
+      "th": "ท่อไอเสีย",
+      "czph": "thó aj sija",
+      "skph": "thó aj sija"
     },
     {
-      "cz": "úterý",
-      "sk": "utorok",
-      "th": "วันอังคาร",
-      "czph": "van anghán",
-      "skph": "van anghán"
+      "cz": "auto sportovní",
+      "sk": "sportové auto",
+      "th": "รถสปอร์ต",
+      "czph": "rot sapót",
+      "skph": "rot sapót"
     },
     {
-      "cz": "středa",
-      "sk": "streda",
-      "th": "วันพุธ",
-      "czph": "van phut",
-      "skph": "van phut"
+      "cz": "auto kupé",
+      "sk": "kupé auto",
+      "th": "รถคูเป",
+      "czph": "rot khúpé",
+      "skph": "rot khúpé"
     },
     {
-      "cz": "čtvrtek",
-      "sk": "čtvrtek",
-      "th": "วันพฦหัสบดี",
-      "czph": "van pharuhat sabodý",
-      "skph": "van pharuhat sabodý"
+      "cz": "auto dodávkové, van",
+      "sk": "dodávkové auto, van",
+      "th": "รถแวน",
+      "czph": "rot vén",
+      "skph": "rot vén"
     }
   ],
   "sentences": [
     {
-      "th": "วันนี้เป็นวันจันทร์ครับ",
-      "cz": "Dnes je pondělí.",
-      "sk": "Dnes je pondelok.",
-      "czph": "van ný pen van džan khrap"
+      "th": "ยางรถยนต์แบนครับ",
+      "cz": "Pneumatika je prázdná.",
+      "sk": "Pneumatika je prázdna.",
+      "czph": "jáng rot jon bén khrap"
     },
     {
-      "th": "ฉันเกิดเดือนมกราคมค่ะ",
-      "cz": "Narodila jsem se v lednu.",
-      "sk": "Narodila som sa v januári.",
-      "czph": "čan köt dúan makarákhom kha"
+      "th": "ไฟหน้ารถเสียหนึ่งข้าง",
+      "cz": "Jedno přední světlo je rozbité.",
+      "sk": "Jedno predné svetlo je pokazené.",
+      "czph": "faj ná rot sia nung kháng"
     },
     {
-      "th": "พรุ่งนี้เป็นวันหยุดครับ",
-      "cz": "Zítra je svátek.",
-      "sk": "Zajtra je sviatok.",
-      "czph": "phrung ný pen van jut khrap"
+      "th": "นี่คือ ปายทะเบียนรถ",
+      "cz": "Tohle je poznávací značka.",
+      "sk": "Toto je poznávacia značka.",
+      "czph": "nýkhü páj thabijan rot"
     },
     {
-      "th": "ปีหน้าเราจะไปเที่ยว",
-      "cz": "Příští rok pojedeme na výlet.",
-      "sk": "Budúci rok pôjdeme na výlet.",
-      "czph": "pí ná rao dža paj thiau"
+      "th": "มันคือ ไฟเลี้ยว",
+      "cz": "To je světla směrová.",
+      "sk": "To je smerové svetlá.",
+      "czph": "mankhü faj líjao"
     },
     {
-      "th": "สัปดาห์นี้ฉันยุ่งมากค่ะ",
-      "cz": "Tento týden jsem velmi zaneprázdněná.",
-      "sk": "Tento týždeň som veľmi zaneprázdnená.",
-      "czph": "sapadá ný čan jung mák kha"
+      "th": "ไฟจอดรถ ดีมาก",
+      "cz": "světla parkovací je velmi dobrý.",
+      "sk": "parkovacie svetlá je veľmi dobrý.",
+      "czph": "faj džót rot dýmák"
+    },
+    {
+      "th": "กันชนหน้า สวยมาก",
+      "cz": "nárazník přední je velmi krásný.",
+      "sk": "predný nárazník je veľmi krásny.",
+      "czph": "kančon ná suajmák"
+    },
+    {
+      "th": "นั่นคือ ฝากระโปรงหน้า",
+      "cz": "Tamto je kapota přední.",
+      "sk": "Tamto je predná kapota.",
+      "czph": "nankhü fá krapróng ná"
     }
-  ]
+  ],
+  "chapter_id": 24
 }

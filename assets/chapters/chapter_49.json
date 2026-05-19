@@ -1,181 +1,193 @@
 {
-  "chapter_id": 49,
-  "title_cz": "Cestování",
-  "title_sk": "Cestování",
-  "title_th": "Cestování",
+  "title_cz": "Tradiční thajský kostým",
+  "title_sk": "Tradiční thajský kostým",
+  "title_th": "Tradiční thajský kostým",
   "level": "pokročilý",
   "words": [
     {
-      "cz": "cestování",
-      "sk": "cestovanie",
-      "th": "การท่องเที่ยว",
-      "czph": "kán thóng thýjau",
-      "skph": "kán thóng thýjau"
+      "cz": "kostým (tradiční)",
+      "sk": "kostým (tradičný)",
+      "th": "เครื่องแต่งกาย",
+      "czph": "khrúang téng káj",
+      "skph": "khrúang téng káj"
     },
     {
-      "cz": "hora",
-      "sk": "hora",
-      "th": "ภูเขา",
-      "czph": "phúkhao",
-      "skph": "phúkhao"
+      "cz": "kostým (japonský trad.)",
+      "sk": "kostým (japonský trad.)",
+      "th": "เครื่องแต่งญี่ปุ็น",
+      "czph": "khrúang téng káj jípun",
+      "skph": "khrúang téng káj jípun"
     },
     {
-      "cz": "vodopád",
-      "sk": "vodopád",
-      "th": "นํ้าตก",
-      "czph": "nám tok",
-      "skph": "nám tok"
+      "cz": "plášť pánský, kimono",
+      "sk": "plášť pánský, kimono",
+      "th": "เสื้อคลุมกิโมโน",
+      "czph": "súa khlum kymónó",
+      "skph": "súa khlum kymónó"
     },
     {
-      "cz": "les",
-      "sk": "les",
-      "th": "ป็า",
-      "czph": "pá",
-      "skph": "pá"
+      "cz": "kalhoty pánské (Jap.)",
+      "sk": "pánske nohavice (jap.)",
+      "th": "กางเกงฮากามะ",
+      "czph": "káng kéng hakama",
+      "skph": "káng kéng hakama"
     },
     {
-      "cz": "plošina (náhorní)",
-      "sk": "platnica (horská)",
-      "th": "ที่ราบสูง",
-      "czph": "thý ráp súng",
-      "skph": "thý ráp súng"
+      "cz": "kimono (ženské, Jap.)",
+      "sk": "kimono (ženské, jap.)",
+      "th": "กิโมโน",
+      "czph": "kymónó",
+      "skph": "kymónó"
     },
     {
-      "cz": "řeka",
-      "sk": "rieka",
-      "th": "แม่นํ้า",
-      "czph": "mé nám",
-      "skph": "mé nám"
+      "cz": "šerpa ke kimonu",
+      "sk": "šerpa ku kimonu",
+      "th": "ผ้าโอบิ",
+      "czph": "phá óbi",
+      "skph": "phá óbi"
     },
     {
-      "cz": "pole",
-      "sk": "pole",
-      "th": "ไร่",
-      "czph": "raj",
-      "skph": "raj"
+      "cz": "stuha na šerpě kimona",
+      "sk": "stuha na šerpe kimona",
+      "th": "สายรัดโอบิ",
+      "czph": "sájrat óbi",
+      "skph": "sájrat óbi"
     },
     {
-      "cz": "pole rýžové",
-      "sk": "ryžové pole",
-      "th": "ทุงนา",
-      "czph": "thung ná",
-      "skph": "thung ná"
+      "cz": "dřeváky",
+      "sk": "drevené topánky",
+      "th": "เกี๊ยะ",
+      "czph": "kýja",
+      "skph": "kýja"
     },
     {
-      "cz": "strom",
-      "sk": "strom",
-      "th": "ต้นไม้",
-      "czph": "ton máj",
-      "skph": "ton máj"
+      "cz": "ponožky (Jap.)",
+      "sk": "ponožky (Jap.)",
+      "th": "ถุงเท้าทะบิ",
+      "czph": "thung tháu thabi",
+      "skph": "thung tháu thabi"
     },
     {
-      "cz": "jezero",
-      "sk": "jazero",
-      "th": "ทะเลสาบ",
-      "czph": "thalé sáp",
-      "skph": "thalé sáp"
+      "cz": "sandály (Jap.)",
+      "sk": "sandále (jap.)",
+      "th": "รองเท้าแตะโซริ",
+      "czph": "róng tháu tae sóry",
+      "skph": "róng tháu tae sóry"
     },
     {
-      "cz": "hráz",
-      "sk": "hráz",
-      "th": "เขื่อน",
-      "czph": "khúan",
-      "skph": "khúan"
+      "cz": "kimono (ženské, letní)",
+      "sk": "kimono (ženské, letné)",
+      "th": "กิโมโนหน้าร้อน",
+      "czph": "kymónó ná rón",
+      "skph": "kymónó ná rón"
     },
     {
-      "cz": "elektrárna",
-      "sk": "elektráreň",
-      "th": "โรงไฟฟา",
-      "czph": "róng faj fá",
-      "skph": "róng faj fá"
+      "cz": "šaty taneční (Jap.)",
+      "sk": "tanečné šaty (jap.)",
+      "th": "เสื้อคลุมทันเซ็น",
+      "czph": "súa khlum thansen",
+      "skph": "súa khlum thansen"
     },
     {
-      "cz": "moře",
-      "sk": "more",
-      "th": "ทะเล",
-      "czph": "thalé",
-      "skph": "thalé"
+      "cz": "kostým (thajský trad.)",
+      "sk": "kostým (thajský trad.)",
+      "th": "ชุดไทย",
+      "czph": "čut thaj",
+      "skph": "čut thaj"
     },
     {
-      "cz": "pláž",
-      "sk": "pláž",
-      "th": "หาดทราย",
-      "czph": "hát sáj",
-      "skph": "hát sáj"
+      "cz": "blůza mužská trad. thaj.",
+      "sk": "blůza mužská trad. thaj.",
+      "th": "เสื้อราชปะแตน",
+      "czph": "súa rátčapaten",
+      "skph": "súa rátčapaten"
     },
     {
-      "cz": "písek",
-      "sk": "písek",
-      "th": "ทราย",
-      "czph": "sáj",
-      "skph": "sáj"
+      "cz": "kalhoty (k trad.th.oděvu)",
+      "sk": "nohavice (k trad.th.oděvu)",
+      "th": "ผ้าม่วง",
+      "czph": "phá múang",
+      "skph": "phá múang"
     },
     {
-      "cz": "kámen, balvan",
-      "sk": "kameň, balvan",
-      "th": "โขดหิน",
-      "czph": "khót hyn",
-      "skph": "khót hyn"
+      "cz": "ponožky",
+      "sk": "ponožky",
+      "th": "ถุงท้า",
+      "czph": "thung tháu",
+      "skph": "thung tháu"
     },
     {
-      "cz": "ulita ústřice",
-      "sk": "ulita ústrice",
-      "th": "เปลือกหอย",
-      "czph": "plúak hój",
-      "skph": "plúak hój"
+      "cz": "boty",
+      "sk": "topánky",
+      "th": "รองเท้า",
+      "czph": "róng thau",
+      "skph": "róng thau"
     },
     {
-      "cz": "vlna",
-      "sk": "vlna",
-      "th": "คลื่น",
-      "czph": "khlún",
-      "skph": "khlún"
+      "cz": "šaty (ženské, trad. th.)",
+      "sk": "šaty (ženské, trad. th.)",
+      "th": "ผ้าถุง",
+      "czph": "pháthung",
+      "skph": "pháthung"
     },
     {
-      "cz": "mořská voda",
-      "sk": "morská voda",
-      "th": "นํ้าทะเล",
-      "czph": "nám thalé",
-      "skph": "nám thalé"
+      "cz": "blůza",
+      "sk": "blúzka",
+      "th": "เสื้อ",
+      "czph": "súa",
+      "skph": "súa"
     },
     {
-      "cz": "útes, skalní stěna",
-      "sk": "útes, skalná stena",
-      "th": "หน้ผา",
-      "czph": "ná phá",
-      "skph": "ná phá"
+      "cz": "sabaj (šerpa k trad.th.oděvu)",
+      "sk": "sabaj (šerpa k trad.th.oděvu)",
+      "th": "สไบ",
+      "czph": "sabaj",
+      "skph": "sabaj"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันอยากไปเที่ยวทะเลที่ภูเก็ตค่ะ",
-      "cz": "Chci jet na dovolenou k moři na Phuket.",
-      "sk": "Chcem ísť na dovolenku k moru na Phuket.",
-      "czph": "čan ják paj thiau thalé thí phúket kha"
+      "th": "ชุดไทยสวยงามมากค่ะ",
+      "cz": "Thajský tradiční oděv je velmi krásný.",
+      "sk": "Thajský tradičný odev je veľmi krásny.",
+      "czph": "čut thaj suaj gám mák kha"
     },
     {
-      "th": "เราจะเดินทางโดยเครื่องบินครับ",
-      "cz": "Budeme cestovat letadlem.",
-      "sk": "Budeme cestovať lietadlom.",
-      "czph": "rao dža dön tháng dój khrúang bin khrap"
+      "th": "เขาใส่เสื้อราชปะแตนไปงานแต่งงาน",
+      "cz": "Na svatbu si vzal košili Raj Pattern.",
+      "sk": "Na svadbu si obliekol košeľu Raj Pattern.",
+      "czph": "khau saj súa rátčapaten paj gán téng gán"
     },
     {
-      "th": "คุณมีพาสปอร์ตไหมคะ",
-      "cz": "Máte cestovní pas?",
-      "sk": "Máte cestovný pas?",
-      "czph": "khun mí páspórt maj kha"
+      "th": "นี่คือ เครื่องแต่งกาย",
+      "cz": "Tohle je kostým (tradiční).",
+      "sk": "Toto je kostým (tradičný).",
+      "czph": "nýkhü khrúang téng káj"
     },
     {
-      "th": "การเดินทางสนุกมากครับ",
-      "cz": "Cesta byla velmi zábavná.",
-      "sk": "Cesta bola veľmi zábavná.",
-      "czph": "kán dön tháng sanuk mák khrap"
+      "th": "มันคือ เครื่องแต่งญี่ปุ็น",
+      "cz": "To je kostým (japonský trad.).",
+      "sk": "To je kostým (japonský trad.).",
+      "czph": "mankhü khrúang téng káj jípun"
     },
     {
-      "th": "ฉันทำกระเป๋าเดินทางหายค่ะ",
-      "cz": "Ztratila jsem zavazadlo.",
-      "sk": "Stratila som batožinu.",
-      "czph": "čan tham kona pao dön tháng háj kha"
+      "th": "เสื้อคลุมกิโมโน ดีมาก",
+      "cz": "plášť pánský, kimono je velmi dobrý.",
+      "sk": "plášť pánský, kimono je veľmi dobrý.",
+      "czph": "súa khlum kymónó dýmák"
+    },
+    {
+      "th": "กางเกงฮากามะ สวยมาก",
+      "cz": "kalhoty pánské (Jap.) je velmi krásný.",
+      "sk": "pánske nohavice (jap.) je veľmi krásny.",
+      "czph": "káng kéng hakama suajmák"
+    },
+    {
+      "th": "นั่นคือ กิโมโน",
+      "cz": "Tamto je kimono (ženské, Jap.).",
+      "sk": "Tamto je kimono (ženské, jap.).",
+      "czph": "nankhü kymónó"
     }
-  ]
+  ],
+  "chapter_id": 49
 }
