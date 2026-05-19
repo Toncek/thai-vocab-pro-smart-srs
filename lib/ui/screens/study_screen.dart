@@ -333,19 +333,6 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final updatedProgress = srsService.review(currentProgress, rating);
     _pendingProgress[word.id] = updatedProgress;
 
-    final toastService = ref.read(toastServiceProvider.notifier);
-    if (rating >= 3) {
-      toastService.showToast(ToastMessage(
-          title: 'Správne! +10 XP',
-          type: ToastType.success,
-      ));
-    } else {
-      toastService.showToast(ToastMessage(
-          title: 'Nevadí',
-          body: 'Skúste to znova nabudúce!',
-          type: ToastType.error,
-      ));
-    }
     _pendingDeleted.remove(word.id);
 
     if (rating == 4) {
