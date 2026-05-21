@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/billing_service.dart';
+import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/screens/home_screen.dart';
+import 'package:thajcina/ui/screens/onboarding_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';
@@ -119,6 +121,14 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
       );
     }
 
-    return const HomeScreen();
+    final onboardingState = ref.watch(onboardingProvider);
+
+    return onboardingState.when(
+      data: (hasSeen) => hasSeen ? const HomeScreen() : const OnboardingScreen(),
+      loading: () => const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (e, _) => const HomeScreen(), // Fallback to home on error
+    );
   }
 }
