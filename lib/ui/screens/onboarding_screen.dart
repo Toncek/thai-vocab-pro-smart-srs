@@ -1,52 +1,271 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/services/onboarding_service.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
-class OnboardingScreen extends ConsumerWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  final PageController _pageController = PageController();
+  int _currentPage = 0;
+
+  final List<_OnboardingPageData> _pages = [
+    const _OnboardingPageData(
+      title: 'Vitajte v Thajčine',
+      description:
+          'Vaša cesta k plynulej thajčine začína tu. Učte sa efektívne a prirodzene pomocou našej aplikácie.',
+      icon: Icons.auto_stories_outlined,
+    ),
+    const _OnboardingPageData(
+      title: 'Ako funguje učenie',
+      description:
+          'Používame metódu rozloženého opakovania (SRS). Aplikácia vám pripomenie slovíčka práve vtedy, keď si ich potrebujete zopakovať, aby ste si ich zapamätali navždy.',
+      icon: Icons.style_outlined,
+    ),
+    _OnboardingPageData(
+      title: 'Prepis a výslovnosť',
+      description:
+          'Každé slovíčko obsahuje thajský zápis, fonetický prepis a kvalitnú výslovnosť pomocou hlasového syntetizátora.',
+      icon: Icons.record_voice_over_outlined,
+      extra: Builder(builder: (context) {
+        return Card(
+          elevation: 0,
+          color: context.themePrimary.withValues(alpha: 0.1),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'สวัสดี',
+                  style: GoogleFonts.sarabun(
+                    fontSize: 32,
+                    height: 1.8,
+                    fontWeight: FontWeight.bold,
+                    color: context.themePrimary,
+                  ),
+                ),
+                Text(
+                  'sawàtdii',
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Ahoj / Dobrý deň',
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
+    ),
+    const _OnboardingPageData(
+      title: 'Kapitoly a témy',
+      description:
+          'Vyberte si z desiatok kapitol podľa vašich potrieb. Môžete začať s tým, čo je pre vás najdôležitejšie, či už je to jedlo, cestovanie alebo základná konverzácia.',
+      icon: Icons.view_list_outlined,
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onPageChanged(int index) {
+    setState(() {
+      _currentPage = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(),
-              Icon(
-                Icons.school_outlined,
-                size: 100,
-                color: context.themePrimary,
+        child: Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                onPageChanged: _onPageChanged,
+                itemCount: _pages.length,
+                itemBuilder: (context, index) {
+                  return _OnboardingPage(data: _pages[index]);
+                },
               ),
-              const SizedBox(height: 32),
-              Text(
-                'Vitajte v Thajčine',
-                style: context.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _PageIndicator(
+                    count: _pages.length,
+                    currentIndex: _currentPage,
+                  ),
+                  const SizedBox(height: 32),
+                  _buildFooter(context),
+                ],
               ),
-              const SizedBox(height: 16),
-              Text(
-                'Efektívne učenie thajskej slovnej zásoby pomocou metódy rozloženého opakovania.',
-                style: context.textTheme.bodyMedium,
-                textAlign: TextAlign.center,
-              ),
-              const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    ref.read(onboardingProvider.notifier).completeOnboarding();
-                  },
-                  child: const Text('Začať'),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildFooter(BuildContext context) {
+    final isLastPage = _currentPage == _pages.length - 1;
+
+    if (isLastPage) {
+      return Column(
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              // TODO: Navigate to home/study flow
+            },
+            child: const Text('Začať učiť sa'),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: () {
+              // TODO: Navigate to chapters
+            },
+            child: const Text('Pozrieť kapitoly'),
+          ),
+        ],
+      );
+    }
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        TextButton(
+          onPressed: () {
+            _pageController.animateToPage(
+              _pages.length - 1,
+              duration: const Duration(milliseconds: 400),
+              curve: Curves.easeInOut,
+            );
+          },
+          child: const Text('Preskočiť'),
+        ),
+        FilledButton(
+          onPressed: () {
+            _pageController.nextPage(
+              duration: const Duration(milliseconds: 400),
+              curve: Curves.easeInOut,
+            );
+          },
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(120, 56),
+          ),
+          child: const Text('Ďalej'),
+        ),
+      ],
+    );
+  }
+}
+
+class _OnboardingPageData {
+  final String title;
+  final String description;
+  final IconData icon;
+  final Widget? extra;
+
+  const _OnboardingPageData({
+    required this.title,
+    required this.description,
+    required this.icon,
+    this.extra,
+  });
+}
+
+class _OnboardingPage extends StatelessWidget {
+  final _OnboardingPageData data;
+
+  const _OnboardingPage({required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(24.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const SizedBox(height: 40),
+            Icon(
+              data.icon,
+              size: 100,
+              color: context.themePrimary,
+            ),
+            const SizedBox(height: 48),
+            Text(
+              data.title,
+              style: context.textTheme.headlineMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              data.description,
+              style: context.textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            if (data.extra != null) ...[
+              const SizedBox(height: 32),
+              data.extra!,
+            ],
+            const SizedBox(height: 40),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PageIndicator extends StatelessWidget {
+  final int count;
+  final int currentIndex;
+
+  const _PageIndicator({
+    required this.count,
+    required this.currentIndex,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(count, (index) {
+        final isActive = index == currentIndex;
+        return AnimatedContainer(
+          duration: const Duration(milliseconds: 300),
+          margin: const EdgeInsets.symmetric(horizontal: 4),
+          height: 8,
+          width: isActive ? 24 : 8,
+          decoration: BoxDecoration(
+            color: isActive
+                ? context.themePrimary
+                : context.themePrimary.withValues(alpha: 0.2),
+            borderRadius: BorderRadius.circular(4),
+          ),
+        );
+      }),
     );
   }
 }
