@@ -15,6 +15,7 @@ import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/screens/notification_settings_screen.dart';
 
 class AboutScreen extends ConsumerWidget {
@@ -278,6 +279,39 @@ class AboutScreen extends ConsumerWidget {
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
               ),
+            ),
+            const SizedBox(height: 32),
+            Text(
+              AppTexts.learningHeader(lang),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            Consumer(
+              builder: (context, ref, child) {
+                final settingsAsync = ref.watch(appSettingsStateProvider);
+                return settingsAsync.when(
+                  data: (settings) => SwitchListTile(
+                    title: Text(
+                      AppTexts.autoPlayThaiLabel(lang),
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                            color: context.themeTextPrimary,
+                          ),
+                    ),
+                    value: settings.autoPlayThaiOnReveal,
+                    activeTrackColor: context.themePrimary,
+                    onChanged: (bool value) {
+                      ref
+                          .read(appSettingsStateProvider.notifier)
+                          .setAutoPlayThaiOnReveal(value);
+                    },
+                    contentPadding: EdgeInsets.zero,
+                  ),
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  error: (e, st) => const SizedBox.shrink(),
+                );
+              },
             ),
             const SizedBox(height: 32),
             Text(
