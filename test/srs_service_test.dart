@@ -39,20 +39,22 @@ void main() {
       expect(a.nextReviewDate, base.add(const Duration(days: 1)));
     });
 
-    test('second success: repetitions 2, interval 6', () {
+    test('second success: repetitions 2, interval 8 (6 * 1.3)', () {
       final afterFirst = svc.review(seed(), 4, now: base);
       final b = svc.review(afterFirst, 4, now: base);
       expect(b.repetitions, 2);
-      expect(b.interval, 6);
-      expect(b.nextReviewDate, base.add(const Duration(days: 6)));
+      expect(b.interval, 8); // 6 * 1.3
+      expect(b.nextReviewDate, base.add(const Duration(days: 8)));
     });
 
-    test('third success: interval = round(previous interval * new ease)', () {
+    test('third success: interval = round(round(previous interval * new ease) * 1.3)', () {
       final s0 = seed();
       final s1 = svc.review(s0, 4, now: base);
       final s2 = svc.review(s1, 4, now: base);
       final easeAfterReview = _easeAfterRating(s2.easeFactor, 4);
-      final expected = (6 * easeAfterReview).round();
+      // Previous interval was 8. It gets multiplied by easeAfterReview, rounded, then * 1.3, rounded.
+      final expectedBase = (8 * easeAfterReview).round();
+      final expected = (expectedBase * 1.3).round();
       final s3 = svc.review(s2, 4, now: base);
       expect(s3.repetitions, 3);
       expect(s3.interval, expected);

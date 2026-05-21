@@ -153,9 +153,20 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(
-            _errorMessage!,
-            style: const TextStyle(color: Colors.red),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                _errorMessage!,
+                style: const TextStyle(color: Colors.red),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: _initializeQueue,
+                child: const Text('Skúsiť znova'),
+              ),
+            ],
           ),
         ),
       ),
@@ -319,19 +330,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
   Future<void> _hideCurrentCard() async {
     final service = _queueService!;
-    final repo = ref.read(vocabRepositoryProvider);
     final currentItem = service.currentCard;
 
     if (currentItem != null) {
-      final updatedProgress = currentItem.progress.copyWith(isHidden: true);
-      await repo.updateCardProgress(updatedProgress);
-
       // Skip without rating to hide it
-      await service.skipAndHideCurrent();
+      await service.skipAndHideCurrent(hide: true);
 
-      // Important: remove from original progress so discardSession doesn't revert isHidden.
-      // Must be called AFTER skipAndHideCurrent because that method also adds to original progress.
-      service.removeFromOriginalProgress(currentItem.word.id);
       if (mounted) {
         setState(() {
           _isFlipped = false;

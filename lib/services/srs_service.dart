@@ -56,6 +56,9 @@ class SrsService {
       } else {
         newInterval = (current.interval * newEase).round();
       }
+      if (rating == 4) {
+        newInterval = (newInterval * 1.3).round();
+      }
       newNextReviewDate = clock.add(Duration(days: newInterval));
     }
 

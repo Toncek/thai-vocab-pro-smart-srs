@@ -136,12 +136,18 @@ class SmartQueueService {
     _originalProgress.clear();
   }
 
-  Future<void> skipAndHideCurrent() async {
+  Future<void> skipAndHideCurrent({bool hide = false}) async {
     if (_queue.isEmpty) return;
 
     final item = _queue.first;
     if (!_originalProgress.containsKey(item.word.id)) {
       _originalProgress[item.word.id] = item.progress.copyWith();
+    }
+
+    if (hide) {
+      item.progress = item.progress.copyWith(isHidden: true);
+      await repo.updateCardProgress(item.progress);
+      removeFromOriginalProgress(item.word.id);
     }
 
     // Simply remove the card, don't requeue it, update stats but no learning update
@@ -206,6 +212,9 @@ class SmartQueueService {
         item.requeueAfter = _advanceCounter + baseGap;
         await repo.updateCardProgress(updatedProgress);
         _waiting.add(item);
+        break;
+      default:
+        assert(false, 'Unknown rating: $rating');
         break;
     }
 
