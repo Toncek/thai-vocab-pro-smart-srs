@@ -52,4 +52,10 @@ class AppTexts {
   static String errorPurchaseFailed(String lang) => lang == 'sk' ? 'Nákup sa nepodaril.' : 'Nákup se nezdařil.';
   static String errorProductNotFound(String lang) => lang == 'sk' ? 'Produkt nebol nájdený.' : 'Produkt nebyl nalezen.';
   static String errorRestoreFailed(String lang) => lang == 'sk' ? 'Obnovenie nákupov zlyhalo.' : 'Obnovení nákupů selhalo.';
+
+  static String autoPlayThaiLabel(String lang) => lang == 'sk'
+      ? 'Automaticky prehrať thajskú výslovnosť pri otočení karty'
+      : 'Automaticky přehrát thajskou výslovnost při otočení karty';
+
+  static String learningHeader(String lang) => lang == 'sk' ? 'Učenie' : 'Učení';
 }

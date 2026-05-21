@@ -14,6 +14,7 @@ import 'package:thajcina/services/achievements_service.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/notification_service.dart';
 import 'package:thajcina/models/notification_preferences.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 
 import 'summary_screen.dart';
 
@@ -562,8 +563,16 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     super.didUpdateWidget(oldWidget);
     if (widget.isFlipped && !oldWidget.isFlipped) {
       _controller.forward();
+      _handleAutoPlay();
     } else if (!widget.isFlipped && oldWidget.isFlipped) {
       _controller.reverse();
+    }
+  }
+
+  void _handleAutoPlay() {
+    final settings = ref.read(appSettingsStateProvider).value;
+    if (settings != null && settings.autoPlayThaiOnReveal) {
+      ref.read(ttsServiceProvider).speak(widget.word.th);
     }
   }
 
