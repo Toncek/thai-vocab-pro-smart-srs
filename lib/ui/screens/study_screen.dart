@@ -572,7 +572,13 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
   void _handleAutoPlay() {
     final settings = ref.read(appSettingsStateProvider).value;
     if (settings != null && settings.autoPlayThaiOnReveal) {
-      ref.read(ttsServiceProvider).speak(widget.word.th);
+      if (settings.reverseCardDirection && !widget.isFlipped) {
+         // Auto-play on front in reverse mode
+         ref.read(ttsServiceProvider).speak(widget.word.th);
+      } else if (!settings.reverseCardDirection && widget.isFlipped) {
+         // Auto-play on back in normal mode
+         ref.read(ttsServiceProvider).speak(widget.word.th);
+      }
     }
   }
 
@@ -634,6 +640,78 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final primaryText = AppTexts.primaryText(lang, skText, czText);
     final secondaryText = AppTexts.secondaryText(lang, skText, czText);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final settings = ref.watch(appSettingsStateProvider).value;
+    final isReverse = settings?.reverseCardDirection ?? false;
+
+    if (isReverse) {
+      return Stack(
+        children: [
+          Center(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(32.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      widget.word.th,
+                      style: GoogleFonts.sarabun(
+                        fontSize: 48,
+                        fontWeight: FontWeight.bold,
+                        color: context.themePrimary,
+                        height: 1.2,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      widget.word.czph,
+                      style: TextStyle(
+                        fontSize: 28,
+                        color: context.themeTextSecondary,
+                        height: 1.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 48),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: context.themeBackground,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.touch_app,
+                              size: 16, color: context.themeTextSecondary),
+                          const SizedBox(width: 8),
+                          Text('Ťukni pre otočenie',
+                              style: TextStyle(
+                                  color: context.themeTextSecondary, fontSize: 13)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            top: 16,
+            right: 16,
+            child: IconButton(
+              icon: const Icon(Icons.volume_up),
+              iconSize: 32,
+              color: context.themeTextSecondary,
+              onPressed: () {
+                ref.read(ttsServiceProvider).speak(widget.word.th);
+              },
+            ),
+          ),
+        ],
+      );
+    }
 
     return Center(
       child: SingleChildScrollView(
@@ -690,6 +768,54 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
   }
 
   Widget _buildBack() {
+    final settings = ref.watch(appSettingsStateProvider).value;
+    final isReverse = settings?.reverseCardDirection ?? false;
+
+    if (isReverse) {
+      final lang = ref.watch(languageProvider);
+      final String skText = widget.word.sk;
+      final String czText = widget.word.cz;
+      final primaryText = AppTexts.primaryText(lang, skText, czText);
+      final secondaryText = AppTexts.secondaryText(lang, skText, czText);
+      final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+
+      return Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(32.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  primaryText,
+                  style: TextStyle(
+                    fontSize: 48,
+                    fontWeight: FontWeight.bold,
+                    color: context.themeTextPrimary,
+                    height: 1.2,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                if (showSecondary) ...[
+                  const SizedBox(height: 24),
+                  Text(
+                    secondaryText,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontStyle: FontStyle.italic,
+                      color: context.themeTextSecondary,
+                      height: 1.5,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
     return Stack(
       children: [
         Center(

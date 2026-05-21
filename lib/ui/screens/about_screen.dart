@@ -292,21 +292,48 @@ class AboutScreen extends ConsumerWidget {
               builder: (context, ref, child) {
                 final settingsAsync = ref.watch(appSettingsStateProvider);
                 return settingsAsync.when(
-                  data: (settings) => SwitchListTile(
-                    title: Text(
-                      AppTexts.autoPlayThaiLabel(lang),
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: context.themeTextPrimary,
-                          ),
-                    ),
-                    value: settings.autoPlayThaiOnReveal,
-                    activeTrackColor: context.themePrimary,
-                    onChanged: (bool value) {
-                      ref
-                          .read(appSettingsStateProvider.notifier)
-                          .setAutoPlayThaiOnReveal(value);
-                    },
-                    contentPadding: EdgeInsets.zero,
+                  data: (settings) => Column(
+                    children: [
+                      SwitchListTile(
+                        title: Text(
+                          AppTexts.autoPlayThaiLabel(lang),
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: context.themeTextPrimary,
+                              ),
+                        ),
+                        value: settings.autoPlayThaiOnReveal,
+                        activeTrackColor: context.themePrimary,
+                        onChanged: (bool value) {
+                          ref
+                              .read(appSettingsStateProvider.notifier)
+                              .setAutoPlayThaiOnReveal(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      SwitchListTile(
+                        title: Text(
+                          AppTexts.reverseCardDirectionLabel(lang),
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: context.themeTextPrimary,
+                              ),
+                        ),
+                        subtitle: Text(
+                          AppTexts.reverseCardDirectionSubtitle(lang),
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: context.themeTextSecondary,
+                              ),
+                        ),
+                        secondary: Icon(Icons.swap_horiz, color: context.themePrimary),
+                        value: settings.reverseCardDirection,
+                        activeTrackColor: context.themePrimary,
+                        onChanged: (bool value) {
+                          ref
+                              .read(appSettingsStateProvider.notifier)
+                              .setReverseCardDirection(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ],
                   ),
                   loading: () => const Center(child: CircularProgressIndicator()),
                   error: (e, st) => const SizedBox.shrink(),

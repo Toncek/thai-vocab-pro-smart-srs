@@ -57,6 +57,14 @@ class AppTexts {
       ? 'Automaticky prehrať thajskú výslovnosť pri otočení karty'
       : 'Automaticky přehrát thajskou výslovnost při otočení karty';
 
+  static String reverseCardDirectionLabel(String lang) => lang == 'sk'
+      ? 'Otočený režim (Thajčina → preklad)'
+      : 'Otočený režim (Thajština → překlad)';
+
+  static String reverseCardDirectionSubtitle(String lang) => lang == 'sk'
+      ? 'Najskôr vidíš thajské slovo, potom preklad'
+      : 'Nejdřív vidíš thajské slovo, potom překlad';
+
   static String learningHeader(String lang) => lang == 'sk' ? 'Učenie' : 'Učení';
 
   // Onboarding

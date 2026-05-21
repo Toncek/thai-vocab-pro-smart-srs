@@ -40,7 +40,7 @@ final class BillingProvider extends $NotifierProvider<Billing, BillingState> {
   }
 }
 
-String _$billingHash() => r'529d2b8d7e753ea112ec3a8672739d92e87a14b9';
+String _$billingHash() => r'4176e9123b5c885c749e33be198ace742f2f9021';
 
 abstract class _$Billing extends $Notifier<BillingState> {
   BillingState build();
