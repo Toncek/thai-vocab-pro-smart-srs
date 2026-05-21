@@ -58,4 +58,73 @@ void main() {
     expect(dueCount, 1);
     expect(newCount, greaterThanOrEqualTo(5)); // Will replenish over time, so it can be more than 5
   });
+
+  test('reviewedCount correctly tracks non-new cards', () async {
+    await db.into(db.chapters).insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
+    // Word 1: Due review
+    await db.into(db.words).insert(WordsCompanion.insert(
+        id: const Value(1), chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'
+    ));
+    await repo.updateCardProgress(CardProgressData(
+      wordId: 1, easeFactor: 2.5, interval: 1, repetitions: 1,
+      nextReviewDate: DateTime.now().subtract(const Duration(days: 1)),
+      isHidden: false, lastRating: 3, isSynced: false,
+    ));
+    // Word 2: New card
+    await db.into(db.words).insert(WordsCompanion.insert(
+        id: const Value(2), chapterId: 1, cz: 'B', sk: 'B', th: 'B', czph: 'B', skph: 'B'
+    ));
+
+    await queueService.initialize();
+
+    // Find and rate the review card
+    while(queueService.currentCard?.word.id != 1) {
+      await queueService.advance(3);
+    }
+    expect(queueService.currentCard?.type, QueueItemType.review);
+    final initialReviewedCount = queueService.stats.reviewedCount;
+    await queueService.advance(3); // Rate OK
+    expect(queueService.stats.reviewedCount, initialReviewedCount + 1);
+
+    // Find and rate the new card
+    while(queueService.currentCard?.word.id != 2) {
+      await queueService.advance(3);
+    }
+    expect(queueService.currentCard?.type, QueueItemType.newCard);
+    final countBeforeNew = queueService.stats.reviewedCount;
+    await queueService.advance(3);
+    expect(queueService.stats.reviewedCount, countBeforeNew, reason: 'newCard should not increment reviewedCount on first pass');
+  });
+
+  test('discardSession reverts changes except those explicitly removed from original progress', () async {
+    await db.into(db.chapters).insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
+    await db.into(db.words).insert(WordsCompanion.insert(
+        id: const Value(1), chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'
+    ));
+    await db.into(db.words).insert(WordsCompanion.insert(
+        id: const Value(2), chapterId: 1, cz: 'B', sk: 'B', th: 'B', czph: 'B', skph: 'B'
+    ));
+
+    await queueService.initialize();
+
+    // 1. Regular advance - should be reverted
+    await queueService.advance(4);
+
+    // 2. Hide card 2 and remove from original progress
+    while(queueService.currentCard?.word.id != 2) {
+      await queueService.advance(3);
+    }
+    final card2 = queueService.currentCard!;
+    await repo.updateCardProgress(card2.progress.copyWith(isHidden: true));
+    await queueService.skipAndHideCurrent();
+    queueService.removeFromOriginalProgress(2);
+
+    await queueService.discardSession();
+
+    final p1 = await repo.getProgressForWords([1]);
+    expect(p1[1]?.repetitions, 0, reason: 'Card 1 progress should have been reverted');
+
+    final p2 = await repo.getProgressForWords([2]);
+    expect(p2[2]?.isHidden, isTrue, reason: 'Card 2 hidden status should have been preserved');
+  });
 }

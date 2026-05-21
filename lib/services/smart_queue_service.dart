@@ -56,6 +56,12 @@ class SmartQueueService {
   /// Used to discard session changes.
   final Map<int, CardProgressData> _originalProgress = {};
 
+  /// Removes a word from the original progress map.
+  /// Useful when we want to keep changes (like hiding) even if the session is discarded.
+  void removeFromOriginalProgress(int wordId) {
+    _originalProgress.remove(wordId);
+  }
+
   int _advanceCounter = 0; // total advances, used for waiting countdown
 
   /// Whether the queue has cards ready or waiting.
@@ -162,7 +168,7 @@ class SmartQueueService {
     if (item.type == QueueItemType.newCard && item.timesSeenInSession == 1) {
       stats.newWordsStudied++;
     }
-    if (item.timesSeenInSession == 1 && item.type == QueueItemType.review) {
+    if (item.timesSeenInSession == 1 && item.type != QueueItemType.newCard) {
       stats.reviewedCount++;
     }
 
@@ -186,7 +192,6 @@ class SmartQueueService {
         break;
 
       case 3: // OK — save to DB, requeue progressively (15, 30, 60, 120…)
-        stats.reviewedCount += (item.timesSeenInSession == 1 && item.type != QueueItemType.review) ? 1 : 0;
         final baseGap = 15 * _progressiveMultiplier(item.timesSeenInSession);
         item.type = QueueItemType.reinjected;
         item.requeueAfter = _advanceCounter + baseGap;
@@ -228,9 +233,6 @@ class SmartQueueService {
 
   /// Fetches more new cards when the queue is running low.
   Future<void> _replenish() async {
-    // Also promote any remaining waiting items
-    _promoteWaiting();
-
     // Get new words not yet seen in this session
     final candidates = await repo.getNewWordsForChapters(chapterIds, limit: 10);
     final fresh = candidates.where((w) => !_sessionNewWordIds.contains(w.id)).take(5).toList();

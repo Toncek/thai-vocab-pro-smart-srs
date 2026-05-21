@@ -110,15 +110,7 @@ class Billing extends _$Billing {
           );
         } else if (purchaseDetails.status == PurchaseStatus.purchased ||
             purchaseDetails.status == PurchaseStatus.restored) {
-
-          bool isValid = true;
-          // In a real app we'd verify the receipt server-side.
-          // For now, we perform local validation.
-          if (purchaseDetails.verificationData.localVerificationData.isEmpty && purchaseDetails.verificationData.serverVerificationData.isEmpty) {
-            isValid = false;
-          }
-
-          if (isValid) {
+          if (_isPurchaseValid(purchaseDetails)) {
             if (purchaseDetails.status == PurchaseStatus.purchased) {
               ref.read(analyticsServiceProvider).logPurchaseSuccess(
                     productId: purchaseDetails.productID,
@@ -158,17 +150,32 @@ class Billing extends _$Billing {
     }
   }
 
+  bool _isPurchaseValid(PurchaseDetails purchase) {
+    // In a real app we'd verify the receipt server-side.
+    // This is a reasonably robust local validation as a fallback/interim solution.
+
+    // 1. Basic presence check
+    if (purchase.purchaseID == null || purchase.purchaseID!.isEmpty) {
+      return false;
+    }
+
+    // 2. Verification data check
+    if (purchase.verificationData.localVerificationData.isEmpty &&
+        purchase.verificationData.serverVerificationData.isEmpty) {
+      return false;
+    }
+
+    // 3. Product ID check
+    const validIds = {_coreUnlockId, _premiumUnlockId};
+    if (!validIds.contains(purchase.productID)) {
+      return false;
+    }
+
+    return true;
+  }
+
   Future<void> _verifyAndUpgrade(PurchaseDetails purchaseDetails) async {
     AccessTier newTier = state.tier;
-
-    // Server-side validation should happen before this step.
-    // If we're relying only on local verification, we must verify that the
-    // purchase verification data is present to prevent trivial bypasses
-    if (purchaseDetails.verificationData.localVerificationData.isEmpty &&
-        purchaseDetails.verificationData.serverVerificationData.isEmpty) {
-      // Local bypass attempt, missing verification data
-      return;
-    }
 
     if (purchaseDetails.productID == _premiumUnlockId) {
       newTier = AccessTier.premium;
@@ -216,11 +223,11 @@ class Billing extends _$Billing {
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
       await _inAppPurchase.restorePurchases();
+      // We don't set isLoading: false here because we expect results via the stream
     } catch (e) {
       final lang = ref.read(languageProvider);
-      state = state.copyWith(errorMessage: AppTexts.errorRestoreFailed(lang));
-    } finally {
-      state = state.copyWith(isLoading: false);
+      state =
+          state.copyWith(isLoading: false, errorMessage: AppTexts.errorRestoreFailed(lang));
     }
   }
 

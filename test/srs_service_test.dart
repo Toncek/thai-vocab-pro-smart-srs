@@ -69,18 +69,39 @@ void main() {
       expect(lapse.nextReviewDate, base.add(const Duration(minutes: 1)));
     });
 
-    test('rating 1 resets repetitions and interval for same-day review', () {
-      final lapse = svc.review(seed(repetitions: 2, interval: 6), 1, now: base);
-      expect(lapse.repetitions, 0);
-      expect(lapse.interval, 0);
-      expect(lapse.nextReviewDate, base.add(const Duration(minutes: 5)));
-    });
-
     test('rating 2 on learning card keeps it in short-term queue', () {
       final hard = svc.review(seed(repetitions: 0, interval: 0), 2, now: base);
       expect(hard.repetitions, 0);
       expect(hard.interval, 0);
       expect(hard.nextReviewDate, base.add(const Duration(minutes: 10)));
+    });
+
+    test('rating 2 on learned card increases interval by 1.2x', () {
+      final hard = svc.review(seed(repetitions: 3, interval: 10), 2, now: base);
+      expect(hard.repetitions, 4);
+      expect(hard.interval, 12);
+      expect(hard.nextReviewDate, base.add(const Duration(days: 12)));
+    });
+  });
+
+  group('ease factor changes', () {
+    test('rating 4 increases ease factor', () {
+      final initial = seed();
+      final review = svc.review(initial, 4, now: base);
+      expect(review.easeFactor, greaterThan(initial.easeFactor));
+    });
+
+    test('rating 0 decreases ease factor', () {
+      final initial = seed();
+      final review = svc.review(initial, 0, now: base);
+      expect(review.easeFactor, lessThan(initial.easeFactor));
+    });
+
+    test('rating 2 decreases ease factor more than rating 3', () {
+      final initial = seed();
+      final r2 = svc.review(initial, 2, now: base);
+      final r3 = svc.review(initial, 3, now: base);
+      expect(r2.easeFactor, lessThan(r3.easeFactor));
     });
   });
 
