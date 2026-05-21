@@ -22,5 +22,12 @@ void main() {
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('hasSeenOnboarding'), true);
+
+    // Reset onboarding
+    await container.read(onboardingProvider.notifier).resetOnboarding();
+
+    state = await container.read(onboardingProvider.future);
+    expect(state, false);
+    expect(prefs.getBool('hasSeenOnboarding'), false);
   });
 }

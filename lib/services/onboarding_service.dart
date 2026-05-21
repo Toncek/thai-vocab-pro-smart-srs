@@ -20,4 +20,11 @@ class OnboardingNotifier extends _$OnboardingNotifier {
     await prefs.setBool(_onboardingPrefKey, true);
     state = const AsyncData(true);
   }
+
+  Future<void> resetOnboarding() async {
+    state = const AsyncLoading();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_onboardingPrefKey, false);
+    state = const AsyncData(false);
+  }
 }
