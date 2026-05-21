@@ -58,4 +58,34 @@ class AppTexts {
       : 'Automaticky přehrát thajskou výslovnost při otočení karty';
 
   static String learningHeader(String lang) => lang == 'sk' ? 'Učenie' : 'Učení';
+
+  // Onboarding
+  static String onboarding1Title(String lang) => lang == 'sk' ? 'Vitaj v Thajčine' : 'Vítej v Thajštině';
+  static String onboarding1Desc(String lang) => lang == 'sk'
+      ? 'Táto aplikácia je navrhnutá špeciálne pre Slovákov a Čechov. Uč sa thajčinu priamo zo slovenčiny, bez nutnosti ovládať angličtinu.'
+      : 'Tato aplikace je navržena speciálně pro Čechy a Slováky. Uč se thajštinu přímo z češtiny, bez nutnosti ovládat angličtinu.';
+
+  static String onboarding2Title(String lang) => lang == 'sk' ? 'Ako funguje učenie' : 'Jak funguje učení';
+  static String onboarding2Desc(String lang) => lang == 'sk'
+      ? 'Využívame metódu kartičiek a rozloženého opakovania (SRS). Aplikácia ti pripomenie slovíčka práve vtedy, keď si ich potrebuješ zopakovať, aby si si ich zapamätal navždy.'
+      : 'Využíváme metodu kartiček a rozloženého opakování (SRS). Aplikace ti připomene slovíčka právě tehdy, když si je potřebuješ zopakovat, aby sis je zapamatoval navždy.';
+
+  static String onboarding3Title(String lang) => lang == 'sk' ? 'Prepis a výslovnosť' : 'Přepis a výslovnost';
+  static String onboarding3Desc(String lang) => lang == 'sk'
+      ? 'Thajský prepis je robený prakticky pre Slovákov, nie akademicky. Cieľom je, aby si sa vedel v Thajsku reálne dohovoriť. Klikni na reproduktor a vypočuj si thajskú výslovnosť.'
+      : 'Thajský přepis je dělaný prakticky pro Čechy, ne akademicky. Cílem je, abys se věděl v Thajsku reálně domluvit. Klikni na reproduktor a poslechni si thajskou výslovnost.';
+
+  static String onboarding4Title(String lang) => lang == 'sk' ? 'Kapitoly a témy' : 'Kapitoly a témata';
+  static String onboarding4Desc(String lang) => lang == 'sk'
+      ? 'Obsah je rozdelený do prehľadných kapitol. Môžeš si vybrať tie, ktoré ťa zaujímajú ako prvé. Samotné označovanie kapitol prebieha v hlavnom zozname.'
+      : 'Obsah je rozdělen do přehledných kapitol. Můžeš si vybrat ty, které tě zajímají jako první. Samotné označování kapitol probíhá v hlavním seznamu.';
+
+  static String nextButton(String lang) => lang == 'sk' ? 'Ďalej' : 'Dále';
+  static String continueButton(String lang) => lang == 'sk' ? 'Pokračovať' : 'Pokračovat';
+  static String backButton(String lang) => lang == 'sk' ? 'Späť' : 'Zpět';
+  static String skipButton(String lang) => lang == 'sk' ? 'Preskočiť' : 'Přeskočit';
+  static String startLearningButton(String lang) => lang == 'sk' ? 'Začať učiť sa' : 'Začít se učit';
+  static String viewChaptersButton(String lang) => lang == 'sk' ? 'Pozrieť kapitoly' : 'Prohlédnout kapitoly';
+
+  static String onboardingExampleMeaning(String lang) => lang == 'sk' ? 'Ahoj / Dobrý deň' : 'Ahoj / Dobrý den';
 }
