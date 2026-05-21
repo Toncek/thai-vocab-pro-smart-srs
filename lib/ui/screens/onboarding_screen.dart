@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -15,71 +17,68 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<_OnboardingPageData> _pages = [
-    const _OnboardingPageData(
-      title: 'Vitajte v Thajčine',
-      description:
-          'Vaša cesta k plynulej thajčine začína tu. Učte sa efektívne a prirodzene pomocou našej aplikácie.',
-      icon: Icons.auto_stories_outlined,
-    ),
-    const _OnboardingPageData(
-      title: 'Ako funguje učenie',
-      description:
-          'Používame metódu rozloženého opakovania (SRS). Aplikácia vám pripomenie slovíčka práve vtedy, keď si ich potrebujete zopakovať, aby ste si ich zapamätali navždy.',
-      icon: Icons.style_outlined,
-    ),
-    _OnboardingPageData(
-      title: 'Prepis a výslovnosť',
-      description:
-          'Každé slovíčko obsahuje thajský zápis, fonetický prepis a kvalitnú výslovnosť pomocou hlasového syntetizátora.',
-      icon: Icons.record_voice_over_outlined,
-      extra: Builder(builder: (context) {
-        return Card(
-          elevation: 0,
-          color: context.themePrimary.withValues(alpha: 0.1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'สวัสดี',
-                  style: GoogleFonts.sarabun(
-                    fontSize: 32,
-                    height: 1.8,
-                    fontWeight: FontWeight.bold,
-                    color: context.themePrimary,
-                  ),
+  List<_OnboardingPageData> _getPages(String lang) => [
+        _OnboardingPageData(
+          title: AppTexts.onboarding1Title(lang),
+          description: AppTexts.onboarding1Desc(lang),
+          icon: Icons.auto_stories_outlined,
+        ),
+        _OnboardingPageData(
+          title: AppTexts.onboarding2Title(lang),
+          description: AppTexts.onboarding2Desc(lang),
+          icon: Icons.style_outlined,
+        ),
+        _OnboardingPageData(
+          title: AppTexts.onboarding3Title(lang),
+          description: AppTexts.onboarding3Desc(lang),
+          icon: Icons.record_voice_over_outlined,
+          extra: Builder(builder: (context) {
+            return Card(
+              elevation: 0,
+              color: context.themePrimary.withValues(alpha: 0.1),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'สวัสดี',
+                      style: GoogleFonts.sarabun(
+                        fontSize: 32,
+                        height: 1.8,
+                        fontWeight: FontWeight.bold,
+                        color: context.themePrimary,
+                      ),
+                    ),
+                    Text(
+                      'sawàtdii',
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      AppTexts.onboardingExampleMeaning(lang),
+                      style: context.textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  'sawàtdii',
-                  style: context.textTheme.bodyMedium?.copyWith(
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Ahoj / Dobrý deň',
-                  style: context.textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      }),
-    ),
-    const _OnboardingPageData(
-      title: 'Kapitoly a témy',
-      description:
-          'Vyberte si z desiatok kapitol podľa vašich potrieb. Môžete začať s tým, čo je pre vás najdôležitejšie, či už je to jedlo, cestovanie alebo základná konverzácia.',
-      icon: Icons.view_list_outlined,
-    ),
-  ];
+              ),
+            );
+          }),
+        ),
+        _OnboardingPageData(
+          title: AppTexts.onboarding4Title(lang),
+          description: AppTexts.onboarding4Desc(lang),
+          icon: Icons.view_list_outlined,
+        ),
+      ];
 
   @override
   void dispose() {
@@ -95,6 +94,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
+    final pages = _getPages(lang);
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -103,9 +105,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               child: PageView.builder(
                 controller: _pageController,
                 onPageChanged: _onPageChanged,
-                itemCount: _pages.length,
+                itemCount: pages.length,
                 itemBuilder: (context, index) {
-                  return _OnboardingPage(data: _pages[index]);
+                  return _OnboardingPage(data: pages[index]);
                 },
               ),
             ),
@@ -115,11 +117,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   _PageIndicator(
-                    count: _pages.length,
+                    count: pages.length,
                     currentIndex: _currentPage,
                   ),
                   const SizedBox(height: 32),
-                  _buildFooter(context),
+                  _buildFooter(context, lang, pages.length),
                 ],
               ),
             ),
@@ -129,8 +131,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
-  Widget _buildFooter(BuildContext context) {
-    final isLastPage = _currentPage == _pages.length - 1;
+  Widget _buildFooter(BuildContext context, String lang, int pagesCount) {
+    final isLastPage = _currentPage == pagesCount - 1;
 
     if (isLastPage) {
       return Column(
@@ -139,14 +141,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             onPressed: () {
               ref.read(onboardingProvider.notifier).completeOnboarding();
             },
-            child: const Text('Začať učiť sa'),
+            child: Text(AppTexts.startLearningButton(lang)),
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () {
               ref.read(onboardingProvider.notifier).completeOnboarding();
             },
-            child: const Text('Pozrieť kapitoly'),
+            child: Text(AppTexts.viewChaptersButton(lang)),
           ),
         ],
       );
@@ -158,12 +160,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         TextButton(
           onPressed: () {
             _pageController.animateToPage(
-              _pages.length - 1,
+              pagesCount - 1,
               duration: const Duration(milliseconds: 400),
               curve: Curves.easeInOut,
             );
           },
-          child: const Text('Preskočiť'),
+          child: Text(AppTexts.skipButton(lang)),
         ),
         FilledButton(
           onPressed: () {
@@ -175,7 +177,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           style: FilledButton.styleFrom(
             minimumSize: const Size(120, 56),
           ),
-          child: const Text('Ďalej'),
+          child: Text(AppTexts.nextButton(lang)),
         ),
       ],
     );
