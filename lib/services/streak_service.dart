@@ -1,4 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+final streakServiceProvider = Provider<StreakService>((ref) {
+  return StreakService();
+});
 
 /// Tracks daily study streaks in SharedPreferences.
 ///
@@ -78,7 +83,8 @@ class StreakService {
       return streak;
     }
 
-    // Streak is broken
+    // Streak is broken — persist the reset
+    await prefs.setInt(_keyStreakCount, 0);
     return 0;
   }
 

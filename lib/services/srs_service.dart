@@ -13,7 +13,7 @@ class SrsService {
 
   /// Applies one review and returns new [CardProgressData].
   ///
-  /// [rating]: 0 Blackout, 1 Wrong, 2 Hard, 3 Good, 4 Easy.
+  /// [rating]: 0 Znovu, 2 Náročné, 3 OK, 4 Ľahké.
   /// [now] defaults to [DateTime.now]; inject in tests.
   CardProgressData review(
     CardProgressData current,
@@ -27,13 +27,12 @@ class SrsService {
     int newInterval = current.interval;
     DateTime newNextReviewDate = current.nextReviewDate;
 
-    if (rating < 2) {
-      // Znovu / Blackout or Wrong. Reset into learning/relearning.
+    if (rating == 0) {
+      // Znovu. Reset into learning/relearning.
       newReps = 0;
       newInterval = 0;
-      // Requeue in 1 min for 0, 5 mins for 1
-      final minutes = rating == 0 ? 1 : 5;
-      newNextReviewDate = clock.add(Duration(minutes: minutes));
+      // Requeue in 1 min
+      newNextReviewDate = clock.add(const Duration(minutes: 1));
     } else if (rating == 2) {
       // Náročné / Hard.
       if (current.repetitions == 0) {

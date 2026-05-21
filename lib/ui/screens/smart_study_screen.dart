@@ -23,7 +23,7 @@ class SmartStudyScreen extends ConsumerStatefulWidget {
 
 class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   SmartQueueService? _queueService;
-  final StreakService _streakService = StreakService();
+  late final StreakService _streakService;
   bool _isLoading = true;
   bool _isFlipped = false;
   String? _errorMessage;
@@ -35,6 +35,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   @override
   void initState() {
     super.initState();
+    _streakService = ref.read(streakServiceProvider);
     _initializeQueue();
   }
 
@@ -324,8 +325,13 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     if (currentItem != null) {
       final updatedProgress = currentItem.progress.copyWith(isHidden: true);
       await repo.updateCardProgress(updatedProgress);
+
       // Skip without rating to hide it
       await service.skipAndHideCurrent();
+
+      // Important: remove from original progress so discardSession doesn't revert isHidden.
+      // Must be called AFTER skipAndHideCurrent because that method also adds to original progress.
+      service.removeFromOriginalProgress(currentItem.word.id);
       if (mounted) {
         setState(() {
           _isFlipped = false;
