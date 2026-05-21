@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -136,14 +137,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         children: [
           ElevatedButton(
             onPressed: () {
-              // TODO: Navigate to home/study flow
+              ref.read(onboardingProvider.notifier).completeOnboarding();
             },
             child: const Text('Začať učiť sa'),
           ),
           const SizedBox(height: 12),
           TextButton(
             onPressed: () {
-              // TODO: Navigate to chapters
+              ref.read(onboardingProvider.notifier).completeOnboarding();
             },
             child: const Text('Pozrieť kapitoly'),
           ),

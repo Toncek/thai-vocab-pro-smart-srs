@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/billing_service.dart';
@@ -355,6 +356,32 @@ class AboutScreen extends ConsumerWidget {
                       ),
                 ),
               ],
+            ),
+            const SizedBox(height: 32),
+            Text(
+              lang == 'sk' ? 'Pomoc' : 'Pomoc',
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    color: context.themeTextPrimary,
+                  ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  await ref.read(onboardingProvider.notifier).resetOnboarding();
+                  if (context.mounted) {
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  }
+                },
+                icon: const Icon(Icons.help_outline),
+                label: Text(lang == 'sk' ? 'Zobraziť úvodnú inštruktáž' : 'Zobrazit úvodní instruktáž'),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  side: BorderSide(color: context.themePrimary),
+                  foregroundColor: context.themePrimary,
+                ),
+              ),
             ),
           ],
         ),
