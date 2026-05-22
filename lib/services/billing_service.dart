@@ -223,7 +223,7 @@ class Billing extends _$Billing {
     state = state.copyWith(isLoading: true, errorMessage: null);
     try {
       await _inAppPurchase.restorePurchases();
-      // We don't set isLoading: false here because we expect results via the stream
+      state = state.copyWith(isLoading: false);
     } catch (e) {
       final lang = ref.read(languageProvider);
       state =
