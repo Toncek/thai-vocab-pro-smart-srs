@@ -330,35 +330,7 @@ class AboutScreen extends ConsumerWidget {
                   ),
             ),
             const SizedBox(height: 16),
-            Text(
-              'Anton Škápik',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: context.themeTextPrimary,
-                  ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: context.themeTextSecondary,
-                    height: 1.5,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Icon(Icons.email_outlined,
-                    color: context.themeTextSecondary, size: 20),
-                const SizedBox(width: 8),
-                Text(
-                  'anton.skapik@gmail.com',
-                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: context.themePrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
-            ),
+            _AuthorEasterEggWidget(lang: lang),
             const SizedBox(height: 32),
             Text(
               lang == 'sk' ? 'Pomoc' : 'Pomoc',
@@ -569,6 +541,144 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
   }
 }
 
+
+class _AuthorEasterEggWidget extends StatefulWidget {
+  final String lang;
+
+  const _AuthorEasterEggWidget({required this.lang});
+
+  @override
+  State<_AuthorEasterEggWidget> createState() => _AuthorEasterEggWidgetState();
+}
+
+class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
+  int _tapCount = 0;
+  bool _showEasterEgg = false;
+  Timer? _comboTimer;
+  Timer? _hideTimer;
+
+  @override
+  void dispose() {
+    _comboTimer?.cancel();
+    _hideTimer?.cancel();
+    super.dispose();
+  }
+
+  void _handleTap() {
+    if (_showEasterEgg) return;
+
+    _tapCount++;
+    _comboTimer?.cancel();
+    _comboTimer = Timer(const Duration(milliseconds: 500), () {
+      _tapCount = 0;
+    });
+
+    if (_tapCount >= 7) {
+      _tapCount = 0;
+      setState(() {
+        _showEasterEgg = true;
+      });
+      _hideTimer?.cancel();
+      _hideTimer = Timer(const Duration(seconds: 5), () {
+        if (mounted) {
+          setState(() {
+            _showEasterEgg = false;
+          });
+        }
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GestureDetector(
+          onTap: _handleTap,
+          behavior: HitTestBehavior.opaque,
+          child: Text(
+            'Anton Škápik',
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: context.themeTextPrimary,
+                ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          widget.lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.',
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: context.themeTextSecondary,
+                height: 1.5,
+              ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Icon(Icons.email_outlined,
+                color: context.themeTextSecondary, size: 20),
+            const SizedBox(width: 8),
+            Text(
+              'anton.skapik@gmail.com',
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: context.themePrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
+          ],
+        ),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (Widget child, Animation<double> animation) {
+            return SizeTransition(
+              sizeFactor: animation,
+              axisAlignment: -1.0,
+              child: FadeTransition(opacity: animation, child: child),
+            );
+          },
+          child: _showEasterEgg
+              ? Padding(
+                  key: const ValueKey('easter_egg'),
+                  padding: const EdgeInsets.only(top: 16.0),
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: context.themePrimary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '☕',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            widget.lang == 'sk'
+                                ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭'
+                                : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: context.themeTextPrimary,
+                                  height: 1.5,
+                                  fontStyle: FontStyle.italic,
+                                ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : const SizedBox.shrink(key: ValueKey('empty')),
+        ),
+      ],
+    );
+  }
+}
 
 class _SubscriptionCard extends StatefulWidget {
   final bool isPremium;
