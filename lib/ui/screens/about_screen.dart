@@ -195,60 +195,10 @@ class AboutScreen extends ConsumerWidget {
                 final billing = ref.watch(billingProvider);
                 final isPremium = billing.tier == AccessTier.premium;
 
-                return Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: context.themePrimary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            isPremium ? Icons.star : Icons.lock_outline,
-                            color: context.themePrimary,
-                          ),
-                          const SizedBox(width: 12),
-                          Text(
-                            isPremium
-                                ? (lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet')
-                                : (billing.tier == AccessTier.core
-                                    ? 'Core účet'
-                                    : (lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze')),
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: context.themeTextPrimary,
-                                ),
-                          ),
-                        ],
-                      ),
-                      if (!isPremium) ...[
-                        const SizedBox(height: 12),
-                        SizedBox(
-                          width: double.infinity,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => PaywallScreen(
-                                    source: 'settings',
-                                    requiredTier: billing.tier == AccessTier.free
-                                        ? AccessTier.core
-                                        : AccessTier.premium,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Text(lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti'),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
+                return _SubscriptionCard(
+                  isPremium: isPremium,
+                  lang: lang,
+                  billing: billing,
                 );
               },
             ),
@@ -442,16 +392,16 @@ class AboutScreen extends ConsumerWidget {
   }
 }
 
-enum MascotState { idle, blink, bow, rare, secret }
+enum MascotState { idle, blink, bow, rare, secret, themeLight, themeDark, themeSystem }
 
-class _InteractiveMascot extends StatefulWidget {
+class _InteractiveMascot extends ConsumerStatefulWidget {
   const _InteractiveMascot();
 
   @override
-  State<_InteractiveMascot> createState() => _InteractiveMascotState();
+  ConsumerState<_InteractiveMascot> createState() => _InteractiveMascotState();
 }
 
-class _InteractiveMascotState extends State<_InteractiveMascot>
+class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
     with SingleTickerProviderStateMixin {
   MascotState _state = MascotState.idle;
   Timer? _stateTimer;
@@ -525,7 +475,22 @@ class _InteractiveMascotState extends State<_InteractiveMascot>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<ThemeMode>(themeModeProvider, (previous, next) {
+      if (previous == next) return;
+      if (next == ThemeMode.light) {
+        _setStateWithTimeout(MascotState.themeLight, const Duration(milliseconds: 600));
+      } else if (next == ThemeMode.dark) {
+        _setStateWithTimeout(MascotState.themeDark, const Duration(milliseconds: 600));
+      } else {
+        _setStateWithTimeout(MascotState.themeSystem, const Duration(milliseconds: 600));
+      }
+    });
+
     String imagePath = 'assets/mascot/idle.png';
+    double scale = 1.0;
+    double opacity = 1.0;
+    Offset offset = Offset.zero;
+
     switch (_state) {
       case MascotState.idle:
         imagePath = 'assets/mascot/idle.png';
@@ -538,7 +503,18 @@ class _InteractiveMascotState extends State<_InteractiveMascot>
         break;
       case MascotState.rare:
       case MascotState.secret:
+      case MascotState.themeLight:
         imagePath = 'assets/mascot/rare.png';
+        if (_state == MascotState.themeLight) scale = 1.2;
+        break;
+      case MascotState.themeDark:
+        imagePath = 'assets/mascot/blink.png';
+        opacity = 0.6;
+        offset = const Offset(0, 0.1);
+        break;
+      case MascotState.themeSystem:
+        imagePath = 'assets/mascot/idle.png';
+        scale = 1.1;
         break;
     }
 
@@ -557,6 +533,23 @@ class _InteractiveMascotState extends State<_InteractiveMascot>
       );
     }
 
+    mascotImage = AnimatedSlide(
+      offset: offset,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
+      child: AnimatedOpacity(
+        opacity: opacity,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+        child: AnimatedScale(
+          scale: scale,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+          child: mascotImage,
+        ),
+      ),
+    );
+
     return GestureDetector(
       onTap: _handleTap,
       onLongPress: _handleLongPress,
@@ -571,6 +564,124 @@ class _InteractiveMascotState extends State<_InteractiveMascot>
         ),
         alignment: Alignment.center,
         child: mascotImage,
+      ),
+    );
+  }
+}
+
+
+class _SubscriptionCard extends StatefulWidget {
+  final bool isPremium;
+  final String lang;
+  final BillingState billing;
+
+  const _SubscriptionCard({
+    required this.isPremium,
+    required this.lang,
+    required this.billing,
+  });
+
+  @override
+  State<_SubscriptionCard> createState() => _SubscriptionCardState();
+}
+
+class _SubscriptionCardState extends State<_SubscriptionCard> {
+  bool _isLongPressed = false;
+  Timer? _timer;
+
+  void _handleLongPress() {
+    if (_isLongPressed) return;
+    setState(() => _isLongPressed = true);
+    _timer?.cancel();
+    _timer = Timer(const Duration(milliseconds: 600), () {
+      if (mounted) setState(() => _isLongPressed = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onLongPress: _handleLongPress,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: context.themePrimary.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: _isLongPressed
+              ? [
+                  BoxShadow(
+                    color: context.themePrimary.withValues(alpha: 0.3),
+                    blurRadius: 12,
+                    spreadRadius: 2,
+                  )
+                ]
+              : [],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  transitionBuilder: (Widget child, Animation<double> animation) {
+                    return ScaleTransition(scale: animation, child: child);
+                  },
+                  child: Icon(
+                    _isLongPressed
+                        ? Icons.auto_awesome
+                        : (widget.isPremium ? Icons.star : Icons.lock_outline),
+                    key: ValueKey<bool>(_isLongPressed),
+                    color: context.themePrimary,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  widget.isPremium
+                      ? (widget.lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet')
+                      : (widget.billing.tier == AccessTier.core
+                          ? 'Core účet'
+                          : (widget.lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze')),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: context.themeTextPrimary,
+                      ),
+                ),
+              ],
+            ),
+            if (!widget.isPremium) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => PaywallScreen(
+                          source: 'settings',
+                          requiredTier: widget.billing.tier == AccessTier.free
+                              ? AccessTier.core
+                              : AccessTier.premium,
+                        ),
+                      ),
+                    );
+                  },
+                  child: Text(widget.lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti'),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
