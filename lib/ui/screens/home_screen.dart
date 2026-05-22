@@ -61,15 +61,7 @@ class HomeScreen extends ConsumerWidget {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Text(
-                                    'Dobré ráno',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayLarge
-                                        ?.copyWith(
-                                          color: context.themeTextPrimary,
-                                        ),
-                                  ),
+                                  child: const _GreetingText(),
                                 ),
                                 // Streak badge
                                 streakAsync.when(
@@ -541,6 +533,60 @@ class _QuickActionChip extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ─── Greeting Text Easter Egg ────────────────────────────────────
+
+class _GreetingText extends StatefulWidget {
+  const _GreetingText();
+
+  @override
+  State<_GreetingText> createState() => _GreetingTextState();
+}
+
+class _GreetingTextState extends State<_GreetingText> {
+  int _tapCount = 0;
+
+  static const List<String> _alternateGreetings = [
+    'Ahojdee',
+    'Čausawasdee',
+    'Serusdee',
+    'Nazdar krub',
+    'Servusdee',
+    'Čauwaddee',
+    'Ahojwaddee',
+    'Čaukydee',
+    'Halodee',
+    'Kámosawasdee',
+    'Čágodee',
+    'Ahojdee krub',
+  ];
+
+  void _handleTap() {
+    setState(() {
+      _tapCount++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String greeting = 'Ahoj krub';
+    if (_tapCount >= 4) {
+      greeting = _alternateGreetings[
+          (_tapCount - 4) % _alternateGreetings.length];
+    }
+
+    return GestureDetector(
+      onTap: _handleTap,
+      behavior: HitTestBehavior.opaque,
+      child: Text(
+        greeting,
+        style: Theme.of(context).textTheme.displayLarge?.copyWith(
+              color: context.themeTextPrimary,
+            ),
       ),
     );
   }
