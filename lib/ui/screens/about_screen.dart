@@ -12,6 +12,8 @@ import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/screens/paywall_screen.dart';
+import 'dart:async';
+
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
@@ -101,18 +103,7 @@ class AboutScreen extends ConsumerWidget {
             Center(
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: context.themePrimary.withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.temple_buddhist,
-                      size: 64,
-                      color: context.themePrimary,
-                    ),
-                  ),
+                  const _InteractiveMascot(),
                   const SizedBox(height: 16),
                   Text(
                     'สวัสดี',
@@ -446,6 +437,140 @@ class AboutScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+enum MascotState { idle, blink, bow, rare, secret }
+
+class _InteractiveMascot extends StatefulWidget {
+  const _InteractiveMascot();
+
+  @override
+  State<_InteractiveMascot> createState() => _InteractiveMascotState();
+}
+
+class _InteractiveMascotState extends State<_InteractiveMascot>
+    with SingleTickerProviderStateMixin {
+  MascotState _state = MascotState.idle;
+  Timer? _stateTimer;
+  Timer? _comboTimer;
+  int _tapCount = 0;
+
+  late AnimationController _animController;
+  late Animation<double> _spinAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _animController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    );
+    _spinAnimation =
+        CurvedAnimation(parent: _animController, curve: Curves.easeInOut);
+  }
+
+  @override
+  void dispose() {
+    _stateTimer?.cancel();
+    _comboTimer?.cancel();
+    _animController.dispose();
+    super.dispose();
+  }
+
+  void _setStateWithTimeout(MascotState newState, Duration timeout) {
+    if (_state == MascotState.secret) return;
+    setState(() => _state = newState);
+    _stateTimer?.cancel();
+    _stateTimer = Timer(timeout, () {
+      if (mounted && _state != MascotState.secret) {
+        setState(() => _state = MascotState.idle);
+      }
+    });
+  }
+
+  void _handleTap() {
+    if (_state == MascotState.secret) return;
+
+    _tapCount++;
+    _comboTimer?.cancel();
+    _comboTimer = Timer(const Duration(milliseconds: 400), () {
+      _tapCount = 0;
+    });
+
+    if (_tapCount >= 5) {
+      _tapCount = 0;
+      _stateTimer?.cancel();
+      setState(() => _state = MascotState.secret);
+      _animController.forward(from: 0).then((_) {
+        if (mounted) {
+          setState(() => _state = MascotState.idle);
+          _animController.reset();
+        }
+      });
+    } else if (_tapCount == 2) {
+      _setStateWithTimeout(MascotState.bow, const Duration(milliseconds: 500));
+    } else {
+      _setStateWithTimeout(MascotState.blink, const Duration(milliseconds: 200));
+    }
+  }
+
+  void _handleLongPress() {
+    if (_state == MascotState.secret) return;
+    _tapCount = 0;
+    _setStateWithTimeout(MascotState.rare, const Duration(milliseconds: 1000));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    String imagePath = 'assets/mascot/idle.png';
+    switch (_state) {
+      case MascotState.idle:
+        imagePath = 'assets/mascot/idle.png';
+        break;
+      case MascotState.blink:
+        imagePath = 'assets/mascot/blink.png';
+        break;
+      case MascotState.bow:
+        imagePath = 'assets/mascot/bow.png';
+        break;
+      case MascotState.rare:
+      case MascotState.secret:
+        imagePath = 'assets/mascot/rare.png';
+        break;
+    }
+
+    Widget mascotImage = Image.asset(
+      imagePath,
+      width: 64,
+      height: 64,
+      color: context.themePrimary,
+      gaplessPlayback: true,
+    );
+
+    if (_state == MascotState.secret) {
+      mascotImage = RotationTransition(
+        turns: _spinAnimation,
+        child: mascotImage,
+      );
+    }
+
+    return GestureDetector(
+      onTap: _handleTap,
+      onLongPress: _handleLongPress,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 104,
+        height: 104,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: context.themePrimary.withValues(alpha: 0.1),
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: mascotImage,
       ),
     );
   }
