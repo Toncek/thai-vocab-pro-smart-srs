@@ -1,193 +1,210 @@
 {
-  "title_cz": "Sport",
-  "title_sk": "Sport",
-  "title_th": "Sport",
-  "level": "mírně pokročilý",
+  "id": 46,
+  "blockId": 5,
+  "name": "Nákupy, obchod",
+  "orderIndex": 45,
   "words": [
     {
-      "cz": "sport",
-      "sk": "šport",
-      "th": "กีฬา",
-      "czph": "kýlá",
-      "skph": "kýlá"
+      "id": "w_46_0",
+      "th": "ซื้อของ",
+      "cz": "nákupy",
+      "sk": "nákupy",
+      "czph": "sú khóng",
+      "skph": "sú khóng"
     },
     {
-      "cz": "box (thajský)",
-      "sk": "box (thajský)",
-      "th": "มวยไทย",
-      "czph": "muaj thaj",
-      "skph": "muaj thaj"
+      "id": "w_46_1",
+      "th": "พนักงานขายของ",
+      "cz": "zaměstnanec obchodu",
+      "sk": "zamestnanec obchodu",
+      "czph": "phanak ngán kháj khóng",
+      "skph": "phanak ngán kháj khóng"
     },
     {
-      "cz": "fotbal (thajský)",
-      "sk": "fotbal (thajský)",
-      "th": "ตะกร้อ",
-      "czph": "takró",
-      "skph": "takró"
+      "id": "w_46_2",
+      "th": "แคชเชียร์",
+      "cz": "pokladní",
+      "sk": "pokladní",
+      "czph": "khétčíja",
+      "skph": "khétčíja"
     },
     {
-      "cz": "závody lodí",
-      "sk": "závody lodí",
-      "th": "แข่งรือ",
-      "czph": "khéng rúa",
-      "skph": "khéng rúa"
+      "id": "w_46_3",
+      "th": "ลูกค้า",
+      "cz": "zákazník",
+      "sk": "zákazník",
+      "czph": "lúk khá",
+      "skph": "lúk khá"
     },
     {
-      "cz": "sumo",
-      "sk": "sumo",
-      "th": "ซูโม่",
-      "czph": "súmó",
-      "skph": "súmó"
+      "id": "w_46_4",
+      "th": "ถุง",
+      "cz": "taška (nákupní)",
+      "sk": "taška (nákupná)",
+      "czph": "thung",
+      "skph": "thung"
     },
     {
-      "cz": "judo",
-      "sk": "judo",
-      "th": "ยูโด",
-      "czph": "júdó",
-      "skph": "júdó"
+      "id": "w_46_5",
+      "th": "ตะกร้า",
+      "cz": "košík (nákupní)",
+      "sk": "košík (nákupný)",
+      "czph": "takrá",
+      "skph": "takrá"
     },
     {
-      "cz": "karate",
-      "sk": "karate",
-      "th": "คาราเต้",
-      "czph": "kháráté",
-      "skph": "kháráté"
+      "id": "w_46_6",
+      "th": "รถเข็น",
+      "cz": "vozík (nákupní)",
+      "sk": "vozík (nákupný)",
+      "czph": "rot khen",
+      "skph": "rot khen"
     },
     {
-      "cz": "aikido (sport)",
-      "sk": "aikido (šport)",
-      "th": "ไอคิโด",
-      "czph": "aikhydó",
-      "skph": "aikhydó"
+      "id": "w_46_7",
+      "th": "ขนมปัง",
+      "cz": "chléb",
+      "sk": "chlieb",
+      "czph": "khanom pang",
+      "skph": "khanom pang"
     },
     {
-      "cz": "kendo (sport)",
-      "sk": "kendo (sport)",
-      "th": "เคนโด",
-      "czph": "khendó",
-      "skph": "khendó"
+      "id": "w_46_8",
+      "th": "คุ้กกี้",
+      "cz": "pečivo",
+      "sk": "pečivo",
+      "czph": "khuk ký",
+      "skph": "khuk ký"
     },
     {
-      "cz": "závody na koních",
-      "sk": "závody na koňoch",
-      "th": "แข่งม้า",
-      "czph": "khéng má",
-      "skph": "khéng má"
+      "id": "w_46_9",
+      "th": "เค้ก",
+      "cz": "moučník",
+      "sk": "múčník",
+      "czph": "khék",
+      "skph": "khék"
     },
     {
-      "cz": "volejbal",
-      "sk": "volejbal",
-      "th": "วอลเลย์บอล",
-      "czph": "vonlé bón",
-      "skph": "vonlé bón"
+      "id": "w_46_10",
+      "th": "ขนมปังกรอบ",
+      "cz": "sušenky",
+      "sk": "sušienky",
+      "czph": "khanom pang króp",
+      "skph": "khanom pang króp"
     },
     {
-      "cz": "basketbal",
-      "sk": "basketbal",
-      "th": "บาสเกตบอล",
-      "czph": "báskét bón",
-      "skph": "báskét bón"
+      "id": "w_46_11",
+      "th": "แฮม",
+      "cz": "šunka",
+      "sk": "šunka",
+      "czph": "hém",
+      "skph": "hém"
     },
     {
-      "cz": "basebal",
-      "sk": "basebal",
-      "th": "เบสบอล",
-      "czph": "bés bón",
-      "skph": "bés bón"
+      "id": "w_46_12",
+      "th": "เบคอน",
+      "cz": "slanina",
+      "sk": "slanina",
+      "czph": "békhón",
+      "skph": "békhón"
     },
     {
-      "cz": "házená",
-      "sk": "házená",
-      "th": "แฮนด์บอล",
-      "czph": "hén bón",
-      "skph": "hén bón"
+      "id": "w_46_13",
+      "th": "ไส้กรอก",
+      "cz": "klobása",
+      "sk": "klobása",
+      "czph": "sajkrók",
+      "skph": "sajkrók"
     },
     {
-      "cz": "badminton",
-      "sk": "badminton",
-      "th": "แบดมินตัน",
-      "czph": "bétmintan",
-      "skph": "bétmintan"
+      "id": "w_46_14",
+      "th": "แยม",
+      "cz": "marmeláda",
+      "sk": "marmeláda",
+      "czph": "jém",
+      "skph": "jém"
     },
     {
-      "cz": "tenis",
-      "sk": "tenis",
-      "th": "เทนนิส",
-      "czph": "thénýs",
-      "skph": "thénýs"
+      "id": "w_46_15",
+      "th": "เนย",
+      "cz": "máslo",
+      "sk": "maslo",
+      "czph": "néj",
+      "skph": "néj"
     },
     {
-      "cz": "hokej",
-      "sk": "hokej",
-      "th": "ฮอกกี้",
-      "czph": "hóký",
-      "skph": "hóký"
+      "id": "w_46_16",
+      "th": "เนยแข็ง",
+      "cz": "sýr",
+      "sk": "syr",
+      "czph": "néj khéng",
+      "skph": "néj khéng"
     },
     {
-      "cz": "fotbal (evropský)",
-      "sk": "futbal (európsky)",
-      "th": "ฟุตบอล",
-      "czph": "futbón",
-      "skph": "futbón"
+      "id": "w_46_17",
+      "th": "นํ้าผลไม้",
+      "cz": "džus",
+      "sk": "džús",
+      "czph": "nám phonlamáj",
+      "skph": "nám phonlamáj"
     },
     {
-      "cz": "fotbal (americký)",
-      "sk": "futbal (americký)",
-      "th": "อเมริกันฟุตบอล",
-      "czph": "amerykan futbón",
-      "skph": "amerykan futbón"
+      "id": "w_46_18",
+      "th": "นม",
+      "cz": "mléko",
+      "sk": "mlieko",
+      "czph": "nom",
+      "skph": "nom"
     },
     {
-      "cz": "plavání, plavat",
-      "sk": "plávanie, plávať",
-      "th": "ว่ยมํ้า",
-      "czph": "váj nám",
-      "skph": "váj nám"
+      "id": "w_46_19",
+      "th": "ไอศกรีม",
+      "cz": "zmrzlina",
+      "sk": "zmrzlina",
+      "czph": "ajskrým",
+      "skph": "ajskrým"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันชอบเล่นแบดมินตันค่ะ",
-      "cz": "Ráda hraju badminton.",
-      "sk": "Rada hrám bedminton.",
-      "czph": "čan čóp lén bétmintan kha"
+      "id": "s_46_0",
+      "th": "ฉันอยากไปเดินห้างสรรพสินค้าค่ะ",
+      "cz": "Chci se projít po nákupním centru.",
+      "sk": "Chcem sa prejsť po nákupnom centre.",
+      "czph": "čan ják paj dön hángsapphasin khá kha",
+      "skph": "čan ják paj dön hángsapphasin khá kha"
     },
     {
-      "th": "เขาเป็นนักฟุตบอลที่เก่งมากครับ",
-      "cz": "Je to velmi dobrý fotbalista.",
-      "sk": "Je to veľmi dobrý futbalista.",
-      "czph": "khau pen nak futbón thí kéng mák khrap"
+      "id": "s_46_1",
+      "th": "เสื้อตัวนี้ลดราคาไหมครับ",
+      "cz": "Je tato košile ve slevě?",
+      "sk": "Je táto košeľa v zľave?",
+      "czph": "súa túa ný lot rákhá maj khrap",
+      "skph": "súa túa ný lot rákhá maj khrap"
     },
     {
-      "th": "ฉันชอบดูการแข่งขันเทนนิสครับ",
-      "cz": "Rád sleduji tenisové zápasy.",
-      "sk": "Rád sledujem tenisové zápasy.",
-      "czph": "čan čóp dú kán khéng khan thénýs khrap"
+      "id": "s_46_2",
+      "th": "ตะกร้าช้อปปิ้งอยู่ตรงไหนคะ",
+      "cz": "Kde jsou nákupní košíky?",
+      "sk": "Kde sú nákupné košíky?",
+      "czph": "takrá čóp ping jú trong naj kha",
+      "skph": "takrá čóp ping jú trong naj kha"
     },
     {
-      "th": "นี่คือ กีฬา",
-      "cz": "Tohle je sport.",
-      "sk": "Toto je šport.",
-      "czph": "nýkhü kýlá"
+      "id": "s_46_3",
+      "th": "จ่ายด้วยบัตรเครดิตได้ไหมครับ",
+      "cz": "Mohu platit kreditní kartou?",
+      "sk": "Môžem platiť kreditnou kartou?",
+      "czph": "džáj dúaj bat khrédyt daj maj khrap",
+      "skph": "džáj dúaj bat khrédyt daj maj khrap"
     },
     {
-      "th": "มันคือ มวยไทย",
-      "cz": "To je box (thajský).",
-      "sk": "To je box (thajský).",
-      "czph": "mankhü muaj thaj"
-    },
-    {
-      "th": "ตะกร้อ ดีมาก",
-      "cz": "fotbal (thajský) je velmi dobrý.",
-      "sk": "fotbal (thajský) je veľmi dobrý.",
-      "czph": "takró dýmák"
-    },
-    {
-      "th": "แข่งรือ สวยมาก",
-      "cz": "závody lodí je velmi krásný.",
-      "sk": "závody lodí je veľmi krásny.",
-      "czph": "khéng rúa suajmák"
+      "id": "s_46_4",
+      "th": "ขอใบเสร็จรับเงินด้วยค่ะ",
+      "cz": "Prosím, dejte mi účtenku.",
+      "sk": "Prosím, dajte mi účtenku.",
+      "czph": "khó baj set rap ngen dúaj kha",
+      "skph": "khó baj set rap ngen dúaj kha"
     }
-  ],
-  "chapter_id": 46
+  ]
 }

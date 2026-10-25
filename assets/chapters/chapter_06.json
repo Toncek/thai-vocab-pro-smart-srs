@@ -1,193 +1,250 @@
 {
-  "title_cz": "Spojky, předložky",
-  "title_sk": "Spojky, předložky",
-  "title_th": "Spojky, předložky",
-  "level": "mírně pokročilý",
+  "id": 6,
+  "blockId": 1,
+  "name": "Čas a dny",
+  "orderIndex": 5,
   "words": [
     {
-      "cz": "spojky,předložky",
-      "sk": "spojky,predložky",
-      "th": "สันธาน, บุพบท",
-      "czph": "san thán, bup bot",
-      "skph": "san thán, bup bot"
+      "id": "w_6_0",
+      "th": "เวลา",
+      "cz": "čas",
+      "sk": "čas",
+      "czph": "velá",
+      "skph": "velá"
     },
     {
-      "cz": "a",
-      "sk": "a",
-      "th": "และ",
-      "czph": "le",
-      "skph": "le"
+      "id": "w_6_1",
+      "th": "วัน",
+      "cz": "den",
+      "sk": "deň",
+      "czph": "van",
+      "skph": "van"
     },
     {
-      "cz": "s",
-      "sk": "s",
-      "th": "กับ",
-      "czph": "kap",
-      "skph": "kap"
+      "id": "w_6_2",
+      "th": "เดือน",
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "czph": "dúan",
+      "skph": "dúan"
     },
     {
-      "cz": "ale",
-      "sk": "ale",
-      "th": "แต่",
-      "czph": "té",
-      "skph": "té"
+      "id": "w_6_3",
+      "th": "วันนี้",
+      "cz": "dnes",
+      "sk": "dnes",
+      "czph": "van ný",
+      "skph": "van ný"
     },
     {
-      "cz": "nebo",
-      "sk": "alebo",
-      "th": "หรือ",
-      "czph": "rú",
-      "skph": "rú"
+      "id": "w_6_4",
+      "th": "พรุ่งนี้",
+      "cz": "zítra",
+      "sk": "zajtra",
+      "czph": "phrung ný",
+      "skph": "phrung ný"
     },
     {
-      "cz": "že",
-      "sk": "že",
-      "th": "ว่า",
-      "czph": "vá",
-      "skph": "vá"
+      "id": "w_6_5",
+      "th": "เมื่อวาน",
+      "cz": "včera",
+      "sk": "včera",
+      "czph": "múa ván",
+      "skph": "múa ván"
     },
     {
-      "cz": "bez",
-      "sk": "bez",
-      "th": "โดยไม่",
-      "czph": "dój maj",
-      "skph": "dój maj"
+      "id": "w_6_6",
+      "th": "เช้า",
+      "cz": "ráno",
+      "sk": "ráno",
+      "czph": "čao",
+      "skph": "čao"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้น",
-      "czph": "vén",
-      "skph": "vén"
+      "id": "w_6_7",
+      "th": "บ่าย",
+      "cz": "odpoledne",
+      "sk": "poobedie",
+      "czph": "báj",
+      "skph": "báj"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "เว้นแต่",
-      "czph": "vén té",
-      "skph": "vén té"
+      "id": "w_6_8",
+      "th": "เย็น",
+      "cz": "večer",
+      "sk": "večer",
+      "czph": "jen",
+      "skph": "jen"
     },
     {
-      "cz": "kromě",
-      "sk": "okrem",
-      "th": "ยกเว้น",
-      "czph": "jok vén",
-      "skph": "jok vén"
+      "id": "w_6_9",
+      "th": "คืน",
+      "cz": "noc",
+      "sk": "noc",
+      "czph": "khún",
+      "skph": "khún"
     },
     {
-      "cz": "z (odkud)",
-      "sk": "z (odkiaľ)",
-      "th": "จาก",
-      "czph": "džák",
-      "skph": "džák"
+      "id": "w_6_10",
+      "th": "วันจันทร์",
+      "cz": "pondělí",
+      "sk": "pondelok",
+      "czph": "van džan",
+      "skph": "van džan"
     },
     {
-      "cz": "v (uvnitř)",
-      "sk": "v (vnútri)",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj"
+      "id": "w_6_11",
+      "th": "วันอังคาร",
+      "cz": "úterý",
+      "sk": "utorok",
+      "czph": "van anghán",
+      "skph": "van anghán"
     },
     {
-      "cz": "v",
-      "sk": "v",
-      "th": "ภายใน",
-      "czph": "pháj naj",
-      "skph": "pháj naj"
+      "id": "w_6_12",
+      "th": "วันพุธ",
+      "cz": "středa",
+      "sk": "streda",
+      "czph": "van phut",
+      "skph": "van phut"
     },
     {
-      "cz": "na",
-      "sk": "na",
-      "th": "บน",
-      "czph": "bon",
-      "skph": "bon"
+      "id": "w_6_13",
+      "th": "วันพฤหัสบดี",
+      "cz": "čtvrtek",
+      "sk": "štvrtok",
+      "czph": "van phin hat bodý",
+      "skph": "van phin hat bodý"
     },
     {
-      "cz": "pod",
-      "sk": "pod",
-      "th": "ใต้",
-      "czph": "táj",
-      "skph": "taj"
+      "id": "w_6_14",
+      "th": "วันศุกร์",
+      "cz": "pátek",
+      "sk": "piatok",
+      "czph": "van suk",
+      "skph": "van suk"
     },
     {
-      "cz": "do (místně)",
-      "sk": "do (miestne)",
-      "th": "ที",
-      "czph": "thý",
-      "skph": "thý"
+      "id": "w_6_15",
+      "th": "วันเสาร์",
+      "cz": "sobota",
+      "sk": "sobota",
+      "czph": "van sao",
+      "skph": "van sao"
     },
     {
-      "cz": "k (směrem k …)",
-      "sk": "k (smerom k …)",
-      "th": "ทิศ",
-      "czph": "thyt",
-      "skph": "thyt"
+      "id": "w_6_16",
+      "th": "วันอาทิตย์",
+      "cz": "neděle",
+      "sk": "nedeľa",
+      "czph": "van áthyt",
+      "skph": "van áthyt"
     },
     {
-      "cz": "podél, po",
-      "sk": "popri, po",
-      "th": "ตาม",
-      "czph": "thám",
-      "skph": "thám"
+      "id": "w_6_17",
+      "th": "ชั่วโมง",
+      "cz": "hodina",
+      "sk": "hodina",
+      "czph": "čúa móng",
+      "skph": "čúa móng"
     },
     {
-      "cz": "čím, s čím, přes, skrz",
-      "sk": "čím, s čím, cez, skrz",
-      "th": "ทาง",
-      "czph": "tháng",
-      "skph": "tháng"
+      "id": "w_6_18",
+      "th": "นาที",
+      "cz": "minuta",
+      "sk": "minúta",
+      "czph": "náthý",
+      "skph": "náthý"
     },
     {
-      "cz": "čím (pomocí čeho)",
-      "sk": "čím (pomocou čoho)",
-      "th": "ด้วย",
-      "czph": "dúaj",
-      "skph": "dúaj"
+      "id": "w_6_19",
+      "th": "ตอนนี้",
+      "cz": "teď",
+      "sk": "teraz",
+      "czph": "tón ný",
+      "skph": "tón ný"
     }
   ],
   "sentences": [
     {
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "czph": "kham ný pén vá a raj khrap"
+      "id": "s_6_0",
+      "th": "วันนี้วันจันทร์",
+      "cz": "Dnes je pondělí.",
+      "sk": "Dnes je pondelok.",
+      "czph": "van ný van džan",
+      "skph": "van ný van džan"
     },
     {
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "czph": "khóp khun thí són čan kha"
+      "id": "s_6_1",
+      "th": "พรุ่งนี้วันอังคาร",
+      "cz": "Zítra je úterý.",
+      "sk": "Zajtra je utorok.",
+      "czph": "phrung ný van anghán",
+      "skph": "phrung ný van anghán"
     },
     {
-      "th": "นี่คือ สันธาน, บุพบท",
-      "cz": "Tohle je spojky,předložky.",
-      "sk": "Toto je spojky,predložky.",
-      "czph": "nýkhü santhána, bupbot"
+      "id": "s_6_2",
+      "th": "ตอนเช้า",
+      "cz": "Ráno.",
+      "sk": "Ráno.",
+      "czph": "tón čao",
+      "skph": "tón čao"
     },
     {
-      "th": "มันคือ และ",
-      "cz": "To je a.",
-      "sk": "To je a.",
-      "czph": "mankhü le"
+      "id": "s_6_3",
+      "th": "เจอกันตอนบ่าย",
+      "cz": "Uvidíme se odpoledne.",
+      "sk": "Uvidíme sa poobede.",
+      "czph": "džéó kan tón báj",
+      "skph": "džéó kan tón báj"
     },
     {
-      "th": "กับ ดีมาก",
-      "cz": "s je velmi dobrý.",
-      "sk": "s je veľmi dobrý.",
-      "czph": "kap dýmák"
+      "id": "s_6_4",
+      "th": "เมื่อวานสนุกมาก",
+      "cz": "Včera to byla zábava.",
+      "sk": "Včera to bola zábava.",
+      "czph": "múa ván sanuk mák",
+      "skph": "múa ván sanuk mák"
     },
     {
-      "th": "แต่ สวยมาก",
-      "cz": "ale je velmi krásný.",
-      "sk": "ale je veľmi krásny.",
-      "czph": "té suajmák"
+      "id": "s_6_5",
+      "th": "ตอนนี้เวลาเท่าไหร่",
+      "cz": "Kolik je teď hodin?",
+      "sk": "Koľko je teraz hodín?",
+      "czph": "tón ný velá thao raj",
+      "skph": "tón ný velá thao raj"
     },
     {
-      "th": "นั่นคือ หรือ",
-      "cz": "Tamto je nebo.",
-      "sk": "Tamto je alebo.",
-      "czph": "nankhü rú"
+      "id": "s_6_6",
+      "th": "สามชั่วโมง",
+      "cz": "Tři hodiny.",
+      "sk": "Tri hodiny.",
+      "czph": "sám čúa móng",
+      "skph": "sám čúa móng"
+    },
+    {
+      "id": "s_6_7",
+      "th": "เจอกันวันศุกร์",
+      "cz": "Uvidíme se v pátek.",
+      "sk": "Uvidíme sa v piatok.",
+      "czph": "džéó kan van suk",
+      "skph": "džéó kan van suk"
+    },
+    {
+      "id": "s_6_8",
+      "th": "ตอนเย็นกินข้าว",
+      "cz": "Večer jím jídlo.",
+      "sk": "Večer jem jedlo.",
+      "czph": "tón jen kin kháu",
+      "skph": "tón jen kin kháu"
+    },
+    {
+      "id": "s_6_9",
+      "th": "เดือนนี้",
+      "cz": "Tento měsíc.",
+      "sk": "Tento mesiac.",
+      "czph": "dúan ný",
+      "skph": "dúan ný"
     }
-  ],
-  "chapter_id": 6
+  ]
 }

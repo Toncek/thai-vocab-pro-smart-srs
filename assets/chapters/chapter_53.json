@@ -1,193 +1,210 @@
 {
-  "title_cz": "Náboženství",
-  "title_sk": "Náboženství",
-  "title_th": "Náboženství",
-  "level": "pokročilý",
+  "id": 53,
+  "blockId": 6,
+  "name": "Lidské tělo - hlava, oko",
+  "orderIndex": 52,
   "words": [
     {
-      "cz": "náboženství",
-      "sk": "náboženstvo",
-      "th": "ศาสนา",
-      "czph": "sátsaná",
-      "skph": "sátsaná"
+      "id": "w_53_0",
+      "th": "ร่างกายมนุษย์",
+      "cz": "lidské tělo",
+      "sk": "ľudské telo",
+      "czph": "ráng káj manut",
+      "skph": "ráng káj manut"
     },
     {
-      "cz": "modlit se",
-      "sk": "modliť sa",
-      "th": "สวดมนต์",
-      "czph": "súat mon",
-      "skph": "súat mon"
+      "id": "w_53_1",
+      "th": "ใบหน้า",
+      "cz": "obličej",
+      "sk": "tvár",
+      "czph": "baj ná",
+      "skph": "baj ná"
     },
     {
-      "cz": "věřit (obecně)",
-      "sk": "věřit (obecně)",
-      "th": "เชื่อ",
-      "czph": "čúa",
-      "skph": "čúa"
+      "id": "w_53_2",
+      "th": "ตา",
+      "cz": "oko",
+      "sk": "oko",
+      "czph": "tá",
+      "skph": "tá"
     },
     {
-      "cz": "milodar (církvi)",
-      "sk": "milodar (cirkev)",
-      "th": "ทําบุญ",
-      "czph": "tham bun",
-      "skph": "tham bun"
+      "id": "w_53_3",
+      "th": "จอน",
+      "cz": "kotlety (vlasy)",
+      "sk": "kotelky (vlasy)",
+      "czph": "džón",
+      "skph": "džón"
     },
     {
-      "cz": "dar (almužna buddh. mnichovi)",
-      "sk": "dar (almužna buddh. mnichovi)",
-      "th": "ตักบาตร",
-      "czph": "tak bát",
-      "skph": "tak bát"
+      "id": "w_53_4",
+      "th": "แสกผม",
+      "cz": "pěšinka",
+      "sk": "čelo",
+      "czph": "sék phom",
+      "skph": "sék phom"
     },
     {
-      "cz": "dar (peněžní, církvi, mnichům)",
-      "sk": "dar (peněžní, církvi, mnichům)",
-      "th": "ปัจจัย",
-      "czph": "pat džaj",
-      "skph": "pat džaj"
+      "id": "w_53_5",
+      "th": "หู",
+      "cz": "ucho",
+      "sk": "ucho",
+      "czph": "hú",
+      "skph": "hú"
     },
     {
-      "cz": "obětovat (dát dary na oltář)",
-      "sk": "obětovat (dát dary na oltář)",
-      "th": "บวงสรวง",
-      "czph": "búang súang",
-      "skph": "búang súang"
+      "id": "w_53_6",
+      "th": "จมูก",
+      "cz": "nos",
+      "sk": "nos",
+      "czph": "džamúk",
+      "skph": "džamúk"
     },
     {
-      "cz": "obětovat (dát dary mnichům)",
-      "sk": "obětovat (dát dary mnichům)",
-      "th": "ถวาย",
-      "czph": "tha váj",
-      "skph": "tha váj"
+      "id": "w_53_7",
+      "th": "แก้ม",
+      "cz": "tvář, líc",
+      "sk": "tvár, líca",
+      "czph": "kém",
+      "skph": "kém"
     },
     {
-      "cz": "Mahajana (nábož.)",
-      "sk": "Mahajana (nábož.)",
-      "th": "นิกายมหายาน",
-      "czph": "nykáj maháján",
-      "skph": "nykáj maháján"
+      "id": "w_53_8",
+      "th": "รูจมูก",
+      "cz": "nosní dírka",
+      "sk": "nosní dírka",
+      "czph": "rú džamúk",
+      "skph": "rú džamúk"
     },
     {
-      "cz": "Hinajana (nábož.)",
-      "sk": "Hinajana (nábož.)",
-      "th": "นิกายหินยาน",
-      "czph": "nykáj hynaján",
-      "skph": "nykáj hynaján"
+      "id": "w_53_9",
+      "th": "ขากรรไกร",
+      "cz": "čelist",
+      "sk": "čelist",
+      "czph": "khá kankraj",
+      "skph": "khá kankraj"
     },
     {
-      "cz": "protestantství",
-      "sk": "protestantizmus",
-      "th": "นิกายโปรแตสแตนท์",
-      "czph": "nykáj prótéstén",
-      "skph": "nykáj prótéstén"
+      "id": "w_53_10",
+      "th": "หนวด",
+      "cz": "knír",
+      "sk": "brk",
+      "czph": "nuat",
+      "skph": "nuat"
     },
     {
-      "cz": "katolicismus",
-      "sk": "katolicizmus",
-      "th": "นิกายแคธอลิก",
-      "czph": "nykáj khéthólik",
-      "skph": "nykáj khéthólik"
+      "id": "w_53_11",
+      "th": "เครา",
+      "cz": "bradka",
+      "sk": "bradka",
+      "czph": "khrau",
+      "skph": "khrau"
     },
     {
-      "cz": "buddhismus",
-      "sk": "buddhizmus",
-      "th": "ศาสนาพุทธ",
-      "czph": "sátsaná phut",
-      "skph": "sátsaná phut"
+      "id": "w_53_12",
+      "th": "หน้าผาก",
+      "cz": "čelo",
+      "sk": "čelo",
+      "czph": "ná phák",
+      "skph": "ná phák"
     },
     {
-      "cz": "chrám",
-      "sk": "chrám",
-      "th": "วัด",
-      "czph": "vat",
-      "skph": "vat"
+      "id": "w_53_13",
+      "th": "ลิ้น",
+      "cz": "jazyk",
+      "sk": "jazyk",
+      "czph": "lin",
+      "skph": "lin"
     },
     {
-      "cz": "mnich",
-      "sk": "mnich",
-      "th": "พระ",
-      "czph": "phra",
-      "skph": "phra"
+      "id": "w_53_14",
+      "th": "ฟัน",
+      "cz": "zub, zuby",
+      "sk": "zub, zuby",
+      "czph": "fan",
+      "skph": "fan"
     },
     {
-      "cz": "mniška",
-      "sk": "mníška",
-      "th": "ชี",
-      "czph": "čí",
-      "skph": "čí"
+      "id": "w_53_15",
+      "th": "ริมฝฺปาก",
+      "cz": "rty, ret",
+      "sk": "pery, ret",
+      "czph": "rym fí pák",
+      "skph": "rym fí pák"
     },
     {
-      "cz": "oltář, svatyně",
-      "sk": "oltár, svätyňa",
-      "th": "หิ้งพระ",
-      "czph": "hyng phra",
-      "skph": "hyng phra"
+      "id": "w_53_16",
+      "th": "คิ้ว",
+      "cz": "obočí",
+      "sk": "obočie",
+      "czph": "khýu",
+      "skph": "khýu"
     },
     {
-      "cz": "svíčka",
-      "sk": "sviečka",
-      "th": "เทียน",
-      "czph": "thýjan",
-      "skph": "thýjan"
+      "id": "w_53_17",
+      "th": "เปลือกตา",
+      "cz": "oční víčko",
+      "sk": "očná viečko",
+      "czph": "plúak tá",
+      "skph": "plúak tá"
     },
     {
-      "cz": "tyčinka (vonná)",
-      "sk": "tyčinka (voňavá)",
-      "th": "ธูป",
-      "czph": "thúp",
-      "skph": "thúp"
+      "id": "w_53_18",
+      "th": "ขนตา",
+      "cz": "řasa (oční)",
+      "sk": "řasa (oční)",
+      "czph": "khon tá",
+      "skph": "khon tá"
     },
     {
-      "cz": "obraz Buddhy",
-      "sk": "obraz Buddhu",
-      "th": "พระพุทธรูป",
-      "czph": "phra phut tha rúp",
-      "skph": "phra phut tha rúp"
+      "id": "w_53_19",
+      "th": "ม่านตา",
+      "cz": "duhovka (oční)",
+      "sk": "duhovka (očná)",
+      "czph": "mán tá",
+      "skph": "mán tá"
     }
   ],
   "sentences": [
     {
-      "th": "คนไทยส่วนใหญ่นับถือศาสนาพุทธครับ",
-      "cz": "Většina Thajců jsou buddhisté.",
-      "sk": "Väčšina Thajčanov sú budhisti.",
-      "czph": "khon thaj suan jaj nap thü sátsaná phut khrap"
+      "id": "s_53_0",
+      "th": "เขาปวดหัวมากครับ",
+      "cz": "Velmi ho bolí hlava.",
+      "sk": "Veľmi ho bolí hlava.",
+      "czph": "khau puat hua mák khrap",
+      "skph": "khau puat hua mák khrap"
     },
     {
-      "th": "ฉันไปสวดมนต์ที่วัดทุกวันอาทิตย์ค่ะ",
-      "cz": "Každou neděli chodím do chrámu odříkávat modlitby.",
-      "sk": "Každú nedeľu chodím do chrámu odriekať modlitby.",
-      "czph": "čan paj súat mon thí vat thuk van áthyt kha"
+      "id": "s_53_1",
+      "th": "ดวงตาของเธอสวยงามมากค่ะ",
+      "cz": "Její oči jsou velmi krásné.",
+      "sk": "Jej oči sú veľmi krásne.",
+      "czph": "duang tá khóng thé suaj gám mák kha",
+      "skph": "duang tá khóng thé suaj gám mák kha"
     },
     {
-      "th": "พระสงฆ์กำลังบิณฑบาตตอนเช้า",
-      "cz": "Mniši vybírají ranní almužny.",
-      "sk": "Mnísi vyberajú ranné almužny.",
-      "czph": "phra song kam lang bintha bát tón čao"
+      "id": "s_53_2",
+      "th": "จมูกคัดหายใจไม่ออกครับ",
+      "cz": "Mám ucpaný nos a nemohu dýchat.",
+      "sk": "Mám upchatý nos a nemôžem dýchať.",
+      "czph": "džamúk khat háj džaj maj aok khrap",
+      "skph": "džamúk khat háj džaj maj aok khrap"
     },
     {
-      "th": "เราเคารพศาสนาของทุกคนค่ะ",
-      "cz": "Respektujeme náboženství všech.",
-      "sk": "Rešpektujeme náboženstvo všetkých.",
-      "czph": "rao khao rop sátsaná khóng thuk khon kha"
+      "id": "s_53_3",
+      "th": "ผมยาวแล้วต้องไปตัดค่ะ",
+      "cz": "Vlasy už mám dlouhé, musím se nechat ostříhat.",
+      "sk": "Vlasy už mám dlhé, musím sa dať ostrihať.",
+      "czph": "phom jáu léu tóng paj tat kha",
+      "skph": "phom jáu léu tóng paj tat kha"
     },
     {
-      "th": "นี่คือ เชื่อ",
-      "cz": "Tohle je věřit (obecně).",
-      "sk": "Toto je věřit (obecně).",
-      "czph": "nýkhü čúa"
-    },
-    {
-      "th": "มันคือ ทําบุญ",
-      "cz": "To je milodar (církvi).",
-      "sk": "To je milodar (cirkev).",
-      "czph": "mankhü tham bun"
-    },
-    {
-      "th": "ตักบาตร ดีมาก",
-      "cz": "dar (almužna buddh. mnichovi) je velmi dobrý.",
-      "sk": "dar (almužna buddh. mnichovi) je veľmi dobrý.",
-      "czph": "tak bát dýmák"
+      "id": "s_53_4",
+      "th": "ช่วยเปิดหูฟังหน่อยครับ",
+      "cz": "Otevřete uši a poslouchejte.",
+      "sk": "Otvorte uši a počúvajte.",
+      "czph": "čuaj pöt hú fang nój khrap",
+      "skph": "čuaj pöt hú fang nój khrap"
     }
-  ],
-  "chapter_id": 53
+  ]
 }

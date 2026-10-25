@@ -1,193 +1,210 @@
 {
-  "title_cz": "Abeceda - souhlásky",
-  "title_sk": "Abeceda - souhlásky",
-  "title_th": "Abeceda - souhlásky",
-  "level": "mírně pokročilý",
+  "id": 56,
+  "blockId": 6,
+  "name": "Zdravotní péče - nemocnice",
+  "orderIndex": 55,
   "words": [
     {
-      "cz": "abeceda",
-      "sk": "abeceda",
-      "th": "อักขระ",
-      "czph": "ak kcha rá",
-      "skph": "ak kcha rá"
+      "id": "w_56_0",
+      "th": "การรักษาพยาบาล",
+      "cz": "zdravotní péče",
+      "sk": "zdravotná starostlivosť",
+      "czph": "kánraksá phajábán",
+      "skph": "kánraksá phajábán"
     },
     {
-      "cz": "souhlásky",
-      "sk": "súhlásky",
-      "th": "อักษร",
-      "czph": "ak son",
-      "skph": "ak son"
+      "id": "w_56_1",
+      "th": "โรงพยาบาล",
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "czph": "róng pha já bán",
+      "skph": "róng pha já bán"
     },
     {
-      "cz": "kó kaj",
-      "sk": "kó kaj",
-      "th": "ก ไก่",
-      "czph": "kuře",
-      "skph": "kuře"
+      "id": "w_56_2",
+      "th": "แผนกตา",
+      "cz": "oční (oddělení)",
+      "sk": "oční (oddělení)",
+      "czph": "phanék tá",
+      "skph": "phanék tá"
     },
     {
-      "cz": "khó khaj",
-      "sk": "khó khaj",
-      "th": "ข ไข่",
-      "czph": "vejce",
-      "skph": "vejce"
+      "id": "w_56_3",
+      "th": "แผนกศัลยกรรม",
+      "cz": "chirurgie",
+      "sk": "chirurgia",
+      "czph": "phanék sanjakam",
+      "skph": "phanék sanjakam"
     },
     {
-      "cz": "khó khúat",
-      "sk": "khó khúat",
-      "th": "ฃ ฃวด",
-      "czph": "lahev (neužívá se)",
-      "skph": "lahev (neužívá se)"
+      "id": "w_56_4",
+      "th": "แผนกอายุรกรรม",
+      "cz": "vnitřní lék.(interna)",
+      "sk": "vnútorná lek. (interná)",
+      "czph": "phanék ájurakam",
+      "skph": "phanék ájurakam"
     },
     {
-      "cz": "khó khváj",
-      "sk": "khó khváj",
-      "th": "ค ควาย",
-      "czph": "bůvol",
-      "skph": "bůvol"
+      "id": "w_56_5",
+      "th": "แผนกสูตินารีเวช",
+      "cz": "porodnictví a gynekol.",
+      "sk": "porodníctvo a gynekológia",
+      "czph": "phanék sútynárývét",
+      "skph": "phanék sútynárývét"
     },
     {
-      "cz": "khó khon",
-      "sk": "khó khon",
-      "th": "ฅ ฅน",
-      "czph": "osoba (neužívá se)",
-      "skph": "osoba (neužívá se)"
+      "id": "w_56_6",
+      "th": "แผนกทันตกรรม",
+      "cz": "zubní (oddělení)",
+      "sk": "zubné (oddelenie)",
+      "czph": "phanék thantakam",
+      "skph": "phanék thantakam"
     },
     {
-      "cz": "khó rakhang",
-      "sk": "khó rakhang",
-      "th": "ฆ ระฆัง",
-      "czph": "zvon",
-      "skph": "zvon"
+      "id": "w_56_7",
+      "th": "แผนกโรคผิวหนัง",
+      "cz": "kožní (oddělení)",
+      "sk": "kožné (oddelenie)",
+      "czph": "phanék rók phjú nang",
+      "skph": "phanék rók phjú nang"
     },
     {
-      "cz": "ngó ngú",
-      "sk": "ngó ngú",
-      "th": "ง งู",
-      "czph": "had",
-      "skph": "had"
+      "id": "w_56_8",
+      "th": "แผนกเด็ก",
+      "cz": "dětské (oddělení)",
+      "sk": "dětské (oddělení)",
+      "czph": "phanék dek",
+      "skph": "phanék dek"
     },
     {
-      "cz": "džó džán",
-      "sk": "džó džán",
-      "th": "จ จาน",
-      "czph": "talíř",
-      "skph": "talíř"
+      "id": "w_56_9",
+      "th": "แผนกศัลยกรรมตกแต่ง",
+      "cz": "plastická chirurgie",
+      "sk": "plastická chirurgia",
+      "czph": "phanék sanjakam tokténg",
+      "skph": "phanék sanjakam tokténg"
     },
     {
-      "cz": "čó čing",
-      "sk": "čó čing",
-      "th": "ฉ ฉิ่ง",
-      "czph": "činel, zvonky",
-      "skph": "činel, zvonky"
+      "id": "w_56_10",
+      "th": "แผนกหู คอ จมูก",
+      "cz": "ušní, krční, nosní",
+      "sk": "ušné, krčné, nosné",
+      "czph": "phanék hú, khó, džamúk",
+      "skph": "phanék hú, khó, džamúk"
     },
     {
-      "cz": "čó čáng",
-      "sk": "čó čáng",
-      "th": "ช ช้าง",
-      "czph": "slon",
-      "skph": "slon"
+      "id": "w_56_11",
+      "th": "แผนกโรคทางเดินปัสสาวะ",
+      "cz": "urologie",
+      "sk": "urológia",
+      "czph": "phanék rókthángdén patsáva",
+      "skph": "phanék rókthángdén patsáva"
     },
     {
-      "cz": "só só",
-      "sk": "só só",
-      "th": "ซ โซ่",
-      "czph": "řetěz",
-      "skph": "řetěz"
+      "id": "w_56_12",
+      "th": "แผนกประสาทวิทยา",
+      "cz": "neurologie",
+      "sk": "neurológia",
+      "czph": "phanék prasát vythajá",
+      "skph": "phanék prasát vythajá"
     },
     {
-      "cz": "čó kačé",
-      "sk": "čó kačé",
-      "th": "ฌ กะเฌอ",
-      "czph": "strom, rostlina",
-      "skph": "strom, rostlina"
+      "id": "w_56_13",
+      "th": "การผ่าตัด",
+      "cz": "operace",
+      "sk": "operácia",
+      "czph": "kánphátat",
+      "skph": "kánphátat"
     },
     {
-      "cz": "jó jing",
-      "sk": "jó jing",
-      "th": "ญ หญิง",
-      "czph": "žena",
-      "skph": "žena"
+      "id": "w_56_14",
+      "th": "ห้องตรวจโรค",
+      "cz": "vyšetřovna",
+      "sk": "vyšetřovna",
+      "czph": "hong truat rók",
+      "skph": "hong truat rók"
     },
     {
-      "cz": "dó čadá",
-      "sk": "dó čadá",
-      "th": "ฎ ชฎา",
-      "czph": "koruna tanečnic",
-      "skph": "koruna tanečnic"
+      "id": "w_56_15",
+      "th": "คลีนิค",
+      "cz": "klinika",
+      "sk": "klinika",
+      "czph": "khlínyk",
+      "skph": "khlínyk"
     },
     {
-      "cz": "tó patak",
-      "sk": "tó patak",
-      "th": "ฏ ปฏัก (ประตัก)",
-      "czph": "kopí, bodec",
-      "skph": "kopí, bodec"
+      "id": "w_56_16",
+      "th": "การประกันสขุ ภาพ",
+      "cz": "zdravotní pojištění",
+      "sk": "zdravotné poistenie",
+      "czph": "kánprakan sukhapháp",
+      "skph": "kánprakan sukhapháp"
     },
     {
-      "cz": "tó thán",
-      "sk": "tó thán",
-      "th": "ฐ ฐาน",
-      "czph": "podstavec, základ",
-      "skph": "podstavec, základ"
+      "id": "w_56_17",
+      "th": "การรักษาพยาบาล",
+      "cz": "nemocniční léčba",
+      "sk": "nemocničná liečba",
+      "czph": "kánraksá phajábán",
+      "skph": "kánraksá phajábán"
     },
     {
-      "cz": "thó monthó",
-      "sk": "thó monthó",
-      "th": "ฑ มณโฑ",
-      "czph": "monthó (bájná postava)",
-      "skph": "monthó (bájná postava)"
+      "id": "w_56_18",
+      "th": "ป็วย/ไม่สบาย",
+      "cz": "nemocný",
+      "sk": "chorý",
+      "czph": "puaj / majsabáj",
+      "skph": "puaj / majsabáj"
     },
     {
-      "cz": "thó phú thau",
-      "sk": "thó phú thau",
-      "th": "ฒ ผู้เฒ่า",
-      "czph": "starý muž, vážená osoba",
-      "skph": "starý muž, vážená osoba"
+      "id": "w_56_19",
+      "th": "หายป็วย",
+      "cz": "uzdravit",
+      "sk": "vyliečiť",
+      "czph": "háj puaj",
+      "skph": "háj puaj"
     }
   ],
   "sentences": [
     {
-      "th": "ก ไก่ เป็นพยัญชนะตัวแรก",
-      "cz": "Kor Kai je první souhláska.",
-      "sk": "Kor Kai je prvá spoluhláska.",
-      "czph": "ka kaj pen phajan čona túa rék"
+      "id": "s_56_0",
+      "th": "โรงพยาบาลอยู่ไกลจากที่นี่ไหมครับ",
+      "cz": "Je nemocnice daleko odsud?",
+      "sk": "Je nemocnica ďaleko odtiaľto?",
+      "czph": "róng pha já bán jú klaj džák thí ný maj khrap",
+      "skph": "róng pha já bán jú klaj džák thí ný maj khrap"
     },
     {
-      "th": "ข ไข่ เขียนอย่างไรคะ",
-      "cz": "Jak se píše khor khai?",
-      "sk": "Ako sa píše khor khai?",
-      "czph": "kha khaj khýjan jáng raj kha"
+      "id": "s_56_1",
+      "th": "ฉันจะไปเยี่ยมเพื่อนที่โรงพยาบาลค่ะ",
+      "cz": "Jdu navštívit přítele v nemocnici.",
+      "sk": "Idem navštíviť priateľa v nemocnici.",
+      "czph": "čan dža paj jiam phúan thí róng pha já bán kha",
+      "skph": "čan dža paj jiam phúan thí róng pha já bán kha"
     },
     {
-      "th": "อักษรนี้อ่านว่าอะไร",
-      "cz": "Jak se čte toto písmeno?",
-      "sk": "Ako sa číta toto písmeno?",
-      "czph": "ak son ný án vá a raj"
+      "id": "s_56_2",
+      "th": "หมออยู่ในห้องฉุกเฉินครับ",
+      "cz": "Lékař je na pohotovosti.",
+      "sk": "Lekár je na pohotovosti.",
+      "czph": "mó jú naj hóng čuk čön khrap",
+      "skph": "mó jú naj hóng čuk čön khrap"
     },
     {
-      "th": "นี่คือ อักขระ",
-      "cz": "Tohle je abeceda.",
-      "sk": "Toto je abeceda.",
-      "czph": "nýkhü ak kcha rá"
+      "id": "s_56_3",
+      "th": "พยาบาลใจดีมาก",
+      "cz": "Zdravotní sestra je velmi milá.",
+      "sk": "Zdravotná sestra je veľmi milá.",
+      "czph": "phajá bán džaj dý mák",
+      "skph": "phajá bán džaj dý mák"
     },
     {
-      "th": "มันคือ ฃ ฃวด",
-      "cz": "To je khó khúat.",
-      "sk": "To je khó khúat.",
-      "czph": "mankhü kha khuat"
-    },
-    {
-      "th": "ค ควาย ดีมาก",
-      "cz": "khó khváj je velmi dobrý.",
-      "sk": "khó khváj je veľmi dobrý.",
-      "czph": "kha khváj dýmák"
-    },
-    {
-      "th": "ฅ ฅน สวยมาก",
-      "cz": "khó khon je velmi krásný.",
-      "sk": "khó khon je veľmi krásny.",
-      "czph": "kha khon suajmák"
+      "id": "s_56_4",
+      "th": "กรุณากรอกประวัติผู้ป่วยค่ะ",
+      "cz": "Prosím, vyplňte kartu pacienta.",
+      "sk": "Prosím, vyplňte kartu pacienta.",
+      "czph": "kun ná krók pona vaty phú puaj kha",
+      "skph": "kun ná krók pona vaty phú puaj kha"
     }
-  ],
-  "chapter_id": 56
+  ]
 }

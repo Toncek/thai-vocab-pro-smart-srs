@@ -1,193 +1,66 @@
 {
-  "title_cz": "Automobil - uvnitř",
-  "title_sk": "Automobil - uvnitř",
-  "title_th": "Automobil - uvnitř",
-  "level": "pokročilý",
+  "id": 23,
+  "blockId": 3,
+  "name": "Abeceda - samohlásky",
+  "orderIndex": 22,
   "words": [
     {
-      "cz": "auto",
-      "sk": "auto",
-      "th": "รถยนต์",
-      "czph": "rot jon",
-      "skph": "rot jon"
+      "id": "w_23_0",
+      "th": "อักขระ",
+      "cz": "abeceda",
+      "sk": "abeceda",
+      "czph": "ak kcha rá",
+      "skph": "ak kcha rá"
     },
     {
-      "cz": "sedadlo řidiče",
-      "sk": "sedadlo vodiča",
-      "th": "ที่นั่งคนขับ",
-      "czph": "thý nang khon khap",
-      "skph": "thý nang khon khap"
-    },
-    {
-      "cz": "sedadlo přední",
-      "sk": "sedadlo přední",
-      "th": "ที่นั่งด้านหน้า",
-      "czph": "thý nang dán ná",
-      "skph": "thý nang dán ná"
-    },
-    {
-      "cz": "pás bezpečnostní",
-      "sk": "bezpečnostný pás",
-      "th": "เข็มขัดนิรภัย",
-      "czph": "khem khat nyraphaj",
-      "skph": "khem khat nyraphaj"
-    },
-    {
-      "cz": "volant",
-      "sk": "volant",
-      "th": "พวงมาลัย",
-      "czph": "phuang málaj",
-      "skph": "phuang málaj"
-    },
-    {
-      "cz": "houkačka",
-      "sk": "klakson",
-      "th": "แตร",
-      "czph": "tré",
-      "skph": "tré"
-    },
-    {
-      "cz": "zrcátko zpětné vnější",
-      "sk": "vonkajšie spätné zrkadlo",
-      "th": "กระจกข้าง",
-      "czph": "kradžok kháng",
-      "skph": "kradžok kháng"
-    },
-    {
-      "cz": "klika u dveří auta",
-      "sk": "rukojeť dverí auta",
-      "th": "ที่ปูดประตู",
-      "czph": "thý pét pratú",
-      "skph": "thý pét pratú"
-    },
-    {
-      "cz": "klička okna",
-      "sk": "klička okna",
-      "th": "ที่ไขกระจก",
-      "czph": "thý khaj kradžok",
-      "skph": "thý khaj kradžok"
-    },
-    {
-      "cz": "zámek dveří auta",
-      "sk": "zámok dverí auta",
-      "th": "ที่ล็อคประตู",
-      "czph": "thý lok pratú",
-      "skph": "thý lok pratú"
-    },
-    {
-      "cz": "opěrka ruky",
-      "sk": "opierka ruky",
-      "th": "ที่วางแขน",
-      "czph": "thý váng khén",
-      "skph": "thý váng khén"
-    },
-    {
-      "cz": "stínítko",
-      "sk": "kryt",
-      "th": "ที่บังแดด",
-      "czph": "thý bang dét",
-      "skph": "thý bang dét"
-    },
-    {
-      "cz": "stěrač",
-      "sk": "stierač",
-      "th": "ที่ปดั นํ้ฝน",
-      "czph": "thý pat nám fon",
-      "skph": "thý pat nám fon"
-    },
-    {
-      "cz": "sklo přední",
-      "sk": "predné sklo",
-      "th": "กระจกหน้า",
-      "czph": "kradžok ná",
-      "skph": "kradžok ná"
-    },
-    {
-      "cz": "palubní deska",
-      "sk": "palubní deska",
-      "th": "คอนโซลหม้า",
-      "czph": "khónsól ná",
-      "skph": "khónsól ná"
-    },
-    {
-      "cz": "zrcátko zpětné vnitřní",
-      "sk": "vnútorné spätné zrkadlo",
-      "th": "กระจกมองหลัง",
-      "czph": "kradžok móng lang",
-      "skph": "kradžok móng lang"
-    },
-    {
-      "cz": "rychloměr, tachometr",
-      "sk": "rýchlomer, tachometer",
-      "th": "เข็มวัดความเร็ว",
-      "czph": "khem vát khvám reu",
-      "skph": "khem vát khvám reu"
-    },
-    {
-      "cz": "palivoměr",
-      "sk": "palivomer",
-      "th": "เข็มวัดระดับนํ้ามัน",
-      "czph": "khem vát radap nám man",
-      "skph": "khem vát radap nám man"
-    },
-    {
-      "cz": "otáčkoměr",
-      "sk": "otáčkomer",
-      "th": "เข็มวัดรอบเครื่องยนต์",
-      "czph": "khem vát róp khrúang jon",
-      "skph": "khem vát róp khrúang jon"
-    },
-    {
-      "cz": "přepínač směr. světel",
-      "sk": "prepínač smer. svetiel",
-      "th": "ที่ปูดเปูดไฟเลี้ยว",
-      "czph": "thý pit pét faj lijau",
-      "skph": "thý pit pét faj lijau"
+      "id": "w_23_1",
+      "th": "สระ",
+      "cz": "samohlásky",
+      "sk": "samohlásky",
+      "czph": "sa ra",
+      "skph": "sa ra"
     }
   ],
   "sentences": [
     {
-      "th": "กรุณาคาดเข็มขัดนิรภัยด้วยครับ",
-      "cz": "Prosím, zapněte si bezpečnostní pás.",
-      "sk": "Prosím, zapnite si bezpečnostný pás.",
-      "czph": "kun ná khát khem khat nyraphaj dúaj khrap"
+      "id": "s_23_0",
+      "th": "สระอา เขียนแบบนี้ครับ",
+      "cz": "Samohláska 'a' se píše takto.",
+      "sk": "Samohláska 'a' sa píše takto.",
+      "czph": "sa ra á khýjan bép ný khrap",
+      "skph": "sa ra á khýjan bép ný khrap"
     },
     {
-      "th": "ปรับกระจกมองหลังให้ตรงครับ",
-      "cz": "Upravte si zpětné zrcátko.",
-      "sk": "Upravte si spätné zrkadlo.",
-      "czph": "prap kradžok móng lang haj trong khrap"
+      "id": "s_23_1",
+      "th": "สระอี อยู่บนพยัญชนะค่ะ",
+      "cz": "Samohláska 'i' se píše nad souhlásku.",
+      "sk": "Samohláska 'i' sa píše nad spoluhlásku.",
+      "czph": "sa ra í jú bon phajan čona kha",
+      "skph": "sa ra í jú bon phajan čona kha"
     },
     {
-      "th": "พวงมาลัยรถยนต์จับถนัดมือดีค่ะ",
-      "cz": "Volant se dobře drží.",
-      "sk": "Volant sa dobre drží.",
-      "czph": "phuang málaj rot jon džap thanat mü dý kha"
+      "id": "s_23_2",
+      "th": "นี่คือสระอะไรครับ",
+      "cz": "Co je to za samohlásku?",
+      "sk": "Čo je to za samohlásku?",
+      "czph": "ný khü sa ra a raj khrap",
+      "skph": "ný khü sa ra a raj khrap"
     },
     {
-      "th": "นี่คือ ที่นั่งคนขับ",
-      "cz": "Tohle je sedadlo řidiče.",
-      "sk": "Toto je sedadlo vodiča.",
-      "czph": "nýkhü thý nang khon khap"
+      "id": "s_23_3",
+      "th": "สระในภาษาไทยมีหลายตัว",
+      "cz": "V thajštině je mnoho samohlásek.",
+      "sk": "V thajčine je veľa samohlások.",
+      "czph": "sa ra naj phá sá thaj mí láj túa",
+      "skph": "sa ra naj phá sá thaj mí láj túa"
     },
     {
-      "th": "มันคือ ที่นั่งด้านหน้า",
-      "cz": "To je sedadlo přední.",
-      "sk": "To je sedadlo přední.",
-      "czph": "mankhü thý nang dán ná"
-    },
-    {
-      "th": "แตร ดีมาก",
-      "cz": "houkačka je velmi dobrý.",
-      "sk": "klakson je veľmi dobrý.",
-      "czph": "tré dýmák"
-    },
-    {
-      "th": "กระจกข้าง สวยมาก",
-      "cz": "zrcátko zpětné vnější je velmi krásný.",
-      "sk": "vonkajšie spätné zrkadlo je veľmi krásny.",
-      "czph": "kradžok kháng suajmák"
+      "id": "s_23_4",
+      "th": "ฉันจำสระได้หมดแล้วค่ะ",
+      "cz": "Už si pamatuji všechny samohlásky.",
+      "sk": "Už si pamätám všetky samohlásky.",
+      "czph": "čan džam sa ra daj mot léu kha",
+      "skph": "čan džam sa ra daj mot léu kha"
     }
-  ],
-  "chapter_id": 23
+  ]
 }

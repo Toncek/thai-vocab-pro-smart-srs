@@ -1,193 +1,170 @@
 {
-  "title_cz": "Úklid",
-  "title_sk": "Úklid",
-  "title_th": "Úklid",
-  "level": "mírně pokročilý",
+  "id": 28,
+  "blockId": 3,
+  "name": "Byt",
+  "orderIndex": 27,
   "words": [
     {
-      "cz": "úklid, praní",
-      "sk": "upratovanie, pranie",
-      "th": "ชําระล้าง",
-      "czph": "čam ra láng",
-      "skph": "čam ra láng"
+      "id": "w_28_0",
+      "th": "ห้อง",
+      "cz": "pokoj, místnost",
+      "sk": "izba, miestnosť",
+      "czph": "hóng",
+      "skph": "hóng"
     },
     {
-      "cz": "žehlící prkno",
-      "sk": "žehliaca doska",
-      "th": "ที่รองรีด",
-      "czph": "thý róng rýt",
-      "skph": "thý róng rýt"
+      "id": "w_28_1",
+      "th": "ห้องรับแขก",
+      "cz": "salón",
+      "sk": "salón",
+      "czph": "hóng rap khék",
+      "skph": "hóng rap khék"
     },
     {
-      "cz": "pračka",
-      "sk": "pračka",
-      "th": "เครื่องซักผ้า",
-      "czph": "khrúang sak phá",
-      "skph": "khrúang sak phá"
+      "id": "w_28_2",
+      "th": "ห้องส้วม",
+      "cz": "záchod",
+      "sk": "záchod",
+      "czph": "hóng súam",
+      "skph": "hóng súam"
     },
     {
-      "cz": "ždímačka",
-      "sk": "šťavač",
-      "th": "เครื่องอบผ้า",
-      "czph": "khrúang op phá",
-      "skph": "khrúang op phá"
+      "id": "w_28_3",
+      "th": "ห้องสุขา",
+      "cz": "záchod (veřejný)",
+      "sk": "verejný záchod",
+      "czph": "hóng sukhá",
+      "skph": "hóng sukhá"
     },
     {
-      "cz": "vědro, kbelík",
-      "sk": "vedro, kýbeľ",
-      "th": "ถังนํ้า",
-      "czph": "tháng nám",
-      "skph": "thang nám"
+      "id": "w_28_4",
+      "th": "ห้องนํ้",
+      "cz": "toaleta, záchod",
+      "sk": "toaleta, záchod",
+      "czph": "hóng nám",
+      "skph": "hóng nám"
     },
     {
-      "cz": "koště, smeták",
-      "sk": "metla, zametač",
-      "th": "ไม้กวาด",
-      "czph": "máj kvát",
-      "skph": "máj kvát"
+      "id": "w_28_5",
+      "th": "ห้องทานข้าว",
+      "cz": "jídelna",
+      "sk": "jedáleň",
+      "czph": "hóng thán kháu",
+      "skph": "hóng thán kháu"
     },
     {
-      "cz": "mop (hadrový smeták)",
-      "sk": "mop (handrový zametač)",
-      "th": "ไม้ฦ๊พึ้น",
-      "czph": "máj thú phún",
-      "skph": "máj thú phún"
+      "id": "w_28_6",
+      "th": "ห้องครัว",
+      "cz": "kuchyně",
+      "sk": "kuchyňa",
+      "czph": "hóng khrúa",
+      "skph": "hóng khrúa"
     },
     {
-      "cz": "smeták z peří",
-      "sk": "zametač z pier",
-      "th": "ไม้ขนไก่",
-      "czph": "máj khon kaj",
-      "skph": "máj khon kaj"
+      "id": "w_28_7",
+      "th": "ห้องเก็บของ",
+      "cz": "komora",
+      "sk": "komora",
+      "czph": "hóng kep khong",
+      "skph": "hóng kep khong"
     },
     {
-      "cz": "žehlička",
-      "sk": "žehlička",
-      "th": "เตารีด",
-      "czph": "tau rýt",
-      "skph": "tau rýt"
+      "id": "w_28_8",
+      "th": "ห้องนั่งล่น",
+      "cz": "obývací pokoj",
+      "sk": "obývací pokoj",
+      "czph": "hóng nang len",
+      "skph": "hóng nang len"
     },
     {
-      "cz": "kartáč",
-      "sk": "kefa",
-      "th": "แปรง",
-      "czph": "préng",
-      "skph": "préng"
+      "id": "w_28_9",
+      "th": "ห้องหนังสือ",
+      "cz": "studovna",
+      "sk": "študovňa",
+      "czph": "hóng nangsú",
+      "skph": "hóng nangsú"
     },
     {
-      "cz": "hadr (na mytí)",
-      "sk": "handra (na umývanie)",
-      "th": "ผ้าขี้ริ้ว",
-      "czph": "phá khý ryu",
-      "skph": "phá khý ryu"
+      "id": "w_28_10",
+      "th": "ห้องสมุด",
+      "cz": "knihovna (místnost)",
+      "sk": "knižnica (miestnosť)",
+      "czph": "hóng samut",
+      "skph": "hóng samut"
     },
     {
-      "cz": "kolík na prádlo",
-      "sk": "špendlík na prádlo",
-      "th": "ไม้หนีบผ้า",
-      "czph": "máj nýp phá",
-      "skph": "máj nýp phá"
+      "id": "w_28_11",
+      "th": "ห้องด็ก",
+      "cz": "dětský pokoj",
+      "sk": "detská izba",
+      "czph": "hóng dek",
+      "skph": "hóng dek"
     },
     {
-      "cz": "vysavač",
-      "sk": "vysávač",
-      "th": "เครื่องดูดฝุ็น",
-      "czph": "khrúang dút fun",
-      "skph": "khrúang dút fun"
+      "id": "w_28_12",
+      "th": "ห้องนอน",
+      "cz": "ložnice",
+      "sk": "spálňa",
+      "czph": "hóng nón",
+      "skph": "hóng nón"
     },
     {
-      "cz": "lopatka na smetí",
-      "sk": "lopatka na smetí",
-      "th": "ที่ตักผง",
-      "czph": "thý tak phong",
-      "skph": "thý tak phong"
+      "id": "w_28_13",
+      "th": "ห้องอาบนํ้า",
+      "cz": "koupelna",
+      "sk": "kúpeľňa",
+      "czph": "hóng ápnám",
+      "skph": "hóng ápnám"
     },
     {
-      "cz": "hadice",
-      "sk": "hadice",
-      "th": "สายยาง",
-      "czph": "sáj jáng",
-      "skph": "sáj jáng"
-    },
-    {
-      "cz": "bělicí prostředek",
-      "sk": "bieliaci prostriedok",
-      "th": "นํ้ายาฟอกขาว",
-      "czph": "nám já fók kháu",
-      "skph": "nám já fók kháu"
-    },
-    {
-      "cz": "rozprašovač",
-      "sk": "rozprašovač",
-      "th": "สเปรย์อัดกลีบ",
-      "czph": "sapré at klíp",
-      "skph": "sapré at klíp"
-    },
-    {
-      "cz": "suchý čistič (chem.)",
-      "sk": "suchý čistič (chem.)",
-      "th": "นํ้ายาซักแห้ง",
-      "czph": "nám já sak héng",
-      "skph": "nám já sak héng"
-    },
-    {
-      "cz": "čistič oken (chem.)",
-      "sk": "čistič okien (chem.)",
-      "th": "นํ้ายาเช็ดกระจก",
-      "czph": "nám já čet kradžok",
-      "skph": "nám já čet kradžok"
-    },
-    {
-      "cz": "změkčovadlo (chem.)",
-      "sk": "zmierňovač (chem.)",
-      "th": "นํ้ายาปรับผ้านุ่ม",
-      "czph": "nam já prap phá num",
-      "skph": "nám já prap phá num"
+      "id": "w_28_14",
+      "th": "ทางเดิน",
+      "cz": "chodba",
+      "sk": "chodba",
+      "czph": "tháng dén",
+      "skph": "tháng dén"
     }
   ],
   "sentences": [
     {
-      "th": "ไม้กวาดอยู่หลังประตูค่ะ",
-      "cz": "Koště je za dveřmi.",
-      "sk": "Metla je za dverami.",
-      "czph": "máj kvát jú lang pona tú kha"
+      "id": "s_28_0",
+      "th": "ฉันเช่าอพาร์ตเมนต์อยู่ค่ะ",
+      "cz": "Pronajímám si byt.",
+      "sk": "Prenajímam si byt.",
+      "czph": "čan čao apháta mén jú kha",
+      "skph": "čan čao apháta mén jú kha"
     },
     {
-      "th": "นี่คือ ชําระล้าง",
-      "cz": "Tohle je úklid, praní.",
-      "sk": "Toto je upratovanie, pranie.",
-      "czph": "nýkhü čam ra láng"
+      "id": "s_28_1",
+      "th": "ห้องพักของฉันอยู่ชั้นห้าครับ",
+      "cz": "Můj byt je v pátém patře.",
+      "sk": "Môj byt je na piatom poschodí.",
+      "czph": "hóng phak khóng čan jú čan há khrap",
+      "skph": "hóng phak khóng čan jú čan há khrap"
     },
     {
-      "th": "มันคือ ที่รองรีด",
-      "cz": "To je žehlící prkno.",
-      "sk": "To je žehliaca doska.",
-      "czph": "mankhü thý róng rýt"
+      "id": "s_28_2",
+      "th": "ลิฟต์ในตึกนี้เสียบ่อย",
+      "cz": "Výtah v této budově se často rozbíjí.",
+      "sk": "Výťah v tejto budove sa často kazí.",
+      "czph": "lyp naj tuk ný sia bój",
+      "skph": "lyp naj tuk ný sia bój"
     },
     {
-      "th": "เครื่องซักผ้า ดีมาก",
-      "cz": "pračka je velmi dobrý.",
-      "sk": "pračka je veľmi dobrý.",
-      "czph": "khrúang sak phá dýmák"
+      "id": "s_28_3",
+      "th": "ระเบียงห้องฉันกว้างมากค่ะ",
+      "cz": "Balkon mého bytu je velmi široký.",
+      "sk": "Balkón môjho bytu je veľmi široký.",
+      "czph": "rabíjang hóng čan kváng mák kha",
+      "skph": "rabíjang hóng čan kváng mák kha"
     },
     {
-      "th": "เครื่องอบผ้า สวยมาก",
-      "cz": "ždímačka je velmi krásný.",
-      "sk": "šťavač je veľmi krásny.",
-      "czph": "khrúang op phá suajmák"
-    },
-    {
-      "th": "นั่นคือ ถังนํ้า",
-      "cz": "Tamto je vědro, kbelík.",
-      "sk": "Tamto je vedro, kýbeľ.",
-      "czph": "nankhü tháng nám"
-    },
-    {
-      "th": "ไม้ฦ๊พึ้น อยู่ที่ไหน",
-      "cz": "Kde je mop (hadrový smeták)?",
-      "sk": "Kde je mop (handrový zametač)?",
-      "czph": "máj thú phún júthínaj"
+      "id": "s_28_4",
+      "th": "ค่าเช่าห้องเดือนละเท่าไหร่ครับ",
+      "cz": "Kolik činí měsíční nájem?",
+      "sk": "Koľko je mesačný nájom?",
+      "czph": "khá čao hóng dúan la thao raj khrap",
+      "skph": "khá čao hóng dúan la thao raj khrap"
     }
-  ],
-  "chapter_id": 28
+  ]
 }

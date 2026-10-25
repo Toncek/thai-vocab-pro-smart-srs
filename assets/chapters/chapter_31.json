@@ -1,193 +1,210 @@
 {
-  "title_cz": "Svět - kontinenty, moře, zálivy",
-  "title_sk": "Svět - kontinenty, moře, zálivy",
-  "title_th": "Svět - kontinenty, moře, zálivy",
-  "level": "pokročilý",
+  "id": 31,
+  "blockId": 4,
+  "name": "Kuchyně",
+  "orderIndex": 30,
   "words": [
     {
-      "cz": "svět",
-      "sk": "svet",
-      "th": "โลก",
-      "czph": "lók",
-      "skph": "lók"
+      "id": "w_31_0",
+      "th": "ห้องครัว",
+      "cz": "kuchyně",
+      "sk": "kuchyň",
+      "czph": "hóng khrúa",
+      "skph": "hóng khrúa"
     },
     {
-      "cz": "severní pól",
-      "sk": "severný pól",
-      "th": "ขั้วโลกเหนือ",
-      "czph": "khua lók núa",
-      "skph": "khua lók núa"
+      "id": "w_31_1",
+      "th": "เตา",
+      "cz": "sporák",
+      "sk": "sporák",
+      "czph": "tau",
+      "skph": "tau"
     },
     {
-      "cz": "jižní pól",
-      "sk": "jižní pól",
-      "th": "ขั้วโลกใต้",
-      "czph": "khua lók táj",
-      "skph": "khua lók táj"
+      "id": "w_31_2",
+      "th": "เตาอบ",
+      "cz": "trouba (u kamen)",
+      "sk": "trouba (u kamen)",
+      "czph": "tau op",
+      "skph": "tau op"
     },
     {
-      "cz": "rovník",
-      "sk": "rovník",
-      "th": "เส้นศูนย์สูตร",
-      "czph": "sén sún sút",
-      "skph": "sén sún sút"
+      "id": "w_31_3",
+      "th": "เตาปู๊ง",
+      "cz": "gril (u kamen)",
+      "sk": "gril (pri kameni)",
+      "czph": "tau ping",
+      "skph": "tau ping"
     },
     {
-      "cz": "kontinent",
-      "sk": "kontinent",
-      "th": "ทวีป",
-      "czph": "thvíp",
-      "skph": "thvíp"
+      "id": "w_31_4",
+      "th": "ถังขยะ",
+      "cz": "odpadkový koš",
+      "sk": "odpadkový kôš",
+      "czph": "thang khaja",
+      "skph": "thang khaja"
     },
     {
-      "cz": "Severní Amerika",
-      "sk": "Severná Amerika",
-      "th": "ทวีปอเมริกาหนือ",
-      "czph": "thvíp améryká núa",
-      "skph": "thvíp améryká núa"
+      "id": "w_31_5",
+      "th": "หัวแก๊ส",
+      "cz": "hořák (u sporáku)",
+      "sk": "horák (pri sporáku)",
+      "czph": "húa két",
+      "skph": "húa két"
     },
     {
-      "cz": "Jižní Amerika",
-      "sk": "Južná Amerika",
-      "th": "ทวีปอเมริกาใต้",
-      "czph": "thvíp améryká táj",
-      "skph": "thvíp améryká táj"
+      "id": "w_31_6",
+      "th": "กาต้มนํ้า",
+      "cz": "konvice",
+      "sk": "konvice",
+      "czph": "ká tom nám",
+      "skph": "ká tom nám"
     },
     {
-      "cz": "Evropa",
-      "sk": "Evropa",
-      "th": "ทวีปยุโรป",
-      "czph": "thvíp juróp",
-      "skph": "thvíp juróp"
+      "id": "w_31_7",
+      "th": "กระทะ",
+      "cz": "pánev na pečení",
+      "sk": "panvica na pečenie",
+      "czph": "kratha",
+      "skph": "kratha"
     },
     {
-      "cz": "Afrika",
-      "sk": "Afrika",
-      "th": "ทวีปอัฟริกา",
-      "czph": "thvíp afryká",
-      "skph": "thvíp afryká"
+      "id": "w_31_8",
+      "th": "เตาไมโครเวฟ",
+      "cz": "mikrovlnná trouba",
+      "sk": "mikrovlnná trouba",
+      "czph": "tau majkhró vép",
+      "skph": "tau majkhró vép"
     },
     {
-      "cz": "Asie",
-      "sk": "Ázia",
-      "th": "ทวีปเอเชย",
-      "czph": "thvíp ésíja",
-      "skph": "thvíp ésíja"
+      "id": "w_31_9",
+      "th": "ครก",
+      "cz": "moždíř",
+      "sk": "mlynček",
+      "czph": "khrok",
+      "skph": "khrok"
     },
     {
-      "cz": "Austrálie",
-      "sk": "Austrália",
-      "th": "ทวีปออศเตรเลีย",
-      "czph": "thvíp óstrélija",
-      "skph": "thvíp óstrélija"
+      "id": "w_31_10",
+      "th": "สาก",
+      "cz": "dřevěný tlouk",
+      "sk": "drevený tlouč",
+      "czph": "sák",
+      "skph": "sák"
     },
     {
-      "cz": "Antarktida",
-      "sk": "Antarktída",
-      "th": "ทวีปแอนตาร์กติกา",
-      "czph": "thvíp éntáktiká",
-      "skph": "thvíp éntáktiká"
+      "id": "w_31_11",
+      "th": "หม้อหุงข้าวไฟฟา",
+      "cz": "el. hrnec na rýži",
+      "sk": "el. hrniec na ryžu",
+      "czph": "mó hung kháu fajfá",
+      "skph": "mó hung kháu fajfá"
     },
     {
-      "cz": "oceán",
-      "sk": "oceán",
-      "th": "มหาสมุทร",
-      "czph": "mahásamút",
-      "skph": "mahásamút"
+      "id": "w_31_12",
+      "th": "เขียง",
+      "cz": "prkénko na krájení",
+      "sk": "doska na krájanie",
+      "czph": "khyjang",
+      "skph": "khyjang"
     },
     {
-      "cz": "Pacifik",
-      "sk": "Pacifik",
-      "th": "มหาสมุทรแปชิฟูก",
-      "czph": "mahásamút pésifik",
-      "skph": "mahásamút pésifik"
+      "id": "w_31_13",
+      "th": "นํ้าส้มสายช ู",
+      "cz": "ocet",
+      "sk": "ocot",
+      "czph": "nám som sájčú",
+      "skph": "nám som sájčú"
     },
     {
-      "cz": "Atlantik",
-      "sk": "Atlantik",
-      "th": "มหาสมุทรแอตแลนติก",
-      "czph": "mahásamút étléntik",
-      "skph": "mahásamút étléntik"
+      "id": "w_31_14",
+      "th": "มํ้าปลา",
+      "cz": "rybí omáčka",
+      "sk": "rybí omáčka",
+      "czph": "nám plá",
+      "skph": "nám plá"
     },
     {
-      "cz": "Indický oceán",
-      "sk": "Indický oceán",
-      "th": "มหาสมุทรอนิ เดีย",
-      "czph": "mahásamút indíja",
-      "skph": "mahásamút indíja"
+      "id": "w_31_15",
+      "th": "ซีอวิ๊ ญี่ปุ็น",
+      "cz": "sojová omáčka",
+      "sk": "sójová omáčka",
+      "czph": "sí íju jípun",
+      "skph": "sí íju jípun"
     },
     {
-      "cz": "moře",
-      "sk": "more",
-      "th": "ทะเล",
-      "czph": "thalé",
-      "skph": "thalé"
+      "id": "w_31_16",
+      "th": "ซ้อส",
+      "cz": "omáčka (obecně)",
+      "sk": "omáčka (všeobecne)",
+      "czph": "sót",
+      "skph": "sót"
     },
     {
-      "cz": "Středozemní moře",
-      "sk": "Středozemní moře",
-      "th": "ทะเลเมดิเตอรเรเนียน์",
-      "czph": "thalé médytérénýjan",
-      "skph": "thalé médytérénýjan"
+      "id": "w_31_17",
+      "th": "มีด",
+      "cz": "nůž",
+      "sk": "nôž",
+      "czph": "mít",
+      "skph": "mít"
     },
     {
-      "cz": "Černé moře",
-      "sk": "Čierne more",
-      "th": "ทะเลดํา",
-      "czph": "thalé dam",
-      "skph": "thalé dam"
+      "id": "w_31_18",
+      "th": "เตาปู๊งขนมปัง",
+      "cz": "toustovač",
+      "sk": "toastovač",
+      "czph": "tau ping khanom pang",
+      "skph": "tau ping khanom pang"
     },
     {
-      "cz": "Kaspické moře",
-      "sk": "Kaspijské more",
-      "th": "ทะเลศาบแคสเปฺ๊ยน",
-      "czph": "thalésáp khéspijan",
-      "skph": "thalésáp khéspijan"
+      "id": "w_31_19",
+      "th": "ชั้นวางของ",
+      "cz": "police",
+      "sk": "polica",
+      "czph": "čán váng khóng",
+      "skph": "čán váng khóng"
     }
   ],
   "sentences": [
     {
-      "th": "เขาเคยเดินทางไปทวีปยุโรปครับ",
-      "cz": "Cestoval do Evropy.",
-      "sk": "Cestoval do Európy.",
-      "czph": "khau khéj dön tháng paj thvíp juróp khrap"
+      "id": "s_31_0",
+      "th": "ฉันกำลังทำอาหารในห้องครัวค่ะ",
+      "cz": "Právě vařím v kuchyni.",
+      "sk": "Práve varím v kuchyni.",
+      "czph": "čan kam lang tham á hán naj hóng khrúa kha",
+      "skph": "čan kam lang tham á hán naj hóng khrúa kha"
     },
     {
-      "th": "มหาสมุทรแปซิฟิกใหญ่ที่สุดในโลกค่ะ",
-      "cz": "Tichý oceán je největší na světě.",
-      "sk": "Tichý oceán je najväčší na svete.",
-      "czph": "mahásamút pé si fik jaj thí sut naj lók kha"
+      "id": "s_31_1",
+      "th": "ตู้เย็นมีน้ำเย็นไหมครับ",
+      "cz": "Je v lednici studená voda?",
+      "sk": "Je v chladničke studená voda?",
+      "czph": "tú jen mí nam jen maj khrap",
+      "skph": "tú jen mí nam jen maj khrap"
     },
     {
-      "th": "ทวีปอเมริกาใต้มีธรรมชาติสวยงามค่ะ",
-      "cz": "Jižní Amerika má krásnou přírodu.",
-      "sk": "Južná Amerika má krásnu prírodu.",
-      "czph": "thvíp améryká táj mí tham čáty suaj gám kha"
+      "id": "s_31_2",
+      "th": "จานอยู่บนโต๊ะกินข้าว",
+      "cz": "Talíře jsou na jídelním stole.",
+      "sk": "Taniere sú na jedálenskom stole.",
+      "czph": "džán jú bon to kin kháu",
+      "skph": "džán jú bon to kin kháu"
     },
     {
-      "th": "นี่คือ ขั้วโลกเหนือ",
-      "cz": "Tohle je severní pól.",
-      "sk": "Toto je severný pól.",
-      "czph": "nýkhü khua lók núa"
+      "id": "s_31_3",
+      "th": "ช่วยล้างแก้วให้หน่อยค่ะ",
+      "cz": "Prosím, umyj sklenice.",
+      "sk": "Prosím, umy poháre.",
+      "czph": "čuaj láng kaéu haj nój kha",
+      "skph": "čuaj láng kaéu haj nój kha"
     },
     {
-      "th": "มันคือ ขั้วโลกใต้",
-      "cz": "To je jižní pól.",
-      "sk": "To je jižní pól.",
-      "czph": "mankhü khua lók táj"
-    },
-    {
-      "th": "เส้นศูนย์สูตร ดีมาก",
-      "cz": "rovník je velmi dobrý.",
-      "sk": "rovník je veľmi dobrý.",
-      "czph": "sén sún sút dýmák"
-    },
-    {
-      "th": "ทวีปอเมริกาหนือ สวยมาก",
-      "cz": "Severní Amerika je velmi krásný.",
-      "sk": "Severná Amerika je veľmi krásny.",
-      "czph": "thvíp améryká núa suajmák"
+      "id": "s_31_4",
+      "th": "เตาแก๊สใช้งานได้ดีครับ",
+      "cz": "Plynový sporák funguje dobře.",
+      "sk": "Plynový sporák funguje dobre.",
+      "czph": "tau két čaj gán daj dý khrap",
+      "skph": "tau két čaj gán daj dý khrap"
     }
-  ],
-  "chapter_id": 31
+  ]
 }

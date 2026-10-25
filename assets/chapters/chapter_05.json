@@ -1,333 +1,250 @@
 {
-  "title_cz": "Přídavná jména",
-  "title_sk": "Prídavné mená",
-  "title_th": "Přídavná jména I",
-  "level": "mírně pokročilý",
+  "id": 5,
+  "blockId": 1,
+  "name": "Jídlo a pití",
+  "orderIndex": 4,
   "words": [
     {
-      "cz": "přídavná jména",
-      "sk": "prídavné mená",
-      "th": "คุณศัพท์",
-      "czph": "khunasap",
-      "skph": "khunasap"
+      "id": "w_5_0",
+      "th": "อาหาร",
+      "cz": "jídlo",
+      "sk": "jedlo",
+      "czph": "á hán",
+      "skph": "á hán"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj"
+      "id": "w_5_1",
+      "th": "น้ำ",
+      "cz": "voda",
+      "sk": "voda",
+      "czph": "nam",
+      "skph": "nam"
     },
     {
-      "cz": "malý",
-      "sk": "malý",
-      "th": "เล็ก",
-      "czph": "lek",
-      "skph": "lek"
+      "id": "w_5_2",
+      "th": "ข้าว",
+      "cz": "rýže",
+      "sk": "ryža",
+      "czph": "kháu",
+      "skph": "kháu"
     },
     {
-      "cz": "drahý",
-      "sk": "drahý",
-      "th": "แพง",
-      "czph": "phéng",
-      "skph": "phéng"
+      "id": "w_5_3",
+      "th": "กิน",
+      "cz": "jíst",
+      "sk": "jesť",
+      "czph": "kin",
+      "skph": "kin"
     },
     {
-      "cz": "levný",
-      "sk": "lacný",
-      "th": "ถูก",
-      "czph": "thúk",
-      "skph": "thúk"
+      "id": "w_5_4",
+      "th": "ดื่ม",
+      "cz": "pít",
+      "sk": "piť",
+      "czph": "dúm",
+      "skph": "dúm"
     },
     {
-      "cz": "horký",
-      "sk": "horúci",
-      "th": "ร้อน",
-      "czph": "rón",
-      "skph": "rón"
+      "id": "w_5_5",
+      "th": "อร่อย",
+      "cz": "chutný",
+      "sk": "chutný",
+      "czph": "arój",
+      "skph": "arój"
     },
     {
-      "cz": "studený",
-      "sk": "studený",
-      "th": "หนาว",
-      "czph": "náu",
-      "skph": "náu"
-    },
-    {
-      "cz": "chladný",
-      "sk": "chladný",
-      "th": "เย็น",
-      "czph": "jen",
-      "skph": "jen"
-    },
-    {
-      "cz": "teplý, vlažný",
-      "sk": "teplý, vlažný",
-      "th": "อุ่น",
-      "czph": "un",
-      "skph": "un"
-    },
-    {
-      "cz": "vysoký",
-      "sk": "vysoký",
-      "th": "สูง",
-      "czph": "súng",
-      "skph": "súng"
-    },
-    {
-      "cz": "nízký",
-      "sk": "nízky",
-      "th": "เตี้ย",
-      "czph": "tyja",
-      "skph": "tyja"
-    },
-    {
-      "cz": "dlouhý",
-      "sk": "dlhý",
-      "th": "ยาว",
-      "czph": "jáu",
-      "skph": "jáu"
-    },
-    {
-      "cz": "krátký",
-      "sk": "krátky",
-      "th": "สั้น",
-      "czph": "san",
-      "skph": "san"
-    },
-    {
-      "cz": "rychlý",
-      "sk": "rýchly",
-      "th": "เร็ว",
-      "czph": "reu",
-      "skph": "reu"
-    },
-    {
-      "cz": "pomalý",
-      "sk": "pomalý",
-      "th": "ช้า",
-      "czph": "čá",
-      "skph": "čá"
-    },
-    {
-      "cz": "nový",
-      "sk": "nový",
-      "th": "ใหม่",
-      "czph": "maj",
-      "skph": "maj"
-    },
-    {
-      "cz": "starý",
-      "sk": "starý",
-      "th": "เก่า",
-      "czph": "kau",
-      "skph": "kau"
-    },
-    {
-      "cz": "snadný",
-      "sk": "ľahký",
-      "th": "ง่าย",
-      "czph": "ngáj",
-      "skph": "ngáj"
-    },
-    {
-      "cz": "těžký, obtížný",
-      "sk": "ťažký, náročný",
-      "th": "ยาก",
-      "czph": "ják",
-      "skph": "ják"
-    },
-    {
-      "cz": "světlý",
-      "sk": "svetlý",
-      "th": "สว่าง",
-      "czph": "saváng",
-      "skph": "saváng"
-    },
-    {
-      "cz": "lehký (váhou)",
-      "sk": "ľahký (váhou)",
-      "th": "เบา",
-      "czph": "bao",
-      "skph": "bao"
-    },
-    {
-      "cz": "zábavný, příjemný",
-      "sk": "zábavný, příjemný",
-      "th": "สนุก",
-      "czph": "sanuk",
-      "skph": "sanuk"
-    },
-    {
-      "cz": "volný",
-      "sk": "voľný",
-      "th": "หลวม",
-      "czph": "luam",
-      "skph": "luam"
-    },
-    {
-      "cz": "těsný",
-      "sk": "tesný",
-      "th": "คับ",
-      "czph": "khap",
-      "skph": "khap"
-    },
-    {
-      "cz": "pálivý",
-      "sk": "pálivý",
+      "id": "w_5_6",
       "th": "เผ็ด",
+      "cz": "pálivý",
+      "sk": "pikantný",
       "czph": "phet",
       "skph": "phet"
     },
     {
-      "cz": "kyselý",
-      "sk": "kyselý",
-      "th": "เปรี้ยว",
-      "czph": "pryjao",
-      "skph": "pryjao"
-    },
-    {
+      "id": "w_5_7",
+      "th": "หวาน",
       "cz": "sladký",
       "sk": "sladký",
-      "th": "หวาน",
       "czph": "ván",
       "skph": "ván"
     },
     {
+      "id": "w_5_8",
+      "th": "เค็ม",
       "cz": "slaný",
       "sk": "slaný",
-      "th": "เค็ม",
       "czph": "khem",
       "skph": "khem"
     },
     {
-      "cz": "lehký, light",
-      "sk": "ľahký, light",
-      "th": "จืด",
-      "czph": "džút",
-      "skph": "džút"
+      "id": "w_5_9",
+      "th": "เปรี้ยว",
+      "cz": "kyselý",
+      "sk": "kyslý",
+      "czph": "pryjao",
+      "skph": "pryjao"
     },
     {
-      "cz": "silný",
-      "sk": "silný",
-      "th": "จัด",
-      "czph": "džat",
-      "skph": "džat"
+      "id": "w_5_10",
+      "th": "หมู",
+      "cz": "vepřové",
+      "sk": "bravčové",
+      "czph": "mú",
+      "skph": "mú"
     },
     {
-      "cz": "ošklivý",
-      "sk": "škaredý",
-      "th": "น่ากลียด",
-      "czph": "ná klijat",
-      "skph": "ná klijat"
+      "id": "w_5_11",
+      "th": "ไก่",
+      "cz": "kuřecí",
+      "sk": "kuracie",
+      "czph": "kaj",
+      "skph": "kaj"
     },
     {
-      "cz": "hezký, krásný",
-      "sk": "pekný, krásny",
-      "th": "สวย",
-      "czph": "suaj",
-      "skph": "suaj"
+      "id": "w_5_12",
+      "th": "ปลา",
+      "cz": "ryba",
+      "sk": "ryba",
+      "czph": "plá",
+      "skph": "plá"
     },
     {
-      "cz": "špinavý",
-      "sk": "špinavý",
-      "th": "สกปรก",
-      "czph": "sok kaprok",
-      "skph": "sok kaprok"
+      "id": "w_5_13",
+      "th": "ผัก",
+      "cz": "zelenina",
+      "sk": "zelenina",
+      "czph": "phak",
+      "skph": "phak"
     },
     {
-      "cz": "čistý",
-      "sk": "čistý",
-      "th": "สะอาด",
-      "czph": "sa át",
-      "skph": "sa át"
+      "id": "w_5_14",
+      "th": "ผลไม้",
+      "cz": "ovoce",
+      "sk": "ovocie",
+      "czph": "phonlamáj",
+      "skph": "phonlamáj"
     },
     {
-      "cz": "tichý, klidný",
-      "sk": "tichý, pokojný",
-      "th": "เงียบ",
-      "czph": "ngyjap",
-      "skph": "ngyjap"
+      "id": "w_5_15",
+      "th": "กาแฟ",
+      "cz": "káva",
+      "sk": "káva",
+      "czph": "ká fé",
+      "skph": "ká fé"
     },
     {
-      "cz": "hlučný",
-      "sk": "hlučný",
-      "th": "อึกทึก, จอแจ",
-      "czph": "úk kathúk, džódžé",
-      "skph": "úk kathúk, džódžé"
+      "id": "w_5_16",
+      "th": "ชา",
+      "cz": "čaj",
+      "sk": "čaj",
+      "czph": "čá",
+      "skph": "čá"
     },
     {
-      "cz": "milý",
-      "sk": "milý",
-      "th": "ชอบ",
-      "czph": "čóp",
-      "skph": "čóp"
+      "id": "w_5_17",
+      "th": "หิว",
+      "cz": "mít hlad",
+      "sk": "byť hladný",
+      "czph": "hiu",
+      "skph": "hiu"
     },
     {
-      "cz": "odporný, nenáviděný",
-      "sk": "odporný, nenávidený",
-      "th": "เกลียด",
-      "czph": "klijat",
-      "skph": "klijat"
+      "id": "w_5_18",
+      "th": "อิ่ม",
+      "cz": "být sytý",
+      "sk": "byť sýty",
+      "czph": "im",
+      "skph": "im"
     },
     {
-      "cz": "vynikající, výborný",
-      "sk": "vynikajúci, výborný",
-      "th": "เก่ง",
-      "czph": "kéng",
-      "skph": "kéng"
-    },
-    {
-      "cz": "špatný (výkon)",
-      "sk": "špatný (výkon)",
-      "th": "ไม่เก่ง",
-      "czph": "maj kéng",
-      "skph": "maj kéng"
+      "id": "w_5_19",
+      "th": "ร้านอาหาร",
+      "cz": "restaurace",
+      "sk": "reštaurácia",
+      "czph": "rán á hán",
+      "skph": "rán á hán"
     }
   ],
   "sentences": [
     {
-      "th": "บ้านของเขาสวยมากครับ",
-      "cz": "Jeho dům je velmi krásný.",
-      "sk": "Jeho dom je veľmi krásny.",
-      "czph": "bán khóng khau suaj mák khrap"
+      "id": "s_5_0",
+      "th": "ฉันหิวข้าว",
+      "cz": "Mám hlad.",
+      "sk": "Som hladný.",
+      "czph": "čan hiu kháu",
+      "skph": "čan hiu kháu"
     },
     {
-      "th": "วันนี้อากาศร้อนมากค่ะ",
-      "cz": "Dnes je velmi horké počasí.",
-      "sk": "Dnes je veľmi horúce počasie.",
-      "czph": "van ný ákát rón mák kha"
+      "id": "s_5_1",
+      "th": "อาหารอร่อยมาก",
+      "cz": "Jídlo je velmi chutné.",
+      "sk": "Jedlo je veľmi chutné.",
+      "czph": "á hán arój mák",
+      "skph": "á hán arój mák"
     },
     {
-      "th": "กระเป๋าใบนี้ราคาแพงเกินไปครับ",
-      "cz": "Tato taška je příliš drahá.",
-      "sk": "Táto taška je príliš drahá.",
-      "czph": "kona pao baj ný rá khá phéng kön paj khrap"
+      "id": "s_5_2",
+      "th": "ผมไม่กินเผ็ด",
+      "cz": "Nejím pálivé.",
+      "sk": "Nejem pikantné.",
+      "czph": "phom maj kin phet",
+      "skph": "phom maj kin phet"
     },
     {
-      "th": "ผู้ชายคนนั้นสูงมากครับ",
-      "cz": "Ten muž je velmi vysoký.",
-      "sk": "Ten muž je veľmi vysoký.",
-      "czph": "phú čáj khon nan súng mák khrap"
+      "id": "s_5_3",
+      "th": "ขอน้ำครับ",
+      "cz": "Prosím vodu.",
+      "sk": "Prosím vodu.",
+      "czph": "khó nam khrap",
+      "skph": "khó nam khrap"
     },
     {
-      "th": "ห้องนี้สว่างดีค่ะ",
-      "cz": "Tento pokoj je pěkně světlý.",
-      "sk": "Táto izba je pekne svetlá.",
-      "czph": "hóng ný saváng dý kha"
+      "id": "s_5_4",
+      "th": "ฉันชอบผลไม้",
+      "cz": "Mám ráda ovoce.",
+      "sk": "Mám rada ovocie.",
+      "czph": "čan čóp phonlamáj",
+      "skph": "čan čóp phonlamáj"
     },
     {
-      "th": "นี่คือ คุณศัพท์",
-      "cz": "Tohle je přídavná jména.",
-      "sk": "Toto je prídavné mená.",
-      "czph": "nýkhü khunasap"
+      "id": "s_5_5",
+      "th": "กาแฟร้อน",
+      "cz": "Horká káva.",
+      "sk": "Horúca káva.",
+      "czph": "ká fé rón",
+      "skph": "ká fé rón"
     },
     {
-      "th": "มันคือ ใหญ่",
-      "cz": "To je velký.",
-      "sk": "To je veľký.",
-      "czph": "mankhü jaj"
+      "id": "s_5_6",
+      "th": "กินข้าวกับไก่",
+      "cz": "Jíst rýži s kuřecím.",
+      "sk": "Jesť ryžu s kuracím.",
+      "czph": "kin kháu kap kaj",
+      "skph": "kin kháu kap kaj"
+    },
+    {
+      "id": "s_5_7",
+      "th": "ปลาอร่อยไหม",
+      "cz": "Je ryba dobrá?",
+      "sk": "Je ryba dobrá?",
+      "czph": "plá arój maj",
+      "skph": "plá arój maj"
+    },
+    {
+      "id": "s_5_8",
+      "th": "ผมอิ่มแล้ว",
+      "cz": "Jsem plný.",
+      "sk": "Som plný.",
+      "czph": "phom im léu",
+      "skph": "phom im léu"
+    },
+    {
+      "id": "s_5_9",
+      "th": "ไปร้านอาหาร",
+      "cz": "Jít do restaurace.",
+      "sk": "Ísť do reštaurácie.",
+      "czph": "paj rán á hán",
+      "skph": "paj rán á hán"
     }
-  ],
-  "chapter_id": 5
+  ]
 }

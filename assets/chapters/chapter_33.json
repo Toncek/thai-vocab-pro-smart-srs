@@ -1,193 +1,210 @@
 {
-  "title_cz": "Thajsko - provincie",
-  "title_sk": "Thajsko - provincie",
-  "title_th": "Thajsko - provincie",
-  "level": "pokročilý",
+  "id": 33,
+  "blockId": 4,
+  "name": "Koupelna",
+  "orderIndex": 32,
   "words": [
     {
-      "cz": "provincie",
-      "sk": "provincie",
-      "th": "จังหวัด",
-      "czph": "džang vat",
-      "skph": "džangvat"
+      "id": "w_33_0",
+      "th": "ห้องนํ้า",
+      "cz": "koupelna",
+      "sk": "kúpeľňa",
+      "czph": "hóng nám",
+      "skph": "hóng nám"
     },
     {
-      "cz": "Amnat Charoen",
-      "sk": "Amnat Charoen",
-      "th": "อํานาจเจริญ",
-      "czph": "amnát džarén",
-      "skph": "amnát džarén"
+      "id": "w_33_1",
+      "th": "อ่างอาบนํ้า",
+      "cz": "vana",
+      "sk": "vaňa",
+      "czph": "áng ápnám",
+      "skph": "áng ápnám"
     },
     {
-      "cz": "Ang Thong",
-      "sk": "Ang Thong",
-      "th": "อางทอง",
-      "czph": "áng thong",
-      "skph": "áng thong"
+      "id": "w_33_2",
+      "th": "ก๊อกปรับทางนํ้า",
+      "cz": "kohoutek (vodovodní)",
+      "sk": "kohoutek (vodovodní)",
+      "czph": "kók phrap thang nám",
+      "skph": "kók phrap thang nám"
     },
     {
-      "cz": "Ayuthaya",
-      "sk": "Ayuthaya",
-      "th": "อยุธยา",
-      "czph": "ajuthajá",
-      "skph": "ajuthajá"
+      "id": "w_33_3",
+      "th": "จุก",
+      "cz": "zátka, špunt",
+      "sk": "zátka, kolík",
+      "czph": "džuk",
+      "skph": "džuk"
     },
     {
-      "cz": "Bangkok",
-      "sk": "Bangkok",
-      "th": "กรุงเทพ",
-      "czph": "krung thép",
-      "skph": "krung thép"
+      "id": "w_33_4",
+      "th": "ท่อนํ้าทิ้ง",
+      "cz": "odpad (např. u vany)",
+      "sk": "odpad (napr. pri vani)",
+      "czph": "thó nám thyg",
+      "skph": "thó nám thyg"
     },
     {
-      "cz": "Buriram",
-      "sk": "Buriram",
-      "th": "บุรีรัมย",
-      "czph": "burý ram",
-      "skph": "burý ram"
+      "id": "w_33_5",
+      "th": "ฝกบัว",
+      "cz": "sprcha (hlavice,tryska)",
+      "sk": "sprcha (hlavice, tryska)",
+      "czph": "fak bua",
+      "skph": "fak bua"
     },
     {
-      "cz": "Chachoengsao",
-      "sk": "Chachoengsao",
-      "th": "ฉะเชิงเทรา",
-      "czph": "čačengsao",
-      "skph": "čačengsao"
+      "id": "w_33_6",
+      "th": "สปู็",
+      "cz": "mýdlo",
+      "sk": "mydlo",
+      "czph": "sabú",
+      "skph": "sabú"
     },
     {
-      "cz": "Chai Nat",
-      "sk": "Chai Nat",
-      "th": "ชัยนาท",
-      "czph": "čaj nát",
-      "skph": "čaj nát"
+      "id": "w_33_7",
+      "th": "ฟองนํ้า",
+      "cz": "houba (mycí)",
+      "sk": "hubka (čistiaca)",
+      "czph": "fóng nám",
+      "skph": "fóng nám"
     },
     {
-      "cz": "Chaiyaphum",
-      "sk": "Chaiyaphum",
-      "th": "ชัยภูมิ",
-      "czph": "čajaphúmi",
-      "skph": "čajaphúmi"
+      "id": "w_33_8",
+      "th": "แปรงขัดเล็บ",
+      "cz": "kartáček (na nehty)",
+      "sk": "kartáček (na nehty)",
+      "czph": "préng khat lep",
+      "skph": "préng khat lep"
     },
     {
-      "cz": "Chanthaburi",
-      "sk": "Chanthaburi",
-      "th": "จันทบุรี",
-      "czph": "džantha burý",
-      "skph": "džantha burý"
+      "id": "w_33_9",
+      "th": "โลชั่น",
+      "cz": "pleťová voda (lotion)",
+      "sk": "pleťová voda (lotion)",
+      "czph": "lóčan",
+      "skph": "lóčan"
     },
     {
-      "cz": "Chiang Mai",
-      "sk": "Chiang Mai",
-      "th": "เชียงใหม",
-      "czph": "čiang maj",
-      "skph": "čiang maj"
+      "id": "w_33_10",
+      "th": "สบู่หลว",
+      "cz": "mýdlo (tekuté)",
+      "sk": "mydlo (tekuté)",
+      "czph": "sabú léu",
+      "skph": "sabú léu"
     },
     {
-      "cz": "Chiang Rai",
-      "sk": "Chiang Rai",
-      "th": "เชียงราย",
-      "czph": "čiang ráj",
-      "skph": "čiang ráj"
+      "id": "w_33_11",
+      "th": "ครีมนวดผม",
+      "cz": "kondicionér (na vlasy)",
+      "sk": "kondicionér (na vlasy)",
+      "czph": "khrým nuat phom",
+      "skph": "khrým nuat phom"
     },
     {
-      "cz": "Chonburi",
-      "sk": "Chonburi",
-      "th": "ชลบุริ",
-      "czph": "čon burý",
-      "skph": "čon burý"
+      "id": "w_33_12",
+      "th": "แชมพู",
+      "cz": "šampón",
+      "sk": "šampón",
+      "czph": "čemphú",
+      "skph": "čemphú"
     },
     {
-      "cz": "Chumphon",
-      "sk": "Chumphon",
-      "th": "ชุมพร",
-      "czph": "čum phon",
-      "skph": "čum phon"
+      "id": "w_33_13",
+      "th": "ม่านห้องนํ้า",
+      "cz": "závěs okolo sprchy",
+      "sk": "záves okolo sprchy",
+      "czph": "mán hóng nám",
+      "skph": "mán hóng nám"
     },
     {
-      "cz": "Kalasin",
-      "sk": "Kalasin",
-      "th": "กาฬสินธุ",
-      "czph": "kálasinthu",
-      "skph": "kálasinthu"
+      "id": "w_33_14",
+      "th": "ราวผ้าม่าน",
+      "cz": "tyč na závěs",
+      "sk": "tyč na závěs",
+      "czph": "ráu phá mán",
+      "skph": "ráu phá mán"
     },
     {
-      "cz": "Kamphaeng Phet",
-      "sk": "Kamphaeng Phet",
-      "th": "กาํ แพงเพชร",
-      "czph": "kamphéng phét",
-      "skph": "kamphéng phét"
+      "id": "w_33_15",
+      "th": "กระจก",
+      "cz": "zrcadlo",
+      "sk": "zrkadlo",
+      "czph": "kradžok",
+      "skph": "kradžok"
     },
     {
-      "cz": "Kanchanaburi",
-      "sk": "Kanchanaburi",
-      "th": "กาญจนบุรี",
-      "czph": "kándžana burý",
-      "skph": "kándžana burý"
+      "id": "w_33_16",
+      "th": "แปรงโกมหนวด",
+      "cz": "štětka na holení",
+      "sk": "štetka na holenie",
+      "czph": "préng kón nuat",
+      "skph": "préng kón nuat"
     },
     {
-      "cz": "Khon Kaen",
-      "sk": "Khon Kaen",
-      "th": "ขอนแกน",
-      "czph": "khon kén",
-      "skph": "khon kén"
+      "id": "w_33_17",
+      "th": "ยาสีฟัน",
+      "cz": "pasta na zuby",
+      "sk": "zubná pasta",
+      "czph": "já sí fan",
+      "skph": "já sí fan"
     },
     {
-      "cz": "Krabi",
-      "sk": "Krabi",
-      "th": "กระบ ี่",
-      "czph": "krabí",
-      "skph": "krabí"
+      "id": "w_33_18",
+      "th": "แปรงสีฟัน",
+      "cz": "kartáček na zuby",
+      "sk": "zubná kefka",
+      "czph": "préng sí fan",
+      "skph": "préng sí fan"
     },
     {
-      "cz": "Lampang",
-      "sk": "Lampang",
-      "th": "ลําปาง",
-      "czph": "lampáng",
-      "skph": "lampáng"
+      "id": "w_33_19",
+      "th": "มีดโกน",
+      "cz": "holicí strojek",
+      "sk": "holiaci strojček",
+      "czph": "mít kón",
+      "skph": "mít kón"
     }
   ],
   "sentences": [
     {
-      "th": "เชียงใหม่เป็นเมืองที่สวยงามครับ",
-      "cz": "Chiang Mai je krásné město.",
-      "sk": "Chiang Mai je krásne mesto.",
-      "czph": "čiang maj pen múang thí suaj gám khrap"
+      "id": "s_33_0",
+      "th": "ห้องน้ำอยู่ทางไหนครับ",
+      "cz": "Kde je koupelna?",
+      "sk": "Kde je kúpeľňa?",
+      "czph": "hóng nam jú tháng naj khrap",
+      "skph": "hóng nam jú tháng naj khrap"
     },
     {
-      "th": "ฉันเกิดที่จังหวัดขอนแก่นค่ะ",
-      "cz": "Narodila jsem se v provincii Khon Kaen.",
-      "sk": "Narodila som sa v provincii Khon Kaen.",
-      "czph": "čan köt thí džang vat khón kén kha"
+      "id": "s_33_1",
+      "th": "ฉันกำลังจะไปอาบน้ำค่ะ",
+      "cz": "Jdu se osprchovat.",
+      "sk": "Idem sa osprchovať.",
+      "czph": "čan kam lang dža paj áp nam kha",
+      "skph": "čan kam lang dža paj áp nam kha"
     },
     {
-      "th": "นี่คือ อํานาจเจริญ",
-      "cz": "Tohle je Amnat Charoen.",
-      "sk": "Toto je Amnat Charoen.",
-      "czph": "nýkhü amnát džarén"
+      "id": "s_33_2",
+      "th": "สบู่อยู่ในตู้ครับ",
+      "cz": "Mýdlo je ve skříňce.",
+      "sk": "Mydlo je v skrinke.",
+      "czph": "sabú jú naj tú khrap",
+      "skph": "sabú jú naj tú khrap"
     },
     {
-      "th": "มันคือ อางทอง",
-      "cz": "To je Ang Thong.",
-      "sk": "To je Ang Thong.",
-      "czph": "mankhü áng thong"
+      "id": "s_33_3",
+      "th": "ขอยืมผ้าเช็ดตัวหน่อยได้ไหม",
+      "cz": "Mohu si půjčit ručník?",
+      "sk": "Môžem si požičať uterák?",
+      "czph": "khó júm phá čet tua nój daj maj",
+      "skph": "khó júm phá čet tua nój daj maj"
     },
     {
-      "th": "อยุธยา ดีมาก",
-      "cz": "Ayuthaya je velmi dobrý.",
-      "sk": "Ayuthaya je veľmi dobrý.",
-      "czph": "ajuthajá dýmák"
-    },
-    {
-      "th": "กรุงเทพ สวยมาก",
-      "cz": "Bangkok je velmi krásný.",
-      "sk": "Bangkok je veľmi krásny.",
-      "czph": "krung thép suajmák"
-    },
-    {
-      "th": "นั่นคือ บุรีรัมย",
-      "cz": "Tamto je Buriram.",
-      "sk": "Tamto je Buriram.",
-      "czph": "nankhü burý ram"
+      "id": "s_33_4",
+      "th": "ยาสีฟันหมดแล้วค่ะ",
+      "cz": "Zubní pasta došla.",
+      "sk": "Zubná pasta došla.",
+      "czph": "já sí fan mot léu kha",
+      "skph": "já sí fan mot léu kha"
     }
-  ],
-  "chapter_id": 33
+  ]
 }

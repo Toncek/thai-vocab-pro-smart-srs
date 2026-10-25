@@ -1,354 +1,210 @@
 {
-  "title_cz": "Příroda a počasí",
-  "title_sk": "Príroda a počasie",
-  "title_th": "ธรรมชาติและสภาพอากาศ",
-  "level": "pokročilý začátečník",
+  "id": 29,
+  "blockId": 3,
+  "name": "Vstupní hala",
+  "orderIndex": 28,
   "words": [
     {
-      "th": "ธรรมชาติ",
-      "cz": "příroda",
-      "sk": "príroda",
-      "czph": "tham čáty"
+      "id": "w_29_0",
+      "th": "ห้องโถง",
+      "cz": "vstupní hala",
+      "sk": "vstupná hala",
+      "czph": "hóng thóng",
+      "skph": "hóng thóng"
     },
     {
-      "th": "อากาศ",
-      "cz": "počasí / vzduch",
-      "sk": "počasie / vzduch",
-      "czph": "ákát"
+      "id": "w_29_1",
+      "th": "ประต ู",
+      "cz": "dveře",
+      "sk": "dvere",
+      "czph": "pratú",
+      "skph": "pratú"
     },
     {
-      "th": "ร้อน",
-      "cz": "horko",
-      "sk": "horúco",
-      "czph": "rón"
+      "id": "w_29_2",
+      "th": "กลอน",
+      "cz": "zástrčka",
+      "sk": "zástrčka",
+      "czph": "klón",
+      "skph": "klón"
     },
     {
-      "th": "หนาว",
-      "cz": "zima",
-      "sk": "zima",
-      "czph": "náu"
+      "id": "w_29_3",
+      "th": "แม่กุญแง",
+      "cz": "zámek (na klíč)",
+      "sk": "zámok (na kľúč)",
+      "czph": "maé kundžaé",
+      "skph": "maé kundžaé"
     },
     {
-      "th": "เย็น",
-      "cz": "chladno",
-      "sk": "chladno",
-      "czph": "jen"
+      "id": "w_29_4",
+      "th": "ล็อค",
+      "cz": "zámek (visací)",
+      "sk": "visací zámok",
+      "czph": "lok",
+      "skph": "lok"
     },
     {
-      "th": "ฝน",
-      "cz": "déšť",
-      "sk": "dážď",
-      "czph": "fon"
+      "id": "w_29_5",
+      "th": "ลูกบิด",
+      "cz": "klika (kulovitá u dveří)",
+      "sk": "klinka (guľatá pri dverách)",
+      "czph": "lúk bit",
+      "skph": "lúk bit"
     },
     {
-      "th": "แดด",
-      "cz": "slunce (svit)",
-      "sk": "slnko (svit)",
-      "czph": "dét"
+      "id": "w_29_6",
+      "th": "บานพับ",
+      "cz": "závěs (u dveří)",
+      "sk": "záves (pri dverách)",
+      "czph": "bán phap",
+      "skph": "bán phap"
     },
     {
-      "th": "ลม",
-      "cz": "vítr",
-      "sk": "vietor",
-      "czph": "lom"
+      "id": "w_29_7",
+      "th": "กุญแจ",
+      "cz": "klíč",
+      "sk": "kľúč",
+      "czph": "kundžaé",
+      "skph": "kundžaé"
     },
     {
-      "th": "ตก",
-      "cz": "padat (pršet)",
-      "sk": "padať (pršať)",
-      "czph": "tok"
+      "id": "w_29_8",
+      "th": "สวิตช์ไฟ",
+      "cz": "vypínač",
+      "sk": "vypínač",
+      "czph": "savit faj",
+      "skph": "savit faj"
     },
     {
-      "th": "ทะเล",
-      "cz": "moře",
-      "sk": "more",
-      "czph": "thalé"
+      "id": "w_29_9",
+      "th": "ตะขอแขวนเ อ",
+      "cz": "věšák",
+      "sk": "vesták",
+      "czph": "takhó khvén súa",
+      "skph": "takhó khvén súa"
     },
     {
-      "th": "ภูเขา",
-      "cz": "hora",
-      "sk": "hora",
-      "czph": "phúkhao"
+      "id": "w_29_10",
+      "th": "ดวงไฟ",
+      "cz": "světlo (lampa)",
+      "sk": "svetlo (lampa)",
+      "czph": "duang faj",
+      "skph": "duang faj"
     },
     {
-      "th": "ต้นไม้",
-      "cz": "strom",
-      "sk": "strom",
-      "czph": "ton máj"
+      "id": "w_29_11",
+      "th": "รูปภาพ",
+      "cz": "obraz",
+      "sk": "obraz",
+      "czph": "rúp pháp",
+      "skph": "rúp pháp"
     },
     {
-      "th": "ดอกไม้",
-      "cz": "květina",
-      "sk": "kvetina",
-      "czph": "dók maj"
+      "id": "w_29_12",
+      "th": "บันได",
+      "cz": "schodiště",
+      "sk": "schodisko",
+      "czph": "bandaj",
+      "skph": "bandaj"
     },
     {
-      "th": "ท้องฟ้า",
-      "cz": "obloha",
-      "sk": "obloha",
-      "czph": "thóng fá"
+      "id": "w_29_13",
+      "th": "ราวบันได",
+      "cz": "zábradlí",
+      "sk": "zábradlie",
+      "czph": "ráu bandaj",
+      "skph": "ráu bandaj"
     },
     {
-      "th": "ดวงอาทิตย์",
-      "cz": "slunce",
-      "sk": "slnko",
-      "czph": "duang áthyt"
+      "id": "w_29_14",
+      "th": "ขั้นบันได",
+      "cz": "schod, stupeň",
+      "sk": "schod, stupeň",
+      "czph": "khán bandaj",
+      "skph": "khán bandaj"
     },
     {
-      "th": "ดวงจันทร์",
-      "cz": "měsíc",
-      "sk": "mesiac",
-      "czph": "duang džantha"
+      "id": "w_29_15",
+      "th": "ชั้นล่าง",
+      "cz": "dolní patro, přízemí",
+      "sk": "dolné poschodie, prízemie",
+      "czph": "čan láng",
+      "skph": "čan láng"
     },
     {
-      "th": "ดาว",
-      "cz": "hvězda",
-      "sk": "hviezda",
-      "czph": "dáu"
+      "id": "w_29_16",
+      "th": "ชั้นบน",
+      "cz": "horní patro",
+      "sk": "horné poschodie",
+      "czph": "čan bon",
+      "skph": "čan bon"
     },
     {
-      "th": "สวย",
-      "cz": "krásný",
-      "sk": "krásny",
-      "czph": "suaj"
+      "id": "w_29_17",
+      "th": "พื้นห้อง",
+      "cz": "podlaha",
+      "sk": "podlaha",
+      "czph": "phún hóng",
+      "skph": "phún hóng"
     },
     {
-      "th": "ฤดู",
-      "cz": "roční období",
-      "sk": "ročné obdobie",
-      "czph": "ridú"
+      "id": "w_29_18",
+      "th": "พรมเช๊ดเท้า",
+      "cz": "rohožka",
+      "sk": "rohožka",
+      "czph": "phrom čét tháu",
+      "skph": "phrom čét tháu"
     },
     {
-      "th": "เที่ยว",
-      "cz": "cestovat / výlet",
-      "sk": "cestovať / výlet",
-      "czph": "thiau"
-    },
-    {
-      "cz": "jaro",
-      "sk": "jar",
-      "th": "ฦดูใบไม้ผลิ",
-      "czph": "rudú bajmáj phli",
-      "skph": "rudú bajmáj phli"
-    },
-    {
-      "cz": "léto",
-      "sk": "léto",
-      "th": "ฦดูร้อน",
-      "czph": "rudú rón",
-      "skph": "rudú rón"
-    },
-    {
-      "cz": "období dešťů",
-      "sk": "dážďové obdobie",
-      "th": "ฦดูฝน",
-      "czph": "rudú fon",
-      "skph": "rudú fon"
-    },
-    {
-      "cz": "podzim",
-      "sk": "jeseň",
-      "th": "ฦดูใบไม้ร่วง",
-      "czph": "rudú bajmáj ruang",
-      "skph": "rudú bajmáj ruang"
-    },
-    {
-      "cz": "zima",
-      "sk": "zima",
-      "th": "ฦดูหนาว",
-      "czph": "rudú náu",
-      "skph": "rudú náu"
-    },
-    {
-      "cz": "oblačno",
-      "sk": "oblačno",
-      "th": "มีเมฆ",
-      "czph": "mí mék",
-      "skph": "mí mék"
-    },
-    {
-      "cz": "deštivo",
-      "sk": "daždivo",
-      "th": "มีฝน",
-      "czph": "mí fon",
-      "skph": "mí fon"
-    },
-    {
-      "cz": "jasno",
-      "sk": "jasno",
-      "th": "ท้องฟาแจ่มใส",
-      "czph": "thóng fá džemsaj",
-      "skph": "thóng fá džemsaj"
-    },
-    {
-      "cz": "větrno",
-      "sk": "veterno",
-      "th": "มีลม",
-      "czph": "mí lom",
-      "skph": "mí lom"
-    },
-    {
-      "cz": "sněžení",
-      "sk": "snehové zrážky",
-      "th": "มีหิมะ",
-      "czph": "mí hyma",
-      "skph": "mí hyma"
-    },
-    {
-      "cz": "hrom, hromobití",
-      "sk": "hromy",
-      "th": "ฟาร้อง",
-      "czph": "fá róng",
-      "skph": "fá róng"
-    },
-    {
-      "cz": "blesk",
-      "sk": "blesk",
-      "th": "ฟาผ่า",
-      "czph": "fá phá",
-      "skph": "fá phá"
-    },
-    {
-      "cz": "bouře",
-      "sk": "búrka",
-      "th": "พาย ุ",
-      "czph": "pháju",
-      "skph": "pháju"
-    },
-    {
-      "cz": "krupobití",
-      "sk": "krupobití",
-      "th": "ลูกเห็บ",
-      "czph": "lúkhep",
-      "skph": "lúkhep"
-    },
-    {
-      "cz": "teplota",
-      "sk": "teplota",
-      "th": "อุณหภูนิ",
-      "czph": "unhaphúm",
-      "skph": "unhaphúm"
-    },
-    {
-      "cz": "vysoký tlak, tlaková výše",
-      "sk": "vysoký tlak",
-      "th": "ความกดอากาศสูง",
-      "czph": "khvám kot ákát súng",
-      "skph": "khvám kot ákát súng"
-    },
-    {
-      "cz": "nízký tlak, tlaková níže",
-      "sk": "nízky tlak",
-      "th": "ความกดอากาศตํ่า",
-      "czph": "khvám kot ákát tam",
-      "skph": "khvám kot ákát tam"
-    },
-    {
-      "cz": "vlhkost",
-      "sk": "vlhkosť",
-      "th": "ความชื้น",
-      "czph": "khvám čún",
-      "skph": "khvám čún"
-    },
-    {
-      "cz": "vlažný",
-      "sk": "vlažný",
-      "th": "อุ่น",
-      "czph": "un",
-      "skph": "un"
+      "id": "w_29_19",
+      "th": "พรมห้อง",
+      "cz": "koberec",
+      "sk": "koberec",
+      "czph": "phrom hóng",
+      "skph": "phrom hóng"
     }
   ],
   "sentences": [
     {
-      "th": "วันนี้อากาศร้อน",
-      "cz": "Dnes je horko.",
-      "sk": "Dnes je horúco.",
-      "czph": "van ný ákát rón"
+      "id": "s_29_0",
+      "th": "กรุณาถอดรองเท้าก่อนเข้าบ้านครับ",
+      "cz": "Před vstupem do domu si prosím zujte boty.",
+      "sk": "Pred vstupom do domu si prosím vyzujte topánky.",
+      "czph": "kun ná thót róng thau kón khao bán khrap",
+      "skph": "kun ná thót róng thau kón khao bán khrap"
     },
     {
-      "th": "ฝนตกไหม",
-      "cz": "Prší?",
-      "sk": "Prší?",
-      "czph": "fon tok maj"
+      "id": "s_29_1",
+      "th": "วางกุญแจไว้บนโต๊ะนะคะ",
+      "cz": "Položte klíče na stůl.",
+      "sk": "Položte kľúče na stôl.",
+      "czph": "váng kundžaé vaj bon to na kha",
+      "skph": "váng kundžaé vaj bon to na kha"
     },
     {
-      "th": "พรุ่งนี้หนาว",
-      "cz": "Zítra bude zima.",
-      "sk": "Zajtra bude zima.",
-      "czph": "phrung ný náu"
+      "id": "s_29_2",
+      "th": "ฉันแขวนเสื้อโค้ทไว้ที่นี่ค่ะ",
+      "cz": "Tady jsem si pověsila kabát.",
+      "sk": "Tu som si zavesila kabát.",
+      "czph": "čan khéuan súa khót vaj thí ný kha",
+      "skph": "čan khéuan súa khót vaj thí ný kha"
     },
     {
-      "th": "ลมแรงมาก",
-      "cz": "Vítr je velmi silný.",
-      "sk": "Vietor je veľmi silný.",
-      "czph": "lom réng mák"
+      "id": "s_29_3",
+      "th": "ไฟในโถงทางเดินสว่างดีครับ",
+      "cz": "Světlo na chodbě je jasné.",
+      "sk": "Svetlo na chodbe je jasné.",
+      "czph": "faj naj thóng tháng dén saváng dý khrap",
+      "skph": "faj naj thóng tháng dén saváng dý khrap"
     },
     {
-      "th": "ไปเที่ยวทะเล",
-      "cz": "Jet na výlet k moři.",
-      "sk": "Ísť na výlet k moru.",
-      "czph": "paj thiau thalé"
-    },
-    {
-      "th": "ภูเขาสวยมาก",
-      "cz": "Hora je velmi krásná.",
-      "sk": "Hora je veľmi krásna.",
-      "czph": "phúkhao suaj mák"
-    },
-    {
-      "th": "แดดร้อน",
-      "cz": "Slunce pálí.",
-      "sk": "Slnko páli.",
-      "czph": "dét rón"
-    },
-    {
-      "th": "ดอกไม้สีแดง",
-      "cz": "Červená květina.",
-      "sk": "Červená kvetina.",
-      "czph": "dók maj sí déng"
-    },
-    {
-      "th": "ท้องฟ้าสวย",
-      "cz": "Krásná obloha.",
-      "sk": "Krásna obloha.",
-      "czph": "thóng fá suaj"
-    },
-    {
-      "th": "ดาวเยอะมาก",
-      "cz": "Mnoho hvězd.",
-      "sk": "Veľa hviezd.",
-      "czph": "dáu jéóa mák"
-    },
-    {
-      "th": "วันนี้อากาศดีมากเลยครับ",
-      "cz": "Dnes je velmi pěkné počasí.",
-      "sk": "Dnes je veľmi pekné počasie.",
-      "czph": "van ný ákát dý mák loéj khrap"
-    },
-    {
-      "th": "ฝนตกหนักมากเมื่อคืนนี้",
-      "cz": "Včera v noci silně pršelo.",
-      "sk": "Včera v noci silno pršalo.",
-      "czph": "fon tok nak mák múa khún ný"
-    },
-    {
-      "th": "ฉันไม่ชอบอากาศหนาวค่ะ",
-      "cz": "Nemám ráda chladné počasí.",
-      "sk": "Nemám rada chladné počasie.",
-      "czph": "čan maj čóp ákát náu kha"
-    },
-    {
-      "th": "แดดร้อนจัดตอนบ่าย",
-      "cz": "Odpoledne pálí slunce.",
-      "sk": "Popoludní páli slnko.",
-      "czph": "dét rón džat tón báj"
-    },
-    {
-      "th": "มีพายุพัดแรงมากครับ",
-      "cz": "Foukal velmi silný vítr od bouře.",
-      "sk": "Fúkal veľmi silný vietor od búrky.",
-      "czph": "mí phá ju phat réng mák khrap"
+      "id": "s_29_4",
+      "th": "เช็ดเท้าที่พรมก่อนนะคะ",
+      "cz": "Otřete si nohy o rohožku.",
+      "sk": "Utrite si nohy o rohožku.",
+      "czph": "čet thao thí phrom kón na kha",
+      "skph": "čet thao thí phrom kón na kha"
     }
-  ],
-  "chapter_id": 29
+  ]
 }

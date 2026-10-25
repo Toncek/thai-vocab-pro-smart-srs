@@ -1,193 +1,210 @@
 {
-  "title_cz": "Železnice",
-  "title_sk": "Železnice",
-  "title_th": "Železnice",
-  "level": "pokročilý",
+  "id": 20,
+  "blockId": 2,
+  "name": "Čas",
+  "orderIndex": 19,
   "words": [
     {
-      "cz": "železnice",
-      "sk": "železnica",
-      "th": "การรถไฟ",
-      "czph": "kán rot faj",
-      "skph": "kán rot faj"
+      "id": "w_20_0",
+      "th": "เวลา",
+      "cz": "čas",
+      "sk": "čas",
+      "czph": "velá",
+      "skph": "velá"
     },
     {
-      "cz": "nádraží",
-      "sk": "stanica",
-      "th": "สถานีรถไฟ",
-      "czph": "satháný rot faj",
-      "skph": "satháný rot faj"
+      "id": "w_20_1",
+      "th": "นาฬิกา",
+      "cz": "hodiny (nky) (…hodin)",
+      "sk": "hodiny (nky) (…hodín)",
+      "czph": "náliká",
+      "skph": "náliká"
     },
     {
-      "cz": "pokladna (na jízdenky)",
-      "sk": "pokladna (na jízdenky)",
-      "th": "ที่ขายตั๋ว",
-      "czph": "thý kháj tua",
-      "skph": "thý kháj tua"
+      "id": "w_20_2",
+      "th": "ชั่วโนง",
+      "cz": "hodina",
+      "sk": "hodina",
+      "czph": "čúa móng",
+      "skph": "čúa móng"
     },
     {
-      "cz": "jízdní řád",
-      "sk": "jazdný poriadok",
-      "th": "ตารางเวลาเดินรถ",
-      "czph": "táráng vélá dén rot",
-      "skph": "táráng vélá dén rot"
+      "id": "w_20_3",
+      "th": "นาที",
+      "cz": "minuta",
+      "sk": "minúta",
+      "czph": "náthý",
+      "skph": "náthý"
     },
     {
-      "cz": "východ (brána)",
-      "sk": "východ (brána)",
-      "th": "ทางเข้าชานชลา",
-      "czph": "tháng khao čánčalá",
-      "skph": "tháng khao čánčalá"
+      "id": "w_20_4",
+      "th": "วินาที",
+      "cz": "vteřina",
+      "sk": "sekunda",
+      "czph": "vináthý",
+      "skph": "vináthý"
     },
     {
-      "cz": "nástupiště",
-      "sk": "nástupište",
-      "th": "ชานชลา",
-      "czph": "čánčalá",
-      "skph": "čánčalá"
+      "id": "w_20_5",
+      "th": "ตีหนฃ่ง",
+      "cz": "jedna hodina",
+      "sk": "jedna hodina",
+      "czph": "tý nung",
+      "skph": "tý nung"
     },
     {
-      "cz": "kolejnice",
-      "sk": "koľaje",
-      "th": "รางรถไฟ",
-      "czph": "ráng rot faj",
-      "skph": "ráng rot faj"
+      "id": "w_20_6",
+      "th": "ตีสอง",
+      "cz": "dvě hodiny",
+      "sk": "dve hodiny",
+      "czph": "tý sóng",
+      "skph": "tý sóng"
     },
     {
-      "cz": "vlak",
-      "sk": "vlak",
-      "th": "รถไฟ",
-      "czph": "rot faj",
-      "skph": "rot faj"
+      "id": "w_20_7",
+      "th": "ตีสาม",
+      "cz": "tři hodiny",
+      "sk": "tři hodiny",
+      "czph": "tý sám",
+      "skph": "tý sám"
     },
     {
-      "cz": "první třída",
-      "sk": "první třída",
-      "th": "ชั้นหนึ่ง",
-      "czph": "čan núng",
-      "skph": "čan núng"
+      "id": "w_20_8",
+      "th": "ตีสี",
+      "cz": "čtyři hodiny",
+      "sk": "štyri hodiny",
+      "czph": "tý sí",
+      "skph": "tý sí"
     },
     {
-      "cz": "druhá třída",
-      "sk": "druhá trieda",
-      "th": "ชั้นสอง",
-      "czph": "čan sóng",
-      "skph": "čan sóng"
+      "id": "w_20_9",
+      "th": "ตีห้า",
+      "cz": "pět hodin",
+      "sk": "päť hodín",
+      "czph": "tý há",
+      "skph": "tý há"
     },
     {
-      "cz": "třetí třída",
-      "sk": "tretia trieda",
-      "th": "ชั้นสาม",
-      "czph": "čan sám",
-      "skph": "čan sám"
+      "id": "w_20_10",
+      "th": "หกโมงเช้า",
+      "cz": "šest hodin",
+      "sk": "šesť hodín",
+      "czph": "hok móng čau",
+      "skph": "hok móng čau"
     },
     {
-      "cz": "expres",
-      "sk": "expres",
-      "th": "รถด่วน",
-      "czph": "rot duan",
-      "skph": "rot duan"
+      "id": "w_20_11",
+      "th": "เจ็ดโมงเช้า",
+      "cz": "sedm hodin",
+      "sk": "sedem hodín",
+      "czph": "džet móng čau",
+      "skph": "džet móng čau"
     },
     {
-      "cz": "osobní vlak",
-      "sk": "osobný vlak",
-      "th": "รถธรรมดา",
-      "czph": "rot tham madá",
-      "skph": "rot tham madá"
+      "id": "w_20_12",
+      "th": "แปดโมงเช้า",
+      "cz": "osm hodin",
+      "sk": "osem hodín",
+      "czph": "paét móng čau",
+      "skph": "paét móng čau"
     },
     {
-      "cz": "spací vagón",
-      "sk": "spací vagon",
-      "th": "รถนอน",
-      "czph": "rot nón",
-      "skph": "rot nón"
+      "id": "w_20_13",
+      "th": "เก้าโมงเช้า",
+      "cz": "devět hodin",
+      "sk": "devět hodin",
+      "czph": "kau móng čau",
+      "skph": "kau móng čau"
     },
     {
-      "cz": "jídelní vagón",
-      "sk": "jídelní vagón",
-      "th": "รถเสบียง",
-      "czph": "rot sabijang",
-      "skph": "rot sabijang"
+      "id": "w_20_14",
+      "th": "สิบโมงเช้า",
+      "cz": "deset hodin",
+      "sk": "desať hodín",
+      "czph": "sip móng čau",
+      "skph": "sip móng čau"
     },
     {
-      "cz": "nákladní vagón",
-      "sk": "nákladný vagon",
-      "th": "รถสินค้า",
-      "czph": "rot sinkhá",
-      "skph": "rot sinkhá"
+      "id": "w_20_15",
+      "th": "สิบเอ็ดโมงเช้า",
+      "cz": "jedenáct hodin",
+      "sk": "jedenásť hodín",
+      "czph": "sip et móng čau",
+      "skph": "sip et móng čau"
     },
     {
-      "cz": "vlak",
-      "sk": "vlak",
-      "th": "ขบวนรถ",
-      "czph": "khabuan rot",
-      "skph": "khabuan rot"
+      "id": "w_20_16",
+      "th": "เทียง",
+      "cz": "dvanáct hod., poledne",
+      "sk": "dvanásť hod., polednie",
+      "czph": "thýjang",
+      "skph": "thýjang"
     },
     {
-      "cz": "jízdenka",
-      "sk": "jízdenka",
-      "th": "ตั๋ว",
-      "czph": "tua",
-      "skph": "tua"
+      "id": "w_20_17",
+      "th": "บ่ายโมง",
+      "cz": "třináct hodin",
+      "sk": "trinásť hodín",
+      "czph": "báj móng",
+      "skph": "báj móng"
     },
     {
-      "cz": "sedadlo",
-      "sk": "sedadlo",
-      "th": "ที่นั่ง",
-      "czph": "thý nang",
-      "skph": "thý nang"
+      "id": "w_20_18",
+      "th": "บ่ายสองโมง",
+      "cz": "čtrnáct hodin",
+      "sk": "štrnásť hodín",
+      "czph": "báj sóng móng",
+      "skph": "báj sóng móng"
     },
     {
-      "cz": "cestující, pasažér",
-      "sk": "cestujúci, pasažier",
-      "th": "ผู้โดยสาร",
-      "czph": "phú dój sán",
-      "skph": "phú dój sán"
+      "id": "w_20_19",
+      "th": "บ่ายสามโนง",
+      "cz": "patnáct hodin",
+      "sk": "patnáct hodin",
+      "czph": "báj sám móng",
+      "skph": "báj sám móng"
     }
   ],
   "sentences": [
     {
-      "th": "สถานีรถไฟอยู่ไกลไหมครับ",
-      "cz": "Je vlakové nádraží daleko?",
-      "sk": "Je vlaková stanica ďaleko?",
-      "czph": "satháný rot faj jú klaj maj khrap"
+      "id": "s_20_0",
+      "th": "คำนี้แปลว่าอะไรครับ",
+      "cz": "Co znamená toto slovo?",
+      "sk": "Čo znamená toto slovo?",
+      "czph": "kham ný pén vá a raj khrap",
+      "skph": "kham ný pén vá a raj khrap"
     },
     {
-      "th": "รถไฟจะออกเวลาแปดโมงเช้าค่ะ",
-      "cz": "Vlak odjíždí v osm hodin ráno.",
-      "sk": "Vlak odchádza o ôsmej hodine ráno.",
-      "czph": "rot faj dža aok velá paét móng čau kha"
+      "id": "s_20_1",
+      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
+      "cz": "Učím se thajsky.",
+      "sk": "Učím sa po thajsky.",
+      "czph": "čan kam lang rýjan phá sá thaj kha",
+      "skph": "čan kam lang rýjan phá sá thaj kha"
     },
     {
-      "th": "ฉันชอบนั่งรถไฟตู้นอนค่ะ",
-      "cz": "Ráda jezdím lůžkovým vlakem.",
-      "sk": "Rada cestujem lôžkovým vlakom.",
-      "czph": "čan čóp nang rot faj tú nón kha"
+      "id": "s_20_2",
+      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
+      "cz": "Thajská výslovnost je trochu těžká.",
+      "sk": "Thajská výslovnosť je trochu ťažká.",
+      "czph": "phá sá thaj aok siang ják nyt nój",
+      "skph": "phá sá thaj aok siang ják nyt nój"
     },
     {
-      "th": "นี่คือ การรถไฟ",
-      "cz": "Tohle je železnice.",
-      "sk": "Toto je železnica.",
-      "czph": "nýkhü kán rot faj"
+      "id": "s_20_3",
+      "th": "ฉันเข้าใจแล้วครับ",
+      "cz": "Už rozumím.",
+      "sk": "Už rozumiem.",
+      "czph": "čan khao džaj léu khrap",
+      "skph": "čan khao džaj léu khrap"
     },
     {
-      "th": "มันคือ ที่ขายตั๋ว",
-      "cz": "To je pokladna (na jízdenky).",
-      "sk": "To je pokladna (na jízdenky).",
-      "czph": "mankhü thý kháj tua"
-    },
-    {
-      "th": "ตารางเวลาเดินรถ ดีมาก",
-      "cz": "jízdní řád je velmi dobrý.",
-      "sk": "jazdný poriadok je veľmi dobrý.",
-      "czph": "táráng vélá dén rot dýmák"
-    },
-    {
-      "th": "ทางเข้าชานชลา สวยมาก",
-      "cz": "východ (brána) je velmi krásný.",
-      "sk": "východ (brána) je veľmi krásny.",
-      "czph": "tháng khao čánčalá suajmák"
+      "id": "s_20_4",
+      "th": "ขอบคุณที่สอนฉันค่ะ",
+      "cz": "Děkuji, že mě učíte.",
+      "sk": "Ďakujem, že ma učíte.",
+      "czph": "khóp khun thí són čan kha",
+      "skph": "khóp khun thí són čan kha"
     }
-  ],
-  "chapter_id": 20
+  ]
 }

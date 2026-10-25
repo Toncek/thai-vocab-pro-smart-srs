@@ -1,193 +1,210 @@
 {
-  "title_cz": "Ovoce",
-  "title_sk": "Ovoce",
-  "title_th": "Ovoce",
-  "level": "pokročilý",
+  "id": 14,
+  "blockId": 2,
+  "name": "Slovesa II",
+  "orderIndex": 13,
   "words": [
     {
-      "cz": "ovoce",
-      "sk": "ovocie",
-      "th": "ผลไม้",
-      "czph": "phonlamáj",
-      "skph": "phonlamáj"
+      "id": "w_14_0",
+      "th": "วาด",
+      "cz": "kreslit, malovat",
+      "sk": "kresliť, maľovať",
+      "czph": "vát",
+      "skph": "vát"
     },
     {
-      "cz": "jablko",
-      "sk": "jablko",
-      "th": "แอปเปู๊ล",
-      "czph": "éppen",
-      "skph": "éppen"
+      "id": "w_14_1",
+      "th": "ล้าง",
+      "cz": "mýt",
+      "sk": "umývať",
+      "czph": "láng",
+      "skph": "láng"
     },
     {
-      "cz": "meloun",
-      "sk": "meloun",
-      "th": "แตงโม",
-      "czph": "téngmó",
-      "skph": "téngmó"
+      "id": "w_14_2",
+      "th": "อาบนํ้า",
+      "cz": "sprchovat se",
+      "sk": "sprchovat se",
+      "czph": "áp nám",
+      "skph": "áp nám"
     },
     {
-      "cz": "hruška",
-      "sk": "hruška",
-      "th": "สาลื่",
-      "czph": "sálí",
-      "skph": "sálí"
+      "id": "w_14_3",
+      "th": "หวี",
+      "cz": "česat se",
+      "sk": "česať sa",
+      "czph": "ví",
+      "skph": "ví"
     },
     {
-      "cz": "pomeranč",
-      "sk": "pomaranč",
-      "th": "ส้ม",
-      "czph": "som",
-      "skph": "som"
+      "id": "w_14_4",
+      "th": "สีฟัน",
+      "cz": "čistit si zuby",
+      "sk": "čistiť si zuby",
+      "czph": "sí fan",
+      "skph": "sí fan"
     },
     {
-      "cz": "broskev",
-      "sk": "broskyňa",
-      "th": "ลูกท้อ",
-      "czph": "lúkthó",
-      "skph": "lúkthó"
+      "id": "w_14_5",
+      "th": "โกน",
+      "cz": "holit se",
+      "sk": "holiť sa",
+      "czph": "kón",
+      "skph": "kón"
     },
     {
-      "cz": "pecka ovoce",
-      "sk": "jadrovina ovocia",
-      "th": "เมล็ด",
-      "czph": "malet",
-      "skph": "malet"
+      "id": "w_14_6",
+      "th": "ตัด",
+      "cz": "stříhat, řezat, dělit",
+      "sk": "striháť, rezat, deliť",
+      "czph": "tat",
+      "skph": "tat"
     },
     {
-      "cz": "víno (hroznové)",
-      "sk": "víno (hroznové)",
-      "th": "องุ่น",
-      "czph": "angun",
-      "skph": "angun"
+      "id": "w_14_7",
+      "th": "เย็บ",
+      "cz": "šít",
+      "sk": "šívať",
+      "czph": "jep",
+      "skph": "jep"
     },
     {
-      "cz": "banán",
-      "sk": "banán",
-      "th": "กล้วยหอม",
-      "czph": "kluaj hóm",
-      "skph": "kluaj hóm"
+      "id": "w_14_8",
+      "th": "รีด",
+      "cz": "žehlit",
+      "sk": "žehlit",
+      "czph": "rýt",
+      "skph": "rýt"
     },
     {
-      "cz": "ananas",
-      "sk": "ananas",
-      "th": "สับปะรด",
-      "czph": "sapparot",
-      "skph": "sapparot"
+      "id": "w_14_9",
+      "th": "กวาด",
+      "cz": "zametat",
+      "sk": "zametáť",
+      "czph": "kvát",
+      "skph": "kvát"
     },
     {
-      "cz": "švestka",
-      "sk": "slivka",
-      "th": "ลูกบ๊วย",
-      "czph": "lúk buaj",
-      "skph": "lúk buaj"
+      "id": "w_14_10",
+      "th": "ต้ม",
+      "cz": "vařit",
+      "sk": "variť",
+      "czph": "tom",
+      "skph": "tom"
     },
     {
-      "cz": "fík",
-      "sk": "fig",
-      "th": "มะเดื่อ",
-      "czph": "madúa",
-      "skph": "madúa"
+      "id": "w_14_11",
+      "th": "ทอด",
+      "cz": "smažit",
+      "sk": "smažiť",
+      "czph": "thót",
+      "skph": "thót"
     },
     {
-      "cz": "granátové jablko",
-      "sk": "granátové jablko",
-      "th": "ทับทิม",
-      "czph": "thapthym",
-      "skph": "thapthym"
+      "id": "w_14_12",
+      "th": "เปูด",
+      "cz": "otevřít",
+      "sk": "otvoriť",
+      "czph": "pét",
+      "skph": "pét"
     },
     {
-      "cz": "meruňka",
-      "sk": "marhuľa",
-      "th": "แอบปริคอต",
-      "czph": "épprykhot",
-      "skph": "épprykhot"
+      "id": "w_14_13",
+      "th": "ปูด",
+      "cz": "zavřít",
+      "sk": "zavrieť",
+      "czph": "pit",
+      "skph": "pit"
     },
     {
-      "cz": "persimmon",
-      "sk": "persimmon",
-      "th": "พลับ",
-      "czph": "phlap",
-      "skph": "phlap"
+      "id": "w_14_14",
+      "th": "ผลัก",
+      "cz": "tlačit",
+      "sk": "tlačit",
+      "czph": "phlak",
+      "skph": "phlak"
     },
     {
-      "cz": "meloun (žlutý)",
-      "sk": "melón (žltý)",
-      "th": "แคนตาลูบ",
-      "czph": "khéntálúp",
-      "skph": "khéntálúp"
+      "id": "w_14_15",
+      "th": "ขาย",
+      "cz": "prodávat",
+      "sk": "predávať",
+      "czph": "kháj",
+      "skph": "kháj"
     },
     {
-      "cz": "citrón",
-      "sk": "citrón",
-      "th": "เลมอน",
-      "czph": "lémon",
-      "skph": "lémon"
+      "id": "w_14_16",
+      "th": "ซื้อ",
+      "cz": "kupovat",
+      "sk": "kúpiť",
+      "czph": "sú",
+      "skph": "sú"
     },
     {
-      "cz": "limeta (citrus)",
-      "sk": "limetka (citrus)",
-      "th": "มะนาว",
-      "czph": "manáo",
-      "skph": "manáo"
+      "id": "w_14_17",
+      "th": "จ่าย",
+      "cz": "platit",
+      "sk": "platiť",
+      "czph": "džáj",
+      "skph": "džáj"
     },
     {
-      "cz": "třešeň",
-      "sk": "čerešňa",
-      "th": "เชอรี่",
-      "czph": "čérý",
-      "skph": "čérý"
+      "id": "w_14_18",
+      "th": "จับ",
+      "cz": "chytit, uchopit",
+      "sk": "chytiť, uchopiť",
+      "czph": "džap",
+      "skph": "džap"
     },
     {
-      "cz": "jahoda",
-      "sk": "jahoda",
-      "th": "สตรอเบอรี่",
-      "czph": "satróbérý",
-      "skph": "satróbérý"
+      "id": "w_14_19",
+      "th": "หิ้ว",
+      "cz": "nést",
+      "sk": "niesť",
+      "czph": "hýju",
+      "skph": "hýju"
     }
   ],
   "sentences": [
     {
-      "th": "น้ำส้มคั้นสดๆ ดื่มแล้วชื่นใจค่ะ",
-      "cz": "Čerstvě vymačkaný pomerančový džus je osvěžující.",
-      "sk": "Čerstvo vyžmýkaný pomarančový džús je osviežujúci.",
-      "czph": "nam som khan sot sot dúm léu čún džaj kha"
+      "id": "s_14_0",
+      "th": "เธอพูดเร็วเกินไปค่ะ",
+      "cz": "Mluvíš příliš rychle.",
+      "sk": "Hovoríš príliš rýchlo.",
+      "czph": "thé phút reu kön paj kha",
+      "skph": "thé phút reu kön paj kha"
     },
     {
-      "th": "แตงโมลูกใหญ่น่ากินมากครับ",
-      "cz": "Ten velký meloun vypadá chutně.",
-      "sk": "Ten veľký melón vyzerá chutne.",
-      "czph": "téngmó lúk jaj ná kin mák khrap"
+      "id": "s_14_1",
+      "th": "ช่วยเปิดประตูหน่อยครับ",
+      "cz": "Můžete, prosím, otevřít dveře?",
+      "sk": "Môžete, prosím, otvoriť dvere?",
+      "czph": "čuaj pöt pona tú nój khrap",
+      "skph": "čuaj pöt pona tú nój khrap"
     },
     {
-      "th": "นี่คือ ผลไม้",
-      "cz": "Tohle je ovoce.",
-      "sk": "Toto je ovocie.",
-      "czph": "nýkhü phonlamáj"
+      "id": "s_14_2",
+      "th": "ฉันไม่เข้าใจคำนี้เลยค่ะ",
+      "cz": "Vůbec nerozumím tomuto slovu.",
+      "sk": "Vôbec nerozumiem tomuto slovu.",
+      "czph": "čan maj khao džaj kham ný loéj kha",
+      "skph": "čan maj khao džaj kham ný loéj kha"
     },
     {
-      "th": "มันคือ แอปเปู๊ล",
-      "cz": "To je jablko.",
-      "sk": "To je jablko.",
-      "czph": "mankhü éppen"
+      "id": "s_14_3",
+      "th": "ช่วยปิดหน้าต่างหน่อยครับ",
+      "cz": "Můžete, prosím, zavřít okno?",
+      "sk": "Môžete, prosím, zatvoriť okno?",
+      "czph": "čuaj pit nátáng nój khrap",
+      "skph": "čuaj pit nátáng nój khrap"
     },
     {
-      "th": "สาลื่ ดีมาก",
-      "cz": "hruška je velmi dobrý.",
-      "sk": "hruška je veľmi dobrý.",
-      "czph": "sálí dýmák"
-    },
-    {
-      "th": "ลูกท้อ สวยมาก",
-      "cz": "broskev je velmi krásný.",
-      "sk": "broskyňa je veľmi krásny.",
-      "czph": "lúkthó suajmák"
-    },
-    {
-      "th": "นั่นคือ เมล็ด",
-      "cz": "Tamto je pecka ovoce.",
-      "sk": "Tamto je jadrovina ovocia.",
-      "czph": "nankhü malet"
+      "id": "s_14_4",
+      "th": "เขาเขียนจดหมายให้ฉัน",
+      "cz": "Napsal mi dopis.",
+      "sk": "Napísal mi list.",
+      "czph": "khau khýjan džotmáj haj čan",
+      "skph": "khau khýjan džotmáj haj čan"
     }
-  ],
-  "chapter_id": 14
+  ]
 }

@@ -1,226 +1,250 @@
 {
-  "title_cz": "Čísla",
-  "title_sk": "Čísla",
-  "title_th": "ตัวเลข 0–20",
-  "level": "začátečník",
+  "id": 3,
+  "blockId": 1,
+  "name": "Barvy",
+  "orderIndex": 2,
   "words": [
     {
-      "th": "ศูนย์",
-      "cz": "nula",
-      "sk": "nula",
-      "czph": "sún"
+      "id": "w_3_0",
+      "th": "สี",
+      "cz": "barva",
+      "sk": "farba",
+      "czph": "sí",
+      "skph": "sí"
     },
     {
-      "th": "หนึ่ง",
-      "cz": "jedna",
-      "sk": "jeden",
-      "czph": "nung"
+      "id": "w_3_1",
+      "th": "สีแดง",
+      "cz": "červená",
+      "sk": "červená",
+      "czph": "sí déng",
+      "skph": "sí déng"
     },
     {
-      "th": "สอง",
-      "cz": "dva",
-      "sk": "dva",
-      "czph": "sóng"
+      "id": "w_3_2",
+      "th": "สีน้ำเงิน",
+      "cz": "modrá",
+      "sk": "modrá",
+      "czph": "sí nam gön",
+      "skph": "sí nam gön"
     },
     {
-      "th": "สาม",
-      "cz": "tři",
-      "sk": "tri",
-      "czph": "sám"
+      "id": "w_3_3",
+      "th": "สีเขียว",
+      "cz": "zelená",
+      "sk": "zelená",
+      "czph": "sí khýjau",
+      "skph": "sí khýjau"
     },
     {
-      "th": "สี่",
-      "cz": "čtyři",
-      "sk": "štyri",
-      "czph": "sí"
+      "id": "w_3_4",
+      "th": "สีเหลือง",
+      "cz": "žlutá",
+      "sk": "žltá",
+      "czph": "sí lúang",
+      "skph": "sí lúang"
     },
     {
-      "th": "ห้า",
-      "cz": "pět",
-      "sk": "päť",
-      "czph": "há"
+      "id": "w_3_5",
+      "th": "สีดำ",
+      "cz": "černá",
+      "sk": "čierna",
+      "czph": "sí dam",
+      "skph": "sí dam"
     },
     {
-      "th": "หก",
-      "cz": "šest",
-      "sk": "šesť",
-      "czph": "hok"
+      "id": "w_3_6",
+      "th": "สีขาว",
+      "cz": "bílá",
+      "sk": "biela",
+      "czph": "sí kháu",
+      "skph": "sí kháu"
     },
     {
-      "th": "เจ็ด",
-      "cz": "sedm",
-      "sk": "sedem",
-      "czph": "džet"
+      "id": "w_3_7",
+      "th": "สีส้ม",
+      "cz": "oranžová",
+      "sk": "oranžová",
+      "czph": "sí som",
+      "skph": "sí som"
     },
     {
-      "th": "แปด",
-      "cz": "osm",
-      "sk": "osem",
-      "czph": "paét"
+      "id": "w_3_8",
+      "th": "สีชมพู",
+      "cz": "růžová",
+      "sk": "ružová",
+      "czph": "sí čom phú",
+      "skph": "sí čom phú"
     },
     {
-      "th": "เก้า",
-      "cz": "devět",
-      "sk": "deväť",
-      "czph": "kau"
+      "id": "w_3_9",
+      "th": "สีม่วง",
+      "cz": "fialová",
+      "sk": "fialová",
+      "czph": "sí muang",
+      "skph": "sí muang"
     },
     {
-      "th": "สิบ",
-      "cz": "deset",
-      "sk": "desať",
-      "czph": "sip"
+      "id": "w_3_10",
+      "th": "สีน้ำตาล",
+      "cz": "hnědá",
+      "sk": "hnedá",
+      "czph": "sí nam tán",
+      "skph": "sí nam tán"
     },
     {
-      "th": "เอ็ด",
-      "cz": "jeden (v číslovkách)",
-      "sk": "jeden (v číslovkách)",
-      "czph": "et"
+      "id": "w_3_11",
+      "th": "สีเทา",
+      "cz": "šedá",
+      "sk": "sivá",
+      "czph": "sí thau",
+      "skph": "sí thau"
     },
     {
-      "th": "สิบเอ็ด",
-      "cz": "jedenáct",
-      "sk": "jedenásť",
-      "czph": "sip et"
+      "id": "w_3_12",
+      "th": "สีฟ้า",
+      "cz": "světle modrá",
+      "sk": "svetlomodrá",
+      "czph": "sí fá",
+      "skph": "sí fá"
     },
     {
-      "th": "สิบสอง",
-      "cz": "dvanáct",
-      "sk": "dvanásť",
-      "czph": "sip sóng"
+      "id": "w_3_13",
+      "th": "ชอบ",
+      "cz": "líbit se",
+      "sk": "páčiť sa",
+      "czph": "čóp",
+      "skph": "čóp"
     },
     {
-      "th": "สิบสาม",
-      "cz": "třináct",
-      "sk": "trinásť",
-      "czph": "sip sám"
+      "id": "w_3_14",
+      "th": "อะไร",
+      "cz": "co / jaký",
+      "sk": "čo / aký",
+      "czph": "a raj",
+      "skph": "a raj"
     },
     {
-      "th": "สิบสี่",
-      "cz": "čtrnáct",
-      "sk": "štrnásť",
-      "czph": "sip sí"
+      "id": "w_3_15",
+      "th": "อ่อน",
+      "cz": "světlý",
+      "sk": "svetlý",
+      "czph": "aon",
+      "skph": "aon"
     },
     {
-      "th": "ยี่สิบ",
-      "cz": "dvacet",
-      "sk": "dvadsať",
-      "czph": "jí sip"
+      "id": "w_3_16",
+      "th": "เข้ม",
+      "cz": "tmavý",
+      "sk": "tmavý",
+      "czph": "khém",
+      "skph": "khém"
     },
     {
-      "th": "เท่าไหร่",
-      "cz": "kolik",
-      "sk": "koľko",
-      "czph": "thao raj"
+      "id": "w_3_17",
+      "th": "สวย",
+      "cz": "krásný",
+      "sk": "krásny",
+      "czph": "suaj",
+      "skph": "suaj"
     },
     {
-      "th": "อายุ",
-      "cz": "věk",
-      "sk": "vek",
-      "czph": "á ju"
+      "id": "w_3_18",
+      "th": "มาก",
+      "cz": "velmi",
+      "sk": "veľmi",
+      "czph": "mák",
+      "skph": "mák"
     },
     {
-      "th": "ปี",
-      "cz": "rok",
-      "sk": "rok",
-      "czph": "pí"
-    },
-    {
-      "cz": "číslice",
-      "sk": "číslice",
-      "th": "ตัวเลข",
-      "czph": "túa lék",
-      "skph": "túa lék"
-    },
-    {
-      "cz": "dvacet jedna",
-      "sk": "dvadsať jedna",
-      "th": "ยี่สิบเอ็ด",
-      "czph": "jí sip et",
-      "skph": "jí sip et"
-    },
-    {
-      "cz": "dvacet dva",
-      "sk": "dvadsať dva",
-      "th": "ยี่สิบสอง",
-      "czph": "jí sip sóng",
-      "skph": "jí sip sóng"
-    },
-    {
-      "cz": "třicet",
-      "sk": "tridsať",
-      "th": "สามสิบ",
-      "czph": "sám sip",
-      "skph": "sám sip"
-    },
-    {
-      "cz": "sto",
-      "sk": "sto",
-      "th": "ร้อย",
-      "czph": "rój",
-      "skph": "rój"
+      "id": "w_3_19",
+      "th": "เสื้อ",
+      "cz": "košile / tričko",
+      "sk": "košeľa / tričko",
+      "czph": "súa",
+      "skph": "súa"
     }
   ],
   "sentences": [
     {
-      "th": "หนึ่ง สอง สาม",
-      "cz": "Jedna, dva, tři.",
-      "sk": "Jeden, dva, tri.",
-      "czph": "nung sóng sám"
+      "id": "s_3_0",
+      "th": "คุณชอบสีอะไรครับ",
+      "cz": "Jakou barvu máte rádi?",
+      "sk": "Akú farbu máte radi?",
+      "czph": "khun čóp sí a raj khrap",
+      "skph": "khun čóp sí a raj khrap"
     },
     {
-      "th": "อายุเท่าไหร่ครับ",
-      "cz": "Kolik je vám let?",
-      "sk": "Koľko máte rokov?",
-      "czph": "á ju thao raj khrap"
+      "id": "s_3_1",
+      "th": "ฉันชอบสีแดงค่ะ",
+      "cz": "Mám ráda červenou.",
+      "sk": "Mám rada červenú.",
+      "czph": "čan čóp sí déng kha",
+      "skph": "čan čóp sí déng kha"
     },
     {
-      "th": "ผมอายุยี่สิบปี",
-      "cz": "Je mi dvacet let.",
-      "sk": "Mám dvadsať rokov.",
-      "czph": "phom á ju jí sip pí"
+      "id": "s_3_2",
+      "th": "เขาชอบสีน้ำเงิน",
+      "cz": "On má rád modrou.",
+      "sk": "On má rád modrú.",
+      "czph": "khau čóp sí nam gön",
+      "skph": "khau čóp sí nam gön"
     },
     {
-      "th": "มีห้า",
-      "cz": "Mám pět.",
-      "sk": "Mám päť.",
-      "czph": "mí há"
+      "id": "s_3_3",
+      "th": "เสื้อสีขาว",
+      "cz": "Bílá košile.",
+      "sk": "Biela košeľa.",
+      "czph": "súa sí kháu",
+      "skph": "súa sí kháu"
     },
     {
-      "th": "มีสิบสอง",
-      "cz": "Mám dvanáct.",
-      "sk": "Mám dvanásť.",
-      "czph": "mí sip sóng"
+      "id": "s_3_4",
+      "th": "สีดำสวยมาก",
+      "cz": "Černá je velmi krásná.",
+      "sk": "Čierna je veľmi krásna.",
+      "czph": "sí dam suaj mák",
+      "skph": "sí dam suaj mák"
     },
     {
-      "th": "เขาอายุสิบแปดปี",
-      "cz": "Je mu osmnáct let.",
-      "sk": "Má osemnásť rokov.",
-      "czph": "khau á ju sip paét pí"
+      "id": "s_3_5",
+      "th": "ผมชอบสีเขียว",
+      "cz": "Mám rád zelenou.",
+      "sk": "Mám rád zelenú.",
+      "czph": "phom čóp sí khýjau",
+      "skph": "phom čóp sí khýjau"
     },
     {
-      "th": "มีเท่าไหร่",
-      "cz": "Kolik toho máte?",
-      "sk": "Koľko toho máte?",
-      "czph": "mí thao raj"
+      "id": "s_3_6",
+      "th": "เสื้อสีเหลือง",
+      "cz": "Žluté tričko.",
+      "sk": "Žlté tričko.",
+      "czph": "súa sí lúang",
+      "skph": "súa sí lúang"
     },
     {
-      "th": "ผมมีสาม",
-      "cz": "Mám tři. (muž)",
-      "sk": "Mám tri. (muž)",
-      "czph": "phom mí sám"
+      "id": "s_3_7",
+      "th": "สีชมพูสวยค่ะ",
+      "cz": "Růžová je hezká.",
+      "sk": "Ružová je pekná.",
+      "czph": "sí čom phú suaj kha",
+      "skph": "sí čom phú suaj kha"
     },
     {
-      "th": "คุณมีสิบ",
-      "cz": "Ty máš deset.",
-      "sk": "Ty máš desať.",
-      "czph": "khun mí sip"
+      "id": "s_3_8",
+      "th": "สีส้มอ่อน",
+      "cz": "Světle oranžová.",
+      "sk": "Svetlo oranžová.",
+      "czph": "sí som aon",
+      "skph": "sí som aon"
     },
     {
-      "th": "เขาอายุเก้าปี",
-      "cz": "Je mu devět let.",
-      "sk": "Má deväť rokov.",
-      "czph": "khau á ju kau pí"
+      "id": "s_3_9",
+      "th": "สีเทาเข้ม",
+      "cz": "Tmavě šedá.",
+      "sk": "Tmavosivá.",
+      "czph": "sí thau khém",
+      "skph": "sí thau khém"
     }
-  ],
-  "chapter_id": 3
+  ]
 }

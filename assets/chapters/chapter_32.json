@@ -1,193 +1,210 @@
 {
-  "title_cz": "Svět - hory, řeky, světové strany",
-  "title_sk": "Svět - hory, řeky, světové strany",
-  "title_th": "Svět - hory, řeky, světové strany",
-  "level": "pokročilý",
+  "id": 32,
+  "blockId": 4,
+  "name": "Ložnice",
+  "orderIndex": 31,
   "words": [
     {
-      "cz": "svět",
-      "sk": "svet",
-      "th": "โลก",
-      "czph": "lók",
-      "skph": "lók"
+      "id": "w_32_0",
+      "th": "ห้องนอน",
+      "cz": "ložnice",
+      "sk": "spálňa",
+      "czph": "hóng nón",
+      "skph": "hóng nón"
     },
     {
-      "cz": "pohoří",
-      "sk": "pohorie",
-      "th": "เทือกเขา",
-      "czph": "thúak khau",
-      "skph": "thúak khau"
+      "id": "w_32_1",
+      "th": "เตียง",
+      "cz": "postel, lůžko",
+      "sk": "posteľ, lôžko",
+      "czph": "týjang",
+      "skph": "týjang"
     },
     {
-      "cz": "Rocky Mountains",
-      "sk": "Rocky Mountains",
-      "th": "เทือกเขาร็อคกี้",
-      "czph": "thúak khau rokký",
-      "skph": "thúak khau rokký"
+      "id": "w_32_2",
+      "th": "หัวเตียง",
+      "cz": "čelo postele",
+      "sk": "čelo postele",
+      "czph": "húa týjang",
+      "skph": "húa týjang"
     },
     {
-      "cz": "Andy",
-      "sk": "Andy",
-      "th": "เทือกเขาแอนดีส",
-      "czph": "thúak khau éndýs",
-      "skph": "thúak khau éndýs"
+      "id": "w_32_3",
+      "th": "หมอน",
+      "cz": "polštář",
+      "sk": "vankúš",
+      "czph": "món",
+      "skph": "món"
     },
     {
-      "cz": "Alpy",
-      "sk": "Alpy",
-      "th": "เทือกเขาแอลปส",
-      "czph": "thúak khau élp",
-      "skph": "thúak khau élp"
+      "id": "w_32_4",
+      "th": "ปลอกหมอน",
+      "cz": "povlak na polštář",
+      "sk": "povlak na vankúš",
+      "czph": "plók món",
+      "skph": "plók món"
     },
     {
-      "cz": "Ural",
-      "sk": "Urál",
-      "th": "เทือกเขายูราล",
-      "czph": "thúak khau júrán",
-      "skph": "thúak khau júrán"
+      "id": "w_32_5",
+      "th": "ผ้าปูที่นอน",
+      "cz": "prostěradlo",
+      "sk": "plachtá",
+      "czph": "phá phú thýnón",
+      "skph": "phá phú thýnón"
     },
     {
-      "cz": "Himaláje",
-      "sk": "Himaláje",
-      "th": "เทือกเขาหิมาลัย",
-      "czph": "thúak khau hymálaj",
-      "skph": "thúak khau hymálaj"
+      "id": "w_32_6",
+      "th": "ที่นอน",
+      "cz": "matrace",
+      "sk": "matrac",
+      "czph": "thý nón",
+      "skph": "thý nón"
     },
     {
-      "cz": "pouštˇ",
-      "sk": "púšť",
-      "th": "ทะเลทราย",
-      "czph": "thalé sáj",
-      "skph": "thalé sáj"
+      "id": "w_32_7",
+      "th": "ผ้าห่ม",
+      "cz": "přikrývka",
+      "sk": "prikrývka",
+      "czph": "phá hom",
+      "skph": "phá hom"
     },
     {
-      "cz": "Sahara",
-      "sk": "Sahara",
-      "th": "ทะเลทรายชาฮาร่า",
-      "czph": "thalé sáj sáhárá",
-      "skph": "thalé sáj sáhárá"
+      "id": "w_32_8",
+      "th": "ผ้าคลุมเตียง",
+      "cz": "přehoz na postel",
+      "sk": "přehoz na postel",
+      "czph": "phá khlum týjang",
+      "skph": "phá khlum týjang"
     },
     {
-      "cz": "Rub´al Khali",
-      "sk": "Rub´al Khali",
-      "th": "ทะเลทรายรุบแอลคาลี",
-      "czph": "thalé sáj rúp él khálí",
-      "skph": "thalé sáj rúp él khálí"
+      "id": "w_32_9",
+      "th": "โต๊ะหัวเตียง",
+      "cz": "noční stolek",
+      "sk": "nočný stolík",
+      "czph": "to hua týjang",
+      "skph": "to hua týjang"
     },
     {
-      "cz": "řeka",
-      "sk": "řeka",
-      "th": "แม่นํ้า",
-      "czph": "mé nám",
-      "skph": "ménám"
+      "id": "w_32_10",
+      "th": "นาฬิกาปลุก",
+      "cz": "budík",
+      "sk": "budík",
+      "czph": "náliká pluk",
+      "skph": "náliká pluk"
     },
     {
-      "cz": "Mississippi",
-      "sk": "Mississippi",
-      "th": "แม่นํ้ามิสซิสซิปปฺ๊",
-      "czph": "ménám míssíssíppí",
-      "skph": "ménám míssíssíppí"
+      "id": "w_32_11",
+      "th": "โคมไฟตั้งโต๊ะ",
+      "cz": "lampa (stolní)",
+      "sk": "lampa (stolová)",
+      "czph": "khóm faj tang to",
+      "skph": "khóm faj tang to"
     },
     {
-      "cz": "Amazonka",
-      "sk": "Amazonka",
-      "th": "แม่นํ้าอะเมซอน",
-      "czph": "ménám ameson",
-      "skph": "ménám ameson"
+      "id": "w_32_12",
+      "th": "ตู้เสึ้อผ้า",
+      "cz": "skříň na šaty, šatník",
+      "sk": "skriňa na šaty, šatník",
+      "czph": "tú súa phá",
+      "skph": "tú súa phá"
     },
     {
-      "cz": "Dunaj",
-      "sk": "Dunaj",
-      "th": "แม่นํ้าดานูบ",
-      "czph": "ménám dánúp",
-      "skph": "ménám dánúp"
+      "id": "w_32_13",
+      "th": "แอร้",
+      "cz": "klimatizace",
+      "sk": "klimatizácia",
+      "czph": "é",
+      "skph": "é"
     },
     {
-      "cz": "Nil",
-      "sk": "Níl",
-      "th": "แม่นํ้าไนล์",
-      "czph": "ménám náj",
-      "skph": "ménám náj"
+      "id": "w_32_14",
+      "th": "โต๊ะ",
+      "cz": "stůl",
+      "sk": "stůl",
+      "czph": "to",
+      "skph": "to"
     },
     {
-      "cz": "Niger",
-      "sk": "Niger",
-      "th": "แม่นํ้าไนเจอร์",
-      "czph": "ménám najdžé",
-      "skph": "ménám najdžé"
+      "id": "w_32_15",
+      "th": "โต๊ะเครื่องแปง",
+      "cz": "toaletní stolek",
+      "sk": "toaletný stolík",
+      "czph": "to khrúang péng",
+      "skph": "to khrúang péng"
     },
     {
-      "cz": "Kongo",
-      "sk": "Kongo",
-      "th": "แม่นํ้าคองโก",
-      "czph": "ménám khongkó",
-      "skph": "ménám khongkó"
+      "id": "w_32_16",
+      "th": "เก้าอี้โต๊ะเครื่องแปง",
+      "cz": "stolička",
+      "sk": "stolička",
+      "czph": "kau í to khrúang péng",
+      "skph": "kau í to khrúang péng"
     },
     {
-      "cz": "Indus",
-      "sk": "Indus",
-      "th": "แม่นํ้าสินธุ",
-      "czph": "ménám sinthu",
-      "skph": "ménám sinthu"
+      "id": "w_32_17",
+      "th": "กระจก",
+      "cz": "zrcadlo",
+      "sk": "zrkadlo",
+      "czph": "kradžok",
+      "skph": "kradžok"
     },
     {
-      "cz": "Ganga",
-      "sk": "Ganga",
-      "th": "แม่นํ้าคงคา",
-      "czph": "ménám khongkhá",
-      "skph": "ménám khongkhá"
+      "id": "w_32_18",
+      "th": "กล่องทิชชู",
+      "cz": "krabice s papír. ubr.",
+      "sk": "krabica s papierovou úpravou",
+      "czph": "klóng thytčú",
+      "skph": "klóng thytčú"
     },
     {
-      "cz": "Mekong",
-      "sk": "Mekong",
-      "th": "แม่นํ้าโขง",
-      "czph": "ménám khóng",
-      "skph": "ménám khóng"
+      "id": "w_32_19",
+      "th": "แปรง",
+      "cz": "kartáč na vlasy",
+      "sk": "kefa na vlasy",
+      "czph": "préng",
+      "skph": "préng"
     }
   ],
   "sentences": [
     {
-      "th": "เทือกเขาหิมาลัยสูงมากครับ",
-      "cz": "Himaláje jsou velmi vysoké.",
-      "sk": "Himaláje sú veľmi vysoké.",
-      "czph": "thúak khau hymálaj súng mák khrap"
+      "id": "s_32_0",
+      "th": "เตียงนอนของฉันกว้างมากค่ะ",
+      "cz": "Moje postel je velmi široká.",
+      "sk": "Moja posteľ je veľmi široká.",
+      "czph": "týjang nón khóng čan kváng mák kha",
+      "skph": "týjang nón khóng čan kváng mák kha"
     },
     {
-      "th": "นี่คือ โลก",
-      "cz": "Tohle je svět.",
-      "sk": "Toto je svet.",
-      "czph": "nýkhü lók"
+      "id": "s_32_1",
+      "th": "ฉันอยากได้หมอนใบใหม่ครับ",
+      "cz": "Chtěl bych nový polštář.",
+      "sk": "Chcel by som nový vankúš.",
+      "czph": "čan ják daj món baj maj khrap",
+      "skph": "čan ják daj món baj maj khrap"
     },
     {
-      "th": "มันคือ เทือกเขาร็อคกี้",
-      "cz": "To je Rocky Mountains.",
-      "sk": "To je Rocky Mountains.",
-      "czph": "mankhü thúak khau rokký"
+      "id": "s_32_2",
+      "th": "ผ้าห่มนี้อุ่นมาก",
+      "cz": "Tato přikrývka je velmi teplá.",
+      "sk": "Táto deka je veľmi teplá.",
+      "czph": "phá hom ný un mák",
+      "skph": "phá hom ný un mák"
     },
     {
-      "th": "เทือกเขาแอนดีส ดีมาก",
-      "cz": "Andy je velmi dobrý.",
-      "sk": "Andy je veľmi dobrý.",
-      "czph": "thúak khau éndýs dýmák"
+      "id": "s_32_3",
+      "th": "ปิดโคมไฟก่อนนอนนะคะ",
+      "cz": "Před spaním zhasni lampu.",
+      "sk": "Pred spaním zhasni lampu.",
+      "czph": "pit khóm faj kón nón na kha",
+      "skph": "pit khóm faj kón nón na kha"
     },
     {
-      "th": "เทือกเขาแอลปส สวยมาก",
-      "cz": "Alpy je velmi krásný.",
-      "sk": "Alpy je veľmi krásny.",
-      "czph": "thúak khau élp suajmák"
-    },
-    {
-      "th": "นั่นคือ เทือกเขายูราล",
-      "cz": "Tamto je Ural.",
-      "sk": "Tamto je Urál.",
-      "czph": "nankhü thúak khau júrán"
-    },
-    {
-      "th": "ทะเลทราย อยู่ที่ไหน",
-      "cz": "Kde je pouštˇ?",
-      "sk": "Kde je púšť?",
-      "czph": "thalé sáj júthínaj"
+      "id": "s_32_4",
+      "th": "นาฬิกาปลุกดังตอนหกโมงเช้า",
+      "cz": "Budík zvoní v šest ráno.",
+      "sk": "Budík zvoní o šiestej ráno.",
+      "czph": "náliká pluk dang tón hok móng čau",
+      "skph": "náliká pluk dang tón hok móng čau"
     }
-  ],
-  "chapter_id": 32
+  ]
 }

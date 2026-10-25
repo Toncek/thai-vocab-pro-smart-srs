@@ -1,0 +1,210 @@
+{
+  "id": 75,
+  "blockId": 8,
+  "name": "Zeměpis",
+  "orderIndex": 74,
+  "words": [
+    {
+      "id": "w_75_0",
+      "th": "ภูมิศาสตร์",
+      "cz": "zeměpis",
+      "sk": "geografia",
+      "czph": "phúmisásat",
+      "skph": "phúmisásat"
+    },
+    {
+      "id": "w_75_1",
+      "th": "แผนที่",
+      "cz": "mapa",
+      "sk": "mapa",
+      "czph": "phén thý",
+      "skph": "phén thý"
+    },
+    {
+      "id": "w_75_2",
+      "th": "สมุดแผนที่",
+      "cz": "atlas",
+      "sk": "atlas",
+      "czph": "samut phén thý",
+      "skph": "samut phén thý"
+    },
+    {
+      "id": "w_75_3",
+      "th": "ลูกกลม",
+      "cz": "globus",
+      "sk": "guľa",
+      "czph": "lúk klom",
+      "skph": "lúk klom"
+    },
+    {
+      "id": "w_75_4",
+      "th": "ประเทศ",
+      "cz": "stát, země",
+      "sk": "štát, krajina",
+      "czph": "prathét",
+      "skph": "prathét"
+    },
+    {
+      "id": "w_75_5",
+      "th": "เมือง",
+      "cz": "město",
+      "sk": "mesto",
+      "czph": "múang",
+      "skph": "múang"
+    },
+    {
+      "id": "w_75_6",
+      "th": "เมืองหลวง",
+      "cz": "město, hlavní",
+      "sk": "mesto, hlavné",
+      "czph": "múang lúang",
+      "skph": "múang lúang"
+    },
+    {
+      "id": "w_75_7",
+      "th": "กรุง",
+      "cz": "město, metropole",
+      "sk": "město, metropole",
+      "czph": "krung",
+      "skph": "krung"
+    },
+    {
+      "id": "w_75_8",
+      "th": "นคร",
+      "cz": "město (samosprávní)",
+      "sk": "mesto (samosprávne)",
+      "czph": "nakhon",
+      "skph": "nakhon"
+    },
+    {
+      "id": "w_75_9",
+      "th": "บุรี",
+      "cz": "město (velké)",
+      "sk": "mesto (veľké)",
+      "czph": "burý",
+      "skph": "burý"
+    },
+    {
+      "id": "w_75_10",
+      "th": "หมู่บ้าน",
+      "cz": "vesnice",
+      "sk": "dedina",
+      "czph": "mú bán",
+      "skph": "mú bán"
+    },
+    {
+      "id": "w_75_11",
+      "th": "จังหวัด",
+      "cz": "kraj, provincie",
+      "sk": "kraj, provincia",
+      "czph": "džang vat",
+      "skph": "džang vat"
+    },
+    {
+      "id": "w_75_12",
+      "th": "อําเภอ",
+      "cz": "okres",
+      "sk": "okres",
+      "czph": "amphé",
+      "skph": "amphé"
+    },
+    {
+      "id": "w_75_13",
+      "th": "เขตแดน",
+      "cz": "hranice",
+      "sk": "hranice",
+      "czph": "khét dén",
+      "skph": "khét dén"
+    },
+    {
+      "id": "w_75_14",
+      "th": "ถนน",
+      "cz": "cesta, komunikace",
+      "sk": "cesta, komunikácia",
+      "czph": "thanon",
+      "skph": "thanon"
+    },
+    {
+      "id": "w_75_15",
+      "th": "ทาง",
+      "cz": "cesta",
+      "sk": "cesta",
+      "czph": "tháng",
+      "skph": "tháng"
+    },
+    {
+      "id": "w_75_16",
+      "th": "ทางด่วน",
+      "cz": "dálnice",
+      "sk": "diaľnica",
+      "czph": "tháng duan",
+      "skph": "tháng duan"
+    },
+    {
+      "id": "w_75_17",
+      "th": "ทางหลวง",
+      "cz": "dálnice, výpadovka",
+      "sk": "diaľnica, výjazd",
+      "czph": "tháng lúang",
+      "skph": "tháng lúang"
+    },
+    {
+      "id": "w_75_18",
+      "th": "ทางรถไฟ",
+      "cz": "železnice",
+      "sk": "železnice",
+      "czph": "tháng rot faj",
+      "skph": "tháng rot faj"
+    },
+    {
+      "id": "w_75_19",
+      "th": "แม่นํ้า",
+      "cz": "řeka",
+      "sk": "rieka",
+      "czph": "mé nám",
+      "skph": "mé nám"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_75_0",
+      "th": "ประเทศไทยอยู่ในทวีปเอเชียครับ",
+      "cz": "Thajsko se nachází v Asii.",
+      "sk": "Thajsko sa nachádza v Ázii.",
+      "czph": "prathét thaj jú naj thvíp é čia khrap",
+      "skph": "prathét thaj jú naj thvíp é čia khrap"
+    },
+    {
+      "id": "s_75_1",
+      "th": "แผนที่บอกทางไปภูเขาค่ะ",
+      "cz": "Mapa ukazuje cestu k hoře.",
+      "sk": "Mapa ukazuje cestu k hore.",
+      "czph": "phén thý bók tháng paj phúkhao kha",
+      "skph": "phén thý bók tháng paj phúkhao kha"
+    },
+    {
+      "id": "s_75_2",
+      "th": "แม่น้ำสายนี้ยาวมาก",
+      "cz": "Tato řeka je velmi dlouhá.",
+      "sk": "Táto rieka je veľmi dlhá.",
+      "czph": "mé nam sáj ný jáu mák",
+      "skph": "mé nam sáj ný jáu mák"
+    },
+    {
+      "id": "s_75_3",
+      "th": "ทะเลสวยงามมากในฤดูร้อนครับ",
+      "cz": "Moře je v létě velmi krásné.",
+      "sk": "More je v lete veľmi krásne.",
+      "czph": "thalé suaj gám mák naj ridú rón khrap",
+      "skph": "thalé suaj gám mák naj ridú rón khrap"
+    },
+    {
+      "id": "s_75_4",
+      "th": "เกาะนี้มีนักท่องเที่ยวเยอะมากค่ะ",
+      "cz": "Na tomto ostrově je spousta turistů.",
+      "sk": "Na tomto ostrove je veľa turistov.",
+      "czph": "kaoa ný mí nak thóng thýjau jéóa mák kha",
+      "skph": "kaoa ný mí nak thóng thýjau jéóa mák kha"
+    }
+  ]
+}

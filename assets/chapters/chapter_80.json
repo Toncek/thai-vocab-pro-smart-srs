@@ -1,0 +1,210 @@
+{
+  "id": 80,
+  "blockId": 8,
+  "name": "Náboženství",
+  "orderIndex": 79,
+  "words": [
+    {
+      "id": "w_80_0",
+      "th": "ศาสนา",
+      "cz": "náboženství",
+      "sk": "náboženstvo",
+      "czph": "sátsaná",
+      "skph": "sátsaná"
+    },
+    {
+      "id": "w_80_1",
+      "th": "สวดมนต์",
+      "cz": "modlit se",
+      "sk": "modliť sa",
+      "czph": "súat mon",
+      "skph": "súat mon"
+    },
+    {
+      "id": "w_80_2",
+      "th": "เชื่อ",
+      "cz": "věřit (obecně)",
+      "sk": "věřit (obecně)",
+      "czph": "čúa",
+      "skph": "čúa"
+    },
+    {
+      "id": "w_80_3",
+      "th": "ทําบุญ",
+      "cz": "milodar (církvi)",
+      "sk": "milodar (cirkev)",
+      "czph": "tham bun",
+      "skph": "tham bun"
+    },
+    {
+      "id": "w_80_4",
+      "th": "ตักบาตร",
+      "cz": "dar (almužna buddh. mnichovi)",
+      "sk": "dar (almužna buddh. mnichovi)",
+      "czph": "tak bát",
+      "skph": "tak bát"
+    },
+    {
+      "id": "w_80_5",
+      "th": "ปัจจัย",
+      "cz": "dar (peněžní, církvi, mnichům)",
+      "sk": "dar (peněžní, církvi, mnichům)",
+      "czph": "pat džaj",
+      "skph": "pat džaj"
+    },
+    {
+      "id": "w_80_6",
+      "th": "บวงสรวง",
+      "cz": "obětovat (dát dary na oltář)",
+      "sk": "obětovat (dát dary na oltář)",
+      "czph": "búang súang",
+      "skph": "búang súang"
+    },
+    {
+      "id": "w_80_7",
+      "th": "ถวาย",
+      "cz": "obětovat (dát dary mnichům)",
+      "sk": "obětovat (dát dary mnichům)",
+      "czph": "tha váj",
+      "skph": "tha váj"
+    },
+    {
+      "id": "w_80_8",
+      "th": "นิกายมหายาน",
+      "cz": "Mahajana (nábož.)",
+      "sk": "Mahajana (nábož.)",
+      "czph": "nykáj maháján",
+      "skph": "nykáj maháján"
+    },
+    {
+      "id": "w_80_9",
+      "th": "นิกายหินยาน",
+      "cz": "Hinajana (nábož.)",
+      "sk": "Hinajana (nábož.)",
+      "czph": "nykáj hynaján",
+      "skph": "nykáj hynaján"
+    },
+    {
+      "id": "w_80_10",
+      "th": "นิกายโปรแตสแตนท์",
+      "cz": "protestantství",
+      "sk": "protestantizmus",
+      "czph": "nykáj prótéstén",
+      "skph": "nykáj prótéstén"
+    },
+    {
+      "id": "w_80_11",
+      "th": "นิกายแคธอลิก",
+      "cz": "katolicismus",
+      "sk": "katolicizmus",
+      "czph": "nykáj khéthólik",
+      "skph": "nykáj khéthólik"
+    },
+    {
+      "id": "w_80_12",
+      "th": "ศาสนาพุทธ",
+      "cz": "buddhismus",
+      "sk": "buddhizmus",
+      "czph": "sátsaná phut",
+      "skph": "sátsaná phut"
+    },
+    {
+      "id": "w_80_13",
+      "th": "วัด",
+      "cz": "chrám",
+      "sk": "chrám",
+      "czph": "vat",
+      "skph": "vat"
+    },
+    {
+      "id": "w_80_14",
+      "th": "พระ",
+      "cz": "mnich",
+      "sk": "mnich",
+      "czph": "phra",
+      "skph": "phra"
+    },
+    {
+      "id": "w_80_15",
+      "th": "ชี",
+      "cz": "mniška",
+      "sk": "mníška",
+      "czph": "čí",
+      "skph": "čí"
+    },
+    {
+      "id": "w_80_16",
+      "th": "หิ้งพระ",
+      "cz": "oltář, svatyně",
+      "sk": "oltár, svätyňa",
+      "czph": "hyng phra",
+      "skph": "hyng phra"
+    },
+    {
+      "id": "w_80_17",
+      "th": "เทียน",
+      "cz": "svíčka",
+      "sk": "sviečka",
+      "czph": "thýjan",
+      "skph": "thýjan"
+    },
+    {
+      "id": "w_80_18",
+      "th": "ธูป",
+      "cz": "tyčinka (vonná)",
+      "sk": "tyčinka (voňavá)",
+      "czph": "thúp",
+      "skph": "thúp"
+    },
+    {
+      "id": "w_80_19",
+      "th": "พระพุทธรูป",
+      "cz": "obraz Buddhy",
+      "sk": "obraz Buddhu",
+      "czph": "phra phut tha rúp",
+      "skph": "phra phut tha rúp"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_80_0",
+      "th": "คนไทยส่วนใหญ่นับถือศาสนาพุทธครับ",
+      "cz": "Většina Thajců jsou buddhisté.",
+      "sk": "Väčšina Thajčanov sú budhisti.",
+      "czph": "khon thaj suan jaj nap thü sátsaná phut khrap",
+      "skph": "khon thaj suan jaj nap thü sátsaná phut khrap"
+    },
+    {
+      "id": "s_80_1",
+      "th": "ฉันไปสวดมนต์ที่วัดทุกวันอาทิตย์ค่ะ",
+      "cz": "Každou neděli chodím do chrámu odříkávat modlitby.",
+      "sk": "Každú nedeľu chodím do chrámu odriekať modlitby.",
+      "czph": "čan paj súat mon thí vat thuk van áthyt kha",
+      "skph": "čan paj súat mon thí vat thuk van áthyt kha"
+    },
+    {
+      "id": "s_80_2",
+      "th": "พระสงฆ์กำลังบิณฑบาตตอนเช้า",
+      "cz": "Mniši vybírají ranní almužny.",
+      "sk": "Mnísi vyberajú ranné almužny.",
+      "czph": "phra song kam lang bintha bát tón čao",
+      "skph": "phra song kam lang bintha bát tón čao"
+    },
+    {
+      "id": "s_80_3",
+      "th": "โบสถ์คริสต์อยู่ใกล้กับโรงเรียนครับ",
+      "cz": "Křesťanský kostel je blízko školy.",
+      "sk": "Kresťanský kostol je blízko školy.",
+      "czph": "bót khrit jú klaj (vyslov klesající tón) kap róng rýjan khrap",
+      "skph": "bót khrit jú klaj (vyslov klesající tón) kap róng rýjan khrap"
+    },
+    {
+      "id": "s_80_4",
+      "th": "เราเคารพศาสนาของทุกคนค่ะ",
+      "cz": "Respektujeme náboženství všech.",
+      "sk": "Rešpektujeme náboženstvo všetkých.",
+      "czph": "rao khao rop sátsaná khóng thuk khon kha",
+      "skph": "rao khao rop sátsaná khóng thuk khon kha"
+    }
+  ]
+}

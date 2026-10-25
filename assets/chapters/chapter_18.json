@@ -1,191 +1,210 @@
 {
-  "title_cz": "Doprava",
-  "title_sk": "Doprava",
-  "title_th": "การคมนาคม",
-  "level": "mírně pokročilý",
+  "id": 18,
+  "blockId": 2,
+  "name": "Příslovce",
+  "orderIndex": 17,
   "words": [
     {
-      "th": "รถ",
-      "cz": "auto",
-      "sk": "auto",
-      "czph": "rot"
+      "id": "w_18_0",
+      "th": "กริยาวิเศษณ์",
+      "cz": "příslovce",
+      "sk": "príslovky",
+      "czph": "kryjá visét",
+      "skph": "kryjá visét"
     },
     {
-      "th": "รถเมล์",
-      "cz": "autobus",
-      "sk": "autobus",
-      "czph": "rot mé"
+      "id": "w_18_1",
+      "th": "ข้างนอก",
+      "cz": "venku",
+      "sk": "vonku",
+      "czph": "kháng nók",
+      "skph": "kháng nók"
     },
     {
-      "th": "รถไฟ",
-      "cz": "vlak",
-      "sk": "vlak",
-      "czph": "rot faj"
+      "id": "w_18_2",
+      "th": "ข้างใน",
+      "cz": "uvnitř",
+      "sk": "uvnitř",
+      "czph": "kháng naj",
+      "skph": "kháng naj"
     },
     {
-      "th": "แท็กซี่",
-      "cz": "taxi",
-      "sk": "taxi",
-      "czph": "thek sí"
+      "id": "w_18_3",
+      "th": "ข้างบน",
+      "cz": "na (nahoře)",
+      "sk": "na (hore)",
+      "czph": "kháng bon",
+      "skph": "kháng bon"
     },
     {
-      "th": "เครื่องบิน",
-      "cz": "letadlo",
-      "sk": "lietadlo",
-      "czph": "khrúang bin"
+      "id": "w_18_4",
+      "th": "ข้างใต้",
+      "cz": "pod",
+      "sk": "pod",
+      "czph": "kháng táj",
+      "skph": "kháng táj"
     },
     {
-      "th": "ไป",
-      "cz": "jít / jet",
-      "sk": "ísť",
-      "czph": "paj"
+      "id": "w_18_5",
+      "th": "ข้างหน้า",
+      "cz": "vpředu",
+      "sk": "vpredu",
+      "czph": "kháng ná",
+      "skph": "kháng ná"
     },
     {
-      "th": "มา",
-      "cz": "přijít",
-      "sk": "prísť",
-      "czph": "má"
+      "id": "w_18_6",
+      "th": "ข้างหลัง",
+      "cz": "vzadu",
+      "sk": "vzadu",
+      "czph": "kháng lang",
+      "skph": "kháng lang"
     },
     {
-      "th": "ซ้าย",
-      "cz": "vlevo",
-      "sk": "vľavo",
-      "czph": "sáj"
+      "id": "w_18_7",
+      "th": "ข้าง ๆ",
+      "cz": "vedle",
+      "sk": "vedľa",
+      "czph": "khang kháng",
+      "skph": "khang kháng"
     },
     {
-      "th": "ขวา",
-      "cz": "vpravo",
-      "sk": "vpravo",
-      "czph": "kháu"
+      "id": "w_18_8",
+      "th": "ข้างซ้าย",
+      "cz": "vlevo (od)",
+      "sk": "vlevo (od)",
+      "czph": "kháng sáj",
+      "skph": "kháng sáj"
     },
     {
-      "th": "ตรงไป",
-      "cz": "rovně",
-      "sk": "rovno",
-      "czph": "trong paj"
+      "id": "w_18_9",
+      "th": "ข้างขวา",
+      "cz": "vpravo (od)",
+      "sk": "vpravo (od)",
+      "czph": "kháng khvá",
+      "skph": "kháng khvá"
     },
     {
-      "th": "ใกล้",
-      "cz": "blízko",
-      "sk": "blízko",
-      "czph": "klaj (vyslov klesající tón)"
+      "id": "w_18_10",
+      "th": "ที่มี้",
+      "cz": "zde",
+      "sk": "tu",
+      "czph": "thý ný",
+      "skph": "thý ný"
     },
     {
-      "th": "ไกล",
-      "cz": "daleko",
-      "sk": "ďaleko",
-      "czph": "klaj"
+      "id": "w_18_11",
+      "th": "ตรงนี้",
+      "cz": "právě zde, přesně",
+      "sk": "presne tu, presne",
+      "czph": "trong ný",
+      "skph": "trong ný"
     },
     {
-      "th": "ที่ไหน",
-      "cz": "kde",
-      "sk": "kde",
-      "czph": "thí naj"
+      "id": "w_18_12",
+      "th": "ที่นั่น",
+      "cz": "tam",
+      "sk": "tam",
+      "czph": "thý nan",
+      "skph": "thý nan"
     },
     {
-      "th": "ถนน",
-      "cz": "ulice",
-      "sk": "ulica",
-      "czph": "thanon"
+      "id": "w_18_13",
+      "th": "ที่โน่น",
+      "cz": "tamhle",
+      "sk": "tamto",
+      "czph": "thý nón",
+      "skph": "thý nón"
     },
     {
-      "th": "สถานี",
-      "cz": "stanice",
-      "sk": "stanica",
-      "czph": "sathá ný"
+      "id": "w_18_14",
+      "th": "ติดข้าง",
+      "cz": "vedle sebe, těsně",
+      "sk": "vedle sebe, těsně",
+      "czph": "tyt kháng",
+      "skph": "tyt kháng"
     },
     {
-      "th": "สนามบิน",
-      "cz": "letiště",
-      "sk": "letisko",
-      "czph": "sanám bin"
+      "id": "w_18_15",
+      "th": "ข้าม",
+      "cz": "přes (co, něco)",
+      "sk": "cez (čo, niečo)",
+      "czph": "khám",
+      "skph": "khám"
     },
     {
-      "th": "ขับรถ",
-      "cz": "řídit",
-      "sk": "šoférovať",
-      "czph": "khap rot"
+      "id": "w_18_16",
+      "th": "ตรง",
+      "cz": "přímo, rovně",
+      "sk": "priamo, rovno",
+      "czph": "trong",
+      "skph": "trong"
     },
     {
-      "th": "เดิน",
-      "cz": "chodit pěšky",
-      "sk": "kráčať",
-      "czph": "dön"
+      "id": "w_18_17",
+      "th": "ฝั้งโน้น",
+      "cz": "na druhé straně",
+      "sk": "na druhej strane",
+      "czph": "fang nón",
+      "skph": "fang nón"
     },
     {
-      "th": "จอด",
-      "cz": "zastavit",
-      "sk": "zastaviť",
-      "czph": "džót"
+      "id": "w_18_18",
+      "th": "ตรงมุม",
+      "cz": "na rohu",
+      "sk": "na rohu",
+      "czph": "trongmum",
+      "skph": "trongmum"
     },
     {
-      "th": "ทาง",
-      "cz": "cesta",
-      "sk": "cesta",
-      "czph": "tháng"
+      "id": "w_18_19",
+      "th": "ดา้ นหม้า",
+      "cz": "před",
+      "sk": "pred",
+      "czph": "dán ná",
+      "skph": "dán ná"
     }
   ],
   "sentences": [
     {
-      "th": "รถไฟไปที่ไหน",
-      "cz": "Kam jede vlak?",
-      "sk": "Kam ide vlak?",
-      "czph": "rot faj paj thí naj"
+      "id": "s_18_0",
+      "th": "คำนี้แปลว่าอะไรครับ",
+      "cz": "Co znamená toto slovo?",
+      "sk": "Čo znamená toto slovo?",
+      "czph": "kham ný pén vá a raj khrap",
+      "skph": "kham ný pén vá a raj khrap"
     },
     {
-      "th": "สนามบินอยู่ไกลไหม",
-      "cz": "Je letiště daleko?",
-      "sk": "Je letisko ďaleko?",
-      "czph": "sanám bin jú klaj maj"
+      "id": "s_18_1",
+      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
+      "cz": "Učím se thajsky.",
+      "sk": "Učím sa po thajsky.",
+      "czph": "čan kam lang rýjan phá sá thaj kha",
+      "skph": "čan kam lang rýjan phá sá thaj kha"
     },
     {
-      "th": "สถานีอยู่ใกล้",
-      "cz": "Stanice je blízko.",
-      "sk": "Stanica je blízko.",
-      "czph": "sathá ný jú klaj (vyslov klesající tón)"
+      "id": "s_18_2",
+      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
+      "cz": "Thajská výslovnost je trochu těžká.",
+      "sk": "Thajská výslovnosť je trochu ťažká.",
+      "czph": "phá sá thaj aok siang ják nyt nój",
+      "skph": "phá sá thaj aok siang ják nyt nój"
     },
     {
-      "th": "เลี้ยวซ้าย",
-      "cz": "Zahněte doleva.",
-      "sk": "Odbočte doľava.",
-      "czph": "lyau sáj"
+      "id": "s_18_3",
+      "th": "ฉันเข้าใจแล้วครับ",
+      "cz": "Už rozumím.",
+      "sk": "Už rozumiem.",
+      "czph": "čan khao džaj léu khrap",
+      "skph": "čan khao džaj léu khrap"
     },
     {
-      "th": "เลี้ยวขวา",
-      "cz": "Zahněte doprava.",
-      "sk": "Odbočte doprava.",
-      "czph": "lyau kháu"
-    },
-    {
-      "th": "เดินตรงไป",
-      "cz": "Jděte rovně.",
-      "sk": "Choďte rovno.",
-      "czph": "dön trong paj"
-    },
-    {
-      "th": "ผมขับรถ",
-      "cz": "Řídím auto.",
-      "sk": "Šoférujem auto.",
-      "czph": "phom khap rot"
-    },
-    {
-      "th": "แท็กซี่มาแล้ว",
-      "cz": "Taxík už přijel.",
-      "sk": "Taxík už prišiel.",
-      "czph": "thek sí má léu"
-    },
-    {
-      "th": "จอดที่นี่ครับ",
-      "cz": "Zastavte tady, prosím.",
-      "sk": "Zastavte tu, prosím.",
-      "czph": "džót thí ný khrap"
-    },
-    {
-      "th": "ไปรถเมล์",
-      "cz": "Jet autobusem.",
-      "sk": "Ísť autobusom.",
-      "czph": "paj rot mé"
+      "id": "s_18_4",
+      "th": "ขอบคุณที่สอนฉันค่ะ",
+      "cz": "Děkuji, že mě učíte.",
+      "sk": "Ďakujem, že ma učíte.",
+      "czph": "khóp khun thí són čan kha",
+      "skph": "khóp khun thí són čan kha"
     }
-  ],
-  "chapter_id": 18
+  ]
 }

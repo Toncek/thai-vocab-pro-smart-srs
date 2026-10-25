@@ -1,151 +1,210 @@
 {
-  "title_cz": "Přístav",
-  "title_sk": "Přístav",
-  "title_th": "Přístav",
-  "level": "pokročilý",
+  "id": 22,
+  "blockId": 3,
+  "name": "Abeceda - souhlásky",
+  "orderIndex": 21,
   "words": [
     {
-      "cz": "v přístavu",
-      "sk": "v prístave",
-      "th": "ที่ท่าเรือ",
-      "czph": "thý thá rúa",
-      "skph": "thý thá rúa"
+      "id": "w_22_0",
+      "th": "อักขระ",
+      "cz": "abeceda",
+      "sk": "abeceda",
+      "czph": "ak kcha rá",
+      "skph": "ak kcha rá"
     },
     {
-      "cz": "loď osobní",
-      "sk": "osobná loď",
-      "th": "เรือโดยสาร",
-      "czph": "rúa dój sán",
-      "skph": "rúa dój sán"
+      "id": "w_22_1",
+      "th": "อักษร",
+      "cz": "souhlásky",
+      "sk": "súhlásky",
+      "czph": "ak son",
+      "skph": "ak son"
     },
     {
-      "cz": "rychlý člun (ferry)",
-      "sk": "rychlý člun (ferry)",
-      "th": "เรือข้ามฟาก",
-      "czph": "rúa khám fák",
-      "skph": "rúa khám fák"
+      "id": "w_22_2",
+      "th": "ก ไก่",
+      "cz": "kó kaj",
+      "sk": "kó kaj",
+      "czph": "kuře",
+      "skph": "kuře"
     },
     {
-      "cz": "loď nákladní",
-      "sk": "nákladná loď",
-      "th": "เรือสินค้า",
-      "czph": "rúa sinkhá",
-      "skph": "rúa sinkhá"
+      "id": "w_22_3",
+      "th": "ข ไข่",
+      "cz": "khó khaj",
+      "sk": "khó khaj",
+      "czph": "vejce",
+      "skph": "vejce"
     },
     {
-      "cz": "lodní taxi",
-      "sk": "lodné taxi",
-      "th": "เรือจ้าง",
-      "czph": "rúa džáng",
-      "skph": "rúa džáng"
+      "id": "w_22_4",
+      "th": "ฃ ฃวด",
+      "cz": "khó khúat",
+      "sk": "khó khúat",
+      "czph": "lahev (neužívá se)",
+      "skph": "lahev (neužívá se)"
     },
     {
-      "cz": "přístav",
-      "sk": "prístav",
-      "th": "ท่าเรือ",
-      "czph": "thá rúa",
-      "skph": "thá rúa"
+      "id": "w_22_5",
+      "th": "ค ควาย",
+      "cz": "khó khváj",
+      "sk": "khó khváj",
+      "czph": "bůvol",
+      "skph": "bůvol"
     },
     {
-      "cz": "molo",
-      "sk": "molo",
-      "th": "ท่าเทียบเรือ",
-      "czph": "thá thyjap rúa",
-      "skph": "thá thyjap rúa"
+      "id": "w_22_6",
+      "th": "ฅ ฅน",
+      "cz": "khó khon",
+      "sk": "khó khon",
+      "czph": "osoba (neužívá se)",
+      "skph": "osoba (neužívá se)"
     },
     {
-      "cz": "kotva",
-      "sk": "kotva",
-      "th": "สมอเรือ",
-      "czph": "samó rúa",
-      "skph": "samó rúa"
+      "id": "w_22_7",
+      "th": "ฆ ระฆัง",
+      "cz": "khó rakhang",
+      "sk": "khó rakhang",
+      "czph": "zvon",
+      "skph": "zvon"
     },
     {
-      "cz": "nástupiště, můstek",
-      "sk": "nástupiště, můstek",
-      "th": "เทียบท่า",
-      "czph": "thyjap thá",
-      "skph": "thyjap thá"
+      "id": "w_22_8",
+      "th": "ง งู",
+      "cz": "ngó ngú",
+      "sk": "ngó ngú",
+      "czph": "had",
+      "skph": "had"
     },
     {
-      "cz": "výstup z lodi",
-      "sk": "výstup z lode",
-      "th": "ออกเรือ",
-      "czph": "ók rúa",
-      "skph": "ók rúa"
+      "id": "w_22_9",
+      "th": "จ จาน",
+      "cz": "džó džán",
+      "sk": "džó džán",
+      "czph": "talíř",
+      "skph": "talíř"
     },
     {
-      "cz": "plovací vesta",
-      "sk": "plávacia vesta",
-      "th": "แพชูชีพ",
-      "czph": "phé čúčíp",
-      "skph": "phé čúčíp"
+      "id": "w_22_10",
+      "th": "ฉ ฉิ่ง",
+      "cz": "čó čing",
+      "sk": "čó čing",
+      "czph": "činel, zvonky",
+      "skph": "činel, zvonky"
     },
     {
-      "cz": "potápějící se loď",
-      "sk": "potápačská loď",
-      "th": "เรือล่ม",
-      "czph": "rúa lom",
-      "skph": "rúa lom"
+      "id": "w_22_11",
+      "th": "ช ช้าง",
+      "cz": "čó čáng",
+      "sk": "čó čáng",
+      "czph": "slon",
+      "skph": "slon"
     },
     {
-      "cz": "kapitán lodi",
-      "sk": "kapitán lode",
-      "th": "กัปตันเรือ",
-      "czph": "kaptan rúa",
-      "skph": "kaptan rúa"
+      "id": "w_22_12",
+      "th": "ซ โซ่",
+      "cz": "só só",
+      "sk": "só só",
+      "czph": "řetěz",
+      "skph": "řetěz"
     },
     {
-      "cz": "námořník",
-      "sk": "námořník",
-      "th": "ลูกเรือ",
-      "czph": "lúk krúa",
-      "skph": "lúk krúa"
+      "id": "w_22_13",
+      "th": "ฌ กะเฌอ",
+      "cz": "čó kačé",
+      "sk": "čó kačé",
+      "czph": "strom, rostlina",
+      "skph": "strom, rostlina"
+    },
+    {
+      "id": "w_22_14",
+      "th": "ญ หญิง",
+      "cz": "jó jing",
+      "sk": "jó jing",
+      "czph": "žena",
+      "skph": "žena"
+    },
+    {
+      "id": "w_22_15",
+      "th": "ฎ ชฎา",
+      "cz": "dó čadá",
+      "sk": "dó čadá",
+      "czph": "koruna tanečnic",
+      "skph": "koruna tanečnic"
+    },
+    {
+      "id": "w_22_16",
+      "th": "ฏ ปฏัก (ประตัก)",
+      "cz": "tó patak",
+      "sk": "tó patak",
+      "czph": "kopí, bodec",
+      "skph": "kopí, bodec"
+    },
+    {
+      "id": "w_22_17",
+      "th": "ฐ ฐาน",
+      "cz": "tó thán",
+      "sk": "tó thán",
+      "czph": "podstavec, základ",
+      "skph": "podstavec, základ"
+    },
+    {
+      "id": "w_22_18",
+      "th": "ฑ มณโฑ",
+      "cz": "thó monthó",
+      "sk": "thó monthó",
+      "czph": "monthó (bájná postava)",
+      "skph": "monthó (bájná postava)"
+    },
+    {
+      "id": "w_22_19",
+      "th": "ฒ ผู้เฒ่า",
+      "cz": "thó phú thau",
+      "sk": "thó phú thau",
+      "czph": "starý muž, vážená osoba",
+      "skph": "starý muž, vážená osoba"
     }
   ],
   "sentences": [
     {
-      "th": "เรือข้ามฟากมาถึงแล้วครับ",
-      "cz": "Trajekt dorazil.",
-      "sk": "Trajekt dorazil.",
-      "czph": "rúa khám fák má thúng léu khrap"
+      "id": "s_22_0",
+      "th": "ก ไก่ เป็นพยัญชนะตัวแรก",
+      "cz": "Kor Kai je první souhláska.",
+      "sk": "Kor Kai je prvá spoluhláska.",
+      "czph": "ka kaj pen phajan čona túa rék",
+      "skph": "ka kaj pen phajan čona túa rék"
     },
     {
-      "th": "ท่าเรืออยู่ที่ไหนคะ",
-      "cz": "Kde se nachází přístav?",
-      "sk": "Kde sa nachádza prístav?",
-      "czph": "thá rúa jú thí naj kha"
+      "id": "s_22_1",
+      "th": "ข ไข่ เขียนอย่างไรคะ",
+      "cz": "Jak se píše khor khai?",
+      "sk": "Ako sa píše khor khai?",
+      "czph": "kha khaj khýjan jáng raj kha",
+      "skph": "kha khaj khýjan jáng raj kha"
     },
     {
-      "th": "ลมพัดแรงมากที่ท่าเรือ",
-      "cz": "V přístavu fouká velmi silný vítr.",
-      "sk": "V prístave fúka veľmi silný vietor.",
-      "czph": "lom phat réng mák thý thá rúa"
+      "id": "s_22_2",
+      "th": "ภาษาไทยมีสี่สิบสี่พยัญชนะครับ",
+      "cz": "Thajština má 44 souhlásek.",
+      "sk": "Thajčina má 44 spoluhlások.",
+      "czph": "phá sá thaj mí sí sip sí phajan čona khrap",
+      "skph": "phá sá thaj mí sí sip sí phajan čona khrap"
     },
     {
-      "th": "นี่คือ เรือโดยสาร",
-      "cz": "Tohle je loď osobní.",
-      "sk": "Toto je osobná loď.",
-      "czph": "nýkhü rúa dój sán"
+      "id": "s_22_3",
+      "th": "อักษรนี้อ่านว่าอะไร",
+      "cz": "Jak se čte toto písmeno?",
+      "sk": "Ako sa číta toto písmeno?",
+      "czph": "ak son ný án vá a raj",
+      "skph": "ak son ný án vá a raj"
     },
     {
-      "th": "มันคือ เรือสินค้า",
-      "cz": "To je loď nákladní.",
-      "sk": "To je nákladná loď.",
-      "czph": "mankhü rúa sinkhá"
-    },
-    {
-      "th": "เรือจ้าง ดีมาก",
-      "cz": "lodní taxi je velmi dobrý.",
-      "sk": "lodné taxi je veľmi dobrý.",
-      "czph": "rúa džáng dýmák"
-    },
-    {
-      "th": "ท่าเทียบเรือ สวยมาก",
-      "cz": "molo je velmi krásný.",
-      "sk": "molo je veľmi krásny.",
-      "czph": "thá thyjap rúa suajmák"
+      "id": "s_22_4",
+      "th": "ฉันกำลังเรียนเขียนพยัญชนะไทยค่ะ",
+      "cz": "Učím se psát thajské souhlásky.",
+      "sk": "Učím sa písať thajské spoluhlásky.",
+      "czph": "čan kam lang rýjan khýjan phajan čona thaj kha",
+      "skph": "čan kam lang rýjan khýjan phajan čona thaj kha"
     }
-  ],
-  "chapter_id": 22
+  ]
 }

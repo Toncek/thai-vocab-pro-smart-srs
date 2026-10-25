@@ -1,277 +1,250 @@
 {
-  "title_cz": "Rodina a příbuzní",
-  "title_sk": "Rodina a príbuzní",
-  "title_th": "ครอบครัว",
-  "level": "začátečník",
+  "id": 10,
+  "blockId": 1,
+  "name": "Příroda a počasí",
+  "orderIndex": 9,
   "words": [
     {
-      "th": "ครอบครัว",
-      "cz": "rodina",
-      "sk": "rodina",
-      "czph": "khrób khrúa"
+      "id": "w_10_0",
+      "th": "ธรรมชาติ",
+      "cz": "příroda",
+      "sk": "príroda",
+      "czph": "tham čáty",
+      "skph": "tham čáty"
     },
     {
-      "th": "พ่อ",
-      "cz": "otec",
-      "sk": "otec",
-      "czph": "phó"
+      "id": "w_10_1",
+      "th": "อากาศ",
+      "cz": "počasí / vzduch",
+      "sk": "počasie / vzduch",
+      "czph": "ákát",
+      "skph": "ákát"
     },
     {
-      "th": "แม่",
-      "cz": "matka",
-      "sk": "matka",
-      "czph": "mé"
+      "id": "w_10_2",
+      "th": "ร้อน",
+      "cz": "horko",
+      "sk": "horúco",
+      "czph": "rón",
+      "skph": "rón"
     },
     {
-      "th": "ลูก",
-      "cz": "dítě",
-      "sk": "dieťa",
-      "czph": "lúk"
+      "id": "w_10_3",
+      "th": "หนาว",
+      "cz": "zima",
+      "sk": "zima",
+      "czph": "náu",
+      "skph": "náu"
     },
     {
-      "th": "ลูกชาย",
-      "cz": "syn",
-      "sk": "syn",
-      "czph": "lúk čáj"
+      "id": "w_10_4",
+      "th": "เย็น",
+      "cz": "chladno",
+      "sk": "chladno",
+      "czph": "jen",
+      "skph": "jen"
     },
     {
-      "th": "ลูกสาว",
-      "cz": "dcera",
-      "sk": "dcéra",
-      "czph": "lúk sáu"
+      "id": "w_10_5",
+      "th": "ฝน",
+      "cz": "déšť",
+      "sk": "dážď",
+      "czph": "fon",
+      "skph": "fon"
     },
     {
-      "th": "พี่ชาย",
-      "cz": "starší bratr",
-      "sk": "starší brat",
-      "czph": "phý čáj"
+      "id": "w_10_6",
+      "th": "แดด",
+      "cz": "slunce (svit)",
+      "sk": "slnko (svit)",
+      "czph": "dét",
+      "skph": "dét"
     },
     {
-      "th": "น้องชาย",
-      "cz": "mladší bratr",
-      "sk": "mladší brat",
-      "czph": "nóng čáj"
+      "id": "w_10_7",
+      "th": "ลม",
+      "cz": "vítr",
+      "sk": "vietor",
+      "czph": "lom",
+      "skph": "lom"
     },
     {
-      "th": "พี่สาว",
-      "cz": "starší sestra",
-      "sk": "staršia sestra",
-      "czph": "phý sáu"
+      "id": "w_10_8",
+      "th": "ตก",
+      "cz": "padat (pršet)",
+      "sk": "padať (pršať)",
+      "czph": "tok",
+      "skph": "tok"
     },
     {
-      "th": "น้องสาว",
-      "cz": "mladší sestra",
-      "sk": "mladšia sestra",
-      "czph": "nóng sáu"
+      "id": "w_10_9",
+      "th": "ทะเล",
+      "cz": "moře",
+      "sk": "more",
+      "czph": "thalé",
+      "skph": "thalé"
     },
     {
-      "th": "ปู่",
-      "cz": "dědeček (z otcovy strany)",
-      "sk": "dedko (z otcovej strany)",
-      "czph": "pú"
+      "id": "w_10_10",
+      "th": "ภูเขา",
+      "cz": "hora",
+      "sk": "hora",
+      "czph": "phúkhao",
+      "skph": "phúkhao"
     },
     {
-      "th": "ย่า",
-      "cz": "babička (z otcovy strany)",
-      "sk": "babka (z otcovej strany)",
-      "czph": "já"
+      "id": "w_10_11",
+      "th": "ต้นไม้",
+      "cz": "strom",
+      "sk": "strom",
+      "czph": "ton máj",
+      "skph": "ton máj"
     },
     {
-      "th": "ตา",
-      "cz": "dědeček (z matčiny strany)",
-      "sk": "dedko (z matkinej strany)",
-      "czph": "tá"
+      "id": "w_10_12",
+      "th": "ดอกไม้",
+      "cz": "květina",
+      "sk": "kvetina",
+      "czph": "dók maj",
+      "skph": "dók maj"
     },
     {
-      "th": "ยาย",
-      "cz": "babička (z matčiny strany)",
-      "sk": "babka (z matkinej strany)",
-      "czph": "jáj"
+      "id": "w_10_13",
+      "th": "ท้องฟ้า",
+      "cz": "obloha",
+      "sk": "obloha",
+      "czph": "thóng fá",
+      "skph": "thóng fá"
     },
     {
-      "th": "สามี",
-      "cz": "manžel",
-      "sk": "manžel",
-      "czph": "sá mí"
+      "id": "w_10_14",
+      "th": "ดวงอาทิตย์",
+      "cz": "slunce",
+      "sk": "slnko",
+      "czph": "duang áthyt",
+      "skph": "duang áthyt"
     },
     {
-      "th": "ภรรยา",
-      "cz": "manželka",
-      "sk": "manželka",
-      "czph": "phanrajá"
+      "id": "w_10_15",
+      "th": "ดวงจันทร์",
+      "cz": "měsíc",
+      "sk": "mesiac",
+      "czph": "duang džantha",
+      "skph": "duang džantha"
     },
     {
-      "th": "แฟน",
-      "cz": "přítel / přítelkyně",
-      "sk": "priateľ / priateľka",
-      "czph": "fén"
+      "id": "w_10_16",
+      "th": "ดาว",
+      "cz": "hvězda",
+      "sk": "hviezda",
+      "czph": "dáu",
+      "skph": "dáu"
     },
     {
-      "th": "เพื่อน",
-      "cz": "kamarád",
-      "sk": "kamarát",
-      "czph": "phúan"
+      "id": "w_10_17",
+      "th": "สวย",
+      "cz": "krásný",
+      "sk": "krásny",
+      "czph": "suaj",
+      "skph": "suaj"
     },
     {
-      "th": "มี",
-      "cz": "mít",
-      "sk": "mať",
-      "czph": "mí"
+      "id": "w_10_18",
+      "th": "ฤดู",
+      "cz": "roční období",
+      "sk": "ročné obdobie",
+      "czph": "ridú",
+      "skph": "ridú"
     },
     {
-      "th": "รัก",
-      "cz": "milovat",
-      "sk": "milovať",
-      "czph": "rak"
-    },
-    {
-      "cz": "dědeček (z otcovy strany)",
-      "sk": "dedko (z otcovej strany)",
-      "th": "ปู็",
-      "czph": "pú",
-      "skph": "pú"
-    },
-    {
-      "cz": "strýc (starší bratr rodičů)",
-      "sk": "strýko (starší brat rodičov)",
-      "th": "ลุง",
-      "czph": "lung",
-      "skph": "lung"
-    },
-    {
-      "cz": "teta (starší sestra rodičů)",
-      "sk": "teta (staršia sestra rodičov)",
-      "th": "ปา",
-      "czph": "pá",
-      "skph": "pá"
-    },
-    {
-      "cz": "teta, strýc (ml.bratr nebo sestra matky)",
-      "sk": "teta, strýc (ml.bratr nebo sestra matky)",
-      "th": "น้า",
-      "czph": "ná",
-      "skph": "ná"
-    },
-    {
-      "cz": "teta, strýc (ml.bratr nebo sestra otce)",
-      "sk": "teta, strýc (ml.bratr nebo sestra otce)",
-      "th": "อา",
-      "czph": "á",
-      "skph": "á"
-    },
-    {
-      "cz": "sestřenice, bratranec",
-      "sk": "sesternica, bratranec",
-      "th": "ลูกพี่ ลูกน้อง",
-      "czph": "lúk phý, lúk nóng",
-      "skph": "lúk phý, lúk nóng"
-    },
-    {
-      "cz": "vnouče",
-      "sk": "vnuk",
-      "th": "หลาน",
-      "czph": "lán",
-      "skph": "lán"
-    },
-    {
-      "cz": "synovec",
-      "sk": "synovec",
-      "th": "หลานชาย",
-      "czph": "lán čáj",
-      "skph": "lán čáj"
+      "id": "w_10_19",
+      "th": "เที่ยว",
+      "cz": "cestovat / výlet",
+      "sk": "cestovať / výlet",
+      "czph": "thiau",
+      "skph": "thiau"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันรักครอบครัว",
-      "cz": "Miluji svou rodinu.",
-      "sk": "Milujem svoju rodinu.",
-      "czph": "čan rak khrób khrúa"
+      "id": "s_10_0",
+      "th": "วันนี้อากาศร้อน",
+      "cz": "Dnes je horko.",
+      "sk": "Dnes je horúco.",
+      "czph": "van ný ákát rón",
+      "skph": "van ný ákát rón"
     },
     {
-      "th": "ผมมีพี่ชาย",
-      "cz": "Mám staršího bratra.",
-      "sk": "Mám staršieho brata.",
-      "czph": "phom mí phý čáj"
+      "id": "s_10_1",
+      "th": "ฝนตกไหม",
+      "cz": "Prší?",
+      "sk": "Prší?",
+      "czph": "fon tok maj",
+      "skph": "fon tok maj"
     },
     {
-      "th": "เขามีน้องสาว",
-      "cz": "On má mladší sestru.",
-      "sk": "On má mladšiu sestru.",
-      "czph": "khau mí nóng sáu"
+      "id": "s_10_2",
+      "th": "พรุ่งนี้หนาว",
+      "cz": "Zítra bude zima.",
+      "sk": "Zajtra bude zima.",
+      "czph": "phrung ný náu",
+      "skph": "phrung ný náu"
     },
     {
-      "th": "พ่อรักแม่",
-      "cz": "Otec miluje matku.",
-      "sk": "Otec miluje matku.",
-      "czph": "phó rak mé"
+      "id": "s_10_3",
+      "th": "ลมแรงมาก",
+      "cz": "Vítr je velmi silný.",
+      "sk": "Vietor je veľmi silný.",
+      "czph": "lom réng mák",
+      "skph": "lom réng mák"
     },
     {
-      "th": "ตากับยาย",
-      "cz": "Dědeček a babička.",
-      "sk": "Dedko a babka.",
-      "czph": "tá kap jáj"
+      "id": "s_10_4",
+      "th": "ไปเที่ยวทะเล",
+      "cz": "Jet na výlet k moři.",
+      "sk": "Ísť na výlet k moru.",
+      "czph": "paj thiau thalé",
+      "skph": "paj thiau thalé"
     },
     {
-      "th": "ฉันมีลูกชายสองคน",
-      "cz": "Mám dva syny.",
-      "sk": "Mám dvoch synov.",
-      "czph": "čan mí lúk čáj sóng khon"
+      "id": "s_10_5",
+      "th": "ภูเขาสวยมาก",
+      "cz": "Hora je velmi krásná.",
+      "sk": "Hora je veľmi krásna.",
+      "czph": "phúkhao suaj mák",
+      "skph": "phúkhao suaj mák"
     },
     {
-      "th": "แฟนของผม",
-      "cz": "Moje přítelkyně.",
-      "sk": "Moja priateľka.",
-      "czph": "fén khóng phom"
+      "id": "s_10_6",
+      "th": "แดดร้อน",
+      "cz": "Slunce pálí.",
+      "sk": "Slnko páli.",
+      "czph": "dét rón",
+      "skph": "dét rón"
     },
     {
-      "th": "ครอบครัวของฉัน",
-      "cz": "Moje rodina.",
-      "sk": "Moja rodina.",
-      "czph": "khrób khrúa khóng čan"
+      "id": "s_10_7",
+      "th": "ดอกไม้สีแดง",
+      "cz": "Červená květina.",
+      "sk": "Červená kvetina.",
+      "czph": "dók maj sí déng",
+      "skph": "dók maj sí déng"
     },
     {
-      "th": "เราเป็นเพื่อนกัน",
-      "cz": "Jsme přátelé.",
-      "sk": "Sme priatelia.",
-      "czph": "rao pen phúan kan"
+      "id": "s_10_8",
+      "th": "ท้องฟ้าสวย",
+      "cz": "Krásná obloha.",
+      "sk": "Krásna obloha.",
+      "czph": "thóng fá suaj",
+      "skph": "thóng fá suaj"
     },
     {
-      "th": "คุณมีพี่น้องไหม",
-      "cz": "Máte sourozence?",
-      "sk": "Máte súrodencov?",
-      "czph": "khun mí phí nóng maj"
-    },
-    {
-      "th": "ครอบครัวของฉันมีสี่คนค่ะ",
-      "cz": "Moje rodina má čtyři členy.",
-      "sk": "Moja rodina má štyroch členov.",
-      "czph": "khrób khrúa khóng čan mí sí khon kha"
-    },
-    {
-      "th": "พ่อของเขาเป็นหมอครับ",
-      "cz": "Jeho otec je lékař.",
-      "sk": "Jeho otec je lekár.",
-      "czph": "phó khóng khau pen mó khrap"
-    },
-    {
-      "th": "คุณมีพี่น้องกี่คนคะ",
-      "cz": "Kolik máte sourozenců?",
-      "sk": "Koľko máte súrodencov?",
-      "czph": "khun mí phí nóng kí khon kha"
-    },
-    {
-      "th": "แม่กำลังทำอาหารในครัว",
-      "cz": "Matka vaří v kuchyni.",
-      "sk": "Matka varí v kuchyni.",
-      "czph": "mé kam lang tham á hán naj khrúa"
-    },
-    {
-      "th": "พี่ชายของฉันเรียนอยู่มหาวิทยาลัย",
-      "cz": "Můj starší bratr studuje na univerzitě.",
-      "sk": "Môj starší brat študuje na univerzite.",
-      "czph": "phý čáj khóng čan rýjan jú mahá vit thajálaj"
+      "id": "s_10_9",
+      "th": "ดาวเยอะมาก",
+      "cz": "Mnoho hvězd.",
+      "sk": "Veľa hviezd.",
+      "czph": "dáu jéóa mák",
+      "skph": "dáu jéóa mák"
     }
-  ],
-  "chapter_id": 10
+  ]
 }

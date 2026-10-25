@@ -1,0 +1,210 @@
+{
+  "id": 76,
+  "blockId": 8,
+  "name": "Svět - kontinenty, moře, zálivy",
+  "orderIndex": 75,
+  "words": [
+    {
+      "id": "w_76_0",
+      "th": "โลก",
+      "cz": "svět",
+      "sk": "svet",
+      "czph": "lók",
+      "skph": "lók"
+    },
+    {
+      "id": "w_76_1",
+      "th": "ขั้วโลกเหนือ",
+      "cz": "severní pól",
+      "sk": "severný pól",
+      "czph": "khua lók núa",
+      "skph": "khua lók núa"
+    },
+    {
+      "id": "w_76_2",
+      "th": "ขั้วโลกใต้",
+      "cz": "jižní pól",
+      "sk": "jižní pól",
+      "czph": "khua lók táj",
+      "skph": "khua lók táj"
+    },
+    {
+      "id": "w_76_3",
+      "th": "เส้นศูนย์สูตร",
+      "cz": "rovník",
+      "sk": "rovník",
+      "czph": "sén sún sút",
+      "skph": "sén sún sút"
+    },
+    {
+      "id": "w_76_4",
+      "th": "ทวีป",
+      "cz": "kontinent",
+      "sk": "kontinent",
+      "czph": "thvíp",
+      "skph": "thvíp"
+    },
+    {
+      "id": "w_76_5",
+      "th": "ทวีปอเมริกาหนือ",
+      "cz": "Severní Amerika",
+      "sk": "Severná Amerika",
+      "czph": "thvíp améryká núa",
+      "skph": "thvíp améryká núa"
+    },
+    {
+      "id": "w_76_6",
+      "th": "ทวีปอเมริกาใต้",
+      "cz": "Jižní Amerika",
+      "sk": "Južná Amerika",
+      "czph": "thvíp améryká táj",
+      "skph": "thvíp améryká táj"
+    },
+    {
+      "id": "w_76_7",
+      "th": "ทวีปยุโรป",
+      "cz": "Evropa",
+      "sk": "Evropa",
+      "czph": "thvíp juróp",
+      "skph": "thvíp juróp"
+    },
+    {
+      "id": "w_76_8",
+      "th": "ทวีปอัฟริกา",
+      "cz": "Afrika",
+      "sk": "Afrika",
+      "czph": "thvíp afryká",
+      "skph": "thvíp afryká"
+    },
+    {
+      "id": "w_76_9",
+      "th": "ทวีปเอเชย",
+      "cz": "Asie",
+      "sk": "Ázia",
+      "czph": "thvíp ésíja",
+      "skph": "thvíp ésíja"
+    },
+    {
+      "id": "w_76_10",
+      "th": "ทวีปออศเตรเลีย",
+      "cz": "Austrálie",
+      "sk": "Austrália",
+      "czph": "thvíp óstrélija",
+      "skph": "thvíp óstrélija"
+    },
+    {
+      "id": "w_76_11",
+      "th": "ทวีปแอนตาร์กติกา",
+      "cz": "Antarktida",
+      "sk": "Antarktída",
+      "czph": "thvíp éntáktiká",
+      "skph": "thvíp éntáktiká"
+    },
+    {
+      "id": "w_76_12",
+      "th": "มหาสมุทร",
+      "cz": "oceán",
+      "sk": "oceán",
+      "czph": "mahásamút",
+      "skph": "mahásamút"
+    },
+    {
+      "id": "w_76_13",
+      "th": "มหาสมุทรแปชิฟูก",
+      "cz": "Pacifik",
+      "sk": "Pacifik",
+      "czph": "mahásamút pésifik",
+      "skph": "mahásamút pésifik"
+    },
+    {
+      "id": "w_76_14",
+      "th": "มหาสมุทรแอตแลนติก",
+      "cz": "Atlantik",
+      "sk": "Atlantik",
+      "czph": "mahásamút étléntik",
+      "skph": "mahásamút étléntik"
+    },
+    {
+      "id": "w_76_15",
+      "th": "มหาสมุทรอนิ เดีย",
+      "cz": "Indický oceán",
+      "sk": "Indický oceán",
+      "czph": "mahásamút indíja",
+      "skph": "mahásamút indíja"
+    },
+    {
+      "id": "w_76_16",
+      "th": "ทะเล",
+      "cz": "moře",
+      "sk": "more",
+      "czph": "thalé",
+      "skph": "thalé"
+    },
+    {
+      "id": "w_76_17",
+      "th": "ทะเลเมดิเตอรเรเนียน์",
+      "cz": "Středozemní moře",
+      "sk": "Středozemní moře",
+      "czph": "thalé médytérénýjan",
+      "skph": "thalé médytérénýjan"
+    },
+    {
+      "id": "w_76_18",
+      "th": "ทะเลดํา",
+      "cz": "Černé moře",
+      "sk": "Čierne more",
+      "czph": "thalé dam",
+      "skph": "thalé dam"
+    },
+    {
+      "id": "w_76_19",
+      "th": "ทะเลศาบแคสเปฺ๊ยน",
+      "cz": "Kaspické moře",
+      "sk": "Kaspijské more",
+      "czph": "thalésáp khéspijan",
+      "skph": "thalésáp khéspijan"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_76_0",
+      "th": "เขาเคยเดินทางไปทวีปยุโรปครับ",
+      "cz": "Cestoval do Evropy.",
+      "sk": "Cestoval do Európy.",
+      "czph": "khau khéj dön tháng paj thvíp juróp khrap",
+      "skph": "khau khéj dön tháng paj thvíp juróp khrap"
+    },
+    {
+      "id": "s_76_1",
+      "th": "มหาสมุทรแปซิฟิกใหญ่ที่สุดในโลกค่ะ",
+      "cz": "Tichý oceán je největší na světě.",
+      "sk": "Tichý oceán je najväčší na svete.",
+      "czph": "mahásamút pé si fik jaj thí sut naj lók kha",
+      "skph": "mahásamút pé si fik jaj thí sut naj lók kha"
+    },
+    {
+      "id": "s_76_2",
+      "th": "อ่าวไทยมีปลามากมาย",
+      "cz": "Thajský záliv má spoustu ryb.",
+      "sk": "Thajský záliv má veľa rýb.",
+      "czph": "áu thaj mí plá mák máj",
+      "skph": "áu thaj mí plá mák máj"
+    },
+    {
+      "id": "s_76_3",
+      "th": "เราอยากไปเที่ยวแอฟริกาครับ",
+      "cz": "Chceme jet na výlet do Afriky.",
+      "sk": "Chceme ísť na výlet do Afriky.",
+      "czph": "rao ják paj thiau ép ri ká khrap",
+      "skph": "rao ják paj thiau ép ri ká khrap"
+    },
+    {
+      "id": "s_76_4",
+      "th": "ทวีปอเมริกาใต้มีธรรมชาติสวยงามค่ะ",
+      "cz": "Jižní Amerika má krásnou přírodu.",
+      "sk": "Južná Amerika má krásnu prírodu.",
+      "czph": "thvíp améryká táj mí tham čáty suaj gám kha",
+      "skph": "thvíp améryká táj mí tham čáty suaj gám kha"
+    }
+  ]
+}

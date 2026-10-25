@@ -1,193 +1,210 @@
 {
-  "title_cz": "Slova s aj",
-  "title_sk": "Slova s aj",
-  "title_th": "Slova s aj",
-  "level": "mírně pokročilý",
+  "id": 55,
+  "blockId": 6,
+  "name": "Lidské tělo - kostra",
+  "orderIndex": 54,
   "words": [
     {
-      "cz": "abeceda",
-      "sk": "abeceda",
-      "th": "อักขระ",
-      "czph": "ak kcha rá",
-      "skph": "ak kcha rá"
+      "id": "w_55_0",
+      "th": "ร่างกายมนุษย์",
+      "cz": "lidské tělo",
+      "sk": "ľudské telo",
+      "czph": "ráng káj manut",
+      "skph": "ráng káj manut"
     },
     {
-      "cz": "slova s „aj“",
-      "sk": "slová s „aj“",
-      "th": "ใ",
-      "czph": "aj máj múan",
-      "skph": "aj máj múan"
+      "id": "w_55_1",
+      "th": "โครงกระดกู",
+      "cz": "kostra",
+      "sk": "kostra",
+      "czph": "khrong kradúk",
+      "skph": "khrong kradúk"
     },
     {
-      "cz": "blízko",
-      "sk": "blízko",
-      "th": "ใกล้",
-      "czph": "klaj (vyslov klesající tón)",
-      "skph": "klaj"
+      "id": "w_55_2",
+      "th": "กระโหลกศีรษะ",
+      "cz": "lebka",
+      "sk": "lebka",
+      "czph": "kralók sísa",
+      "skph": "kralók sísa"
     },
     {
-      "cz": "kdo, někdo",
-      "sk": "kto, niekto",
-      "th": "ใคร",
-      "czph": "khraj",
-      "skph": "khraj"
+      "id": "w_55_3",
+      "th": "กระดูกสะบัก",
+      "cz": "lopatka",
+      "sk": "lopatka",
+      "czph": "kradúk sabak",
+      "skph": "kradúk sabak"
     },
     {
-      "cz": "chtít, raději",
-      "sk": "chtít, raději",
-      "th": "ใคร่",
-      "czph": "khraj",
-      "skph": "khraj"
+      "id": "w_55_4",
+      "th": "กระดูกไหปลาร้า",
+      "cz": "klíční kost",
+      "sk": "klíčna kost",
+      "czph": "kradúk hajplárá",
+      "skph": "kradúk hajplárá"
     },
     {
-      "cz": "srdce, povaha, stav mysli",
-      "sk": "srdce, povaha, stav mysle",
-      "th": "ใจ",
-      "czph": "džaj",
-      "skph": "džaj"
+      "id": "w_55_5",
+      "th": "กระดูกหน้าอก",
+      "cz": "prsní kost",
+      "sk": "prsná kost",
+      "czph": "kradúk náok",
+      "skph": "kradúk náok"
     },
     {
-      "cz": "ano",
-      "sk": "áno",
-      "th": "ใช่",
-      "czph": "čaj",
-      "skph": "čaj"
+      "id": "w_55_6",
+      "th": "กระดูกซี่โครง",
+      "cz": "žebro",
+      "sk": "žebro",
+      "czph": "kradúk síkhróng",
+      "skph": "kradúk síkhróng"
     },
     {
-      "cz": "(po) užívat",
-      "sk": "(po) užívať",
-      "th": "ใช้",
-      "czph": "čaj",
-      "skph": "čaj"
+      "id": "w_55_7",
+      "th": "กระดูกสันหลัง",
+      "cz": "páteř",
+      "sk": "chrbtica",
+      "czph": "kradúk sanlang",
+      "skph": "kradúk sanlang"
     },
     {
-      "cz": "ten, kdo, který",
-      "sk": "ten, kto, ktorý",
-      "th": "ใด",
-      "czph": "daj",
-      "skph": "daj"
+      "id": "w_55_8",
+      "th": "กระดูกบั้นเอว",
+      "cz": "pánev",
+      "sk": "pánev",
+      "czph": "kradúk ban éu",
+      "skph": "kradúk ban éu"
     },
     {
-      "cz": "jih",
-      "sk": "juh",
-      "th": "ใต้",
-      "czph": "táj",
-      "skph": "taj"
+      "id": "w_55_9",
+      "th": "ลูกสะบ้า",
+      "cz": "koleno (jablko)",
+      "sk": "koleno (jablko)",
+      "czph": "lúk sabá",
+      "skph": "lúk sabá"
     },
     {
-      "cz": "v, kde, kam",
-      "sk": "v, kde, kam",
-      "th": "ใน",
-      "czph": "naj",
-      "skph": "naj"
+      "id": "w_55_10",
+      "th": "ร่างกาย",
+      "cz": "tělo",
+      "sk": "telo",
+      "czph": "ráng káj",
+      "skph": "ráng káj"
     },
     {
-      "cz": "list",
-      "sk": "list",
-      "th": "ใบ",
-      "czph": "baj",
-      "skph": "baj"
+      "id": "w_55_11",
+      "th": "เส้นผม",
+      "cz": "vlasy",
+      "sk": "vlasy",
+      "czph": "sen phom",
+      "skph": "sen phom"
     },
     {
-      "cz": "němý",
-      "sk": "neúplný",
-      "th": "ใบ้",
-      "czph": "baj",
-      "skph": "baj"
+      "id": "w_55_12",
+      "th": "ใบหน้า",
+      "cz": "obličej",
+      "sk": "tvár",
+      "czph": "baj ná",
+      "skph": "baj ná"
     },
     {
-      "cz": "uvažovat",
-      "sk": "uvažovať",
-      "th": "ใฝ็",
-      "czph": "faj",
-      "skph": "faj"
+      "id": "w_55_13",
+      "th": "ปาก",
+      "cz": "ústa",
+      "sk": "ústa",
+      "czph": "pák",
+      "skph": "pák"
     },
     {
-      "cz": "vlákno",
-      "sk": "vlákno",
-      "th": "ใย",
-      "czph": "jaj",
-      "skph": "jaj"
+      "id": "w_55_14",
+      "th": "คาง",
+      "cz": "brada",
+      "sk": "brada",
+      "czph": "kháng",
+      "skph": "kháng"
     },
     {
-      "cz": "přivdaná žena",
-      "sk": "príbraná žena",
-      "th": "สะใภ้",
-      "czph": "sa phaj",
-      "skph": "sa phaj"
+      "id": "w_55_15",
+      "th": "คอ",
+      "cz": "krk",
+      "sk": "krk",
+      "czph": "khó",
+      "skph": "khó"
     },
     {
-      "cz": "čirý",
-      "sk": "čirý",
-      "th": "ใส",
-      "czph": "saj",
-      "skph": "saj"
+      "id": "w_55_16",
+      "th": "ลูกกระเดือก",
+      "cz": "ohryzek",
+      "sk": "ohryzek",
+      "czph": "lúk kradúak",
+      "skph": "lúk kradúak"
     },
     {
-      "cz": "dát do, vložit",
-      "sk": "dať do, vložiť",
-      "th": "ใส่",
-      "czph": "saj",
-      "skph": "saj"
+      "id": "w_55_17",
+      "th": "ไหล่ / บ่า",
+      "cz": "rameno",
+      "sk": "rameno",
+      "czph": "laj / bá",
+      "skph": "laj / bá"
     },
     {
-      "cz": "dát, pro, nechat",
-      "sk": "dať, pre, nechať",
-      "th": "ให้",
-      "czph": "haj",
-      "skph": "haj"
+      "id": "w_55_18",
+      "th": "แขน",
+      "cz": "paže (celá)",
+      "sk": "ruka (celá)",
+      "czph": "khén",
+      "skph": "khén"
     },
     {
-      "cz": "velký",
-      "sk": "veľký",
-      "th": "ใหญ่",
-      "czph": "jaj",
-      "skph": "jaj"
+      "id": "w_55_19",
+      "th": "ต้นแขน",
+      "cz": "paže (horní část)",
+      "sk": "paže (horní část)",
+      "czph": "ton khén",
+      "skph": "ton khén"
     }
   ],
   "sentences": [
     {
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "czph": "čan khao džaj léu khrap"
+      "id": "s_55_0",
+      "th": "กระดูกแขนหักครับ",
+      "cz": "Kost v paži je zlomená.",
+      "sk": "Kosť v ruke je zlomená.",
+      "czph": "kona dúk khén hak khrap",
+      "skph": "kona dúk khén hak khrap"
     },
     {
-      "th": "นี่คือ อักขระ",
-      "cz": "Tohle je abeceda.",
-      "sk": "Toto je abeceda.",
-      "czph": "nýkhü ak kcha rá"
+      "id": "s_55_1",
+      "th": "คุณหมอจะเอกซเรย์กระดูกสันหลังค่ะ",
+      "cz": "Doktor udělá rentgen páteře.",
+      "sk": "Doktor urobí röntgen chrbtice.",
+      "czph": "khun mó dža ékt ré kradúk sanlang kha",
+      "skph": "khun mó dža ékt ré kradúk sanlang kha"
     },
     {
-      "th": "มันคือ ใกล้",
-      "cz": "To je blízko.",
-      "sk": "To je blízko.",
-      "czph": "mankhü klaj (vyslov klesající tón)"
+      "id": "s_55_2",
+      "th": "ดื่มนมช่วยให้กระดูกแข็งแรง",
+      "cz": "Pití mléka pomáhá posilovat kosti.",
+      "sk": "Pitie mlieka pomáha posilňovať kosti.",
+      "czph": "dúm nom čuaj haj kona dúk khéng réng",
+      "skph": "dúm nom čuaj haj kona dúk khéng réng"
     },
     {
-      "th": "ใคร ดีมาก",
-      "cz": "kdo, někdo je velmi dobrý.",
-      "sk": "kto, niekto je veľmi dobrý.",
-      "czph": "khraj dýmák"
+      "id": "s_55_3",
+      "th": "กระโหลกศีรษะป้องกันสมองครับ",
+      "cz": "Lebka chrání mozek.",
+      "sk": "Lebka chráni mozog.",
+      "czph": "kralók sísa póng kan samóng khrap",
+      "skph": "kralók sísa póng kan samóng khrap"
     },
     {
-      "th": "ใคร่ สวยมาก",
-      "cz": "chtít, raději je velmi krásný.",
-      "sk": "chtít, raději je veľmi krásny.",
-      "czph": "khraj suajmák"
-    },
-    {
-      "th": "นั่นคือ ใช่",
-      "cz": "Tamto je ano.",
-      "sk": "Tamto je áno.",
-      "czph": "nankhü čaj"
-    },
-    {
-      "th": "ใช้ อยู่ที่ไหน",
-      "cz": "Kde je (po) užívat?",
-      "sk": "Kde je (po) užívať?",
-      "czph": "čaj júthínaj"
+      "id": "s_55_4",
+      "th": "ฉันปวดข้อเข่ามากค่ะ",
+      "cz": "Velmi mě bolí kolenní kloub.",
+      "sk": "Veľmi ma bolí kolenný kĺb.",
+      "czph": "čan puat khó khao mák kha",
+      "skph": "čan puat khó khao mák kha"
     }
-  ],
-  "chapter_id": 55
+  ]
 }

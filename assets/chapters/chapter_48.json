@@ -1,193 +1,210 @@
 {
-  "title_cz": "Šaty",
-  "title_sk": "Šaty",
-  "title_th": "Šaty",
-  "level": "pokročilý",
+  "id": 48,
+  "blockId": 5,
+  "name": "Město",
+  "orderIndex": 47,
   "words": [
     {
-      "cz": "šaty",
-      "sk": "šaty",
-      "th": "ชุด",
-      "czph": "čut",
-      "skph": "čut"
+      "id": "w_48_0",
+      "th": "เมือง",
+      "cz": "město",
+      "sk": "mesto",
+      "czph": "múang",
+      "skph": "múang"
     },
     {
-      "cz": "šaty dámské (jednodílné)",
-      "sk": "dámske šaty (jednodielové)",
-      "th": "ชุดแซก",
-      "czph": "čut saék",
-      "skph": "čut saék"
+      "id": "w_48_1",
+      "th": "สี่แยก",
+      "cz": "křižovatka (4 cest)",
+      "sk": "krížovatka (4 cesty)",
+      "czph": "sí jék",
+      "skph": "sí jék"
     },
     {
-      "cz": "šaty dámské (večerní, dlouhé)",
-      "sk": "šaty dámské (večerní, dlouhé)",
-      "th": "ชุดราตรี",
-      "czph": "čut rátrý",
-      "skph": "čut rátrý"
+      "id": "w_48_2",
+      "th": "ทางแยก",
+      "cz": "křižovatka (obecně)",
+      "sk": "křižovatka (obecně)",
+      "czph": "tháng jék",
+      "skph": "tháng jék"
     },
     {
-      "cz": "šaty (těhotenské)",
-      "sk": "šaty (tehotenské)",
-      "th": "ชุดคลุมท้อง",
-      "czph": "čut khlum thóng",
-      "skph": "čut khlum thóng"
+      "id": "w_48_3",
+      "th": "สัญญาณไฟจราจร",
+      "cz": "semafor",
+      "sk": "semafor",
+      "czph": "sanján faj džarádžon",
+      "skph": "sanján faj džarádžon"
     },
     {
-      "cz": "blůza (dámská)",
-      "sk": "blúzka (dámska)",
-      "th": "เสื้อผู้หณิง",
-      "czph": "súa phújing",
-      "skph": "súa phújing"
+      "id": "w_48_4",
+      "th": "ถนน",
+      "cz": "silnice, ulice",
+      "sk": "cesta, ulica",
+      "czph": "thanon",
+      "skph": "thanon"
     },
     {
-      "cz": "sukně",
-      "sk": "sukňa",
-      "th": "กระโปรง",
-      "czph": "krapróng",
-      "skph": "krapróng"
+      "id": "w_48_5",
+      "th": "ทางเดินเท้า",
+      "cz": "chodník",
+      "sk": "chodník",
+      "czph": "tháng dén tháu",
+      "skph": "tháng dén tháu"
     },
     {
-      "cz": "košile",
-      "sk": "košeľa",
-      "th": "เสื้อเชิ้ต",
-      "czph": "súa (čoét)",
-      "skph": "súa (čoét)"
+      "id": "w_48_6",
+      "th": "ทางข้าม",
+      "cz": "přechod (zebra)",
+      "sk": "prechod (zebra)",
+      "czph": "tháng khám",
+      "skph": "tháng khám"
     },
     {
-      "cz": "košile s krátkým rukávem",
-      "sk": "košeľa s krátkym rukávom",
-      "th": "เสื้อเชิ้ตแขนสั้น",
-      "czph": "súa čoét khaén san",
-      "skph": "súa čoét khaén san"
+      "id": "w_48_7",
+      "th": "ไฟถนน",
+      "cz": "světlo pouliční",
+      "sk": "ulicové svetlo",
+      "czph": "faj thanon",
+      "skph": "faj thanon"
     },
     {
-      "cz": "kravata",
-      "sk": "kravata",
-      "th": "เนคไท",
-      "czph": "nék thaj",
-      "skph": "nék thaj"
+      "id": "w_48_8",
+      "th": "เสาไฟฟา",
+      "cz": "sloup elektrický",
+      "sk": "sloup elektrický",
+      "czph": "sau faj fá",
+      "skph": "sau faj fá"
     },
     {
-      "cz": "pásek, řemen (u kalhot)",
-      "sk": "pásek, remienok (pri nohaviciach)",
-      "th": "เข็มขัด",
-      "czph": "khem khat",
-      "skph": "khem khat"
+      "id": "w_48_9",
+      "th": "ตู้โทรศัพท์สาธารณะ",
+      "cz": "telefonní budka",
+      "sk": "telefonná búdka",
+      "czph": "tú thórasap sáthárana",
+      "skph": "tú thórasap sáthárana"
     },
     {
-      "cz": "kalhoty",
-      "sk": "nohavice",
-      "th": "กางเกง",
-      "czph": "káng kéng",
-      "skph": "káng kéng"
+      "id": "w_48_10",
+      "th": "สะพานลอย (คนข้ม)",
+      "cz": "nadchod",
+      "sk": "nadchod",
+      "czph": "saphán lój (khon khám)",
+      "skph": "saphán lój (khon khám)"
     },
     {
-      "cz": "kalhoty (krátké)",
-      "sk": "krátke nohavice",
-      "th": "กางเกงขาสั้น",
-      "czph": "káng kéng khá san",
-      "skph": "káng kéng khá san"
+      "id": "w_48_11",
+      "th": "สะพานข้ามทางแยก",
+      "cz": "pochod",
+      "sk": "pochod",
+      "czph": "saphán khám tháng jék",
+      "skph": "saphán khám tháng jék"
     },
     {
-      "cz": "boty",
-      "sk": "topánky",
-      "th": "รองเท้า",
-      "czph": "róng thau",
-      "skph": "róng thau"
+      "id": "w_48_12",
+      "th": "ห้างสรรพสินค้า",
+      "cz": "obchodní dům",
+      "sk": "obchodný dom",
+      "czph": "hángsapphasin khá",
+      "skph": "hángsapphasin khá"
     },
     {
-      "cz": "sandály",
-      "sk": "sandále",
-      "th": "รองเท้าแตะ",
-      "czph": "róng thau tae",
-      "skph": "róng thau tae"
+      "id": "w_48_13",
+      "th": "ร้านขายของ",
+      "cz": "obchod",
+      "sk": "obchod",
+      "czph": "rán kháj khóng",
+      "skph": "rán kháj khóng"
     },
     {
-      "cz": "oblek",
-      "sk": "oblek",
-      "th": "การแต่งกาย",
-      "czph": "kán taéng káj",
-      "skph": "kán taéng káj"
+      "id": "w_48_14",
+      "th": "ตู้โชว์",
+      "cz": "výkladní skříň",
+      "sk": "výkladní skříň",
+      "czph": "tú čó",
+      "skph": "tú čó"
     },
     {
-      "cz": "v obleku (společenském)",
-      "sk": "v obleku (spoločenskom)",
-      "th": "แต่งกายชุดสากถ",
-      "czph": "taéng káj čut sákon",
-      "skph": "taéng káj čut sákon"
+      "id": "w_48_15",
+      "th": "โรงแรม",
+      "cz": "hotel",
+      "sk": "hotel",
+      "czph": "róng rém",
+      "skph": "róng rém"
     },
     {
-      "cz": "čepice",
-      "sk": "čapka",
-      "th": "หมวก",
-      "czph": "múak",
-      "skph": "múak"
+      "id": "w_48_16",
+      "th": "โรงพยาบาล",
+      "cz": "nemocnice",
+      "sk": "nemocnica",
+      "czph": "róng pha já bán",
+      "skph": "róng pha já bán"
     },
     {
-      "cz": "čepice (s kšiltem)",
-      "sk": "čapka (so šiltom)",
-      "th": "หมวกแก๊ป",
-      "czph": "múak kaép",
-      "skph": "múak kaép"
+      "id": "w_48_17",
+      "th": "ตู้จดหมาย",
+      "cz": "poštovní schránka",
+      "sk": "poštová schránka",
+      "czph": "tú džotmáj",
+      "skph": "tú džotmáj"
     },
     {
-      "cz": "klobouk",
-      "sk": "klobúk",
-      "th": "หมวกปฺก",
-      "czph": "múak pík",
-      "skph": "múak pík"
+      "id": "w_48_18",
+      "th": "อาคารสํานักงาน",
+      "cz": "úřad (budova)",
+      "sk": "úrad (budova)",
+      "czph": "ákhán samnak ngán",
+      "skph": "ákhán samnak ngán"
     },
     {
-      "cz": "klobouk (bambusový)",
-      "sk": "klobúk (bambusový)",
-      "th": "งอบ",
-      "czph": "ngóp",
-      "skph": "ngóp"
+      "id": "w_48_19",
+      "th": "ที่จอดรถ",
+      "cz": "parkoviště",
+      "sk": "parkovisko",
+      "czph": "thý džót rot",
+      "skph": "thý džót rot"
     }
   ],
   "sentences": [
     {
-      "th": "คุณใส่กางเกงไซส์อะไรครับ",
-      "cz": "Jakou velikost kalhot nosíš?",
-      "sk": "Akú veľkosť nohavíc nosíš?",
-      "czph": "khun saj káng kéng saj a raj khrap"
+      "id": "s_48_0",
+      "th": "กรุงเทพฯ เป็นเมืองที่ใหญ่มากครับ",
+      "cz": "Bangkok je velmi velké město.",
+      "sk": "Bangkok je veľmi veľké mesto.",
+      "czph": "krung thép phaján nój pen múang thí jaj mák khrap",
+      "skph": "krung thép phaján nój pen múang thí jaj mák khrap"
     },
     {
-      "th": "กระโปรงยาวสีดำตัวนั้นราคาเท่าไหร่",
-      "cz": "Kolik stojí ta dlouhá černá sukně?",
-      "sk": "Koľko stojí tá dlhá čierna sukňa?",
-      "czph": "krapróng jáu sí dam túa nan rá khá thao raj"
+      "id": "s_48_1",
+      "th": "รถติดมากบนถนนเส้นนี้ค่ะ",
+      "cz": "Na této ulici je velká dopravní zácpa.",
+      "sk": "Na tejto ulici je veľká dopravná zápcha.",
+      "czph": "rot tyt mák bon thanon sén ný kha",
+      "skph": "rot tyt mák bon thanon sén ný kha"
     },
     {
-      "th": "ฉันอยากซื้อชุดเดรสใหม่ค่ะ",
-      "cz": "Chci si koupit nové šaty.",
-      "sk": "Chcem si kúpiť nové šaty.",
-      "czph": "čan ják sú čut dé rot maj kha"
+      "id": "s_48_2",
+      "th": "ป้ายรถเมล์อยู่ตรงไหนครับ",
+      "cz": "Kde je autobusová zastávka?",
+      "sk": "Kde je autobusová zastávka?",
+      "czph": "páj rot mé jú trong naj khrap",
+      "skph": "páj rot mé jú trong naj khrap"
     },
     {
-      "th": "นี่คือ ชุดแซก",
-      "cz": "Tohle je šaty dámské (jednodílné).",
-      "sk": "Toto je dámske šaty (jednodielové).",
-      "czph": "nýkhü čut saék"
+      "id": "s_48_3",
+      "th": "ตึกสูงในเมืองสวยดีตอนกลางคืน",
+      "cz": "Vysoké budovy ve městě jsou v noci krásné.",
+      "sk": "Vysoké budovy v meste sú v noci krásne.",
+      "czph": "tuk súng naj múang suaj dý tón kláng khún",
+      "skph": "tuk súng naj múang suaj dý tón kláng khún"
     },
     {
-      "th": "มันคือ ชุดราตรี",
-      "cz": "To je šaty dámské (večerní, dlouhé).",
-      "sk": "To je šaty dámské (večerní, dlouhé).",
-      "czph": "mankhü čut rátrý"
-    },
-    {
-      "th": "ชุดคลุมท้อง ดีมาก",
-      "cz": "šaty (těhotenské) je velmi dobrý.",
-      "sk": "šaty (tehotenské) je veľmi dobrý.",
-      "czph": "čut khlum thóng dýmák"
-    },
-    {
-      "th": "เสื้อผู้หณิง สวยมาก",
-      "cz": "blůza (dámská) je velmi krásný.",
-      "sk": "blúzka (dámska) je veľmi krásny.",
-      "czph": "súa phújing suajmák"
+      "id": "s_48_4",
+      "th": "ฉันชอบเดินในสวนสาธารณะค่ะ",
+      "cz": "Ráda se procházím v parku.",
+      "sk": "Rada sa prechádzam v parku.",
+      "czph": "čan čóp dön naj suan sá thán na kha",
+      "skph": "čan čóp dön naj suan sá thán na kha"
     }
-  ],
-  "chapter_id": 48
+  ]
 }

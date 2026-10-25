@@ -1,193 +1,210 @@
 {
-  "title_cz": "Kolo, motocykl",
-  "title_sk": "Kolo, motocykl",
-  "title_th": "Kolo, motocykl",
-  "level": "pokročilý",
+  "id": 26,
+  "blockId": 3,
+  "name": "Rodina, příbuzenské vztahy",
+  "orderIndex": 25,
   "words": [
     {
-      "cz": "kolo, motocykl",
-      "sk": "bicykel, motocykl",
-      "th": "รถจักรยาน,มอเตอร์ไซด์",
-      "czph": "rot džakkraján, mótósaj",
-      "skph": "rot džakkraján, mótósaj"
+      "id": "w_26_0",
+      "th": "ครอบครัว",
+      "cz": "rodina",
+      "sk": "rodina",
+      "czph": "khrób khrúa",
+      "skph": "khrób khrúa"
     },
     {
-      "cz": "kolo, bicykl",
-      "sk": "bicykel, bicykel",
-      "th": "รถจักรยาน",
-      "czph": "rot džak kraján",
-      "skph": "rot džak kraján"
+      "id": "w_26_1",
+      "th": "ปู็",
+      "cz": "dědeček (z otcovy strany)",
+      "sk": "dedko (z otcovej strany)",
+      "czph": "pú",
+      "skph": "pú"
     },
     {
-      "cz": "zvonek (kola)",
-      "sk": "zvonek (kola)",
-      "th": "กระดิ่ง",
-      "czph": "kradyng",
-      "skph": "kradyng"
+      "id": "w_26_2",
+      "th": "ย่า",
+      "cz": "babička (z otcovy strany)",
+      "sk": "babička (z otcovy strany)",
+      "czph": "já",
+      "skph": "já"
     },
     {
-      "cz": "bovden, lanko",
-      "sk": "bovden, lanko",
-      "th": "สายเบรค",
-      "czph": "sáj brék",
-      "skph": "sáj brék"
+      "id": "w_26_3",
+      "th": "ตา",
+      "cz": "dědeček (z matčiny strany)",
+      "sk": "dedko (z matkiny strany)",
+      "czph": "tá",
+      "skph": "tá"
     },
     {
-      "cz": "zrcátko (zpětné)",
-      "sk": "zrkadlo (spätné)",
-      "th": "กระจกนองหลัง",
-      "czph": "kradžok móng lang",
-      "skph": "kradžok móng lang"
+      "id": "w_26_4",
+      "th": "ยาย",
+      "cz": "babička (z matčiny strany)",
+      "sk": "babička (z matkiny strany)",
+      "czph": "jáj",
+      "skph": "jáj"
     },
     {
-      "cz": "sedlo, sedačka",
-      "sk": "sedlo, sedadlo",
-      "th": "อานรถ",
-      "czph": "án rot",
-      "skph": "án rot"
+      "id": "w_26_5",
+      "th": "ลุง",
+      "cz": "strýc (starší bratr rodičů)",
+      "sk": "strýko (starší brat rodičov)",
+      "czph": "lung",
+      "skph": "lung"
     },
     {
-      "cz": "světlo přední",
-      "sk": "predné svetlo",
-      "th": "ไฟหน้า",
-      "czph": "faj ná",
-      "skph": "faj ná"
+      "id": "w_26_6",
+      "th": "ปา",
+      "cz": "teta (starší sestra rodičů)",
+      "sk": "teta (staršia sestra rodičov)",
+      "czph": "pá",
+      "skph": "pá"
     },
     {
-      "cz": "řídítka",
-      "sk": "riadiace rukoväte",
-      "th": "แฮนรถ",
-      "czph": "hén rot",
-      "skph": "hén rot"
+      "id": "w_26_7",
+      "th": "น้า",
+      "cz": "teta, strýc (ml.bratr nebo sestra matky)",
+      "sk": "teta, strýc (ml.bratr nebo sestra matky)",
+      "czph": "ná",
+      "skph": "ná"
     },
     {
-      "cz": "brzda",
-      "sk": "brzda",
-      "th": "ก้านบรค",
-      "czph": "kán brék",
-      "skph": "kán brék"
+      "id": "w_26_8",
+      "th": "อา",
+      "cz": "teta, strýc (ml.bratr nebo sestra otce)",
+      "sk": "teta, strýc (ml.bratr nebo sestra otce)",
+      "czph": "á",
+      "skph": "á"
     },
     {
-      "cz": "pedály",
-      "sk": "pedále",
-      "th": "บันไดรถ",
-      "czph": "bandaj rot",
-      "skph": "bandaj rot"
+      "id": "w_26_9",
+      "th": "พ่อ",
+      "cz": "otec",
+      "sk": "otec",
+      "czph": "phó",
+      "skph": "phó"
     },
     {
-      "cz": "řetěz",
-      "sk": "reťaz",
-      "th": "โซ่",
-      "czph": "só",
-      "skph": "só"
+      "id": "w_26_10",
+      "th": "แม่",
+      "cz": "matka",
+      "sk": "matka",
+      "czph": "mé",
+      "skph": "mé"
     },
     {
-      "cz": "kolo",
-      "sk": "bicykel",
-      "th": "ล้อรถ",
-      "czph": "ló rot",
-      "skph": "ló rot"
+      "id": "w_26_11",
+      "th": "ลูกชาย",
+      "cz": "syn",
+      "sk": "syn",
+      "czph": "lúk čáj",
+      "skph": "lúk čáj"
     },
     {
-      "cz": "drát kola",
-      "sk": "dráty bicykla",
-      "th": "ซี่ล้อ",
-      "czph": "sí ló",
-      "skph": "sí ló"
+      "id": "w_26_12",
+      "th": "ลูกสาว",
+      "cz": "dcera",
+      "sk": "dcéra",
+      "czph": "lúk sáu",
+      "skph": "lúk sáu"
     },
     {
-      "cz": "pneumatika",
-      "sk": "pneumatika",
-      "th": "ยางรถ",
-      "czph": "jáng rot",
-      "skph": "jáng rot"
+      "id": "w_26_13",
+      "th": "พี่ชาย",
+      "cz": "bratr (starší)",
+      "sk": "brat (starší)",
+      "czph": "phý čáj",
+      "skph": "phý čáj"
     },
     {
-      "cz": "ventilek",
-      "sk": "ventilek",
-      "th": "หัวสูบลม",
-      "czph": "húa súp lom",
-      "skph": "húa súp lom"
+      "id": "w_26_14",
+      "th": "พี่สาว",
+      "cz": "sestra (starší)",
+      "sk": "sestra (starší)",
+      "czph": "phý sáu",
+      "skph": "phý sáu"
     },
     {
-      "cz": "odrazové sklo",
-      "sk": "odrazové sklo",
-      "th": "ไฟสะท้อนแสง",
-      "czph": "faj sathón séng",
-      "skph": "faj sathón séng"
+      "id": "w_26_15",
+      "th": "น้องชาย",
+      "cz": "bratr (mladší)",
+      "sk": "brat (mladší)",
+      "czph": "nóng čáj",
+      "skph": "nóng čáj"
     },
     {
-      "cz": "blatník přední",
-      "sk": "predný blatník",
-      "th": "บังโคลนหน้า",
-      "czph": "bangkhlón ná",
-      "skph": "bangkhlón ná"
+      "id": "w_26_16",
+      "th": "น้องสาว",
+      "cz": "sestra (mladší)",
+      "sk": "sestra (mladší)",
+      "czph": "nóng sáu",
+      "skph": "nóng sáu"
     },
     {
-      "cz": "řadicí páka motocyklu",
-      "sk": "prehadzovacia páka motocyklu",
-      "th": "คันเกียร์",
-      "czph": "khan kyja",
-      "skph": "khan kyja"
+      "id": "w_26_17",
+      "th": "ลูกพี่ ลูกน้อง",
+      "cz": "sestřenice, bratranec",
+      "sk": "sesternica, bratranec",
+      "czph": "lúk phý, lúk nóng",
+      "skph": "lúk phý, lúk nóng"
     },
     {
-      "cz": "brzda ruční",
-      "sk": "ručná brzda",
-      "th": "เบรกมือ",
-      "czph": "brék mú",
-      "skph": "brék mú"
+      "id": "w_26_18",
+      "th": "หลาน",
+      "cz": "vnouče",
+      "sk": "vnuk",
+      "czph": "lán",
+      "skph": "lán"
     },
     {
-      "cz": "blatník zadní",
-      "sk": "zadný blatník",
-      "th": "บังโคลนหลัง",
-      "czph": "bangkhlón lang",
-      "skph": "bangkhlón lang"
+      "id": "w_26_19",
+      "th": "หลานชาย",
+      "cz": "synovec",
+      "sk": "synovec",
+      "czph": "lán čáj",
+      "skph": "lán čáj"
     }
   ],
   "sentences": [
     {
-      "th": "ยางรถจักรยานรั่ว",
-      "cz": "Pneumatika na kole je píchlá.",
-      "sk": "Pneumatika na bicykli je deravá.",
-      "czph": "jáng rot džakra ján rúa"
+      "id": "s_26_0",
+      "th": "ครอบครัวของฉันมีสี่คนค่ะ",
+      "cz": "Moje rodina má čtyři členy.",
+      "sk": "Moja rodina má štyroch členov.",
+      "czph": "khrób khrúa khóng čan mí sí khon kha",
+      "skph": "khrób khrúa khóng čan mí sí khon kha"
     },
     {
-      "th": "นี่คือ รถจักรยาน,มอเตอร์ไซด์",
-      "cz": "Tohle je kolo, motocykl.",
-      "sk": "Toto je bicykel, motocykl.",
-      "czph": "nýkhü rot džakkraján, mótósaj"
+      "id": "s_26_1",
+      "th": "พ่อของเขาเป็นหมอครับ",
+      "cz": "Jeho otec je lékař.",
+      "sk": "Jeho otec je lekár.",
+      "czph": "phó khóng khau pen mó khrap",
+      "skph": "phó khóng khau pen mó khrap"
     },
     {
-      "th": "มันคือ กระดิ่ง",
-      "cz": "To je zvonek (kola).",
-      "sk": "To je zvonek (kola).",
-      "czph": "mankhü kradyng"
+      "id": "s_26_2",
+      "th": "คุณมีพี่น้องกี่คนคะ",
+      "cz": "Kolik máte sourozenců?",
+      "sk": "Koľko máte súrodencov?",
+      "czph": "khun mí phí nóng kí khon kha",
+      "skph": "khun mí phí nóng kí khon kha"
     },
     {
-      "th": "สายเบรค ดีมาก",
-      "cz": "bovden, lanko je velmi dobrý.",
-      "sk": "bovden, lanko je veľmi dobrý.",
-      "czph": "sáj brék dýmák"
+      "id": "s_26_3",
+      "th": "แม่กำลังทำอาหารในครัว",
+      "cz": "Matka vaří v kuchyni.",
+      "sk": "Matka varí v kuchyni.",
+      "czph": "mé kam lang tham á hán naj khrúa",
+      "skph": "mé kam lang tham á hán naj khrúa"
     },
     {
-      "th": "กระจกนองหลัง สวยมาก",
-      "cz": "zrcátko (zpětné) je velmi krásný.",
-      "sk": "zrkadlo (spätné) je veľmi krásny.",
-      "czph": "kradžok móng lang suajmák"
-    },
-    {
-      "th": "นั่นคือ อานรถ",
-      "cz": "Tamto je sedlo, sedačka.",
-      "sk": "Tamto je sedlo, sedadlo.",
-      "czph": "nankhü án rot"
-    },
-    {
-      "th": "ไฟหน้า อยู่ที่ไหน",
-      "cz": "Kde je světlo přední?",
-      "sk": "Kde je predné svetlo?",
-      "czph": "faj ná júthínaj"
+      "id": "s_26_4",
+      "th": "พี่ชายของฉันเรียนอยู่มหาวิทยาลัย",
+      "cz": "Můj starší bratr studuje na univerzitě.",
+      "sk": "Môj starší brat študuje na univerzite.",
+      "czph": "phý čáj khóng čan rýjan jú mahá vit thajálaj",
+      "skph": "phý čáj khóng čan rýjan jú mahá vit thajálaj"
     }
-  ],
-  "chapter_id": 26
+  ]
 }

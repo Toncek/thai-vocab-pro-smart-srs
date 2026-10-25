@@ -1,137 +1,210 @@
 {
-  "title_cz": "Automobil - motor",
-  "title_sk": "Automobil - motor",
-  "title_th": "Automobil - motor",
-  "level": "pokročilý",
+  "id": 25,
+  "blockId": 3,
+  "name": "Zvěrokruh",
+  "orderIndex": 24,
   "words": [
     {
-      "cz": "auto",
-      "sk": "auto",
-      "th": "รถยนต์",
-      "czph": "rot jon",
-      "skph": "rot jon"
+      "id": "w_25_0",
+      "th": "ราศี",
+      "cz": "zvěrokruh",
+      "sk": "zverokruh",
+      "czph": "rásí",
+      "skph": "rásí"
     },
     {
-      "cz": "motor",
-      "sk": "motor",
-      "th": "เครื่องยนต ์",
-      "czph": "khrúang jon",
-      "skph": "khrúang jon"
+      "id": "w_25_1",
+      "th": "12 นักษตร",
+      "cz": "jména v 12-ti letém cyklu",
+      "sk": "mená v 12-ročnom cykle",
+      "czph": "sip sóng naksat",
+      "skph": "sip sóng naksat"
     },
     {
-      "cz": "filtr vzduchu",
-      "sk": "filtr vzduchu",
-      "th": "หม้อกรองอากาศ",
-      "czph": "mók róng ákát",
-      "skph": "mók róng ákát"
+      "id": "w_25_2",
+      "th": "ปฺ",
+      "cz": "rok",
+      "sk": "rok",
+      "czph": "pí",
+      "skph": "pí"
     },
     {
-      "cz": "rozdělovač",
-      "sk": "rozdelovač",
-      "th": "จานจ่าย",
-      "czph": "džán džáj",
-      "skph": "džán džáj"
+      "id": "w_25_3",
+      "th": "ปฺชวด",
+      "cz": "rok krysy",
+      "sk": "rok potkana",
+      "czph": "pí čuat",
+      "skph": "pí čuat"
     },
     {
-      "cz": "zapalovací svíčka",
-      "sk": "zapaľovacia sviečka",
-      "th": "หัวเทียน",
-      "czph": "húa thyjan",
-      "skph": "húa thyjan"
+      "id": "w_25_4",
+      "th": "ปฺฉลู",
+      "cz": "rok krávy",
+      "sk": "rok kravy",
+      "czph": "pí čalú",
+      "skph": "pí čalú"
     },
     {
-      "cz": "baterie",
-      "sk": "batéria",
-      "th": "แบตเตอรี่",
-      "czph": "béttérý",
-      "skph": "béttérý"
+      "id": "w_25_5",
+      "th": "ปฺฃาล",
+      "cz": "rok tygra",
+      "sk": "rok tigra",
+      "czph": "pí khán",
+      "skph": "pí khán"
     },
     {
-      "cz": "karburátor",
-      "sk": "karburátor",
-      "th": "คาร์บูเรเตอร์",
-      "czph": "khábúrété",
-      "skph": "khábúrété"
+      "id": "w_25_6",
+      "th": "ปฺเถาะ",
+      "cz": "rok králíka",
+      "sk": "rok králika",
+      "czph": "pí tho",
+      "skph": "pí tho"
     },
     {
-      "cz": "řemen (motor)",
-      "sk": "remien (motor)",
-      "th": "สายพาน",
-      "czph": "sáj phán",
-      "skph": "sáj phán"
+      "id": "w_25_7",
+      "th": "ปฺมะโรง",
+      "cz": "rok draka",
+      "sk": "rok draka",
+      "czph": "pí maróng",
+      "skph": "pí maróng"
     },
     {
-      "cz": "hlava válce",
-      "sk": "hlava válce",
-      "th": "ฝาสูบ",
-      "czph": "fá súp",
-      "skph": "fá súp"
+      "id": "w_25_8",
+      "th": "ปฺมะเส็ง",
+      "cz": "rok hada",
+      "sk": "rok hada",
+      "czph": "pí maseng",
+      "skph": "pí maseng"
     },
     {
-      "cz": "chladič (auta)",
-      "sk": "chladič (autá)",
-      "th": "หม้อนํ้า",
-      "czph": "mó nám",
-      "skph": "mó nám"
+      "id": "w_25_9",
+      "th": "ปฺมะมีย",
+      "cz": "rok koně",
+      "sk": "rok koňa",
+      "czph": "pí mamíja",
+      "skph": "pí mamíja"
     },
     {
-      "cz": "víčko chladiče",
-      "sk": "kryt chladiča",
-      "th": "ฝาหม้อนํ้า",
-      "czph": "fá mó nám",
-      "skph": "fá mó nám"
+      "id": "w_25_10",
+      "th": "ปฺมะแม",
+      "cz": "rok kozy",
+      "sk": "rok kozy",
+      "czph": "pí mamaé",
+      "skph": "pí mamaé"
     },
     {
-      "cz": "měrka oleje",
-      "sk": "merka oleja",
-      "th": "สายวัดนํ้ามันเครื่อง",
-      "czph": "sáj vát nám man khrúang",
-      "skph": "sáj vát nám man khrúang"
+      "id": "w_25_11",
+      "th": "ปฺวอก",
+      "cz": "rok opice",
+      "sk": "rok opice",
+      "czph": "pí vók",
+      "skph": "pí vók"
+    },
+    {
+      "id": "w_25_12",
+      "th": "ปฺระกา",
+      "cz": "rok kohouta",
+      "sk": "rok kohúta",
+      "czph": "pí raká",
+      "skph": "pí raká"
+    },
+    {
+      "id": "w_25_13",
+      "th": "ปฺจอ",
+      "cz": "rok psa",
+      "sk": "rok psa",
+      "czph": "pí džó",
+      "skph": "pí džó"
+    },
+    {
+      "id": "w_25_14",
+      "th": "ปฺกุน",
+      "cz": "rok prasete",
+      "sk": "rok prasete",
+      "czph": "pí kun",
+      "skph": "pí kun"
+    },
+    {
+      "id": "w_25_15",
+      "th": "จักรราศี",
+      "cz": "znamení zvěrokruhu",
+      "sk": "znamenie zverokruhu",
+      "czph": "džaka rásí",
+      "skph": "džaka rásí"
+    },
+    {
+      "id": "w_25_16",
+      "th": "ราศีเมษ",
+      "cz": "znamení berana",
+      "sk": "znamenie barana",
+      "czph": "rásí mét",
+      "skph": "rásí mét"
+    },
+    {
+      "id": "w_25_17",
+      "th": "ราศีพฦษภ",
+      "cz": "znamení býka",
+      "sk": "znamenie býka",
+      "czph": "rásí phrút sop",
+      "skph": "rásí phrút sop"
+    },
+    {
+      "id": "w_25_18",
+      "th": "ราศีเมถุน",
+      "cz": "znamení blíženců",
+      "sk": "znamenie blížencov",
+      "czph": "rásí méthun",
+      "skph": "rásí méthun"
+    },
+    {
+      "id": "w_25_19",
+      "th": "ราศีกรกฎ",
+      "cz": "znamení raka",
+      "sk": "znamení raka",
+      "czph": "rásí kórakot",
+      "skph": "rásí kórakot"
     }
   ],
   "sentences": [
     {
-      "th": "เครื่องยนต์มีปัญหาครับ",
-      "cz": "Motor má problém.",
-      "sk": "Motor má problém.",
-      "czph": "khrúang jon mí pan há khrap"
+      "id": "s_25_0",
+      "th": "คุณเกิดปีอะไรครับ",
+      "cz": "V jakém roce jste se narodil?",
+      "sk": "V akom roku ste sa narodili?",
+      "czph": "khun köt pí a raj khrap",
+      "skph": "khun köt pí a raj khrap"
     },
     {
-      "th": "หม้อน้ำรถยนต์รั่ว",
-      "cz": "Chladič auta teče.",
-      "sk": "Chladič auta tečie.",
-      "czph": "mó nam rot jon rúa"
+      "id": "s_25_1",
+      "th": "ฉันเกิดปีมะโรงค่ะ",
+      "cz": "Narodila jsem se v roce draka.",
+      "sk": "Narodila som sa v roku draka.",
+      "czph": "čan köt pí ma róng kha",
+      "skph": "čan köt pí ma róng kha"
     },
     {
-      "th": "แบตเตอรี่รถหมดไฟค่ะ",
-      "cz": "Baterie v autě je vybitá.",
-      "sk": "Batéria v aute je vybitá.",
-      "czph": "béttérý rot mot faj kha"
+      "id": "s_25_2",
+      "th": "ปีนี้เป็นปีเถาะครับ",
+      "cz": "Tento rok je rok králíka.",
+      "sk": "Tento rok je rok králika.",
+      "czph": "pí ný pen pí thaoa khrap",
+      "skph": "pí ný pen pí thaoa khrap"
     },
     {
-      "th": "นี่คือ หม้อกรองอากาศ",
-      "cz": "Tohle je filtr vzduchu.",
-      "sk": "Toto je filtr vzduchu.",
-      "czph": "nýkhü mók róng ákát"
+      "id": "s_25_3",
+      "th": "นักษัตรของคุณคืออะไรคะ",
+      "cz": "Jaké je vaše znamení zvěrokruhu?",
+      "sk": "Aké je vaše znamenie zverokruhu?",
+      "czph": "nak satra khóng khun khü a raj kha",
+      "skph": "nak satra khóng khun khü a raj kha"
     },
     {
-      "th": "มันคือ จานจ่าย",
-      "cz": "To je rozdělovač.",
-      "sk": "To je rozdelovač.",
-      "czph": "mankhü džán džáj"
-    },
-    {
-      "th": "หัวเทียน ดีมาก",
-      "cz": "zapalovací svíčka je velmi dobrý.",
-      "sk": "zapaľovacia sviečka je veľmi dobrý.",
-      "czph": "húa thyjan dýmák"
-    },
-    {
-      "th": "คาร์บูเรเตอร์ สวยมาก",
-      "cz": "karburátor je velmi krásný.",
-      "sk": "karburátor je veľmi krásny.",
-      "czph": "khábúrété suajmák"
+      "id": "s_25_4",
+      "th": "คนเกิดปีวอกใจดีมาก",
+      "cz": "Lidé narození v roce opice jsou velmi milí.",
+      "sk": "Ľudia narodení v roku opice sú veľmi milí.",
+      "czph": "khon köt pí vók džaj dý mák",
+      "skph": "khon köt pí vók džaj dý mák"
     }
-  ],
-  "chapter_id": 25
+  ]
 }

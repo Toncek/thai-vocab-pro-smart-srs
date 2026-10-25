@@ -1,739 +1,210 @@
 {
-  "title_cz": "Zdravotní péče",
-  "title_sk": "Zdravotná starostlivosť",
-  "title_th": "Zdravotní péče - nemocnice",
-  "level": "pokročilý",
+  "id": 35,
+  "blockId": 4,
+  "name": "Obaly",
+  "orderIndex": 34,
   "words": [
     {
-      "cz": "zdravotní péče",
-      "sk": "zdravotná starostlivosť",
-      "th": "การรักษาพยาบาล",
-      "czph": "kánraksá phajábán",
-      "skph": "kán raksá phajábán"
-    },
-    {
-      "cz": "nemocnice",
-      "sk": "nemocnica",
-      "th": "โรงพยาบาล",
-      "czph": "róng pha já bán",
-      "skph": "róng phajábán"
-    },
-    {
-      "cz": "oční (oddělení)",
-      "sk": "oční (oddělení)",
-      "th": "แผนกตา",
-      "czph": "phanék tá",
-      "skph": "phanék tá"
-    },
-    {
-      "cz": "chirurgie",
-      "sk": "chirurgia",
-      "th": "แผนกศัลยกรรม",
-      "czph": "phanék sanjakam",
-      "skph": "phanék sanjakam"
-    },
-    {
-      "cz": "vnitřní lék.(interna)",
-      "sk": "vnútorná lek. (interná)",
-      "th": "แผนกอายุรกรรม",
-      "czph": "phanék ájurakam",
-      "skph": "phanék ájurakam"
-    },
-    {
-      "cz": "porodnictví a gynekol.",
-      "sk": "porodníctvo a gynekológia",
-      "th": "แผนกสูตินารีเวช",
-      "czph": "phanék sútynárývét",
-      "skph": "phanék sútynárývét"
-    },
-    {
-      "cz": "zubní (oddělení)",
-      "sk": "zubné (oddelenie)",
-      "th": "แผนกทันตกรรม",
-      "czph": "phanék thantakam",
-      "skph": "phanék thantakam"
-    },
-    {
-      "cz": "kožní (oddělení)",
-      "sk": "kožné (oddelenie)",
-      "th": "แผนกโรคผิวหนัง",
-      "czph": "phanék rók phjú nang",
-      "skph": "phanék rók phjú nang"
-    },
-    {
-      "cz": "dětské (oddělení)",
-      "sk": "dětské (oddělení)",
-      "th": "แผนกเด็ก",
-      "czph": "phanék dek",
-      "skph": "phanék dek"
-    },
-    {
-      "cz": "plastická chirurgie",
-      "sk": "plastická chirurgia",
-      "th": "แผนกศัลยกรรมตกแต่ง",
-      "czph": "phanék sanjakam tokténg",
-      "skph": "phanék sanjakam tokténg"
-    },
-    {
-      "cz": "ušní, krční, nosní",
-      "sk": "ušné, krčné, nosné",
-      "th": "แผนกหู คอ จมูก",
-      "czph": "phanék hú, khó, džamúk",
-      "skph": "phanék hú, khó, džamúk"
-    },
-    {
-      "cz": "urologie",
-      "sk": "urológia",
-      "th": "แผนกโรคทางเดินปัสสาวะ",
-      "czph": "phanék rókthángdén patsáva",
-      "skph": "phanék rókthángdén patsáva"
-    },
-    {
-      "cz": "neurologie",
-      "sk": "neurológia",
-      "th": "แผนกประสาทวิทยา",
-      "czph": "phanék prasát vythajá",
-      "skph": "phanék prasát vythajá"
-    },
-    {
-      "cz": "operace",
-      "sk": "operácia",
-      "th": "การผ่าตัด",
-      "czph": "kánphátat",
-      "skph": "kánphátat"
-    },
-    {
-      "cz": "vyšetřovna",
-      "sk": "vyšetřovna",
-      "th": "ห้องตรวจโรค",
-      "czph": "hong truat rók",
-      "skph": "hong truat rók"
-    },
-    {
-      "cz": "klinika",
-      "sk": "klinika",
-      "th": "คลีนิค",
-      "czph": "khlínyk",
-      "skph": "khlínyk"
-    },
-    {
-      "cz": "zdravotní pojištění",
-      "sk": "zdravotné poistenie",
-      "th": "การประกันสขุ ภาพ",
-      "czph": "kánprakan sukhapháp",
-      "skph": "kánprakan sukhapháp"
-    },
-    {
-      "cz": "nemocný",
-      "sk": "chorý",
-      "th": "ป็วย/ไม่สบาย",
-      "czph": "puaj / majsabáj",
-      "skph": "puaj / majsabáj"
-    },
-    {
-      "cz": "uzdravit",
-      "sk": "vyliečiť",
-      "th": "หายป็วย",
-      "czph": "háj puaj",
-      "skph": "háj puaj"
-    },
-    {
-      "cz": "nemoc, choroba",
-      "sk": "choroba",
-      "th": "การเจ็บป็วย / โรค",
-      "czph": "kán džep púaj / rók",
-      "skph": "kán džep púaj / rók"
-    },
-    {
-      "cz": "přenosná nemoc",
-      "sk": "přenosná nemoc",
-      "th": "โรคติดต่อ",
-      "czph": "rók tyt tó",
-      "skph": "rók tyt tó"
-    },
-    {
-      "cz": "bakterie",
-      "sk": "baktérie",
-      "th": "เชื้อโรค",
-      "czph": "čúa rók",
-      "skph": "čúa rók"
-    },
-    {
-      "cz": "plíseň (med.)",
-      "sk": "pleseň (med.)",
-      "th": "เชื้อรา",
-      "czph": "čúa rá",
-      "skph": "čúa rá"
-    },
-    {
-      "cz": "virus",
-      "sk": "vírus",
-      "th": "เชื้อไวรัส",
-      "czph": "čúa vajras",
-      "skph": "čúa vajras"
-    },
-    {
-      "cz": "jedovatý",
-      "sk": "jedovatý",
-      "th": "พิษ (มีพิษ)",
-      "czph": "phyt (mí phyt)",
-      "skph": "phyt (mí phyt)"
-    },
-    {
-      "cz": "rakovina",
-      "sk": "rakovina",
-      "th": "มะเร็ง",
-      "czph": "mareng",
-      "skph": "mareng"
-    },
-    {
-      "cz": "mrtvola",
-      "sk": "mrtvola",
-      "th": "ศพ",
-      "czph": "sop",
-      "skph": "sop"
-    },
-    {
-      "cz": "chřipka",
-      "sk": "chrípka",
-      "th": "ไข้หวัดใหญ่",
-      "czph": "khaj vat jaj",
-      "skph": "khaj vat jaj"
-    },
-    {
-      "cz": "angína",
-      "sk": "angína",
-      "th": "ต่อมทอลซิลอักเสบ",
-      "czph": "tomthónsin aksép",
-      "skph": "tomthónsin aksép"
-    },
-    {
-      "cz": "zápal plic",
-      "sk": "zápal pľúc",
-      "th": "ปอดอักเสบ",
-      "czph": "pót aksép",
-      "skph": "pót aksép"
-    },
-    {
-      "cz": "vysoký krevní tlak",
-      "sk": "vysoký krvný tlak",
-      "th": "ความดันโลหิตสูง",
-      "czph": "khvám dan lóhyt súng",
-      "skph": "khvám dan lóhyt súng"
-    },
-    {
-      "cz": "nízký krevní tlak",
-      "sk": "nízky krvný tlak",
-      "th": "ความดันโลหิตตํ่า",
-      "czph": "khvám dan lóhyt tam",
-      "skph": "khvám dan lóhyt tam"
-    },
-    {
-      "cz": "infarkt",
-      "sk": "infarkt",
-      "th": "หัวใจวาย",
-      "czph": "húa džaj váj",
-      "skph": "húa džaj váj"
-    },
-    {
-      "cz": "cukrovka",
-      "sk": "cukrovka",
-      "th": "โรคเบาหวาน",
-      "czph": "rók báu ván",
-      "skph": "rók báu ván"
-    },
-    {
-      "cz": "leukémie",
-      "sk": "leukémia",
-      "th": "โรคมะเร็งในเม็ดโลหิต",
-      "czph": "rók maréng naj metlóhyt",
-      "skph": "rók maréng naj metlóhyt"
-    },
-    {
-      "cz": "alergie",
-      "sk": "alergia",
-      "th": "โรคภูมิแพ้",
-      "czph": "rók phúm phé",
-      "skph": "rók phúm phé"
-    },
-    {
-      "cz": "neštovice",
-      "sk": "kiahne",
-      "th": "ไข้ทรพิษ",
-      "czph": "khaj thóraphyt",
-      "skph": "khaj thóraphyt"
-    },
-    {
-      "cz": "obrna",
-      "sk": " obrna",
-      "th": "โรคโปลิโอ",
-      "czph": "rók pólió",
-      "skph": "rók pólió"
-    },
-    {
-      "cz": "stavy, pocity (med.)",
-      "sk": "stavy, pocity (med.)",
-      "th": "อาการป็วย",
-      "czph": "ákán puaj",
-      "skph": "ákán puaj"
-    },
-    {
-      "cz": "unavený",
-      "sk": "unavený",
-      "th": "เหนื่อย",
-      "czph": "núaj",
-      "skph": "núaj"
-    },
-    {
-      "cz": "vyčerpaný",
-      "sk": "vyčerpaný",
-      "th": "อ่อนเพลีย",
-      "czph": "ón plíja",
-      "skph": "ón plíja"
-    },
-    {
-      "cz": "bledý",
-      "sk": "bledý",
-      "th": "หน้าซีด",
-      "czph": "ná sít",
-      "skph": "ná sít"
-    },
-    {
-      "cz": "bolest hlavy",
-      "sk": "bolesť hlavy",
-      "th": "ปวดหัว",
-      "czph": "puat hua",
-      "skph": "puat hua"
-    },
-    {
-      "cz": "bolest břicha (žaludku)",
-      "sk": "bolesť brucha (žalúdka)",
-      "th": "ปวดท้อง",
-      "czph": "puat thóng",
-      "skph": "puat thóng"
-    },
-    {
-      "cz": "mdloby",
-      "sk": "mdloby",
-      "th": "หน้ามืด",
-      "czph": "ná mút",
-      "skph": "ná mút"
-    },
-    {
-      "cz": "zvonit v uších",
-      "sk": "zvonit v uších",
-      "th": "หูอื้อ",
-      "czph": "hú ú",
-      "skph": "hú ú"
-    },
-    {
-      "cz": "nevolno, mdlo",
-      "sk": "nevoľno, mdlá",
-      "th": "คลื่นไส้",
-      "czph": "khlún saj",
-      "skph": "khlún saj"
-    },
-    {
-      "cz": "zvracet",
-      "sk": "vrátiť",
-      "th": "อาเจียน",
-      "czph": "ádžijan",
-      "skph": "ádžijan"
-    },
-    {
-      "cz": "trávicí potíže",
-      "sk": "tráviace ťažkosti",
-      "th": "อาหารไม่ย่อย",
-      "czph": "áhán maj jój",
-      "skph": "áhán maj jój"
-    },
-    {
-      "cz": "ztratit vědomí",
-      "sk": "stratiť vedomie",
-      "th": "หมดสต ิ",
-      "czph": "mot saty",
-      "skph": "mot saty"
-    },
-    {
-      "cz": "probrat se z bezvědomí",
-      "sk": "prebudiť sa z bezvedomia",
-      "th": "ได้สติ / ฟั๊น",
-      "czph": "dáj saty / fún",
-      "skph": "dáj saty / fún"
-    },
-    {
-      "cz": "tlak na prsou",
-      "sk": "tlak na prsou",
-      "th": "อึดอัด / แน่นหน้าอก",
-      "czph": "út at / nén náok",
-      "skph": "út at / nén náok"
-    },
-    {
-      "cz": "nechutenství",
-      "sk": "nechutenstvo",
-      "th": "เบื่ออาหาร",
-      "czph": "búa áhán",
-      "skph": "búa áhán"
-    },
-    {
-      "cz": "zácpa",
-      "sk": "zácpa",
-      "th": "ท้องผูก",
-      "czph": "thóng phúk",
-      "skph": "thóng phúk"
-    },
-    {
-      "cz": "průjem",
-      "sk": "průjem",
-      "th": "ท้องร่วง",
-      "czph": "thóng ruang",
-      "skph": "thóng ruang"
-    },
-    {
-      "cz": "třást se, chvět",
-      "sk": "trasieť sa, chvet",
-      "th": "หนาวสั่น",
-      "czph": "náu san",
-      "skph": "náu san"
-    },
-    {
-      "cz": "svědět",
-      "sk": "svedieť",
-      "th": "คัน",
-      "czph": "khan",
-      "skph": "khan"
-    },
-    {
-      "cz": "v ordinaci",
-      "sk": "v ordinácii",
-      "th": "ในห้องตรวจโรค",
-      "czph": "naj hóng truat rók",
-      "skph": "naj hóng truat rók"
-    },
-    {
-      "cz": "zdravotní sestra",
-      "sk": "zdravotní sestra",
-      "th": "นางพยาบาล",
-      "czph": "náng phajábán",
-      "skph": "náng phajábán"
-    },
-    {
-      "cz": "pacient, nemocný",
-      "sk": "pacient, chorý",
-      "th": "ผู้ป็วย / คนไข้",
-      "czph": "phú puaj / khon khaj",
-      "skph": "phú puaj / khon khaj"
-    },
-    {
-      "cz": "doktor, lékař",
-      "sk": "doktor, lekár",
-      "th": "หมอ / นายแพทย์",
-      "czph": "mó / náj phét",
-      "skph": "mó / náj phét"
-    },
-    {
-      "cz": "sešít ránu",
-      "sk": "zašitou ranu",
-      "th": "การเย็บแผล",
-      "czph": "kán jep phlé",
-      "skph": "kán jep phlé"
-    },
-    {
-      "cz": "rána, zranění",
-      "sk": "rana, zranenie",
-      "th": "บาดแผล",
-      "czph": "bát phlé",
-      "skph": "bát phlé"
-    },
-    {
-      "cz": "alkohol",
-      "sk": "alkohol",
-      "th": "แอลกอฮอล์",
-      "czph": "élkóhó",
-      "skph": "élkóhó"
-    },
-    {
-      "cz": "injekční stříkačka",
-      "sk": "injekční stříkačka",
-      "th": "เข็มฉีดยา",
-      "czph": "khem čít já",
-      "skph": "khem čít já"
-    },
-    {
-      "cz": "skalpel",
-      "sk": "skalpel",
-      "th": "มีดผ่าตัด",
-      "czph": "mít phátat",
-      "skph": "mít phátat"
-    },
-    {
-      "cz": "obvaz",
-      "sk": "obväz",
-      "th": "ผ้าพันแผล",
-      "czph": "phá phan phlé",
-      "skph": "phá phan phlé"
-    },
-    {
-      "cz": "gáza",
-      "sk": "gáza",
-      "th": "แผ่นผ้าก็อต",
-      "czph": "phén phákót",
-      "skph": "phén phákót"
-    },
-    {
-      "cz": "leukoplast, náplast",
-      "sk": "leukoplast, náplasť",
-      "th": "พลาสเตอร์ปูดแผล",
-      "czph": "phlásté pit phlé",
-      "skph": "phlásté pit phlé"
-    },
-    {
-      "cz": "vata (mul)",
-      "sk": "vata (mul)",
-      "th": "ก้อนสําลี",
-      "czph": "kón samlí",
-      "skph": "kón samlí"
-    },
-    {
-      "cz": "náplast, leukoplast",
-      "sk": "náplast, leukoplast",
-      "th": "เทป",
-      "czph": "thép",
-      "skph": "thép"
-    },
-    {
-      "cz": "zubař",
-      "sk": "zubár",
-      "th": "หมอฟัน / ทันตแพทย์",
-      "czph": "mó fan / thantaphét",
-      "skph": "mó fan / thantaphét"
-    },
-    {
-      "cz": "zubní laborant",
-      "sk": "zubný laborant",
-      "th": "ผู้ช่วยหมอฟัน",
-      "czph": "phú čúaj mó fan",
-      "skph": "phú čúaj mó fan"
-    },
-    {
-      "cz": "zubařské křeslo",
-      "sk": "zubárske kreslo",
-      "th": "เก้าอี้ทําฟัน",
-      "czph": "kau í tham fan",
-      "skph": "kau í tham fan"
-    },
-    {
-      "cz": "zubní vrtačka",
-      "sk": "zubná vrtačka",
-      "th": "เครื่องเจาะกรอฟัน",
-      "czph": "khrúang džo kró fan",
-      "skph": "khrúang džo kró fan"
-    },
-    {
-      "cz": "miska na výplach (med.)",
-      "sk": "miska na výplach (med.)",
-      "th": "อ่างบ้วนปาก",
-      "czph": "áng buan pák",
-      "skph": "áng buan pák"
-    },
-    {
-      "cz": "nemocniční lůžko",
-      "sk": "nemocničné lôžko",
-      "th": "เตียงคนไข้",
-      "czph": "týjang khon khaj",
-      "skph": "týjang khon khaj"
-    },
-    {
-      "cz": "páska, závěs (med.)",
-      "sk": "páska, závěs (med.)",
-      "th": "ผ้าคล้องแขน",
-      "czph": "phá khlóng khén",
-      "skph": "phá khlóng khén"
-    },
-    {
-      "cz": "berle",
-      "sk": "berle",
-      "th": "ไม้คํ้ายัน",
-      "czph": "máj kham jan",
-      "skph": "máj kham jan"
-    },
-    {
-      "cz": "sádra (med.)",
-      "sk": "sadra (med.)",
-      "th": "เฝัอก",
-      "czph": "fúak",
-      "skph": "fúak"
-    },
-    {
-      "cz": "lék",
-      "sk": "liek",
-      "th": "ยา",
-      "czph": "já",
-      "skph": "já"
-    },
-    {
-      "cz": "lék na nachlazení",
-      "sk": "liek na nachladnutie",
-      "th": "ยาแก้หวัด",
-      "czph": "já ké vat",
-      "skph": "já ké vat"
-    },
-    {
-      "cz": "oční kapky",
-      "sk": "očné kvapky",
-      "th": "ยาหยอดตา",
-      "czph": "já jót tá",
-      "skph": "já jót tá"
-    },
-    {
-      "cz": "vitamín",
-      "sk": "vitamín",
-      "th": "วิตามิน",
-      "czph": "vitamin",
-      "skph": "vitamin"
-    },
-    {
-      "cz": "tobolka, tableta",
-      "sk": "tabletka",
-      "th": "แคปซูล",
-      "czph": "khépsún",
-      "skph": "khépsún"
-    },
-    {
-      "cz": "tableta",
-      "sk": "tabletka",
-      "th": "ยาเม็ด",
-      "czph": "já met",
-      "skph": "já met"
-    },
-    {
-      "cz": "mast (med.)",
-      "sk": "mast (med.)",
-      "th": "ยาทา",
-      "czph": "já thá",
-      "skph": "já thá"
-    },
-    {
-      "cz": "antibiotika",
-      "sk": "antibiotiká",
-      "th": "ยาปฏิชีวนะ",
-      "czph": "já pathyčívaná",
-      "skph": "já pathyčívaná"
-    },
-    {
-      "cz": "lék proti horečce",
-      "sk": "liek proti horúčke",
-      "th": "ยาลดไข้",
-      "czph": "já lot khaj",
-      "skph": "já lot khaj"
-    },
-    {
-      "cz": "lék tišící bolest",
-      "sk": "lék tišící bolest",
-      "th": "ยาแก้ปวด",
-      "czph": "já ké puat",
-      "skph": "já ké puat"
-    },
-    {
-      "cz": "lék na zažívání",
-      "sk": "liek na trávenie",
-      "th": "ยาช่วยย่อย",
-      "czph": "já čúaj jój",
-      "skph": "já čúaj jój"
-    },
-    {
-      "cz": "čínská medicína (přírod.)",
-      "sk": "čínská medicína (přírod.)",
-      "th": "ยาจีน",
-      "czph": "já džín",
-      "skph": "já džín"
+      "id": "w_35_0",
+      "th": "ภาชนะ",
+      "cz": "obaly",
+      "sk": "obaly",
+      "czph": "pháčana",
+      "skph": "pháčana"
+    },
+    {
+      "id": "w_35_1",
+      "th": "กล่องกระดาษ",
+      "cz": "krabice",
+      "sk": "krabice",
+      "czph": "klóng kradát",
+      "skph": "klóng kradát"
+    },
+    {
+      "id": "w_35_2",
+      "th": "ถุงกระดาษ",
+      "cz": "taška (papírová)",
+      "sk": "taška (papírová)",
+      "czph": "thung kradát",
+      "skph": "thung kradát"
+    },
+    {
+      "id": "w_35_3",
+      "th": "ถุงพลาสติก",
+      "cz": "taška (plastiková)",
+      "sk": "taška (plastová)",
+      "czph": "thung phlástyk",
+      "skph": "thung phlástyk"
+    },
+    {
+      "id": "w_35_4",
+      "th": "ขวด",
+      "cz": "láhev",
+      "sk": "fľaša",
+      "czph": "khúat",
+      "skph": "khúat"
+    },
+    {
+      "id": "w_35_5",
+      "th": "กระปอง",
+      "cz": "plechovka",
+      "sk": "plechovka",
+      "czph": "krapóng",
+      "skph": "krapóng"
+    },
+    {
+      "id": "w_35_6",
+      "th": "ถ้งยกระดาษ",
+      "cz": "kelímek (papírový)",
+      "sk": "kelímek (papierový)",
+      "czph": "thuaj kradát",
+      "skph": "thuaj kradát"
+    },
+    {
+      "id": "w_35_7",
+      "th": "กระติกนํ้าร้อน",
+      "cz": "termoska",
+      "sk": "termoska",
+      "czph": "kratyk nám rón",
+      "skph": "kratyk nám rón"
+    },
+    {
+      "id": "w_35_8",
+      "th": "แร๊ป",
+      "cz": "celofán, mikrotén",
+      "sk": "celofán, mikrotén",
+      "czph": "rép",
+      "skph": "rép"
+    },
+    {
+      "id": "w_35_9",
+      "th": "กระดาษฟอยล์",
+      "cz": "hliníková fólie",
+      "sk": "hliníková fólia",
+      "czph": "kradát fój",
+      "skph": "kradát fój"
+    },
+    {
+      "id": "w_35_10",
+      "th": "ถังขยะ",
+      "cz": "odpadkový koš",
+      "sk": "odpadkový kôš",
+      "czph": "thang khaja",
+      "skph": "thang khaja"
+    },
+    {
+      "id": "w_35_11",
+      "th": "ถังนํ้า",
+      "cz": "vědro, kbelík",
+      "sk": "vedro, kýbel",
+      "czph": "tháng nám",
+      "skph": "tháng nám"
+    },
+    {
+      "id": "w_35_12",
+      "th": "ตะกร้า",
+      "cz": "koš, košíček",
+      "sk": "kôš, košík",
+      "czph": "takrá",
+      "skph": "takrá"
+    },
+    {
+      "id": "w_35_13",
+      "th": "กล่องทิชชู",
+      "cz": "zás. na papír.ubrousky",
+      "sk": "zás. na papierové obrúsky",
+      "czph": "klóng thytčú",
+      "skph": "klóng thytčú"
+    },
+    {
+      "id": "w_35_14",
+      "th": "ลังไม้",
+      "cz": "přepravka (dřevěná)",
+      "sk": "přepravka (dřevěná)",
+      "czph": "lang máj",
+      "skph": "lang máj"
+    },
+    {
+      "id": "w_35_15",
+      "th": "ถุงช้อปปู๊ง",
+      "cz": "taška (nákupní)",
+      "sk": "taška (nákupná)",
+      "czph": "klóng čóping",
+      "skph": "klóng čóping"
+    },
+    {
+      "id": "w_35_16",
+      "th": "กระเปาเดินทาง",
+      "cz": "kufr",
+      "sk": "kufor",
+      "czph": "krapau déntháng",
+      "skph": "krapau déntháng"
+    },
+    {
+      "id": "w_35_17",
+      "th": "กระเปาสตางค์",
+      "cz": "peněženka",
+      "sk": "peňaženka",
+      "czph": "krapau satáng",
+      "skph": "krapau satáng"
+    },
+    {
+      "id": "w_35_18",
+      "th": "กระเปาเสึ้อ",
+      "cz": "kapsa (u košile)",
+      "sk": "kapsa (pri košeli)",
+      "czph": "krapau súa",
+      "skph": "krapau súa"
+    },
+    {
+      "id": "w_35_19",
+      "th": "ถ้วย",
+      "cz": "šálek, hrnek",
+      "sk": "šálka, hrnček",
+      "czph": "thuaj",
+      "skph": "thuaj"
     }
   ],
   "sentences": [
     {
-      "th": "โรงพยาบาลอยู่ไกลจากที่นี่ไหมครับ",
-      "cz": "Je nemocnice daleko odsud?",
-      "sk": "Je nemocnica ďaleko odtiaľto?",
-      "czph": "róng pha já bán jú klaj džák thí ný maj khrap"
+      "id": "s_35_0",
+      "th": "ฉันอยากได้กล่องกระดาษหนึ่งใบค่ะ",
+      "cz": "Potřebuji jednu kartonovou krabici.",
+      "sk": "Potrebujem jednu kartónovú krabicu.",
+      "czph": "čan ják daj klóng kradát nung baj kha",
+      "skph": "čan ják daj klóng kradát nung baj kha"
     },
     {
-      "th": "ฉันจะไปเยี่ยมเพื่อนที่โรงพยาบาลค่ะ",
-      "cz": "Jdu navštívit přítele v nemocnici.",
-      "sk": "Idem navštíviť priateľa v nemocnici.",
-      "czph": "čan dža paj jiam phúan thí róng pha já bán kha"
+      "id": "s_35_1",
+      "th": "ถุงพลาสติกมีประโยชน์แต่ทำลายสิ่งแวดล้อม",
+      "cz": "Plastové tašky jsou užitečné, ale ničí životní prostředí.",
+      "sk": "Plastové tašky sú užitočné, ale ničia životné prostredie.",
+      "czph": "thung phlástyk mí pona jót té tham láj sing vét lóm",
+      "skph": "thung phlástyk mí pona jót té tham láj sing vét lóm"
     },
     {
-      "th": "พยาบาลใจดีมาก",
-      "cz": "Zdravotní sestra je velmi milá.",
-      "sk": "Zdravotná sestra je veľmi milá.",
-      "czph": "phajá bán džaj dý mák"
+      "id": "s_35_2",
+      "th": "ใส่ขวดแก้วในตะกร้าครับ",
+      "cz": "Dej skleněné lahve do košíku.",
+      "sk": "Daj sklenené fľaše do košíka.",
+      "czph": "saj khúat kaéu naj takrá khrap",
+      "skph": "saj khúat kaéu naj takrá khrap"
     },
     {
-      "th": "เขาเป็นไข้หวัดใหญ่ครับ",
-      "cz": "Má chřipku.",
-      "sk": "Má chrípku.",
-      "czph": "khau pen khaj vat jaj khrap"
+      "id": "s_35_3",
+      "th": "ซองจดหมายอยู่บนโต๊ะ",
+      "cz": "Obálky jsou na stole.",
+      "sk": "Obálky sú na stole.",
+      "czph": "sóng džotmáj jú bon to",
+      "skph": "sóng džotmáj jú bon to"
     },
     {
-      "th": "โรคเบาหวานต้องควบคุมอาหาร",
-      "cz": "Při cukrovce musíte kontrolovat stravu.",
-      "sk": "Pri cukrovke musíte kontrolovať stravu.",
-      "czph": "rók báu ván tóng khuap khum á hán"
-    },
-    {
-      "th": "เขาปวดท้องเพราะอาหารเป็นพิษครับ",
-      "cz": "Bolí ho břicho z otravy jídlem.",
-      "sk": "Bolí ho brucho z otravy jedlom.",
-      "czph": "khau puat thóng phro á hán pen phit khrap"
-    },
-    {
-      "th": "ฉันรู้สึกหน้ามืดและเวียนหัวค่ะ",
-      "cz": "Cítím závrať a točí se mi hlava.",
-      "sk": "Cítim závrat a točí sa mi hlava.",
-      "czph": "čan rú suk ná mút le vian húa kha"
-    },
-    {
-      "th": "ร่างกายอ่อนเพลียไม่มีแรงค่ะ",
-      "cz": "Mé tělo je vyčerpané a bez síly.",
-      "sk": "Moje telo je vyčerpané a bez sily.",
-      "czph": "ráng káj ón plíja maj mí réng kha"
-    },
-    {
-      "th": "พยาบาลจะฉีดยาให้ครับ",
-      "cz": "Sestřička vám dá injekci.",
-      "sk": "Sestrička vám dá injekciu.",
-      "czph": "phajá bán dža čít já haj khrap"
-    },
-    {
-      "th": "ต้องกินยาแก้อักเสบให้หมดนะครับ",
-      "cz": "Musíte dobrat antibiotika.",
-      "sk": "Musíte dobrať antibiotiká.",
-      "czph": "tóng kin já ké aksép haj mot na khrap"
-    },
-    {
-      "th": "มียาแก้ปวดไหมคะ",
-      "cz": "Máte léky proti bolesti?",
-      "sk": "Máte lieky proti bolesti?",
-      "czph": "mí já ké puat maj kha"
-    },
-    {
-      "th": "ทายานี้วันละสองครั้ง",
-      "cz": "Aplikujte tuto mast dvakrát denně.",
-      "sk": "Aplikujte túto masť dvakrát denne.",
-      "czph": "thá já ný van la sóng khrang"
-    },
-    {
-      "th": "ยานี้กินก่อนอาหารเช้าค่ะ",
-      "cz": "Tento lék užívejte před snídaní.",
-      "sk": "Tento liek užívajte pred raňajkami.",
-      "czph": "já ný kin kón áhán čáo kha"
-    },
-    {
-      "th": "ร้านขายยาอยู่ตรงไหนครับ",
-      "cz": "Kde je lékárna?",
-      "sk": "Kde je lekáreň?",
-      "czph": "rán kháj já jú trong naj khrap"
+      "id": "s_35_4",
+      "th": "ฉันใช้ถุงผ้าไปซื้อของค่ะ",
+      "cz": "Na nákupy používám plátěnou tašku.",
+      "sk": "Na nákupy používam plátennú tašku.",
+      "czph": "čan čaj thung phá paj sú khóng kha",
+      "skph": "čan čaj thung phá paj sú khóng kha"
     }
-  ],
-  "chapter_id": 35
+  ]
 }

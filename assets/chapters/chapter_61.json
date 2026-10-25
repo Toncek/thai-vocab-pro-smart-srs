@@ -1,0 +1,210 @@
+{
+  "id": 61,
+  "blockId": 7,
+  "name": "Zvířata - plazi, savci",
+  "orderIndex": 60,
+  "words": [
+    {
+      "id": "w_61_0",
+      "th": "สัตว์",
+      "cz": "zvířata",
+      "sk": "zvieratá",
+      "czph": "sat",
+      "skph": "sat"
+    },
+    {
+      "id": "w_61_1",
+      "th": "สัตว์เลื้อยคลาน",
+      "cz": "plazi",
+      "sk": "plazy",
+      "czph": "sat luaj khlán",
+      "skph": "sat luaj khlán"
+    },
+    {
+      "id": "w_61_2",
+      "th": "จระเข้",
+      "cz": "krokodýl",
+      "sk": "krokodýl",
+      "czph": "džarakhé",
+      "skph": "džarakhé"
+    },
+    {
+      "id": "w_61_3",
+      "th": "เต่าบก",
+      "cz": "želva (sladkovodní)",
+      "sk": "korytnačka (sladkovodná)",
+      "czph": "tau bok",
+      "skph": "tau bok"
+    },
+    {
+      "id": "w_61_4",
+      "th": "เต่าทะเล",
+      "cz": "želva (mořská)",
+      "sk": "korytnačka (morská)",
+      "czph": "tau thalé",
+      "skph": "tau thalé"
+    },
+    {
+      "id": "w_61_5",
+      "th": "กระดอง",
+      "cz": "krunýř, ulita (zoo)",
+      "sk": "krunýř, ulita (zoo)",
+      "czph": "kradóng",
+      "skph": "kradóng"
+    },
+    {
+      "id": "w_61_6",
+      "th": "ปลาไหล",
+      "cz": "úhoř",
+      "sk": "úhor",
+      "czph": "plálai",
+      "skph": "plálai"
+    },
+    {
+      "id": "w_61_7",
+      "th": "งู",
+      "cz": "had",
+      "sk": "had",
+      "czph": "ngú",
+      "skph": "ngú"
+    },
+    {
+      "id": "w_61_8",
+      "th": "งูเห่า",
+      "cz": "kobra",
+      "sk": "kobra",
+      "czph": "ngú háu",
+      "skph": "ngú háu"
+    },
+    {
+      "id": "w_61_9",
+      "th": "กิ้งก่า",
+      "cz": "chameleon",
+      "sk": "chameleon",
+      "czph": "kyng ká",
+      "skph": "kyng ká"
+    },
+    {
+      "id": "w_61_10",
+      "th": "ตะกวด",
+      "cz": "iguana",
+      "sk": "iguana",
+      "czph": "takuat",
+      "skph": "takuat"
+    },
+    {
+      "id": "w_61_11",
+      "th": "จิ้งจก",
+      "cz": "ještěrka",
+      "sk": "jašterica",
+      "czph": "džingdžok",
+      "skph": "džingdžok"
+    },
+    {
+      "id": "w_61_12",
+      "th": "กบ",
+      "cz": "žába",
+      "sk": "žaba",
+      "czph": "kop",
+      "skph": "kop"
+    },
+    {
+      "id": "w_61_13",
+      "th": "ลูกอ๊อด",
+      "cz": "pulec",
+      "sk": "pulec",
+      "czph": "lúk ót",
+      "skph": "lúk ót"
+    },
+    {
+      "id": "w_61_14",
+      "th": "สัตว์เลี้ยงลกู ด้วยนม",
+      "cz": "savci",
+      "sk": "savce",
+      "czph": "sat líjang lúk duaj nom",
+      "skph": "sat líjang lúk duaj nom"
+    },
+    {
+      "id": "w_61_15",
+      "th": "ช้าง",
+      "cz": "slon",
+      "sk": "slon",
+      "czph": "čáng",
+      "skph": "čáng"
+    },
+    {
+      "id": "w_61_16",
+      "th": "งวง",
+      "cz": "chobot",
+      "sk": "chobot",
+      "czph": "nguang",
+      "skph": "nguang"
+    },
+    {
+      "id": "w_61_17",
+      "th": "งา",
+      "cz": "kel (sloní)",
+      "sk": "kel (sloní)",
+      "czph": "ngá",
+      "skph": "ngá"
+    },
+    {
+      "id": "w_61_18",
+      "th": "ยีราฟ",
+      "cz": "žirafa",
+      "sk": "žirafa",
+      "czph": "jíráf",
+      "skph": "jíráf"
+    },
+    {
+      "id": "w_61_19",
+      "th": "ม้าลาย",
+      "cz": "zebra",
+      "sk": "zebra",
+      "czph": "má láj",
+      "skph": "má láj"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_61_0",
+      "th": "งูตัวนั้นมีพิษอันตรายมากครับ",
+      "cz": "Tento had je velmi jedovatý a nebezpečný.",
+      "sk": "Tento had je veľmi jedovatý a nebezpečný.",
+      "czph": "ngú túa nan mí phit an tráj mák khrap",
+      "skph": "ngú túa nan mí phit an tráj mák khrap"
+    },
+    {
+      "id": "s_61_1",
+      "th": "ฉันไปดูช้างที่สวนสัตว์ค่ะ",
+      "cz": "Šla jsem se podívat na slony v zoo.",
+      "sk": "Išla som sa pozrieť na slony v zoo.",
+      "czph": "čan paj dú čáng thí suan sat kha",
+      "skph": "čan paj dú čáng thí suan sat kha"
+    },
+    {
+      "id": "s_61_2",
+      "th": "เสือวิ่งเร็วมาก",
+      "cz": "Tygr běží velmi rychle.",
+      "sk": "Tiger beží veľmi rýchlo.",
+      "czph": "súa ving reu mák",
+      "skph": "súa ving reu mák"
+    },
+    {
+      "id": "s_61_3",
+      "th": "เต่าคลานช้าๆ บนพื้นทรายครับ",
+      "cz": "Želva se plazí pomalu po písku.",
+      "sk": "Korytnačka sa plazí pomaly po piesku.",
+      "czph": "tao khlán čá čá bon phún sáj khrap",
+      "skph": "tao khlán čá čá bon phún sáj khrap"
+    },
+    {
+      "id": "s_61_4",
+      "th": "ลิงชอบกินกล้วยค่ะ",
+      "cz": "Opice rády jedí banány.",
+      "sk": "Opice rady jedia banány.",
+      "czph": "ling čóp kin kluaj kha",
+      "skph": "ling čóp kin kluaj kha"
+    }
+  ]
+}

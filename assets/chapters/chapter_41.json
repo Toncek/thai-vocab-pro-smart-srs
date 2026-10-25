@@ -1,193 +1,210 @@
 {
-  "title_cz": "Banka",
-  "title_sk": "Banka",
-  "title_th": "Banka",
-  "level": "pokročilý",
+  "id": 41,
+  "blockId": 5,
+  "name": "Tradiční thajský kostým",
+  "orderIndex": 40,
   "words": [
     {
-      "cz": "banka",
-      "sk": "banka",
-      "th": "ธนาคาร",
-      "czph": "thanákhán",
-      "skph": "thanákhán"
+      "id": "w_41_0",
+      "th": "เครื่องแต่งกาย",
+      "cz": "kostým (tradiční)",
+      "sk": "kostým (tradičný)",
+      "czph": "khrúang téng káj",
+      "skph": "khrúang téng káj"
     },
     {
-      "cz": "přepážka, pult",
-      "sk": "prepážka, pult",
-      "th": "เคาน์เตอร์ / ช่อง",
-      "czph": "kháuté, čóng",
-      "skph": "kháuté, čóng"
+      "id": "w_41_1",
+      "th": "เครื่องแต่งญี่ปุ็น",
+      "cz": "kostým (japonský trad.)",
+      "sk": "kostým (japonský trad.)",
+      "czph": "khrúang téng káj jípun",
+      "skph": "khrúang téng káj jípun"
     },
     {
-      "cz": "bankovní úředník",
-      "sk": "bankovní úředník",
-      "th": "พนักงานธนาคาร",
-      "czph": "phanak ngán thanákhán",
-      "skph": "phanak ngán thanákhán"
+      "id": "w_41_2",
+      "th": "เสื้อคลุมกิโมโน",
+      "cz": "plášť pánský, kimono",
+      "sk": "plášť pánský, kimono",
+      "czph": "súa khlum kymónó",
+      "skph": "súa khlum kymónó"
     },
     {
-      "cz": "vkladní knížka",
-      "sk": "vkladová knižka",
-      "th": "สมุดฝากเงิน",
-      "czph": "samut fák ngén",
-      "skph": "samut fák ngén"
+      "id": "w_41_3",
+      "th": "กางเกงฮากามะ",
+      "cz": "kalhoty pánské (Jap.)",
+      "sk": "pánske nohavice (jap.)",
+      "czph": "káng kéng hakama",
+      "skph": "káng kéng hakama"
     },
     {
-      "cz": "vkladní knížka",
-      "sk": "vkladová knižka",
-      "th": "สมุดบัญชี",
-      "czph": "samut bančí",
-      "skph": "samut bančí"
+      "id": "w_41_4",
+      "th": "กิโมโน",
+      "cz": "kimono (ženské, Jap.)",
+      "sk": "kimono (ženské, jap.)",
+      "czph": "kymónó",
+      "skph": "kymónó"
     },
     {
-      "cz": "jméno účtu",
-      "sk": "názov účtu",
-      "th": "ชื่อบัญชี",
-      "czph": "čú bančí",
-      "skph": "čú bančí"
+      "id": "w_41_5",
+      "th": "ผ้าโอบิ",
+      "cz": "šerpa ke kimonu",
+      "sk": "šerpa ku kimonu",
+      "czph": "phá óbi",
+      "skph": "phá óbi"
     },
     {
-      "cz": "filiálka, expozitura",
-      "sk": "pobočka, výdaj",
-      "th": "สาขา",
-      "czph": "sákhá",
-      "skph": "sákhá"
+      "id": "w_41_6",
+      "th": "สายรัดโอบิ",
+      "cz": "stuha na šerpě kimona",
+      "sk": "stuha na šerpe kimona",
+      "czph": "sájrat óbi",
+      "skph": "sájrat óbi"
     },
     {
-      "cz": "číslo účtu",
-      "sk": "číslo účtu",
-      "th": "เลขที่บัญชี",
-      "czph": "lékthý bančí",
-      "skph": "lékthý bančí"
+      "id": "w_41_7",
+      "th": "เกี๊ยะ",
+      "cz": "dřeváky",
+      "sk": "drevené topánky",
+      "czph": "kýja",
+      "skph": "kýja"
     },
     {
-      "cz": "adresa",
-      "sk": "adresa",
-      "th": "ที่อยู่",
-      "czph": "thý jú",
-      "skph": "thý jú"
+      "id": "w_41_8",
+      "th": "ถุงเท้าทะบิ",
+      "cz": "ponožky (Jap.)",
+      "sk": "ponožky (Jap.)",
+      "czph": "thung tháu thabi",
+      "skph": "thung tháu thabi"
     },
     {
-      "cz": "vklad (peněz)",
-      "sk": "vklad (peňazí)",
-      "th": "ฝากเงิน",
-      "czph": "fák ngén",
-      "skph": "fák ngén"
+      "id": "w_41_9",
+      "th": "รองเท้าแตะโซริ",
+      "cz": "sandály (Jap.)",
+      "sk": "sandále (jap.)",
+      "czph": "róng tháu tae sóry",
+      "skph": "róng tháu tae sóry"
     },
     {
-      "cz": "výběr (peněz)",
-      "sk": "výber (peňazí)",
-      "th": "ถอนเงิน",
-      "czph": "thón ngén",
-      "skph": "thón ngén"
+      "id": "w_41_10",
+      "th": "กิโมโนหน้าร้อน",
+      "cz": "kimono (ženské, letní)",
+      "sk": "kimono (ženské, letné)",
+      "czph": "kymónó ná rón",
+      "skph": "kymónó ná rón"
     },
     {
-      "cz": "zůstatek na účtu",
-      "sk": "zostatok na účte",
-      "th": "ยอดคงเหลือในบัญชี",
-      "czph": "jót khong lúa naj bančí",
-      "skph": "jót khong lúa naj bančí"
+      "id": "w_41_11",
+      "th": "เสื้อคลุมทันเซ็น",
+      "cz": "šaty taneční (Jap.)",
+      "sk": "tanečné šaty (jap.)",
+      "czph": "súa khlum thansen",
+      "skph": "súa khlum thansen"
     },
     {
-      "cz": "kreditní karta ATM",
-      "sk": "kreditná karta ATM",
-      "th": "บัตรเอทีเอ็ม",
-      "czph": "bat é thý em",
-      "skph": "bat é thý em"
+      "id": "w_41_12",
+      "th": "ชุดไทย",
+      "cz": "kostým (thajský trad.)",
+      "sk": "kostým (thajský trad.)",
+      "czph": "čut thaj",
+      "skph": "čut thaj"
     },
     {
-      "cz": "bankomat ATM",
-      "sk": "bankomat ATM",
-      "th": "ตู้เอทีเอ็ม",
-      "czph": "tú é thý em",
-      "skph": "tú é thý em"
+      "id": "w_41_13",
+      "th": "เสื้อราชปะแตน",
+      "cz": "blůza mužská trad. thaj.",
+      "sk": "blůza mužská trad. thaj.",
+      "czph": "súa rátčapaten",
+      "skph": "súa rátčapaten"
     },
     {
-      "cz": "bankomat ATM",
-      "sk": "bankomat ATM",
-      "th": "เครื่องเอทีเอ็ม",
-      "czph": "khrúang é thý em",
-      "skph": "khrúang é thý em"
+      "id": "w_41_14",
+      "th": "ผ้าม่วง",
+      "cz": "kalhoty (k trad.th.oděvu)",
+      "sk": "nohavice (k trad.th.oděvu)",
+      "czph": "phá múang",
+      "skph": "phá múang"
     },
     {
-      "cz": "kreditní karta",
-      "sk": "kreditná karta",
-      "th": "บัตรเครดิต",
-      "czph": "bat khrédyt",
-      "skph": "bat khrédyt"
+      "id": "w_41_15",
+      "th": "ถุงท้า",
+      "cz": "ponožky",
+      "sk": "ponožky",
+      "czph": "thung tháu",
+      "skph": "thung tháu"
     },
     {
-      "cz": "podpis",
-      "sk": "podpis",
-      "th": "ลายเซ็น",
-      "czph": "láj sen",
-      "skph": "láj sen"
+      "id": "w_41_16",
+      "th": "รองเท้า",
+      "cz": "boty",
+      "sk": "topánky",
+      "czph": "róng thau",
+      "skph": "róng thau"
     },
     {
-      "cz": "šek",
-      "sk": "šek",
-      "th": "เช็ค",
-      "czph": "čék",
-      "skph": "čék"
+      "id": "w_41_17",
+      "th": "ผ้าถุง",
+      "cz": "šaty (ženské, trad. th.)",
+      "sk": "šaty (ženské, trad. th.)",
+      "czph": "pháthung",
+      "skph": "pháthung"
     },
     {
-      "cz": "trezor",
-      "sk": "trezor",
-      "th": "ตู้นิรภัย",
-      "czph": "tú nyraphaj",
-      "skph": "tú nyraphaj"
+      "id": "w_41_18",
+      "th": "เสื้อ",
+      "cz": "blůza",
+      "sk": "blúzka",
+      "czph": "súa",
+      "skph": "súa"
     },
     {
-      "cz": "hotovost, peníze",
-      "sk": "hotovosť, peniaze",
-      "th": "เงินสด",
-      "czph": "ngén sot",
-      "skph": "ngén sot"
+      "id": "w_41_19",
+      "th": "สไบ",
+      "cz": "sabaj (šerpa k trad.th.oděvu)",
+      "sk": "sabaj (šerpa k trad.th.oděvu)",
+      "czph": "sabaj",
+      "skph": "sabaj"
     }
   ],
   "sentences": [
     {
-      "th": "ตู้เอทีเอ็มอยู่ข้างนอกครับ",
-      "cz": "Bankomat je venku.",
-      "sk": "Bankomat je vonku.",
-      "czph": "tú é thý em jú kháng nók khrap"
+      "id": "s_41_0",
+      "th": "ชุดไทยสวยงามมากค่ะ",
+      "cz": "Thajský tradiční oděv je velmi krásný.",
+      "sk": "Thajský tradičný odev je veľmi krásny.",
+      "czph": "čut thaj suaj gám mák kha",
+      "skph": "čut thaj suaj gám mák kha"
     },
     {
-      "th": "ขอถอนเงินสองพันบาทนะคะ",
-      "cz": "Chtěla bych vybrat dva tisíce bahtů.",
-      "sk": "Chcela by som vybrať dvetisíc bahtov.",
-      "czph": "khó thón ngén sóng phan bát na kha"
+      "id": "s_41_1",
+      "th": "ผู้หญิงใส่ผ้าถุงไปวัดครับ",
+      "cz": "Ženy nosí do chrámu tradiční sukni (pha nung).",
+      "sk": "Ženy nosia do chrámu tradičnú sukňu (pha nung).",
+      "czph": "phú jing saj pháthung paj vat khrap",
+      "skph": "phú jing saj pháthung paj vat khrap"
     },
     {
-      "th": "รับบัตรเครดิตไหมคะ",
-      "cz": "Přijímáte kreditní karty?",
-      "sk": "Prijímate kreditné karty?",
-      "czph": "rap bat khrédyt maj kha"
+      "id": "s_41_2",
+      "th": "ฉันเช่าชุดไทยไปถ่ายรูปที่อยุธยา",
+      "cz": "Pronajala jsem si thajský oděv na focení v Ayutthayi.",
+      "sk": "Prenajala som si thajský odev na fotenie v Ayutthayi.",
+      "czph": "čan čao čut thaj paj tháj rúp thí ajuthajá",
+      "skph": "čan čao čut thaj paj tháj rúp thí ajuthajá"
     },
     {
-      "th": "นี่คือ ธนาคาร",
-      "cz": "Tohle je banka.",
-      "sk": "Toto je banka.",
-      "czph": "nýkhü thanákhán"
+      "id": "s_41_3",
+      "th": "เขาใส่เสื้อราชปะแตนไปงานแต่งงาน",
+      "cz": "Na svatbu si vzal košili Raj Pattern.",
+      "sk": "Na svadbu si obliekol košeľu Raj Pattern.",
+      "czph": "khau saj súa rátčapaten paj gán téng gán",
+      "skph": "khau saj súa rátčapaten paj gán téng gán"
     },
     {
-      "th": "มันคือ เคาน์เตอร์ / ช่อง",
-      "cz": "To je přepážka, pult.",
-      "sk": "To je prepážka, pult.",
-      "czph": "mankhü kháu té / čóng"
-    },
-    {
-      "th": "พนักงานธนาคาร ดีมาก",
-      "cz": "bankovní úředník je velmi dobrý.",
-      "sk": "bankovní úředník je veľmi dobrý.",
-      "czph": "phanak ngán thanákhán dýmák"
-    },
-    {
-      "th": "สมุดฝากเงิน สวยมาก",
-      "cz": "vkladní knížka je velmi krásný.",
-      "sk": "vkladová knižka je veľmi krásny.",
-      "czph": "samut fák ngén suajmák"
+      "id": "s_41_4",
+      "th": "ผ้าไหมไทยมีชื่อเสียงทั่วโลกค่ะ",
+      "cz": "Thajské hedvábí je známé po celém světě.",
+      "sk": "Thajské hodváb je známe po celom svete.",
+      "czph": "phá maj thaj mí čú sijang thúa lók kha",
+      "skph": "phá maj thaj mí čú sijang thúa lók kha"
     }
-  ],
-  "chapter_id": 41
+  ]
 }
