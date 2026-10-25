@@ -3,8 +3,14 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/services/chapter_selection_service.dart';
 import 'package:thajcina/services/streak_service.dart';
+
+/// Script curriculum modules provider
+final scriptModulesProvider = FutureProvider<ScriptCurriculum>((ref) async {
+  return ref.watch(vocabRepositoryProvider).getScriptCurriculum();
+});
 
 /// Chapters with per-chapter due counts; updates when DB changes.
 final homeChaptersProvider = StreamProvider<List<ChapterWithStats>>((ref) {

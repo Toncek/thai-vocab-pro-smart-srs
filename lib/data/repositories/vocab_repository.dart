@@ -9,6 +9,8 @@ import 'package:flutter/foundation.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
+import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/data/models/syllable_breakdown.dart';
 
 Future<Map<String, dynamic>> isolateJsonDecode(String json) {
   return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);
@@ -37,6 +39,16 @@ class VocabRepository {
   VocabRepository(this._db);
 
   final AppDatabase _db;
+  ScriptCurriculum? _scriptCurriculum;
+
+  /// Loads and caches the script curriculum JSON.
+  Future<ScriptCurriculum> getScriptCurriculum() async {
+    if (_scriptCurriculum != null) return _scriptCurriculum!;
+    final raw = await rootBundle.loadString('assets/script_curriculum.json');
+    final data = await isolateJsonDecode(raw);
+    _scriptCurriculum = ScriptCurriculum.fromJson(data);
+    return _scriptCurriculum!;
+  }
 
   /// Loads bundled JSON into the DB only when there are no chapters yet.
   ///

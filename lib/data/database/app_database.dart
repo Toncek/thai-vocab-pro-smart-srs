@@ -23,6 +23,7 @@ class Words extends Table {
   TextColumn get th => text()();
   TextColumn get czph => text()();
   TextColumn get skph => text()();
+  TextColumn get syllablesJson => text().nullable()();
 }
 
 class CardProgress extends Table {
@@ -39,14 +40,30 @@ class CardProgress extends Table {
   Set<Column> get primaryKey => {wordId};
 }
 
-@DriftDatabase(tables: [Chapters, Words, CardProgress])
+class ScriptProgress extends Table {
+  TextColumn get charId => text()(); // The character e.g. "ก"
+  RealColumn get readingEaseFactor => real().withDefault(const Constant(2.5))();
+  IntColumn get readingInterval => integer().withDefault(const Constant(0))();
+  IntColumn get readingRepetitions => integer().withDefault(const Constant(0))();
+  DateTimeColumn get readingNextReviewDate => dateTime()();
+
+  RealColumn get writingEaseFactor => real().withDefault(const Constant(2.5))();
+  IntColumn get writingInterval => integer().withDefault(const Constant(0))();
+  IntColumn get writingRepetitions => integer().withDefault(const Constant(0))();
+  DateTimeColumn get writingNextReviewDate => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {charId};
+}
+
+@DriftDatabase(tables: [Chapters, Words, CardProgress, ScriptProgress])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
 
   AppDatabase.forTesting(super.connection);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -57,6 +74,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 3) {
             await m.addColumn(cardProgress, cardProgress.isHidden);
             await m.addColumn(cardProgress, cardProgress.lastRating);
+          }
+          if (from < 4) {
+            await m.createTable(scriptProgress);
+            await m.addColumn(words, words.syllablesJson);
           }
         },
       );

@@ -268,8 +268,15 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
   late final GeneratedColumn<String> skph = GeneratedColumn<String>(
       'skph', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _syllablesJsonMeta =
+      const VerificationMeta('syllablesJson');
   @override
-  List<GeneratedColumn> get $columns => [id, chapterId, cz, sk, th, czph, skph];
+  late final GeneratedColumn<String> syllablesJson = GeneratedColumn<String>(
+      'syllables_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns =>
+      [id, chapterId, cz, sk, th, czph, skph, syllablesJson];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -316,6 +323,12 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
     } else if (isInserting) {
       context.missing(_skphMeta);
     }
+    if (data.containsKey('syllables_json')) {
+      context.handle(
+          _syllablesJsonMeta,
+          syllablesJson.isAcceptableOrUnknown(
+              data['syllables_json']!, _syllablesJsonMeta));
+    }
     return context;
   }
 
@@ -339,6 +352,8 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
           .read(DriftSqlType.string, data['${effectivePrefix}czph'])!,
       skph: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}skph'])!,
+      syllablesJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}syllables_json']),
     );
   }
 
@@ -356,6 +371,7 @@ class Word extends DataClass implements Insertable<Word> {
   final String th;
   final String czph;
   final String skph;
+  final String? syllablesJson;
   const Word(
       {required this.id,
       required this.chapterId,
@@ -363,7 +379,8 @@ class Word extends DataClass implements Insertable<Word> {
       required this.sk,
       required this.th,
       required this.czph,
-      required this.skph});
+      required this.skph,
+      this.syllablesJson});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -374,6 +391,9 @@ class Word extends DataClass implements Insertable<Word> {
     map['th'] = Variable<String>(th);
     map['czph'] = Variable<String>(czph);
     map['skph'] = Variable<String>(skph);
+    if (!nullToAbsent || syllablesJson != null) {
+      map['syllables_json'] = Variable<String>(syllablesJson);
+    }
     return map;
   }
 
@@ -386,6 +406,9 @@ class Word extends DataClass implements Insertable<Word> {
       th: Value(th),
       czph: Value(czph),
       skph: Value(skph),
+      syllablesJson: syllablesJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(syllablesJson),
     );
   }
 
@@ -400,6 +423,7 @@ class Word extends DataClass implements Insertable<Word> {
       th: serializer.fromJson<String>(json['th']),
       czph: serializer.fromJson<String>(json['czph']),
       skph: serializer.fromJson<String>(json['skph']),
+      syllablesJson: serializer.fromJson<String?>(json['syllablesJson']),
     );
   }
   @override
@@ -413,6 +437,7 @@ class Word extends DataClass implements Insertable<Word> {
       'th': serializer.toJson<String>(th),
       'czph': serializer.toJson<String>(czph),
       'skph': serializer.toJson<String>(skph),
+      'syllablesJson': serializer.toJson<String?>(syllablesJson),
     };
   }
 
@@ -423,7 +448,8 @@ class Word extends DataClass implements Insertable<Word> {
           String? sk,
           String? th,
           String? czph,
-          String? skph}) =>
+          String? skph,
+          Value<String?> syllablesJson = const Value.absent()}) =>
       Word(
         id: id ?? this.id,
         chapterId: chapterId ?? this.chapterId,
@@ -432,6 +458,8 @@ class Word extends DataClass implements Insertable<Word> {
         th: th ?? this.th,
         czph: czph ?? this.czph,
         skph: skph ?? this.skph,
+        syllablesJson:
+            syllablesJson.present ? syllablesJson.value : this.syllablesJson,
       );
   Word copyWithCompanion(WordsCompanion data) {
     return Word(
@@ -442,6 +470,9 @@ class Word extends DataClass implements Insertable<Word> {
       th: data.th.present ? data.th.value : this.th,
       czph: data.czph.present ? data.czph.value : this.czph,
       skph: data.skph.present ? data.skph.value : this.skph,
+      syllablesJson: data.syllablesJson.present
+          ? data.syllablesJson.value
+          : this.syllablesJson,
     );
   }
 
@@ -454,13 +485,15 @@ class Word extends DataClass implements Insertable<Word> {
           ..write('sk: $sk, ')
           ..write('th: $th, ')
           ..write('czph: $czph, ')
-          ..write('skph: $skph')
+          ..write('skph: $skph, ')
+          ..write('syllablesJson: $syllablesJson')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, chapterId, cz, sk, th, czph, skph);
+  int get hashCode =>
+      Object.hash(id, chapterId, cz, sk, th, czph, skph, syllablesJson);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -471,7 +504,8 @@ class Word extends DataClass implements Insertable<Word> {
           other.sk == this.sk &&
           other.th == this.th &&
           other.czph == this.czph &&
-          other.skph == this.skph);
+          other.skph == this.skph &&
+          other.syllablesJson == this.syllablesJson);
 }
 
 class WordsCompanion extends UpdateCompanion<Word> {
@@ -482,6 +516,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
   final Value<String> th;
   final Value<String> czph;
   final Value<String> skph;
+  final Value<String?> syllablesJson;
   const WordsCompanion({
     this.id = const Value.absent(),
     this.chapterId = const Value.absent(),
@@ -490,6 +525,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     this.th = const Value.absent(),
     this.czph = const Value.absent(),
     this.skph = const Value.absent(),
+    this.syllablesJson = const Value.absent(),
   });
   WordsCompanion.insert({
     this.id = const Value.absent(),
@@ -499,6 +535,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     required String th,
     required String czph,
     required String skph,
+    this.syllablesJson = const Value.absent(),
   })  : chapterId = Value(chapterId),
         cz = Value(cz),
         sk = Value(sk),
@@ -513,6 +550,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     Expression<String>? th,
     Expression<String>? czph,
     Expression<String>? skph,
+    Expression<String>? syllablesJson,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -522,6 +560,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
       if (th != null) 'th': th,
       if (czph != null) 'czph': czph,
       if (skph != null) 'skph': skph,
+      if (syllablesJson != null) 'syllables_json': syllablesJson,
     });
   }
 
@@ -532,7 +571,8 @@ class WordsCompanion extends UpdateCompanion<Word> {
       Value<String>? sk,
       Value<String>? th,
       Value<String>? czph,
-      Value<String>? skph}) {
+      Value<String>? skph,
+      Value<String?>? syllablesJson}) {
     return WordsCompanion(
       id: id ?? this.id,
       chapterId: chapterId ?? this.chapterId,
@@ -541,6 +581,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
       th: th ?? this.th,
       czph: czph ?? this.czph,
       skph: skph ?? this.skph,
+      syllablesJson: syllablesJson ?? this.syllablesJson,
     );
   }
 
@@ -568,6 +609,9 @@ class WordsCompanion extends UpdateCompanion<Word> {
     if (skph.present) {
       map['skph'] = Variable<String>(skph.value);
     }
+    if (syllablesJson.present) {
+      map['syllables_json'] = Variable<String>(syllablesJson.value);
+    }
     return map;
   }
 
@@ -580,7 +624,8 @@ class WordsCompanion extends UpdateCompanion<Word> {
           ..write('sk: $sk, ')
           ..write('th: $th, ')
           ..write('czph: $czph, ')
-          ..write('skph: $skph')
+          ..write('skph: $skph, ')
+          ..write('syllablesJson: $syllablesJson')
           ..write(')'))
         .toString();
   }
@@ -1022,18 +1067,536 @@ class CardProgressCompanion extends UpdateCompanion<CardProgressData> {
   }
 }
 
+class $ScriptProgressTable extends ScriptProgress
+    with TableInfo<$ScriptProgressTable, ScriptProgressData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ScriptProgressTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _charIdMeta = const VerificationMeta('charId');
+  @override
+  late final GeneratedColumn<String> charId = GeneratedColumn<String>(
+      'char_id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _readingEaseFactorMeta =
+      const VerificationMeta('readingEaseFactor');
+  @override
+  late final GeneratedColumn<double> readingEaseFactor =
+      GeneratedColumn<double>('reading_ease_factor', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(2.5));
+  static const VerificationMeta _readingIntervalMeta =
+      const VerificationMeta('readingInterval');
+  @override
+  late final GeneratedColumn<int> readingInterval = GeneratedColumn<int>(
+      'reading_interval', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _readingRepetitionsMeta =
+      const VerificationMeta('readingRepetitions');
+  @override
+  late final GeneratedColumn<int> readingRepetitions = GeneratedColumn<int>(
+      'reading_repetitions', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _readingNextReviewDateMeta =
+      const VerificationMeta('readingNextReviewDate');
+  @override
+  late final GeneratedColumn<DateTime> readingNextReviewDate =
+      GeneratedColumn<DateTime>('reading_next_review_date', aliasedName, false,
+          type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _writingEaseFactorMeta =
+      const VerificationMeta('writingEaseFactor');
+  @override
+  late final GeneratedColumn<double> writingEaseFactor =
+      GeneratedColumn<double>('writing_ease_factor', aliasedName, false,
+          type: DriftSqlType.double,
+          requiredDuringInsert: false,
+          defaultValue: const Constant(2.5));
+  static const VerificationMeta _writingIntervalMeta =
+      const VerificationMeta('writingInterval');
+  @override
+  late final GeneratedColumn<int> writingInterval = GeneratedColumn<int>(
+      'writing_interval', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _writingRepetitionsMeta =
+      const VerificationMeta('writingRepetitions');
+  @override
+  late final GeneratedColumn<int> writingRepetitions = GeneratedColumn<int>(
+      'writing_repetitions', aliasedName, false,
+      type: DriftSqlType.int,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(0));
+  static const VerificationMeta _writingNextReviewDateMeta =
+      const VerificationMeta('writingNextReviewDate');
+  @override
+  late final GeneratedColumn<DateTime> writingNextReviewDate =
+      GeneratedColumn<DateTime>('writing_next_review_date', aliasedName, false,
+          type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [
+        charId,
+        readingEaseFactor,
+        readingInterval,
+        readingRepetitions,
+        readingNextReviewDate,
+        writingEaseFactor,
+        writingInterval,
+        writingRepetitions,
+        writingNextReviewDate
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'script_progress';
+  @override
+  VerificationContext validateIntegrity(Insertable<ScriptProgressData> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('char_id')) {
+      context.handle(_charIdMeta,
+          charId.isAcceptableOrUnknown(data['char_id']!, _charIdMeta));
+    } else if (isInserting) {
+      context.missing(_charIdMeta);
+    }
+    if (data.containsKey('reading_ease_factor')) {
+      context.handle(
+          _readingEaseFactorMeta,
+          readingEaseFactor.isAcceptableOrUnknown(
+              data['reading_ease_factor']!, _readingEaseFactorMeta));
+    }
+    if (data.containsKey('reading_interval')) {
+      context.handle(
+          _readingIntervalMeta,
+          readingInterval.isAcceptableOrUnknown(
+              data['reading_interval']!, _readingIntervalMeta));
+    }
+    if (data.containsKey('reading_repetitions')) {
+      context.handle(
+          _readingRepetitionsMeta,
+          readingRepetitions.isAcceptableOrUnknown(
+              data['reading_repetitions']!, _readingRepetitionsMeta));
+    }
+    if (data.containsKey('reading_next_review_date')) {
+      context.handle(
+          _readingNextReviewDateMeta,
+          readingNextReviewDate.isAcceptableOrUnknown(
+              data['reading_next_review_date']!, _readingNextReviewDateMeta));
+    } else if (isInserting) {
+      context.missing(_readingNextReviewDateMeta);
+    }
+    if (data.containsKey('writing_ease_factor')) {
+      context.handle(
+          _writingEaseFactorMeta,
+          writingEaseFactor.isAcceptableOrUnknown(
+              data['writing_ease_factor']!, _writingEaseFactorMeta));
+    }
+    if (data.containsKey('writing_interval')) {
+      context.handle(
+          _writingIntervalMeta,
+          writingInterval.isAcceptableOrUnknown(
+              data['writing_interval']!, _writingIntervalMeta));
+    }
+    if (data.containsKey('writing_repetitions')) {
+      context.handle(
+          _writingRepetitionsMeta,
+          writingRepetitions.isAcceptableOrUnknown(
+              data['writing_repetitions']!, _writingRepetitionsMeta));
+    }
+    if (data.containsKey('writing_next_review_date')) {
+      context.handle(
+          _writingNextReviewDateMeta,
+          writingNextReviewDate.isAcceptableOrUnknown(
+              data['writing_next_review_date']!, _writingNextReviewDateMeta));
+    } else if (isInserting) {
+      context.missing(_writingNextReviewDateMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {charId};
+  @override
+  ScriptProgressData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ScriptProgressData(
+      charId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}char_id'])!,
+      readingEaseFactor: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}reading_ease_factor'])!,
+      readingInterval: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}reading_interval'])!,
+      readingRepetitions: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}reading_repetitions'])!,
+      readingNextReviewDate: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime,
+          data['${effectivePrefix}reading_next_review_date'])!,
+      writingEaseFactor: attachedDatabase.typeMapping.read(
+          DriftSqlType.double, data['${effectivePrefix}writing_ease_factor'])!,
+      writingInterval: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}writing_interval'])!,
+      writingRepetitions: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}writing_repetitions'])!,
+      writingNextReviewDate: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime,
+          data['${effectivePrefix}writing_next_review_date'])!,
+    );
+  }
+
+  @override
+  $ScriptProgressTable createAlias(String alias) {
+    return $ScriptProgressTable(attachedDatabase, alias);
+  }
+}
+
+class ScriptProgressData extends DataClass
+    implements Insertable<ScriptProgressData> {
+  final String charId;
+  final double readingEaseFactor;
+  final int readingInterval;
+  final int readingRepetitions;
+  final DateTime readingNextReviewDate;
+  final double writingEaseFactor;
+  final int writingInterval;
+  final int writingRepetitions;
+  final DateTime writingNextReviewDate;
+  const ScriptProgressData(
+      {required this.charId,
+      required this.readingEaseFactor,
+      required this.readingInterval,
+      required this.readingRepetitions,
+      required this.readingNextReviewDate,
+      required this.writingEaseFactor,
+      required this.writingInterval,
+      required this.writingRepetitions,
+      required this.writingNextReviewDate});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['char_id'] = Variable<String>(charId);
+    map['reading_ease_factor'] = Variable<double>(readingEaseFactor);
+    map['reading_interval'] = Variable<int>(readingInterval);
+    map['reading_repetitions'] = Variable<int>(readingRepetitions);
+    map['reading_next_review_date'] = Variable<DateTime>(readingNextReviewDate);
+    map['writing_ease_factor'] = Variable<double>(writingEaseFactor);
+    map['writing_interval'] = Variable<int>(writingInterval);
+    map['writing_repetitions'] = Variable<int>(writingRepetitions);
+    map['writing_next_review_date'] = Variable<DateTime>(writingNextReviewDate);
+    return map;
+  }
+
+  ScriptProgressCompanion toCompanion(bool nullToAbsent) {
+    return ScriptProgressCompanion(
+      charId: Value(charId),
+      readingEaseFactor: Value(readingEaseFactor),
+      readingInterval: Value(readingInterval),
+      readingRepetitions: Value(readingRepetitions),
+      readingNextReviewDate: Value(readingNextReviewDate),
+      writingEaseFactor: Value(writingEaseFactor),
+      writingInterval: Value(writingInterval),
+      writingRepetitions: Value(writingRepetitions),
+      writingNextReviewDate: Value(writingNextReviewDate),
+    );
+  }
+
+  factory ScriptProgressData.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ScriptProgressData(
+      charId: serializer.fromJson<String>(json['charId']),
+      readingEaseFactor: serializer.fromJson<double>(json['readingEaseFactor']),
+      readingInterval: serializer.fromJson<int>(json['readingInterval']),
+      readingRepetitions: serializer.fromJson<int>(json['readingRepetitions']),
+      readingNextReviewDate:
+          serializer.fromJson<DateTime>(json['readingNextReviewDate']),
+      writingEaseFactor: serializer.fromJson<double>(json['writingEaseFactor']),
+      writingInterval: serializer.fromJson<int>(json['writingInterval']),
+      writingRepetitions: serializer.fromJson<int>(json['writingRepetitions']),
+      writingNextReviewDate:
+          serializer.fromJson<DateTime>(json['writingNextReviewDate']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'charId': serializer.toJson<String>(charId),
+      'readingEaseFactor': serializer.toJson<double>(readingEaseFactor),
+      'readingInterval': serializer.toJson<int>(readingInterval),
+      'readingRepetitions': serializer.toJson<int>(readingRepetitions),
+      'readingNextReviewDate':
+          serializer.toJson<DateTime>(readingNextReviewDate),
+      'writingEaseFactor': serializer.toJson<double>(writingEaseFactor),
+      'writingInterval': serializer.toJson<int>(writingInterval),
+      'writingRepetitions': serializer.toJson<int>(writingRepetitions),
+      'writingNextReviewDate':
+          serializer.toJson<DateTime>(writingNextReviewDate),
+    };
+  }
+
+  ScriptProgressData copyWith(
+          {String? charId,
+          double? readingEaseFactor,
+          int? readingInterval,
+          int? readingRepetitions,
+          DateTime? readingNextReviewDate,
+          double? writingEaseFactor,
+          int? writingInterval,
+          int? writingRepetitions,
+          DateTime? writingNextReviewDate}) =>
+      ScriptProgressData(
+        charId: charId ?? this.charId,
+        readingEaseFactor: readingEaseFactor ?? this.readingEaseFactor,
+        readingInterval: readingInterval ?? this.readingInterval,
+        readingRepetitions: readingRepetitions ?? this.readingRepetitions,
+        readingNextReviewDate:
+            readingNextReviewDate ?? this.readingNextReviewDate,
+        writingEaseFactor: writingEaseFactor ?? this.writingEaseFactor,
+        writingInterval: writingInterval ?? this.writingInterval,
+        writingRepetitions: writingRepetitions ?? this.writingRepetitions,
+        writingNextReviewDate:
+            writingNextReviewDate ?? this.writingNextReviewDate,
+      );
+  ScriptProgressData copyWithCompanion(ScriptProgressCompanion data) {
+    return ScriptProgressData(
+      charId: data.charId.present ? data.charId.value : this.charId,
+      readingEaseFactor: data.readingEaseFactor.present
+          ? data.readingEaseFactor.value
+          : this.readingEaseFactor,
+      readingInterval: data.readingInterval.present
+          ? data.readingInterval.value
+          : this.readingInterval,
+      readingRepetitions: data.readingRepetitions.present
+          ? data.readingRepetitions.value
+          : this.readingRepetitions,
+      readingNextReviewDate: data.readingNextReviewDate.present
+          ? data.readingNextReviewDate.value
+          : this.readingNextReviewDate,
+      writingEaseFactor: data.writingEaseFactor.present
+          ? data.writingEaseFactor.value
+          : this.writingEaseFactor,
+      writingInterval: data.writingInterval.present
+          ? data.writingInterval.value
+          : this.writingInterval,
+      writingRepetitions: data.writingRepetitions.present
+          ? data.writingRepetitions.value
+          : this.writingRepetitions,
+      writingNextReviewDate: data.writingNextReviewDate.present
+          ? data.writingNextReviewDate.value
+          : this.writingNextReviewDate,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScriptProgressData(')
+          ..write('charId: $charId, ')
+          ..write('readingEaseFactor: $readingEaseFactor, ')
+          ..write('readingInterval: $readingInterval, ')
+          ..write('readingRepetitions: $readingRepetitions, ')
+          ..write('readingNextReviewDate: $readingNextReviewDate, ')
+          ..write('writingEaseFactor: $writingEaseFactor, ')
+          ..write('writingInterval: $writingInterval, ')
+          ..write('writingRepetitions: $writingRepetitions, ')
+          ..write('writingNextReviewDate: $writingNextReviewDate')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+      charId,
+      readingEaseFactor,
+      readingInterval,
+      readingRepetitions,
+      readingNextReviewDate,
+      writingEaseFactor,
+      writingInterval,
+      writingRepetitions,
+      writingNextReviewDate);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ScriptProgressData &&
+          other.charId == this.charId &&
+          other.readingEaseFactor == this.readingEaseFactor &&
+          other.readingInterval == this.readingInterval &&
+          other.readingRepetitions == this.readingRepetitions &&
+          other.readingNextReviewDate == this.readingNextReviewDate &&
+          other.writingEaseFactor == this.writingEaseFactor &&
+          other.writingInterval == this.writingInterval &&
+          other.writingRepetitions == this.writingRepetitions &&
+          other.writingNextReviewDate == this.writingNextReviewDate);
+}
+
+class ScriptProgressCompanion extends UpdateCompanion<ScriptProgressData> {
+  final Value<String> charId;
+  final Value<double> readingEaseFactor;
+  final Value<int> readingInterval;
+  final Value<int> readingRepetitions;
+  final Value<DateTime> readingNextReviewDate;
+  final Value<double> writingEaseFactor;
+  final Value<int> writingInterval;
+  final Value<int> writingRepetitions;
+  final Value<DateTime> writingNextReviewDate;
+  final Value<int> rowid;
+  const ScriptProgressCompanion({
+    this.charId = const Value.absent(),
+    this.readingEaseFactor = const Value.absent(),
+    this.readingInterval = const Value.absent(),
+    this.readingRepetitions = const Value.absent(),
+    this.readingNextReviewDate = const Value.absent(),
+    this.writingEaseFactor = const Value.absent(),
+    this.writingInterval = const Value.absent(),
+    this.writingRepetitions = const Value.absent(),
+    this.writingNextReviewDate = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ScriptProgressCompanion.insert({
+    required String charId,
+    this.readingEaseFactor = const Value.absent(),
+    this.readingInterval = const Value.absent(),
+    this.readingRepetitions = const Value.absent(),
+    required DateTime readingNextReviewDate,
+    this.writingEaseFactor = const Value.absent(),
+    this.writingInterval = const Value.absent(),
+    this.writingRepetitions = const Value.absent(),
+    required DateTime writingNextReviewDate,
+    this.rowid = const Value.absent(),
+  })  : charId = Value(charId),
+        readingNextReviewDate = Value(readingNextReviewDate),
+        writingNextReviewDate = Value(writingNextReviewDate);
+  static Insertable<ScriptProgressData> custom({
+    Expression<String>? charId,
+    Expression<double>? readingEaseFactor,
+    Expression<int>? readingInterval,
+    Expression<int>? readingRepetitions,
+    Expression<DateTime>? readingNextReviewDate,
+    Expression<double>? writingEaseFactor,
+    Expression<int>? writingInterval,
+    Expression<int>? writingRepetitions,
+    Expression<DateTime>? writingNextReviewDate,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (charId != null) 'char_id': charId,
+      if (readingEaseFactor != null) 'reading_ease_factor': readingEaseFactor,
+      if (readingInterval != null) 'reading_interval': readingInterval,
+      if (readingRepetitions != null) 'reading_repetitions': readingRepetitions,
+      if (readingNextReviewDate != null)
+        'reading_next_review_date': readingNextReviewDate,
+      if (writingEaseFactor != null) 'writing_ease_factor': writingEaseFactor,
+      if (writingInterval != null) 'writing_interval': writingInterval,
+      if (writingRepetitions != null) 'writing_repetitions': writingRepetitions,
+      if (writingNextReviewDate != null)
+        'writing_next_review_date': writingNextReviewDate,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ScriptProgressCompanion copyWith(
+      {Value<String>? charId,
+      Value<double>? readingEaseFactor,
+      Value<int>? readingInterval,
+      Value<int>? readingRepetitions,
+      Value<DateTime>? readingNextReviewDate,
+      Value<double>? writingEaseFactor,
+      Value<int>? writingInterval,
+      Value<int>? writingRepetitions,
+      Value<DateTime>? writingNextReviewDate,
+      Value<int>? rowid}) {
+    return ScriptProgressCompanion(
+      charId: charId ?? this.charId,
+      readingEaseFactor: readingEaseFactor ?? this.readingEaseFactor,
+      readingInterval: readingInterval ?? this.readingInterval,
+      readingRepetitions: readingRepetitions ?? this.readingRepetitions,
+      readingNextReviewDate:
+          readingNextReviewDate ?? this.readingNextReviewDate,
+      writingEaseFactor: writingEaseFactor ?? this.writingEaseFactor,
+      writingInterval: writingInterval ?? this.writingInterval,
+      writingRepetitions: writingRepetitions ?? this.writingRepetitions,
+      writingNextReviewDate:
+          writingNextReviewDate ?? this.writingNextReviewDate,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (charId.present) {
+      map['char_id'] = Variable<String>(charId.value);
+    }
+    if (readingEaseFactor.present) {
+      map['reading_ease_factor'] = Variable<double>(readingEaseFactor.value);
+    }
+    if (readingInterval.present) {
+      map['reading_interval'] = Variable<int>(readingInterval.value);
+    }
+    if (readingRepetitions.present) {
+      map['reading_repetitions'] = Variable<int>(readingRepetitions.value);
+    }
+    if (readingNextReviewDate.present) {
+      map['reading_next_review_date'] =
+          Variable<DateTime>(readingNextReviewDate.value);
+    }
+    if (writingEaseFactor.present) {
+      map['writing_ease_factor'] = Variable<double>(writingEaseFactor.value);
+    }
+    if (writingInterval.present) {
+      map['writing_interval'] = Variable<int>(writingInterval.value);
+    }
+    if (writingRepetitions.present) {
+      map['writing_repetitions'] = Variable<int>(writingRepetitions.value);
+    }
+    if (writingNextReviewDate.present) {
+      map['writing_next_review_date'] =
+          Variable<DateTime>(writingNextReviewDate.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScriptProgressCompanion(')
+          ..write('charId: $charId, ')
+          ..write('readingEaseFactor: $readingEaseFactor, ')
+          ..write('readingInterval: $readingInterval, ')
+          ..write('readingRepetitions: $readingRepetitions, ')
+          ..write('readingNextReviewDate: $readingNextReviewDate, ')
+          ..write('writingEaseFactor: $writingEaseFactor, ')
+          ..write('writingInterval: $writingInterval, ')
+          ..write('writingRepetitions: $writingRepetitions, ')
+          ..write('writingNextReviewDate: $writingNextReviewDate, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $ChaptersTable chapters = $ChaptersTable(this);
   late final $WordsTable words = $WordsTable(this);
   late final $CardProgressTable cardProgress = $CardProgressTable(this);
+  late final $ScriptProgressTable scriptProgress = $ScriptProgressTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities =>
-      [chapters, words, cardProgress];
+      [chapters, words, cardProgress, scriptProgress];
 }
 
 typedef $$ChaptersTableCreateCompanionBuilder = ChaptersCompanion Function({
@@ -1256,6 +1819,7 @@ typedef $$WordsTableCreateCompanionBuilder = WordsCompanion Function({
   required String th,
   required String czph,
   required String skph,
+  Value<String?> syllablesJson,
 });
 typedef $$WordsTableUpdateCompanionBuilder = WordsCompanion Function({
   Value<int> id,
@@ -1265,6 +1829,7 @@ typedef $$WordsTableUpdateCompanionBuilder = WordsCompanion Function({
   Value<String> th,
   Value<String> czph,
   Value<String> skph,
+  Value<String?> syllablesJson,
 });
 
 final class $$WordsTableReferences
@@ -1325,6 +1890,9 @@ class $$WordsTableFilterComposer extends Composer<_$AppDatabase, $WordsTable> {
 
   ColumnFilters<String> get skph => $composableBuilder(
       column: $table.skph, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get syllablesJson => $composableBuilder(
+      column: $table.syllablesJson, builder: (column) => ColumnFilters(column));
 
   $$ChaptersTableFilterComposer get chapterId {
     final $$ChaptersTableFilterComposer composer = $composerBuilder(
@@ -1395,6 +1963,10 @@ class $$WordsTableOrderingComposer
   ColumnOrderings<String> get skph => $composableBuilder(
       column: $table.skph, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get syllablesJson => $composableBuilder(
+      column: $table.syllablesJson,
+      builder: (column) => ColumnOrderings(column));
+
   $$ChaptersTableOrderingComposer get chapterId {
     final $$ChaptersTableOrderingComposer composer = $composerBuilder(
         composer: this,
@@ -1442,6 +2014,9 @@ class $$WordsTableAnnotationComposer
 
   GeneratedColumn<String> get skph =>
       $composableBuilder(column: $table.skph, builder: (column) => column);
+
+  GeneratedColumn<String> get syllablesJson => $composableBuilder(
+      column: $table.syllablesJson, builder: (column) => column);
 
   $$ChaptersTableAnnotationComposer get chapterId {
     final $$ChaptersTableAnnotationComposer composer = $composerBuilder(
@@ -1515,6 +2090,7 @@ class $$WordsTableTableManager extends RootTableManager<
             Value<String> th = const Value.absent(),
             Value<String> czph = const Value.absent(),
             Value<String> skph = const Value.absent(),
+            Value<String?> syllablesJson = const Value.absent(),
           }) =>
               WordsCompanion(
             id: id,
@@ -1524,6 +2100,7 @@ class $$WordsTableTableManager extends RootTableManager<
             th: th,
             czph: czph,
             skph: skph,
+            syllablesJson: syllablesJson,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -1533,6 +2110,7 @@ class $$WordsTableTableManager extends RootTableManager<
             required String th,
             required String czph,
             required String skph,
+            Value<String?> syllablesJson = const Value.absent(),
           }) =>
               WordsCompanion.insert(
             id: id,
@@ -1542,6 +2120,7 @@ class $$WordsTableTableManager extends RootTableManager<
             th: th,
             czph: czph,
             skph: skph,
+            syllablesJson: syllablesJson,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) =>
@@ -1926,6 +2505,256 @@ typedef $$CardProgressTableProcessedTableManager = ProcessedTableManager<
     (CardProgressData, $$CardProgressTableReferences),
     CardProgressData,
     PrefetchHooks Function({bool wordId})>;
+typedef $$ScriptProgressTableCreateCompanionBuilder = ScriptProgressCompanion
+    Function({
+  required String charId,
+  Value<double> readingEaseFactor,
+  Value<int> readingInterval,
+  Value<int> readingRepetitions,
+  required DateTime readingNextReviewDate,
+  Value<double> writingEaseFactor,
+  Value<int> writingInterval,
+  Value<int> writingRepetitions,
+  required DateTime writingNextReviewDate,
+  Value<int> rowid,
+});
+typedef $$ScriptProgressTableUpdateCompanionBuilder = ScriptProgressCompanion
+    Function({
+  Value<String> charId,
+  Value<double> readingEaseFactor,
+  Value<int> readingInterval,
+  Value<int> readingRepetitions,
+  Value<DateTime> readingNextReviewDate,
+  Value<double> writingEaseFactor,
+  Value<int> writingInterval,
+  Value<int> writingRepetitions,
+  Value<DateTime> writingNextReviewDate,
+  Value<int> rowid,
+});
+
+class $$ScriptProgressTableFilterComposer
+    extends Composer<_$AppDatabase, $ScriptProgressTable> {
+  $$ScriptProgressTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get charId => $composableBuilder(
+      column: $table.charId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get readingEaseFactor => $composableBuilder(
+      column: $table.readingEaseFactor,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get readingInterval => $composableBuilder(
+      column: $table.readingInterval,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get readingRepetitions => $composableBuilder(
+      column: $table.readingRepetitions,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get readingNextReviewDate => $composableBuilder(
+      column: $table.readingNextReviewDate,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get writingEaseFactor => $composableBuilder(
+      column: $table.writingEaseFactor,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get writingInterval => $composableBuilder(
+      column: $table.writingInterval,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get writingRepetitions => $composableBuilder(
+      column: $table.writingRepetitions,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get writingNextReviewDate => $composableBuilder(
+      column: $table.writingNextReviewDate,
+      builder: (column) => ColumnFilters(column));
+}
+
+class $$ScriptProgressTableOrderingComposer
+    extends Composer<_$AppDatabase, $ScriptProgressTable> {
+  $$ScriptProgressTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get charId => $composableBuilder(
+      column: $table.charId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get readingEaseFactor => $composableBuilder(
+      column: $table.readingEaseFactor,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get readingInterval => $composableBuilder(
+      column: $table.readingInterval,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get readingRepetitions => $composableBuilder(
+      column: $table.readingRepetitions,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get readingNextReviewDate => $composableBuilder(
+      column: $table.readingNextReviewDate,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get writingEaseFactor => $composableBuilder(
+      column: $table.writingEaseFactor,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get writingInterval => $composableBuilder(
+      column: $table.writingInterval,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get writingRepetitions => $composableBuilder(
+      column: $table.writingRepetitions,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get writingNextReviewDate => $composableBuilder(
+      column: $table.writingNextReviewDate,
+      builder: (column) => ColumnOrderings(column));
+}
+
+class $$ScriptProgressTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ScriptProgressTable> {
+  $$ScriptProgressTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get charId =>
+      $composableBuilder(column: $table.charId, builder: (column) => column);
+
+  GeneratedColumn<double> get readingEaseFactor => $composableBuilder(
+      column: $table.readingEaseFactor, builder: (column) => column);
+
+  GeneratedColumn<int> get readingInterval => $composableBuilder(
+      column: $table.readingInterval, builder: (column) => column);
+
+  GeneratedColumn<int> get readingRepetitions => $composableBuilder(
+      column: $table.readingRepetitions, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get readingNextReviewDate => $composableBuilder(
+      column: $table.readingNextReviewDate, builder: (column) => column);
+
+  GeneratedColumn<double> get writingEaseFactor => $composableBuilder(
+      column: $table.writingEaseFactor, builder: (column) => column);
+
+  GeneratedColumn<int> get writingInterval => $composableBuilder(
+      column: $table.writingInterval, builder: (column) => column);
+
+  GeneratedColumn<int> get writingRepetitions => $composableBuilder(
+      column: $table.writingRepetitions, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get writingNextReviewDate => $composableBuilder(
+      column: $table.writingNextReviewDate, builder: (column) => column);
+}
+
+class $$ScriptProgressTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $ScriptProgressTable,
+    ScriptProgressData,
+    $$ScriptProgressTableFilterComposer,
+    $$ScriptProgressTableOrderingComposer,
+    $$ScriptProgressTableAnnotationComposer,
+    $$ScriptProgressTableCreateCompanionBuilder,
+    $$ScriptProgressTableUpdateCompanionBuilder,
+    (
+      ScriptProgressData,
+      BaseReferences<_$AppDatabase, $ScriptProgressTable, ScriptProgressData>
+    ),
+    ScriptProgressData,
+    PrefetchHooks Function()> {
+  $$ScriptProgressTableTableManager(
+      _$AppDatabase db, $ScriptProgressTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ScriptProgressTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ScriptProgressTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ScriptProgressTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> charId = const Value.absent(),
+            Value<double> readingEaseFactor = const Value.absent(),
+            Value<int> readingInterval = const Value.absent(),
+            Value<int> readingRepetitions = const Value.absent(),
+            Value<DateTime> readingNextReviewDate = const Value.absent(),
+            Value<double> writingEaseFactor = const Value.absent(),
+            Value<int> writingInterval = const Value.absent(),
+            Value<int> writingRepetitions = const Value.absent(),
+            Value<DateTime> writingNextReviewDate = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ScriptProgressCompanion(
+            charId: charId,
+            readingEaseFactor: readingEaseFactor,
+            readingInterval: readingInterval,
+            readingRepetitions: readingRepetitions,
+            readingNextReviewDate: readingNextReviewDate,
+            writingEaseFactor: writingEaseFactor,
+            writingInterval: writingInterval,
+            writingRepetitions: writingRepetitions,
+            writingNextReviewDate: writingNextReviewDate,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String charId,
+            Value<double> readingEaseFactor = const Value.absent(),
+            Value<int> readingInterval = const Value.absent(),
+            Value<int> readingRepetitions = const Value.absent(),
+            required DateTime readingNextReviewDate,
+            Value<double> writingEaseFactor = const Value.absent(),
+            Value<int> writingInterval = const Value.absent(),
+            Value<int> writingRepetitions = const Value.absent(),
+            required DateTime writingNextReviewDate,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              ScriptProgressCompanion.insert(
+            charId: charId,
+            readingEaseFactor: readingEaseFactor,
+            readingInterval: readingInterval,
+            readingRepetitions: readingRepetitions,
+            readingNextReviewDate: readingNextReviewDate,
+            writingEaseFactor: writingEaseFactor,
+            writingInterval: writingInterval,
+            writingRepetitions: writingRepetitions,
+            writingNextReviewDate: writingNextReviewDate,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$ScriptProgressTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $ScriptProgressTable,
+    ScriptProgressData,
+    $$ScriptProgressTableFilterComposer,
+    $$ScriptProgressTableOrderingComposer,
+    $$ScriptProgressTableAnnotationComposer,
+    $$ScriptProgressTableCreateCompanionBuilder,
+    $$ScriptProgressTableUpdateCompanionBuilder,
+    (
+      ScriptProgressData,
+      BaseReferences<_$AppDatabase, $ScriptProgressTable, ScriptProgressData>
+    ),
+    ScriptProgressData,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1936,4 +2765,6 @@ class $AppDatabaseManager {
       $$WordsTableTableManager(_db, _db.words);
   $$CardProgressTableTableManager get cardProgress =>
       $$CardProgressTableTableManager(_db, _db.cardProgress);
+  $$ScriptProgressTableTableManager get scriptProgress =>
+      $$ScriptProgressTableTableManager(_db, _db.scriptProgress);
 }

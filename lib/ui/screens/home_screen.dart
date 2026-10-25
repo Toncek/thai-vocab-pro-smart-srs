@@ -17,6 +17,7 @@ import 'package:thajcina/services/analytics_service.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
 import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
+import 'package:thajcina/ui/widgets/alphabet_overview_sheet.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -207,7 +208,17 @@ class HomeScreen extends ConsumerWidget {
                       const SliverToBoxAdapter(
                         child: Center(child: Text('Zatiaľ žiadne kategórie.')),
                       )
-                    else
+                    else ...[
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+                          child: OutlinedButton.icon(
+                            onPressed: () => AlphabetOverviewSheet.show(context),
+                            icon: const Icon(Icons.sort_by_alpha),
+                            label: const Text('Thajská abeceda'),
+                          ),
+                        ),
+                      ),
                       SliverPadding(
                         padding: EdgeInsets.fromLTRB(
                             24,
@@ -274,6 +285,7 @@ class HomeScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
+                    ]
                   ],
                 ),
 

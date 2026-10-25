@@ -13,6 +13,9 @@ class AppTexts {
   static String reviewedCards(String lang) => lang == 'sk' ? 'Zopakované' : 'Zopakováno';
   static String learnedCardsDetail(String lang) => lang == 'sk' ? 'Naučené (Ľahké)' : 'Naučeno (Snadné)';
 
+  static String scriptAndReading(String lang) => lang == 'sk' ? 'Písmo a čítanie' : 'Písmo a čtení';
+  static String thaiAlphabet(String lang) => lang == 'sk' ? 'Thajská abeceda' : 'Thajská abeceda';
+
   static String primaryText(String lang, String sk, String cz) {
     if (lang == 'sk') {
       return (sk.isNotEmpty) ? sk : cz;
