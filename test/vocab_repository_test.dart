@@ -17,6 +17,48 @@ void main() {
     await db.close();
   });
 
+  test('upsertChapterFromJson handles string IDs correctly', () async {
+    const jsonString = '''
+    {
+      "chapter_id": 1,
+      "title_sk": "Pozdravy",
+      "words": [
+        {
+          "id": "w_1_0",
+          "th": "สวัสดี",
+          "cz": "dobrý den",
+          "sk": "dobrý deň",
+          "czph": "savat dý",
+          "skph": "savat dý"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s_1_0",
+          "th": "สวัสดีครับ",
+          "cz": "dobrý den (muži)",
+          "sk": "dobrý deň (muži)",
+          "czph": "savat dý khrap",
+          "skph": "savat dý khrap"
+        }
+      ]
+    }
+    ''';
+
+    await repo.upsertChapterFromJson(jsonString);
+
+    final chapters = await db.select(db.chapters).get();
+    expect(chapters.length, 1);
+    expect(chapters.first.id, 1);
+    expect(chapters.first.name, "Pozdravy");
+
+    final words = await db.select(db.words).get();
+    expect(words.length, 2);
+    // Fallback ID generation should be used for string IDs
+    expect(words[0].id, 1001); // 1 * 1000 + 1
+    expect(words[1].id, 1002); // 1 * 1000 + 2
+  });
+
   test('updateCardProgress updates existing correctly', () async {
     // Insert a fake word first for FK constraint
     await db.into(db.chapters).insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));

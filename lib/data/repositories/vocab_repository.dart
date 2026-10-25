@@ -85,7 +85,17 @@ class VocabRepository {
 
       for (final rawWord in allItems) {
         final w = rawWord as Map<String, dynamic>;
-        final wordId = (w['id'] as num?)?.toInt() ?? (chapterId * 1000 + idx);
+        int? wordId;
+        final rawId = w['id'];
+        if (rawId is int) {
+          wordId = rawId;
+        } else if (rawId is String) {
+          // E.g., w_1_0 or s_1_0
+          // For words we can just use the digits, but sentences might conflict.
+          // Let's ensure uniqueness by generating our own ID based on idx.
+          wordId = (chapterId * 1000 + idx);
+        }
+        wordId ??= (chapterId * 1000 + idx);
 
         wordCompanions.add(WordsCompanion.insert(
           id: Value(wordId),
