@@ -5,6 +5,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/ui/widgets/syllable_xray_widget.dart';
 
 class WordBottomSheet {
   static void show(BuildContext context, WidgetRef ref, Word word) {
@@ -81,6 +82,8 @@ class WordBottomSheet {
                     ),
                   ),
                 ],
+                const SizedBox(height: 32),
+                SyllableXRayWidget(word: word),
               ],
             ),
             ),

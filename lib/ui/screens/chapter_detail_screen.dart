@@ -10,6 +10,8 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
+import 'package:thajcina/ui/screens/script_study_screen.dart';
+import 'package:thajcina/data/models/script_element.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
   const ChapterDetailScreen({
@@ -32,6 +34,18 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final progressAsync = ref.watch(chapterProgressProvider(widget.chapterId));
     final statsAsync = ref.watch(chapterStatsProvider(widget.chapterId));
     final lang = ref.watch(languageProvider);
+    final scriptModulesAsync = ref.watch(scriptModulesProvider);
+
+    // Find matching script module
+    ScriptModule? matchingModule;
+    scriptModulesAsync.whenData((curriculum) {
+      for (final m in curriculum.scriptModules) {
+        if (m.chapterId == widget.chapterId) {
+          matchingModule = m;
+          break;
+        }
+      }
+    });
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -44,7 +58,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       body: wordsAsync.when(
         data: (words) => progressAsync.when(
           data: (progressMap) => statsAsync.when(
-            data: (stats) => _buildContent(context, words, progressMap, stats, lang),
+            data: (stats) => _buildContent(context, words, progressMap, stats, lang, matchingModule),
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('Error: $e')),
           ),
@@ -63,6 +77,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     Map<int, CardProgressData> progressMap,
     ChapterStats stats,
     String lang,
+    ScriptModule? matchingModule,
   ) {
     final hasWordsToReview = stats.due > 0;
     final canPracticeAll = words.isNotEmpty;
@@ -149,6 +164,25 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
           ),
         ),
         
+        // Script Learning Section
+        if (matchingModule != null && matchingModule.consonants.isNotEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => ScriptStudyScreen(module: matchingModule),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.draw),
+                label: const Text('Písmo a čítanie'),
+              ),
+            ),
+          ),
+
         // Vocabulary List
         if (words.isEmpty)
           const SliverFillRemaining(

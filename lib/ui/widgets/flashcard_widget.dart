@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/widgets/syllable_xray_widget.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
 class FlashcardWidget extends ConsumerStatefulWidget {
@@ -44,9 +45,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
               width: double.infinity,
               child: _isFlipped
                   ? _BackFace(
-                      czph: w.czph,
-                      th: w.th,
-                      skph: w.skph,
+                      word: w,
                       czphColor: context.themePrimary,
                       thaiTextStyle: GoogleFonts.sarabun(
                         fontSize: 24,
@@ -108,24 +107,20 @@ class _FrontFace extends StatelessWidget {
 
 class _BackFace extends StatelessWidget {
   const _BackFace({
-    required this.czph,
-    required this.th,
-    required this.skph,
+    required this.word,
     required this.czphColor,
     required this.thaiTextStyle,
     required this.onPlayAudio,
   });
 
-  final String czph;
-  final String th;
-  final String skph;
+  final Word word;
   final Color czphColor;
   final TextStyle thaiTextStyle;
   final VoidCallback onPlayAudio;
 
   @override
   Widget build(BuildContext context) {
-    final showSkph = skph != czph;
+    final showSkph = word.skph != word.czph;
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -143,7 +138,7 @@ class _BackFace extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                czph,
+                word.czph,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 36,
@@ -154,10 +149,12 @@ class _BackFace extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                th,
+                word.th,
                 textAlign: TextAlign.center,
                 style: thaiTextStyle,
               ),
+              const SizedBox(height: 16),
+              SyllableXRayWidget(word: word),
             ],
           ),
         ),
@@ -167,7 +164,7 @@ class _BackFace extends StatelessWidget {
             right: 0,
             bottom: 0,
             child: Text(
-              skph,
+              word.skph,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
