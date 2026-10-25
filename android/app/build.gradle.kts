@@ -3,8 +3,13 @@ import java.io.FileInputStream
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
+var hasKeystore = false
+
+if (System.getenv("KEY_ALIAS") != null && System.getenv("KEY_PASSWORD") != null && System.getenv("KEYSTORE_FILE") != null && System.getenv("KEYSTORE_PASSWORD") != null) {
+    hasKeystore = true
+} else if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    hasKeystore = true
 }
 
 plugins {
@@ -42,19 +47,19 @@ android {
 
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (hasKeystore) {
             create("release") {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
+                keyAlias = System.getenv("KEY_ALIAS") ?: keystoreProperties["keyAlias"] as String
+                keyPassword = System.getenv("KEY_PASSWORD") ?: keystoreProperties["keyPassword"] as String
+                storeFile = file(System.getenv("KEYSTORE_FILE") ?: keystoreProperties["storeFile"] as String)
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: keystoreProperties["storePassword"] as String
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
+            if (hasKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             } else {
                 signingConfig = signingConfigs.getByName("debug")
