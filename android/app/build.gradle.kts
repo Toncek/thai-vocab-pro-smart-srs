@@ -5,7 +5,7 @@ val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 var hasKeystore = false
 
-if (System.getenv("KEY_ALIAS") != null && System.getenv("KEY_PASSWORD") != null && System.getenv("KEYSTORE_FILE") != null && System.getenv("KEYSTORE_PASSWORD") != null) {
+if (!System.getenv("KEY_ALIAS").isNullOrEmpty() && !System.getenv("KEY_PASSWORD").isNullOrEmpty() && !System.getenv("KEYSTORE_FILE").isNullOrEmpty() && !System.getenv("KEYSTORE_PASSWORD").isNullOrEmpty()) {
     hasKeystore = true
 } else if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
