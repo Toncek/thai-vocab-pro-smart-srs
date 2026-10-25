@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
-import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/ui/view_models/smart_study_view_model.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/screens/study_screen.dart' show FlashcardWidget;
 import 'package:thajcina/ui/theme/app_theme.dart';
@@ -22,474 +23,324 @@ class SmartStudyScreen extends ConsumerStatefulWidget {
 }
 
 class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
-  SmartQueueService? _queueService;
-  late final StreakService _streakService;
-  bool _isLoading = true;
-  bool _isFlipped = false;
-  String? _errorMessage;
-
-  // Banner animation
-  bool _showBanner = false;
-  int _lastBannerAt = 0;
-
   @override
   void initState() {
     super.initState();
-    _streakService = ref.read(streakServiceProvider);
-    _initializeQueue();
-  }
-
-  Future<void> _initializeQueue() async {
-    try {
-      final repo = ref.read(vocabRepositoryProvider);
-      final srsService = ref.read(srsServiceProvider);
-      final service = SmartQueueService(
-        repo: repo,
-        srsService: srsService,
-        chapterIds: widget.selectedChapterIds,
-      );
-      await service.initialize();
-      if (mounted) {
-        setState(() {
-          _queueService = service;
-          _isLoading = false;
-        });
-      }
-    } catch (e, st) {
-      debugPrint('Initialization error: $e\n$st');
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-          _errorMessage =
-              'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
-        });
-      }
-    }
+    Future.microtask(() => ref
+        .read(smartStudyViewModelProvider.notifier)
+        .initializeQueue(widget.selectedChapterIds));
   }
 
   @override
   Widget build(BuildContext context) {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    if (_isLoading) {
-      return _buildLoadingView(context);
-    }
-
-    if (_errorMessage != null) {
-      return _buildErrorView(context);
-    }
-
-    final service = _queueService!;
-    final currentItem = service.currentCard;
-
-    if (currentItem == null) {
-      return _buildEmptyQueueView(context);
-    }
+    final stateAsync = ref.watch(smartStudyViewModelProvider);
+    final viewModel = ref.read(smartStudyViewModelProvider.notifier);
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
-        _showExitDialog();
+        _showSaveExitDialog(context);
       },
       child: Scaffold(
         backgroundColor: context.themeBackground,
-        appBar: _buildAppBar(),
-        body: SafeArea(
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  _buildProgressBar(),
-                  Expanded(
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 24,
-                        vertical: isLandscape ? 8 : 32,
-                      ),
-                      child: Center(child: _buildFlashcardArea(currentItem)),
-                    ),
-                  ),
-                  AnimatedSize(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeOutCubic,
-                    child: _isFlipped
-                        ? _buildRatingButtons()
-                        : const SizedBox.shrink(),
-                  ),
-                ],
-              ),
-              if (_showBanner) _buildCongratsBanner(),
-            ],
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.close, color: context.themeTextPrimary),
+            onPressed: () => _showSaveExitDialog(context),
           ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLoadingView(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.themeBackground,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircularProgressIndicator(color: context.themePrimary),
-            const SizedBox(height: 16),
-            Text(
-              'Pripravujem karty…',
-              style: TextStyle(color: context.themeTextSecondary),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildErrorView(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.themeBackground,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                _errorMessage!,
-                style: const TextStyle(color: Colors.red),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _initializeQueue,
-                child: const Text('Skúsiť znova'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyQueueView(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.themeBackground,
-      appBar: _buildAppBar(),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            'Žiadne karty na učenie.\nZvoľte iné kapitoly.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 18, color: context.themeTextSecondary),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFlashcardArea(QueueItem currentItem) {
-    return Stack(
-      children: [
-        FlashcardWidget(
-          key: ValueKey(
-            '${currentItem.word.id}_${currentItem.timesSeenInSession}',
-          ),
-          word: currentItem.word,
-          isFlipped: _isFlipped,
-          onTap: () => setState(() => _isFlipped = !_isFlipped),
-        ),
-        if (currentItem.type == QueueItemType.newCard &&
-            currentItem.timesSeenInSession == 0)
-          Positioned(
-            top: 16,
-            left: 16,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: context.statusColors.newCards,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.auto_awesome, size: 14, color: Colors.white),
-                  SizedBox(width: 4),
-                  Text(
-                    'Nové',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildCongratsBanner() {
-    return Positioned(
-      top: 60,
-      left: 0,
-      right: 0,
-      child: Center(
-        child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0.0, end: 1.0),
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.elasticOut,
-          builder: (context, value, child) {
-            return Transform.scale(scale: value, child: child);
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            decoration: BoxDecoration(
-              color: const Color(0xFFF97316),
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFF97316).withValues(alpha: 0.3),
-                  blurRadius: 16,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: const Text(
-              '10 kariet za vami.',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  AppBar _buildAppBar() {
-    return AppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      leading: BackButton(
-        onPressed: () => _showExitDialog(),
-        color: context.themeTextPrimary,
-      ),
-      title: Column(
-        children: [
-          Text(
-            'Miešané učenie',
+          title: Text(
+            'Smart Study',
             style: TextStyle(
               color: context.themeTextPrimary,
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          Text(
-            '${widget.selectedChapterIds.length} kategórií',
-            style: TextStyle(
-              color: context.themeTextSecondary,
-              fontSize: 13,
-              fontWeight: FontWeight.w400,
-            ),
-          ),
-        ],
-      ),
-      centerTitle: true,
-      actions: [
-        if (_queueService?.currentCard != null)
-          PopupMenuButton<String>(
-            icon: Icon(Icons.more_vert, color: context.themeTextPrimary),
-            onSelected: (value) {
-              if (value == 'hide') {
-                _hideCurrentCard();
-              }
-            },
-            itemBuilder: (context) => [
-              const PopupMenuItem(
-                value: 'hide',
-                child: Row(
-                  children: [
-                    Icon(Icons.visibility_off, size: 20),
-                    SizedBox(width: 12),
-                    Text('Skryť túto kartu'),
-                  ],
-                ),
-              ),
-            ],
-          ),
-      ],
-    );
-  }
-
-  Future<void> _hideCurrentCard() async {
-    final service = _queueService!;
-    final currentItem = service.currentCard;
-
-    if (currentItem != null) {
-      // Skip without rating to hide it
-      await service.skipAndHideCurrent(hide: true);
-
-      if (mounted) {
-        setState(() {
-          _isFlipped = false;
-        });
-      }
-    }
-  }
-
-  Future<void> _showExitDialog() async {
-    final exitResult = await showDialog<String>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          title: const Text('Ukončiť učenie?'),
-          content: const SingleChildScrollView(
-            child: Text(
-              'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?',
-            ),
-          ),
-          actionsPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 16,
-          ),
+          centerTitle: true,
           actions: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop('save'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: context.themePrimary,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  child: const Text('Uložiť a ukončiť'),
-                ),
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop('discard'),
-                  style: TextButton.styleFrom(foregroundColor: Colors.red),
-                  child: const Text('Zahodiť progres a ukončiť'),
-                ),
-                const SizedBox(height: 8),
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop('cancel'),
-                  child: const Text('Zrušiť (Pokračovať)'),
-                ),
-              ],
+            stateAsync.when(
+              data: (state) {
+                final currentItem = state.queueService?.currentCard;
+                if (currentItem != null) {
+                  return IconButton(
+                    icon: Icon(Icons.visibility_off, color: context.themeTextSecondary),
+                    tooltip: 'Skryť',
+                    onPressed: () async {
+                      await state.queueService?.skipAndHideCurrent(hide: true);
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Karta bola skrytá.'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                      setState(() {});
+                    },
+                  );
+                }
+                return const SizedBox.shrink();
+              },
+              loading: () => const SizedBox.shrink(),
+              error: (_, __) => const SizedBox.shrink(),
             ),
           ],
-        );
-      },
-    );
+        ),
+        body: stateAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (err, st) => Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text(
+                    err.toString(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: context.themeTextPrimary),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton(
+                    onPressed: () => viewModel.initializeQueue(widget.selectedChapterIds),
+                    child: const Text('Skúsiť znova'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          data: (state) {
+            final queueService = state.queueService;
+            if (queueService == null || (queueService.currentCard == null)) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) {
+                  _showExitSummary();
+                }
+              });
+              return const Center(child: CircularProgressIndicator());
+            }
 
-    if (!mounted) return;
-    if (exitResult == 'save') {
-      _showExitSummary();
-    } else if (exitResult == 'discard') {
-      if (_queueService != null) {
-        await _queueService!.discardSession();
-      }
-      if (mounted) {
-        Navigator.of(context).pop(true);
-      }
-    }
+            final currentItem = queueService.currentCard!;
+            final currentWord = currentItem.word;
+            final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+            final lang = ref.watch(languageProvider);
+
+            return Stack(
+              children: [
+                Column(
+                  children: [
+                    _buildProgressBar(queueService),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(32.0),
+                        child: Column(
+                          children: [
+                            Expanded(
+                              child: Stack(
+                                children: [
+                                  FlashcardWidget(
+                                    word: currentWord,
+                                    isFlipped: state.isFlipped,
+                                    onTap: () => viewModel.flipCard(),
+                                  ),
+                                  if (currentItem.type == QueueItemType.newCard &&
+                                      currentItem.timesSeenInSession == 0)
+                                    Positioned(
+                                      top: 16,
+                                      left: 16,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                        decoration: BoxDecoration(
+                                          color: context.statusColors.newCards,
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        child: const Text(
+                                          'Nové',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 32),
+                            AnimatedOpacity(
+                              opacity: state.isFlipped ? 1.0 : 0.0,
+                              duration: const Duration(milliseconds: 200),
+                              child: IgnorePointer(
+                                ignoring: !state.isFlipped,
+                                child: isLandscape
+                                    ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                        children: [
+                                          Expanded(
+                                              child: _buildRatingButton(
+                                                  AppTexts.ratingAgain(lang),
+                                                  context.statusColors.reviewDue,
+                                                  0,
+                                                  isLandscape,
+                                                  viewModel)),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                              child: _buildRatingButton(
+                                                  AppTexts.ratingHard(lang),
+                                                  context.statusColors.newCards,
+                                                  2,
+                                                  isLandscape,
+                                                  viewModel)),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                              child: _buildRatingButton(
+                                                  'OK',
+                                                  context.statusColors.learned,
+                                                  3,
+                                                  isLandscape,
+                                                  viewModel)),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                              child: _buildRatingButton(
+                                                  AppTexts.ratingEasy(lang),
+                                                  context.statusColors.learned,
+                                                  4,
+                                                  isLandscape,
+                                                  viewModel)),
+                                        ],
+                                      )
+                                    : Column(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                  child: _buildRatingButton(
+                                                      AppTexts.ratingAgain(lang),
+                                                      context.statusColors.reviewDue,
+                                                      0,
+                                                      isLandscape,
+                                                      viewModel)),
+                                              const SizedBox(width: 16),
+                                              Expanded(
+                                                  child: _buildRatingButton(
+                                                      AppTexts.ratingHard(lang),
+                                                      context.statusColors.newCards,
+                                                      2,
+                                                      isLandscape,
+                                                      viewModel)),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 16),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                  child: _buildRatingButton(
+                                                      'OK',
+                                                      context.statusColors.learned,
+                                                      3,
+                                                      isLandscape,
+                                                      viewModel)),
+                                              const SizedBox(width: 16),
+                                              Expanded(
+                                                  child: _buildRatingButton(
+                                                      AppTexts.ratingEasy(lang),
+                                                      context.statusColors.learned,
+                                                      4,
+                                                      isLandscape,
+                                                      viewModel)),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (state.isBannerVisible)
+                  Positioned(
+                    top: 20,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: context.statusColors.learned,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: context.statusColors.learned.withValues(alpha: 0.3),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            )
+                          ],
+                        ),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.local_fire_department, color: Colors.white),
+                            SizedBox(width: 8),
+                            Text(
+                              'Ide ti to skvele!',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
   }
 
-  Widget _buildProgressBar() {
-    final stats = _queueService!.stats;
+  Widget _buildProgressBar(SmartQueueService service) {
+    final stats = service.stats;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(
-                value: stats.cardsStudied == 0
-                    ? 0
-                    : (stats.cardsStudied % 20) / 20, // cycles every 20 cards
-                minHeight: 8,
-                backgroundColor: context.themeTextSecondary.withValues(
-                  alpha: 0.2,
-                ),
-                valueColor: AlwaysStoppedAnimation<Color>(context.themePrimary),
-              ),
-            ),
+          _StatBadge(
+            icon: Icons.new_releases,
+            count: stats.newWordsStudied,
+            color: context.statusColors.newCards,
           ),
-          const SizedBox(width: 16),
-          Text(
-            '${stats.cardsStudied} kariet',
-            style: TextStyle(
-              color: context.themeTextSecondary,
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+          _StatBadge(
+            icon: Icons.repeat,
+            count: stats.reviewedCount,
+            color: context.statusColors.reviewDue,
+          ),
+          _StatBadge(
+            icon: Icons.check_circle,
+            count: stats.cardsStudied,
+            color: context.statusColors.learned,
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRatingButtons() {
-    final isLandscape =
-        MediaQuery.of(context).orientation == Orientation.landscape;
-
-    return Padding(
-      padding: EdgeInsets.fromLTRB(24, 0, 24, isLandscape ? 16 : 32),
-      child: isLandscape
-          ? Row(
-              children: [
-                _buildRatingButton('Znovu', 0, const Color(0xFFEF4444), isLandscape),
-                const SizedBox(width: 12),
-                _buildRatingButton('Náročné', 2, const Color(0xFFF97316), isLandscape),
-                const SizedBox(width: 12),
-                _buildRatingButton('OK', 3, context.themePrimary, isLandscape),
-                const SizedBox(width: 12),
-                _buildRatingButton('Ľahké', 4, const Color(0xFF10B981), isLandscape),
-              ],
-            )
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    _buildRatingButton('Znovu', 0, const Color(0xFFEF4444), isLandscape),
-                    const SizedBox(width: 12),
-                    _buildRatingButton('Náročné', 2, const Color(0xFFF97316), isLandscape),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    _buildRatingButton('OK', 3, context.themePrimary, isLandscape),
-                    const SizedBox(width: 12),
-                    _buildRatingButton('Ľahké', 4, const Color(0xFF10B981), isLandscape),
-                  ],
-                ),
-              ],
-            ),
-    );
-  }
-
-  Widget _buildRatingButton(String text, int rating, Color color, bool isLandscape) {
-    return Expanded(
+  Widget _buildRatingButton(String text, Color color, int rating, bool isLandscape, SmartStudyViewModel viewModel) {
+    return SizedBox(
+      height: isLandscape ? null : 64,
       child: ElevatedButton(
-        onPressed: () => _onRatingPressed(rating),
+        onPressed: () => viewModel.reviewCard(rating),
         style: ElevatedButton.styleFrom(
           backgroundColor: color.withValues(alpha: 0.1),
           foregroundColor: color,
@@ -516,39 +367,12 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     );
   }
 
-  Future<void> _onRatingPressed(int rating) async {
-    final service = _queueService!;
-    await service.advance(rating);
-
-    // Track streak
-    await _streakService.incrementCardsToday();
-
-    if (mounted) {
-      setState(() {
-        _isFlipped = false;
-      });
-    }
-
-    // Check banner trigger (every 10 cards)
-    final studied = service.stats.cardsStudied;
-    if (studied > 0 && studied % 10 == 0 && studied != _lastBannerAt) {
-      _lastBannerAt = studied;
-      _showCongratsBanner();
-    }
-  }
-
-  void _showCongratsBanner() {
-    setState(() => _showBanner = true);
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      if (mounted) {
-        setState(() => _showBanner = false);
-      }
-    });
-  }
-
   Future<void> _showExitSummary() async {
-    final stats = _queueService!.stats;
-    final streak = await _streakService.getStreak();
+    final state = ref.read(smartStudyViewModelProvider).value;
+    if (state == null || state.queueService == null) return;
+
+    final stats = state.queueService!.stats;
+    final streak = await ref.read(streakServiceProvider).getStreak();
 
     if (!mounted) return;
 
@@ -558,9 +382,94 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           totalCards: stats.cardsStudied,
           newWords: stats.newWordsStudied,
           reviewedCards: stats.reviewedCount,
-          learnedCards: stats.learnedCount,
+          learnedCards: 0, // SmartQueue doesn't track this perfectly for summary
           currentStreak: streak,
+          // onContinue
+
         ),
+      ),
+    );
+  }
+
+  Future<void> _showSaveExitDialog(BuildContext context) async {
+    final exitResult = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Prerušiť opakovanie?'),
+        content: const Text(
+          'Môžeš uložiť svoj doterajší postup, alebo zahodiť zmeny a začať neskôr odznova.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop('cancel'),
+            child: const Text('Zrušiť'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop('discard'),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Zahodiť zmeny'),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop('save'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: context.themePrimary,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
+            ),
+            child: const Text('Uložiť a ukončiť'),
+          ),
+        ],
+      ),
+    );
+
+    if (exitResult == 'save') {
+      await ref.read(smartStudyViewModelProvider.notifier).commitSession();
+      if (!mounted) return;
+      Navigator.of(this.context).pop(true);
+    } else if (exitResult == 'discard') {
+      await ref.read(smartStudyViewModelProvider.notifier).discardSession();
+      if (!mounted) return;
+      Navigator.of(this.context).pop(true);
+    }
+  }
+}
+
+class _StatBadge extends StatelessWidget {
+  const _StatBadge({
+    required this.icon,
+    required this.count,
+    required this.color,
+  });
+
+  final IconData icon;
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 6),
+          Text(
+            count.toString(),
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.bold,
+              fontSize: 14,
+            ),
+          ),
+        ],
       ),
     );
   }
