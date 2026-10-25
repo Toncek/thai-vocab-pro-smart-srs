@@ -1,0 +1,1059 @@
+{
+  "metadata": {
+    "version": "5.0",
+    "source": "data/train.json",
+    "total_chapters": 80,
+    "vocab_chapters": 72,
+    "practice_chapters": 8,
+    "description": "8 blokov x 10 kapitol (9 vocab + 1 practice na konci každého bloku)."
+  },
+  "blocks": [
+    {
+      "id": 1,
+      "name": "Základy jazyka",
+      "chapters": [
+        {
+          "id": 1,
+          "type": "vocab",
+          "name": "Zámená a osloveaia",
+          "sources": [
+            {
+              "title": "Zájména",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 2,
+          "type": "vocab",
+          "name": "Čísla 0–20",
+          "sources": [
+            {
+              "title": "Číslice",
+              "take": 22
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 3,
+          "type": "vocab",
+          "name": "Základné slovesá I",
+          "sources": [
+            {
+              "title": "Slovesa",
+              "take": 20,
+              "skip": 0
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 4,
+          "type": "vocab",
+          "name": "Základné prídavné mená I",
+          "sources": [
+            {
+              "title": "Přídavná jména",
+              "take": 20,
+              "skip": 0
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 5,
+          "type": "vocab",
+          "name": "Čas a dni",
+          "sources": [
+            {
+              "title": "Čas",
+              "take": 20
+            },
+            {
+              "title": "Kalendář",
+              "take": 10
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 6,
+          "type": "vocab",
+          "name": "Rodina",
+          "sources": [
+            {
+              "title": "Rodina, příbuzenské vztahy",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 7,
+          "type": "vocab",
+          "name": "Farby",
+          "sources": [
+            {
+              "title": "Barvy",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 8,
+          "type": "vocab",
+          "name": "Základné slovesá II",
+          "sources": [
+            {
+              "title": "Slovesa",
+              "take": 20,
+              "skip": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 9,
+          "type": "vocab",
+          "name": "Predložky a spojky I",
+          "sources": [
+            {
+              "title": "Spojky, předložky",
+              "take": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 10,
+          "type": "practice",
+          "name": "PRAX 1 – Základná konverzácia",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dom a bývanie",
+      "chapters": [
+        {
+          "id": 11,
+          "type": "vocab",
+          "name": "Dom a byt",
+          "sources": [
+            {
+              "title": "Dům",
+              "take": "all"
+            },
+            {
+              "title": "Byt",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 12,
+          "type": "vocab",
+          "name": "Vstupná hala a obývačka",
+          "sources": [
+            {
+              "title": "Vstupní hala",
+              "take": "all"
+            },
+            {
+              "title": "Obývací pokoj",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 13,
+          "type": "vocab",
+          "name": "Kuchyňa",
+          "sources": [
+            {
+              "title": "Kuchyně",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 14,
+          "type": "vocab",
+          "name": "Spálňa a kúpeľňa",
+          "sources": [
+            {
+              "title": "Ložnice",
+              "take": "all"
+            },
+            {
+              "title": "Koupelna",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 15,
+          "type": "vocab",
+          "name": "Upratovanie a obaly",
+          "sources": [
+            {
+              "title": "Úklid",
+              "take": "all"
+            },
+            {
+              "title": "Obaly",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 16,
+          "type": "vocab",
+          "name": "Základné prídavné mená II",
+          "sources": [
+            {
+              "title": "Přídavná jména",
+              "take": 20,
+              "skip": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 17,
+          "type": "vocab",
+          "name": "Zvierokruh a kalendár",
+          "sources": [
+            {
+              "title": "Zvěrokruh",
+              "take": "all"
+            },
+            {
+              "title": "Kalendář",
+              "take": 12,
+              "skip": 10
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 18,
+          "type": "vocab",
+          "name": "Príslovky I",
+          "sources": [
+            {
+              "title": "Příslovce",
+              "take": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 19,
+          "type": "vocab",
+          "name": "Základné slovesá III",
+          "sources": [
+            {
+              "title": "Slovesa",
+              "take": 20,
+              "skip": 40
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 20,
+          "type": "practice",
+          "name": "PRAX 2 – Popis domova",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Jedlo a nakupovanie",
+      "chapters": [
+        {
+          "id": 21,
+          "type": "vocab",
+          "name": "Ovocie",
+          "sources": [
+            {
+              "title": "Ovoce",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 22,
+          "type": "vocab",
+          "name": "Zelenina I",
+          "sources": [
+            {
+              "title": "Zelenina",
+              "take": 30
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 23,
+          "type": "vocab",
+          "name": "Zelenina II",
+          "sources": [
+            {
+              "title": "Zelenina",
+              "take": 28,
+              "skip": 30
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 24,
+          "type": "vocab",
+          "name": "Reštaurácia I",
+          "sources": [
+            {
+              "title": "Restaurace",
+              "take": 27
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 25,
+          "type": "vocab",
+          "name": "Reštaurácia II",
+          "sources": [
+            {
+              "title": "Restaurace",
+              "take": 27,
+              "skip": 27
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 26,
+          "type": "vocab",
+          "name": "Reštaurácia III",
+          "sources": [
+            {
+              "title": "Restaurace",
+              "take": 27,
+              "skip": 54
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 27,
+          "type": "vocab",
+          "name": "Nákupy I",
+          "sources": [
+            {
+              "title": "Nákupy, obchod",
+              "take": 26
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 28,
+          "type": "vocab",
+          "name": "Nákupy II",
+          "sources": [
+            {
+              "title": "Nákupy, obchod",
+              "take": 25,
+              "skip": 26
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 29,
+          "type": "vocab",
+          "name": "Oblečenie",
+          "sources": [
+            {
+              "title": "Šaty",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 30,
+          "type": "practice",
+          "name": "PRAX 3 – V obchode a reštaurácii",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Mesto a pohyb",
+      "chapters": [
+        {
+          "id": 31,
+          "type": "vocab",
+          "name": "Mesto",
+          "sources": [
+            {
+              "title": "Město",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 32,
+          "type": "vocab",
+          "name": "Cestovanie a železnica",
+          "sources": [
+            {
+              "title": "Cestování",
+              "take": "all"
+            },
+            {
+              "title": "Železnice",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 33,
+          "type": "vocab",
+          "name": "Letisko",
+          "sources": [
+            {
+              "title": "Letiště",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 34,
+          "type": "vocab",
+          "name": "Prístav a miery",
+          "sources": [
+            {
+              "title": "Přístav",
+              "take": "all"
+            },
+            {
+              "title": "Míry, váhy",
+              "take": 12
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 35,
+          "type": "vocab",
+          "name": "Auto – interiér",
+          "sources": [
+            {
+              "title": "Automobil - uvnitř",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 36,
+          "type": "vocab",
+          "name": "Auto – exteriér a motor",
+          "sources": [
+            {
+              "title": "Automobil - vně",
+              "take": "all"
+            },
+            {
+              "title": "Automobil - motor",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 37,
+          "type": "vocab",
+          "name": "Bicykel a motocykel",
+          "sources": [
+            {
+              "title": "Kolo, motocykl",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 38,
+          "type": "vocab",
+          "name": "Predložky II a príslovky II",
+          "sources": [
+            {
+              "title": "Spojky, předložky",
+              "take": 20,
+              "skip": 20
+            },
+            {
+              "title": "Příslovce",
+              "take": 21,
+              "skip": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 39,
+          "type": "vocab",
+          "name": "Základné slovesá IV",
+          "sources": [
+            {
+              "title": "Slovesa",
+              "take": 23,
+              "skip": 60
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 40,
+          "type": "practice",
+          "name": "PRAX 4 – Na cestách",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Telo a zdravie",
+      "chapters": [
+        {
+          "id": 41,
+          "type": "vocab",
+          "name": "Hlava a zmysly",
+          "sources": [
+            {
+              "title": "Lidské tělo - hlava, oko",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 42,
+          "type": "vocab",
+          "name": "Ruka, noha, orgány",
+          "sources": [
+            {
+              "title": "Lidské tělo - ruka, noha, orgány",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 43,
+          "type": "vocab",
+          "name": "Kostra",
+          "sources": [
+            {
+              "title": "Lidské tělo - kostra",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 44,
+          "type": "vocab",
+          "name": "Nemocnica",
+          "sources": [
+            {
+              "title": "Zdravotní péče - nemocnice",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 45,
+          "type": "vocab",
+          "name": "Choroby",
+          "sources": [
+            {
+              "title": "Zdravotní péče - nemoci, choroby",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 46,
+          "type": "vocab",
+          "name": "Stavy a príznaky",
+          "sources": [
+            {
+              "title": "Zdravotní péče - stavy, příznaky",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 47,
+          "type": "vocab",
+          "name": "U lekára",
+          "sources": [
+            {
+              "title": "Zdravotní péče - v ordinaci",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 48,
+          "type": "vocab",
+          "name": "Lieky",
+          "sources": [
+            {
+              "title": "Zdravotní péče - léky",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 49,
+          "type": "vocab",
+          "name": "Prídavné mená III",
+          "sources": [
+            {
+              "title": "Přídavná jména",
+              "take": 33,
+              "skip": 40
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 50,
+          "type": "practice",
+          "name": "PRAX 5 – U lekára",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Práca a inštitúcie",
+      "chapters": [
+        {
+          "id": 51,
+          "type": "vocab",
+          "name": "Povolania I",
+          "sources": [
+            {
+              "title": "Povolání, profese",
+              "take": 25
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 52,
+          "type": "vocab",
+          "name": "Povolania II",
+          "sources": [
+            {
+              "title": "Povolání, profese",
+              "take": 21,
+              "skip": 25
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 53,
+          "type": "vocab",
+          "name": "Škola",
+          "sources": [
+            {
+              "title": "Škola",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 54,
+          "type": "vocab",
+          "name": "Kancelária",
+          "sources": [
+            {
+              "title": "Kancelář",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 55,
+          "type": "vocab",
+          "name": "Pošta",
+          "sources": [
+            {
+              "title": "Poštovní úřad",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 56,
+          "type": "vocab",
+          "name": "Banka",
+          "sources": [
+            {
+              "title": "Banka",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 57,
+          "type": "vocab",
+          "name": "Úrady I",
+          "sources": [
+            {
+              "title": "Úřady",
+              "take": 25
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 58,
+          "type": "vocab",
+          "name": "Úrady II",
+          "sources": [
+            {
+              "title": "Úřady",
+              "take": 25,
+              "skip": 25
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 59,
+          "type": "vocab",
+          "name": "Úrady III",
+          "sources": [
+            {
+              "title": "Úřady",
+              "take": 18,
+              "skip": 50
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 60,
+          "type": "practice",
+          "name": "PRAX 6 – V práci a na úrade",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Zvieratá, príroda a voľný čas",
+      "chapters": [
+        {
+          "id": 61,
+          "type": "vocab",
+          "name": "Zvieratá – plazy a cicavce",
+          "sources": [
+            {
+              "title": "Zvířata - plazi, savci",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 62,
+          "type": "vocab",
+          "name": "Zvieratá – hmyz",
+          "sources": [
+            {
+              "title": "Zvířata - hmyz",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 63,
+          "type": "vocab",
+          "name": "Zvieratá – vtáky a cicavce",
+          "sources": [
+            {
+              "title": "Zvířata - ptáci, savci",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 64,
+          "type": "vocab",
+          "name": "Počasie",
+          "sources": [
+            {
+              "title": "Počasí",
+              "take": "all"
+            },
+            {
+              "title": "Slova s aj",
+              "take": 15
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 65,
+          "type": "vocab",
+          "name": "Šport",
+          "sources": [
+            {
+              "title": "Sport",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 66,
+          "type": "vocab",
+          "name": "Hudba a zábava",
+          "sources": [
+            {
+              "title": "Hudební nástroje",
+              "take": "all"
+            },
+            {
+              "title": "Divadlo, kino",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 67,
+          "type": "vocab",
+          "name": "Koníčky",
+          "sources": [
+            {
+              "title": "Koníčky, záliby",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 68,
+          "type": "vocab",
+          "name": "Thajský kostým a výrazy",
+          "sources": [
+            {
+              "title": "Tradiční thajský kostým",
+              "take": "all"
+            },
+            {
+              "title": "Slova s aj",
+              "take": 17,
+              "skip": 15
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 69,
+          "type": "vocab",
+          "name": "Miery, váhy a obaly",
+          "sources": [
+            {
+              "title": "Míry, váhy",
+              "take": 14,
+              "skip": 12
+            },
+            {
+              "title": "Obaly",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 70,
+          "type": "practice",
+          "name": "PRAX 7 – Voľný čas",
+          "sentences_count": 30
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Svet a Thajsko",
+      "chapters": [
+        {
+          "id": 71,
+          "type": "vocab",
+          "name": "Zeměpis",
+          "sources": [
+            {
+              "title": "Zeměpis",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 72,
+          "type": "vocab",
+          "name": "Kontinenty a moria",
+          "sources": [
+            {
+              "title": "Svět - kontinenty, moře, zálivy",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 73,
+          "type": "vocab",
+          "name": "Hory, rieky, svetové strany",
+          "sources": [
+            {
+              "title": "Svět - hory, řeky, světové strany",
+              "take": "all"
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 74,
+          "type": "vocab",
+          "name": "Thajsko – provincie I",
+          "sources": [
+            {
+              "title": "Thajsko - provincie",
+              "take": 26
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 75,
+          "type": "vocab",
+          "name": "Thajsko – provincie II",
+          "sources": [
+            {
+              "title": "Thajsko - provincie",
+              "take": 25,
+              "skip": 26
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 76,
+          "type": "vocab",
+          "name": "Thajsko – provincie III",
+          "sources": [
+            {
+              "title": "Thajsko - provincie",
+              "take": 25,
+              "skip": 51
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 77,
+          "type": "vocab",
+          "name": "Sviatky",
+          "sources": [
+            {
+              "title": "Thajské národní svátky",
+              "take": "all"
+            },
+            {
+              "title": "Náboženství",
+              "take": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 78,
+          "type": "vocab",
+          "name": "Náboženstvo",
+          "sources": [
+            {
+              "title": "Náboženství",
+              "take": 22,
+              "skip": 20
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 79,
+          "type": "vocab",
+          "name": "Abeceda a čísla II",
+          "sources": [
+            {
+              "title": "Abeceda - souhlásky",
+              "take": "all"
+            },
+            {
+              "title": "Číslice",
+              "take": 19,
+              "skip": 22
+            }
+          ],
+          "sentences_count": 5
+        },
+        {
+          "id": 80,
+          "type": "practice",
+          "name": "PRAX 8 – Záverečné opakovanie",
+          "sentences_count": 30
+        }
+      ]
+    }
+  ]
+}
