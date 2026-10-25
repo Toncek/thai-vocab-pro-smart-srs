@@ -48,9 +48,6 @@ jobs:
             echo "No keystore provided, continuing with debug signing for release."
           fi
 
-      - name: Make gradlew executable
-        run: chmod +x android/gradlew
-
       - name: Build Debug APK
         run: flutter build apk --debug
 
