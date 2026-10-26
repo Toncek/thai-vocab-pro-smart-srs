@@ -3,9 +3,10 @@ import 'package:thajcina/data/database/app_database.dart';
 
 class MatchPairsGame extends StatefulWidget {
   final Word word;
+  final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
-  const MatchPairsGame({super.key, required this.word, required this.onAnswer});
+  const MatchPairsGame({super.key, required this.word, required this.chapterWords, required this.onAnswer});
 
   @override
   State<MatchPairsGame> createState() => _MatchPairsGameState();
@@ -43,8 +44,23 @@ class _MatchPairsGameState extends State<MatchPairsGame> {
     final t1 = widget.word.th;
     final l1 = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
 
-    _thaiCards = [t1, 'แมว', 'หมา', 'นก', 'ปลา'];
-    _localCards = [l1, 'mačka', 'pes', 'vták', 'ryba'];
+    _thaiCards = [t1];
+    _localCards = [l1];
+
+    final distractors = widget.chapterWords.where((w) => w.id != widget.word.id).toList();
+    distractors.shuffle();
+
+    final toAdd = distractors.take(4).toList();
+    for (var w in toAdd) {
+      _thaiCards.add(w.th);
+      _localCards.add(w.sk.isNotEmpty ? w.sk : w.cz);
+    }
+
+    // Fill if not enough
+    while (_thaiCards.length < 5) {
+      _thaiCards.add('หลอก${_thaiCards.length}');
+      _localCards.add('Falošná ${_localCards.length}');
+    }
 
     _thaiCards.shuffle();
     _localCards.shuffle();
@@ -74,14 +90,18 @@ class _MatchPairsGameState extends State<MatchPairsGame> {
       bool isMatch = false;
       if (_selectedThai == t1 && _selectedLocal == l1) {
         isMatch = true;
-      } else if (_selectedThai == 'แมว' && _selectedLocal == 'mačka') {
-        isMatch = true;
-      } else if (_selectedThai == 'หมา' && _selectedLocal == 'pes') {
-        isMatch = true;
-      } else if (_selectedThai == 'นก' && _selectedLocal == 'vták') {
-        isMatch = true;
-      } else if (_selectedThai == 'ปลา' && _selectedLocal == 'ryba') {
-        isMatch = true;
+      } else {
+        // check if they match in chapterWords
+        final matchedWord = widget.chapterWords.firstWhere(
+          (w) => w.th == _selectedThai,
+          orElse: () => widget.word, // fallback
+        );
+        if (matchedWord.id != widget.word.id) {
+          final localMatched = matchedWord.sk.isNotEmpty ? matchedWord.sk : matchedWord.cz;
+          if (localMatched == _selectedLocal) {
+            isMatch = true;
+          }
+        }
       }
 
       if (isMatch) {

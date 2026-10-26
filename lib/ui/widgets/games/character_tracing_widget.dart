@@ -3,11 +3,12 @@ import 'package:thajcina/data/database/app_database.dart';
 
 class CharacterTracingWidget extends StatefulWidget {
   final Word word;
+  final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
   const CharacterTracingWidget({
     super.key,
-    required this.word,
+    required this.word, required this.chapterWords,
     required this.onAnswer,
   });
 
@@ -17,6 +18,7 @@ class CharacterTracingWidget extends StatefulWidget {
 
 class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
   final List<Offset?> _points = [];
+  int _currentCharIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,7 @@ class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
                 _points.add(null);
               },
               child: CustomPaint(
-                painter: _TracingPainter(_points, widget.word.th.isNotEmpty ? widget.word.th[0] : '?'),
+                painter: _TracingPainter(_points, widget.word.th.isNotEmpty && _currentCharIndex < widget.word.th.length ? widget.word.th[_currentCharIndex] : '?'),
                 size: const Size(300, 300),
               ),
             ),
@@ -73,9 +75,16 @@ class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
             ),
             ElevatedButton(
               onPressed: () {
-                widget.onAnswer(_points.where((p) => p != null).length > 10);
+                if (widget.word.th.isNotEmpty && _currentCharIndex < widget.word.th.length - 1) {
+                  setState(() {
+                    _currentCharIndex++;
+                    _points.clear();
+                  });
+                } else {
+                  widget.onAnswer(_points.where((p) => p != null).length > 10);
+                }
               },
-              child: const Text('Hotovo'),
+              child: Text(_currentCharIndex < widget.word.th.length - 1 ? 'Ďalší znak' : 'Hotovo'),
             ),
           ],
         ),

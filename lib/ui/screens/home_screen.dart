@@ -7,15 +7,16 @@ import 'package:thajcina/ui/screens/about_screen.dart';
 import 'package:thajcina/ui/screens/chapter_detail_screen.dart';
 import 'package:thajcina/ui/screens/smart_study_screen.dart';
 import 'package:thajcina/ui/screens/study_screen.dart';
+import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/screens/search_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/models/access_tier.dart';
-import 'package:thajcina/services/analytics_service.dart';
+
+
 import 'package:thajcina/services/chapter_access_service.dart';
-import 'package:thajcina/ui/screens/paywall_screen.dart';
+
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
 import 'package:thajcina/ui/widgets/alphabet_overview_sheet.dart';
 
@@ -282,18 +283,13 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                               final item = chapters[index];
                               final isSelected =
                                   selectedIds.contains(item.chapter.id);
-                              final isLocked = !accessService.canAccess(
-                                  item.chapter.id, userTier);
-                              final tier = accessService
-                                  .getTierForChapter(item.chapter.id);
+
 
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 12),
                                 child: _SelectableChapterTile(
                                   item: item,
                                   isSelected: isSelected,
-                                  isLocked: isLocked,
-                                  tier: tier,
                                   onCheckboxChanged: () {
                                     ref
                                         .read(
@@ -301,23 +297,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                         .toggle(item.chapter.id);
                                   },
                                   onTap: () {
-                                    if (isLocked) {
-                                      ref
-                                          .read(analyticsServiceProvider)
-                                          .logChapterLockedTap(
-                                            chapterId: item.chapter.id,
-                                            requiredTier: tier,
-                                          );
-                                      Navigator.of(context).push(
-                                        MaterialPageRoute<void>(
-                                          builder: (_) => PaywallScreen(
-                                            source: 'chapter_tap',
-                                            requiredTier: tier,
-                                          ),
-                                        ),
-                                      );
-                                      return;
-                                    }
+
                                     Navigator.of(context).push(
                                       MaterialPageRoute<void>(
                                         builder: (_) => ChapterDetailScreen(
@@ -660,16 +640,12 @@ class _SelectableChapterTile extends StatelessWidget {
     required this.isSelected,
     required this.onCheckboxChanged,
     required this.onTap,
-    required this.isLocked,
-    required this.tier,
   });
 
   final ChapterWithStats item;
   final bool isSelected;
   final VoidCallback onCheckboxChanged;
   final VoidCallback onTap;
-  final bool isLocked;
-  final AccessTier tier;
 
   @override
   Widget build(BuildContext context) {
@@ -691,7 +667,7 @@ class _SelectableChapterTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
         child: Opacity(
-          opacity: isLocked ? 0.5 : 1.0,
+          opacity: 1.0,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
             child: Row(
@@ -702,7 +678,7 @@ class _SelectableChapterTile extends StatelessWidget {
                   height: 40,
                   child: Checkbox(
                     value: isSelected,
-                    onChanged: isLocked ? null : (_) => onCheckboxChanged(),
+                    onChanged: (_) => onCheckboxChanged(),
                     activeColor: context.themePrimary,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(6),
@@ -719,7 +695,7 @@ class _SelectableChapterTile extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
-                    isLocked ? Icons.lock_outline : Icons.folder_outlined,
+                    Icons.folder_outlined,
                     color: context.themePrimary,
                     size: 20,
                   ),
@@ -738,25 +714,21 @@ class _SelectableChapterTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
 
-                // Lock tier label
-                if (isLocked)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: context.themeTextSecondary.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      tier == AccessTier.core ? 'Core' : 'Premium',
-                      style: TextStyle(
-                        color: context.themeTextSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 11,
+                IconButton(
+                  icon: const Icon(Icons.videogame_asset, color: Colors.green),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => GameLessonScreen(
+                          chapterId: item.chapter.id,
+                          nodeIndex: 1,
+                        ),
                       ),
-                    ),
-                  )
-                else if (wordCount > 0)
+                    );
+                  },
+                ),
+                if (wordCount > 0)
                   // Word count badge
                   Container(
                     padding:

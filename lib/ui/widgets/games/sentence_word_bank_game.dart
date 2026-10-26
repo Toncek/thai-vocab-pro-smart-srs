@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 
 class SentenceWordBankGame extends StatefulWidget {
   final Word word;
+  final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
-  const SentenceWordBankGame({super.key, required this.word, required this.onAnswer});
+  const SentenceWordBankGame({super.key, required this.word, required this.chapterWords, required this.onAnswer});
 
   @override
   State<SentenceWordBankGame> createState() => _SentenceWordBankGameState();
@@ -24,14 +26,37 @@ class _SentenceWordBankGameState extends State<SentenceWordBankGame> {
 
   void _setupGame() {
     final t1 = widget.word.th;
-    if (t1.contains(' ')) {
+
+    // Build from syllables if parsed, else split by space, else treat as whole word
+    if (widget.word.parsedSyllables.isNotEmpty) {
+      _targetWords = widget.word.parsedSyllables.map((s) => s.rawSyllable).toList();
+    } else if (t1.contains(' ')) {
       _targetWords = t1.split(' ');
     } else {
-      _targetWords = [t1, 'ไหม'];
+      _targetWords = [t1];
     }
 
+    // Add distractors
     _availableWords = List.from(_targetWords);
-    _availableWords.addAll(['คุณ', 'ไม่', 'ครับ']);
+
+    final distractors = widget.chapterWords
+        .where((w) => w.id != widget.word.id)
+        .map((w) => w.parsedSyllables.isNotEmpty
+             ? w.parsedSyllables.first.rawSyllable
+             : (w.th.contains(' ') ? w.th.split(' ').first : w.th))
+        .where((s) => s.isNotEmpty && !_targetWords.contains(s))
+        .toSet()
+        .toList();
+
+    distractors.shuffle();
+    for(int i = 0; i < 3; i++) {
+        if(i < distractors.length) {
+            _availableWords.add(distractors[i]);
+        } else {
+             _availableWords.add('หลอก$i');
+        }
+    }
+
     _availableWords.shuffle();
   }
 

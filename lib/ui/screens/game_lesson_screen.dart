@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
@@ -95,7 +96,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: _buildGameWidget(question),
+                    child: _buildGameWidget(question, state.chapterWords),
                   ),
                 ),
                 Padding(
@@ -117,7 +118,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
     );
   }
 
-  Widget _buildGameWidget(GameQuestion question) {
+  Widget _buildGameWidget(GameQuestion question, List<Word> chapterWords) {
     void onAnswer(bool correct) {
       ref.read(gameLessonProvider.notifier).submitAnswer(correct);
       if (!correct) {
@@ -127,17 +128,17 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
 
     switch (question.type) {
       case GameType.story:
-        return StoryEncounterGame(word: question.word, onAnswer: onAnswer);
+        return StoryEncounterGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
       case GameType.tracing:
-        return CharacterTracingWidget(word: question.word, onAnswer: onAnswer);
+        return CharacterTracingWidget(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
       case GameType.lego:
         return SyllableLegoGame(word: question.word, onAnswer: onAnswer);
       case GameType.matchPairs:
-        return MatchPairsGame(word: question.word, onAnswer: onAnswer);
+        return MatchPairsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
       case GameType.sentenceBank:
-        return SentenceWordBankGame(word: question.word, onAnswer: onAnswer);
+        return SentenceWordBankGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
       case GameType.listening:
-        return ListeningEarsGame(word: question.word, onAnswer: onAnswer);
+        return ListeningEarsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
     }
   }
 }
