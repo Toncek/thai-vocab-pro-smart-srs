@@ -19,7 +19,58 @@ import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
 import 'package:thajcina/ui/widgets/alphabet_overview_sheet.dart';
 
-class HomeScreen extends ConsumerWidget {
+import 'tabs/adventure_map_tab.dart';
+import 'tabs/alphabet_studio_tab.dart';
+
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  int _currentIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.themeBackground,
+      body: IndexedStack(
+        index: _currentIndex,
+        children: const [
+          AdventureMapTabWidget(),
+          AlphabetStudioTabWidget(),
+          _FlashcardsTabWidget(),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Dobrodružstvo',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.sort_by_alpha),
+            label: 'Abeceda & Písanie',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.style),
+            label: 'Kartičky & Prehľad',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FlashcardsTabWidget extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
@@ -31,11 +82,9 @@ class HomeScreen extends ConsumerWidget {
     final accessService = ref.watch(chapterAccessServiceProvider);
     final userTier = accessService.currentUserTier;
 
-    return Scaffold(
-      backgroundColor: context.themeBackground,
-      body: SafeArea(
-        bottom: false,
-        child: chaptersAsync.when(
+    return SafeArea(
+      bottom: false,
+      child: chaptersAsync.when(
           data: (chapters) {
             final totalDue =
                 chapters.fold<int>(0, (sum, c) => sum + c.dueCount);

@@ -25,4 +25,40 @@ class SyllableBreakdown {
       transcribedSyllable: json['transcribed_syllable'] as String? ?? '',
     );
   }
+
+  String get initialConsonantChar => _extractChar(initialConsonant);
+  String get initialConsonantPhonetic => _extractPhonetic(initialConsonant);
+
+  String get finalConsonantChar => _extractChar(finalConsonant);
+  String get finalConsonantPhonetic => _extractPhonetic(finalConsonant);
+
+  String get vowelPatternChar => _extractChar(vowelPattern);
+  String get vowelPatternPhonetic => _extractPhonetic(vowelPattern);
+
+  String _extractChar(String s) {
+    if (s.isEmpty) return '';
+    if (s.startsWith("(implicit 'a')") || s.startsWith("(implicit 'o')")) {
+        return s.split(') ').first + ')';
+    }
+    final match = RegExp(r'^([^\s(]+)').firstMatch(s);
+    if (match != null) {
+      return match.group(1) ?? '';
+    }
+    return s; // Fallback
+  }
+
+  String _extractPhonetic(String s) {
+    if (s.isEmpty) return '';
+    if (s.startsWith("(implicit 'a')") || s.startsWith("(implicit 'o')")) {
+        final match = RegExp(r'\)\s*\((.*?)\)').firstMatch(s);
+        if (match != null) {
+            return match.group(1) ?? '';
+        }
+    }
+    final match = RegExp(r'\((.*?)\)').firstMatch(s);
+    if (match != null) {
+      return match.group(1) ?? '';
+    }
+    return '';
+  }
 }

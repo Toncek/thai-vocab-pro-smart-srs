@@ -184,26 +184,6 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Predplatné' : 'Předplatné',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: context.themeTextPrimary,
-                  ),
-            ),
-            const SizedBox(height: 16),
-            Consumer(
-              builder: (context, ref, child) {
-                final billing = ref.watch(billingProvider);
-                final isPremium = billing.tier == AccessTier.premium;
-
-                return _SubscriptionCard(
-                  isPremium: isPremium,
-                  lang: lang,
-                  billing: billing,
-                );
-              },
-            ),
-            const SizedBox(height: 32),
-            Text(
               lang == 'sk' ? 'Dáta' : 'Data',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,

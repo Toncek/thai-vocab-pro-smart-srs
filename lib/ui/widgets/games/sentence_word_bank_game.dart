@@ -1,0 +1,131 @@
+import 'package:flutter/material.dart';
+import 'package:thajcina/data/database/app_database.dart';
+
+class SentenceWordBankGame extends StatefulWidget {
+  final Word word;
+  final Function(bool) onAnswer;
+
+  const SentenceWordBankGame({super.key, required this.word, required this.onAnswer});
+
+  @override
+  State<SentenceWordBankGame> createState() => _SentenceWordBankGameState();
+}
+
+class _SentenceWordBankGameState extends State<SentenceWordBankGame> {
+  late List<String> _targetWords;
+  late List<String> _availableWords;
+  final List<String> _selectedWords = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _setupGame();
+  }
+
+  void _setupGame() {
+    final t1 = widget.word.th;
+    if (t1.contains(' ')) {
+      _targetWords = t1.split(' ');
+    } else {
+      _targetWords = [t1, 'ไหม'];
+    }
+
+    _availableWords = List.from(_targetWords);
+    _availableWords.addAll(['คุณ', 'ไม่', 'ครับ']);
+    _availableWords.shuffle();
+  }
+
+  void _checkAnswer() {
+    bool isMatch = _selectedWords.join('') == _targetWords.join('');
+    widget.onAnswer(isMatch);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final localText = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+
+    return Column(
+      children: [
+        const Text('Zlož vetu', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 16),
+
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.blue.shade50,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.blue.shade200),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.person, size: 40, color: Colors.blue),
+              const SizedBox(width: 16),
+              Expanded(child: Text(localText, style: const TextStyle(fontSize: 18))),
+            ],
+          ),
+        ),
+
+        const Spacer(),
+
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 80),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: Colors.grey.shade400, width: 2)),
+          ),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: _selectedWords.map((word) {
+              return ActionChip(
+                label: Text(word, style: const TextStyle(fontSize: 18)),
+                onPressed: () {
+                  setState(() {
+                    _selectedWords.remove(word);
+                    _availableWords.add(word);
+                  });
+                },
+              );
+            }).toList(),
+          ),
+        ),
+
+        const SizedBox(height: 32),
+
+        Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          alignment: WrapAlignment.center,
+          children: _availableWords.map((word) {
+            return ActionChip(
+              label: Text(word, style: const TextStyle(fontSize: 18)),
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+                side: BorderSide(color: Colors.grey.shade300),
+              ),
+              onPressed: () {
+                setState(() {
+                  _availableWords.remove(word);
+                  _selectedWords.add(word);
+                });
+              },
+            );
+          }).toList(),
+        ),
+
+        const Spacer(),
+
+        ElevatedButton(
+          onPressed: _selectedWords.isNotEmpty ? _checkAnswer : null,
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size(double.infinity, 50),
+          ),
+          child: const Text('Skontrolovať'),
+        ),
+        const SizedBox(height: 16),
+      ],
+    );
+  }
+}

@@ -117,6 +117,7 @@ class VocabRepository {
           th: w['th'] as String? ?? '',
           czph: w['czph'] as String? ?? '',
           skph: w['skph'] as String? ?? w['czph'] as String? ?? '',
+          syllablesJson: Value(w["syllables"] != null ? jsonEncode(w["syllables"]) : null),
         ));
         idx++;
       }

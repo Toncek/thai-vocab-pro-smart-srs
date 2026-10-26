@@ -1,0 +1,145 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/data/database/app_database.dart';
+
+enum GameType { story, tracing, lego, matchPairs, sentenceBank, listening }
+
+class GameQuestion {
+  final Word word;
+  final GameType type;
+  bool passedOnFirstTry = true;
+
+  GameQuestion(this.word, this.type);
+}
+
+class GameLessonState {
+  final List<GameQuestion> queue;
+  final int currentIndex;
+  final int streak;
+  final int xp;
+  final bool isFinished;
+
+  GameLessonState({
+    required this.queue,
+    this.currentIndex = 0,
+    this.streak = 0,
+    this.xp = 0,
+    this.isFinished = false,
+  });
+
+  GameLessonState copyWith({
+    List<GameQuestion>? queue,
+    int? currentIndex,
+    int? streak,
+    int? xp,
+    bool? isFinished,
+  }) {
+    return GameLessonState(
+      queue: queue ?? this.queue,
+      currentIndex: currentIndex ?? this.currentIndex,
+      streak: streak ?? this.streak,
+      xp: xp ?? this.xp,
+      isFinished: isFinished ?? this.isFinished,
+    );
+  }
+}
+
+class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
+  int? chapterId;
+  int? nodeIndex;
+
+  @override
+  AsyncValue<GameLessonState> build() {
+    return const AsyncValue.loading();
+  }
+
+  Future<void> initialize(int chapterId, int nodeIndex) async {
+    this.chapterId = chapterId;
+    this.nodeIndex = nodeIndex;
+    state = const AsyncValue.loading();
+
+    try {
+      final repo = ref.read(vocabRepositoryProvider);
+      final words = await repo.getWordsForChapter(chapterId);
+      final limitedWords = words.take(5).toList();
+
+      final queue = <GameQuestion>[];
+      for (var word in limitedWords) {
+        if (nodeIndex == 0) {
+          queue.add(GameQuestion(word, GameType.tracing));
+          queue.add(GameQuestion(word, GameType.lego));
+        } else if (nodeIndex == 1) {
+          queue.add(GameQuestion(word, GameType.story));
+          queue.add(GameQuestion(word, GameType.matchPairs));
+        } else {
+          queue.add(GameQuestion(word, GameType.sentenceBank));
+          queue.add(GameQuestion(word, GameType.listening));
+        }
+      }
+
+      state = AsyncValue.data(GameLessonState(queue: queue));
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
+
+  void submitAnswer(bool isCorrect) async {
+    final currentState = state.value;
+    if (currentState == null || currentState.isFinished) return;
+
+    final currentQuestion = currentState.queue[currentState.currentIndex];
+    final repo = ref.read(vocabRepositoryProvider);
+    final srs = ref.read(srsServiceProvider);
+
+    final progressMap = await repo.getProgressForWords([currentQuestion.word.id]);
+    final currentProgress = progressMap[currentQuestion.word.id] ?? CardProgressData(
+      wordId: currentQuestion.word.id,
+      easeFactor: 2.5,
+      interval: 0,
+      repetitions: 0,
+      nextReviewDate: DateTime.now(),
+      isHidden: false,
+      isSynced: false,
+    );
+
+    if (isCorrect) {
+      if (currentQuestion.passedOnFirstTry) {
+        final newProgress = srs.review(currentProgress, 3);
+        await repo.updateCardProgress(newProgress);
+      }
+
+      final nextIndex = currentState.currentIndex + 1;
+      if (nextIndex >= currentState.queue.length) {
+        state = AsyncValue.data(currentState.copyWith(
+          isFinished: true,
+          streak: currentState.streak + 1,
+          xp: currentState.xp + 10,
+        ));
+      } else {
+        state = AsyncValue.data(currentState.copyWith(
+          currentIndex: nextIndex,
+          streak: currentState.streak + 1,
+          xp: currentState.xp + 10,
+        ));
+      }
+    } else {
+      currentQuestion.passedOnFirstTry = false;
+      final newProgress = srs.review(currentProgress, 0);
+      await repo.updateCardProgress(newProgress);
+
+      final newQueue = List<GameQuestion>.from(currentState.queue);
+      newQueue.add(GameQuestion(currentQuestion.word, currentQuestion.type));
+
+      state = AsyncValue.data(currentState.copyWith(
+        streak: 0,
+        queue: newQueue,
+        currentIndex: currentState.currentIndex + 1,
+      ));
+    }
+  }
+}
+
+final gameLessonProvider = NotifierProvider<GameLessonViewModel, AsyncValue<GameLessonState>>(
+  GameLessonViewModel.new,
+);
