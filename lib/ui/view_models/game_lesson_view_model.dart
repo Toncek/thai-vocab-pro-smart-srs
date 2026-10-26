@@ -14,6 +14,7 @@ class GameQuestion {
 }
 
 class GameLessonState {
+  final List<Word> chapterWords;
   final List<GameQuestion> queue;
   final int currentIndex;
   final int streak;
@@ -21,6 +22,7 @@ class GameLessonState {
   final bool isFinished;
 
   GameLessonState({
+    this.chapterWords = const [],
     required this.queue,
     this.currentIndex = 0,
     this.streak = 0,
@@ -29,6 +31,7 @@ class GameLessonState {
   });
 
   GameLessonState copyWith({
+    List<Word>? chapterWords,
     List<GameQuestion>? queue,
     int? currentIndex,
     int? streak,
@@ -36,6 +39,7 @@ class GameLessonState {
     bool? isFinished,
   }) {
     return GameLessonState(
+      chapterWords: chapterWords ?? this.chapterWords,
       queue: queue ?? this.queue,
       currentIndex: currentIndex ?? this.currentIndex,
       streak: streak ?? this.streak,
@@ -78,7 +82,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         }
       }
 
-      state = AsyncValue.data(GameLessonState(queue: queue));
+      state = AsyncValue.data(GameLessonState(queue: queue, chapterWords: words));
     } catch (e, st) {
       state = AsyncValue.error(e, st);
     }

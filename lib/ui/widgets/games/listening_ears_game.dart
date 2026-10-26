@@ -5,9 +5,11 @@ import 'package:thajcina/services/tts_service.dart';
 
 class ListeningEarsGame extends ConsumerStatefulWidget {
   final Word word;
+  final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
-  const ListeningEarsGame({super.key, required this.word, required this.onAnswer});
+  const ListeningEarsGame({super.key, required this.word,
+    required this.chapterWords, required this.onAnswer});
 
   @override
   ConsumerState<ListeningEarsGame> createState() => _ListeningEarsGameState();
@@ -34,12 +36,25 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   void _setupChoices() {
     final correct = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
-    _choices = [
-      correct,
-      'Niečo iné',
-      'Nesprávna odpoveď',
-      'Falošný preklad'
-    ];
+
+    final distractors = widget.chapterWords
+        .where((w) => w.id != widget.word.id)
+        .map((w) => w.sk.isNotEmpty ? w.sk : w.cz)
+        .where((s) => s.isNotEmpty && s != correct)
+        .toSet()
+        .toList();
+
+    distractors.shuffle();
+
+    _choices = [correct];
+    for (int i = 0; i < 3; i++) {
+      if (i < distractors.length) {
+        _choices.add(distractors[i]);
+      } else {
+        _choices.add('Falošná $i');
+      }
+    }
+
     _choices.shuffle();
   }
 
