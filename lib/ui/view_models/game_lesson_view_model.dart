@@ -66,22 +66,51 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     try {
       final repo = ref.read(vocabRepositoryProvider);
       final words = await repo.getWordsForChapter(chapterId);
-      final limitedWords = words.take(5).toList();
+
+      final wordIds = words.map((w) => w.id).toList();
+      final progressMap = await repo.getProgressForWords(wordIds);
+
+      // Sort words: prioritize unseen (lastRating == null), then lower intervals
+      final sortedWords = List<Word>.from(words)..sort((a, b) {
+        final pa = progressMap[a.id];
+        final pb = progressMap[b.id];
+        final aSeen = pa != null && pa.lastRating != null;
+        final bSeen = pb != null && pb.lastRating != null;
+
+        if (!aSeen && bSeen) return -1;
+        if (aSeen && !bSeen) return 1;
+        if (aSeen && bSeen) return pa.interval.compareTo(pb.interval);
+        return 0;
+      });
+
+      final limitedWords = sortedWords.take(4).toList();
 
       final queue = <GameQuestion>[];
+
+      // Step 1: Intro for all
+      for (var word in limitedWords) {
+        queue.add(GameQuestion(word, GameType.intro));
+      }
+
+      // Step 2: Match pairs for all these 4 words
+      for (var word in limitedWords) {
+        queue.add(GameQuestion(word, GameType.matchPairs));
+      }
+
+      // Steps 3 & 4: Word specific games based on nodeIndex
       for (var word in limitedWords) {
         if (nodeIndex == 0) {
-          queue.add(GameQuestion(word, GameType.intro));
-          queue.add(GameQuestion(word, GameType.tracing));
-          queue.add(GameQuestion(word, GameType.lego));
-        } else if (nodeIndex == 1) {
-          queue.add(GameQuestion(word, GameType.intro));
           queue.add(GameQuestion(word, GameType.story));
-          queue.add(GameQuestion(word, GameType.matchPairs));
-        } else {
-          queue.add(GameQuestion(word, GameType.intro));
-          queue.add(GameQuestion(word, GameType.sentenceBank));
+          queue.add(GameQuestion(word, GameType.tracing));
+        } else if (nodeIndex == 1) {
           queue.add(GameQuestion(word, GameType.listening));
+          queue.add(GameQuestion(word, GameType.lego));
+        } else if (nodeIndex == 2) {
+          queue.add(GameQuestion(word, GameType.story));
+          queue.add(GameQuestion(word, GameType.sentenceBank));
+        } else {
+          queue.add(GameQuestion(word, GameType.listening));
+          queue.add(GameQuestion(word, GameType.tracing));
         }
       }
 

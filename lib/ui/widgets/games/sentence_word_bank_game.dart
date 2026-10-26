@@ -110,9 +110,11 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.blue.shade50,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.blue.withValues(alpha: 0.1)
+                : Colors.blue.shade50,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.blue.shade200),
+            border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
           ),
           child: Column(
             children: [
@@ -122,7 +124,10 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                   const SizedBox(width: 16),
                   Expanded(
                       child: Text(localText,
-                          style: const TextStyle(fontSize: 18))),
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Theme.of(context).textTheme.bodyLarge?.color,
+                          ))),
                 ],
               ),
               const SizedBox(height: 12),
@@ -153,10 +158,12 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
           constraints: const BoxConstraints(minHeight: 80),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.grey.shade50,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade800
+                : Colors.grey.shade50,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-                color: Colors.grey.shade300,
+                color: Colors.grey.withValues(alpha: 0.3),
                 style: BorderStyle.solid,
                 width: 2),
           ),
@@ -220,10 +227,10 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                             const TextStyle(fontSize: 10, color: Colors.grey)),
                 ],
               ),
-              backgroundColor: Colors.white,
+              backgroundColor: Theme.of(context).colorScheme.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey.shade300),
+                side: BorderSide(color: Colors.grey.withValues(alpha: 0.3)),
               ),
               onPressed: () {
                 setState(() {

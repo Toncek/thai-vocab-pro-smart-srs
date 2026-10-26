@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
@@ -14,6 +15,7 @@ import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
 import 'package:thajcina/ui/widgets/games/sentence_word_bank_game.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
 import 'package:thajcina/ui/widgets/games/word_intro_card.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class GameLessonScreen extends ConsumerStatefulWidget {
   final int chapterId;
@@ -43,9 +45,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
     final stateAsync = ref.watch(gameLessonProvider);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.themeBackground,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: context.themeBackground,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.close, color: Colors.grey),
@@ -93,6 +95,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       body: stateAsync.when(
         data: (state) {
           if (state.isFinished) {
+            // Delay marking to avoid build during build
+            Future.microtask(() {
+              ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(widget.chapterId, widget.nodeIndex);
+              ref.invalidate(homeChaptersProvider);
+            });
             return VictorySummaryWidget(
               xp: state.xp,
               streak: state.streak,
