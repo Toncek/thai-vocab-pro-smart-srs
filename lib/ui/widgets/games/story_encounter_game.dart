@@ -88,7 +88,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
           width: 100,
           height: 100,
           decoration: BoxDecoration(
-            color: Colors.blue.shade100,
+            color: Colors.blue.withValues(alpha: 0.2),
             shape: BoxShape.circle,
             border: Border.all(color: Colors.blue, width: 3),
           ),
@@ -100,9 +100,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.shade300, width: 2),
+              border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
               boxShadow: const [
                 BoxShadow(
                     color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))
@@ -117,8 +117,11 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
                     const SizedBox(width: 8),
                     Text(
                       widget.word.th,
-                      style: const TextStyle(
-                          fontSize: 28, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                      ),
                     ),
                   ],
                 ),
@@ -169,12 +172,12 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
               height: 60,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
+                  backgroundColor: Theme.of(context).colorScheme.surface,
+                  foregroundColor: Theme.of(context).textTheme.bodyLarge?.color,
                   elevation: 2,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: Colors.grey.shade300),
+                    side: BorderSide(color: Colors.grey.withValues(alpha: 0.3)),
                   ),
                 ),
                 onPressed: () {

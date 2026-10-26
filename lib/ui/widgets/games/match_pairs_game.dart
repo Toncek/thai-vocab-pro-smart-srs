@@ -54,18 +54,23 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
     _thaiCards = [t1];
     _localCards = [l1];
 
+    // Instead of taking random 4, we want to only take words that are ACTUALLY part of this lesson batch.
+    // The lesson batch is always 4 words. We use chapterWords passed down (which is the full chapter).
+    // The GameLessonScreen now can pass the specific words if needed, but since it doesn't,
+    // let's limit the distractors to just 3 more items (to make total of 4 pairs).
+
     final distractors =
         widget.chapterWords.where((w) => w.id != widget.word.id).toList();
     distractors.shuffle();
 
-    final toAdd = distractors.take(4).toList();
+    final toAdd = distractors.take(3).toList();
     for (var w in toAdd) {
       _thaiCards.add(w.th);
       _localCards.add(w.sk.isNotEmpty ? w.sk : w.cz);
     }
 
-    // Fill if not enough
-    while (_thaiCards.length < 5) {
+    // Fill if not enough (in small chapters)
+    while (_thaiCards.length < 4) {
       _thaiCards.add('หลอก${_thaiCards.length}');
       _localCards.add('Falošná ${_localCards.length}');
     }
@@ -120,7 +125,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
         _selectedThai = null;
         _selectedLocal = null;
 
-        if (_matchedPairs.length == 10) {
+        // Since we have 4 pairs, the length of _matchedPairs will be 8 when completed.
+        if (_matchedPairs.length == 8) {
           Future.delayed(const Duration(milliseconds: 500), () {
             widget.onAnswer(true); // Don't fail the user, let them complete it.
           });
@@ -198,10 +204,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
         height: 60,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected ? Colors.blue.shade100 : Colors.white,
+          color: isSelected
+              ? Colors.blue.withValues(alpha: 0.2)
+              : Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-              color: isSelected ? Colors.blue : Colors.grey.shade300, width: 2),
+              color: isSelected ? Colors.blue : Colors.grey.shade400, width: 2),
           boxShadow: [
             if (!isSelected)
               const BoxShadow(
@@ -216,7 +224,9 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
               style: TextStyle(
                 fontSize: isThai ? 24 : 16,
                 fontWeight: FontWeight.bold,
-                color: isSelected ? Colors.blue.shade800 : Colors.black87,
+                color: isSelected
+                    ? Colors.blue
+                    : Theme.of(context).textTheme.bodyLarge?.color,
               ),
               textAlign: TextAlign.center,
             ),

@@ -1,6 +1,8 @@
+import 'package:thajcina/ui/widgets/syllable_xray_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 
@@ -27,9 +29,11 @@ class WordIntroCard extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.blue.shade50,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.blue.withValues(alpha: 0.1)
+                : Colors.blue.shade50,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.blue.shade200, width: 2),
+            border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
             boxShadow: const [
               BoxShadow(
                   color: Colors.black12, blurRadius: 8, offset: Offset(0, 4))
@@ -64,6 +68,14 @@ class WordIntroCard extends ConsumerWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
+              if (word.parsedSyllables.isNotEmpty) ...[
+                const Divider(),
+                const SizedBox(height: 16),
+                const Text('Rozklad slova:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blueGrey)),
+                const SizedBox(height: 12),
+                SyllableXRayWidget(word: word),
+                const SizedBox(height: 24),
+              ],
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

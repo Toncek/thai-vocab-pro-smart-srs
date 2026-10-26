@@ -154,10 +154,10 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               decoration: BoxDecoration(
                 color: placedValue != null
                     ? color.withValues(alpha: 0.2)
-                    : Colors.grey.shade200,
+                    : Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade800 : Colors.grey.shade200,
                 border: Border.all(
                     color:
-                        candidateData.isNotEmpty ? color : Colors.grey.shade400,
+                        candidateData.isNotEmpty ? color : Colors.grey.withValues(alpha: 0.3),
                     width: 2),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -173,7 +173,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                     )
                   : Text('?',
                       style:
-                          TextStyle(color: Colors.grey.shade400, fontSize: 24)),
+                          TextStyle(color: Colors.grey.withValues(alpha: 0.5), fontSize: 24)),
             ),
             const SizedBox(height: 4),
             Text(label, style: TextStyle(fontSize: 10, color: color)),
@@ -189,7 +189,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
       height: 60,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         boxShadow: isDragging
             ? [const BoxShadow(color: Colors.black26, blurRadius: 8)]
@@ -197,14 +197,14 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                 const BoxShadow(
                     color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
               ],
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
       ),
       child: Text(text,
-          style: const TextStyle(
+          style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
               decoration: TextDecoration.none,
-              color: Colors.black)),
+              color: Theme.of(context).textTheme.bodyLarge?.color)),
     );
   }
 }

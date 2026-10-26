@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,8 +79,10 @@ class _CharacterTracingWidgetState
             width: 300,
             height: 300,
             decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              border: Border.all(color: Colors.grey.shade300, width: 2),
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? Colors.grey.shade800
+                  : Colors.grey.shade100,
+              border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
               borderRadius: BorderRadius.circular(16),
             ),
             child: GestureDetector(
@@ -120,16 +123,12 @@ class _CharacterTracingWidgetState
                 });
               },
               style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.grey.shade200,
-                  foregroundColor: Colors.black),
-              child: const Text('Vymazať'),
+                  backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade700 : Colors.grey.shade200,
+                  foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
+              child: const Text('Zmazať'),
             ),
             ElevatedButton(
               onPressed: () {
-                if (_points.where((p) => p != null).length <= 10) {
-                  widget.onAnswer(false);
-                  return;
-                }
                 if (widget.word.th.isNotEmpty &&
                     _currentCharIndex < widget.word.th.length - 1) {
                   setState(() {
@@ -144,9 +143,13 @@ class _CharacterTracingWidgetState
                   });
                 }
               },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _points.where((p) => p != null).length > 10 ? Colors.green : Colors.blue,
+                foregroundColor: Colors.white,
+              ),
               child: Text(_currentCharIndex < widget.word.th.length - 1
                   ? 'Ďalší znak'
-                  : 'Hotovo'),
+                  : (_points.where((p) => p != null).length > 10 ? 'Hotovo' : 'Pokračovať / Ďalej')),
             ),
           ],
         ),
@@ -179,14 +182,50 @@ class _TracingPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     );
     textPainter.layout();
-    textPainter.paint(
-      canvas,
-      Offset(
+
+    final textOffset = Offset(
         (size.width - textPainter.width) / 2,
         (size.height - textPainter.height) / 2,
+    );
+    textPainter.paint(canvas, textOffset);
+
+    // Draw a prominent starting point indicator
+    // Approximate a starting position for the first stroke of a typical Thai character.
+    // Realistically, without vector data, we just place it near the top-left or center-left of the drawn text bounding box.
+    final startPaint = Paint()
+      ..color = Colors.red
+      ..style = PaintingStyle.fill;
+
+    final startOffset = Offset(textOffset.dx + 40, textOffset.dy + 60);
+    canvas.drawCircle(startOffset, 12, startPaint);
+
+    final numberPainter = TextPainter(
+      text: const TextSpan(
+        text: '1',
+        style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
       ),
+      textDirection: TextDirection.ltr,
+    );
+    numberPainter.layout();
+    numberPainter.paint(
+      canvas,
+      Offset(startOffset.dx - numberPainter.width / 2, startOffset.dy - numberPainter.height / 2),
     );
 
+    // Draw a dashed guiding line / arrows to show direction.
+    // Again, approximating a general clockwise or downward swipe since we lack true path data.
+    final dashPaint = Paint()
+      ..color = Colors.red.withValues(alpha: 0.5)
+      ..strokeWidth = 2
+      ..style = PaintingStyle.stroke;
+
+    final path = Path();
+    path.moveTo(startOffset.dx + 15, startOffset.dy);
+    path.quadraticBezierTo(startOffset.dx + 40, startOffset.dy - 20, startOffset.dx + 60, startOffset.dy + 20);
+
+    _drawDashedPath(canvas, path, dashPaint);
+
+    // Draw user's tracing line
     final paint = Paint()
       ..color = Colors.blue
       ..strokeCap = StrokeCap.round
@@ -199,8 +238,23 @@ class _TracingPainter extends CustomPainter {
     }
   }
 
+  void _drawDashedPath(Canvas canvas, Path path, Paint paint) {
+    const dashWidth = 5.0;
+    const dashSpace = 5.0;
+    double distance = 0.0;
+
+    for (PathMetric pathMetric in path.computeMetrics()) {
+      while (distance < pathMetric.length) {
+        final pathSegment = pathMetric.extractPath(distance, distance + dashWidth);
+        canvas.drawPath(pathSegment, paint);
+        distance += dashWidth + dashSpace;
+      }
+      distance = 0.0;
+    }
+  }
+
   @override
   bool shouldRepaint(covariant _TracingPainter oldDelegate) {
-    return oldDelegate.points != points;
+    return oldDelegate.points != points || oldDelegate.targetChar != targetChar;
   }
 }

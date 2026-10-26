@@ -1,3 +1,4 @@
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
@@ -7,6 +8,7 @@ import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
 import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
+import 'package:thajcina/services/app_settings_service.dart';
 
 class AdventureMapTabWidget extends ConsumerWidget {
   const AdventureMapTabWidget({super.key});
@@ -146,7 +148,7 @@ class _AdventureChapterNode extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
@@ -180,53 +182,70 @@ class _AdventureChapterNode extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.white70,
+                    color: Theme.of(context).brightness == Brightness.dark
+                           ? Colors.black54
+                           : Colors.white70,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    '${item.learnedCount}/${item.totalCount} naučené',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    '${item.learnedCount + item.learningCount}/${item.totalCount} precvičené',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: context.themeTextPrimary,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 24),
                 // Path of 4 stepping stones
-                Center(
-                  child: Column(
-                    children: [
-                      _SteppingStone(
-                        icon: Icons.menu_book_rounded,
-                        label: "Nové slovíčka\n& Výslovnosť",
-                        onTap: () => _launchGame(context, 0),
-                        stoneColor: Colors.blue.shade400,
-                        offsetX: -40,
-                      ),
-                      const SizedBox(height: 20),
-                      _SteppingStone(
-                        icon: Icons.extension,
-                        label: "Písmo\n& Slabiky",
-                        onTap: () => _launchGame(context, 1),
-                        stoneColor: Colors.purple.shade400,
-                        offsetX: 0,
-                      ),
-                      const SizedBox(height: 20),
-                      _SteppingStone(
-                        icon: Icons.edit_rounded,
-                        label: "Písanie\n& Stavba viet",
-                        onTap: () => _launchGame(context, 2),
-                        stoneColor: Colors.orange.shade400,
-                        offsetX: 40,
-                      ),
-                      const SizedBox(height: 20),
-                      _SteppingStone(
-                        icon: Icons.headphones,
-                        label: "Posluch\n& Opakovanie",
-                        onTap: () => _launchGame(context, 3),
-                        stoneColor: Colors.teal.shade400,
-                        offsetX: 0,
-                      ),
-                    ],
-                  ),
-                ),
+                Consumer(builder: (context, ref, child) {
+                  final completedNodes = ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ?? [];
+
+                  bool isCompleted(int nodeIndex) {
+                    return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
+                  }
+
+                  return Center(
+                    child: Column(
+                      children: [
+                        _SteppingStone(
+                          icon: Icons.menu_book_rounded,
+                          label: "Nové slovíčka\n& Výslovnosť",
+                          onTap: () => _launchGame(context, 0),
+                          stoneColor: Colors.blue.shade400,
+                          offsetX: -40,
+                          isCompleted: isCompleted(0),
+                        ),
+                        const SizedBox(height: 20),
+                        _SteppingStone(
+                          icon: Icons.extension,
+                          label: "Písmo\n& Slabiky",
+                          onTap: () => _launchGame(context, 1),
+                          stoneColor: Colors.purple.shade400,
+                          offsetX: 0,
+                          isCompleted: isCompleted(1),
+                        ),
+                        const SizedBox(height: 20),
+                        _SteppingStone(
+                          icon: Icons.edit_rounded,
+                          label: "Písanie\n& Stavba viet",
+                          onTap: () => _launchGame(context, 2),
+                          stoneColor: Colors.orange.shade400,
+                          offsetX: 40,
+                          isCompleted: isCompleted(2),
+                        ),
+                        const SizedBox(height: 20),
+                        _SteppingStone(
+                          icon: Icons.headphones,
+                          label: "Posluch\n& Opakovanie",
+                          onTap: () => _launchGame(context, 3),
+                          stoneColor: Colors.teal.shade400,
+                          offsetX: 0,
+                          isCompleted: isCompleted(3),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
                 const SizedBox(height: 16),
               ],
             ),
@@ -243,6 +262,7 @@ class _SteppingStone extends StatelessWidget {
   final VoidCallback onTap;
   final double offsetX;
   final Color stoneColor;
+  final bool isCompleted;
 
   const _SteppingStone({
     required this.icon,
@@ -250,6 +270,7 @@ class _SteppingStone extends StatelessWidget {
     required this.onTap,
     this.offsetX = 0,
     required this.stoneColor,
+    this.isCompleted = false,
   });
 
   @override
@@ -261,9 +282,9 @@ class _SteppingStone extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.emoji_events, size: 16, color: Colors.amber.shade300),
-              Icon(Icons.emoji_events, size: 20, color: Colors.grey.shade300),
-              Icon(Icons.emoji_events, size: 16, color: Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 16, color: isCompleted ? Colors.amber.shade300 : Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 20, color: isCompleted ? Colors.amber.shade500 : Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 16, color: isCompleted ? Colors.amber.shade300 : Colors.grey.shade300),
             ],
           ),
           const SizedBox(height: 4),
@@ -287,12 +308,18 @@ class _SteppingStone extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.white70,
+              color: Theme.of(context).brightness == Brightness.dark
+                     ? Colors.black54
+                     : Colors.white70,
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
               label,
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.bold,
+                color: context.themeTextPrimary,
+              ),
               textAlign: TextAlign.center,
             ),
           ),
