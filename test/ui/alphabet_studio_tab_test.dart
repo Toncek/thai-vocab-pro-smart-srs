@@ -5,7 +5,8 @@ import 'package:thajcina/ui/screens/tabs/alphabet_studio_tab.dart';
 import 'package:thajcina/services/tts_service.dart';
 
 void main() {
-  testWidgets('AlphabetStudioTabWidget renders correctly with 3 tabs', (WidgetTester tester) async {
+  testWidgets('AlphabetStudioTabWidget renders correctly with 3 tabs',
+      (WidgetTester tester) async {
     await tester.pumpWidget(
       const ProviderScope(
         child: MaterialApp(

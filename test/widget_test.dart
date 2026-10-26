@@ -9,7 +9,9 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
 
 void main() {
-  testWidgets('FlashcardWidget displays front initially, then flips to back on tap', (WidgetTester tester) async {
+  testWidgets(
+      'FlashcardWidget displays front initially, then flips to back on tap',
+      (WidgetTester tester) async {
     const word = Word(
       id: 1,
       chapterId: 1,
@@ -26,18 +28,16 @@ void main() {
       ProviderScope(
         child: MaterialApp(
           home: Scaffold(
-            body: StatefulBuilder(
-              builder: (context, setState) {
-                return FlashcardWidget(
-                  word: word,
-                  onFlip: (isFlipped) {
-                    setState(() {
-                      flippedState = isFlipped;
-                    });
-                  },
-                );
-              }
-            ),
+            body: StatefulBuilder(builder: (context, setState) {
+              return FlashcardWidget(
+                word: word,
+                onFlip: (isFlipped) {
+                  setState(() {
+                    flippedState = isFlipped;
+                  });
+                },
+              );
+            }),
           ),
         ),
       ),
@@ -58,7 +58,8 @@ void main() {
     expect(find.text('Back CZPH'), findsOneWidget);
   });
 
-  testWidgets('StudyWorkloadWidget renders correctly with data', (WidgetTester tester) async {
+  testWidgets('StudyWorkloadWidget renders correctly with data',
+      (WidgetTester tester) async {
     final mockWorkload = StudyWorkload(
       dueCount: 5,
       newCount: 10,
@@ -70,7 +71,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          studyWorkloadProvider.overrideWith((ref) => Future.value(mockWorkload)),
+          studyWorkloadProvider
+              .overrideWith((ref) => Future.value(mockWorkload)),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,

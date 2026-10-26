@@ -31,8 +31,9 @@ void main() {
         transcribedSyllable: 'sa',
       );
 
-      expect(breakdown.vowelPatternChar, "(implicit 'a')");
-      expect(breakdown.vowelPatternPhonetic, 'a');
+      expect(breakdown.vowelPatternChar, "");
+      expect(breakdown.isImplicitVowel, true);
+      expect(breakdown.vowelExplanation, "skryté 'a'");
     });
   });
 }

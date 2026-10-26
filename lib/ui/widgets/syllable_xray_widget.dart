@@ -52,17 +52,21 @@ class SyllableXRayWidget extends StatelessWidget {
             text: TextSpan(
               style: GoogleFonts.sarabun(fontSize: 22, height: 1.5),
               children: [
-                if (s.initialConsonant.isNotEmpty)
-                  TextSpan(text: _extractChar(s.initialConsonant), style: const TextStyle(color: Colors.blue)),
-                if (s.vowelPattern.isNotEmpty)
-                  TextSpan(text: _extractChar(s.vowelPattern), style: const TextStyle(color: Colors.orange)),
-                if (s.finalConsonant.isNotEmpty)
-                  TextSpan(text: _extractChar(s.finalConsonant), style: const TextStyle(color: Colors.green)),
+                if (s.initialConsonantChar.isNotEmpty)
+                  TextSpan(text: s.initialConsonantChar, style: const TextStyle(color: Colors.blue)),
+                if (s.vowelPatternChar.isNotEmpty)
+                  TextSpan(text: s.vowelPatternChar, style: const TextStyle(color: Colors.orange)),
+                if (s.finalConsonantChar.isNotEmpty)
+                  TextSpan(text: s.finalConsonantChar, style: const TextStyle(color: Colors.green)),
                 if (s.toneMark.isNotEmpty)
                   TextSpan(text: s.toneMark, style: const TextStyle(color: Colors.purple)),
               ],
             ),
           ),
+          if (s.isImplicitVowel) ...[
+            const SizedBox(height: 2),
+            Text(s.vowelExplanation, style: const TextStyle(fontSize: 12, color: Colors.orange, fontStyle: FontStyle.italic)),
+          ],
           const SizedBox(height: 4),
           Text(
             s.transcribedSyllable,
@@ -73,10 +77,5 @@ class SyllableXRayWidget extends StatelessWidget {
     );
   }
 
-  String _extractChar(String part) {
-    if (part.contains('(')) {
-      return part.split(' ').first;
-    }
-    return part;
-  }
+
 }

@@ -61,10 +61,11 @@ void main() {
 
   test('updateCardProgress updates existing correctly', () async {
     // Insert a fake word first for FK constraint
-    await db.into(db.chapters).insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
+    await db
+        .into(db.chapters)
+        .insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
     await db.into(db.words).insert(WordsCompanion.insert(
-      chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'
-    ));
+        chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'));
 
     final progress1 = CardProgressData(
       wordId: 1,
@@ -82,7 +83,8 @@ void main() {
     expect(fetched.length, 1);
     expect(fetched.first.lastRating, 4);
 
-    final progress2 = progress1.copyWith(lastRating: const Value(2), easeFactor: 2.0);
+    final progress2 =
+        progress1.copyWith(lastRating: const Value(2), easeFactor: 2.0);
     await repo.updateCardProgress(progress2);
 
     fetched = await db.select(db.cardProgress).get();

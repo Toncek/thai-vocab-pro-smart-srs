@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 
 class StoryEncounterGame extends ConsumerStatefulWidget {
   final Word word;
@@ -77,7 +78,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
       Future.delayed(const Duration(milliseconds: 300), _playAudio);
     }
 
-    final correctAns = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+    final correctAns =
+        widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -93,7 +95,6 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
           child: const Icon(Icons.person, size: 60, color: Colors.blue),
         ),
         const SizedBox(height: 20),
-
         GestureDetector(
           onTap: _playAudio,
           child: Container(
@@ -102,7 +103,10 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.grey.shade300, width: 2),
-              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))],
+              boxShadow: const [
+                BoxShadow(
+                    color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))
+              ],
             ),
             child: Column(
               children: [
@@ -113,15 +117,36 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
                     const SizedBox(width: 8),
                     Text(
                       widget.word.th,
-                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 28, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
-                if (_showHint || widget.word.chapterId <= 15) ...[
+                if (ref
+                        .watch(appSettingsStateProvider)
+                        .value
+                        ?.showPhoneticsInGames ??
+                    true) ...[
                   const SizedBox(height: 8),
                   Text(
-                    widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
-                    style: const TextStyle(fontSize: 18, color: Colors.grey, fontStyle: FontStyle.italic),
+                    widget.word.skph.isNotEmpty
+                        ? widget.word.skph
+                        : widget.word.czph,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey,
+                        fontStyle: FontStyle.italic),
+                  ),
+                ] else if (_showHint || widget.word.chapterId <= 15) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.word.skph.isNotEmpty
+                        ? widget.word.skph
+                        : widget.word.czph,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey,
+                        fontStyle: FontStyle.italic),
                   ),
                 ] else ...[
                   TextButton(
@@ -133,9 +158,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
             ),
           ),
         ),
-
         const Spacer(),
-
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -160,7 +183,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
                 child: Text(
                   choice,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             );

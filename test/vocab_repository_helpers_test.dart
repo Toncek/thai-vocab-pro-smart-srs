@@ -29,12 +29,24 @@ void main() {
 
     test('isLearningCard returns true when not new and interval < 7', () {
       final p0 = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 0, repetitions: 1,
-        nextReviewDate: now, isHidden: false, lastRating: 2, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 0,
+        repetitions: 1,
+        nextReviewDate: now,
+        isHidden: false,
+        lastRating: 2,
+        isSynced: false,
       );
       final p6 = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 6, repetitions: 1,
-        nextReviewDate: now, isHidden: false, lastRating: 3, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 6,
+        repetitions: 1,
+        nextReviewDate: now,
+        isHidden: false,
+        lastRating: 3,
+        isSynced: false,
       );
 
       expect(isLearningCard(p0), isTrue);
@@ -48,12 +60,24 @@ void main() {
 
     test('isLearnedCard returns true when not new and interval >= 7', () {
       final p7 = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 7, repetitions: 1,
-        nextReviewDate: now, isHidden: false, lastRating: 3, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 7,
+        repetitions: 1,
+        nextReviewDate: now,
+        isHidden: false,
+        lastRating: 3,
+        isSynced: false,
       );
       final p100 = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 100, repetitions: 1,
-        nextReviewDate: now, isHidden: false, lastRating: 4, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 100,
+        repetitions: 1,
+        nextReviewDate: now,
+        isHidden: false,
+        lastRating: 4,
+        isSynced: false,
       );
 
       expect(isLearnedCard(p7), isTrue);
@@ -65,18 +89,37 @@ void main() {
       expect(isNewCard(p100), isFalse);
     });
 
-    test('isDueCard returns true when not new and nextReviewDate is <= now', () {
+    test('isDueCard returns true when not new and nextReviewDate is <= now',
+        () {
       final due = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 3, repetitions: 1,
-        nextReviewDate: now.subtract(const Duration(seconds: 1)), isHidden: false, lastRating: 3, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 3,
+        repetitions: 1,
+        nextReviewDate: now.subtract(const Duration(seconds: 1)),
+        isHidden: false,
+        lastRating: 3,
+        isSynced: false,
       );
       final exactDue = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 3, repetitions: 1,
-        nextReviewDate: now, isHidden: false, lastRating: 3, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 3,
+        repetitions: 1,
+        nextReviewDate: now,
+        isHidden: false,
+        lastRating: 3,
+        isSynced: false,
       );
       final notDue = CardProgressData(
-        wordId: 1, easeFactor: 2.5, interval: 3, repetitions: 1,
-        nextReviewDate: now.add(const Duration(seconds: 1)), isHidden: false, lastRating: 3, isSynced: false,
+        wordId: 1,
+        easeFactor: 2.5,
+        interval: 3,
+        repetitions: 1,
+        nextReviewDate: now.add(const Duration(seconds: 1)),
+        isHidden: false,
+        lastRating: 3,
+        isSynced: false,
       );
 
       expect(isDueCard(due, now), isTrue);

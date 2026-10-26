@@ -3,7 +3,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/database/app_database.dart';
 
-enum GameType { story, tracing, lego, matchPairs, sentenceBank, listening }
+enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening }
 
 class GameQuestion {
   final Word word;
@@ -71,12 +71,15 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       final queue = <GameQuestion>[];
       for (var word in limitedWords) {
         if (nodeIndex == 0) {
+          queue.add(GameQuestion(word, GameType.intro));
           queue.add(GameQuestion(word, GameType.tracing));
           queue.add(GameQuestion(word, GameType.lego));
         } else if (nodeIndex == 1) {
+          queue.add(GameQuestion(word, GameType.intro));
           queue.add(GameQuestion(word, GameType.story));
           queue.add(GameQuestion(word, GameType.matchPairs));
         } else {
+          queue.add(GameQuestion(word, GameType.intro));
           queue.add(GameQuestion(word, GameType.sentenceBank));
           queue.add(GameQuestion(word, GameType.listening));
         }

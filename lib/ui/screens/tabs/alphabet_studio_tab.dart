@@ -64,9 +64,20 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(
-                data['char'] ?? '',
-                style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    data['char'] ?? '',
+                    style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                    onPressed: () {
+                      ref.read(ttsServiceProvider).speak(data['char'] ?? '');
+                    },
+                  ),
+                ],
               ),
               Text(
                 data['name'] ?? '',
@@ -90,6 +101,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                   isGuided: true,
                   onComplete: () {},
                 ),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(),
+                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+                child: const Text('Hotovo'),
               ),
             ],
           ),
@@ -115,9 +132,20 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              Text(
-                data['char'] ?? '',
-                style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    data['char'] ?? '',
+                    style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                    onPressed: () {
+                      ref.read(ttsServiceProvider).speak(data['char'] ?? '');
+                    },
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               Row(
@@ -127,6 +155,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                   _InfoChip(label: 'Dĺžka', value: data['length'] ?? ''),
                   _InfoChip(label: 'Pozícia', value: data['position'] ?? ''),
                 ],
+              ),
+              const Spacer(),
+              ElevatedButton(
+                onPressed: () => Navigator.of(context).pop(),
+                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+                child: const Text('Hotovo'),
               ),
             ],
           ),

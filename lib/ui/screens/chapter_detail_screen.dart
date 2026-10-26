@@ -5,6 +5,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/ui/screens/study_screen.dart';
+import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
@@ -173,7 +174,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => ScriptStudyScreen(module: matchingModule),
+                      builder: (_) => GameLessonScreen(chapterId: widget.chapterId, nodeIndex: 0),
                     ),
                   );
                 },

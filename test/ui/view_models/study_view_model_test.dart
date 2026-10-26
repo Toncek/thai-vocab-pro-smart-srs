@@ -23,12 +23,24 @@ void main() {
     );
 
     // Seed data
-    await db.into(db.chapters).insert(
-        ChaptersCompanion.insert(id: const Value(1), name: 'Ch1', orderIndex: 1));
+    await db.into(db.chapters).insert(ChaptersCompanion.insert(
+        id: const Value(1), name: 'Ch1', orderIndex: 1));
     await db.into(db.words).insert(WordsCompanion.insert(
-        id: const Value(1), chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'));
+        id: const Value(1),
+        chapterId: 1,
+        cz: 'A',
+        sk: 'A',
+        th: 'A',
+        czph: 'A',
+        skph: 'A'));
     await db.into(db.words).insert(WordsCompanion.insert(
-        id: const Value(2), chapterId: 1, cz: 'B', sk: 'B', th: 'B', czph: 'B', skph: 'B'));
+        id: const Value(2),
+        chapterId: 1,
+        cz: 'B',
+        sk: 'B',
+        th: 'B',
+        czph: 'B',
+        skph: 'B'));
   });
 
   tearDown(() async {
