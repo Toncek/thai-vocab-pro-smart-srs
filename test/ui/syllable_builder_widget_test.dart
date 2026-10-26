@@ -5,15 +5,15 @@ import 'package:thajcina/ui/widgets/syllable_builder_widget.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
 
 void main() {
-  testWidgets('SyllableBuilderWidget renders components correctly', (WidgetTester tester) async {
+  testWidgets('SyllableBuilderWidget renders components correctly',
+      (WidgetTester tester) async {
     final breakdown = SyllableBreakdown(
-      rawSyllable: "ส",
-      initialConsonant: "ส",
-      vowelPattern: "a",
-      finalConsonant: "",
-      toneMark: "",
-      transcribedSyllable: "sa"
-    );
+        rawSyllable: "ส",
+        initialConsonant: "ส",
+        vowelPattern: "a",
+        finalConsonant: "",
+        toneMark: "",
+        transcribedSyllable: "sa");
 
     var completed = false;
 

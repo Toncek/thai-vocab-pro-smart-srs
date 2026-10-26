@@ -16,7 +16,8 @@ void main() {
 
       // Set a streak from 2 days ago
       final twoDaysAgo = DateTime.now().subtract(const Duration(days: 2));
-      final dateStr = '${twoDaysAgo.year}-${twoDaysAgo.month.toString().padLeft(2, '0')}-${twoDaysAgo.day.toString().padLeft(2, '0')}';
+      final dateStr =
+          '${twoDaysAgo.year}-${twoDaysAgo.month.toString().padLeft(2, '0')}-${twoDaysAgo.day.toString().padLeft(2, '0')}';
 
       await prefs.setInt('streak_count', 5);
       await prefs.setString('last_study_date', dateStr);
@@ -32,7 +33,8 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
 
       final yesterday = DateTime.now().subtract(const Duration(days: 1));
-      final dateStr = '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
+      final dateStr =
+          '${yesterday.year}-${yesterday.month.toString().padLeft(2, '0')}-${yesterday.day.toString().padLeft(2, '0')}';
 
       await prefs.setInt('streak_count', 5);
       await prefs.setString('last_study_date', dateStr);

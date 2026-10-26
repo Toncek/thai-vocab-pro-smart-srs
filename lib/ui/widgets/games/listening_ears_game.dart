@@ -8,8 +8,11 @@ class ListeningEarsGame extends ConsumerStatefulWidget {
   final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
-  const ListeningEarsGame({super.key, required this.word,
-    required this.chapterWords, required this.onAnswer});
+  const ListeningEarsGame(
+      {super.key,
+      required this.word,
+      required this.chapterWords,
+      required this.onAnswer});
 
   @override
   ConsumerState<ListeningEarsGame> createState() => _ListeningEarsGameState();
@@ -68,19 +71,22 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
   @override
   Widget build(BuildContext context) {
     if (!_audioPlayed) {
-      Future.delayed(const Duration(milliseconds: 300), () => _playAudio(rate: 1.0));
+      Future.delayed(
+          const Duration(milliseconds: 300), () => _playAudio(rate: 1.0));
     }
 
-    final correctAns = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+    final correctAns =
+        widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text('Ucho Kamzíka', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        const Text('Ucho Kamzíka',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
-        const Text('Počúvaj pozorne a vyber správny význam', style: TextStyle(fontSize: 16, color: Colors.grey)),
+        const Text('Počúvaj pozorne a vyber správny význam',
+            style: TextStyle(fontSize: 16, color: Colors.grey)),
         const Spacer(),
-
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -97,9 +103,7 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
             ),
           ],
         ),
-
         const Spacer(),
-
         Wrap(
           spacing: 12,
           runSpacing: 12,
@@ -124,7 +128,8 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                 child: Text(
                   choice,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold),
                 ),
               ),
             );

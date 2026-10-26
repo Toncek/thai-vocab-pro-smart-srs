@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
@@ -12,6 +13,7 @@ import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
 import 'package:thajcina/ui/widgets/games/sentence_word_bank_game.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
+import 'package:thajcina/ui/widgets/games/word_intro_card.dart';
 
 class GameLessonScreen extends ConsumerStatefulWidget {
   final int chapterId;
@@ -49,6 +51,20 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           icon: const Icon(Icons.close, color: Colors.grey),
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true
+                  ? Icons.translate
+                  : Icons.g_translate,
+              color: Colors.grey,
+            ),
+            onPressed: () {
+              final current = ref.read(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+              ref.read(appSettingsStateProvider.notifier).setShowPhoneticsInGames(!current);
+            },
+          ),
+        ],
         title: stateAsync.when(
           data: (state) {
             final progress = state.queue.isEmpty ? 0.0 : state.currentIndex / state.queue.length;
@@ -80,6 +96,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             return VictorySummaryWidget(
               xp: state.xp,
               streak: state.streak,
+              practicedWords: state.queue.map((q) => q.word).toSet().toList(),
               onContinue: () => Navigator.of(context).pop(),
             );
           }
@@ -118,28 +135,101 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
     );
   }
 
+  bool? _lastAnswerCorrect;
+
   Widget _buildGameWidget(GameQuestion question, List<Word> chapterWords) {
     void onAnswer(bool correct) {
-      ref.read(gameLessonProvider.notifier).submitAnswer(correct);
-      if (!correct) {
+      if (question.type == GameType.intro) {
+         ref.read(gameLessonProvider.notifier).submitAnswer(true);
+         return;
+      }
+      setState(() {
+        _lastAnswerCorrect = correct;
+      });
+    }
+
+    void proceed() {
+      final wasCorrect = _lastAnswerCorrect ?? true;
+      setState(() {
+        _lastAnswerCorrect = null;
+      });
+      ref.read(gameLessonProvider.notifier).submitAnswer(wasCorrect);
+      if (!wasCorrect) {
         WordBottomSheet.show(context, ref, question.word);
       }
     }
 
+    Widget content;
     switch (question.type) {
+      case GameType.intro:
+        content = WordIntroCard(word: question.word, onContinue: () => onAnswer(true));
+        break;
       case GameType.story:
-        return StoryEncounterGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        content = StoryEncounterGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        break;
       case GameType.tracing:
-        return CharacterTracingWidget(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        content = CharacterTracingWidget(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        break;
       case GameType.lego:
-        return SyllableLegoGame(word: question.word, onAnswer: onAnswer);
+        content = SyllableLegoGame(word: question.word, onAnswer: onAnswer);
+        break;
       case GameType.matchPairs:
-        return MatchPairsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        content = MatchPairsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        break;
       case GameType.sentenceBank:
-        return SentenceWordBankGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        content = SentenceWordBankGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        break;
       case GameType.listening:
-        return ListeningEarsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        content = ListeningEarsGame(word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+        break;
     }
+
+    if (_lastAnswerCorrect != null) {
+      return Column(
+        children: [
+          Expanded(child: IgnorePointer(child: content)),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: _lastAnswerCorrect! ? Colors.green.shade50 : Colors.red.shade50,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _lastAnswerCorrect! ? Colors.green : Colors.red, width: 2),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(_lastAnswerCorrect! ? Icons.check_circle : Icons.cancel, color: _lastAnswerCorrect! ? Colors.green : Colors.red, size: 28),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        _lastAnswerCorrect! ? 'Správne!' : 'Nesprávna odpoveď: ${question.word.sk.isNotEmpty ? question.word.sk : question.word.cz}',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _lastAnswerCorrect! ? Colors.green.shade800 : Colors.red.shade800),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: proceed,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50),
+                    backgroundColor: _lastAnswerCorrect! ? Colors.green : Colors.red,
+                    foregroundColor: Colors.white,
+                  ),
+                  child: const Text('Pokračovať', style: TextStyle(fontSize: 18)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+
+    return content;
   }
 }
 

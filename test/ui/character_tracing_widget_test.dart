@@ -5,7 +5,8 @@ import 'package:thajcina/ui/widgets/character_tracing_widget.dart';
 import 'package:thajcina/data/models/script_element.dart';
 
 void main() {
-  testWidgets('CharacterTracingWidget renders correctly in guided mode', (WidgetTester tester) async {
+  testWidgets('CharacterTracingWidget renders correctly in guided mode',
+      (WidgetTester tester) async {
     final consonant = ScriptConsonant(
       char: 'ก',
       name: 'ก ไก่',
@@ -41,7 +42,12 @@ void main() {
     expect(find.text('ก ไก่'), findsNothing);
 
     // Simulate drag on the Stack child to avoid ambiguity
-    await tester.drag(find.descendant(of: find.byType(Stack), matching: find.byType(GestureDetector)).first, const Offset(100, 100));
+    await tester.drag(
+        find
+            .descendant(
+                of: find.byType(Stack), matching: find.byType(GestureDetector))
+            .first,
+        const Offset(100, 100));
     await tester.pumpAndSettle();
 
     // The component completes early in test context when dragged long enough

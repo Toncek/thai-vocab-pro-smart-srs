@@ -1,22 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/tts_service.dart';
 
-class CharacterTracingWidget extends StatefulWidget {
+class CharacterTracingWidget extends ConsumerStatefulWidget {
   final Word word;
   final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
   const CharacterTracingWidget({
     super.key,
-    required this.word, required this.chapterWords,
+    required this.word,
+    required this.chapterWords,
     required this.onAnswer,
   });
 
   @override
-  State<CharacterTracingWidget> createState() => _CharacterTracingWidgetState();
+  ConsumerState<CharacterTracingWidget> createState() =>
+      _CharacterTracingWidgetState();
 }
 
-class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
+class _CharacterTracingWidgetState
+    extends ConsumerState<CharacterTracingWidget> {
+  bool _isSuccess = false;
   final List<Offset?> _points = [];
   int _currentCharIndex = 0;
 
@@ -29,9 +36,41 @@ class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 16),
-        Text(
-          'Nakresli znak pre slovo: ${widget.word.th}',
-          style: const TextStyle(fontSize: 18, color: Colors.grey),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Column(
+              children: [
+                Text(
+                  'Nakresli znak pre slovo: ${widget.word.th}',
+                  style: const TextStyle(fontSize: 18, color: Colors.grey),
+                ),
+                if (ref
+                        .watch(appSettingsStateProvider)
+                        .value
+                        ?.showPhoneticsInGames ??
+                    true) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.word.skph.isNotEmpty
+                        ? widget.word.skph
+                        : widget.word.czph,
+                    style: const TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey,
+                        fontStyle: FontStyle.italic),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(width: 16),
+            IconButton(
+              icon: const Icon(Icons.volume_up, color: Colors.blue),
+              onPressed: () {
+                ref.read(ttsServiceProvider).speak(widget.word.th);
+              },
+            ),
+          ],
         ),
         const Spacer(),
         Center(
@@ -46,15 +85,25 @@ class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
             child: GestureDetector(
               onPanUpdate: (details) {
                 setState(() {
-                  RenderBox renderBox = context.findRenderObject() as RenderBox;
-                  _points.add(renderBox.globalToLocal(details.globalPosition));
+                  final localPos = details.localPosition;
+                  if (localPos.dx >= 0 &&
+                      localPos.dx <= 300 &&
+                      localPos.dy >= 0 &&
+                      localPos.dy <= 300) {
+                    _points.add(localPos);
+                  }
                 });
               },
               onPanEnd: (details) {
                 _points.add(null);
               },
               child: CustomPaint(
-                painter: _TracingPainter(_points, widget.word.th.isNotEmpty && _currentCharIndex < widget.word.th.length ? widget.word.th[_currentCharIndex] : '?'),
+                painter: _TracingPainter(
+                    _points,
+                    widget.word.th.isNotEmpty &&
+                            _currentCharIndex < widget.word.th.length
+                        ? widget.word.th[_currentCharIndex]
+                        : '?'),
                 size: const Size(300, 300),
               ),
             ),
@@ -70,24 +119,41 @@ class _CharacterTracingWidgetState extends State<CharacterTracingWidget> {
                   _points.clear();
                 });
               },
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.grey.shade200, foregroundColor: Colors.black),
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.grey.shade200,
+                  foregroundColor: Colors.black),
               child: const Text('Vymazať'),
             ),
             ElevatedButton(
               onPressed: () {
-                if (widget.word.th.isNotEmpty && _currentCharIndex < widget.word.th.length - 1) {
+                if (_points.where((p) => p != null).length <= 10) {
+                  widget.onAnswer(false);
+                  return;
+                }
+                if (widget.word.th.isNotEmpty &&
+                    _currentCharIndex < widget.word.th.length - 1) {
                   setState(() {
                     _currentCharIndex++;
                     _points.clear();
                   });
                 } else {
-                  widget.onAnswer(_points.where((p) => p != null).length > 10);
+                  setState(() => _isSuccess = true);
+                  ref.read(ttsServiceProvider).speak(widget.word.th);
+                  Future.delayed(const Duration(seconds: 1), () {
+                    widget.onAnswer(true);
+                  });
                 }
               },
-              child: Text(_currentCharIndex < widget.word.th.length - 1 ? 'Ďalší znak' : 'Hotovo'),
+              child: Text(_currentCharIndex < widget.word.th.length - 1
+                  ? 'Ďalší znak'
+                  : 'Hotovo'),
             ),
           ],
         ),
+        if (_isSuccess) ...[
+          const SizedBox(height: 16),
+          const Icon(Icons.check_circle, color: Colors.green, size: 48),
+        ],
         const Spacer(),
       ],
     );

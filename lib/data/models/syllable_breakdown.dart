@@ -35,10 +35,13 @@ class SyllableBreakdown {
   String get vowelPatternChar => _extractChar(vowelPattern);
   String get vowelPatternPhonetic => _extractPhonetic(vowelPattern);
 
+  bool get isImplicitVowel => vowelPattern.startsWith("(implicit");
+  String get vowelExplanation => isImplicitVowel ? (vowelPattern.contains("'o'") ? "skryté 'o'" : "skryté 'a'") : "";
+
   String _extractChar(String s) {
     if (s.isEmpty) return '';
     if (s.startsWith("(implicit 'a')") || s.startsWith("(implicit 'o')")) {
-        return s.split(') ').first + ')';
+        return '';
     }
     final match = RegExp(r'^([^\s(]+)').firstMatch(s);
     if (match != null) {

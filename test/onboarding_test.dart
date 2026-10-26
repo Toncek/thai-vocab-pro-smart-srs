@@ -4,7 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 
 void main() {
-  test('OnboardingNotifier correctly updates state and SharedPreferences', () async {
+  test('OnboardingNotifier correctly updates state and SharedPreferences',
+      () async {
     SharedPreferences.setMockInitialValues({'hasSeenOnboarding': false});
 
     final container = ProviderContainer();

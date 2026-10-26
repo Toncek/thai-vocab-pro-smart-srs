@@ -7,7 +7,8 @@ import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 
 void main() {
-  testWidgets('AdventureMapTabWidget renders correctly when loading', (WidgetTester tester) async {
+  testWidgets('AdventureMapTabWidget renders correctly when loading',
+      (WidgetTester tester) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         ProviderScope(

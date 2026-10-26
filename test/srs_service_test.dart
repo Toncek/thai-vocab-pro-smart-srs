@@ -47,7 +47,9 @@ void main() {
       expect(b.nextReviewDate, base.add(const Duration(days: 8)));
     });
 
-    test('third success: interval = round(round(previous interval * new ease) * 1.3)', () {
+    test(
+        'third success: interval = round(round(previous interval * new ease) * 1.3)',
+        () {
       final s0 = seed();
       final s1 = svc.review(s0, 4, now: base);
       final s2 = svc.review(s1, 4, now: base);
@@ -64,7 +66,8 @@ void main() {
 
   group('failure / lapse', () {
     test('rating 0 resets repetitions and interval for same-day review', () {
-      final progressed = svc.review(svc.review(seed(), 4, now: base), 4, now: base);
+      final progressed =
+          svc.review(svc.review(seed(), 4, now: base), 4, now: base);
       final lapse = svc.review(progressed, 0, now: base);
       expect(lapse.repetitions, 0);
       expect(lapse.interval, 0);

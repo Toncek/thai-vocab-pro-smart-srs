@@ -18,16 +18,23 @@ void main() {
   });
 
   test('calculates chapter stats correctly', () async {
-    await db.into(db.chapters).insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
-    for(int i = 1; i <= 6; i++) {
-        await db.into(db.words).insert(WordsCompanion.insert(
-          chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'
-        ));
+    await db
+        .into(db.chapters)
+        .insert(ChaptersCompanion.insert(name: 'Ch1', orderIndex: 1));
+    for (int i = 1; i <= 6; i++) {
+      await db.into(db.words).insert(WordsCompanion.insert(
+          chapterId: 1, cz: 'A', sk: 'A', th: 'A', czph: 'A', skph: 'A'));
     }
 
     // word 1: hidden
     await repo.updateCardProgress(CardProgressData(
-      wordId: 1, easeFactor: 2.5, interval: 1, repetitions: 0, nextReviewDate: DateTime.now(), isHidden: true, isSynced: false,
+      wordId: 1,
+      easeFactor: 2.5,
+      interval: 1,
+      repetitions: 0,
+      nextReviewDate: DateTime.now(),
+      isHidden: true,
+      isSynced: false,
     ));
 
     // word 2: new
@@ -35,22 +42,50 @@ void main() {
 
     // word 3: learning, not due
     await repo.updateCardProgress(CardProgressData(
-      wordId: 3, easeFactor: 2.5, interval: 3, repetitions: 1, nextReviewDate: DateTime.now().add(const Duration(days: 1)), isHidden: false, lastRating: 3, isSynced: false,
+      wordId: 3,
+      easeFactor: 2.5,
+      interval: 3,
+      repetitions: 1,
+      nextReviewDate: DateTime.now().add(const Duration(days: 1)),
+      isHidden: false,
+      lastRating: 3,
+      isSynced: false,
     ));
 
     // word 4: learning, due
     await repo.updateCardProgress(CardProgressData(
-      wordId: 4, easeFactor: 2.5, interval: 3, repetitions: 1, nextReviewDate: DateTime.now().subtract(const Duration(days: 1)), isHidden: false, lastRating: 3, isSynced: false,
+      wordId: 4,
+      easeFactor: 2.5,
+      interval: 3,
+      repetitions: 1,
+      nextReviewDate: DateTime.now().subtract(const Duration(days: 1)),
+      isHidden: false,
+      lastRating: 3,
+      isSynced: false,
     ));
 
     // word 5: learned, not due
     await repo.updateCardProgress(CardProgressData(
-      wordId: 5, easeFactor: 2.5, interval: 10, repetitions: 3, nextReviewDate: DateTime.now().add(const Duration(days: 1)), isHidden: false, lastRating: 4, isSynced: false,
+      wordId: 5,
+      easeFactor: 2.5,
+      interval: 10,
+      repetitions: 3,
+      nextReviewDate: DateTime.now().add(const Duration(days: 1)),
+      isHidden: false,
+      lastRating: 4,
+      isSynced: false,
     ));
 
     // word 6: learned, due
     await repo.updateCardProgress(CardProgressData(
-      wordId: 6, easeFactor: 2.5, interval: 10, repetitions: 3, nextReviewDate: DateTime.now().subtract(const Duration(days: 1)), isHidden: false, lastRating: 4, isSynced: false,
+      wordId: 6,
+      easeFactor: 2.5,
+      interval: 10,
+      repetitions: 3,
+      nextReviewDate: DateTime.now().subtract(const Duration(days: 1)),
+      isHidden: false,
+      lastRating: 4,
+      isSynced: false,
     ));
 
     final stats = await repo.getChapterStats(1);
