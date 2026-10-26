@@ -71,7 +71,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 class _FlashcardsTabWidget extends ConsumerWidget {
-  const HomeScreen({super.key});
+  const _FlashcardsTabWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -387,7 +387,6 @@ class _FlashcardsTabWidget extends ConsumerWidget {
               ),
             ),
           ),
-        ),
       ),
     );
   }
