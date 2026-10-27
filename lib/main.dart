@@ -6,6 +6,7 @@ import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/screens/home_screen.dart';
 import 'package:thajcina/ui/screens/onboarding_screen.dart';
+import 'package:thajcina/ui/screens/welcome_splash_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';

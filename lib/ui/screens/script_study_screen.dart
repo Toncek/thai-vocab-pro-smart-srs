@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
-import 'package:thajcina/ui/widgets/character_tracing_widget.dart';
-import 'package:thajcina/ui/widgets/syllable_builder_widget.dart';
+import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
+import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
 
 class ScriptStudyScreen extends ConsumerStatefulWidget {
@@ -73,13 +74,13 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                         CharacterTracingWidget(
                           key: ValueKey('trace_$_currentIndex'),
                           consonant: _consonants[_currentIndex],
-                          isGuided: true,
-                          onComplete: _nextStep,
+                          onAnswer: (_) => _nextStep(),
                         )
                       else
-                        SyllableBuilderWidget(
+                        SyllableLegoGame(
                           key: ValueKey('build_$_currentIndex'),
-                          syllable: SyllableBreakdown(
+                          word: const Word(id: 0, chapterId: 0, cz: '', sk: '', th: '', czph: '', skph: '', syllablesJson: null),
+                          explicitSyllable: SyllableBreakdown(
                             rawSyllable: _consonants[_currentIndex].char,
                             initialConsonant: _consonants[_currentIndex].char,
                             vowelPattern: "a",
@@ -87,7 +88,7 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                             toneMark: "",
                             transcribedSyllable: _consonants[_currentIndex].initial + "a",
                           ),
-                          onComplete: _nextStep,
+                          onAnswer: (_) => _nextStep(),
                         ),
                     ],
                   ),

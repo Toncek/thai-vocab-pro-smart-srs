@@ -7,10 +7,11 @@ import 'package:thajcina/services/app_settings_service.dart';
 
 class SyllableLegoGame extends ConsumerStatefulWidget {
   final Word word;
+  final SyllableBreakdown? explicitSyllable;
   final Function(bool) onAnswer;
 
   const SyllableLegoGame(
-      {super.key, required this.word, required this.onAnswer});
+      {super.key, required this.word, this.explicitSyllable, required this.onAnswer});
 
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
@@ -34,18 +35,22 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   }
 
   void _setupGame() {
-    final syllables = widget.word.parsedSyllables;
-    if (syllables.isEmpty) {
-      _targetSyllable = SyllableBreakdown(
-        rawSyllable: widget.word.th,
-        initialConsonant: widget.word.th,
-        vowelPattern: '',
-        finalConsonant: '',
-        toneMark: '',
-        transcribedSyllable: widget.word.czph,
-      );
+    if (widget.explicitSyllable != null) {
+      _targetSyllable = widget.explicitSyllable!;
     } else {
-      _targetSyllable = syllables.first;
+      final syllables = widget.word.parsedSyllables;
+      if (syllables.isEmpty) {
+        _targetSyllable = SyllableBreakdown(
+          rawSyllable: widget.word.th,
+          initialConsonant: widget.word.th,
+          vowelPattern: '',
+          finalConsonant: '',
+          toneMark: '',
+          transcribedSyllable: widget.word.czph,
+        );
+      } else {
+        _targetSyllable = syllables.first;
+      }
     }
 
     _availablePieces = [];
