@@ -10,14 +10,41 @@ import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
 import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
 import 'package:thajcina/services/app_settings_service.dart';
 
-class AdventureMapTabWidget extends ConsumerWidget {
+class AdventureMapTabWidget extends ConsumerStatefulWidget {
   const AdventureMapTabWidget({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AdventureMapTabWidget> createState() => _AdventureMapTabWidgetState();
+}
+
+class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
+  final ScrollController _scrollController = ScrollController();
+  final Map<String, GlobalKey> _nodeKeys = {};
+
+  void _scrollToActiveNode(String activeNodeKey) {
+    final key = _nodeKeys[activeNodeKey];
+    if (key != null && key.currentContext != null) {
+      Scrollable.ensureVisible(
+        key.currentContext!,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+        alignment: 0.5,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final chaptersAsync = ref.watch(homeChaptersProvider);
     final streakAsync = ref.watch(streakProvider);
     final streak = streakAsync.value ?? 0;
+    final completedNodes = ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ?? [];
 
     return chaptersAsync.when(
       data: (chapters) {
@@ -39,8 +66,29 @@ class AdventureMapTabWidget extends ConsumerWidget {
           );
         }
 
-        return CustomScrollView(
-          slivers: [
+        String? firstUncompletedNodeKey;
+        for (final chapter in chapters) {
+          for (int i = 0; i < 4; i++) {
+            final key = 'chapter_${chapter.chapter.id}_node_$i';
+            if (!completedNodes.contains(key)) {
+              firstUncompletedNodeKey = key;
+              break;
+            }
+          }
+          if (firstUncompletedNodeKey != null) break;
+        }
+
+        return Scaffold(
+          floatingActionButton: firstUncompletedNodeKey != null
+              ? FloatingActionButton.extended(
+                  onPressed: () => _scrollToActiveNode(firstUncompletedNodeKey!),
+                  label: const Text('Pokračovať v ceste'),
+                  icon: const Icon(Icons.play_arrow),
+                )
+              : null,
+          body: CustomScrollView(
+            controller: _scrollController,
+            slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.only(top: 48, bottom: 16),
@@ -65,9 +113,9 @@ class AdventureMapTabWidget extends ConsumerWidget {
                             children: [
                               const Icon(Icons.emoji_events, color: Colors.amber),
                               const SizedBox(width: 4),
-                              const Text(
-                                '0',
-                                style: TextStyle(
+                              Text(
+                                '${completedNodes.length}',
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.amber,
@@ -105,17 +153,24 @@ class AdventureMapTabWidget extends ConsumerWidget {
                 ),
               ),
             ),
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  final item = chapters[index];
-                  return _AdventureChapterNode(item: item, ref: ref);
-                },
-                childCount: chapters.length,
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) {
+                    final item = chapters[index];
+                    return _AdventureChapterNode(
+                      item: item,
+                      ref: ref,
+                      completedNodes: completedNodes,
+                      activeNodeKey: firstUncompletedNodeKey,
+                      nodeKeys: _nodeKeys,
+                    );
+                  },
+                  childCount: chapters.length,
+                ),
               ),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 100)),
-          ],
+              const SliverToBoxAdapter(child: SizedBox(height: 100)),
+            ],
+          ),
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -127,8 +182,17 @@ class AdventureMapTabWidget extends ConsumerWidget {
 class _AdventureChapterNode extends StatelessWidget {
   final ChapterWithStats item;
   final WidgetRef ref;
+  final List<String> completedNodes;
+  final String? activeNodeKey;
+  final Map<String, GlobalKey> nodeKeys;
 
-  const _AdventureChapterNode({required this.item, required this.ref});
+  const _AdventureChapterNode({
+    required this.item,
+    required this.ref,
+    required this.completedNodes,
+    required this.activeNodeKey,
+    required this.nodeKeys,
+  });
 
   void _launchGame(BuildContext context, int nodeIndex) async {
     await Navigator.push(
@@ -197,51 +261,39 @@ class _AdventureChapterNode extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 // Path of 4 stepping stones
-                Consumer(builder: (context, ref, child) {
-                  final completedNodes = ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ?? [];
-
+                Builder(builder: (context) {
                   bool isCompleted(int nodeIndex) {
                     return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
+                  }
+                  
+                  String nodeKey(int nodeIndex) => 'chapter_${item.chapter.id}_node_$nodeIndex';
+                  
+                  Widget buildStone(int index, IconData icon, String label, Color stoneColor, double offsetX) {
+                    final keyStr = nodeKey(index);
+                    final key = nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
+                    return _SteppingStone(
+                      key: key,
+                      nodeIndex: index,
+                      icon: icon,
+                      label: label,
+                      onTap: () => _launchGame(context, index),
+                      stoneColor: stoneColor,
+                      offsetX: offsetX,
+                      isCompleted: isCompleted(index),
+                      isActive: activeNodeKey == keyStr,
+                    );
                   }
 
                   return Center(
                     child: Column(
                       children: [
-                        _SteppingStone(
-                          icon: Icons.menu_book_rounded,
-                          label: "Nové slovíčka\n& Výslovnosť",
-                          onTap: () => _launchGame(context, 0),
-                          stoneColor: Colors.blue.shade400,
-                          offsetX: -40,
-                          isCompleted: isCompleted(0),
-                        ),
+                        buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
                         const SizedBox(height: 20),
-                        _SteppingStone(
-                          icon: Icons.extension,
-                          label: "Písmo\n& Slabiky",
-                          onTap: () => _launchGame(context, 1),
-                          stoneColor: Colors.purple.shade400,
-                          offsetX: 0,
-                          isCompleted: isCompleted(1),
-                        ),
+                        buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
                         const SizedBox(height: 20),
-                        _SteppingStone(
-                          icon: Icons.edit_rounded,
-                          label: "Písanie\n& Stavba viet",
-                          onTap: () => _launchGame(context, 2),
-                          stoneColor: Colors.orange.shade400,
-                          offsetX: 40,
-                          isCompleted: isCompleted(2),
-                        ),
+                        buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
                         const SizedBox(height: 20),
-                        _SteppingStone(
-                          icon: Icons.headphones,
-                          label: "Posluch\n& Opakovanie",
-                          onTap: () => _launchGame(context, 3),
-                          stoneColor: Colors.teal.shade400,
-                          offsetX: 0,
-                          isCompleted: isCompleted(3),
-                        ),
+                        buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
                       ],
                     ),
                   );
@@ -257,24 +309,40 @@ class _AdventureChapterNode extends StatelessWidget {
 }
 
 class _SteppingStone extends StatelessWidget {
+  final int nodeIndex;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
   final double offsetX;
   final Color stoneColor;
   final bool isCompleted;
+  final bool isActive;
 
   const _SteppingStone({
+    super.key,
+    required this.nodeIndex,
     required this.icon,
     required this.label,
     required this.onTap,
     this.offsetX = 0,
     required this.stoneColor,
     this.isCompleted = false,
+    this.isActive = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    int goldCrowns = 0;
+    if (isCompleted) {
+      if (nodeIndex == 0) {
+        goldCrowns = 1;
+      } else if (nodeIndex == 1 || nodeIndex == 2) {
+        goldCrowns = 2;
+      } else if (nodeIndex == 3) {
+        goldCrowns = 3;
+      }
+    }
+
     return Transform.translate(
       offset: Offset(offsetX, 0),
       child: Column(
@@ -282,26 +350,28 @@ class _SteppingStone extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.emoji_events, size: 16, color: isCompleted ? Colors.amber.shade300 : Colors.grey.shade300),
-              Icon(Icons.emoji_events, size: 20, color: isCompleted ? Colors.amber.shade500 : Colors.grey.shade300),
-              Icon(Icons.emoji_events, size: 16, color: isCompleted ? Colors.amber.shade300 : Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 2 ? Colors.amber.shade300 : Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 20, color: goldCrowns >= 1 ? Colors.amber.shade500 : Colors.grey.shade300),
+              Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 3 ? Colors.amber.shade300 : Colors.grey.shade300),
             ],
           ),
           const SizedBox(height: 4),
           GestureDetector(
             onTap: onTap,
             child: Container(
-              width: 60,
-              height: 60,
+              width: isActive ? 68 : 60,
+              height: isActive ? 68 : 60,
               decoration: BoxDecoration(
                 color: stoneColor,
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 3),
-                boxShadow: const [
-                  BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4))
+                border: Border.all(color: isActive ? Colors.yellowAccent : Colors.white, width: isActive ? 4 : 3),
+                boxShadow: [
+                  if (isActive)
+                    BoxShadow(color: Colors.yellowAccent.withValues(alpha: 0.6), blurRadius: 12, spreadRadius: 4),
+                  const BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4))
                 ],
               ),
-              child: Icon(icon, color: Colors.white, size: 30),
+              child: Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
             ),
           ),
           const SizedBox(height: 8),

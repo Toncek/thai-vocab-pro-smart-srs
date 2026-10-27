@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 enum MascotState { idle, jumping, bow, celebration, mistake }
 
@@ -71,7 +72,6 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
       case MascotState.mistake:
       case MascotState.jumping:
       case MascotState.idle:
-      default:
         if (widget.state == MascotState.idle &&
             DateTime.now().second % 5 == 0) {
           return 'assets/mascot/blink.png';
@@ -137,7 +137,7 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.themeSurface,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(16),
                 topRight: Radius.circular(16),
@@ -154,10 +154,10 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
             ),
             child: Text(
               widget.speechText!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: Colors.black87,
+                color: context.themeTextPrimary,
               ),
             ),
           ),

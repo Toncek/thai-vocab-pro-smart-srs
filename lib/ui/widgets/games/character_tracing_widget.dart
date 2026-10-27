@@ -37,6 +37,7 @@ class _CharacterTracingWidgetState
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         const Text(
           'Obkresľovanie znakov',
@@ -79,7 +80,7 @@ class _CharacterTracingWidgetState
             ),
           ],
         ),
-        const Spacer(),
+        const SizedBox(height: 16),
         Center(
           child: Container(
             width: 300,
@@ -129,6 +130,7 @@ class _CharacterTracingWidgetState
                 });
               },
               style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(120, 48),
                   backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade700 : Colors.grey.shade200,
                   foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
               child: const Text('Zmazať'),
@@ -152,6 +154,7 @@ class _CharacterTracingWidgetState
                 }
               },
               style: ElevatedButton.styleFrom(
+                minimumSize: const Size(140, 48),
                 backgroundColor: _points.where((p) => p != null).length > 10 ? Colors.green : Colors.blue,
                 foregroundColor: Colors.white,
               ),
@@ -165,7 +168,7 @@ class _CharacterTracingWidgetState
           const SizedBox(height: 16),
           const Icon(Icons.check_circle, color: Colors.green, size: 48),
         ],
-        const Spacer(),
+        const SizedBox(height: 16),
       ],
     );
   }

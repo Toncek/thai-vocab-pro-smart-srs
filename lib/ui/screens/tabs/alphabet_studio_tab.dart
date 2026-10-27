@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/services/script_curriculum_service.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
-
-final scriptCurriculumProvider = Provider((ref) => ScriptCurriculumService());
 
 class AlphabetStudioTabWidget extends ConsumerStatefulWidget {
   const AlphabetStudioTabWidget({super.key});
@@ -20,11 +20,32 @@ class AlphabetStudioTabWidget extends ConsumerStatefulWidget {
 class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidget>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  final Set<String> _masteredCharacters = {};
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _loadMastery();
+  }
+
+  Future<void> _loadMastery() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList('mastered_characters') ?? [];
+    setState(() {
+      _masteredCharacters.addAll(list);
+    });
+  }
+
+  Future<void> _markMastered(String char) async {
+    if (_masteredCharacters.contains(char)) return;
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList('mastered_characters') ?? [];
+    list.add(char);
+    await prefs.setStringList('mastered_characters', list);
+    setState(() {
+      _masteredCharacters.add(char);
+    });
   }
 
   @override
@@ -33,23 +54,14 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
     super.dispose();
   }
 
-  ScriptConsonant _mapToConsonant(Map<String, String> data) {
-    return ScriptConsonant(
-      char: data['char'] ?? '',
-      name: data['name'] ?? '',
-      meaning: '',
-      consonantClass: data['class'] ?? '',
-      initial: data['initialSound'] ?? '',
-      finalSound: data['finalSound'] ?? '',
-      hint: data['tip'] ?? '',
-      explanation: data['tip'] ?? '',
-      freq: 0,
-    );
-  }
+  void _showConsonantBottomSheet(ScriptConsonant data) async {
+    ref.read(ttsServiceProvider).speak(data.char);
+    _markMastered(data.char);
+    
+    final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char);
 
-  void _showConsonantBottomSheet(Map<String, String> data) {
-    ref.read(ttsServiceProvider).speak(data['char'] ?? '');
-
+    if (!mounted) return;
+    
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -57,111 +69,142 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
       builder: (context) {
         return Container(
           height: MediaQuery.of(context).size.height * 0.85,
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          decoration: BoxDecoration(
+            color: context.themeSurface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    data['char'] ?? '',
-                    style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
-                    onPressed: () {
-                      ref.read(ttsServiceProvider).speak(data['char'] ?? '');
-                    },
-                  ),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      data.char,
+                      style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                      onPressed: () {
+                        ref.read(ttsServiceProvider).speak(data.char);
+                      },
+                    ),
+                  ],
+                ),
+                Text(
+                  data.name,
+                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _InfoChip(label: 'Trieda', value: data.consonantClass),
+                    _InfoChip(label: 'Začiatok', value: data.initial),
+                    _InfoChip(label: 'Koniec', value: data.finalSound),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(data.hint, style: const TextStyle(fontSize: 16)),
+                if (exampleWords.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  const Text('Príklady:', style: TextStyle(fontWeight: FontWeight.bold)),
+                  ...exampleWords.take(2).map((w) => Text('${w.th} - ${w.sk}')),
                 ],
-              ),
-              Text(
-                data['name'] ?? '',
-                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _InfoChip(label: 'Trieda', value: data['class'] ?? ''),
-                  _InfoChip(label: 'Začiatok', value: data['initialSound'] ?? ''),
-                  _InfoChip(label: 'Koniec', value: data['finalSound'] ?? ''),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(data['tip'] ?? '', style: const TextStyle(fontSize: 16)),
-              const SizedBox(height: 32),
-              Expanded(
-                child: CharacterTracingWidget(
-                  consonant: _mapToConsonant(data),
+                const SizedBox(height: 16),
+                CharacterTracingWidget(
+                  consonant: data,
                   onAnswer: (_) {},
                 ),
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
-                child: const Text('Hotovo'),
-              ),
-            ],
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: ElevatedButton.styleFrom(minimumSize: const Size(200, 50)),
+                  child: const Text('Hotovo'),
+                ),
+              ],
+            ),
           ),
         );
       },
     );
   }
 
-  void _showVowelBottomSheet(Map<String, String> data) {
-    ref.read(ttsServiceProvider).speak(data['char'] ?? '');
+  void _showVowelBottomSheet(ScriptVowel data) async {
+    ref.read(ttsServiceProvider).speak(data.char);
+    _markMastered(data.char);
+    
+    final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char.replaceAll('-', ''));
 
+    if (!mounted) return;
+    
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          height: MediaQuery.of(context).size.height * 0.6,
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          height: MediaQuery.of(context).size.height * 0.85,
+          decoration: BoxDecoration(
+            color: context.themeSurface,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    data['char'] ?? '',
-                    style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
-                    onPressed: () {
-                      ref.read(ttsServiceProvider).speak(data['char'] ?? '');
-                    },
-                  ),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      data.char,
+                      style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                      onPressed: () {
+                        ref.read(ttsServiceProvider).speak(data.char);
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    _InfoChip(label: 'Výslovnosť', value: data.transcription),
+                    _InfoChip(label: 'Vysvetlenie', value: data.explanation),
+                  ],
+                ),
+                if (exampleWords.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  const Text('Príklady:', style: TextStyle(fontWeight: FontWeight.bold)),
+                  ...exampleWords.take(2).map((w) => Text('${w.th} - ${w.sk}')),
                 ],
-              ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  _InfoChip(label: 'Výslovnosť', value: data['phonetic'] ?? ''),
-                  _InfoChip(label: 'Dĺžka', value: data['length'] ?? ''),
-                  _InfoChip(label: 'Pozícia', value: data['position'] ?? ''),
-                ],
-              ),
-              const Spacer(),
-              ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(),
-                style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
-                child: const Text('Hotovo'),
-              ),
-            ],
+                const SizedBox(height: 16),
+                CharacterTracingWidget(
+                  consonant: ScriptConsonant(
+                    char: data.char,
+                    name: data.name,
+                    meaning: '',
+                    consonantClass: '',
+                    initial: data.transcription,
+                    finalSound: '',
+                    hint: '',
+                    explanation: '',
+                    freq: 0,
+                  ),
+                  onAnswer: (_) {},
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: ElevatedButton.styleFrom(minimumSize: const Size(200, 50)),
+                  child: const Text('Hotovo'),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -170,7 +213,7 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
 
   @override
   Widget build(BuildContext context) {
-    final curriculum = ref.watch(scriptCurriculumProvider);
+    final curriculumAsync = ref.watch(scriptModulesProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -187,114 +230,145 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
           ],
         ),
       ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          // Consonants Tab
-          GridView.builder(
-            padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 0.8,
-            ),
-            itemCount: curriculum.consonants.length,
-            itemBuilder: (context, index) {
-              final cons = curriculum.consonants[index];
-              return InkWell(
-                onTap: () => _showConsonantBottomSheet(cons),
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade300),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(cons['char']!, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
-                      Text('${cons['initialSound']} \u2192 ${cons['finalSound']}', style: const TextStyle(fontSize: 12)),
-                      const SizedBox(height: 4),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: _getClassColor(cons['class']!),
-                          borderRadius: BorderRadius.circular(4),
+      body: curriculumAsync.when(
+        data: (curriculum) => TabBarView(
+          controller: _tabController,
+          children: [
+            // Consonants Tab
+            GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+                childAspectRatio: 0.8,
+              ),
+              itemCount: curriculum.consonants.length,
+              itemBuilder: (context, index) {
+                final cons = curriculum.consonants[index];
+                final isMastered = _masteredCharacters.contains(cons.char);
+                return InkWell(
+                  onTap: () => _showConsonantBottomSheet(cons),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: context.themeSurface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey.shade300),
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
+                    ),
+                    child: Stack(
+                      children: [
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(cons.char, style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: context.themeTextPrimary)),
+                              const SizedBox(height: 4),
+                              Text('${cons.initial} \u2192 ${cons.finalSound}', style: TextStyle(fontSize: 12, color: context.themeTextSecondary)),
+                              const SizedBox(height: 4),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: _getClassColor(cons.consonantClass),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  cons.consonantClass,
+                                  style: const TextStyle(fontSize: 10, color: Colors.white),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                        child: Text(
-                          cons['class']!,
-                          style: const TextStyle(fontSize: 10, color: Colors.white),
+                        if (isMastered)
+                          const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(Icons.check_circle, color: Colors.green, size: 16),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            // Vowels Tab
+            GridView.builder(
+              padding: const EdgeInsets.all(16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+              ),
+              itemCount: curriculum.vowels.length,
+              itemBuilder: (context, index) {
+                final vow = curriculum.vowels[index];
+                final isMastered = _masteredCharacters.contains(vow.char);
+                return InkWell(
+                  onTap: () => _showVowelBottomSheet(vow),
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: context.themeSurface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.grey.shade300),
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
+                    ),
+                    child: Stack(
+                      children: [
+                        Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(vow.char, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.themeTextPrimary)),
+                              const SizedBox(height: 4),
+                              Text(vow.transcription, style: TextStyle(fontSize: 12, color: context.themeTextSecondary)),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                        if (isMastered)
+                          const Positioned(
+                            top: 8,
+                            right: 8,
+                            child: Icon(Icons.check_circle, color: Colors.green, size: 16),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
-          ),
-
-          // Vowels Tab
-          GridView.builder(
-            padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
+                );
+              },
             ),
-            itemCount: curriculum.vowels.length,
-            itemBuilder: (context, index) {
-              final vow = curriculum.vowels[index];
-              return InkWell(
-                onTap: () => _showVowelBottomSheet(vow),
-                borderRadius: BorderRadius.circular(12),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade300),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(vow['char']!, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 4),
-                      Text(vow['phonetic']!, style: const TextStyle(fontSize: 12)),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
 
-          // Tracing Training Tab
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text('Vyber si náhodný znak na precvičenie', style: TextStyle(fontSize: 16)),
-                const SizedBox(height: 32),
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.shuffle),
-                  label: const Text('Náhodný znak'),
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    textStyle: const TextStyle(fontSize: 18),
+            // Tracing Training Tab
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('Vyber si náhodný znak na precvičenie', style: TextStyle(fontSize: 16)),
+                  const SizedBox(height: 32),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.shuffle),
+                    label: const Text('Náhodný znak'),
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      textStyle: const TextStyle(fontSize: 18),
+                    ),
+                    onPressed: () {
+                      if (curriculum.consonants.isEmpty) return;
+                      final random = Random();
+                      final cons = curriculum.consonants[random.nextInt(curriculum.consonants.length)];
+                      _showConsonantBottomSheet(cons);
+                    },
                   ),
-                  onPressed: () {
-                    final random = Random();
-                    final cons = curriculum.consonants[random.nextInt(curriculum.consonants.length)];
-                    _showConsonantBottomSheet(cons);
-                  },
-                ),
-              ],
-            ),
-          )
-        ],
+                ],
+              ),
+            )
+          ],
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, s) => Center(child: Text('Error loading curriculum: $e')),
       ),
     );
   }
