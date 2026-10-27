@@ -99,4 +99,13 @@ class AppTexts {
   static String viewChaptersButton(String lang) => lang == 'sk' ? 'Pozrieť kapitoly' : 'Prohlédnout kapitoly';
 
   static String onboardingExampleMeaning(String lang) => lang == 'sk' ? 'Ahoj / Dobrý deň' : 'Ahoj / Dobrý den';
+
+  // Games & Adventure
+  static String victoryGoodJob(String lang) => lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!';
+  static String victorySubtext(String lang) => lang == 'sk' ? 'Pozri sa, čo si sa dnes naučil' : 'Podívej se, co ses dnes naučil';
+  static String newWordHeader(String lang) => lang == 'sk' ? 'Nové slovo! Ťukni pre prehratie' : 'Nové slovo! Klepni pro přehrání';
+  static String howToWrite(String lang) => lang == 'sk' ? 'Ako sa píše:' : 'Jak se píše:';
+  static String continueJourney(String lang) => lang == 'sk' ? 'Pokračovať v ceste' : 'Pokračovat v cestě';
+  static String practicedWordsCount(String lang, int count, int total) =>
+      lang == 'sk' ? '$count/$total precvičené' : '$count/$total procvičeno';
 }

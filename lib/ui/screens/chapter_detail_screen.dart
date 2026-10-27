@@ -11,7 +11,6 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
-import 'package:thajcina/ui/screens/script_study_screen.dart';
 import 'package:thajcina/data/models/script_element.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {

@@ -5,7 +5,6 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
-import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
 
 class ScriptStudyScreen extends ConsumerStatefulWidget {
@@ -85,7 +84,7 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                             vowelPattern: "a",
                             finalConsonant: "",
                             toneMark: "",
-                            transcribedSyllable: _consonants[_currentIndex].initial + "a",
+                            transcribedSyllable: '${_consonants[_currentIndex].initial}a',
                           ),
                           onAnswer: (_) => _nextStep(),
                         ),

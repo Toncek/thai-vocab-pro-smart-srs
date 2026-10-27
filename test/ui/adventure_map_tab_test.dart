@@ -11,20 +11,19 @@ import 'package:thajcina/data/models/chapter_with_stats.dart';
 void main() {
   testWidgets('AdventureMapTabWidget renders correctly when loading',
       (WidgetTester tester) async {
-    await tester.runAsync(() async {
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            homeChaptersProvider.overrideWith((ref) => Stream.value([])),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(body: AdventureMapTabWidget()),
-          ),
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          homeChaptersProvider.overrideWith((ref) => Stream.value([])),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AdventureMapTabWidget()),
         ),
-      );
-      await tester.pumpAndSettle();
-    });
+      ),
+    );
+
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('Nenašli sa žiadne lekcie.'), findsOneWidget);
   });

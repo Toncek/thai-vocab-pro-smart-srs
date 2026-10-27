@@ -61,7 +61,7 @@ class _AlphabetOverviewContent extends StatelessWidget {
           width: 40,
           height: 4,
           decoration: BoxDecoration(
-            color: Colors.grey.withOpacity(0.3),
+            color: Colors.grey.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -119,7 +119,7 @@ class _AlphabetOverviewContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: context.themeBackground,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: context.themeTextSecondary.withOpacity(0.1)),
+            border: Border.all(color: context.themeTextSecondary.withValues(alpha: 0.1)),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

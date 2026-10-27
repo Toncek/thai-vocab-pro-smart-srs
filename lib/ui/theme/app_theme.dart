@@ -52,7 +52,11 @@ extension ThemeContextX on BuildContext {
   Color get themePrimary => colorScheme.primary;
   Color get themeBackground => Theme.of(this).scaffoldBackgroundColor;
   Color get themeSurface => colorScheme.surface;
-  Color get themeTextPrimary => textTheme.bodyLarge?.color ?? Colors.white;
+  Color get themeTextPrimary =>
+      textTheme.bodyLarge?.color ??
+      (Theme.of(this).brightness == Brightness.dark
+          ? Colors.white
+          : const Color(0xFF1E293B));
   Color get themeTextSecondary => textTheme.bodyMedium?.color ?? Colors.grey;
 }
 
