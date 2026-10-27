@@ -51,16 +51,7 @@ class SyllableXRayWidget extends StatelessWidget {
           RichText(
             text: TextSpan(
               style: GoogleFonts.sarabun(fontSize: 22, height: 1.5),
-              children: [
-                if (s.initialConsonantChar.isNotEmpty)
-                  TextSpan(text: s.initialConsonantChar, style: const TextStyle(color: Colors.blue)),
-                if (s.vowelPatternChar.isNotEmpty)
-                  TextSpan(text: s.vowelPatternChar, style: const TextStyle(color: Colors.orange)),
-                if (s.finalConsonantChar.isNotEmpty)
-                  TextSpan(text: s.finalConsonantChar, style: const TextStyle(color: Colors.green)),
-                if (s.toneMark.isNotEmpty)
-                  TextSpan(text: s.toneMark, style: const TextStyle(color: Colors.purple)),
-              ],
+              children: _buildSyllableSpans(s),
             ),
           ),
           if (s.isImplicitVowel) ...[
@@ -77,5 +68,36 @@ class SyllableXRayWidget extends StatelessWidget {
     );
   }
 
+  List<TextSpan> _buildSyllableSpans(SyllableBreakdown s) {
+    final spans = <TextSpan>[];
 
+    final initialList = s.initialConsonantChar.split('');
+    final vowelList = s.vowelPatternChar.split('');
+    final finalList = s.finalConsonantChar.split('');
+    final toneList = s.toneMark.split('');
+
+    for (var i = 0; i < s.rawSyllable.length; i++) {
+      final char = s.rawSyllable[i];
+
+      Color color = Colors.grey;
+
+      if (toneList.contains(char)) {
+        color = Colors.purple;
+        toneList.remove(char);
+      } else if (vowelList.contains(char)) {
+        color = Colors.orange;
+        vowelList.remove(char);
+      } else if (initialList.contains(char)) {
+        color = Colors.blue;
+        initialList.remove(char);
+      } else if (finalList.contains(char)) {
+        color = Colors.green;
+        finalList.remove(char);
+      }
+
+      spans.add(TextSpan(text: char, style: TextStyle(color: color)));
+    }
+
+    return spans;
+  }
 }
