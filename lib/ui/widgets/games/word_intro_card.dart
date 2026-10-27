@@ -21,6 +21,14 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
   bool _audioPlayed = false;
 
   @override
+  void didUpdateWidget(covariant WordIntroCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.word.id != widget.word.id) {
+      _audioPlayed = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final settings = ref.watch(appSettingsStateProvider).value;
     final showPhonetics = settings?.showPhoneticsInGames ?? true;
@@ -33,107 +41,109 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
       });
     }
 
-    return Column(
-      children: [
-        const SizedBox(height: 8),
-        const Text(
-          'Nové slovo! Ťukni pre prehratie',
-          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 12),
-        Expanded(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              decoration: BoxDecoration(
-                color: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.blue.withValues(alpha: 0.1)
-                    : Colors.blue.shade50,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
-                boxShadow: const [
-                  BoxShadow(
-                      color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
-                ],
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.school, size: 40, color: Colors.blue),
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.word.th,
-                    style: const TextStyle(
-                        fontSize: 34, fontWeight: FontWeight.bold, height: 1.3),
-                    textAlign: TextAlign.center,
-                  ),
-                  if (showPhonetics) ...[
-                    const SizedBox(height: 6),
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: IntrinsicHeight(
+        child: Column(
+          children: [
+            const SizedBox(height: 8),
+            const Text(
+              'Nové slovo! Ťukni pre prehratie',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? Colors.blue.withValues(alpha: 0.1)
+                      : Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
+                  boxShadow: const [
+                    BoxShadow(
+                        color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
+                  ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.school, size: 40, color: Colors.blue),
+                    const SizedBox(height: 8),
                     Text(
-                      widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
+                      widget.word.th,
                       style: const TextStyle(
-                          fontSize: 18,
-                          color: Colors.grey,
-                          fontStyle: FontStyle.italic),
+                          fontSize: 34, fontWeight: FontWeight.bold, height: 1.3),
                       textAlign: TextAlign.center,
                     ),
-                  ],
-                  const SizedBox(height: 10),
-                  Text(
-                    widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
-                    style:
-                        const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 12),
-                  if (widget.word.parsedSyllables.isNotEmpty) ...[
-                    const Divider(),
-                    const SizedBox(height: 8),
-                    SyllableXRayWidget(word: widget.word),
-                    const SizedBox(height: 12),
-                  ],
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      IconButton(
-                        iconSize: 40,
-                        icon: const Icon(Icons.volume_up, color: Colors.blue),
-                        onPressed: () =>
-                            ref.read(ttsServiceProvider).speak(widget.word.th),
-                      ),
-                      const SizedBox(width: 24),
-                      IconButton(
-                        iconSize: 40,
-                        icon: const Icon(Icons.pets, color: Colors.green),
-                        onPressed: () => ref
-                            .read(ttsServiceProvider)
-                            .speak(widget.word.th, rate: 0.6), // slower rate
+                    if (showPhonetics) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
+                        style: const TextStyle(
+                            fontSize: 18,
+                            color: Colors.grey,
+                            fontStyle: FontStyle.italic),
+                        textAlign: TextAlign.center,
                       ),
                     ],
-                  ),
-                ],
+                    const SizedBox(height: 10),
+                    Text(
+                      widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
+                      style:
+                          const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    if (widget.word.parsedSyllables.isNotEmpty) ...[
+                      const Divider(),
+                      const SizedBox(height: 8),
+                      SyllableXRayWidget(word: widget.word),
+                      const SizedBox(height: 12),
+                    ],
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          iconSize: 40,
+                          icon: const Icon(Icons.volume_up, color: Colors.blue),
+                          onPressed: () =>
+                              ref.read(ttsServiceProvider).speak(widget.word.th),
+                        ),
+                        const SizedBox(width: 24),
+                        IconButton(
+                          iconSize: 40,
+                          icon: const Icon(Icons.pets, color: Colors.green),
+                          onPressed: () => ref
+                              .read(ttsServiceProvider)
+                              .speak(widget.word.th, rate: 0.6), // slower rate
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
+            const SizedBox(height: 12),
+            ElevatedButton(
+              onPressed: widget.onContinue,
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(double.infinity, 52),
+                backgroundColor: Colors.blue,
+                foregroundColor: Colors.white,
+                shape:
+                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              ),
+              child: const Text('Pokračovať',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(height: 8),
+          ],
         ),
-        const SizedBox(height: 12),
-        ElevatedButton(
-          onPressed: widget.onContinue,
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(double.infinity, 52),
-            backgroundColor: Colors.blue,
-            foregroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          ),
-          child: const Text('Pokračovať',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-        ),
-        const SizedBox(height: 8),
-      ],
+      ),
     );
   }
 }
