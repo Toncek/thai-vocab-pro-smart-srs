@@ -6,12 +6,11 @@ import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/screens/home_screen.dart';
 import 'package:thajcina/ui/screens/onboarding_screen.dart';
+import 'package:thajcina/ui/screens/welcome_splash_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';
 import 'package:thajcina/services/notification_service.dart';
-
-const String kDataVersion = "1.0.2";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,13 +63,13 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
       await ref.read(notificationServiceProvider).init();
 
       final prefs = await SharedPreferences.getInstance();
-      final storedVersion = prefs.getString('data_version');
+      final storedVersion = prefs.getString('synced_content_version');
 
       final repo = ref.read(vocabRepositoryProvider);
 
-      if (storedVersion != kDataVersion) {
+      if (storedVersion != kCurrentContentVersion) {
         await repo.initializeFromAssets();
-        await prefs.setString('data_version', kDataVersion);
+        await prefs.setString('synced_content_version', kCurrentContentVersion);
       }
 
       if (mounted) {
@@ -92,18 +91,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CircularProgressIndicator(),
-              SizedBox(height: 16),
-              Text('Načítavam slovník...'),
-            ],
-          ),
-        ),
-      );
+      return const WelcomeSplashScreen();
     }
     
     if (errorMessage != null) {

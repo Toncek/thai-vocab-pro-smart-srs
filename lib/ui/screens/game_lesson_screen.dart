@@ -95,11 +95,6 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       body: stateAsync.when(
         data: (state) {
           if (state.isFinished) {
-            // Delay marking to avoid build during build
-            Future.microtask(() {
-              ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(widget.chapterId, widget.nodeIndex);
-              ref.invalidate(homeChaptersProvider);
-            });
             return VictorySummaryWidget(
               xp: state.xp,
               streak: state.streak,

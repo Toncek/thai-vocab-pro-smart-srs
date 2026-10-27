@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 
 enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening }
 
@@ -67,6 +69,11 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       final repo = ref.read(vocabRepositoryProvider);
       final words = await repo.getWordsForChapter(chapterId);
 
+      if (words.isEmpty) {
+        state = AsyncValue.data(GameLessonState(queue: [], chapterWords: words));
+        return;
+      }
+
       final wordIds = words.map((w) => w.id).toList();
       final progressMap = await repo.getProgressForWords(wordIds);
 
@@ -83,16 +90,35 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         return 0;
       });
 
-      final limitedWords = sortedWords.take(4).toList();
+      // Dynamic chunking: calculate batch based on nodeIndex
+      // The total chapter words should be partitioned into 4 batches since there are 4 nodes
+      // If there are less than 4 words, use what we have. Otherwise roughly size/4 per node.
+      final int length = sortedWords.length;
+      final int batchSize = (length / 4).ceil().clamp(3, 4).toInt();
+      final startIndex = length > 0 ? (nodeIndex * batchSize) % length : 0;
+      final limitedWords = <Word>[];
+      if (length > 0) {
+        for (int i = 0; i < batchSize; i++) {
+          final index = (startIndex + i) % length;
+          if (limitedWords.length < length) { // Prevent duplicates if sortedWords < batchSize
+              limitedWords.add(sortedWords[index]);
+          }
+        }
+      }
 
       final queue = <GameQuestion>[];
 
-      // Step 1: Intro for all
-      for (var word in limitedWords) {
+      // Introduce new words only if they haven't been seen yet
+      final unseenWords = limitedWords.where((word) {
+        final p = progressMap[word.id];
+        return p == null || p.lastRating == null;
+      }).toList();
+
+      for (var word in unseenWords) {
         queue.add(GameQuestion(word, GameType.intro));
       }
 
-      // Step 2: Match pairs for all these 4 words
+      // Step 2: Match pairs for all these words in batch
       for (var word in limitedWords) {
         queue.add(GameQuestion(word, GameType.matchPairs));
       }
@@ -147,6 +173,12 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
 
       final nextIndex = currentState.currentIndex + 1;
       if (nextIndex >= currentState.queue.length) {
+        final cId = chapterId;
+        final nId = nodeIndex;
+        if (cId != null && nId != null) {
+          ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(cId, nId);
+          ref.invalidate(homeChaptersProvider);
+        }
         state = AsyncValue.data(currentState.copyWith(
           isFinished: true,
           streak: currentState.streak + 1,

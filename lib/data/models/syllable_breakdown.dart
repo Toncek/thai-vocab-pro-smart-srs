@@ -35,7 +35,10 @@ class SyllableBreakdown {
   String get vowelPatternChar => _extractChar(vowelPattern);
   String get vowelPatternPhonetic => _extractPhonetic(vowelPattern);
 
-  bool get isImplicitVowel => vowelPattern.startsWith("(implicit");
+  bool get isKarant => toneMark == '์' || rawSyllable.contains('์');
+  bool get isSilent => isKarant;
+
+  bool get isImplicitVowel => !isSilent && vowelPattern.startsWith("(implicit");
   String get vowelExplanation => isImplicitVowel ? (vowelPattern.contains("'o'") ? "skryté 'o'" : "skryté 'a'") : "";
 
   String _extractChar(String s) {

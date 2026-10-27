@@ -10,7 +10,6 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
 import 'package:thajcina/data/models/script_element.dart';
-import 'package:thajcina/data/models/syllable_breakdown.dart';
 
 Future<Map<String, dynamic>> isolateJsonDecode(String json) {
   return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);
@@ -34,6 +33,7 @@ bool isLearnedCard(CardProgressData p) => !isNewCard(p) && p.interval >= 7;
 bool isDueCard(CardProgressData p, DateTime now) =>
     !isNewCard(p) && !p.nextReviewDate.isAfter(now);
 
+const String kCurrentContentVersion = "1.0.3";
 
 class VocabRepository {
   VocabRepository(this._db);
@@ -66,6 +66,32 @@ class VocabRepository {
       final raw = await rootBundle.loadString(path);
       await upsertChapterFromJson(raw);
     }
+
+    final scriptCurriculum = await getScriptCurriculum();
+    
+    await _db.transaction(() async {
+      final companions = <ScriptProgressCompanion>[];
+      final now = DateTime.now();
+      for (final cons in scriptCurriculum.consonants) {
+        companions.add(ScriptProgressCompanion.insert(
+          charId: cons.char,
+          readingNextReviewDate: now,
+          writingNextReviewDate: now,
+        ));
+      }
+      for (final vow in scriptCurriculum.vowels) {
+        companions.add(ScriptProgressCompanion.insert(
+          charId: vow.char,
+          readingNextReviewDate: now,
+          writingNextReviewDate: now,
+        ));
+      }
+      if (companions.isNotEmpty) {
+        await _db.batch((batch) {
+          batch.insertAllOnConflictUpdate(_db.scriptProgress, companions);
+        });
+      }
+    });
   }
 
   Future<void> upsertChapterFromJson(String jsonString) async {

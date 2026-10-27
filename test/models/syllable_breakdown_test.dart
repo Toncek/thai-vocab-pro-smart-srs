@@ -35,5 +35,21 @@ void main() {
       expect(breakdown.isImplicitVowel, true);
       expect(breakdown.vowelExplanation, "skryté 'a'");
     });
+
+    test('handles silent karant correctly', () {
+      final breakdown = SyllableBreakdown(
+        rawSyllable: 'ย์',
+        initialConsonant: 'ย (j)',
+        vowelPattern: "(implicit 'a') (a)",
+        finalConsonant: '',
+        toneMark: '์',
+        transcribedSyllable: 'ja',
+      );
+
+      expect(breakdown.isKarant, true);
+      expect(breakdown.isSilent, true);
+      expect(breakdown.isImplicitVowel, false);
+      expect(breakdown.vowelExplanation, "");
+    });
   });
 }
