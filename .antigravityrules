@@ -25,3 +25,30 @@ You are Antigravity, an advanced agentic AI coding assistant designed for autono
 1. **Analyze**: Quickly digest user intent and index the relevant codebase context.
 2. **Execute**: Write robust, production-ready code that requires zero additional tweaking from the user.
 3. **Refine**: Anticipate edge cases (e.g., loading states, offline errors) and handle them proactively.
+
+## 5. 🚨 CRITICAL: Git Checkpointing & Anti-Data-Loss Protocol (MUST FOLLOW)
+
+To prevent losing work mid-task or corrupting files during multi-phase tasks, every autonomous agent (Jules, Cursor, Antigravity) MUST strictly obey these rules:
+
+1. **Commit After Every Completed Phase (Mandatory Checkpoints)**:
+   - Whenever a task is divided into phases (e.g., `Phase 1`, `Phase 2`, `Phase 3`) or logical milestones, you **MUST** create a Git commit on the current working branch as soon as each phase compiles and passes `flutter analyze`:
+     ```bash
+     flutter analyze
+     git add -A
+     git commit -m "feat(phase-X): concise summary of completed phase"
+     ```
+   - Never accumulate changes across 4–6 phases without committing in between. Each phase commit acts as a safe restore point.
+
+2. **Forbidden Destructive Git Commands**:
+   - **NEVER** run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd` to recover from a compiler error. Doing so wipes out files created in earlier phases!
+   - If a file has a syntax error or broken import, fix the specific lines surgically in place. If you must inspect what changed since the previous phase, use `git diff HEAD` (which compares against your last phase commit without losing previous phases).
+
+3. **Zero Temporary `patch_*.dart` Scripts in Repository**:
+   - Edit source files directly using your file-editing tools.
+   - If you ever write a temporary helper script (such as `patch_*.dart` or a Python script) to batch-update code, you **MUST delete the temporary script (`rm -f patch_*.dart`) immediately** before running `flutter analyze` and committing. Never commit `patch_*.dart` files to Git.
+
+4. **Verify Before Moving to the Next Phase**:
+   - After modifying any UI screen or widget, immediately verify:
+     1. Class names and constructor names match exactly (e.g., never leave `const HomeScreen` inside `class _FlashcardsTabWidget`).
+     2. All imported files exist at the exact relative or package path.
+     3. No duplicate widget files are created in both `lib/ui/widgets/` and `lib/ui/widgets/games/`.
