@@ -34,6 +34,56 @@ class ScriptConsonant {
       freq: (json['freq'] as num?)?.toInt() ?? 0,
     );
   }
+
+  String localizedClass(String lang) {
+    if (consonantClass.toLowerCase() == 'mid' || consonantClass.toLowerCase() == 'stredná' || consonantClass.toLowerCase() == 'střední') {
+      return lang == 'sk' ? 'stredná' : 'střední';
+    }
+    if (consonantClass.toLowerCase() == 'high' || consonantClass.toLowerCase() == 'vysoká') {
+      return lang == 'sk' ? 'vysoká' : 'vysoká';
+    }
+    if (consonantClass.toLowerCase() == 'low' || consonantClass.toLowerCase() == 'nízka' || consonantClass.toLowerCase() == 'nízká') {
+      return lang == 'sk' ? 'nízka' : 'nízká';
+    }
+    return consonantClass;
+  }
+
+  String localizedExplanation(String lang) {
+    if (explanation.isEmpty) return '';
+    String cleaned = explanation.split('|')[0].split('/')[0].trim();
+    if (lang == 'sk') {
+      cleaned = cleaned
+          .replaceAll('Střední souhláska', 'Stredná spoluhláska')
+          .replaceAll('Vysoká souhláska', 'Vysoká spoluhláska')
+          .replaceAll('Nízká souhláska', 'Nízka spoluhláska')
+          .replaceAll('Zastaralá', 'Zastaraná')
+          .replaceAll('souhláska', 'spoluhláska')
+          .replaceAll('čte se', 'číta sa')
+          .replaceAll('čteme', 'čítame')
+          .replaceAll('s přídechem', 's prídychom')
+          .replaceAll('nahrazena', 'nahradená')
+          .replaceAll('zřídkavá', 'zriedkavá')
+          .replaceAll('Zřídkavá', 'Zriedkavá')
+          .replaceAll('na začátku', 'na začiatku')
+          .replaceAll('nebo', 'alebo');
+    } else {
+      cleaned = cleaned
+          .replaceAll('Stredná spoluhláska', 'Střední souhláska')
+          .replaceAll('Vysoká spoluhláska', 'Vysoká souhláska')
+          .replaceAll('Nízka spoluhláska', 'Nízká souhláska')
+          .replaceAll('Zastaraná', 'Zastaralá')
+          .replaceAll('spoluhláska', 'souhláska')
+          .replaceAll('číta sa', 'čte se')
+          .replaceAll('čítame', 'čteme')
+          .replaceAll('s prídychom', 's přídechem')
+          .replaceAll('nahradená', 'nahrazena')
+          .replaceAll('zriedkavá', 'zřídkavá')
+          .replaceAll('Zriedkavá', 'Zřídkavá')
+          .replaceAll('na začiatku', 'na začátku')
+          .replaceAll('alebo', 'nebo');
+    }
+    return cleaned;
+  }
 }
 
 class ScriptVowel {
@@ -62,6 +112,40 @@ class ScriptVowel {
       explanation: json['explanation'] as String? ?? '',
       freq: (json['freq'] as num?)?.toInt() ?? 0,
     );
+  }
+
+  String localizedExplanation(String lang) {
+    if (explanation.isEmpty) return '';
+    String cleaned = explanation.split('|')[0].split('/')[0].trim();
+    if (cleaned.endsWith('.')) {
+      cleaned = cleaned.substring(0, cleaned.length - 1).trim();
+    }
+    if (lang == 'sk') {
+      cleaned = cleaned
+          .replaceAll('Krátké', 'Krátke')
+          .replaceAll('Dlouhé', 'Dlhé')
+          .replaceAll('uprostřed', 'uprostred')
+          .replaceAll('dolní', 'dolné')
+          .replaceAll('jako samohláska', 'ako samohláska')
+          .replaceAll('spolu s tónem', 'spolu s tónom')
+          .replaceAll('část', 'časť')
+          .replaceAll('dlouhý ocásek', 'dlhý chvostík')
+          .replaceAll('kroužek', 'krúžok')
+          .replaceAll('přehlasované', 'prehlásené');
+    } else {
+      cleaned = cleaned
+          .replaceAll('Krátke', 'Krátké')
+          .replaceAll('Dlhé', 'Dlouhé')
+          .replaceAll('uprostred', 'uprostřed')
+          .replaceAll('dolné', 'dolní')
+          .replaceAll('ako samohláska', 'jako samohláska')
+          .replaceAll('spolu s tónom', 'spolu s tónem')
+          .replaceAll('časť', 'část')
+          .replaceAll('dlhý chvostík', 'dlouhý ocásek')
+          .replaceAll('krúžok', 'kroužek')
+          .replaceAll('prehlásené', 'přehlasované');
+    }
+    return cleaned;
   }
 }
 

@@ -9,6 +9,8 @@ import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
 import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class AdventureMapTabWidget extends ConsumerStatefulWidget {
   const AdventureMapTabWidget({super.key});
@@ -67,22 +69,41 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
         }
 
         String? firstUncompletedNodeKey;
+        int? activeChapterId;
+        int? nextNodeIndex;
         for (final chapter in chapters) {
           for (int i = 0; i < 4; i++) {
             final key = 'chapter_${chapter.chapter.id}_node_$i';
             if (!completedNodes.contains(key)) {
               firstUncompletedNodeKey = key;
+              activeChapterId = chapter.chapter.id;
+              nextNodeIndex = i;
               break;
             }
           }
           if (firstUncompletedNodeKey != null) break;
         }
 
+        final lang = ref.watch(languageProvider);
+
         return Scaffold(
-          floatingActionButton: firstUncompletedNodeKey != null
+          floatingActionButton: firstUncompletedNodeKey != null && activeChapterId != null && nextNodeIndex != null
               ? FloatingActionButton.extended(
-                  onPressed: () => _scrollToActiveNode(firstUncompletedNodeKey!),
-                  label: const Text('Pokračovať v ceste'),
+                  onPressed: () async {
+                    _scrollToActiveNode(firstUncompletedNodeKey!);
+                    await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => GameLessonScreen(
+                          chapterId: activeChapterId!,
+                          nodeIndex: nextNodeIndex!,
+                        ),
+                      ),
+                    );
+                    ref.invalidate(homeChaptersProvider);
+                    ref.invalidate(streakProvider);
+                  },
+                  label: Text(AppTexts.continueJourney(lang)),
                   icon: const Icon(Icons.play_arrow),
                 )
               : null,
@@ -205,10 +226,13 @@ class _AdventureChapterNode extends StatelessWidget {
       ),
     );
     ref.invalidate(homeChaptersProvider);
+    ref.invalidate(streakProvider);
   }
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -220,88 +244,101 @@ class _AdventureChapterNode extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: CustomPaint(
-          painter: WorldSceneryPainter(chapterId: item.chapter.id),
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: Colors.black45,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    '${item.chapter.id}. ${item.chapter.name}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                    ),
-                  ),
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: true,
+                child: CustomPaint(
+                  painter: WorldSceneryPainter(chapterId: item.chapter.id),
                 ),
-                const SizedBox(height: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.dark
-                           ? Colors.black54
-                           : Colors.white70,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    '${item.learnedCount + item.learningCount}/${item.totalCount} precvičené',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: context.themeTextPrimary,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                // Path of 4 stepping stones
-                Builder(builder: (context) {
-                  bool isCompleted(int nodeIndex) {
-                    return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
-                  }
-                  
-                  String nodeKey(int nodeIndex) => 'chapter_${item.chapter.id}_node_$nodeIndex';
-                  
-                  Widget buildStone(int index, IconData icon, String label, Color stoneColor, double offsetX) {
-                    final keyStr = nodeKey(index);
-                    final key = nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
-                    return _SteppingStone(
-                      key: key,
-                      nodeIndex: index,
-                      icon: icon,
-                      label: label,
-                      onTap: () => _launchGame(context, index),
-                      stoneColor: stoneColor,
-                      offsetX: offsetX,
-                      isCompleted: isCompleted(index),
-                      isActive: activeNodeKey == keyStr,
-                    );
-                  }
-
-                  return Center(
-                    child: Column(
-                      children: [
-                        buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
-                        const SizedBox(height: 20),
-                        buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
-                        const SizedBox(height: 20),
-                        buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
-                        const SizedBox(height: 20),
-                        buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
-                      ],
-                    ),
-                  );
-                }),
-                const SizedBox(height: 16),
-              ],
+              ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.black45,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${item.chapter.id}. ${item.chapter.name}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).brightness == Brightness.dark
+                             ? Colors.black54
+                             : Colors.white70,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      AppTexts.practicedWordsCount(
+                        lang,
+                        item.learnedCount + item.learningCount,
+                        item.totalCount,
+                      ),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: context.themeTextPrimary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  // Path of 4 stepping stones
+                  Builder(builder: (context) {
+                    bool isCompleted(int nodeIndex) {
+                      return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
+                    }
+                    
+                    String nodeKey(int nodeIndex) => 'chapter_${item.chapter.id}_node_$nodeIndex';
+                    
+                    Widget buildStone(int index, IconData icon, String label, Color stoneColor, double offsetX) {
+                      final keyStr = nodeKey(index);
+                      final key = nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
+                      return _SteppingStone(
+                        key: key,
+                        nodeIndex: index,
+                        icon: icon,
+                        label: label,
+                        onTap: () => _launchGame(context, index),
+                        stoneColor: stoneColor,
+                        offsetX: offsetX,
+                        isCompleted: isCompleted(index),
+                        isActive: activeNodeKey == keyStr,
+                      );
+                    }
+
+                    return Center(
+                      child: Column(
+                        children: [
+                          buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
+                          const SizedBox(height: 20),
+                          buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
+                          const SizedBox(height: 20),
+                          buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
+                          const SizedBox(height: 20),
+                          buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
+                        ],
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: 16),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -332,68 +369,64 @@ class _SteppingStone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    int goldCrowns = 0;
-    if (isCompleted) {
-      if (nodeIndex == 0) {
-        goldCrowns = 1;
-      } else if (nodeIndex == 1 || nodeIndex == 2) {
-        goldCrowns = 2;
-      } else if (nodeIndex == 3) {
-        goldCrowns = 3;
-      }
-    }
+    final int goldCrowns = isCompleted ? 3 : 0;
 
-    return Transform.translate(
-      offset: Offset(offsetX, 0),
-      child: Column(
-        children: [
-          Row(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 88, minHeight: 88),
+        child: Transform.translate(
+          offset: Offset(offsetX, 0),
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 2 ? Colors.amber.shade300 : Colors.grey.shade300),
-              Icon(Icons.emoji_events, size: 20, color: goldCrowns >= 1 ? Colors.amber.shade500 : Colors.grey.shade300),
-              Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 3 ? Colors.amber.shade300 : Colors.grey.shade300),
-            ],
-          ),
-          const SizedBox(height: 4),
-          GestureDetector(
-            onTap: onTap,
-            child: Container(
-              width: isActive ? 68 : 60,
-              height: isActive ? 68 : 60,
-              decoration: BoxDecoration(
-                color: stoneColor,
-                shape: BoxShape.circle,
-                border: Border.all(color: isActive ? Colors.yellowAccent : Colors.white, width: isActive ? 4 : 3),
-                boxShadow: [
-                  if (isActive)
-                    BoxShadow(color: Colors.yellowAccent.withValues(alpha: 0.6), blurRadius: 12, spreadRadius: 4),
-                  const BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4))
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 2 ? Colors.amber.shade300 : Colors.grey.shade300),
+                  Icon(Icons.emoji_events, size: 20, color: goldCrowns >= 1 ? Colors.amber.shade500 : Colors.grey.shade300),
+                  Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 3 ? Colors.amber.shade300 : Colors.grey.shade300),
                 ],
               ),
-              child: Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-            decoration: BoxDecoration(
-              color: Theme.of(context).brightness == Brightness.dark
-                     ? Colors.black54
-                     : Colors.white70,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                color: context.themeTextPrimary,
+              const SizedBox(height: 4),
+              Container(
+                width: isActive ? 68 : 60,
+                height: isActive ? 68 : 60,
+                decoration: BoxDecoration(
+                  color: stoneColor,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: isActive ? Colors.yellowAccent : Colors.white, width: isActive ? 4 : 3),
+                  boxShadow: [
+                    if (isActive)
+                      BoxShadow(color: Colors.yellowAccent.withValues(alpha: 0.6), blurRadius: 12, spreadRadius: 4),
+                    const BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4))
+                  ],
+                ),
+                child: Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
               ),
-              textAlign: TextAlign.center,
-            ),
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).brightness == Brightness.dark
+                         ? Colors.black54
+                         : Colors.white70,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: context.themeTextPrimary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

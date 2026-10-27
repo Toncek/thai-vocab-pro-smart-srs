@@ -3,485 +3,485 @@
     {
       "char": "ก",
       "name": "ก ไก่ (k kài)",
-      "meaning": "kuře/chicken",
+      "meaning": "kuře",
       "class": "mid",
       "initial": "k",
       "final": "k",
-      "hint": "Draw from bottom left, up and over like a chicken beak, down.",
-      "explanation": "Střední souhláska, čte se jako K. | Mid class consonant, read as K.",
+      "hint": "Začni vľavo dole, potiahni nahor, vytvor zobáčik a oblúkom dole.",
+      "explanation": "Střední souhláska, čte se jako K.",
       "freq": 502
     },
     {
       "char": "ข",
       "name": "ข ไข่ (kh khài)",
-      "meaning": "vejce/egg",
+      "meaning": "vejce",
       "class": "high",
       "initial": "kh",
       "final": "k",
-      "hint": "Small loop at top, down and curve up to the right.",
-      "explanation": "Vysoká souhláska, čte se jako KH (s přídechem). | High class consonant, read as KH (aspirated).",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, čte se jako KH (s přídechem).",
       "freq": 163
     },
     {
       "char": "ฃ",
       "name": "ฃ ขวด (kh khùat)",
-      "meaning": "láhev/bottle (obsolete)",
+      "meaning": "láhev",
       "class": "high",
       "initial": "kh",
       "final": "",
-      "hint": "Like ข but with an indented loop at the top.",
-      "explanation": "Zastaralá vysoká souhláska (nahrazena ข). | Obsolete high class consonant (replaced by ข).",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Zastaralá vysoká souhláska (nahrazena ข).",
       "freq": 4
     },
     {
       "char": "ค",
       "name": "ค ควาย (kh khwaai)",
-      "meaning": "buvol/water buffalo",
+      "meaning": "buvol",
       "class": "low",
       "initial": "kh",
       "final": "k",
-      "hint": "Loop outside left, down, up and curve right.",
-      "explanation": "Nízká souhláska, čte se jako KH. | Low class consonant, read as KH.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, čte se jako KH.",
       "freq": 172
     },
     {
       "char": "ฅ",
       "name": "ฅ คน (kh khon)",
-      "meaning": "osoba/person (obsolete)",
+      "meaning": "osoba",
       "class": "low",
       "initial": "kh",
       "final": "",
-      "hint": "Like ค but with an indented top curve.",
-      "explanation": "Zastaralá nízká souhláska (nahrazena ค). | Obsolete low class consonant (replaced by ค).",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Zastaralá nízká souhláska (nahrazena ค).",
       "freq": 2
     },
     {
       "char": "ฆ",
       "name": "ฆ ระฆัง (kh rá-khang)",
-      "meaning": "zvon/bell",
+      "meaning": "zvon",
       "class": "low",
       "initial": "kh",
       "final": "k",
-      "hint": "Double loop at top, down and loop at bottom right.",
-      "explanation": "Nízká souhláska (zřídkavá), čte se jako KH. | Rare low class consonant, read as KH.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska (zřídkavá), čte se jako KH.",
       "freq": 5
     },
     {
       "char": "ง",
       "name": "ง งู (ng nguu)",
-      "meaning": "had/snake",
+      "meaning": "had",
       "class": "low",
       "initial": "g",
       "final": "ng",
-      "hint": "Simple hook starting with a top loop.",
-      "explanation": "Na začátku slabiky čteme jako G, na konci jako NG. | Initial G, final NG.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Na začátku slabiky čteme jako G, na konci jako NG.",
       "freq": 457
     },
     {
       "char": "จ",
       "name": "จ จาน (j jaan)",
-      "meaning": "talíř/plate",
+      "meaning": "talíř",
       "class": "mid",
       "initial": "dž",
       "final": "t",
-      "hint": "Loop at bottom left, slanting up and curving left.",
-      "explanation": "Střední souhláska, čte se jako DŽ na začátku a T na konci. | Mid class, initial DŽ, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, čte se jako DŽ na začátku a T na konci.",
       "freq": 99
     },
     {
       "char": "ฉ",
       "name": "ฉ ฉิ่ง (ch chìng)",
-      "meaning": "činelky/cymbals",
+      "meaning": "činelky",
       "class": "high",
       "initial": "č",
       "final": "",
-      "hint": "Like จ but with an extra lower loop on the right.",
-      "explanation": "Vysoká souhláska, čte se jako Č. | High class, initial Č.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, čte se jako Č.",
       "freq": 16
     },
     {
       "char": "ช",
       "name": "ช ช้าง (ch cháang)",
-      "meaning": "slon/elephant",
+      "meaning": "slon",
       "class": "low",
       "initial": "č",
       "final": "t",
-      "hint": "Like ข but with a tail swinging up for the elephant trunk.",
-      "explanation": "Nízká souhláska, čte se jako Č (T na konci). | Low class, initial Č, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, čte se jako Č (T na konci).",
       "freq": 135
     },
     {
       "char": "ซ",
       "name": "ซ โซ่ (s sôo)",
-      "meaning": "řetěz/chain",
+      "meaning": "řetěz",
       "class": "low",
       "initial": "s",
       "final": "t",
-      "hint": "Like ช but with an indented loop at the top.",
-      "explanation": "Nízká souhláska, čte se jako S (T na konci). | Low class, initial S, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, čte se jako S (T na konci).",
       "freq": 41
     },
     {
       "char": "ฌ",
       "name": "ฌ เฌอ (ch choe)",
-      "meaning": "strom/tree",
+      "meaning": "strom",
       "class": "low",
       "initial": "č",
       "final": "t",
-      "hint": "Complex, resembling ณ combined with a front loop.",
-      "explanation": "Zřídkavá nízká souhláska, čte se jako Č. | Rare low class, initial Č, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Zřídkavá nízká souhláska, čte se jako Č.",
       "freq": 2
     },
     {
       "char": "ญ",
       "name": "ญ หญิง (y yĭng)",
-      "meaning": "žena/woman",
+      "meaning": "žena",
       "class": "low",
       "initial": "j",
       "final": "n",
-      "hint": "Like ฒ's front and ฐ's bottom combined, but specific shape.",
-      "explanation": "Čte se jako J na začátku, N na konci. | Initial J, final N.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Čte se jako J na začátku, N na konci.",
       "freq": 24
     },
     {
       "char": "ฎ",
       "name": "ฎ ชฎา (d chá-daa)",
-      "meaning": "čelenka/headdress",
+      "meaning": "čelenka",
       "class": "mid",
       "initial": "d",
       "final": "t",
-      "hint": "Loop top left, down with a single pointed bottom loop.",
-      "explanation": "Střední souhláska, čte se jako D (T na konci). | Mid class, initial D, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, čte se jako D (T na konci).",
       "freq": 4
     },
     {
       "char": "ฏ",
       "name": "ฏ ปฏัก (t bpà-dtàk)",
-      "meaning": "oštěp/javelin",
+      "meaning": "oštěp",
       "class": "mid",
       "initial": "t",
       "final": "t",
-      "hint": "Like ฎ but with a double pointed bottom loop.",
-      "explanation": "Střední souhláska, čte se jako T. | Mid class, initial T, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, čte se jako T.",
       "freq": 4
     },
     {
       "char": "ฐ",
       "name": "ฐ ฐาน (th thăan)",
-      "meaning": "podstavec/base",
+      "meaning": "podstavec",
       "class": "high",
       "initial": "th",
       "final": "t",
-      "hint": "Like จ but with an elaborate base piece underneath.",
-      "explanation": "Vysoká souhláska, čte se jako TH (T na konci). | High class, initial TH, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, čte se jako TH (T na konci).",
       "freq": 3
     },
     {
       "char": "ฑ",
       "name": "ฑ มณโฑ (th mon-thoo)",
-      "meaning": "postava z eposu/Montho",
+      "meaning": "postava z eposu",
       "class": "low",
       "initial": "th",
       "final": "t",
-      "hint": "Indented head like ฅ, body like ท.",
-      "explanation": "Nízká souhláska, TH nebo D. | Low class, initial TH/D, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, TH nebo D.",
       "freq": 2
     },
     {
       "char": "ฒ",
       "name": "ฒ ผู้เฒ่า (th phûu-thâo)",
-      "meaning": "stařec/elder",
+      "meaning": "stařec",
       "class": "low",
       "initial": "th",
       "final": "t",
-      "hint": "Head like ต, down and loop at bottom right.",
-      "explanation": "Nízká souhláska, TH. | Low class, initial TH, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, TH.",
       "freq": 2
     },
     {
       "char": "ณ",
       "name": "ณ เณร (n neen)",
-      "meaning": "novic/novice monk",
+      "meaning": "novic",
       "class": "low",
       "initial": "n",
       "final": "n",
-      "hint": "Front loop, body ends with a curled loop at the back.",
-      "explanation": "Nízká souhláska, N. | Low class, initial N, final N.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, N.",
       "freq": 20
     },
     {
       "char": "ด",
       "name": "ด เด็ก (d dèk)",
-      "meaning": "dítě/child",
+      "meaning": "dítě",
       "class": "mid",
       "initial": "d",
       "final": "t",
-      "hint": "Loop inside top, slanting down and curving right.",
-      "explanation": "Střední souhláska, D (T na konci). | Mid class, initial D, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, D (T na konci).",
       "freq": 294
     },
     {
       "char": "ต",
       "name": "ต เต่า (t dtào)",
-      "meaning": "želva/turtle",
+      "meaning": "želva",
       "class": "mid",
       "initial": "t",
       "final": "t",
-      "hint": "Like ด but with an indented top curve.",
-      "explanation": "Střední souhláska, T. | Mid class, initial T, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, T.",
       "freq": 251
     },
     {
       "char": "ถ",
       "name": "ถ ถุง (th thŭng)",
-      "meaning": "pytel/sack",
+      "meaning": "pytel",
       "class": "high",
       "initial": "th",
       "final": "t",
-      "hint": "Loop inside bottom, going up like a beak, curving right and down.",
-      "explanation": "Vysoká souhláska, TH (T na konci). | High class, initial TH, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, TH (T na konci).",
       "freq": 77
     },
     {
       "char": "ท",
       "name": "ท ทหาร (th thá-hăan)",
-      "meaning": "voják/soldier",
+      "meaning": "voják",
       "class": "low",
       "initial": "th",
       "final": "t",
-      "hint": "Loop top left, down, slanting up and curving right.",
-      "explanation": "Nízká souhláska, naše T na začátku. | Low class, initial T (often romanized as TH), final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, naše T na začátku.",
       "freq": 235
     },
     {
       "char": "ธ",
       "name": "ธ ธง (th thong)",
-      "meaning": "vlajka/flag",
+      "meaning": "vlajka",
       "class": "low",
       "initial": "th",
       "final": "t",
-      "hint": "No loop, starts at top right, down, up and curve right with flag tip.",
-      "explanation": "Nízká souhláska, TH (T na konci). | Low class, initial TH, final T.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, TH (T na konci).",
       "freq": 19
     },
     {
       "char": "น",
       "name": "น หนู (n nŭu)",
-      "meaning": "myš/mouse",
+      "meaning": "myš",
       "class": "low",
       "initial": "n",
       "final": "n",
-      "hint": "Loop top left, down, up to loop right.",
-      "explanation": "Nízká souhláska, N. | Low class, initial N, final N.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, N.",
       "freq": 686
     },
     {
       "char": "บ",
       "name": "บ ใบไม้ (b bai-máai)",
-      "meaning": "list/leaf",
+      "meaning": "list",
       "class": "mid",
       "initial": "b",
       "final": "p",
-      "hint": "Loop outside top, down, right, straight up.",
-      "explanation": "Střední souhláska, B (P na konci). | Mid class, initial B, final P.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, B (P na konci).",
       "freq": 223
     },
     {
       "char": "ป",
       "name": "ป ปลา (p bplaa)",
-      "meaning": "ryba/fish",
+      "meaning": "ryba",
       "class": "mid",
       "initial": "p",
       "final": "p",
-      "hint": "Like บ but the right tail goes higher.",
-      "explanation": "Střední souhláska, P. | Mid class, initial P, final P.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, P.",
       "freq": 187
     },
     {
       "char": "ผ",
       "name": "ผ ผึ้ง (ph phueng)",
-      "meaning": "včela/bee",
+      "meaning": "včela",
       "class": "high",
       "initial": "ph",
       "final": "",
-      "hint": "Loop inside, down, zigzag in middle, up.",
-      "explanation": "Vysoká souhláska, PH. | High class, initial PH.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, PH.",
       "freq": 94
     },
     {
       "char": "ฝ",
       "name": "ฝ ฝา (f fǎa)",
-      "meaning": "víko/lid",
+      "meaning": "víko",
       "class": "high",
       "initial": "f",
       "final": "",
-      "hint": "Like ผ but the right tail goes higher.",
-      "explanation": "Vysoká souhláska, F. | High class, initial F, final P.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, F.",
       "freq": 22
     },
     {
       "char": "พ",
       "name": "พ พาน (ph phaan)",
-      "meaning": "podnos/tray",
+      "meaning": "podnos",
       "class": "low",
       "initial": "ph",
       "final": "p",
-      "hint": "Loop outside, down, zigzag reaching top, down, up.",
-      "explanation": "Nízká souhláska, PH. | Low class, initial PH, final P.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, PH.",
       "freq": 112
     },
     {
       "char": "ฟ",
       "name": "ฟ ฟัน (f fan)",
-      "meaning": "zub/teeth",
+      "meaning": "zub",
       "class": "low",
       "initial": "f",
       "final": "p",
-      "hint": "Like พ but the right tail goes higher.",
-      "explanation": "Nízká souhláska, F. | Low class, initial F, final P.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, F.",
       "freq": 69
     },
     {
       "char": "ภ",
       "name": "ภ สำเภา (ph sǎm-phao)",
-      "meaning": "plachetnice/sailboat",
+      "meaning": "plachetnice",
       "class": "low",
       "initial": "ph",
       "final": "p",
-      "hint": "Loop outside bottom, up like beak, curve right and down.",
-      "explanation": "Nízká souhláska, PH. | Low class, initial PH, final P.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, PH.",
       "freq": 26
     },
     {
       "char": "ม",
       "name": "ม ม้า (m máa)",
-      "meaning": "kůň/horse",
+      "meaning": "kůň",
       "class": "low",
       "initial": "m",
       "final": "m",
-      "hint": "Loop top left, down, loop forward, straight up.",
-      "explanation": "Nízká souhláska, M. | Low class, initial M, final M.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, M.",
       "freq": 374
     },
     {
       "char": "ย",
       "name": "ย ยักษ์ (y yak)",
-      "meaning": "obr/giant",
+      "meaning": "obr",
       "class": "low",
       "initial": "j",
       "final": "j",
-      "hint": "Loop top left, zigzags, down, right, straight up.",
-      "explanation": "Nízká souhláska, J. | Low class, initial J, final J.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, J.",
       "freq": 345
     },
     {
       "char": "ร",
       "name": "ร เรือ (r ruea)",
-      "meaning": "loď/boat",
+      "meaning": "loď",
       "class": "low",
       "initial": "r",
       "final": "n",
-      "hint": "Loop bottom left, up, curve left.",
-      "explanation": "Nízká souhláska, R (N na konci). | Low class, initial R, final N.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, R (N na konci).",
       "freq": 560
     },
     {
       "char": "ล",
       "name": "ล ลิง (l ling)",
-      "meaning": "opice/monkey",
+      "meaning": "opice",
       "class": "low",
       "initial": "l",
       "final": "n",
-      "hint": "Loop bottom, up and curve over.",
-      "explanation": "Nízká souhláska, L (N na konci). | Low class, initial L, final N.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, L (N na konci).",
       "freq": 262
     },
     {
       "char": "ว",
       "name": "ว แหวน (w wǎen)",
-      "meaning": "prsten/ring",
+      "meaning": "prsten",
       "class": "low",
       "initial": "v",
       "final": "u",
-      "hint": "Loop bottom, straight up, curve left.",
-      "explanation": "Nízká souhláska, V (U na konci). | Low class, initial V, final U.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, V (U na konci).",
       "freq": 296
     },
     {
       "char": "ศ",
       "name": "ศ ศาลา (s sǎa-laa)",
-      "meaning": "pavilon/pavilion",
+      "meaning": "pavilon",
       "class": "high",
       "initial": "s",
       "final": "t",
-      "hint": "Like ค but with a small tail going up.",
-      "explanation": "Vysoká souhláska, S. | High class, initial S, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, S.",
       "freq": 44
     },
     {
       "char": "ษ",
       "name": "ษ ฤๅษี (s rǔe-sǐi)",
-      "meaning": "poustevník/hermit",
+      "meaning": "poustevník",
       "class": "high",
       "initial": "s",
       "final": "t",
-      "hint": "Like บ but with a stroke in the middle.",
-      "explanation": "Vysoká souhláska, S. | High class, initial S, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, S.",
       "freq": 39
     },
     {
       "char": "ส",
       "name": "ส เสือ (s sǔea)",
-      "meaning": "tygr/tiger",
+      "meaning": "tygr",
       "class": "high",
       "initial": "s",
       "final": "t",
-      "hint": "Like ล but with a tail going up.",
-      "explanation": "Vysoká souhláska, S. | High class, initial S, final T.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, S.",
       "freq": 299
     },
     {
       "char": "ห",
       "name": "ห หีบ (h hǐip)",
-      "meaning": "truhla/box",
+      "meaning": "truhla",
       "class": "high",
       "initial": "h",
       "final": "",
-      "hint": "Loop top left, down, up to small loop, down.",
-      "explanation": "Vysoká souhláska, H (nečte se, pokud mění tón). | High class, initial H (silent when modifying tone).",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Vysoká souhláska, H (nečte se, pokud mění tón).",
       "freq": 245
     },
     {
       "char": "ฬ",
       "name": "ฬ จุฬา (l jù-laa)",
-      "meaning": "drak/kite",
+      "meaning": "drak",
       "class": "low",
       "initial": "l",
       "final": "n",
-      "hint": "Like พ but right tail loops over and down.",
-      "explanation": "Nízká souhláska, L. | Low class, initial L, final N.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, L.",
       "freq": 5
     },
     {
       "char": "ฮ",
       "name": "ฮ นกฮูก (h nók-hûuk)",
-      "meaning": "sova/owl",
+      "meaning": "sova",
       "class": "low",
       "initial": "h",
       "final": "",
-      "hint": "Like อ but with an extra curl on top.",
-      "explanation": "Nízká souhláska, H. | Low class, initial H.",
+      "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Nízká souhláska, H.",
       "freq": 12
     },
     {
       "char": "อ",
       "name": "อ อ่าง (o àang)",
-      "meaning": "umyvadlo/basin",
+      "meaning": "umyvadlo",
       "class": "mid",
       "initial": "",
       "final": "",
-      "hint": "Loop top center, down, right, up, curve left.",
-      "explanation": "Střední souhláska, tiché jako nosič samohlásky nebo Ó. | Mid class, silent vowel carrier.",
+      "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
+      "explanation": "Střední souhláska, tiché jako nosič samohlásky nebo Ó.",
       "freq": 529
     }
   ],
@@ -492,7 +492,7 @@
       "position": "suffix",
       "length": "short",
       "transcription": "a",
-      "explanation": "Krátké A na konci / Short A at the end.",
+      "explanation": "Krátké A na konci",
       "freq": 145
     },
     {
@@ -501,7 +501,7 @@
       "position": "above",
       "length": "short",
       "transcription": "a",
-      "explanation": "Krátké A uprostřed slabiky / Short A mid-syllable.",
+      "explanation": "Krátké A uprostřed slabiky",
       "freq": 364
     },
     {
@@ -510,7 +510,7 @@
       "position": "suffix",
       "length": "long",
       "transcription": "á",
-      "explanation": "Dlouhé Á / Long Á.",
+      "explanation": "Dlouhé Á",
       "freq": 912
     },
     {
@@ -519,7 +519,7 @@
       "position": "above",
       "length": "short",
       "transcription": "i",
-      "explanation": "Krátké I / Short I.",
+      "explanation": "Krátké I",
       "freq": 210
     },
     {
@@ -528,7 +528,7 @@
       "position": "above",
       "length": "long",
       "transcription": "í",
-      "explanation": "Dlouhé Í / Long Í.",
+      "explanation": "Dlouhé Í",
       "freq": 296
     },
     {
@@ -537,7 +537,7 @@
       "position": "above",
       "length": "short",
       "transcription": "u",
-      "explanation": "Krátké U / Short U.",
+      "explanation": "Krátké U",
       "freq": 21
     },
     {
@@ -546,7 +546,7 @@
       "position": "above",
       "length": "long",
       "transcription": "ú",
-      "explanation": "Dlouhé Ú / Long Ú.",
+      "explanation": "Dlouhé Ú",
       "freq": 125
     },
     {
@@ -555,7 +555,7 @@
       "position": "below",
       "length": "short",
       "transcription": "u",
-      "explanation": "Krátké U / Short U (dolní).",
+      "explanation": "Krátké U",
       "freq": 100
     },
     {
@@ -564,7 +564,7 @@
       "position": "below",
       "length": "long",
       "transcription": "ú",
-      "explanation": "Dlouhé Ú / Long Ú (dolní).",
+      "explanation": "Dlouhé Ú",
       "freq": 153
     },
     {
@@ -573,7 +573,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "e",
-      "explanation": "Krátké E / Short E.",
+      "explanation": "Krátké E",
       "freq": 460
     },
     {
@@ -582,7 +582,7 @@
       "position": "prefix",
       "length": "long",
       "transcription": "é",
-      "explanation": "Dlouhé É / Long É.",
+      "explanation": "Dlouhé É",
       "freq": 460
     },
     {
@@ -591,7 +591,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "e",
-      "explanation": "Krátké E / Short E.",
+      "explanation": "Krátké E",
       "freq": 167
     },
     {
@@ -600,7 +600,7 @@
       "position": "prefix",
       "length": "long",
       "transcription": "é",
-      "explanation": "Dlouhé É / Long É.",
+      "explanation": "Dlouhé É",
       "freq": 167
     },
     {
@@ -609,7 +609,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "o",
-      "explanation": "Krátké O / Short O.",
+      "explanation": "Krátké O",
       "freq": 125
     },
     {
@@ -618,7 +618,7 @@
       "position": "prefix",
       "length": "long",
       "transcription": "ó",
-      "explanation": "Dlouhé Ó / Long Ó.",
+      "explanation": "Dlouhé Ó",
       "freq": 125
     },
     {
@@ -627,7 +627,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "o",
-      "explanation": "Krátké O / Short O.",
+      "explanation": "Krátké O",
       "freq": 460
     },
     {
@@ -636,7 +636,7 @@
       "position": "suffix",
       "length": "long",
       "transcription": "ó",
-      "explanation": "Dlouhé Ó / Long Ó jako samohláska.",
+      "explanation": "Dlouhé Ó",
       "freq": 529
     },
     {
@@ -645,7 +645,7 @@
       "position": "suffix",
       "length": "short",
       "transcription": "am",
-      "explanation": "AM / AM (spolu s tónem).",
+      "explanation": "AM",
       "freq": 4
     },
     {
@@ -654,7 +654,7 @@
       "position": "above",
       "length": "short",
       "transcription": "am",
-      "explanation": "AM (část) / Part of AM.",
+      "explanation": "AM (část)",
       "freq": 83
     },
     {
@@ -663,7 +663,7 @@
       "position": "prefix",
       "length": "short",
       "transcription": "aj",
-      "explanation": "AJ / AJ (dlouhý ocásek).",
+      "explanation": "AJ",
       "freq": 119
     },
     {
@@ -672,7 +672,7 @@
       "position": "prefix",
       "length": "short",
       "transcription": "aj",
-      "explanation": "AJ / AJ (kroužek).",
+      "explanation": "AJ",
       "freq": 52
     },
     {
@@ -681,7 +681,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "ao",
-      "explanation": "AO / AO.",
+      "explanation": "AO",
       "freq": 460
     },
     {
@@ -690,7 +690,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "ija",
-      "explanation": "Krátké IJA / Short IJA.",
+      "explanation": "Krátké IJA",
       "freq": 460
     },
     {
@@ -699,7 +699,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "ia",
-      "explanation": "Dlouhé IA / Long IA.",
+      "explanation": "Dlouhé IA",
       "freq": 460
     },
     {
@@ -708,7 +708,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "uja",
-      "explanation": "Krátké UJA / Short UJA.",
+      "explanation": "Krátké UJA",
       "freq": 460
     },
     {
@@ -717,7 +717,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "úa",
-      "explanation": "Dlouhé ÚA / Long ÚA.",
+      "explanation": "Dlouhé ÚA",
       "freq": 460
     },
     {
@@ -726,7 +726,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "ü",
-      "explanation": "Ü / Ü (přehlasované U).",
+      "explanation": "Ü",
       "freq": 125
     },
     {
@@ -735,7 +735,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "ua",
-      "explanation": "Krátké UA / Short UA.",
+      "explanation": "Krátké UA",
       "freq": 364
     },
     {
@@ -744,7 +744,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "úa",
-      "explanation": "Dlouhé ÚA / Long ÚA.",
+      "explanation": "Dlouhé ÚA",
       "freq": 364
     },
     {
@@ -753,7 +753,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "ua",
-      "explanation": "UA (skryté) / Hidden UA.",
+      "explanation": "UA (skryté)",
       "freq": 296
     },
     {
@@ -762,7 +762,7 @@
       "position": "surrounding",
       "length": "long",
       "transcription": "ö",
-      "explanation": "Ö / Ö.",
+      "explanation": "Ö",
       "freq": 460
     },
     {
@@ -771,7 +771,7 @@
       "position": "surrounding",
       "length": "short",
       "transcription": "ao",
-      "explanation": "AO / AO.",
+      "explanation": "AO",
       "freq": 460
     }
   ],

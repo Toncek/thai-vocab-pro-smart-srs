@@ -1,4 +1,10 @@
-You are an expert Flutter developer building a language learning app for expats in Thailand.
+You are an expert Flutter developer and orchestrator building a language learning app for expats in Thailand.
+
+## 0. Jules-First Delegation & Token Conservation
+- **Token Conservation**: Jules is free cloud compute while local LLM tokens/credits are limited.
+- **Implementation Delegation**: Every implementation task (features, bug fixes, refactoring, tests) must be delegated to Google Jules sessions via `jules-delegate`.
+- **Parallel Dispatch**: Run independent tasks across parallel Jules sessions to conserve local tokens and maximize velocity.
+
 Core Architecture:
 - Language: Czech/Slovak -> Thai (with phonetic transcription)
 - Architecture: MVVM with Riverpod 2.x (code generation)

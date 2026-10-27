@@ -10,6 +10,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 
 Future<Map<String, dynamic>> isolateJsonDecode(String json) {
   return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);
@@ -44,10 +45,16 @@ class VocabRepository {
   /// Loads and caches the script curriculum JSON.
   Future<ScriptCurriculum> getScriptCurriculum() async {
     if (_scriptCurriculum != null) return _scriptCurriculum!;
-    final raw = await rootBundle.loadString('assets/script_curriculum.json');
-    final data = await isolateJsonDecode(raw);
-    _scriptCurriculum = ScriptCurriculum.fromJson(data);
-    return _scriptCurriculum!;
+    try {
+      final raw = await rootBundle.loadString('assets/script_curriculum.json');
+      final data = await isolateJsonDecode(raw);
+      _scriptCurriculum = ScriptCurriculum.fromJson(data);
+      return _scriptCurriculum!;
+    } catch (e) {
+      debugPrint('Failed to load assets/script_curriculum.json: $e. Using in-memory fallback.');
+      _scriptCurriculum = ScriptCurriculumService.getFallbackCurriculum();
+      return _scriptCurriculum!;
+    }
   }
 
   /// Loads bundled JSON into the DB only when there are no chapters yet.

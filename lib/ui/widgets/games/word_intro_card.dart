@@ -34,88 +34,96 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
     }
 
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        const SizedBox(height: 8),
         const Text(
           'Nové slovo! Ťukni pre prehratie',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.blue.withValues(alpha: 0.1)
-                : Colors.blue.shade50,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
-            boxShadow: const [
-              BoxShadow(
-                  color: Colors.black12, blurRadius: 8, offset: Offset(0, 4))
-            ],
-          ),
-          child: Column(
-            children: [
-              const Icon(Icons.school, size: 60, color: Colors.blue),
-              const SizedBox(height: 16),
-              Text(
-                widget.word.th,
-                style: const TextStyle(
-                    fontSize: 40, fontWeight: FontWeight.bold, height: 1.5),
-                textAlign: TextAlign.center,
+        const SizedBox(height: 12),
+        Expanded(
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              decoration: BoxDecoration(
+                color: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.blue.withValues(alpha: 0.1)
+                    : Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
+                boxShadow: const [
+                  BoxShadow(
+                      color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
+                ],
               ),
-              if (showPhonetics) ...[
-                const SizedBox(height: 8),
-                Text(
-                  widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
-                  style: const TextStyle(
-                      fontSize: 22,
-                      color: Colors.grey,
-                      fontStyle: FontStyle.italic),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-              const SizedBox(height: 16),
-              Text(
-                widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
-                style:
-                    const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-              if (widget.word.parsedSyllables.isNotEmpty) ...[
-                const Divider(),
-                const SizedBox(height: 16),
-                SyllableXRayWidget(word: widget.word),
-                const SizedBox(height: 24),
-              ],
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  IconButton(
-                    iconSize: 48,
-                    icon: const Icon(Icons.volume_up, color: Colors.blue),
-                    onPressed: () =>
-                        ref.read(ttsServiceProvider).speak(widget.word.th),
+                  const Icon(Icons.school, size: 40, color: Colors.blue),
+                  const SizedBox(height: 8),
+                  Text(
+                    widget.word.th,
+                    style: const TextStyle(
+                        fontSize: 34, fontWeight: FontWeight.bold, height: 1.3),
+                    textAlign: TextAlign.center,
                   ),
-                  const SizedBox(width: 32),
-                  IconButton(
-                    iconSize: 48,
-                    icon: const Icon(Icons.pets, color: Colors.green),
-                    onPressed: () => ref
-                        .read(ttsServiceProvider)
-                        .speak(widget.word.th, rate: 0.6), // slower rate
+                  if (showPhonetics) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
+                      style: const TextStyle(
+                          fontSize: 18,
+                          color: Colors.grey,
+                          fontStyle: FontStyle.italic),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
+                    style:
+                        const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  if (widget.word.parsedSyllables.isNotEmpty) ...[
+                    const Divider(),
+                    const SizedBox(height: 8),
+                    SyllableXRayWidget(word: widget.word),
+                    const SizedBox(height: 12),
+                  ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton(
+                        iconSize: 40,
+                        icon: const Icon(Icons.volume_up, color: Colors.blue),
+                        onPressed: () =>
+                            ref.read(ttsServiceProvider).speak(widget.word.th),
+                      ),
+                      const SizedBox(width: 24),
+                      IconButton(
+                        iconSize: 40,
+                        icon: const Icon(Icons.pets, color: Colors.green),
+                        onPressed: () => ref
+                            .read(ttsServiceProvider)
+                            .speak(widget.word.th, rate: 0.6), // slower rate
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
-        const Spacer(),
+        const SizedBox(height: 12),
         ElevatedButton(
           onPressed: widget.onContinue,
           style: ElevatedButton.styleFrom(
-            minimumSize: const Size(double.infinity, 56),
+            minimumSize: const Size(double.infinity, 52),
             backgroundColor: Colors.blue,
             foregroundColor: Colors.white,
             shape:
@@ -124,7 +132,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
           child: const Text('Pokračovať',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 8),
       ],
     );
   }

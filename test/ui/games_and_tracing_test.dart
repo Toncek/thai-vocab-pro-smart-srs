@@ -27,11 +27,13 @@ void main() {
         child: MaterialApp(
           theme: AppTheme.lightTheme,
           home: Scaffold(
-            body: CharacterTracingWidget(
-              word: testWord,
-              onAnswer: (val) {
-                answered = val;
-              },
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: testWord,
+                onAnswer: (val) {
+                  answered = val;
+                },
+              ),
             ),
           ),
         ),
@@ -44,7 +46,7 @@ void main() {
     expect(find.text('ko kai'), findsOneWidget);
 
     // The continue / finish button should be present and active
-    final continueBtn = find.text('Pokračovať / Ďalej');
+    final continueBtn = find.text('Pokračovať');
     expect(continueBtn, findsOneWidget);
 
     await tester.tap(continueBtn);

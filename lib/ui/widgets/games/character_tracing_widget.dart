@@ -5,12 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class CharacterTracingWidget extends ConsumerStatefulWidget {
   final Word? word;
   final ScriptConsonant? consonant;
   final List<Word>? chapterWords;
   final Function(bool) onAnswer;
+  final ValueChanged<bool>? onDrawingStateChanged;
 
   const CharacterTracingWidget({
     super.key,
@@ -18,6 +21,7 @@ class CharacterTracingWidget extends ConsumerStatefulWidget {
     this.consonant,
     this.chapterWords,
     required this.onAnswer,
+    this.onDrawingStateChanged,
   });
 
   @override
@@ -32,44 +36,80 @@ class _CharacterTracingWidgetState
   int _currentCharIndex = 0;
 
   String get targetString => widget.word?.th ?? widget.consonant?.char ?? '';
-  String get phoneticString => widget.word != null ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph) : (widget.consonant?.initial ?? '');
+  String get phoneticString => widget.word != null
+      ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
+      : (widget.consonant?.initial ?? '');
+
+  bool _isDependentVowel(String char) {
+    if (char.isEmpty) return false;
+    const dependent = {'ั', 'ิ', 'ี', 'ึ', 'ื', 'ุ', 'ู', 'ฺ', '็', '์', 'ํ'};
+    return dependent.contains(char) ||
+        (char.runes.isNotEmpty &&
+            char.runes.first >= 0x0E31 &&
+            char.runes.first <= 0x0E39);
+  }
+
+  String _getGuideInstructions(String char, String lang) {
+    if (char == 'ก') {
+      return AppTexts.strokeGuideKoKaiInstructions(lang);
+    }
+    if (_isDependentVowel(char)) {
+      return AppTexts.strokeGuideVowelInstructions(lang);
+    }
+    return AppTexts.strokeGuideInstructions(lang);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
+    final currentChar = targetString.isNotEmpty && _currentCharIndex < targetString.length
+        ? targetString[_currentCharIndex]
+        : targetString;
+
+    final displayPrompt = widget.word != null
+        ? AppTexts.drawWordCharPrompt(lang, targetString)
+        : AppTexts.drawCharPrompt(
+            lang,
+            _isDependentVowel(targetString) ? 'อ$targetString' : targetString,
+          );
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text(
-          'Obkresľovanie znakov',
-          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        Text(
+          lang == 'sk' ? 'Obkresľovanie znakov' : 'Obkreslování znaků',
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(
-              children: [
-                Text(
-                  'Nakresli znak pre slovo: $targetString',
-                  style: const TextStyle(fontSize: 18, color: Colors.grey),
-                ),
-                if (ref
-                        .watch(appSettingsStateProvider)
-                        .value
-                        ?.showPhoneticsInGames ??
-                    true) ...[
-                  const SizedBox(height: 8),
+            Flexible(
+              child: Column(
+                children: [
                   Text(
-                    phoneticString,
-                    style: const TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey,
-                        fontStyle: FontStyle.italic),
+                    displayPrompt,
+                    style: const TextStyle(fontSize: 18, color: Colors.grey, fontWeight: FontWeight.w500),
+                    textAlign: TextAlign.center,
                   ),
+                  if (ref
+                          .watch(appSettingsStateProvider)
+                          .value
+                          ?.showPhoneticsInGames ??
+                      true) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      phoneticString,
+                      style: const TextStyle(
+                          fontSize: 16,
+                          color: Colors.grey,
+                          fontStyle: FontStyle.italic),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 8),
             IconButton(
               icon: const Icon(Icons.volume_up, color: Colors.blue),
               onPressed: () {
@@ -79,6 +119,47 @@ class _CharacterTracingWidgetState
               },
             ),
           ],
+        ),
+        const SizedBox(height: 12),
+        // Stroke writing guide
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+            ),
+          ),
+          child: Column(
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.edit_note, size: 18, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 6),
+                  Text(
+                    AppTexts.strokeGuideTitle(lang),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _getGuideInstructions(currentChar, lang),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.85),
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
         Center(
@@ -92,34 +173,51 @@ class _CharacterTracingWidgetState
               border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: GestureDetector(
-              onPanUpdate: (details) {
-                setState(() {
-                  final localPos = details.localPosition;
-                  if (localPos.dx >= 0 &&
-                      localPos.dx <= 300 &&
-                      localPos.dy >= 0 &&
-                      localPos.dy <= 300) {
+            child: Listener(
+              behavior: HitTestBehavior.opaque,
+              onPointerDown: (_) {
+                widget.onDrawingStateChanged?.call(true);
+              },
+              onPointerUp: (_) {
+                widget.onDrawingStateChanged?.call(false);
+              },
+              onPointerCancel: (_) {
+                widget.onDrawingStateChanged?.call(false);
+              },
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onPanStart: (details) {
+                  final localPos = Offset(
+                    details.localPosition.dx.clamp(0.0, 300.0),
+                    details.localPosition.dy.clamp(0.0, 300.0),
+                  );
+                  setState(() {
                     _points.add(localPos);
-                  }
-                });
-              },
-              onPanEnd: (details) {
-                _points.add(null);
-              },
-              child: CustomPaint(
-                painter: _TracingPainter(
-                    _points,
-                    targetString.isNotEmpty &&
-                            _currentCharIndex < targetString.length
-                        ? targetString[_currentCharIndex]
-                        : '?'),
-                size: const Size(300, 300),
+                  });
+                },
+                onPanUpdate: (details) {
+                  final localPos = Offset(
+                    details.localPosition.dx.clamp(0.0, 300.0),
+                    details.localPosition.dy.clamp(0.0, 300.0),
+                  );
+                  setState(() {
+                    _points.add(localPos);
+                  });
+                },
+                onPanEnd: (details) {
+                  setState(() {
+                    _points.add(null);
+                  });
+                },
+                child: CustomPaint(
+                  painter: _TracingPainter(_points, currentChar),
+                  size: const Size(300, 300),
+                ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 24),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -130,10 +228,15 @@ class _CharacterTracingWidgetState
                 });
               },
               style: ElevatedButton.styleFrom(
-                  minimumSize: const Size(120, 48),
-                  backgroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade700 : Colors.grey.shade200,
-                  foregroundColor: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black),
-              child: const Text('Zmazať'),
+                minimumSize: const Size(120, 48),
+                backgroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.grey.shade700
+                    : Colors.grey.shade200,
+                foregroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.white
+                    : Colors.black,
+              ),
+              child: Text(AppTexts.clearCanvasButton(lang)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -148,19 +251,23 @@ class _CharacterTracingWidgetState
                   if (targetString.isNotEmpty) {
                     ref.read(ttsServiceProvider).speak(targetString);
                   }
-                  Future.delayed(const Duration(seconds: 1), () {
+                  Future.delayed(const Duration(milliseconds: 600), () {
                     widget.onAnswer(true);
                   });
                 }
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(140, 48),
-                backgroundColor: _points.where((p) => p != null).length > 10 ? Colors.green : Colors.blue,
+                backgroundColor: _points.where((p) => p != null).length > 10
+                    ? Colors.green
+                    : Colors.blue,
                 foregroundColor: Colors.white,
               ),
-              child: Text(_currentCharIndex < targetString.length - 1
-                  ? 'Ďalší znak'
-                  : (_points.where((p) => p != null).length > 10 ? 'Hotovo' : 'Pokračovať / Ďalej')),
+              child: Text(
+                _currentCharIndex < targetString.length - 1
+                    ? AppTexts.nextCharButton(lang)
+                    : AppTexts.continueButton(lang),
+              ),
             ),
           ],
         ),
@@ -180,14 +287,26 @@ class _TracingPainter extends CustomPainter {
 
   _TracingPainter(this.points, this.targetChar);
 
+  bool _isDepVowel(String c) {
+    if (c.isEmpty) return false;
+    const dependent = {'ั', 'ิ', 'ี', 'ึ', 'ื', 'ุ', 'ู', 'ฺ', '็', '์', 'ํ'};
+    return dependent.contains(c) ||
+        (c.runes.isNotEmpty &&
+            c.runes.first >= 0x0E31 &&
+            c.runes.first <= 0x0E39);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
+    final bool isDep = _isDepVowel(targetChar);
+    final String glyphToRender = isDep ? 'อ$targetChar' : targetChar;
+
     final textPainter = TextPainter(
       text: TextSpan(
-        text: targetChar,
+        text: glyphToRender,
         style: TextStyle(
-          fontSize: 200,
-          color: Colors.grey.withValues(alpha: 0.2),
+          fontSize: isDep ? 160 : 200,
+          color: Colors.grey.withValues(alpha: 0.25),
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -195,44 +314,90 @@ class _TracingPainter extends CustomPainter {
     textPainter.layout();
 
     final textOffset = Offset(
-        (size.width - textPainter.width) / 2,
-        (size.height - textPainter.height) / 2,
+      (size.width - textPainter.width) / 2,
+      (size.height - textPainter.height) / 2,
     );
     textPainter.paint(canvas, textOffset);
 
-    // Draw a prominent starting point indicator
-    // Approximate a starting position for the first stroke of a typical Thai character.
-    // Realistically, without vector data, we just place it near the top-left or center-left of the drawn text bounding box.
+    // Indicator positioning
+    Offset startOffset;
+    if (isDep) {
+      if (['ุ', 'ู', 'ฺ'].contains(targetChar)) {
+        startOffset = Offset(size.width / 2 - 5, textOffset.dy + textPainter.height - 30);
+      } else {
+        startOffset = Offset(size.width / 2 - 5, textOffset.dy + 35);
+      }
+    } else if (targetChar == 'ก') {
+      startOffset = Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 40);
+    } else {
+      startOffset = Offset(textOffset.dx + 40, textOffset.dy + 60);
+    }
+
     final startPaint = Paint()
       ..color = Colors.red
       ..style = PaintingStyle.fill;
 
-    final startOffset = Offset(textOffset.dx + 40, textOffset.dy + 60);
     canvas.drawCircle(startOffset, 12, startPaint);
 
     final numberPainter = TextPainter(
       text: const TextSpan(
         text: '1 ➔',
-        style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+        ),
       ),
       textDirection: TextDirection.ltr,
     );
     numberPainter.layout();
     numberPainter.paint(
       canvas,
-      Offset(startOffset.dx - numberPainter.width / 2, startOffset.dy - numberPainter.height / 2),
+      Offset(
+        startOffset.dx - numberPainter.width / 2,
+        startOffset.dy - numberPainter.height / 2,
+      ),
     );
 
-    // Draw a dashed guiding line / arrows to show direction.
-    // Again, approximating a general clockwise or downward swipe since we lack true path data.
     final dashPaint = Paint()
-      ..color = Colors.red.withValues(alpha: 0.5)
-      ..strokeWidth = 2
+      ..color = Colors.red.withValues(alpha: 0.6)
+      ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
 
     final path = Path();
-    path.moveTo(startOffset.dx + 15, startOffset.dy);
-    path.quadraticBezierTo(startOffset.dx + 40, startOffset.dy - 20, startOffset.dx + 60, startOffset.dy + 20);
+    if (isDep && ['ุ', 'ู', 'ฺ'].contains(targetChar)) {
+      path.moveTo(startOffset.dx + 12, startOffset.dy);
+      path.quadraticBezierTo(
+        startOffset.dx + 25,
+        startOffset.dy + 15,
+        startOffset.dx + 40,
+        startOffset.dy,
+      );
+    } else if (isDep) {
+      path.moveTo(startOffset.dx + 12, startOffset.dy);
+      path.quadraticBezierTo(
+        startOffset.dx + 25,
+        startOffset.dy - 15,
+        startOffset.dx + 40,
+        startOffset.dy + 10,
+      );
+    } else if (targetChar == 'ก') {
+      path.moveTo(startOffset.dx + 10, startOffset.dy);
+      path.quadraticBezierTo(
+        startOffset.dx + 20,
+        startOffset.dy - 50,
+        startOffset.dx + 30,
+        startOffset.dy - 80,
+      );
+    } else {
+      path.moveTo(startOffset.dx + 12, startOffset.dy);
+      path.quadraticBezierTo(
+        startOffset.dx + 35,
+        startOffset.dy - 20,
+        startOffset.dx + 55,
+        startOffset.dy + 20,
+      );
+    }
 
     _drawDashedPath(canvas, path, dashPaint);
 
@@ -256,7 +421,8 @@ class _TracingPainter extends CustomPainter {
 
     for (PathMetric pathMetric in path.computeMetrics()) {
       while (distance < pathMetric.length) {
-        final pathSegment = pathMetric.extractPath(distance, distance + dashWidth);
+        final pathSegment =
+            pathMetric.extractPath(distance, distance + dashWidth);
         canvas.drawPath(pathSegment, paint);
         distance += dashWidth + dashSpace;
       }
@@ -266,6 +432,7 @@ class _TracingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TracingPainter oldDelegate) {
-    return oldDelegate.points != points || oldDelegate.targetChar != targetChar;
+    return oldDelegate.points != points ||
+        oldDelegate.targetChar != targetChar;
   }
 }

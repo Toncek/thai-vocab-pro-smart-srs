@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
@@ -53,6 +54,23 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
+          stateAsync.when(
+            data: (state) => IgnorePointer(
+              ignoring: true,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 4.0),
+                child: SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: KamzikMascotWidget(
+                    state: state.streak > 2 ? MascotState.celebration : MascotState.idle,
+                  ),
+                ),
+              ),
+            ),
+            loading: () => const SizedBox.shrink(),
+            error: (_, __) => const SizedBox.shrink(),
+          ),
           IconButton(
             icon: ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true
                 ? const Text('ก/a', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold))
@@ -95,7 +113,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
               xp: state.xp,
               streak: state.streak,
               practicedWords: state.queue.map((q) => q.word).toSet().toList(),
-              onContinue: () => Navigator.of(context).pop(),
+              onContinue: () {
+                ref.invalidate(homeChaptersProvider);
+                ref.invalidate(streakProvider);
+                Navigator.of(context).pop();
+              },
             );
           }
 
@@ -106,24 +128,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           final question = state.queue[state.currentIndex];
 
           return SafeArea(
-            child: Column(
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: _buildGameWidget(question, state.chapterWords),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Align(
-                    alignment: Alignment.bottomLeft,
-                    child: KamzikMascotWidget(
-                      state: state.streak > 2 ? MascotState.celebration : MascotState.idle,
-                    ),
-                  ),
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: _buildGameWidget(question, state.chapterWords),
             ),
           );
         },

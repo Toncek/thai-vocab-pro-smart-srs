@@ -6,6 +6,7 @@ import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 
@@ -61,71 +62,107 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
     final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char);
 
     if (!mounted) return;
+    final lang = ref.read(languageProvider);
     
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      enableDrag: false,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          height: MediaQuery.of(context).size.height * 0.85,
-          decoration: BoxDecoration(
-            color: context.themeSurface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          padding: const EdgeInsets.all(16),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+      builder: (sheetContext) {
+        bool isDrawing = false;
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.85,
+              decoration: BoxDecoration(
+                color: context.themeSurface,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: SingleChildScrollView(
+                physics: isDrawing
+                    ? const NeverScrollableScrollPhysics()
+                    : const BouncingScrollPhysics(),
+                child: Column(
                   children: [
-                    Text(
-                      data.char,
-                      style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          data.char,
+                          style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                          onPressed: () {
+                            ref.read(ttsServiceProvider).speak(data.char);
+                          },
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
-                      onPressed: () {
-                        ref.read(ttsServiceProvider).speak(data.char);
+                    Text(
+                      data.name,
+                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _InfoChip(
+                            label: lang == 'sk' ? 'Trieda' : 'Třída',
+                            value: data.localizedClass(lang),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _InfoChip(
+                            label: lang == 'sk' ? 'Začiatok' : 'Začátek',
+                            value: data.initial,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: _InfoChip(
+                            label: lang == 'sk' ? 'Koniec' : 'Konec',
+                            value: data.finalSound.isEmpty ? '-' : data.finalSound,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      data.localizedExplanation(lang),
+                      style: const TextStyle(fontSize: 16),
+                      textAlign: TextAlign.center,
+                    ),
+                    if (exampleWords.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        lang == 'sk' ? 'Príklady:' : 'Příklady:',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      ...exampleWords.take(2).map((w) => Text(
+                        '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                      )),
+                    ],
+                    const SizedBox(height: 16),
+                    CharacterTracingWidget(
+                      consonant: data,
+                      onDrawingStateChanged: (drawing) {
+                        setSheetState(() {
+                          isDrawing = drawing;
+                        });
+                      },
+                      onAnswer: (_) {
+                        Navigator.of(sheetContext).pop();
                       },
                     ),
                   ],
                 ),
-                Text(
-                  data.name,
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _InfoChip(label: 'Trieda', value: data.consonantClass),
-                    _InfoChip(label: 'Začiatok', value: data.initial),
-                    _InfoChip(label: 'Koniec', value: data.finalSound),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text(data.hint, style: const TextStyle(fontSize: 16)),
-                if (exampleWords.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  const Text('Príklady:', style: TextStyle(fontWeight: FontWeight.bold)),
-                  ...exampleWords.take(2).map((w) => Text('${w.th} - ${w.sk}')),
-                ],
-                const SizedBox(height: 16),
-                CharacterTracingWidget(
-                  consonant: data,
-                  onAnswer: (_) {},
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: ElevatedButton.styleFrom(minimumSize: const Size(200, 50)),
-                  child: const Text('Hotovo'),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
@@ -138,74 +175,103 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
     final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char.replaceAll('-', ''));
 
     if (!mounted) return;
+    final lang = ref.read(languageProvider);
     
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      enableDrag: false,
       backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          height: MediaQuery.of(context).size.height * 0.85,
-          decoration: BoxDecoration(
-            color: context.themeSurface,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          ),
-          padding: const EdgeInsets.all(16),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+      builder: (sheetContext) {
+        bool isDrawing = false;
+        return StatefulBuilder(
+          builder: (context, setSheetState) {
+            return Container(
+              height: MediaQuery.of(context).size.height * 0.85,
+              decoration: BoxDecoration(
+                color: context.themeSurface,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: SingleChildScrollView(
+                physics: isDrawing
+                    ? const NeverScrollableScrollPhysics()
+                    : const BouncingScrollPhysics(),
+                child: Column(
                   children: [
-                    Text(
-                      data.char,
-                      style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          data.char,
+                          style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                          onPressed: () {
+                            ref.read(ttsServiceProvider).speak(data.char);
+                          },
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
-                      onPressed: () {
-                        ref.read(ttsServiceProvider).speak(data.char);
+                    const SizedBox(height: 16),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 1,
+                          child: _InfoChip(
+                            label: lang == 'sk' ? 'Výslovnosť' : 'Výslovnost',
+                            value: data.transcription,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          flex: 2,
+                          child: _InfoChip(
+                            label: lang == 'sk' ? 'Vysvetlenie' : 'Vysvětlení',
+                            value: data.localizedExplanation(lang),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (exampleWords.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        lang == 'sk' ? 'Príklady:' : 'Příklady:',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      ...exampleWords.take(2).map((w) => Text(
+                        '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                      )),
+                    ],
+                    const SizedBox(height: 16),
+                    CharacterTracingWidget(
+                      consonant: ScriptConsonant(
+                        char: data.char,
+                        name: data.name,
+                        meaning: '',
+                        consonantClass: '',
+                        initial: data.transcription,
+                        finalSound: '',
+                        hint: '',
+                        explanation: data.explanation,
+                        freq: 0,
+                      ),
+                      onDrawingStateChanged: (drawing) {
+                        setSheetState(() {
+                          isDrawing = drawing;
+                        });
+                      },
+                      onAnswer: (_) {
+                        Navigator.of(sheetContext).pop();
                       },
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    _InfoChip(label: 'Výslovnosť', value: data.transcription),
-                    _InfoChip(label: 'Vysvetlenie', value: data.explanation),
-                  ],
-                ),
-                if (exampleWords.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  const Text('Príklady:', style: TextStyle(fontWeight: FontWeight.bold)),
-                  ...exampleWords.take(2).map((w) => Text('${w.th} - ${w.sk}')),
-                ],
-                const SizedBox(height: 16),
-                CharacterTracingWidget(
-                  consonant: ScriptConsonant(
-                    char: data.char,
-                    name: data.name,
-                    meaning: '',
-                    consonantClass: '',
-                    initial: data.transcription,
-                    finalSound: '',
-                    hint: '',
-                    explanation: '',
-                    freq: 0,
-                  ),
-                  onAnswer: (_) {},
-                ),
-                const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: ElevatedButton.styleFrom(minimumSize: const Size(200, 50)),
-                  child: const Text('Hotovo'),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         );
       },
     );
@@ -393,12 +459,20 @@ class _InfoChip extends StatelessWidget {
         Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
         const SizedBox(height: 4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           decoration: BoxDecoration(
-            color: Colors.grey.shade200,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Colors.grey.shade800
+                : Colors.grey.shade200,
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(value, style: const TextStyle(fontWeight: FontWeight.bold)),
+          child: Text(
+            value,
+            textAlign: TextAlign.center,
+            softWrap: true,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
         ),
       ],
     );

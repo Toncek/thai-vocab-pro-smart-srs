@@ -3,6 +3,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 
 enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening }
@@ -166,19 +167,41 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     );
 
     if (isCorrect) {
-      if (currentQuestion.passedOnFirstTry) {
-        final newProgress = srs.review(currentProgress, 3);
-        await repo.updateCardProgress(newProgress);
-      }
+      final newProgress = currentQuestion.passedOnFirstTry
+          ? srs.review(currentProgress, 3)
+          : srs.review(currentProgress, 2);
+      await repo.updateCardProgress(newProgress);
 
       final nextIndex = currentState.currentIndex + 1;
       if (nextIndex >= currentState.queue.length) {
+        // Finalize all words practiced in this lesson to guarantee lastRating != null
+        final practicedWords = currentState.queue.map((q) => q.word).toSet().toList();
+        final finalProgressMap = await repo.getProgressForWords(practicedWords.map((w) => w.id).toList());
+        for (final w in practicedWords) {
+          final p = finalProgressMap[w.id];
+          if (p == null || p.lastRating == null) {
+            final defProgress = p ?? CardProgressData(
+              wordId: w.id,
+              easeFactor: 2.5,
+              interval: 0,
+              repetitions: 0,
+              nextReviewDate: DateTime.now(),
+              isHidden: false,
+              isSynced: false,
+            );
+            await repo.updateCardProgress(srs.review(defProgress, 3));
+          }
+        }
+
         final cId = chapterId;
         final nId = nodeIndex;
         if (cId != null && nId != null) {
-          ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(cId, nId);
-          ref.invalidate(homeChaptersProvider);
+          await ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(cId, nId);
         }
+        await ref.read(streakServiceProvider).incrementCardsToday();
+        ref.invalidate(homeChaptersProvider);
+        ref.invalidate(streakProvider);
+
         state = AsyncValue.data(currentState.copyWith(
           isFinished: true,
           streak: currentState.streak + 1,

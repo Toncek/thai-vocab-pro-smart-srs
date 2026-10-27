@@ -108,4 +108,120 @@ class AppTexts {
   static String continueJourney(String lang) => lang == 'sk' ? 'Pokračovať v ceste' : 'Pokračovat v cestě';
   static String practicedWordsCount(String lang, int count, int total) =>
       lang == 'sk' ? '$count/$total precvičené' : '$count/$total procvičeno';
+
+  static String strokeGuideTitle(String lang) =>
+      lang == 'sk' ? 'Ako písať tento znak:' : 'Jak psát tento znak:';
+
+  static String strokeGuideInstructions(String lang) => lang == 'sk'
+      ? 'Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.'
+      : 'Začni malým kroužkem (smyčkou) v bodě 1 a táhni plynulým tahem ve směru šipky.';
+
+  static String strokeGuideVowelInstructions(String lang) => lang == 'sk'
+      ? 'Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.'
+      : 'Začni v bodě 1 a táhni plynulým tahem ve směru šipky.';
+
+  static String strokeGuideKoKaiInstructions(String lang) => lang == 'sk'
+      ? 'Začni vľavo dole v bode 1, ťahaj hore, vytvor zobáčik a oblúkom dole.'
+      : 'Začni vlevo dole v bodě 1, táhni nahoru, vytvoř zobáček a obloukem dolů.';
+
+  static String clearCanvasButton(String lang) =>
+      lang == 'sk' ? 'Zmazať' : 'Smazat';
+
+  static String nextCharButton(String lang) =>
+      lang == 'sk' ? 'Ďalší znak' : 'Další znak';
+
+  static String drawCharPrompt(String lang, String char) =>
+      lang == 'sk' ? 'Nakresli znak: $char' : 'Nakresli znak: $char';
+
+  static String drawWordCharPrompt(String lang, String word) =>
+      lang == 'sk' ? 'Nakresli znak pre slovo: $word' : 'Nakresli znak pro slovo: $word';
+
+  static String localizeClass(String c, String lang) {
+    final lower = c.toLowerCase();
+    if (lower == 'mid' || lower == 'stredná' || lower == 'střední') {
+      return lang == 'sk' ? 'stredná' : 'střední';
+    }
+    if (lower == 'high' || lower == 'vysoká') {
+      return lang == 'sk' ? 'vysoká' : 'vysoká';
+    }
+    if (lower == 'low' || lower == 'nízka' || lower == 'nízká') {
+      return lang == 'sk' ? 'nízka' : 'nízká';
+    }
+    return c;
+  }
+
+  static String localizeConsonantExplanation(String text, String lang) {
+    if (text.isEmpty) return '';
+    // Strip any English text after | or /
+    String cleaned = text.split('|')[0].split('/')[0].trim();
+    if (lang == 'sk') {
+      cleaned = cleaned
+          .replaceAll('Střední souhláska', 'Stredná spoluhláska')
+          .replaceAll('Vysoká souhláska', 'Vysoká spoluhláska')
+          .replaceAll('Nízká souhláska', 'Nízka spoluhláska')
+          .replaceAll('Zastaralá', 'Zastaraná')
+          .replaceAll('souhláska', 'spoluhláska')
+          .replaceAll('čte se', 'číta sa')
+          .replaceAll('čteme', 'čítame')
+          .replaceAll('s přídechem', 's prídychom')
+          .replaceAll('nahrazena', 'nahradená')
+          .replaceAll('zřídkavá', 'zriedkavá')
+          .replaceAll('Zřídkavá', 'Zriedkavá')
+          .replaceAll('na začátku', 'na začiatku')
+          .replaceAll('na konci', 'na konci')
+          .replaceAll('nebo', 'alebo')
+          .replaceAll('tiché jako nosič', 'tiché ako nosič')
+          .replaceAll('samohlásky', 'samohlásky');
+    } else {
+      cleaned = cleaned
+          .replaceAll('Stredná spoluhláska', 'Střední souhláska')
+          .replaceAll('Vysoká spoluhláska', 'Vysoká souhláska')
+          .replaceAll('Nízka spoluhláska', 'Nízká souhláska')
+          .replaceAll('Zastaraná', 'Zastaralá')
+          .replaceAll('spoluhláska', 'souhláska')
+          .replaceAll('číta sa', 'čte se')
+          .replaceAll('čítame', 'čteme')
+          .replaceAll('s prídychom', 's přídechem')
+          .replaceAll('nahradená', 'nahrazena')
+          .replaceAll('zriedkavá', 'zřídkavá')
+          .replaceAll('Zriedkavá', 'Zřídkavá')
+          .replaceAll('na začiatku', 'na začátku')
+          .replaceAll('alebo', 'nebo');
+    }
+    return cleaned;
+  }
+
+  static String localizeVowelExplanation(String text, String lang) {
+    if (text.isEmpty) return '';
+    String cleaned = text.split('|')[0].split('/')[0].trim();
+    if (cleaned.endsWith('.')) {
+      cleaned = cleaned.substring(0, cleaned.length - 1).trim();
+    }
+    if (lang == 'sk') {
+      cleaned = cleaned
+          .replaceAll('Krátké', 'Krátke')
+          .replaceAll('Dlouhé', 'Dlhé')
+          .replaceAll('uprostřed', 'uprostred')
+          .replaceAll('dolní', 'dolné')
+          .replaceAll('jako samohláska', 'ako samohláska')
+          .replaceAll('spolu s tónem', 'spolu s tónom')
+          .replaceAll('část', 'časť')
+          .replaceAll('dlouhý ocásek', 'dlhý chvostík')
+          .replaceAll('kroužek', 'krúžok')
+          .replaceAll('přehlasované', 'prehlásené');
+    } else {
+      cleaned = cleaned
+          .replaceAll('Krátke', 'Krátké')
+          .replaceAll('Dlhé', 'Dlouhé')
+          .replaceAll('uprostred', 'uprostřed')
+          .replaceAll('dolné', 'dolní')
+          .replaceAll('ako samohláska', 'jako samohláska')
+          .replaceAll('spolu s tónom', 'spolu s tónem')
+          .replaceAll('časť', 'část')
+          .replaceAll('dlhý chvostík', 'dlouhý ocásek')
+          .replaceAll('krúžok', 'kroužek')
+          .replaceAll('prehlásené', 'přehlasované');
+    }
+    return cleaned;
+  }
 }

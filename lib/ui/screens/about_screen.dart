@@ -627,7 +627,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
           transitionBuilder: (Widget child, Animation<double> animation) {
             return SizeTransition(
               sizeFactor: animation,
-              axisAlignment: -1.0,
+              alignment: Alignment.topCenter,
               child: FadeTransition(opacity: animation, child: child),
             );
           },

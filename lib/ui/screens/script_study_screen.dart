@@ -20,6 +20,7 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
   int _currentIndex = 0;
   List<ScriptConsonant> _consonants = [];
   bool _isTracing = true;
+  bool _isDrawingOnCanvas = false;
 
   @override
   void initState() {
@@ -64,6 +65,9 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Center(
               child: SingleChildScrollView(
+                physics: _isDrawingOnCanvas
+                    ? const NeverScrollableScrollPhysics()
+                    : const BouncingScrollPhysics(),
                 child: Padding(
                   padding: const EdgeInsets.all(24.0),
                   child: Column(
@@ -73,6 +77,11 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                         CharacterTracingWidget(
                           key: ValueKey('trace_$_currentIndex'),
                           consonant: _consonants[_currentIndex],
+                          onDrawingStateChanged: (drawing) {
+                            setState(() {
+                              _isDrawingOnCanvas = drawing;
+                            });
+                          },
                           onAnswer: (_) => _nextStep(),
                         )
                       else

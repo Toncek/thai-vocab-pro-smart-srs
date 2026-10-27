@@ -78,8 +78,9 @@ void main() {
     expect(find.text('ก ไก่ (ko kai)'), findsOneWidget);
     
     // Dismiss bottom sheet
-    await tester.ensureVisible(find.text('Hotovo'));
-    await tester.tap(find.text('Hotovo'));
+    await tester.ensureVisible(find.text('Pokračovať'));
+    await tester.tap(find.text('Pokračovať'));
+    await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
 
     // Tap second tab

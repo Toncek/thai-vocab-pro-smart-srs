@@ -1,3 +1,11 @@
+# AGENTS.md — Thajčina
+
+## 🚨 Orchestration & Token Conservation Rule (Jules-First)
+- **Primary Implementer**: Google Jules is the designated implementer for all Flutter widgets, SRS algorithms, chapter data, screens, and tests.
+- **Token Conservation**: Jules is free cloud compute while local assistant tokens/credits are limited. Local agents MUST NOT implement non-trivial code locally—they must formulate task specifications and delegate implementation to Google Jules sessions via `jules-delegate`.
+- **Parallel Dispatch**: Multiple independent tasks should be dispatched to Jules in parallel.
+- **Local Role**: Plan tasks, dispatch to Jules, monitor via autopilot, pull diffs, and run local verification (`flutter analyze` and `flutter test`).
+
 ## Project Overview
 - **Name**: Thajčina (Application ID: `com.thajcina`)
 - **Author**: Anton Škápik (anton.skapik@gmail.com)

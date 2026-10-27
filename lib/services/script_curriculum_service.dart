@@ -1,3 +1,5 @@
+import 'package:thajcina/data/models/script_element.dart';
+
 class ScriptCurriculumService {
   final List<Map<String, String>> consonants = [
     {'char': 'ก', 'name': 'ก ไก่ (kó kaj)', 'class': 'stredná', 'initialSound': 'k', 'finalSound': '-k', 'tip': 'Tvrdé "k" ako v slove kapor.'},
@@ -80,4 +82,38 @@ class ScriptCurriculumService {
     {'char': 'ฦ', 'phonetic': 'lue', 'length': 'krátka', 'position': 'samostatne'},
     {'char': 'ฦๅ', 'phonetic': 'lue (dlhé)', 'length': 'dlhá', 'position': 'samostatne'},
   ];
+
+  static ScriptCurriculum getFallbackCurriculum() {
+    final service = ScriptCurriculumService();
+    final consList = service.consonants.map((c) {
+      return ScriptConsonant(
+        char: c['char'] ?? '',
+        name: c['name'] ?? '',
+        meaning: '',
+        consonantClass: c['class'] ?? 'stredná',
+        initial: c['initialSound'] ?? '',
+        finalSound: c['finalSound'] ?? '',
+        hint: c['tip'] ?? '',
+        explanation: c['tip'] ?? '',
+        freq: 100,
+      );
+    }).toList();
+
+    final vowList = service.vowels.map((v) {
+      return ScriptVowel(
+        char: v['char'] ?? '',
+        name: v['char'] ?? '',
+        type: v['length'] ?? '',
+        transcription: v['phonetic'] ?? '',
+        explanation: '${v['length'] ?? ''} samohláska, pozícia: ${v['position'] ?? ''}',
+        freq: 100,
+      );
+    }).toList();
+
+    return ScriptCurriculum(
+      consonants: consList,
+      vowels: vowList,
+      scriptModules: [],
+    );
+  }
 }
