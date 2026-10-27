@@ -51,12 +51,8 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
     distractors.shuffle();
 
     _choices = [correct];
-    for (int i = 0; i < 3; i++) {
-      if (i < distractors.length) {
-        _choices.add(distractors[i]);
-      } else {
-        _choices.add('Falošná $i');
-      }
+    for (int i = 0; i < distractors.length && i < 3; i++) {
+      _choices.add(distractors[i]);
     }
 
     _choices.shuffle();
@@ -64,7 +60,7 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   void _playAudio({double rate = 1.0}) {
     if (widget.word.th.isNotEmpty) {
-      ref.read(ttsServiceProvider).speak(widget.word.th);
+      ref.read(ttsServiceProvider).speak(widget.word.th, rate: rate);
       _audioPlayed = true;
     }
   }

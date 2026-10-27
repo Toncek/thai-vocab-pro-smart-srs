@@ -67,9 +67,18 @@ class VictorySummaryWidget extends ConsumerWidget {
                           ],
                         ),
                       ),
-                      IconButton(
-                        icon: const Icon(Icons.volume_up, color: Colors.blue),
-                        onPressed: () => ref.read(ttsServiceProvider).speak(word.th),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.volume_up, color: Colors.blue),
+                            onPressed: () => ref.read(ttsServiceProvider).speak(word.th),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.pets, color: Colors.green),
+                            onPressed: () => ref.read(ttsServiceProvider).speak(word.th, rate: 0.6),
+                          ),
+                        ],
                       ),
                     ],
                   ),

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
 import 'package:thajcina/services/app_settings_service.dart';
-import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
@@ -55,12 +54,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(
-              ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true
-                  ? Icons.translate
-                  : Icons.g_translate,
-              color: Colors.grey,
-            ),
+            icon: ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true
+                ? const Text('ก/a', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold))
+                : const Text('ก/a', style: TextStyle(color: Colors.grey, decoration: TextDecoration.lineThrough)),
             onPressed: () {
               final current = ref.read(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
               ref.read(appSettingsStateProvider.notifier).setShowPhoneticsInGames(!current);

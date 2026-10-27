@@ -212,7 +212,7 @@ class _TracingPainter extends CustomPainter {
 
     final numberPainter = TextPainter(
       text: const TextSpan(
-        text: '1',
+        text: '1 ➔',
         style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,

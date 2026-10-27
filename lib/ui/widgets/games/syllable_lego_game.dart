@@ -46,7 +46,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           vowelPattern: '',
           finalConsonant: '',
           toneMark: '',
-          transcribedSyllable: widget.word!.czph,
+          transcribedSyllable: widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph,
         );
       } else {
         _targetSyllable = syllables.first;
@@ -106,7 +106,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               'Ako sa píše: ${widget.word!.sk.isNotEmpty ? widget.word!.sk : widget.word!.cz}?',
               style: const TextStyle(fontSize: 18, color: Colors.grey)),
         if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true) && widget.word != null)
-          Text('(${widget.word!.czph})',
+          Text('(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',
               style: const TextStyle(
                   fontSize: 16,
                   color: Colors.grey,

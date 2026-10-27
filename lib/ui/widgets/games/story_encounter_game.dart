@@ -54,12 +54,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
     distractors.shuffle();
 
     _choices = [correct];
-    for (int i = 0; i < 3; i++) {
-      if (i < distractors.length) {
-        _choices.add(distractors[i]);
-      } else {
-        _choices.add('Falošná $i'); // Fallback just in case
-      }
+    for (int i = 0; i < distractors.length && i < 3; i++) {
+      _choices.add(distractors[i]);
     }
 
     _choices.shuffle();

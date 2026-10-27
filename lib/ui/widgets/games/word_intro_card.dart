@@ -86,8 +86,6 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
               if (widget.word.parsedSyllables.isNotEmpty) ...[
                 const Divider(),
                 const SizedBox(height: 16),
-                const Text('Rozklad slova:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blueGrey)),
-                const SizedBox(height: 12),
                 SyllableXRayWidget(word: widget.word),
                 const SizedBox(height: 24),
               ],
@@ -103,11 +101,10 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                   const SizedBox(width: 32),
                   IconButton(
                     iconSize: 48,
-                    icon: const Icon(Icons.pest_control_rodent,
-                        color: Colors.green),
+                    icon: const Icon(Icons.pets, color: Colors.green),
                     onPressed: () => ref
                         .read(ttsServiceProvider)
-                        .speak(widget.word.th, rate: 0.2), // slower rate
+                        .speak(widget.word.th, rate: 0.6), // slower rate
                   ),
                 ],
               ),

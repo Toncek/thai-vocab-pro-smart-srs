@@ -81,12 +81,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
         .toList();
 
     distractors.shuffle();
-    for (int i = 0; i < 3; i++) {
-      if (i < distractors.length) {
-        _availableWords.add(distractors[i]);
-      } else {
-        _availableWords.add('หลอก$i');
-      }
+    for (int i = 0; i < distractors.length && i < 3; i++) {
+      _availableWords.add(distractors[i]);
     }
 
     _availableWords.shuffle();
