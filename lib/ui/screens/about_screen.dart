@@ -18,6 +18,7 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/screens/notification_settings_screen.dart';
 
 class AboutScreen extends ConsumerWidget {
@@ -251,6 +252,20 @@ class AboutScreen extends ConsumerWidget {
                           ref
                               .read(appSettingsStateProvider.notifier)
                               .setReverseCardDirection(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      ListTile(
+                        title: Text('Otestovať thajský hlas',
+                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                  color: context.themeTextPrimary,
+                                )),
+                        leading: Icon(Icons.record_voice_over, color: context.themePrimary),
+                        onTap: () {
+                          ref.read(ttsServiceProvider).speak('สวัสดีครับ');
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Hlas otestovaný!')),
+                          );
                         },
                         contentPadding: EdgeInsets.zero,
                       ),

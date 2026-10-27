@@ -79,7 +79,6 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                       else
                         SyllableLegoGame(
                           key: ValueKey('build_$_currentIndex'),
-                          word: const Word(id: 0, chapterId: 0, cz: '', sk: '', th: '', czph: '', skph: '', syllablesJson: null),
                           explicitSyllable: SyllableBreakdown(
                             rawSyllable: _consonants[_currentIndex].char,
                             initialConsonant: _consonants[_currentIndex].char,

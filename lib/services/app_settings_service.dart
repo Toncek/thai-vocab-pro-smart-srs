@@ -43,7 +43,7 @@ class AppSettingsState extends _$AppSettingsState {
   @override
   FutureOr<AppSettings> build() async {
     final prefs = await SharedPreferences.getInstance();
-    final autoPlay = prefs.getBool(_autoPlayKey) ?? false;
+    final autoPlay = prefs.getBool(_autoPlayKey) ?? true;
     final reverseCardDir = prefs.getBool(_reverseCardDirectionKey) ?? false;
     final showPhonetics = prefs.getBool(_showPhoneticsKey) ?? true;
     final completedNodes = prefs.getStringList(_completedNodesKey) ?? [];

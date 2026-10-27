@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/onboarding_service.dart';
-import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -23,34 +22,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           title: AppTexts.onboarding1Title(lang),
           description: AppTexts.onboarding1Desc(lang),
           icon: Icons.auto_stories_outlined,
-          extra: Builder(builder: (context) {
-            return Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ElevatedButton(
-                  onPressed: () {
-                    ref.read(languageProvider.notifier).setLanguage('sk');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: lang == 'sk' ? context.themePrimary : null,
-                    foregroundColor: lang == 'sk' ? Colors.white : null,
-                  ),
-                  child: const Text('Slovenčina 🇸🇰'),
-                ),
-                const SizedBox(width: 16),
-                ElevatedButton(
-                  onPressed: () {
-                    ref.read(languageProvider.notifier).setLanguage('cs');
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: lang == 'cs' ? context.themePrimary : null,
-                    foregroundColor: lang == 'cs' ? Colors.white : null,
-                  ),
-                  child: const Text('Čeština 🇨🇿'),
-                ),
-              ],
-            );
-          }),
         ),
         _OnboardingPageData(
           title: AppTexts.onboarding2Title(lang),
@@ -96,14 +67,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    Consumer(builder: (context, ref, child) {
-                      return ElevatedButton.icon(
-                        onPressed: () => ref.read(ttsServiceProvider).speak('สวัสดี'),
-                        icon: const Icon(Icons.volume_up),
-                        label: Text(lang == 'sk' ? 'Vypočuť' : 'Poslechnout'),
-                      );
-                    }),
                   ],
                 ),
               ),

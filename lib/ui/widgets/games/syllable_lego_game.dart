@@ -6,12 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 
 class SyllableLegoGame extends ConsumerStatefulWidget {
-  final Word word;
+  final Word? word;
   final SyllableBreakdown? explicitSyllable;
   final Function(bool) onAnswer;
 
   const SyllableLegoGame(
-      {super.key, required this.word, this.explicitSyllable, required this.onAnswer});
+      {super.key, this.word, this.explicitSyllable, required this.onAnswer});
 
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
@@ -37,20 +37,29 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   void _setupGame() {
     if (widget.explicitSyllable != null) {
       _targetSyllable = widget.explicitSyllable!;
-    } else {
-      final syllables = widget.word.parsedSyllables;
+    } else if (widget.word != null) {
+      final syllables = widget.word!.parsedSyllables;
       if (syllables.isEmpty) {
         _targetSyllable = SyllableBreakdown(
-          rawSyllable: widget.word.th,
-          initialConsonant: widget.word.th,
+          rawSyllable: widget.word!.th,
+          initialConsonant: widget.word!.th,
           vowelPattern: '',
           finalConsonant: '',
           toneMark: '',
-          transcribedSyllable: widget.word.czph,
+          transcribedSyllable: widget.word!.czph,
         );
       } else {
         _targetSyllable = syllables.first;
       }
+    } else {
+      _targetSyllable = SyllableBreakdown(
+        rawSyllable: '',
+        initialConsonant: '',
+        vowelPattern: '',
+        finalConsonant: '',
+        toneMark: '',
+        transcribedSyllable: '',
+      );
     }
 
     _availablePieces = [];
@@ -92,12 +101,12 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         const Text('Zostav slabiku!',
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
-        Text(
-            'Ako sa píše: ${widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz}?',
-            style: const TextStyle(fontSize: 18, color: Colors.grey)),
-        if (ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ??
-            true)
-          Text('(${widget.word.czph})',
+        if (widget.word != null)
+          Text(
+              'Ako sa píše: ${widget.word!.sk.isNotEmpty ? widget.word!.sk : widget.word!.cz}?',
+              style: const TextStyle(fontSize: 18, color: Colors.grey)),
+        if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true) && widget.word != null)
+          Text('(${widget.word!.czph})',
               style: const TextStyle(
                   fontSize: 16,
                   color: Colors.grey,

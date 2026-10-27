@@ -24,6 +24,10 @@ class TtsService {
     }
   }
 
+  Future<bool> isLanguageAvailable(String lang) async {
+    return (await _flutterTts.isLanguageAvailable(lang)) as bool? ?? false;
+  }
+
   Future<void> speak(String text, {double rate = 1.0}) async {
     if (text.isEmpty) return;
 

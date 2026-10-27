@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 
 class ListeningEarsGame extends ConsumerStatefulWidget {
   final Word word;
@@ -70,9 +71,12 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_audioPlayed) {
+    final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
+    if (!_audioPlayed && autoPlay) {
       Future.delayed(
           const Duration(milliseconds: 300), () => _playAudio(rate: 1.0));
+    } else if (!_audioPlayed) {
+      _audioPlayed = true;
     }
 
     final correctAns =
