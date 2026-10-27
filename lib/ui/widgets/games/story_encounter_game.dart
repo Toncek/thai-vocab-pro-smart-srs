@@ -74,8 +74,11 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
 
   @override
   Widget build(BuildContext context) {
-    if (!_audioPlayed) {
+    final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
+    if (!_audioPlayed && autoPlay) {
       Future.delayed(const Duration(milliseconds: 300), _playAudio);
+    } else if (!_audioPlayed) {
+      _audioPlayed = true;
     }
 
     final correctAns =

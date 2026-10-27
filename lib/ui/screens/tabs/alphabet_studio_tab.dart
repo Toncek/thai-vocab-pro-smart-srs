@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
-import 'package:thajcina/ui/widgets/character_tracing_widget.dart';
+import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'dart:math';
 
@@ -98,8 +98,7 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
               Expanded(
                 child: CharacterTracingWidget(
                   consonant: _mapToConsonant(data),
-                  isGuided: true,
-                  onComplete: () {},
+                  onAnswer: (_) {},
                 ),
               ),
               const SizedBox(height: 16),

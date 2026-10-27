@@ -16,22 +16,22 @@ void main() {
       container.dispose();
     });
 
-    test('initial state should have autoPlayThaiOnReveal as false', () async {
+    test('initial state should have autoPlayThaiOnReveal as true', () async {
       final settings = await container.read(appSettingsStateProvider.future);
-      expect(settings.autoPlayThaiOnReveal, false);
+      expect(settings.autoPlayThaiOnReveal, true);
     });
 
     test('setAutoPlayThaiOnReveal should update state and SharedPreferences',
         () async {
       await container
           .read(appSettingsStateProvider.notifier)
-          .setAutoPlayThaiOnReveal(true);
+          .setAutoPlayThaiOnReveal(false);
 
       final settings = await container.read(appSettingsStateProvider.future);
-      expect(settings.autoPlayThaiOnReveal, true);
+      expect(settings.autoPlayThaiOnReveal, false);
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool('auto_play_thai_on_reveal'), true);
+      expect(prefs.getBool('auto_play_thai_on_reveal'), false);
     });
 
     test('should load value from SharedPreferences on initialization',

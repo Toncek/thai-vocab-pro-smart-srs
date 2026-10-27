@@ -4,16 +4,19 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/data/models/script_element.dart';
 
 class CharacterTracingWidget extends ConsumerStatefulWidget {
-  final Word word;
-  final List<Word> chapterWords;
+  final Word? word;
+  final ScriptConsonant? consonant;
+  final List<Word>? chapterWords;
   final Function(bool) onAnswer;
 
   const CharacterTracingWidget({
     super.key,
-    required this.word,
-    required this.chapterWords,
+    this.word,
+    this.consonant,
+    this.chapterWords,
     required this.onAnswer,
   });
 
@@ -27,6 +30,9 @@ class _CharacterTracingWidgetState
   bool _isSuccess = false;
   final List<Offset?> _points = [];
   int _currentCharIndex = 0;
+
+  String get targetString => widget.word?.th ?? widget.consonant?.char ?? '';
+  String get phoneticString => widget.word != null ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph) : (widget.consonant?.initial ?? '');
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +49,7 @@ class _CharacterTracingWidgetState
             Column(
               children: [
                 Text(
-                  'Nakresli znak pre slovo: ${widget.word.th}',
+                  'Nakresli znak pre slovo: $targetString',
                   style: const TextStyle(fontSize: 18, color: Colors.grey),
                 ),
                 if (ref
@@ -53,9 +59,7 @@ class _CharacterTracingWidgetState
                     true) ...[
                   const SizedBox(height: 8),
                   Text(
-                    widget.word.skph.isNotEmpty
-                        ? widget.word.skph
-                        : widget.word.czph,
+                    phoneticString,
                     style: const TextStyle(
                         fontSize: 16,
                         color: Colors.grey,
@@ -68,7 +72,9 @@ class _CharacterTracingWidgetState
             IconButton(
               icon: const Icon(Icons.volume_up, color: Colors.blue),
               onPressed: () {
-                ref.read(ttsServiceProvider).speak(widget.word.th);
+                if (targetString.isNotEmpty) {
+                  ref.read(ttsServiceProvider).speak(targetString);
+                }
               },
             ),
           ],
@@ -103,9 +109,9 @@ class _CharacterTracingWidgetState
               child: CustomPaint(
                 painter: _TracingPainter(
                     _points,
-                    widget.word.th.isNotEmpty &&
-                            _currentCharIndex < widget.word.th.length
-                        ? widget.word.th[_currentCharIndex]
+                    targetString.isNotEmpty &&
+                            _currentCharIndex < targetString.length
+                        ? targetString[_currentCharIndex]
                         : '?'),
                 size: const Size(300, 300),
               ),
@@ -129,15 +135,17 @@ class _CharacterTracingWidgetState
             ),
             ElevatedButton(
               onPressed: () {
-                if (widget.word.th.isNotEmpty &&
-                    _currentCharIndex < widget.word.th.length - 1) {
+                if (targetString.isNotEmpty &&
+                    _currentCharIndex < targetString.length - 1) {
                   setState(() {
                     _currentCharIndex++;
                     _points.clear();
                   });
                 } else {
                   setState(() => _isSuccess = true);
-                  ref.read(ttsServiceProvider).speak(widget.word.th);
+                  if (targetString.isNotEmpty) {
+                    ref.read(ttsServiceProvider).speak(targetString);
+                  }
                   Future.delayed(const Duration(seconds: 1), () {
                     widget.onAnswer(true);
                   });
@@ -147,7 +155,7 @@ class _CharacterTracingWidgetState
                 backgroundColor: _points.where((p) => p != null).length > 10 ? Colors.green : Colors.blue,
                 foregroundColor: Colors.white,
               ),
-              child: Text(_currentCharIndex < widget.word.th.length - 1
+              child: Text(_currentCharIndex < targetString.length - 1
                   ? 'Ďalší znak'
                   : (_points.where((p) => p != null).length > 10 ? 'Hotovo' : 'Pokračovať / Ďalej')),
             ),

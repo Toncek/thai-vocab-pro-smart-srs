@@ -6,7 +6,7 @@ import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 
-class WordIntroCard extends ConsumerWidget {
+class WordIntroCard extends ConsumerStatefulWidget {
   final Word word;
   final VoidCallback onContinue;
 
@@ -14,9 +14,24 @@ class WordIntroCard extends ConsumerWidget {
       {super.key, required this.word, required this.onContinue});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final showPhonetics =
-        ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+  ConsumerState<WordIntroCard> createState() => _WordIntroCardState();
+}
+
+class _WordIntroCardState extends ConsumerState<WordIntroCard> {
+  bool _audioPlayed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = ref.watch(appSettingsStateProvider).value;
+    final showPhonetics = settings?.showPhoneticsInGames ?? true;
+    final autoPlay = settings?.autoPlayThaiOnReveal ?? true;
+
+    if (!_audioPlayed && autoPlay) {
+      _audioPlayed = true;
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) ref.read(ttsServiceProvider).speak(widget.word.th);
+      });
+    }
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -44,7 +59,7 @@ class WordIntroCard extends ConsumerWidget {
               const Icon(Icons.school, size: 60, color: Colors.blue),
               const SizedBox(height: 16),
               Text(
-                word.th,
+                widget.word.th,
                 style: const TextStyle(
                     fontSize: 40, fontWeight: FontWeight.bold, height: 1.5),
                 textAlign: TextAlign.center,
@@ -52,7 +67,7 @@ class WordIntroCard extends ConsumerWidget {
               if (showPhonetics) ...[
                 const SizedBox(height: 8),
                 Text(
-                  word.skph.isNotEmpty ? word.skph : word.czph,
+                  widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
                   style: const TextStyle(
                       fontSize: 22,
                       color: Colors.grey,
@@ -62,18 +77,18 @@ class WordIntroCard extends ConsumerWidget {
               ],
               const SizedBox(height: 16),
               Text(
-                word.sk.isNotEmpty ? word.sk : word.cz,
+                widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
                 style:
                     const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
-              if (word.parsedSyllables.isNotEmpty) ...[
+              if (widget.word.parsedSyllables.isNotEmpty) ...[
                 const Divider(),
                 const SizedBox(height: 16),
                 const Text('Rozklad slova:', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blueGrey)),
                 const SizedBox(height: 12),
-                SyllableXRayWidget(word: word),
+                SyllableXRayWidget(word: widget.word),
                 const SizedBox(height: 24),
               ],
               Row(
@@ -83,7 +98,7 @@ class WordIntroCard extends ConsumerWidget {
                     iconSize: 48,
                     icon: const Icon(Icons.volume_up, color: Colors.blue),
                     onPressed: () =>
-                        ref.read(ttsServiceProvider).speak(word.th),
+                        ref.read(ttsServiceProvider).speak(widget.word.th),
                   ),
                   const SizedBox(width: 32),
                   IconButton(
@@ -92,7 +107,7 @@ class WordIntroCard extends ConsumerWidget {
                         color: Colors.green),
                     onPressed: () => ref
                         .read(ttsServiceProvider)
-                        .speak(word.th, rate: 0.2), // slower rate
+                        .speak(widget.word.th, rate: 0.2), // slower rate
                   ),
                 ],
               ),
@@ -101,7 +116,7 @@ class WordIntroCard extends ConsumerWidget {
         ),
         const Spacer(),
         ElevatedButton(
-          onPressed: onContinue,
+          onPressed: widget.onContinue,
           style: ElevatedButton.styleFrom(
             minimumSize: const Size(double.infinity, 56),
             backgroundColor: Colors.blue,
