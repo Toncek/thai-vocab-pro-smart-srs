@@ -43,13 +43,17 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
 
     try {
       final w = widget.chapterWords.firstWhere((w) {
-        if (w.parsedSyllables.isNotEmpty)
+        if (w.parsedSyllables.isNotEmpty) {
           return w.parsedSyllables.first.rawSyllable == thaiWord;
-        if (w.th.contains(' ')) return w.th.split(' ').first == thaiWord;
+        }
+        if (w.th.contains(' ')) {
+          return w.th.split(' ').first == thaiWord;
+        }
         return w.th == thaiWord;
       });
-      if (w.parsedSyllables.isNotEmpty)
+      if (w.parsedSyllables.isNotEmpty) {
         return w.parsedSyllables.first.transcribedSyllable;
+      }
       return w.skph.isNotEmpty ? w.skph : w.czph;
     } catch (_) {}
     return '';
@@ -81,12 +85,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
         .toList();
 
     distractors.shuffle();
-    for (int i = 0; i < 3; i++) {
-      if (i < distractors.length) {
-        _availableWords.add(distractors[i]);
-      } else {
-        _availableWords.add('หลอก$i');
-      }
+    for (int i = 0; i < distractors.length && i < 3; i++) {
+      _availableWords.add(distractors[i]);
     }
 
     _availableWords.shuffle();

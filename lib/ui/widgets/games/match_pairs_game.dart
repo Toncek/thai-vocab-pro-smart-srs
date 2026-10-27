@@ -27,7 +27,6 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
   String? _selectedLocal;
 
   final Set<String> _matchedPairs = {};
-  int _mistakes = 0;
 
   @override
   void initState() {
@@ -40,7 +39,6 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
     super.didUpdateWidget(oldWidget);
     if (widget.word.id != oldWidget.word.id) {
       _matchedPairs.clear();
-      _mistakes = 0;
       _selectedThai = null;
       _selectedLocal = null;
       _setupGame();
@@ -67,12 +65,6 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
     for (var w in toAdd) {
       _thaiCards.add(w.th);
       _localCards.add(w.sk.isNotEmpty ? w.sk : w.cz);
-    }
-
-    // Fill if not enough (in small chapters)
-    while (_thaiCards.length < 4) {
-      _thaiCards.add('หลอก${_thaiCards.length}');
-      _localCards.add('Falošná ${_localCards.length}');
     }
 
     _thaiCards.shuffle();
@@ -125,14 +117,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
         _selectedThai = null;
         _selectedLocal = null;
 
-        // Since we have 4 pairs, the length of _matchedPairs will be 8 when completed.
-        if (_matchedPairs.length == 8) {
+        if (_matchedPairs.length == _thaiCards.length * 2) {
           Future.delayed(const Duration(milliseconds: 500), () {
             widget.onAnswer(true); // Don't fail the user, let them complete it.
           });
         }
       } else {
-        _mistakes++;
         Future.delayed(const Duration(milliseconds: 400), () {
           if (mounted) {
             setState(() {
@@ -181,8 +171,9 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
   }
 
   String _getPhonetic(String thaiText) {
-    if (thaiText == widget.word.th)
+    if (thaiText == widget.word.th) {
       return widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph;
+    }
     try {
       final w = widget.chapterWords.firstWhere((w) => w.th == thaiText);
       return w.skph.isNotEmpty ? w.skph : w.czph;

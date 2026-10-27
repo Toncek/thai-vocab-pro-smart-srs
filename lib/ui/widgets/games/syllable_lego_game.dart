@@ -46,7 +46,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           vowelPattern: '',
           finalConsonant: '',
           toneMark: '',
-          transcribedSyllable: widget.word!.czph,
+          transcribedSyllable: widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph,
         );
       } else {
         _targetSyllable = syllables.first;
@@ -63,14 +63,18 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
 
     _availablePieces = [];
-    if (_targetSyllable.initialConsonantChar.isNotEmpty)
+    if (_targetSyllable.initialConsonantChar.isNotEmpty) {
       _availablePieces.add(_targetSyllable.initialConsonantChar);
-    if (_targetSyllable.vowelPatternChar.isNotEmpty)
+    }
+    if (_targetSyllable.vowelPatternChar.isNotEmpty) {
       _availablePieces.add(_targetSyllable.vowelPatternChar);
-    if (_targetSyllable.finalConsonantChar.isNotEmpty)
+    }
+    if (_targetSyllable.finalConsonantChar.isNotEmpty) {
       _availablePieces.add(_targetSyllable.finalConsonantChar);
-    if (_targetSyllable.toneMark.isNotEmpty)
+    }
+    if (_targetSyllable.toneMark.isNotEmpty) {
       _availablePieces.add(_targetSyllable.toneMark);
+    }
 
     _availablePieces.add('ด');
     _availablePieces.add('เ');
@@ -81,14 +85,21 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   void _checkAnswer() {
     bool correct = true;
     if (_targetSyllable.initialConsonantChar.isNotEmpty &&
-        _slots['initial'] != _targetSyllable.initialConsonantChar)
+        _slots['initial'] != _targetSyllable.initialConsonantChar) {
       correct = false;
+    }
     if (_targetSyllable.vowelPatternChar.isNotEmpty &&
-        _slots['vowel'] != _targetSyllable.vowelPatternChar) correct = false;
+        _slots['vowel'] != _targetSyllable.vowelPatternChar) {
+      correct = false;
+    }
     if (_targetSyllable.finalConsonantChar.isNotEmpty &&
-        _slots['final'] != _targetSyllable.finalConsonantChar) correct = false;
+        _slots['final'] != _targetSyllable.finalConsonantChar) {
+      correct = false;
+    }
     if (_targetSyllable.toneMark.isNotEmpty &&
-        _slots['tone'] != _targetSyllable.toneMark) correct = false;
+        _slots['tone'] != _targetSyllable.toneMark) {
+      correct = false;
+    }
 
     widget.onAnswer(correct);
   }
@@ -106,7 +117,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               'Ako sa píše: ${widget.word!.sk.isNotEmpty ? widget.word!.sk : widget.word!.cz}?',
               style: const TextStyle(fontSize: 18, color: Colors.grey)),
         if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true) && widget.word != null)
-          Text('(${widget.word!.czph})',
+          Text('(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',
               style: const TextStyle(
                   fontSize: 16,
                   color: Colors.grey,
