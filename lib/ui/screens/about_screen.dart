@@ -627,7 +627,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
           transitionBuilder: (Widget child, Animation<double> animation) {
             return SizeTransition(
               sizeFactor: animation,
-              alignment: Alignment.topCenter,
+              // alignment: Alignment.topCenter, // SizeTransition in this flutter version doesn't support alignment
               child: FadeTransition(opacity: animation, child: child),
             );
           },

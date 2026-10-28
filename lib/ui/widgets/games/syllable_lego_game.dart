@@ -5,19 +5,25 @@ import 'package:thajcina/data/models/syllable_breakdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 
+import 'package:thajcina/services/tts_service.dart';
+
 class SyllableLegoGame extends ConsumerStatefulWidget {
+  final List<Word>? chapterWords;
   final Word? word;
   final SyllableBreakdown? explicitSyllable;
   final Function(bool) onAnswer;
 
   const SyllableLegoGame(
-      {super.key, this.word, this.explicitSyllable, required this.onAnswer});
+      {super.key, this.word, this.explicitSyllable, this.chapterWords, required this.onAnswer});
 
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
 }
 
 class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
+  String? _highlightedSlot;
+  bool _isJaekLookMode = false;
+
   final Map<String, String?> _slots = {
     'initial': null,
     'vowel': null,
@@ -79,29 +85,74 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     _availablePieces.add('ด');
     _availablePieces.add('เ');
 
+    // Detect Jaek Look Mode (if multiple words share the same vowel+final+tone)
+    if (widget.chapterWords != null && widget.chapterWords!.length > 1) {
+      final sameFrameWords = widget.chapterWords!.where((w) {
+        if (w.id == widget.word?.id) return false;
+        final sys = w.parsedSyllables;
+        if (sys.isEmpty) return false;
+        final s = sys.first;
+        return s.vowelPatternChar == _targetSyllable.vowelPatternChar &&
+               s.finalConsonantChar == _targetSyllable.finalConsonantChar &&
+               s.toneMark == _targetSyllable.toneMark;
+      }).toList();
+
+      if (sameFrameWords.isNotEmpty) {
+        _isJaekLookMode = true;
+        // Lock frame slots
+        _slots['vowel'] = _targetSyllable.vowelPatternChar.isNotEmpty ? _targetSyllable.vowelPatternChar : null;
+        _slots['final'] = _targetSyllable.finalConsonantChar.isNotEmpty ? _targetSyllable.finalConsonantChar : null;
+        _slots['tone'] = _targetSyllable.toneMark.isNotEmpty ? _targetSyllable.toneMark : null;
+
+        // Remove frame pieces from available
+        _availablePieces.removeWhere((p) => p == _targetSyllable.vowelPatternChar || p == _targetSyllable.finalConsonantChar || p == _targetSyllable.toneMark);
+
+        // Add distractors from same frame words
+        for (var w in sameFrameWords) {
+           final s = w.parsedSyllables.first;
+           if (s.initialConsonantChar.isNotEmpty && !_availablePieces.contains(s.initialConsonantChar)) {
+             _availablePieces.add(s.initialConsonantChar);
+           }
+        }
+      }
+    }
+
     _availablePieces.shuffle();
   }
 
-  void _checkAnswer() {
+  void _checkAnswer() async {
     bool correct = true;
     if (_targetSyllable.initialConsonantChar.isNotEmpty &&
-        _slots['initial'] != _targetSyllable.initialConsonantChar) {
-      correct = false;
-    }
+        _slots['initial'] != _targetSyllable.initialConsonantChar) { correct = false; }
     if (_targetSyllable.vowelPatternChar.isNotEmpty &&
-        _slots['vowel'] != _targetSyllable.vowelPatternChar) {
-      correct = false;
-    }
+        _slots['vowel'] != _targetSyllable.vowelPatternChar) { correct = false; }
     if (_targetSyllable.finalConsonantChar.isNotEmpty &&
-        _slots['final'] != _targetSyllable.finalConsonantChar) {
-      correct = false;
-    }
+        _slots['final'] != _targetSyllable.finalConsonantChar) { correct = false; }
     if (_targetSyllable.toneMark.isNotEmpty &&
-        _slots['tone'] != _targetSyllable.toneMark) {
-      correct = false;
+        _slots['tone'] != _targetSyllable.toneMark) { correct = false; }
+
+    if (!correct) {
+      widget.onAnswer(false);
+      return;
     }
 
-    widget.onAnswer(correct);
+    // Sakot Kham animation
+    if (mounted) setState(() => _highlightedSlot = 'initial');
+    await Future.delayed(const Duration(milliseconds: 600));
+
+    if (mounted) setState(() => _highlightedSlot = 'vowel_final');
+    await Future.delayed(const Duration(milliseconds: 600));
+
+    if (_targetSyllable.toneMark.isNotEmpty) {
+      if (mounted) setState(() => _highlightedSlot = 'tone');
+      await Future.delayed(const Duration(milliseconds: 600));
+    }
+
+    if (mounted) setState(() => _highlightedSlot = null);
+    if (mounted) ref.read(ttsServiceProvider).speak(_targetSyllable.rawSyllable);
+
+    await Future.delayed(const Duration(milliseconds: 800));
+    if (mounted) widget.onAnswer(true);
   }
 
   @override
@@ -123,18 +174,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                   color: Colors.grey,
                   fontStyle: FontStyle.italic)),
         const Spacer(),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            _buildSlot('initial', 'Začiatočná', Colors.blue),
-            const SizedBox(width: 8),
-            _buildSlot('vowel', 'Samohláska', Colors.orange),
-            const SizedBox(width: 8),
-            _buildSlot('final', 'Koncová', Colors.green),
-            const SizedBox(width: 8),
-            _buildSlot('tone', 'Tón', Colors.purple),
-          ],
-        ),
+        _buildSpatialCompass(),
         const Spacer(),
         Wrap(
           spacing: 12,
@@ -162,11 +202,67 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     );
   }
 
+  Widget _buildSpatialCompass() {
+    final hasTop = _targetSyllable.toneMark.isNotEmpty || 'ิีึืั'.contains(_targetSyllable.vowelPatternChar);
+    final hasBottom = 'ุู'.contains(_targetSyllable.vowelPatternChar);
+    final hasLeft = 'เแไใโ'.contains(_targetSyllable.vowelPatternChar);
+    final hasRight = _targetSyllable.finalConsonantChar.isNotEmpty || 'าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty);
+
+    return Column(
+      children: [
+        if (hasTop)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (_targetSyllable.toneMark.isNotEmpty)
+                _buildSlot('tone', 'Tón', Colors.purple),
+              if (hasTop && _targetSyllable.toneMark.isEmpty)
+                _buildSlot('vowel', 'Samohláska', Colors.orange),
+            ],
+          ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (hasLeft) ...[
+              _buildSlot('vowel', 'Samohláska', Colors.orange),
+              const SizedBox(width: 8),
+            ],
+            _buildSlot('initial', 'Začiatočná', Colors.blue),
+            if (hasRight) ...[
+              const SizedBox(width: 8),
+              if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
+                _buildSlot('vowel', 'Samohláska', Colors.orange),
+              if (_targetSyllable.finalConsonantChar.isNotEmpty) ...[
+                if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
+                  const SizedBox(width: 8),
+                _buildSlot('final', 'Koncová', Colors.green),
+              ]
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (hasBottom)
+          _buildSlot('vowel', 'Samohláska', Colors.orange),
+      ],
+    );
+  }
+
   Widget _buildSlot(String type, String label, Color color) {
+    bool isLocked = _isJaekLookMode && type != 'initial';
+    bool isHighlighted = false;
+    if (_highlightedSlot == 'initial' && type == 'initial') isHighlighted = true;
+    if (_highlightedSlot == 'vowel_final' && (type == 'vowel' || type == 'final')) isHighlighted = true;
+    if (_highlightedSlot == 'tone' && type == 'tone') isHighlighted = true;
+
     return DragTarget<String>(
       onAcceptWithDetails: (details) {
         setState(() {
+          if (_slots[type] != null) {
+             _availablePieces.add(_slots[type]!);
+          }
           _slots[type] = details.data;
+          _availablePieces.remove(details.data);
         });
       },
       builder: (context, candidateData, rejectedData) {
@@ -189,12 +285,24 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               alignment: Alignment.center,
               child: placedValue != null
                   ? GestureDetector(
-                      onTap: () => setState(() => _slots[type] = null),
-                      child: Text(placedValue,
-                          style: TextStyle(
-                              fontSize: 28,
-                              color: color,
-                              fontWeight: FontWeight.bold)),
+                      onTap: isLocked ? null : () {
+                        setState(() {
+                          final p = _slots[type];
+                          if (p != null) {
+                             _availablePieces.add(p);
+                             _slots[type] = null;
+                          }
+                        });
+                      },
+                      child: AnimatedScale(
+                        scale: isHighlighted ? 1.2 : 1.0,
+                        duration: const Duration(milliseconds: 300),
+                        child: Text(placedValue,
+                            style: TextStyle(
+                                fontSize: 28,
+                                color: isHighlighted ? Colors.red : color,
+                                fontWeight: FontWeight.bold)),
+                      ),
                     )
                   : Text('?',
                       style:
