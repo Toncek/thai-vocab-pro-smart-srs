@@ -6,6 +6,7 @@ import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
@@ -105,6 +106,33 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       data.name,
                       style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                     ),
+                    if (AppTexts.kLookAlikePairs.containsKey(data.char)) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.orange.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.warning_amber_rounded, size: 16, color: Colors.orange),
+                            const SizedBox(width: 6),
+                            Text(
+                              AppTexts.lookAlikeAlert(lang),
+                              style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 12),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              '${data.char} vs ${AppTexts.kLookAlikePairs[data.char]!.join(', ')}',
+                              style: const TextStyle(fontSize: 18, height: 1.8),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     Row(
                       children: [
@@ -440,8 +468,10 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
   }
 
   Color _getClassColor(String c) {
-    if (c == 'stredná') return Colors.green;
-    if (c == 'vysoká') return Colors.red;
+    final lower = c.toLowerCase();
+    if (lower.contains('stredná') || lower.contains('střední')) return const Color(0xFF2E8B57);
+    if (lower.contains('vysoká')) return const Color(0xFF0288D1);
+    if (lower.contains('nízka') || lower.contains('nízká')) return const Color(0xFFF57C00);
     return Colors.blue;
   }
 }

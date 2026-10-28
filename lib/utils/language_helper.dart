@@ -1,4 +1,29 @@
 class AppTexts {
+  static const Map<String, List<String>> kLookAlikePairs = {
+    'บ': ['ป', 'ษ'],
+    'ป': ['บ', 'ษ'],
+    'ษ': ['บ', 'ป'],
+    'ด': ['ค', 'ต'],
+    'ค': ['ด', 'ต'],
+    'ต': ['ด', 'ค'],
+    'ข': ['ช', 'ซ'],
+    'ช': ['ข', 'ซ'],
+    'ซ': ['ข', 'ช'],
+    'พ': ['ฟ', 'ผ', 'ฝ'],
+    'ฟ': ['พ', 'ผ', 'ฝ'],
+    'ผ': ['ฝ', 'พ', 'ฟ'],
+    'ฝ': ['ผ', 'พ', 'ฟ'],
+    'ถ': ['ภ', 'ฤ'],
+    'ภ': ['ถ', 'ฤ'],
+    'ฤ': ['ถ', 'ภ'],
+  };
+  static String lookAlikeAlert(String lang) => lang == 'sk' ? 'Pozor na dvojníka!' : 'Pozor na dvojníka!';
+  static String liveSyllable(String lang) => lang == 'sk' ? 'Živá slabika – Kham Pen' : 'Živá slabika – Kham Pen';
+  static String deadSyllable(String lang) => lang == 'sk' ? 'Mŕtva slabika – Kham Taai' : 'Mrtvá slabika – Kham Taai';
+  static String liveSyllableTooltip(String lang) => lang == 'sk' ? 'Končí na znelú spoluhlásku (m, n, ng, j, w) alebo dlhú samohlásku' : 'Končí na znělou souhlásku (m, n, ng, j, w) nebo dlouhou samohlásku';
+  static String deadSyllableTooltip(String lang) => lang == 'sk' ? 'Končí na razenú spoluhlásku (k, p, t) alebo krátku samohlásku' : 'Končí na raženou souhlásku (k, p, t) nebo krátkou samohlásku';
+  static String showHint(String lang) => lang == 'sk' ? '💡 Ukázať nápovedu (kotva / prepis)' : '💡 Ukázat nápovědu (kotva / přepis)';
+
   static String settings(String lang) => lang == 'sk' ? 'Nastavenia' : 'Nastavení';
   static String newCards(String lang) => lang == 'sk' ? 'Nové' : 'Nová';
   static String dueCards(String lang) => lang == 'sk' ? 'Na opakovanie' : 'K opakování';
@@ -139,13 +164,13 @@ class AppTexts {
   static String localizeClass(String c, String lang) {
     final lower = c.toLowerCase();
     if (lower == 'mid' || lower == 'stredná' || lower == 'střední') {
-      return lang == 'sk' ? 'stredná' : 'střední';
+      return lang == 'sk' ? 'Stredná trieda (กลาง)' : 'Střední třída (กลาง)';
     }
     if (lower == 'high' || lower == 'vysoká') {
-      return lang == 'sk' ? 'vysoká' : 'vysoká';
+      return lang == 'sk' ? 'Vysoká trieda (สูง)' : 'Vysoká třída (สูง)';
     }
     if (lower == 'low' || lower == 'nízka' || lower == 'nízká') {
-      return lang == 'sk' ? 'nízka' : 'nízká';
+      return lang == 'sk' ? 'Nízka trieda (ต่ำ)' : 'Nízká třída (ต่ำ)';
     }
     return c;
   }

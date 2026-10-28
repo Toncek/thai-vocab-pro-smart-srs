@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/data/database/app_database.dart';
@@ -8,7 +11,8 @@ import 'package:thajcina/ui/widgets/syllable_xray_widget.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
 class FlashcardWidget extends ConsumerStatefulWidget {
-  const FlashcardWidget({required this.word, this.onFlip, super.key});
+  const FlashcardWidget({required this.word, this.onFlip, this.stage, super.key});
+  final int? stage;
 
   final Word word;
   final void Function(bool isFlipped)? onFlip;
@@ -19,11 +23,14 @@ class FlashcardWidget extends ConsumerStatefulWidget {
 
 class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
   bool _isFlipped = false;
+  bool _showHint = false;
 
   Word get w => widget.word;
 
   @override
   Widget build(BuildContext context) {
+    final showPhonetics = ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+    final shouldHidePhonetics = !showPhonetics || (widget.stage ?? 0) >= 3;
     return Material(
       elevation: 4,
       borderRadius: BorderRadius.circular(16),
@@ -54,6 +61,9 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
                       ),
                       onPlayAudio: () =>
                           ref.read(ttsServiceProvider).speak(w.th),
+                      shouldHidePhonetics: shouldHidePhonetics,
+                      showHint: _showHint,
+                      onShowHint: () => setState(() => _showHint = true),
                     )
                   : Center(child: _FrontFace(cz: w.cz, sk: w.sk)),
             ),
@@ -105,21 +115,27 @@ class _FrontFace extends StatelessWidget {
   }
 }
 
-class _BackFace extends StatelessWidget {
+class _BackFace extends ConsumerWidget {
   const _BackFace({
     required this.word,
     required this.czphColor,
     required this.thaiTextStyle,
     required this.onPlayAudio,
+    required this.shouldHidePhonetics,
+    required this.showHint,
+    required this.onShowHint,
   });
 
   final Word word;
   final Color czphColor;
   final TextStyle thaiTextStyle;
   final VoidCallback onPlayAudio;
+  final bool shouldHidePhonetics;
+  final bool showHint;
+  final VoidCallback onShowHint;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final showSkph = word.skph != word.czph;
     return Stack(
       alignment: Alignment.center,
@@ -137,16 +153,31 @@ class _BackFace extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                word.czph,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: czphColor,
-                  height: 1.15,
+              if (shouldHidePhonetics && !showHint)
+                InkWell(
+                  onTap: onShowHint,
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.blue.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
+                    ),
+                    child: Text(AppTexts.showHint(ref.watch(languageProvider)), style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                  ),
+                )
+              else
+                Text(
+                  word.czph,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 36,
+                    fontWeight: FontWeight.bold,
+                    color: czphColor,
+                    height: 1.15,
+                  ),
                 ),
-              ),
               const SizedBox(height: 14),
               Text(
                 word.th,
@@ -158,7 +189,7 @@ class _BackFace extends StatelessWidget {
             ],
           ),
         ),
-        if (showSkph)
+        if (showSkph && (!shouldHidePhonetics || showHint))
           Positioned(
             left: 0,
             right: 0,
