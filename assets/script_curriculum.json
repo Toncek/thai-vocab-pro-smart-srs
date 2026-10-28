@@ -9,7 +9,14 @@
       "final": "k",
       "hint": "Začni vľavo dole, potiahni nahor, vytvor zobáčik a oblúkom dole.",
       "explanation": "Střední souhláska, čte se jako K.",
-      "freq": 502
+      "freq": 502,
+      "anchorWordTh": "ไก่",
+      "anchorMeaningSk": "Kura",
+      "anchorMeaningCs": "Kuře",
+      "anchorEmoji": "🐔",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ข",
@@ -20,7 +27,14 @@
       "final": "k",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, čte se jako KH (s přídechem).",
-      "freq": 163
+      "freq": 163,
+      "anchorWordTh": "ไข่",
+      "anchorMeaningSk": "Vajce",
+      "anchorMeaningCs": "Vejce",
+      "anchorEmoji": "🥚",
+      "lookAlikeGroup": "group3",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ฃ",
@@ -31,7 +45,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Zastaralá vysoká souhláska (nahrazena ข).",
-      "freq": 4
+      "freq": 4,
+      "anchorWordTh": "ขวด",
+      "anchorMeaningSk": "Fľaša",
+      "anchorMeaningCs": "Láhev",
+      "anchorEmoji": "ขวด",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ค",
@@ -42,7 +63,14 @@
       "final": "k",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, čte se jako KH.",
-      "freq": 172
+      "freq": 172,
+      "anchorWordTh": "ควาย",
+      "anchorMeaningSk": "Byvol",
+      "anchorMeaningCs": "Buvol",
+      "anchorEmoji": "🐃",
+      "lookAlikeGroup": "group2",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฅ",
@@ -53,7 +81,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Zastaralá nízká souhláska (nahrazena ค).",
-      "freq": 2
+      "freq": 2,
+      "anchorWordTh": "คน",
+      "anchorMeaningSk": "Osoba",
+      "anchorMeaningCs": "Osoba",
+      "anchorEmoji": "🧑",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฆ",
@@ -64,7 +99,14 @@
       "final": "k",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska (zřídkavá), čte se jako KH.",
-      "freq": 5
+      "freq": 5,
+      "anchorWordTh": "ระฆัง",
+      "anchorMeaningSk": "Zvon",
+      "anchorMeaningCs": "Zvon",
+      "anchorEmoji": "🔔",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ง",
@@ -75,7 +117,14 @@
       "final": "ng",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Na začátku slabiky čteme jako G, na konci jako NG.",
-      "freq": 457
+      "freq": 457,
+      "anchorWordTh": "งู",
+      "anchorMeaningSk": "Had",
+      "anchorMeaningCs": "Had",
+      "anchorEmoji": "🐍",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "จ",
@@ -86,7 +135,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, čte se jako DŽ na začátku a T na konci.",
-      "freq": 99
+      "freq": 99,
+      "anchorWordTh": "จาน",
+      "anchorMeaningSk": "Tanier",
+      "anchorMeaningCs": "Talíř",
+      "anchorEmoji": "🍽️",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ฉ",
@@ -97,7 +153,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, čte se jako Č.",
-      "freq": 16
+      "freq": 16,
+      "anchorWordTh": "ฉิ่ง",
+      "anchorMeaningSk": "Činely",
+      "anchorMeaningCs": "Činely",
+      "anchorEmoji": "🎵",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ช",
@@ -108,7 +171,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, čte se jako Č (T na konci).",
-      "freq": 135
+      "freq": 135,
+      "anchorWordTh": "ช้าง",
+      "anchorMeaningSk": "Slon",
+      "anchorMeaningCs": "Slon",
+      "anchorEmoji": "🐘",
+      "lookAlikeGroup": "group3",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ซ",
@@ -119,7 +189,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, čte se jako S (T na konci).",
-      "freq": 41
+      "freq": 41,
+      "anchorWordTh": "โซ่",
+      "anchorMeaningSk": "Reťaz",
+      "anchorMeaningCs": "Řetěz",
+      "anchorEmoji": "⛓️",
+      "lookAlikeGroup": "group3",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฌ",
@@ -130,7 +207,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Zřídkavá nízká souhláska, čte se jako Č.",
-      "freq": 2
+      "freq": 2,
+      "anchorWordTh": "เฌอ",
+      "anchorMeaningSk": "Strom",
+      "anchorMeaningCs": "Strom",
+      "anchorEmoji": "🌳",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ญ",
@@ -141,7 +225,14 @@
       "final": "n",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Čte se jako J na začátku, N na konci.",
-      "freq": 24
+      "freq": 24,
+      "anchorWordTh": "หญิง",
+      "anchorMeaningSk": "Žena",
+      "anchorMeaningCs": "Žena",
+      "anchorEmoji": "👩",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฎ",
@@ -152,7 +243,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, čte se jako D (T na konci).",
-      "freq": 4
+      "freq": 4,
+      "anchorWordTh": "ชฎา",
+      "anchorMeaningSk": "Čelenka",
+      "anchorMeaningCs": "Čelenka",
+      "anchorEmoji": "👑",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ฏ",
@@ -163,7 +261,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, čte se jako T.",
-      "freq": 4
+      "freq": 4,
+      "anchorWordTh": "ปฏัก",
+      "anchorMeaningSk": "Oštep",
+      "anchorMeaningCs": "Oštěp",
+      "anchorEmoji": "🔱",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ฐ",
@@ -174,7 +279,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, čte se jako TH (T na konci).",
-      "freq": 3
+      "freq": 3,
+      "anchorWordTh": "ฐาน",
+      "anchorMeaningSk": "Podstavec",
+      "anchorMeaningCs": "Podstavec",
+      "anchorEmoji": "🪑",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ฑ",
@@ -185,7 +297,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, TH nebo D.",
-      "freq": 2
+      "freq": 2,
+      "anchorWordTh": "มณโฑ",
+      "anchorMeaningSk": "Monto",
+      "anchorMeaningCs": "Monto",
+      "anchorEmoji": "💃",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฒ",
@@ -196,7 +315,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, TH.",
-      "freq": 2
+      "freq": 2,
+      "anchorWordTh": "ผู้เฒ่า",
+      "anchorMeaningSk": "Starec",
+      "anchorMeaningCs": "Stařec",
+      "anchorEmoji": "👴",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ณ",
@@ -207,7 +333,14 @@
       "final": "n",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, N.",
-      "freq": 20
+      "freq": 20,
+      "anchorWordTh": "เณร",
+      "anchorMeaningSk": "Novic",
+      "anchorMeaningCs": "Novic",
+      "anchorEmoji": "🪒",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ด",
@@ -218,7 +351,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, D (T na konci).",
-      "freq": 294
+      "freq": 294,
+      "anchorWordTh": "เด็ก",
+      "anchorMeaningSk": "Dieťa",
+      "anchorMeaningCs": "Dítě",
+      "anchorEmoji": "👦",
+      "lookAlikeGroup": "group2",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ต",
@@ -229,7 +369,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, T.",
-      "freq": 251
+      "freq": 251,
+      "anchorWordTh": "เต่า",
+      "anchorMeaningSk": "Korytnačka",
+      "anchorMeaningCs": "Želva",
+      "anchorEmoji": "🐢",
+      "lookAlikeGroup": "group2",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ถ",
@@ -240,7 +387,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, TH (T na konci).",
-      "freq": 77
+      "freq": 77,
+      "anchorWordTh": "ถุง",
+      "anchorMeaningSk": "Vrecko",
+      "anchorMeaningCs": "Sáček",
+      "anchorEmoji": "🛍️",
+      "lookAlikeGroup": "group5",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ท",
@@ -251,7 +405,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, naše T na začátku.",
-      "freq": 235
+      "freq": 235,
+      "anchorWordTh": "ทหาร",
+      "anchorMeaningSk": "Vojak",
+      "anchorMeaningCs": "Voják",
+      "anchorEmoji": "🪖",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ธ",
@@ -262,7 +423,14 @@
       "final": "t",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, TH (T na konci).",
-      "freq": 19
+      "freq": 19,
+      "anchorWordTh": "ธง",
+      "anchorMeaningSk": "Vlajka",
+      "anchorMeaningCs": "Vlajka",
+      "anchorEmoji": "🚩",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "น",
@@ -273,7 +441,14 @@
       "final": "n",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, N.",
-      "freq": 686
+      "freq": 686,
+      "anchorWordTh": "หนู",
+      "anchorMeaningSk": "Myš",
+      "anchorMeaningCs": "Myš",
+      "anchorEmoji": "🐭",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "บ",
@@ -284,7 +459,14 @@
       "final": "p",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, B (P na konci).",
-      "freq": 223
+      "freq": 223,
+      "anchorWordTh": "ใบไม้",
+      "anchorMeaningSk": "List",
+      "anchorMeaningCs": "List",
+      "anchorEmoji": "🍃",
+      "lookAlikeGroup": "group1",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ป",
@@ -295,7 +477,14 @@
       "final": "p",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, P.",
-      "freq": 187
+      "freq": 187,
+      "anchorWordTh": "ปลา",
+      "anchorMeaningSk": "Ryba",
+      "anchorMeaningCs": "Ryba",
+      "anchorEmoji": "🐟",
+      "lookAlikeGroup": "group1",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     },
     {
       "char": "ผ",
@@ -306,7 +495,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, PH.",
-      "freq": 94
+      "freq": 94,
+      "anchorWordTh": "ผึ้ง",
+      "anchorMeaningSk": "Včela",
+      "anchorMeaningCs": "Včela",
+      "anchorEmoji": "🐝",
+      "lookAlikeGroup": "group4",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ฝ",
@@ -317,7 +513,14 @@
       "final": "",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, F.",
-      "freq": 22
+      "freq": 22,
+      "anchorWordTh": "ฝา",
+      "anchorMeaningSk": "Veko",
+      "anchorMeaningCs": "Víko",
+      "anchorEmoji": "🥫",
+      "lookAlikeGroup": "group4",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "พ",
@@ -328,7 +531,14 @@
       "final": "p",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, PH.",
-      "freq": 112
+      "freq": 112,
+      "anchorWordTh": "พาน",
+      "anchorMeaningSk": "Podnos",
+      "anchorMeaningCs": "Podnos",
+      "anchorEmoji": "พาน",
+      "lookAlikeGroup": "group4",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฟ",
@@ -339,7 +549,14 @@
       "final": "p",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, F.",
-      "freq": 69
+      "freq": 69,
+      "anchorWordTh": "ฟัน",
+      "anchorMeaningSk": "Zub",
+      "anchorMeaningCs": "Zub",
+      "anchorEmoji": "🦷",
+      "lookAlikeGroup": "group4",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ภ",
@@ -350,7 +567,14 @@
       "final": "p",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, PH.",
-      "freq": 26
+      "freq": 26,
+      "anchorWordTh": "สำเภา",
+      "anchorMeaningSk": "Plachetnica",
+      "anchorMeaningCs": "Plachetnice",
+      "anchorEmoji": "⛵",
+      "lookAlikeGroup": "group5",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ม",
@@ -361,7 +585,14 @@
       "final": "m",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, M.",
-      "freq": 374
+      "freq": 374,
+      "anchorWordTh": "ม้า",
+      "anchorMeaningSk": "Kôň",
+      "anchorMeaningCs": "Kůň",
+      "anchorEmoji": "🐴",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ย",
@@ -372,7 +603,14 @@
       "final": "j",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, J.",
-      "freq": 345
+      "freq": 345,
+      "anchorWordTh": "ยักษ์",
+      "anchorMeaningSk": "Obor",
+      "anchorMeaningCs": "Obr",
+      "anchorEmoji": "👹",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ร",
@@ -383,7 +621,14 @@
       "final": "n",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, R (N na konci).",
-      "freq": 560
+      "freq": 560,
+      "anchorWordTh": "เรือ",
+      "anchorMeaningSk": "Loď",
+      "anchorMeaningCs": "Loď",
+      "anchorEmoji": "🛶",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ล",
@@ -394,7 +639,14 @@
       "final": "n",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, L (N na konci).",
-      "freq": 262
+      "freq": 262,
+      "anchorWordTh": "ลิง",
+      "anchorMeaningSk": "Opica",
+      "anchorMeaningCs": "Opice",
+      "anchorEmoji": "🐒",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ว",
@@ -405,7 +657,14 @@
       "final": "u",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, V (U na konci).",
-      "freq": 296
+      "freq": 296,
+      "anchorWordTh": "แหวน",
+      "anchorMeaningSk": "Prsteň",
+      "anchorMeaningCs": "Prsten",
+      "anchorEmoji": "💍",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ศ",
@@ -416,7 +675,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, S.",
-      "freq": 44
+      "freq": 44,
+      "anchorWordTh": "ศาลา",
+      "anchorMeaningSk": "Altánok",
+      "anchorMeaningCs": "Altán",
+      "anchorEmoji": "⛺",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ษ",
@@ -427,7 +693,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, S.",
-      "freq": 39
+      "freq": 39,
+      "anchorWordTh": "ฤๅษี",
+      "anchorMeaningSk": "Pustovník",
+      "anchorMeaningCs": "Poustevník",
+      "anchorEmoji": "🧘",
+      "lookAlikeGroup": "group1",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ส",
@@ -438,7 +711,14 @@
       "final": "t",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, S.",
-      "freq": 299
+      "freq": 299,
+      "anchorWordTh": "เสือ",
+      "anchorMeaningSk": "Tiger",
+      "anchorMeaningCs": "Tygr",
+      "anchorEmoji": "🐯",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ห",
@@ -449,7 +729,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Vysoká souhláska, H (nečte se, pokud mění tón).",
-      "freq": 245
+      "freq": 245,
+      "anchorWordTh": "หีบ",
+      "anchorMeaningSk": "Truhlica",
+      "anchorMeaningCs": "Truhla",
+      "anchorEmoji": "🧰",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
+      "toneClass": "high"
     },
     {
       "char": "ฬ",
@@ -460,7 +747,14 @@
       "final": "n",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, L.",
-      "freq": 5
+      "freq": 5,
+      "anchorWordTh": "จุฬา",
+      "anchorMeaningSk": "Šarkan",
+      "anchorMeaningCs": "Drak",
+      "anchorEmoji": "🪁",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "ฮ",
@@ -471,7 +765,14 @@
       "final": "",
       "hint": "Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Nízká souhláska, H.",
-      "freq": 12
+      "freq": 12,
+      "anchorWordTh": "นกฮูก",
+      "anchorMeaningSk": "Sova",
+      "anchorMeaningCs": "Sova",
+      "anchorEmoji": "🦉",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
+      "toneClass": "low"
     },
     {
       "char": "อ",
@@ -482,7 +783,14 @@
       "final": "",
       "hint": "Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.",
       "explanation": "Střední souhláska, tiché jako nosič samohlásky nebo Ó.",
-      "freq": 529
+      "freq": 529,
+      "anchorWordTh": "อ่าง",
+      "anchorMeaningSk": "Umývadlo",
+      "anchorMeaningCs": "Umyvadlo",
+      "anchorEmoji": "🛁",
+      "lookAlikeGroup": "",
+      "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
+      "toneClass": "mid"
     }
   ],
   "vowels": [

@@ -3,22 +3,36 @@ class ScriptConsonant {
   final String name;
   final String meaning;
   final String consonantClass;
+  final String toneClass;
   final String initial;
   final String finalSound;
   final String hint;
   final String explanation;
   final int freq;
+  final String anchorWordTh;
+  final String anchorMeaningSk;
+  final String anchorMeaningCs;
+  final String anchorEmoji;
+  final String lookAlikeGroup;
+  final String traiyangMnemonicHint;
 
   ScriptConsonant({
     required this.char,
     required this.name,
     required this.meaning,
     required this.consonantClass,
+    this.toneClass = '',
     required this.initial,
     required this.finalSound,
     required this.hint,
     required this.explanation,
     required this.freq,
+    this.anchorWordTh = '',
+    this.anchorMeaningSk = '',
+    this.anchorMeaningCs = '',
+    this.anchorEmoji = '',
+    this.lookAlikeGroup = '',
+    this.traiyangMnemonicHint = '',
   });
 
   factory ScriptConsonant.fromJson(Map<String, dynamic> json) {
@@ -27,11 +41,18 @@ class ScriptConsonant {
       name: json['name'] as String? ?? '',
       meaning: json['meaning'] as String? ?? '',
       consonantClass: json['class'] as String? ?? '',
+      toneClass: json['toneClass'] as String? ?? json['class'] as String? ?? '',
       initial: json['initial'] as String? ?? '',
       finalSound: json['final'] as String? ?? '',
       hint: json['hint'] as String? ?? '',
       explanation: json['explanation'] as String? ?? '',
       freq: (json['freq'] as num?)?.toInt() ?? 0,
+      anchorWordTh: json['anchorWordTh'] as String? ?? '',
+      anchorMeaningSk: json['anchorMeaningSk'] as String? ?? '',
+      anchorMeaningCs: json['anchorMeaningCs'] as String? ?? '',
+      anchorEmoji: json['anchorEmoji'] as String? ?? '',
+      lookAlikeGroup: json['lookAlikeGroup'] as String? ?? '',
+      traiyangMnemonicHint: json['traiyangMnemonicHint'] as String? ?? '',
     );
   }
 

@@ -83,6 +83,32 @@ class ScriptCurriculumService {
     {'char': 'ฦๅ', 'phonetic': 'lue (dlhé)', 'length': 'dlhá', 'position': 'samostatne'},
   ];
 
+    int getUnlockedStageForChapter(int chapterId, Set<String> completedNodes) {
+    if (chapterId <= 5) return 1; // Stage 1 (Core Mid-Class Anchors)
+    if (chapterId <= 15) return 2; // Stage 2 (Acoustic Contrast & Look-Alike)
+    if (chapterId <= 30) return 3; // Stage 3 (Spatial Synthesis & Jaek Look)
+    return 4; // Stage 4 (Contextual Fluency & Exceptions)
+  }
+
+  List<String> getConfusablePairsForPractice(List<String> targetChars) {
+    final Map<String, String> lookAlike = {
+      'บ': 'group1', 'ป': 'group1', 'ษ': 'group1',
+      'ด': 'group2', 'ค': 'group2', 'ต': 'group2',
+      'ข': 'group3', 'ช': 'group3', 'ซ': 'group3',
+      'พ': 'group4', 'ฟ': 'group4', 'ผ': 'group4', 'ฝ': 'group4',
+      'ถ': 'group5', 'ภ': 'group5', 'ฤ': 'group5'
+    };
+
+    Set<String> result = {};
+    for (final char in targetChars) {
+      final group = lookAlike[char];
+      if (group != null) {
+        result.addAll(lookAlike.keys.where((k) => lookAlike[k] == group));
+      }
+    }
+    return result.toList();
+  }
+
   static ScriptCurriculum getFallbackCurriculum() {
     final service = ScriptCurriculumService();
     final consList = service.consonants.map((c) {
