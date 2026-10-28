@@ -215,23 +215,17 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       ],
                     ),
                     const SizedBox(height: 16),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(
-                          flex: 1,
-                          child: _InfoChip(
-                            label: lang == 'sk' ? 'Výslovnosť' : 'Výslovnost',
-                            value: data.transcription,
-                          ),
+                        _InfoChip(
+                          label: lang == 'sk' ? 'Výslovnosť' : 'Výslovnost',
+                          value: data.transcription,
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          flex: 2,
-                          child: _InfoChip(
-                            label: lang == 'sk' ? 'Vysvetlenie' : 'Vysvětlení',
-                            value: data.localizedExplanation(lang),
-                          ),
+                        const SizedBox(height: 12),
+                        _InfoChip(
+                          label: lang == 'sk' ? 'Vysvetlenie' : 'Vysvětlení',
+                          value: data.localizedExplanation(lang),
                         ),
                       ],
                     ),
@@ -471,6 +465,7 @@ class _InfoChip extends StatelessWidget {
             value,
             textAlign: TextAlign.center,
             softWrap: true,
+            maxLines: null,
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
         ),

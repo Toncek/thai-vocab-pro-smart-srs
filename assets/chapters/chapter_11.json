@@ -49,7 +49,7 @@
         {
           "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ja"

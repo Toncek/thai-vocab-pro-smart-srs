@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ต์",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ta"
@@ -57,7 +57,7 @@
         {
           "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "nang"
@@ -73,7 +73,7 @@
         {
           "raw_syllable": "ขับ",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khap"
@@ -99,7 +99,7 @@
         {
           "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "nang"
@@ -141,7 +141,7 @@
         {
           "raw_syllable": "ขัด",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "khat"
@@ -157,7 +157,7 @@
         {
           "raw_syllable": "ภัย",
           "initial_consonant": "ภ (ph)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ย (j)",
           "tone_mark": "",
           "transcribed_syllable": "phaj"
@@ -191,7 +191,7 @@
         {
           "raw_syllable": "ลัย",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ย (j)",
           "tone_mark": "",
           "transcribed_syllable": "laj"
@@ -461,7 +461,7 @@
         {
           "raw_syllable": "บัง",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "bang"
@@ -495,7 +495,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -503,7 +503,7 @@
         {
           "raw_syllable": "ดั",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "da"
@@ -519,7 +519,7 @@
         {
           "raw_syllable": "น",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "na"
@@ -595,7 +595,7 @@
         {
           "raw_syllable": "ห",
           "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ha"
@@ -653,7 +653,7 @@
         {
           "raw_syllable": "หลัง",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "lang"
@@ -679,7 +679,7 @@
         {
           "raw_syllable": "วัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -721,7 +721,7 @@
         {
           "raw_syllable": "วัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -729,7 +729,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -745,7 +745,7 @@
         {
           "raw_syllable": "ดับ",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "dap"
@@ -761,7 +761,7 @@
         {
           "raw_syllable": "มัน",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "man"
@@ -787,7 +787,7 @@
         {
           "raw_syllable": "วัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -819,7 +819,7 @@
         {
           "raw_syllable": "ต์",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ta"

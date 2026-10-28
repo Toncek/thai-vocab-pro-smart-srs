@@ -117,7 +117,7 @@
         {
           "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ja"
@@ -133,7 +133,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -151,7 +151,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -177,7 +177,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -193,7 +193,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -243,7 +243,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -259,7 +259,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -309,7 +309,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -351,7 +351,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -367,7 +367,7 @@
         {
           "raw_syllable": "อัฟ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ฟ (p)",
           "tone_mark": "",
           "transcribed_syllable": "ap"
@@ -401,7 +401,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -443,7 +443,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -459,7 +459,7 @@
         {
           "raw_syllable": "ออ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "aa"
@@ -467,7 +467,7 @@
         {
           "raw_syllable": "ศ",
           "initial_consonant": "ศ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -483,7 +483,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -509,7 +509,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -541,7 +541,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -549,7 +549,7 @@
         {
           "raw_syllable": "ก",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ka"
@@ -583,7 +583,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -599,7 +599,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -615,7 +615,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -633,7 +633,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -649,7 +649,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -665,7 +665,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -707,7 +707,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -723,7 +723,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -739,7 +739,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -781,7 +781,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -797,7 +797,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -813,7 +813,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -821,7 +821,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -855,7 +855,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -889,7 +889,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -937,7 +937,7 @@
         {
           "raw_syllable": "อร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ara"
@@ -961,7 +961,7 @@
         {
           "raw_syllable": "น์",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "na"
@@ -979,7 +979,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -1021,7 +1021,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -1069,7 +1069,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"

@@ -181,7 +181,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -283,7 +283,7 @@
         {
           "raw_syllable": "รัด",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "rat"
@@ -359,7 +359,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -517,7 +517,7 @@
         {
           "raw_syllable": "ทัน",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "than"
@@ -585,7 +585,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -741,7 +741,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"

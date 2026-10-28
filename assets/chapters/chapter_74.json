@@ -23,7 +23,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -71,7 +71,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -87,7 +87,7 @@
         {
           "raw_syllable": "ด์",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "da"
@@ -113,7 +113,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -121,7 +121,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -239,7 +239,7 @@
         {
           "raw_syllable": "หลัง",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "lang"
@@ -325,7 +325,7 @@
         {
           "raw_syllable": "ถ",
           "initial_consonant": "ถ (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -359,7 +359,7 @@
         {
           "raw_syllable": "ค",
           "initial_consonant": "ค (kh)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kha"
@@ -377,7 +377,7 @@
         {
           "raw_syllable": "บัน",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "ban"
@@ -549,7 +549,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -591,7 +591,7 @@
         {
           "raw_syllable": "บัง",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "bang"
@@ -625,7 +625,7 @@
         {
           "raw_syllable": "คัน",
           "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khan"
@@ -641,7 +641,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -685,7 +685,7 @@
         {
           "raw_syllable": "บัง",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "bang"
@@ -701,7 +701,7 @@
         {
           "raw_syllable": "หลัง",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "lang"

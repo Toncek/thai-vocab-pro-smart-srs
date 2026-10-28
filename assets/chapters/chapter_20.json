@@ -91,7 +91,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -527,7 +527,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -621,7 +621,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -637,7 +637,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"

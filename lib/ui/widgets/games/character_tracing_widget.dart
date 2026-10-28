@@ -50,13 +50,9 @@ class _CharacterTracingWidgetState
   }
 
   String _getGuideInstructions(String char, String lang) {
-    if (char == 'ก') {
-      return AppTexts.strokeGuideKoKaiInstructions(lang);
-    }
-    if (_isDependentVowel(char)) {
-      return AppTexts.strokeGuideVowelInstructions(lang);
-    }
-    return AppTexts.strokeGuideInstructions(lang);
+    return lang == 'sk'
+        ? 'Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.'
+        : 'Začni malým kroužkem (smyčkou) v bodě 1 a táhni plynulým tahem ve směru šipky.';
   }
 
   @override
@@ -321,16 +317,25 @@ class _TracingPainter extends CustomPainter {
 
     // Indicator positioning
     Offset startOffset;
+
+    final bottomLeftLoop = {'ง', 'จ', 'ฉ', 'ว', 'อ', 'ฮ'};
+    final topInnerLoop = {'ค', 'ฅ', 'ฆ', 'ด', 'ต', 'ท', 'น'};
+    final loopless = {'ก', 'ธ'};
+
     if (isDep) {
       if (['ุ', 'ู', 'ฺ'].contains(targetChar)) {
-        startOffset = Offset(size.width / 2 - 5, textOffset.dy + textPainter.height - 30);
+        startOffset = Offset(size.width / 2 - 10, textOffset.dy + textPainter.height - 40);
       } else {
-        startOffset = Offset(size.width / 2 - 5, textOffset.dy + 35);
+        startOffset = Offset(size.width / 2 + 10, textOffset.dy + 25);
       }
-    } else if (targetChar == 'ก') {
-      startOffset = Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 40);
-    } else {
-      startOffset = Offset(textOffset.dx + 40, textOffset.dy + 60);
+    } else if (loopless.contains(targetChar)) {
+      startOffset = Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 35);
+    } else if (bottomLeftLoop.contains(targetChar)) {
+      startOffset = Offset(textOffset.dx + 65, textOffset.dy + textPainter.height - 50);
+    } else if (topInnerLoop.contains(targetChar)) {
+      startOffset = Offset(textOffset.dx + 70, textOffset.dy + 65);
+    } else { // top-left loop default
+      startOffset = Offset(textOffset.dx + 45, textOffset.dy + 50);
     }
 
     final startPaint = Paint()
@@ -381,13 +386,29 @@ class _TracingPainter extends CustomPainter {
         startOffset.dx + 40,
         startOffset.dy + 10,
       );
-    } else if (targetChar == 'ก') {
-      path.moveTo(startOffset.dx + 10, startOffset.dy);
+    } else if (loopless.contains(targetChar)) {
+      path.moveTo(startOffset.dx + 5, startOffset.dy - 10);
       path.quadraticBezierTo(
-        startOffset.dx + 20,
+        startOffset.dx + 10,
         startOffset.dy - 50,
-        startOffset.dx + 30,
+        startOffset.dx + 20,
         startOffset.dy - 80,
+      );
+    } else if (bottomLeftLoop.contains(targetChar)) {
+      path.moveTo(startOffset.dx - 10, startOffset.dy - 10);
+      path.quadraticBezierTo(
+        startOffset.dx - 20,
+        startOffset.dy - 30,
+        startOffset.dx - 10,
+        startOffset.dy - 50,
+      );
+    } else if (topInnerLoop.contains(targetChar)) {
+      path.moveTo(startOffset.dx, startOffset.dy - 12);
+      path.quadraticBezierTo(
+        startOffset.dx + 10,
+        startOffset.dy - 30,
+        startOffset.dx - 10,
+        startOffset.dy - 20,
       );
     } else {
       path.moveTo(startOffset.dx + 12, startOffset.dy);

@@ -23,7 +23,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -67,7 +67,7 @@
         {
           "raw_syllable": "ฉัน",
           "initial_consonant": "ฉ (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "čan"
@@ -93,7 +93,7 @@
         {
           "raw_syllable": "ฉัน",
           "initial_consonant": "ฉ (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "čan"
@@ -269,7 +269,7 @@
         {
           "raw_syllable": "มัน",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "man"

@@ -67,7 +67,7 @@
         {
           "raw_syllable": "ต",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ta"
@@ -341,7 +341,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -409,7 +409,7 @@
         {
           "raw_syllable": "ด์",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "da"
@@ -451,7 +451,7 @@
         {
           "raw_syllable": "ตัน",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "tan"
@@ -547,7 +547,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -571,7 +571,7 @@
         {
           "raw_syllable": "กัน",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "kan"

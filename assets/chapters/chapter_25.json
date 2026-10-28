@@ -57,7 +57,7 @@
         {
           "raw_syllable": "นัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -83,7 +83,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -101,7 +101,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -127,7 +127,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -135,7 +135,7 @@
         {
           "raw_syllable": "ฉ",
           "initial_consonant": "ฉ (č)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ča"
@@ -161,7 +161,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -187,7 +187,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -221,7 +221,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -229,7 +229,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -263,7 +263,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -271,7 +271,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -305,7 +305,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -313,7 +313,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -337,7 +337,7 @@
         {
           "raw_syllable": "ย",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ja"
@@ -355,7 +355,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -363,7 +363,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -397,7 +397,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -475,7 +475,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -501,7 +501,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -509,7 +509,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -567,7 +567,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -609,7 +609,7 @@
         {
           "raw_syllable": "ภ",
           "initial_consonant": "ภ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"

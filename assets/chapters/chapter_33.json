@@ -203,7 +203,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -271,7 +271,7 @@
         {
           "raw_syllable": "ขัด",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "khat"
@@ -305,7 +305,7 @@
         {
           "raw_syllable": "ชั่น",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "čan"
@@ -323,7 +323,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -347,7 +347,7 @@
         {
           "raw_syllable": "ว",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "va"
@@ -543,7 +543,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -585,7 +585,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"
@@ -619,7 +619,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"

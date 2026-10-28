@@ -111,7 +111,7 @@
         {
           "raw_syllable": "ถัง",
           "initial_consonant": "ถ (th)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "thang"
@@ -221,7 +221,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -417,7 +417,7 @@
         {
           "raw_syllable": "ช",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ča"
@@ -477,7 +477,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -535,7 +535,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -595,7 +595,7 @@
         {
           "raw_syllable": "ปัง",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pang"
@@ -613,7 +613,7 @@
         {
           "raw_syllable": "ชั้น",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "้",
           "transcribed_syllable": "čan"

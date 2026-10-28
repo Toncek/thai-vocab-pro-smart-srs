@@ -23,7 +23,7 @@
         {
           "raw_syllable": "รัก",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "rak"
@@ -39,7 +39,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -123,7 +123,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -333,7 +333,7 @@
         {
           "raw_syllable": "ล์",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "la"
@@ -401,7 +401,7 @@
         {
           "raw_syllable": "ตัด",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "tat"
@@ -427,7 +427,7 @@
         {
           "raw_syllable": "พัน",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "phan"
@@ -477,7 +477,7 @@
         {
           "raw_syllable": "อต",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ata"
@@ -511,7 +511,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -605,7 +605,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"
@@ -621,7 +621,7 @@
         {
           "raw_syllable": "ทัน",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "than"
@@ -629,7 +629,7 @@
         {
           "raw_syllable": "ต",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ta"
@@ -679,7 +679,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"
@@ -721,7 +721,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"
@@ -771,7 +771,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"

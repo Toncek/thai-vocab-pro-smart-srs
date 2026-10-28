@@ -23,7 +23,7 @@
         {
           "raw_syllable": "สัด",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "sat"
@@ -41,7 +41,7 @@
         {
           "raw_syllable": "วัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -67,7 +67,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -93,7 +93,7 @@
         {
           "raw_syllable": "วัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -257,7 +257,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -309,7 +309,7 @@
         {
           "raw_syllable": "หนัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -405,7 +405,7 @@
         {
           "raw_syllable": "ตัน",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "tan"
@@ -423,7 +423,7 @@
         {
           "raw_syllable": "ชั่ง",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "čang"
@@ -439,7 +439,7 @@
         {
           "raw_syllable": "หนัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -465,7 +465,7 @@
         {
           "raw_syllable": "ชั่ง",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "čang"
@@ -499,7 +499,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -541,7 +541,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"

@@ -83,7 +83,7 @@
         {
           "raw_syllable": "ก",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ka"
@@ -101,7 +101,7 @@
         {
           "raw_syllable": "ป็า",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็า (a)",
+          "vowel_pattern": "็า",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -205,7 +205,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -257,7 +257,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -351,7 +351,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -393,7 +393,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -419,7 +419,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -523,7 +523,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"

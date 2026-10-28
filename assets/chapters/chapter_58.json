@@ -23,7 +23,7 @@
         {
           "raw_syllable": "รัก",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "rak"
@@ -39,7 +39,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -417,7 +417,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -441,7 +441,7 @@
         {
           "raw_syllable": "ฟั๊น",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "๊",
           "transcribed_syllable": "fan"
@@ -467,7 +467,7 @@
         {
           "raw_syllable": "อัด",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "at"
@@ -499,7 +499,7 @@
         {
           "raw_syllable": "อก",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "aka"
@@ -611,7 +611,7 @@
         {
           "raw_syllable": "สั่น",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "san"
@@ -629,7 +629,7 @@
         {
           "raw_syllable": "คัน",
           "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khan"

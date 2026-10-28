@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -105,7 +105,7 @@
         {
           "raw_syllable": "จัง",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "džang"
@@ -113,7 +113,7 @@
         {
           "raw_syllable": "หวัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -139,7 +139,7 @@
         {
           "raw_syllable": "นัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -239,7 +239,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -281,7 +281,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -357,7 +357,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -391,7 +391,7 @@
         {
           "raw_syllable": "บัต",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "bat"
@@ -399,7 +399,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -475,7 +475,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -533,7 +533,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -721,7 +721,7 @@
         {
           "raw_syllable": "ปัส",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ส (t)",
           "tone_mark": "",
           "transcribed_syllable": "pat"
@@ -737,7 +737,7 @@
         {
           "raw_syllable": "ว",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "va"
@@ -763,7 +763,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"

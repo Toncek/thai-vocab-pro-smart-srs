@@ -15,7 +15,7 @@
         {
           "raw_syllable": "สัต",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "sat"
@@ -23,7 +23,7 @@
         {
           "raw_syllable": "ว์",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "va"
@@ -41,7 +41,7 @@
         {
           "raw_syllable": "สัต",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "sat"
@@ -49,7 +49,7 @@
         {
           "raw_syllable": "ว์",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "va"
@@ -91,7 +91,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -143,7 +143,7 @@
         {
           "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dža"
@@ -305,7 +305,7 @@
         {
           "raw_syllable": "ฟ",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "fa"
@@ -329,7 +329,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -355,7 +355,7 @@
         {
           "raw_syllable": "พัง",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "phang"
@@ -553,7 +553,7 @@
         {
           "raw_syllable": "ส์",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "sa"

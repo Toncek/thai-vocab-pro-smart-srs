@@ -111,7 +111,7 @@
         {
           "raw_syllable": "รัก",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "rak"
@@ -215,7 +215,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -365,7 +365,7 @@
         {
           "raw_syllable": "ขับ",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khap"
@@ -409,7 +409,7 @@
         {
           "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "nang"

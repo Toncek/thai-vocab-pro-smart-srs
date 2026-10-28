@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -65,7 +65,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -139,7 +139,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -189,7 +189,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -375,7 +375,7 @@
         {
           "raw_syllable": "ษ",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -391,7 +391,7 @@
         {
           "raw_syllable": "บัต",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "bat"
@@ -399,7 +399,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -491,7 +491,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -533,7 +533,7 @@
         {
           "raw_syllable": "รับ",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "rap"
@@ -603,7 +603,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -611,7 +611,7 @@
         {
           "raw_syllable": "หัศ",
           "initial_consonant": "ห (h)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ศ (t)",
           "tone_mark": "",
           "transcribed_syllable": "hat"
@@ -661,7 +661,7 @@
         {
           "raw_syllable": "พัส",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ส (t)",
           "tone_mark": "",
           "transcribed_syllable": "phat"

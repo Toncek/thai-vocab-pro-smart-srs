@@ -79,7 +79,7 @@ class SyllableBreakdown {
 
   String _extractChar(String s) {
     if (s.isEmpty) return '';
-    if (s.startsWith("(implicit 'a')") || s.startsWith("(implicit 'o')")) {
+    if (s.startsWith("(implicit vowel)") || s.startsWith("(implicit 'o')")) {
         return '';
     }
     final match = RegExp(r'^([^\s(]+)').firstMatch(s);
@@ -91,7 +91,7 @@ class SyllableBreakdown {
 
   String _extractPhonetic(String s) {
     if (s.isEmpty) return '';
-    if (s.startsWith("(implicit 'a')") || s.startsWith("(implicit 'o')")) {
+    if (s.startsWith("(implicit vowel)") || s.startsWith("(implicit 'o')")) {
         final match = RegExp(r'\)\s*\((.*?)\)').firstMatch(s);
         if (match != null) {
             return match.group(1) ?? '';

@@ -25,7 +25,7 @@ void main() {
       final breakdown = SyllableBreakdown(
         rawSyllable: 'ส',
         initialConsonant: 'ส (s)',
-        vowelPattern: "(implicit 'a') (a)",
+        vowelPattern: "(implicit vowel)",
         finalConsonant: '',
         toneMark: '',
         transcribedSyllable: 'sa',
@@ -40,7 +40,7 @@ void main() {
       final breakdown = SyllableBreakdown(
         rawSyllable: 'ย์',
         initialConsonant: 'ย (j)',
-        vowelPattern: "(implicit 'a') (a)",
+        vowelPattern: "(implicit vowel)",
         finalConsonant: '',
         toneMark: '์',
         transcribedSyllable: 'ja',

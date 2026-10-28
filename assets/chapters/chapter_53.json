@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -47,7 +47,7 @@
         {
           "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ja"
@@ -171,7 +171,7 @@
         {
           "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dža"
@@ -223,7 +223,7 @@
         {
           "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dža"
@@ -363,7 +363,7 @@
         {
           "raw_syllable": "ฟัน",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "fan"
@@ -389,7 +389,7 @@
         {
           "raw_syllable": "ฝ",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "fa"

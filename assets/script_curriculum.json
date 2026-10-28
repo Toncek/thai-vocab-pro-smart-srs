@@ -1323,7 +1323,7 @@
       ],
       "rules": [
         {
-          "rule_name": "Silent initial อ vs. Implicit 'a'",
+          "rule_name": "Silent initial อ vs. Implicit vowel",
           "rule_description": " Avoids emitting `ó` if followed by a vowel, matching phonetic pronunciation instead of orthographic rendering. If `อ` acts as a prefix before another initial consonant without explicit vowels (e.g. `อร่อย`), it is resolved to the implicit vowel `a` (e.g. `arój`) while single carrier usage (e.g. `อ่าน`) drops it (`án`)."
         }
       ]

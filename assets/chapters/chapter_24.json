@@ -15,7 +15,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -133,7 +133,7 @@
         {
           "raw_syllable": "พัน",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "phan"
@@ -141,7 +141,7 @@
         {
           "raw_syllable": "ธ์",
           "initial_consonant": "ธ (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "tha"
@@ -427,7 +427,7 @@
         {
           "raw_syllable": "กัน",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "kan"
@@ -535,7 +535,7 @@
         {
           "raw_syllable": "น",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "na"
@@ -561,7 +561,7 @@
         {
           "raw_syllable": "ธัน",
           "initial_consonant": "ธ (th)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "than"
@@ -595,7 +595,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -613,7 +613,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -637,7 +637,7 @@
         {
           "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ja"
@@ -655,7 +655,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -663,7 +663,7 @@
         {
           "raw_syllable": "จัน",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "džan"
@@ -689,7 +689,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -697,7 +697,7 @@
         {
           "raw_syllable": "อัง",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "ang"
@@ -723,7 +723,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -749,7 +749,7 @@
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -765,7 +765,7 @@
         {
           "raw_syllable": "หัส",
           "initial_consonant": "ห (h)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ส (t)",
           "tone_mark": "",
           "transcribed_syllable": "hat"

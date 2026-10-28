@@ -47,7 +47,7 @@
         {
           "raw_syllable": "ณ์",
           "initial_consonant": "ณ (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "na"
@@ -203,7 +203,7 @@
         {
           "raw_syllable": "หลัง",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "lang"
@@ -359,7 +359,7 @@
         {
           "raw_syllable": "นั่น",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "nan"
@@ -465,7 +465,7 @@
         {
           "raw_syllable": "ฝั้ง",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "้",
           "transcribed_syllable": "fang"
@@ -525,7 +525,7 @@
         {
           "raw_syllable": "น",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "na"
@@ -533,7 +533,7 @@
         {
           "raw_syllable": "ห",
           "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ha"

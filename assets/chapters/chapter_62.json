@@ -15,7 +15,7 @@
         {
           "raw_syllable": "สัต",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "sat"
@@ -23,7 +23,7 @@
         {
           "raw_syllable": "ว์",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "va"
@@ -101,7 +101,7 @@
         {
           "raw_syllable": "ดัก",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "dak"
@@ -161,7 +161,7 @@
         {
           "raw_syllable": "ดัก",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "dak"
@@ -187,7 +187,7 @@
         {
           "raw_syllable": "ตั๊ก",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "๊",
           "transcribed_syllable": "tak"
@@ -239,7 +239,7 @@
         {
           "raw_syllable": "ตั๊ก",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "๊",
           "transcribed_syllable": "tak"
@@ -255,7 +255,7 @@
         {
           "raw_syllable": "ยัก",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "jak"
@@ -263,7 +263,7 @@
         {
           "raw_syllable": "ษ์",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "sa"
@@ -281,7 +281,7 @@
         {
           "raw_syllable": "ตั๊ก",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "๊",
           "transcribed_syllable": "tak"
@@ -341,7 +341,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -349,7 +349,7 @@
         {
           "raw_syllable": "จั่น",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "džan"

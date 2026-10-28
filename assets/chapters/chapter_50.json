@@ -49,7 +49,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -215,7 +215,7 @@
         {
           "raw_syllable": "ช",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ča"
@@ -249,7 +249,7 @@
         {
           "raw_syllable": "ช",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ča"
@@ -335,7 +335,7 @@
         {
           "raw_syllable": "ชั้น",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "้",
           "transcribed_syllable": "čan"
@@ -361,7 +361,7 @@
         {
           "raw_syllable": "ชั้น",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "้",
           "transcribed_syllable": "čan"
@@ -387,7 +387,7 @@
         {
           "raw_syllable": "ชั้น",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "้",
           "transcribed_syllable": "čan"
@@ -455,7 +455,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -627,7 +627,7 @@
         {
           "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "nang"

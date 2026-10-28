@@ -23,7 +23,7 @@
         {
           "raw_syllable": "ศัพ",
           "initial_consonant": "ศ (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "พ (p)",
           "tone_mark": "",
           "transcribed_syllable": "sap"
@@ -31,7 +31,7 @@
         {
           "raw_syllable": "ท์",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "tha"
@@ -247,7 +247,7 @@
         {
           "raw_syllable": "สั้น",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "้",
           "transcribed_syllable": "san"

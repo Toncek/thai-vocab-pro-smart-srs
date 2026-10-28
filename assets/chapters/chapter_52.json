@@ -375,7 +375,7 @@
         {
           "raw_syllable": "กัป",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "ป (p)",
           "tone_mark": "",
           "transcribed_syllable": "kap"
@@ -383,7 +383,7 @@
         {
           "raw_syllable": "ตัน",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ั",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "tan"

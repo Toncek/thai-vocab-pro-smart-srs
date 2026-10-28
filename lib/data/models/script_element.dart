@@ -71,7 +71,7 @@ class ScriptConsonant {
 
   String localizedExplanation(String lang) {
     if (explanation.isEmpty) return '';
-    String cleaned = explanation.split('|')[0].split('/')[0].trim();
+    String cleaned = explanation.trim();
     if (lang == 'sk') {
       cleaned = cleaned
           .replaceAll('Střední souhláska', 'Stredná spoluhláska')
@@ -137,7 +137,7 @@ class ScriptVowel {
 
   String localizedExplanation(String lang) {
     if (explanation.isEmpty) return '';
-    String cleaned = explanation.split('|')[0].split('/')[0].trim();
+    String cleaned = explanation.trim();
     if (cleaned.endsWith('.')) {
       cleaned = cleaned.substring(0, cleaned.length - 1).trim();
     }

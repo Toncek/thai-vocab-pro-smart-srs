@@ -41,7 +41,7 @@
         {
           "raw_syllable": "ฦ",
           "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?a"
@@ -91,7 +91,7 @@
         {
           "raw_syllable": "ฦ",
           "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?a"
@@ -125,7 +125,7 @@
         {
           "raw_syllable": "ฦ",
           "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?a"
@@ -159,7 +159,7 @@
         {
           "raw_syllable": "ฦ",
           "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?a"
@@ -209,7 +209,7 @@
         {
           "raw_syllable": "ฦ",
           "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?a"
@@ -379,7 +379,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -517,7 +517,7 @@
         {
           "raw_syllable": "ห",
           "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "(implicit vowel)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ha"
