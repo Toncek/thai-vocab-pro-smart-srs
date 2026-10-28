@@ -178,7 +178,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         content = CharacterTracingWidget(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
         break;
       case GameType.lego:
-        content = SyllableLegoGame(key: key, word: question.word, onAnswer: onAnswer);
+        content = SyllableLegoGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
         break;
       case GameType.matchPairs:
         content = MatchPairsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);

@@ -119,25 +119,39 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         queue.add(GameQuestion(word, GameType.intro));
       }
 
-      // Step 2: Match pairs for all these words in batch
+      // 1. GameType.wordIntro
+      // 2. GameType.matchPairs
+      // 3. GameType.lego
+      // 4. GameType.tracing
+      // 5. GameType.story / GameType.listening / GameType.sentenceBank
+
+      // Step 2-5: Follow cognitive load pacing loops
+
+      // Step 2: MatchPairs (batch)
       for (var word in limitedWords) {
         queue.add(GameQuestion(word, GameType.matchPairs));
       }
 
-      // Steps 3 & 4: Word specific games based on nodeIndex
+      // Step 3: Lego (batch)
+      for (var word in limitedWords) {
+        queue.add(GameQuestion(word, GameType.lego));
+      }
+
+      // Step 4: Tracing (batch)
+      for (var word in limitedWords) {
+        queue.add(GameQuestion(word, GameType.tracing));
+      }
+
+      // Step 5: Contextual Game (batch)
       for (var word in limitedWords) {
         if (nodeIndex == 0) {
           queue.add(GameQuestion(word, GameType.story));
-          queue.add(GameQuestion(word, GameType.tracing));
         } else if (nodeIndex == 1) {
           queue.add(GameQuestion(word, GameType.listening));
-          queue.add(GameQuestion(word, GameType.lego));
         } else if (nodeIndex == 2) {
-          queue.add(GameQuestion(word, GameType.story));
           queue.add(GameQuestion(word, GameType.sentenceBank));
         } else {
-          queue.add(GameQuestion(word, GameType.listening));
-          queue.add(GameQuestion(word, GameType.tracing));
+          queue.add(GameQuestion(word, GameType.story));
         }
       }
 
