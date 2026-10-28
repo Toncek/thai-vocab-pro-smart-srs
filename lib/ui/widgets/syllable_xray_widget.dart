@@ -3,14 +3,17 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
-class SyllableXRayWidget extends StatelessWidget {
+class SyllableXRayWidget extends ConsumerWidget {
   final Word word;
 
   const SyllableXRayWidget({required this.word, super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final syllables = word.parsedSyllables;
     if (syllables.isEmpty) {
       return const SizedBox.shrink();
@@ -33,13 +36,25 @@ class SyllableXRayWidget extends StatelessWidget {
           spacing: 12,
           runSpacing: 12,
           alignment: WrapAlignment.center,
-          children: syllables.map((s) => _buildSyllableCard(context, s)).toList(),
+          children: syllables.map((s) => _buildSyllableCard(context, ref, s)).toList(),
         ),
       ],
     );
   }
 
-  Widget _buildSyllableCard(BuildContext context, SyllableBreakdown s) {
+  Widget _buildSyllableCard(BuildContext context, WidgetRef ref, SyllableBreakdown s) {
+    bool isLive = true;
+    if (s.finalConsonantChar.isNotEmpty) {
+      isLive = const {'ม', 'น', 'ง', 'ย', 'ว', 'ณ', 'ญ', 'ร', 'ล', 'ฬ'}.contains(s.finalConsonantChar);
+    } else {
+      final bool isShort = s.isImplicitVowel || const {'ะ', 'ิ', 'ึ', 'ุ', '็', 'ั'}.any((c) => s.vowelPatternChar.contains(c));
+      isLive = !isShort;
+    }
+    final lang = ref.watch(languageProvider);
+    final pillColor = isLive ? const Color(0xFF2E8B57) : const Color(0xFFF57C00);
+    final pillText = isLive ? AppTexts.liveSyllable(lang) : AppTexts.deadSyllable(lang);
+    final pillTooltip = isLive ? AppTexts.liveSyllableTooltip(lang) : AppTexts.deadSyllableTooltip(lang);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
@@ -52,6 +67,19 @@ class SyllableXRayWidget extends StatelessWidget {
             text: TextSpan(
               style: GoogleFonts.sarabun(fontSize: 22, height: 1.5),
               children: _buildSyllableSpans(s),
+            ),
+          ),
+          Tooltip(
+            message: pillTooltip,
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              decoration: BoxDecoration(
+                color: pillColor.withValues(alpha: 0.15),
+                border: Border.all(color: pillColor.withValues(alpha: 0.5)),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(pillText, style: TextStyle(fontSize: 10, color: pillColor, fontWeight: FontWeight.bold)),
             ),
           ),
           if (s.isImplicitVowel) ...[

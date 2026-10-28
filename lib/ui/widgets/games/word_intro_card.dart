@@ -5,6 +5,10 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 
 class WordIntroCard extends ConsumerStatefulWidget {
   final Word word;
@@ -97,6 +101,70 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                           const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                       textAlign: TextAlign.center,
                     ),
+                    if (widget.word.th.length == 1)
+                      FutureBuilder<ScriptCurriculum>(
+                        future: ref.read(vocabRepositoryProvider).getScriptCurriculum(),
+                        builder: (context, snapshot) {
+                          if (snapshot.hasData) {
+                            final cons = snapshot.data!.consonants.where((c) => c.char == widget.word.th).firstOrNull;
+                            if (cons != null) {
+                              final lang = ref.read(languageProvider);
+                              final clsStr = cons.localizedClass(lang);
+                              Color clsColor = Colors.blue;
+                              final lower = clsStr.toLowerCase();
+                              if (lower.contains('stredná') || lower.contains('střední')) clsColor = const Color(0xFF2E8B57);
+                              if (lower.contains('vysoká')) clsColor = const Color(0xFF0288D1);
+                              if (lower.contains('nízka') || lower.contains('nízká')) clsColor = const Color(0xFFF57C00);
+
+                              return Column(
+                                children: [
+                                  const SizedBox(height: 12),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                                    decoration: BoxDecoration(
+                                      color: clsColor.withValues(alpha: 0.15),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(color: clsColor.withValues(alpha: 0.5)),
+                                    ),
+                                    child: Text(
+                                      clsStr,
+                                      style: TextStyle(color: clsColor, fontWeight: FontWeight.bold, fontSize: 12),
+                                    ),
+                                  ),
+                                  if (AppTexts.kLookAlikePairs.containsKey(cons.char)) ...[
+                                    const SizedBox(height: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        color: Colors.orange.withValues(alpha: 0.15),
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(Icons.warning_amber_rounded, size: 16, color: Colors.orange),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            AppTexts.lookAlikeAlert(lang),
+                                            style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 12),
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Text(
+                                            '${cons.char} vs ${AppTexts.kLookAlikePairs[cons.char]!.join(', ')}',
+                                            style: const TextStyle(fontSize: 18, height: 1.8),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              );
+                            }
+                          }
+                          return const SizedBox.shrink();
+                        },
+                      ),
                     const SizedBox(height: 12),
                     if (widget.word.parsedSyllables.isNotEmpty) ...[
                       const Divider(),
