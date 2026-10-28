@@ -1,4 +1,7 @@
+import 'dart:math';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/database/app_database.dart';
@@ -11,9 +14,10 @@ enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening
 class GameQuestion {
   final Word word;
   final GameType type;
+  final int targetSyllableIndex;
   bool passedOnFirstTry = true;
 
-  GameQuestion(this.word, this.type);
+  GameQuestion(this.word, this.type, {this.targetSyllableIndex = 0});
 }
 
 class GameLessonState {
@@ -131,7 +135,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
           queue.add(GameQuestion(word, GameType.tracing));
         } else if (nodeIndex == 1) {
           queue.add(GameQuestion(word, GameType.listening));
-          queue.add(GameQuestion(word, GameType.lego));
+          final legoIndex = word.parsedSyllables.length > 1 ? Random().nextInt(word.parsedSyllables.length) : 0;
+          queue.add(GameQuestion(word, GameType.lego, targetSyllableIndex: legoIndex));
         } else if (nodeIndex == 2) {
           queue.add(GameQuestion(word, GameType.story));
           queue.add(GameQuestion(word, GameType.sentenceBank));
@@ -220,7 +225,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       await repo.updateCardProgress(newProgress);
 
       final newQueue = List<GameQuestion>.from(currentState.queue);
-      newQueue.add(GameQuestion(currentQuestion.word, currentQuestion.type));
+      newQueue.add(GameQuestion(currentQuestion.word, currentQuestion.type, targetSyllableIndex: currentQuestion.targetSyllableIndex));
 
       state = AsyncValue.data(currentState.copyWith(
         streak: 0,
