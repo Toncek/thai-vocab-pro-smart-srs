@@ -305,16 +305,16 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Abeceda & Písanie'),
+        title: Text(AppTexts.tabAlphabet(ref.watch(languageProvider))),
         bottom: TabBar(
           controller: _tabController,
           labelColor: context.themePrimary,
           unselectedLabelColor: Colors.grey,
           indicatorColor: context.themePrimary,
-          tabs: const [
-            Tab(text: 'Spoluhlásky (44)'),
-            Tab(text: 'Samohlásky (32)'),
-            Tab(text: 'Tréning'),
+          tabs: [
+            Tab(text: AppTexts.consonantsCount(ref.watch(languageProvider), 44)),
+            Tab(text: AppTexts.vowelsCount(ref.watch(languageProvider), 32)),
+            Tab(text: AppTexts.learningHeader(ref.watch(languageProvider))),
           ],
         ),
       ),

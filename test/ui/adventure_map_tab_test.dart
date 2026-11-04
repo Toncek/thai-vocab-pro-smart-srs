@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/ui/screens/tabs/adventure_map_tab.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
@@ -26,7 +27,7 @@ void main() {
 
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Nenašli sa žiadne lekcie.'), findsOneWidget);
+    expect(find.text(AppTexts.noLessonsFound('sk')), findsOneWidget);
   });
 
   testWidgets('AdventureMapTabWidget renders dynamic crowns and quick-jump button',

@@ -56,13 +56,13 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Text('Nenašli sa žiadne lekcie.'),
+                Text(AppTexts.noLessonsFound(ref.watch(languageProvider))),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () {
                     ref.read(vocabRepositoryProvider).initializeFromAssets();
                   },
-                  child: const Text('Skúsiť znova'),
+                  child: Text(AppTexts.tryAgain(ref.watch(languageProvider))),
                 ),
               ],
             ),
@@ -333,13 +333,13 @@ class _AdventureChapterNode extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
+                            buildStone(0, Icons.menu_book_rounded, AppTexts.node1(ref.watch(languageProvider)), Colors.blue.shade400, -40),
                             const SizedBox(height: 20),
-                            buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
+                            buildStone(1, Icons.extension, AppTexts.node2(ref.watch(languageProvider)), Colors.purple.shade400, 0),
                             const SizedBox(height: 20),
-                            buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
+                            buildStone(2, Icons.edit_rounded, AppTexts.node3(ref.watch(languageProvider)), Colors.orange.shade400, 40),
                             const SizedBox(height: 20),
-                            buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
+                            buildStone(3, Icons.headphones, AppTexts.node4(ref.watch(languageProvider)), Colors.teal.shade400, 0),
                           ],
                         ),
                       ),

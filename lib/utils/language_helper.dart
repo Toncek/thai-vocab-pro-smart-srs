@@ -22,6 +22,10 @@ class AppTexts {
   static String checkButton(String lang) => lang == 'th' ? 'ตรวจสอบ' : (lang == 'th' ? 'Check' : (lang == 'en' ? 'Check' : (lang == 'sk' ? 'Skontrolovať' : 'Zkontrolovat')));
   static String greatJob(String lang) => lang == 'th' ? 'ทำได้ดีมาก!' : (lang == 'th' ? 'Great job!' : (lang == 'en' ? 'Great job!' : (lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!')));
   static String lessonCompleted(String lang) => lang == 'th' ? 'บทเรียนเสร็จสิ้น' : (lang == 'th' ? 'Lesson completed' : (lang == 'en' ? 'Lesson completed' : (lang == 'sk' ? 'Lekcia dokončená' : 'Lekce dokončena')));
+  static String node1(String lang) => lang == 'th' ? 'คำศัพท์ใหม่\n& การออกเสียง' : (lang == 'en' ? 'New words\n& Pronunciation' : (lang == 'sk' ? 'Nové slovíčka\n& Výslovnosť' : 'Nová slovíčka\n& Výslovnost'));
+  static String node2(String lang) => lang == 'th' ? 'ตัวอักษร\n& พยางค์' : (lang == 'en' ? 'Script\n& Syllables' : (lang == 'sk' ? 'Písmo\n& Slabiky' : 'Písmo\n& Slabiky'));
+  static String node3(String lang) => lang == 'th' ? 'การเขียน\n& โครงสร้างประโยค' : (lang == 'en' ? 'Writing\n& Sentences' : (lang == 'sk' ? 'Písanie\n& Stavba viet' : 'Psaní\n& Stavba vět'));
+  static String node4(String lang) => lang == 'th' ? 'การฟัง\n& การทบทวน' : (lang == 'en' ? 'Listening\n& Review' : (lang == 'sk' ? 'Posluch\n& Opakovanie' : 'Poslech\n& Opakování'));
   static String newWordsNode(String lang) => lang == 'th' ? 'คำศัพท์ใหม่' : (lang == 'th' ? 'New words' : (lang == 'en' ? 'New words' : (lang == 'sk' ? 'Nové slová' : 'Nová slova')));
   static String scriptSyllablesNode(String lang) => lang == 'th' ? 'ตัวอักษร' : (lang == 'th' ? 'Script & Syllables' : (lang == 'en' ? 'Script & Syllables' : (lang == 'sk' ? 'Písmo a slabiky' : 'Písmo a slabiky')));
   static String storyDialogueNode(String lang) => lang == 'th' ? 'เรื่องราว' : (lang == 'th' ? 'Story & Dialogue' : (lang == 'en' ? 'Story & Dialogue' : (lang == 'sk' ? 'Príbeh a dialóg' : 'Příběh a dialog')));
@@ -64,6 +68,25 @@ class AppTexts {
   static String deadSyllable(String lang) => lang == 'th' ? 'คำตาย' : (lang == 'th' ? 'Dead Syllable – Kham Taai' : (lang == 'en' ? 'Dead Syllable – Kham Taai' : (lang == 'sk' ? 'Mŕtva slabika – Kham Taai' : 'Mrtvá slabika – Kham Taai')));
   static String liveSyllableTooltip(String lang) => lang == 'th' ? 'ลงท้ายด้วยตัวสะกด (m, n, ng, j, w) หรือสระเสียงยาว' : (lang == 'th' ? 'Ends with a sonorant consonant (m, n, ng, j, w) or a long vowel' : (lang == 'en' ? 'Ends with a sonorant consonant (m, n, ng, j, w) or a long vowel' : (lang == 'sk' ? 'Končí na znelú spoluhlásku (m, n, ng, j, w) alebo dlhú samohlásku' : 'Končí na znělou souhlásku (m, n, ng, j, w) nebo dlouhou samohlásku')));
   static String deadSyllableTooltip(String lang) => lang == 'th' ? 'ลงท้ายด้วยตัวสะกดแม่ กก กบ กด (k, p, t) หรือสระเสียงสั้น' : (lang == 'th' ? 'Ends with a stop consonant (k, p, t) or a short vowel' : (lang == 'en' ? 'Ends with a stop consonant (k, p, t) or a short vowel' : (lang == 'sk' ? 'Končí na razenú spoluhlásku (k, p, t) alebo krátku samohlásku' : 'Končí na raženou souhlásku (k, p, t) nebo krátkou samohlásku')));
+  static String errorLoadingCategories(String lang) => lang == 'th' ? 'ไม่สามารถโหลดหมวดหมู่ได้' : (lang == 'en' ? 'Could not load categories' : (lang == 'sk' ? 'Nedalo sa načítať kategórie' : 'Nelze načíst kategorie'));
+  static String searchHint(String lang) => lang == 'th' ? 'ค้นหา...' : (lang == 'en' ? 'Search...' : (lang == 'sk' ? 'Hľadať...' : 'Hledat...'));
+  static String wordsLabel(String lang) => lang == 'th' ? 'คำศัพท์' : (lang == 'en' ? 'Words' : (lang == 'sk' ? 'Slovíčka' : 'Slovíčka'));
+  static String noCategoriesYet(String lang) => lang == 'th' ? 'ยังไม่มีหมวดหมู่' : (lang == 'en' ? 'No categories yet.' : (lang == 'sk' ? 'Zatiaľ žiadne kategórie.' : 'Zatím žádné kategorie.'));
+  static String consonantsCount(String lang, int count) => lang == 'th' ? 'พยัญชนะ ($count)' : (lang == 'en' ? 'Consonants ($count)' : (lang == 'sk' ? 'Spoluhlásky ($count)' : 'Souhlásky ($count)'));
+  static String vowelsCount(String lang, int count) => lang == 'th' ? 'สระ ($count)' : (lang == 'en' ? 'Vowels ($count)' : (lang == 'sk' ? 'Samohlásky ($count)' : 'Samohlásky ($count)'));
+  static String studyWorkloadHeader(String lang) => lang == 'th' ? 'แผนการเรียน' : (lang == 'en' ? 'Study Workload' : (lang == 'sk' ? 'Záťaž učenia' : 'Zátěž učení'));
+  static String toReviewCount(String lang, int count) => lang == 'th' ? 'ต้องทบทวน ($count)' : (lang == 'en' ? 'To review ($count)' : (lang == 'sk' ? 'Na opakovanie ($count)' : 'Na opakování ($count)'));
+  static String newToLearnCount(String lang, int count) => lang == 'th' ? 'เรียนรู้ใหม่ ($count)' : (lang == 'en' ? 'New to learn ($count)' : (lang == 'sk' ? 'Nové na učenie ($count)' : 'Nové na učení ($count)'));
+  static String learnedToday(String lang) => lang == 'th' ? 'เรียนรู้วันนี้' : (lang == 'en' ? 'Learned today' : (lang == 'sk' ? 'Dnes naučené' : 'Dnes naučeno'));
+  static String thaiAlphabet(String lang) => lang == 'th' ? 'ตัวอักษรไทย' : (lang == 'en' ? 'Thai alphabet' : (lang == 'sk' ? 'Thajská abeceda' : 'Thajská abeceda'));
+  static String filterAll(String lang) => lang == 'th' ? 'ทั้งหมด' : (lang == 'en' ? 'All' : (lang == 'sk' ? 'Všetky' : 'Všechny'));
+  static String filterKnown(String lang) => lang == 'th' ? 'รู้แล้ว' : (lang == 'en' ? 'Known' : (lang == 'sk' ? 'Známe' : 'Známé'));
+  static String filterLearning(String lang) => lang == 'th' ? 'กำลังเรียน' : (lang == 'en' ? 'Learning' : (lang == 'sk' ? 'Na učenie' : 'Na učení'));
+  static String filterNew(String lang) => lang == 'th' ? 'ใหม่' : (lang == 'en' ? 'New' : (lang == 'sk' ? 'Nové' : 'Nové'));
+  static String chapterDetailsHeader(String lang) => lang == 'th' ? 'รายละเอียดบทเรียน' : (lang == 'en' ? 'Chapter Details' : (lang == 'sk' ? 'Detail lekcie' : 'Detail lekce'));
+  static String chapterStatusNew(String lang) => lang == 'th' ? 'ใหม่' : (lang == 'en' ? 'New' : (lang == 'sk' ? 'Nové' : 'Nové'));
+  static String chapterStatusLearning(String lang) => lang == 'th' ? 'กำลังเรียน' : (lang == 'en' ? 'Learning' : (lang == 'sk' ? 'Učím sa' : 'Učím se'));
+  static String chapterStatusCompleted(String lang) => lang == 'th' ? 'เสร็จสิ้น' : (lang == 'en' ? 'Completed' : (lang == 'sk' ? 'Hotovo' : 'Hotovo'));
   static String showHint(String lang) => lang == 'th' ? '💡 Show hint (anchor / phonetics)' : (lang == 'en' ? '💡 Show hint (anchor / phonetics)' : (lang == 'sk' ? '💡 Ukázať nápovedu (kotva / prepis)' : '💡 Ukázat nápovědu (kotva / přepis)'));
 
   static String settings(String lang) => lang == 'th' ? 'การตั้งค่า' : (lang == 'th' ? 'Settings' : (lang == 'en' ? 'Settings' : (lang == 'sk' ? 'Nastavenia' : 'Nastavení')));
@@ -81,7 +104,6 @@ class AppTexts {
   static String learnedCardsDetail(String lang) => lang == 'th' ? 'Learned (Easy)' : (lang == 'en' ? 'Learned (Easy)' : (lang == 'sk' ? 'Naučené (Ľahké)' : 'Naučeno (Snadné)'));
 
   static String scriptAndReading(String lang) => lang == 'th' ? 'Script and Reading' : (lang == 'en' ? 'Script and Reading' : (lang == 'sk' ? 'Písmo a čítanie' : 'Písmo a čtení'));
-  static String thaiAlphabet(String lang) => lang == 'th' ? 'Thai Alphabet' : (lang == 'en' ? 'Thai Alphabet' : (lang == 'sk' ? 'Thajská abeceda' : 'Thajská abeceda'));
 
   static String primaryText(String lang, String sk, String cz, [String? en]) {
     if (lang == 'th') {

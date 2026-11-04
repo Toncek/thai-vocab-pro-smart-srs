@@ -60,7 +60,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           controller: _searchController,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: 'Hľadať...',
+            hintText: AppTexts.searchHint(ref.watch(languageProvider)),
             border: InputBorder.none,
             hintStyle: TextStyle(color: context.themeTextSecondary),
           ),

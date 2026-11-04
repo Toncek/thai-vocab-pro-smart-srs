@@ -153,7 +153,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 const SizedBox(height: 40),
                 
                 Text(
-                  'Slovíčka',
+                  AppTexts.wordsLabel(lang),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

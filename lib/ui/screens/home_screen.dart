@@ -52,18 +52,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             _currentIndex = index;
           });
         },
-        items: const [
+        items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.map),
-            label: 'Dobrodružstvo',
+            label: AppTexts.tabAdventure(ref.watch(languageProvider)),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.sort_by_alpha),
-            label: 'Abeceda & Písanie',
+            label: AppTexts.tabAlphabet(ref.watch(languageProvider)),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.style),
-            label: 'Kartičky & Prehľad',
+            label: AppTexts.tabFlashcards(ref.watch(languageProvider)),
           ),
         ],
       ),
@@ -255,8 +255,8 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                       ),
                     ),
                     if (chapters.isEmpty)
-                      const SliverToBoxAdapter(
-                        child: Center(child: Text('Zatiaľ žiadne kategórie.')),
+                      SliverToBoxAdapter(
+                        child: Center(child: Text(AppTexts.noCategoriesYet(ref.watch(languageProvider)))),
                       )
                     else ...[
                       SliverToBoxAdapter(
@@ -265,7 +265,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                           child: OutlinedButton.icon(
                             onPressed: () => AlphabetOverviewSheet.show(context),
                             icon: const Icon(Icons.sort_by_alpha),
-                            label: const Text('Thajská abeceda'),
+                            label: Text(AppTexts.thaiAlphabet(ref.watch(languageProvider))),
                           ),
                         ),
                       ),
@@ -360,7 +360,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Nedalo sa načítať kategórie',
+                    AppTexts.errorLoadingCategories(ref.watch(languageProvider)),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ],
