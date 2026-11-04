@@ -106,8 +106,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
 
     return Column(
       children: [
-        const Text('Zlož vetu',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(AppTexts.arrangeWordsSentence(ref.read(languageProvider)),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
@@ -249,7 +249,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
           style: ElevatedButton.styleFrom(
             minimumSize: const Size(double.infinity, 50),
           ),
-          child: const Text('Skontrolovať'),
+          child: Text(AppTexts.checkButton(ref.read(languageProvider))),
         ),
         const SizedBox(height: 16),
       ],

@@ -172,8 +172,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Text('Spoj dvojice!',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(AppTexts.matchPairsTitle(ref.read(languageProvider)),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         Expanded(
           child: SingleChildScrollView(

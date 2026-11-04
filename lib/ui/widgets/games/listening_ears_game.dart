@@ -84,11 +84,11 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text('Ucho Kamzíka',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(AppTexts.listeningEarsTitle(ref.read(languageProvider)),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
-        const Text('Počúvaj pozorne a vyber správny význam',
-            style: TextStyle(fontSize: 16, color: Colors.grey)),
+        Text(AppTexts.listenAndChooseMeaning(ref.read(languageProvider)),
+            style: const TextStyle(fontSize: 16, color: Colors.grey)),
         const Spacer(),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

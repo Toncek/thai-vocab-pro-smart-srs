@@ -186,6 +186,16 @@ class AppTexts {
   static String onboardingExampleMeaning(String lang) => lang == 'th' ? 'Hello / Good day' : (lang == 'en' ? 'Hello / Good day' : (lang == 'sk' ? 'Ahoj / Dobrý deň' : 'Ahoj / Dobrý den'));
 
   // Games & Adventure
+  static String matchPairsTitle(String lang) => lang == 'th' ? 'จับคู่!' : (lang == 'en' ? 'Match pairs!' : (lang == 'sk' ? 'Spoj dvojice!' : 'Spoj dvojice!'));
+  static String syllableLegoTitle(String lang) => lang == 'th' ? 'สร้างพยางค์!' : (lang == 'en' ? 'Build syllable!' : (lang == 'sk' ? 'Zostav slabiku!' : 'Sestav slabiku!'));
+  static String listenAndChooseMeaning(String lang) => lang == 'th' ? 'ตั้งใจฟังและเลือกความหมายที่ถูกต้อง' : (lang == 'en' ? 'Listen carefully and choose the right meaning' : (lang == 'sk' ? 'Počúvaj pozorne a vyber správny význam' : 'Poslouchej pozorně a vyber správný význam'));
+  static String arrangeWordsSentence(String lang) => lang == 'th' ? 'แต่งประโยค' : (lang == 'en' ? 'Form a sentence' : (lang == 'sk' ? 'Zlož vetu' : 'Slož větu'));
+  static String showHintGame(String lang) => lang == 'th' ? 'แสดงคำใบ้' : (lang == 'en' ? 'Show hint' : (lang == 'sk' ? 'Zobraziť nápovedu' : 'Zobrazit nápovědu'));
+  static String listeningEarsTitle(String lang) => lang == 'th' ? 'หูของคัมซีก' : (lang == 'en' ? 'Kamzik\'s Ear' : (lang == 'sk' ? 'Ucho Kamzíka' : 'Ucho Kamzíka'));
+  static String syllableSlotInitial(String lang) => lang == 'th' ? 'พยัญชนะต้น' : (lang == 'en' ? 'Initial' : (lang == 'sk' ? 'Začiatočná' : 'Počáteční'));
+  static String syllableSlotVowel(String lang) => lang == 'th' ? 'สระ' : (lang == 'en' ? 'Vowel' : (lang == 'sk' ? 'Samohláska' : 'Samohláska'));
+  static String syllableSlotFinal(String lang) => lang == 'th' ? 'ตัวสะกด' : (lang == 'en' ? 'Final' : (lang == 'sk' ? 'Koncová' : 'Koncová'));
+  static String syllableSlotTone(String lang) => lang == 'th' ? 'วรรณยุกต์' : (lang == 'en' ? 'Tone' : (lang == 'sk' ? 'Tón' : 'Tón'));
   static String victoryGoodJob(String lang) => lang == 'th' ? 'Great job!' : (lang == 'en' ? 'Great job!' : (lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!'));
   static String victorySubtext(String lang) => lang == 'th' ? 'See what you learned today' : (lang == 'en' ? 'See what you learned today' : (lang == 'sk' ? 'Pozri sa, čo si sa dnes naučil' : 'Podívej se, co ses dnes naučil'));
   static String newWordHeader(String lang) => lang == 'th' ? 'New word! Tap to play' : (lang == 'en' ? 'New word! Tap to play' : (lang == 'sk' ? 'Nové slovo! Ťukni pre prehratie' : 'Nové slovo! Klepni pro přehrání'));

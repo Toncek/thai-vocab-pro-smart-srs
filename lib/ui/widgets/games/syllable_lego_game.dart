@@ -164,8 +164,8 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text('Zostav slabiku!',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(AppTexts.syllableLegoTitle(ref.read(languageProvider)),
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         if (widget.word != null)
           Text(
@@ -200,7 +200,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         if (!_isShowingFeedback)
           ElevatedButton(
             onPressed: _checkAnswer,
-            child: const Text('Skontrolovať'),
+            child: Text(AppTexts.checkButton(ref.read(languageProvider))),
           ),
         const SizedBox(height: 32),
       ],
@@ -220,9 +220,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (_targetSyllable.toneMark.isNotEmpty)
-                _buildSlot('tone', 'Tón', Colors.purple),
+                _buildSlot('tone', AppTexts.syllableSlotTone(ref.read(languageProvider)), Colors.purple),
               if (hasTop && _targetSyllable.toneMark.isEmpty)
-                _buildSlot('vowel', 'Samohláska', Colors.orange),
+                _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
             ],
           ),
         const SizedBox(height: 8),
@@ -230,25 +230,25 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (hasLeft) ...[
-              _buildSlot('vowel', 'Samohláska', Colors.orange),
+              _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
               const SizedBox(width: 8),
             ],
-            _buildSlot('initial', 'Začiatočná', Colors.blue),
+            _buildSlot('initial', AppTexts.syllableSlotInitial(ref.read(languageProvider)), Colors.blue),
             if (hasRight) ...[
               const SizedBox(width: 8),
               if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
-                _buildSlot('vowel', 'Samohláska', Colors.orange),
+                _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
               if (_targetSyllable.finalConsonantChar.isNotEmpty) ...[
                 if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
                   const SizedBox(width: 8),
-                _buildSlot('final', 'Koncová', Colors.green),
+                _buildSlot('final', AppTexts.syllableSlotFinal(ref.read(languageProvider)), Colors.green),
               ]
             ],
           ],
         ),
         const SizedBox(height: 8),
         if (hasBottom)
-          _buildSlot('vowel', 'Samohláska', Colors.orange),
+          _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
       ],
     );
   }

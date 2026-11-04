@@ -51,9 +51,9 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
         child: Column(
           children: [
             const SizedBox(height: 8),
-            const Text(
-              'Nové slovo! Ťukni pre prehratie',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              AppTexts.newWordHeader(ref.read(languageProvider)),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
@@ -205,8 +205,8 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                 shape:
                     RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               ),
-              child: const Text('Pokračovať',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text(AppTexts.continueButton(ref.read(languageProvider)),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: 8),
           ],

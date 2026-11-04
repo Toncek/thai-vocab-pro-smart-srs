@@ -209,7 +209,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                 ] else ...[
                   TextButton(
                     onPressed: () => setState(() => _showHint = true),
-                    child: const Text('Zobraziť nápovedu'),
+                    child: Text(AppTexts.showHintGame(ref.read(languageProvider))),
                   ),
                 ]
               ],
