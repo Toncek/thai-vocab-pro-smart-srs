@@ -93,6 +93,12 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Ahoj'));
+    await tester.pumpAndSettle();
+    
+    // Assert check icon appears for the match
+    expect(find.byIcon(Icons.check_circle), findsWidgets);
+    
+    // Wait for the delay logic to finish calling onAnswer
     await tester.pump(const Duration(seconds: 1));
 
     expect(completed, isTrue);

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +20,7 @@ class MatchPairsGame extends ConsumerStatefulWidget {
   ConsumerState<MatchPairsGame> createState() => _MatchPairsGameState();
 }
 
-class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
+class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTickerProviderStateMixin {
   late List<String> _thaiCards;
   late List<String> _localCards;
 
@@ -27,10 +28,17 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
   String? _selectedLocal;
 
   final Set<String> _matchedPairs = {};
+  String? _mismatchThai;
+  String? _mismatchLocal;
+  late AnimationController _shakeController;
 
   @override
   void initState() {
     super.initState();
+    _shakeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
     _setupGame();
   }
 
@@ -41,8 +49,16 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
       _matchedPairs.clear();
       _selectedThai = null;
       _selectedLocal = null;
+      _mismatchThai = null;
+      _mismatchLocal = null;
       _setupGame();
     }
+  }
+  
+  @override
+  void dispose() {
+    _shakeController.dispose();
+    super.dispose();
   }
 
   void _setupGame() {
@@ -52,19 +68,30 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
     _thaiCards = [t1];
     _localCards = [l1];
 
-    // Instead of taking random 4, we want to only take words that are ACTUALLY part of this lesson batch.
-    // The lesson batch is always 4 words. We use chapterWords passed down (which is the full chapter).
-    // The GameLessonScreen now can pass the specific words if needed, but since it doesn't,
-    // let's limit the distractors to just 3 more items (to make total of 4 pairs).
+    final Set<String> usedThai = {t1};
+    final Set<String> usedLocal = {l1};
 
-    final distractors =
-        widget.chapterWords.where((w) => w.id != widget.word.id).toList();
-    distractors.shuffle();
+    final distractors = widget.chapterWords.where((w) => w.id != widget.word.id).toList();
+    
+    // Prefer words with th.length <= 18 first
+    var preferredDistractors = distractors.where((w) => w.th.length <= 18).toList();
+    preferredDistractors.shuffle();
+    
+    var otherDistractors = distractors.where((w) => w.th.length > 18).toList();
+    otherDistractors.shuffle();
+    
+    final allDistractors = preferredDistractors + otherDistractors;
 
-    final toAdd = distractors.take(3).toList();
-    for (var w in toAdd) {
-      _thaiCards.add(w.th);
-      _localCards.add(w.sk.isNotEmpty ? w.sk : w.cz);
+    for (var w in allDistractors) {
+      if (_thaiCards.length >= 4) break;
+      
+      final localWord = w.sk.isNotEmpty ? w.sk : w.cz;
+      if (!usedThai.contains(w.th) && !usedLocal.contains(localWord)) {
+        usedThai.add(w.th);
+        usedLocal.add(localWord);
+        _thaiCards.add(w.th);
+        _localCards.add(localWord);
+      }
     }
 
     _thaiCards.shuffle();
@@ -123,9 +150,13 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
           });
         }
       } else {
-        Future.delayed(const Duration(milliseconds: 400), () {
+        _mismatchThai = _selectedThai;
+        _mismatchLocal = _selectedLocal;
+        _shakeController.forward(from: 0).then((_) {
           if (mounted) {
             setState(() {
+              _mismatchThai = null;
+              _mismatchLocal = null;
               _selectedThai = null;
               _selectedLocal = null;
             });
@@ -143,27 +174,30 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 24),
         Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: _thaiCards
+          child: SingleChildScrollView(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Wrap(
+                    runSpacing: 12,
+                    children: _thaiCards
                       .map((th) => _buildCard(th, _selectedThai == th, true))
                       .toList(),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: _localCards
-                      .map((loc) =>
-                          _buildCard(loc, _selectedLocal == loc, false))
-                      .toList(),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Wrap(
+                    runSpacing: 12,
+                    children: _localCards
+                        .map((loc) =>
+                            _buildCard(loc, _selectedLocal == loc, false))
+                        .toList(),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ],
@@ -184,42 +218,69 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
 
   Widget _buildCard(String text, bool isSelected, bool isThai) {
     final isMatched = _matchedPairs.contains(text);
+    final isMismatch = isThai ? _mismatchThai == text : _mismatchLocal == text;
+
+    Color bgColor = Theme.of(context).colorScheme.surface;
+    Color borderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFFCBD5E1) : const Color(0xFF334155);
+    Color bottomBorderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFF94A3B8) : const Color(0xFF1E293B);
 
     if (isMatched) {
-      return const SizedBox(height: 60);
+      bgColor = const Color(0xFFDCFCE7);
+      borderColor = const Color(0xFF16A34A);
+      bottomBorderColor = const Color(0xFF15803D);
+    } else if (isMismatch) {
+      bgColor = const Color(0xFFFFE4E6);
+      borderColor = const Color(0xFFE11D48);
+      bottomBorderColor = const Color(0xFFBE123C);
+    } else if (isSelected) {
+      bgColor = const Color(0xFFE0F2FE);
+      borderColor = const Color(0xFF0284C7);
+      bottomBorderColor = const Color(0xFF0369A1);
     }
-
-    return GestureDetector(
-      onTap: () => isThai ? _onThaiSelected(text) : _onLocalSelected(text),
+    
+    Widget cardContent = ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 72),
       child: Container(
-        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected
-              ? Colors.blue.withValues(alpha: 0.2)
-              : Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-              color: isSelected ? Colors.blue : Colors.grey.shade400, width: 2),
+          color: bgColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor, width: 1.5),
           boxShadow: [
-            if (!isSelected)
-              const BoxShadow(
-                  color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+            BoxShadow(
+              color: isMatched || isMismatch || isSelected ? borderColor : bottomBorderColor,
+              offset: const Offset(0, 2.5),
+              blurRadius: 0,
+            ),
           ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              text,
-              style: TextStyle(
-                fontSize: isThai ? 24 : 16,
-                fontWeight: FontWeight.bold,
-                color: isSelected
-                    ? Colors.blue
-                    : Theme.of(context).textTheme.bodyLarge?.color,
-              ),
-              textAlign: TextAlign.center,
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    text,
+                    style: TextStyle(
+                      fontSize: isThai ? (text.length > 12 ? 16 : 20) : 16,
+                      height: isThai ? 1.4 : null,
+                      fontWeight: FontWeight.bold,
+                      color: isMatched 
+                          ? const Color(0xFF16A34A) 
+                          : (isMismatch ? const Color(0xFFE11D48) : (isSelected ? const Color(0xFF0284C7) : Theme.of(context).textTheme.bodyLarge?.color)),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                if (isMatched) ...[
+                  const SizedBox(width: 6),
+                  const Icon(Icons.check_circle, size: 16, color: Color(0xFF16A34A)),
+                ],
+              ],
             ),
             if (isThai &&
                 (ref
@@ -227,12 +288,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
                         .value
                         ?.showPhoneticsInGames ??
                     true)) ...[
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 _getPhonetic(text),
                 style: TextStyle(
                   fontSize: 12,
-                  color: isSelected ? Colors.blue.shade600 : Colors.grey,
+                  color: isMatched ? const Color(0xFF16A34A) : (isMismatch ? const Color(0xFFE11D48) : const Color(0xFF0D9488)),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -240,6 +301,27 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> {
           ],
         ),
       ),
+    );
+
+    if (isMismatch) {
+      cardContent = AnimatedBuilder(
+        animation: _shakeController,
+        builder: (context, child) {
+          final shakeValue = sin(_shakeController.value * pi * 4) * 6;
+          return Transform.translate(
+            offset: Offset(shakeValue, 0),
+            child: child,
+          );
+        },
+        child: cardContent,
+      );
+    }
+
+    return GestureDetector(
+      onTap: isMatched || (isThai && _selectedThai != null && _selectedThai != text) || (!isThai && _selectedLocal != null && _selectedLocal != text) 
+          ? null 
+          : () => isThai ? _onThaiSelected(text) : _onLocalSelected(text),
+      child: cardContent,
     );
   }
 }

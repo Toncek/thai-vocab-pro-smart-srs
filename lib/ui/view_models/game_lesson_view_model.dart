@@ -128,8 +128,15 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       // Step 2-5: Follow cognitive load pacing loops
 
       // Step 2: MatchPairs (batch)
+      final Set<String> seenTh = {};
+      final Set<String> seenTr = {};
       for (var word in limitedWords) {
-        queue.add(GameQuestion(word, GameType.matchPairs));
+        final tr = word.sk.isNotEmpty ? word.sk : word.cz;
+        if (word.th.length <= 18 && !seenTh.contains(word.th) && !seenTr.contains(tr)) {
+          seenTh.add(word.th);
+          seenTr.add(tr);
+          queue.add(GameQuestion(word, GameType.matchPairs));
+        }
       }
 
       // Step 3: Lego (batch)
