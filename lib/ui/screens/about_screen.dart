@@ -120,7 +120,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Jazyk' : 'Jazyk',
+              AppTexts.language(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -142,6 +142,10 @@ class AboutScreen extends ConsumerWidget {
                     value: 'en',
                     label: Text('English'),
                   ),
+                  ButtonSegment(
+                    value: 'th',
+                    label: Text('ไทย'),
+                  ),
                 ],
                 selected: {lang},
                 onSelectionChanged: (Set<String> newSelection) {
@@ -153,7 +157,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Vzhľad' : 'Vzhled',
+              AppTexts.appearance(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -166,17 +170,17 @@ class AboutScreen extends ConsumerWidget {
                   ButtonSegment(
                     value: ThemeMode.system,
                     icon: const Icon(Icons.brightness_auto),
-                    label: Text(lang == 'sk' ? 'Systém' : 'Systém'),
+                    label: Text(AppTexts.themeSystem(lang)),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
                     icon: const Icon(Icons.light_mode),
-                    label: Text(lang == 'sk' ? 'Svetlá' : 'Světlá'),
+                    label: Text(AppTexts.themeLight(lang)),
                   ),
                   ButtonSegment(
                     value: ThemeMode.dark,
                     icon: const Icon(Icons.dark_mode),
-                    label: Text(lang == 'sk' ? 'Tmavá' : 'Tmavá'),
+                    label: Text(AppTexts.themeDark(lang)),
                   ),
                 ],
                 selected: {themeMode},
@@ -238,7 +242,7 @@ class AboutScreen extends ConsumerWidget {
                       ),
                       SwitchListTile(
                         title: Text(
-                          lang == 'sk' ? 'Zvukové efekty (zvučky)' : 'Zvukové efekty (zvučky)',
+                          AppTexts.soundEffectsToggle(lang),
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                 color: context.themeTextPrimary,
                               ),
@@ -255,7 +259,7 @@ class AboutScreen extends ConsumerWidget {
                       ),
                       SwitchListTile(
                         title: Text(
-                          lang == 'sk' ? 'Vibrácie pri odpovedi' : 'Vibrace při odpovědi',
+                          AppTexts.hapticsToggle(lang),
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                 color: context.themeTextPrimary,
                               ),
@@ -334,7 +338,7 @@ class AboutScreen extends ConsumerWidget {
                   );
                 },
                 icon: const Icon(Icons.notifications_active),
-                label: Text(lang == 'sk' ? 'Nastavenia upozornení' : 'Nastavení upozornění'),
+                label: Text(AppTexts.soundEffectsToggle(lang)),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
@@ -342,7 +346,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'O projekte' : 'O projektu',
+              AppTexts.aboutApp(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),

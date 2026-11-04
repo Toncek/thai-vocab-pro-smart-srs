@@ -41,7 +41,7 @@ final class LanguageNotifierProvider
   }
 }
 
-String _$languageNotifierHash() => r'11baf47945c7dd8a9b1775dd82179c9faff38033';
+String _$languageNotifierHash() => r'5de9faec277b4a40f1aa8a0ab2ae177bcfb583e5';
 
 abstract class _$LanguageNotifier extends $Notifier<String> {
   String build();
