@@ -19,7 +19,9 @@ class WordBottomSheet {
         final lang = ref.read(languageProvider);
         final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
         final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
-        final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+        final showSecondary = lang == 'cs' && secondaryText != primaryText && secondaryText.isNotEmpty;
+        final phonetics = (lang == 'sk' && word.skph.isNotEmpty) ? word.skph : word.czph;
+        
         return SafeArea(
           child: SingleChildScrollView(
             child: Padding(
@@ -30,7 +32,7 @@ class WordBottomSheet {
               children: [
                 Center(
                   child: Text(
-                    word.czph,
+                    phonetics,
                     style: TextStyle(
                       fontSize: 32,
                       fontWeight: FontWeight.w800,

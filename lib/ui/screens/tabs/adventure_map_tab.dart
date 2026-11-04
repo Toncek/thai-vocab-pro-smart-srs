@@ -9,6 +9,7 @@ import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
 import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
 import 'package:thajcina/services/app_settings_service.dart';
+import 'dart:ui';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -321,16 +322,26 @@ class _AdventureChapterNode extends StatelessWidget {
                     }
 
                     return Center(
-                      child: Column(
-                        children: [
-                          buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
-                          const SizedBox(height: 20),
-                          buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
-                          const SizedBox(height: 20),
-                          buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
-                          const SizedBox(height: 20),
-                          buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
-                        ],
+                      child: CustomPaint(
+                        painter: _WindingPathPainter(
+                          completedStates: [
+                            isCompleted(0),
+                            isCompleted(1),
+                            isCompleted(2),
+                            isCompleted(3),
+                          ],
+                        ),
+                        child: Column(
+                          children: [
+                            buildStone(0, Icons.menu_book_rounded, "Nové slovíčka\n& Výslovnosť", Colors.blue.shade400, -40),
+                            const SizedBox(height: 20),
+                            buildStone(1, Icons.extension, "Písmo\n& Slabiky", Colors.purple.shade400, 0),
+                            const SizedBox(height: 20),
+                            buildStone(2, Icons.edit_rounded, "Písanie\n& Stavba viet", Colors.orange.shade400, 40),
+                            const SizedBox(height: 20),
+                            buildStone(3, Icons.headphones, "Posluch\n& Opakovanie", Colors.teal.shade400, 0),
+                          ],
+                        ),
                       ),
                     );
                   }),
@@ -342,6 +353,90 @@ class _AdventureChapterNode extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _WindingPathPainter extends CustomPainter {
+  final List<bool> completedStates;
+
+  _WindingPathPainter({required this.completedStates});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (completedStates.length != 4) return;
+
+    final Paint dashedPaint = Paint()
+      ..color = Colors.grey.withValues(alpha: 0.5)
+      ..strokeWidth = 4
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    final Paint solidPaint = Paint()
+      ..color = const Color(0xFFF59E0B)
+      ..strokeWidth = 4
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+
+    // Approximate positions based on layout
+    final double stoneHeight = 88.0 + 36.0; // Button + text
+    final double spacing = 20.0;
+    
+    // We adjust exact centers manually for visual fit with the column items
+    final double midX = size.width / 2;
+    
+    // Y-centers for each of the 4 nodes
+    final List<Offset> centers = [
+      Offset(midX - 40, stoneHeight / 2),
+      Offset(midX, stoneHeight + spacing + (stoneHeight / 2)),
+      Offset(midX + 40, (stoneHeight * 2) + (spacing * 2) + (stoneHeight / 2)),
+      Offset(midX, (stoneHeight * 3) + (spacing * 3) + (stoneHeight / 2)),
+    ];
+
+    void drawDashedPath(Path path, Canvas canvas, Paint paint) {
+      final double dashWidth = 8.0;
+      final double dashSpace = 6.0;
+      
+      for (final PathMetric metric in path.computeMetrics()) {
+        double distance = 0;
+        while (distance < metric.length) {
+          final double length = (distance + dashWidth < metric.length) ? dashWidth : metric.length - distance;
+          canvas.drawPath(metric.extractPath(distance, distance + length), paint);
+          distance += dashWidth + dashSpace;
+        }
+      }
+    }
+
+    for (int i = 0; i < centers.length - 1; i++) {
+      final p1 = centers[i];
+      final p2 = centers[i + 1];
+
+      final path = Path();
+      path.moveTo(p1.dx, p1.dy);
+
+      // Create a smooth cubic curve between points
+      final double controlYOffset = (p2.dy - p1.dy) / 2;
+      path.cubicTo(
+        p1.dx,
+        p1.dy + controlYOffset,
+        p2.dx,
+        p2.dy - controlYOffset,
+        p2.dx,
+        p2.dy,
+      );
+
+      final isCompleted = completedStates[i] && completedStates[i + 1];
+      drawDashedPath(path, canvas, isCompleted ? solidPaint : dashedPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _WindingPathPainter oldDelegate) {
+    for (int i = 0; i < completedStates.length; i++) {
+      if (oldDelegate.completedStates.length <= i || oldDelegate.completedStates[i] != completedStates[i]) {
+        return true;
+      }
+    }
+    return false;
   }
 }
 

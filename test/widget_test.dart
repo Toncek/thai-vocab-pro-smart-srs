@@ -121,7 +121,9 @@ void main() {
     await tester.tap(find.text('Show'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Bottom CZPH'), findsOneWidget);
+    expect(find.text('Bottom SKPH'), findsOneWidget);
     expect(find.text('Bottom TH'), findsOneWidget);
+    expect(find.text('Bottom SK'), findsOneWidget);
+    expect(find.text('Bottom CZ'), findsNothing);
   });
 }

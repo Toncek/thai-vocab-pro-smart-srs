@@ -7,11 +7,15 @@ enum MascotState { idle, jumping, bow, celebration, mistake }
 class KamzikMascotWidget extends StatefulWidget {
   final MascotState state;
   final String? speechText;
+  final double size;
+  final bool showBadge;
 
   const KamzikMascotWidget({
     super.key,
     this.state = MascotState.idle,
     this.speechText,
+    this.size = 88,
+    this.showBadge = true,
   });
 
   @override
@@ -110,14 +114,47 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
           ),
         );
       },
-      child: Image.asset(
-        assetName,
-        height: 120,
-        width: 120,
-        fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) =>
-            const Icon(Icons.pets, size: 64, color: Colors.grey),
-      ),
+      child: widget.showBadge
+          ? Container(
+              width: widget.size,
+              height: widget.size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: const Color(0xFFFEF3C7),
+                border: Border.all(
+                  color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
+                  width: 2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: ClipOval(
+                child: Padding(
+                  padding: EdgeInsets.all(widget.size * 0.15),
+                  child: FittedBox(
+                    fit: BoxFit.contain,
+                    child: Image.asset(
+                      assetName,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Icon(Icons.pets, size: 64, color: Colors.grey),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          : Image.asset(
+              assetName,
+              height: widget.size,
+              width: widget.size,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) =>
+                  const Icon(Icons.pets, size: 64, color: Colors.grey),
+            ),
     );
   }
 

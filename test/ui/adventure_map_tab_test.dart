@@ -7,6 +7,7 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
 
 void main() {
   testWidgets('AdventureMapTabWidget renders correctly when loading',
@@ -67,5 +68,80 @@ void main() {
     // Verify the floating action button can be tapped
     await tester.tap(find.text('Pokračovať v ceste'));
     await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets('AdventureMapTabWidget renders WindingPathPainter and KamzikMascotWidget with badge',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({});
+    
+    final mockChapter = ChapterWithStats(
+      chapter: const Chapter(id: 1, name: 'Test Chapter', orderIndex: 1),
+      newCount: 0,
+      learningCount: 0,
+      learnedCount: 0,
+      dueCount: 0,
+      totalCount: 10,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          homeChaptersProvider.overrideWith((ref) => Stream.value([mockChapter])),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AdventureMapTabWidget()),
+        ),
+      ),
+    );
+
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Verify CustomPaint is present in the hierarchy for winding path
+    expect(find.byType(CustomPaint), findsWidgets);
+    
+    // Check Kamzik mascot has its text
+    expect(find.text('Kam skočíme dnes? Vyber si políčko!'), findsOneWidget);
+  });
+
+  testWidgets('WordBottomSheet rendering logic for Slovak', (WidgetTester tester) async {
+    final mockWord = Word(
+      id: 1,
+      chapterId: 1,
+      th: 'sabaidee',
+      cz: 'ahoj_cz',
+      sk: 'ahoj_sk',
+      czph: 'sabaidee czph',
+      skph: 'sabaidee skph',
+    );
+
+    SharedPreferences.setMockInitialValues({'language_preference': 'sk'});
+
+    // Using localized ProviderScope mock for SK
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: Consumer(builder: (context, ref, child) {
+              return ElevatedButton(
+                onPressed: () => WordBottomSheet.show(context, ref, mockWord),
+                child: const Text('Show'),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Show'));
+    await tester.pumpAndSettle();
+
+    // SK shouldn't have CZ translation visible
+    expect(find.text('ahoj_sk'), findsOneWidget); // SK text is present
+    expect(find.text('ahoj_cz'), findsNothing); // CZ text is absent
+    // SK phonetics should be visible, NOT CZ
+    expect(find.text('sabaidee skph'), findsOneWidget);
+    expect(find.text('sabaidee czph'), findsNothing);
   });
 }

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'dart:math';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 
 class StoryEncounterGame extends ConsumerStatefulWidget {
   final Word word;
@@ -20,14 +22,23 @@ class StoryEncounterGame extends ConsumerStatefulWidget {
   ConsumerState<StoryEncounterGame> createState() => _StoryEncounterGameState();
 }
 
-class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
+class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with SingleTickerProviderStateMixin {
   bool _audioPlayed = false;
   List<String> _choices = [];
   bool _showHint = false;
+  
+  bool _isAnswered = false;
+  bool _isCorrect = false;
+  String? _selectedChoice;
+  late AnimationController _shakeController;
 
   @override
   void initState() {
     super.initState();
+    _shakeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
     _setupChoices();
   }
 
@@ -37,8 +48,17 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
     if (widget.word.id != oldWidget.word.id) {
       _audioPlayed = false;
       _showHint = false;
+      _isAnswered = false;
+      _isCorrect = false;
+      _selectedChoice = null;
       _setupChoices();
     }
+  }
+  
+  @override
+  void dispose() {
+    _shakeController.dispose();
+    super.dispose();
   }
 
   void _setupChoices() {
@@ -67,6 +87,13 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
       _audioPlayed = true;
     }
   }
+  
+  void _playSlowAudio() {
+    if (widget.word.th.isNotEmpty) {
+      ref.read(ttsServiceProvider).speak(widget.word.th, rate: 0.6);
+      _audioPlayed = true;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,14 +111,33 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          width: 100,
-          height: 100,
+          width: 120,
+          height: 120,
           decoration: BoxDecoration(
-            color: Colors.blue.withValues(alpha: 0.2),
+            color: Theme.of(context).brightness == Brightness.light ? Colors.blue.shade50 : Colors.blue.shade900.withValues(alpha: 0.3),
             shape: BoxShape.circle,
-            border: Border.all(color: Colors.blue, width: 3),
+            border: Border.all(color: Colors.blue.shade300, width: 3),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.1),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              ),
+            ],
           ),
-          child: const Icon(Icons.person, size: 60, color: Colors.blue),
+          child: ClipOval(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: KamzikMascotWidget(
+                  state: _isAnswered
+                      ? (_isCorrect ? MascotState.celebration : MascotState.mistake)
+                      : MascotState.idle,
+                ),
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: 20),
         GestureDetector(
@@ -112,7 +158,14 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.volume_up, color: Colors.blue),
+                    IconButton(
+                      icon: const Icon(Icons.volume_up, color: Colors.blue, size: 28),
+                      onPressed: _playAudio,
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.pets, color: Colors.blue, size: 28),
+                      onPressed: _playSlowAudio,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       widget.word.th,
@@ -166,29 +219,102 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> {
           runSpacing: 12,
           alignment: WrapAlignment.center,
           children: _choices.map((choice) {
-            return SizedBox(
-              width: MediaQuery.of(context).size.width * 0.4,
-              height: 60,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).colorScheme.surface,
-                  foregroundColor: Theme.of(context).textTheme.bodyLarge?.color,
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    side: BorderSide(color: Colors.grey.withValues(alpha: 0.3)),
-                  ),
+            final isSelected = _selectedChoice == choice;
+            final isMismatch = isSelected && !(_isCorrect);
+            final isMatched = isSelected && _isCorrect;
+            
+            Color bgColor = Theme.of(context).colorScheme.surface;
+            Color borderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFFCBD5E1) : const Color(0xFF334155);
+            Color bottomBorderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFF94A3B8) : const Color(0xFF1E293B);
+
+            if (isMatched) {
+              bgColor = const Color(0xFFDCFCE7);
+              borderColor = const Color(0xFF16A34A);
+              bottomBorderColor = const Color(0xFF15803D);
+            } else if (isMismatch) {
+              bgColor = const Color(0xFFFFE4E6);
+              borderColor = const Color(0xFFE11D48);
+              bottomBorderColor = const Color(0xFFBE123C);
+            }
+            
+            Widget cardContent = ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 64),
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.4,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: bgColor,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: borderColor, width: 1.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: isMatched || isMismatch ? borderColor : bottomBorderColor,
+                      offset: const Offset(0, 2.5),
+                      blurRadius: 0,
+                    ),
+                  ],
                 ),
-                onPressed: () {
-                  widget.onAnswer(choice == correctAns);
-                },
-                child: Text(
-                  choice,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        choice,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            fontSize: 16, 
+                            fontWeight: FontWeight.bold,
+                            color: isMatched 
+                                ? const Color(0xFF16A34A) 
+                                : (isMismatch ? const Color(0xFFE11D48) : Theme.of(context).textTheme.bodyLarge?.color),
+                        ),
+                      ),
+                    ),
+                    if (isMatched) ...[
+                      const SizedBox(width: 6),
+                      const Icon(Icons.check_circle, size: 16, color: Color(0xFF16A34A)),
+                    ],
+                  ],
                 ),
               ),
+            );
+
+            if (isMismatch) {
+              cardContent = AnimatedBuilder(
+                animation: _shakeController,
+                builder: (context, child) {
+                  final shakeValue = sin(_shakeController.value * pi * 4) * 6;
+                  return Transform.translate(
+                    offset: Offset(shakeValue, 0),
+                    child: child,
+                  );
+                },
+                child: cardContent,
+              );
+            }
+
+            return GestureDetector(
+              onTap: _isAnswered ? null : () {
+                setState(() {
+                  _isAnswered = true;
+                  _selectedChoice = choice;
+                  _isCorrect = (choice == correctAns);
+                });
+                
+                if (!_isCorrect) {
+                  _shakeController.forward(from: 0).then((_) {
+                    Future.delayed(const Duration(milliseconds: 300), () {
+                      if (mounted) widget.onAnswer(false);
+                    });
+                  });
+                } else {
+                  Future.delayed(const Duration(milliseconds: 600), () {
+                    if (mounted) widget.onAnswer(true);
+                  });
+                }
+              },
+              child: cardContent,
             );
           }).toList(),
         ),
