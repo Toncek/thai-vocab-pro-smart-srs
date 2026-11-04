@@ -17,9 +17,9 @@ class WordBottomSheet {
       ),
       builder: (context) {
         final lang = ref.read(languageProvider);
-        final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-        final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
-        final showSecondary = lang == 'cs' && secondaryText != primaryText && secondaryText.isNotEmpty;
+        final primaryText = AppTexts.primaryText(lang, word.sk, word.cz, word.en);
+        final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
+        final showSecondary = (lang == 'cs' || lang == 'en') && secondaryText != primaryText && secondaryText.isNotEmpty;
         final phonetics = (lang == 'sk' && word.skph.isNotEmpty) ? word.skph : word.czph;
         
         return SafeArea(

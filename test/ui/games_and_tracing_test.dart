@@ -24,6 +24,7 @@ void main() {
     sk: 'Ahoj',
     czph: 'ko kai',
     skph: 'ko kai',
+    en: '',
   );
 
   testWidgets('CharacterTracingWidget renders directional arrow and continues', (tester) async {
@@ -248,10 +249,10 @@ class MockVocabRepo implements VocabRepository {
   @override
   Future<List<Word>> getWordsForChapter(int chapterId) async {
     return [
-      Word(id: 1, chapterId: 1, th: 'ก', cz: 'A', sk: 'A', czph: 'ko', skph: 'ko'),
-      Word(id: 2, chapterId: 1, th: 'ข', cz: 'B', sk: 'B', czph: 'kho', skph: 'kho'),
-      Word(id: 3, chapterId: 1, th: 'ค', cz: 'C', sk: 'C', czph: 'kho', skph: 'kho'),
-      Word(id: 4, chapterId: 1, th: 'ง', cz: 'D', sk: 'D', czph: 'ngo', skph: 'ngo'),
+      Word(id: 1, chapterId: 1, th: 'ก', cz: 'A', sk: 'A', czph: 'ko', skph: 'ko', en: ''),
+      Word(id: 2, chapterId: 1, th: 'ข', cz: 'B', sk: 'B', czph: 'kho', skph: 'kho', en: ''),
+      Word(id: 3, chapterId: 1, th: 'ค', cz: 'C', sk: 'C', czph: 'kho', skph: 'kho', en: ''),
+      Word(id: 4, chapterId: 1, th: 'ง', cz: 'D', sk: 'D', czph: 'ngo', skph: 'ngo', en: ''),
     ];
   }
 

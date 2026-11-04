@@ -96,7 +96,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                     ],
                     const SizedBox(height: 10),
                     Text(
-                      widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz,
+                      AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en),
                       style:
                           const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
                       textAlign: TextAlign.center,

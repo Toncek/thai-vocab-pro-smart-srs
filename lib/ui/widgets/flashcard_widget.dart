@@ -65,7 +65,12 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
                       showHint: _showHint,
                       onShowHint: () => setState(() => _showHint = true),
                     )
-                  : Center(child: _FrontFace(cz: w.cz, sk: w.sk)),
+                  : Center(child: Consumer(builder: (context, ref, _) {
+                    final lang = ref.watch(languageProvider);
+                    final primaryText = AppTexts.primaryText(lang, w.sk, w.cz, w.en);
+                    final secondaryText = AppTexts.secondaryText(lang, w.sk, w.cz, w.en);
+                    return _FrontFace(primaryText: primaryText, secondaryText: secondaryText);
+                  })),
             ),
           ),
         ),
@@ -75,20 +80,20 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
 }
 
 class _FrontFace extends StatelessWidget {
-  const _FrontFace({required this.cz, required this.sk});
+  const _FrontFace({required this.primaryText, required this.secondaryText});
 
-  final String cz;
-  final String sk;
+  final String primaryText;
+  final String secondaryText;
 
   @override
   Widget build(BuildContext context) {
-    final showSk = sk != cz;
+    final showSecondary = secondaryText.isNotEmpty && secondaryText != primaryText;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          cz,
+          primaryText,
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 28,
@@ -97,10 +102,10 @@ class _FrontFace extends StatelessWidget {
             height: 1.2,
           ),
         ),
-        if (showSk) ...[
+        if (showSecondary) ...[
           const SizedBox(height: 12),
           Text(
-            sk,
+            secondaryText,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 16,

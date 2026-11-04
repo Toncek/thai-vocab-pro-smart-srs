@@ -151,6 +151,7 @@ class VocabRepository {
           czph: w['czph'] as String? ?? '',
           skph: w['skph'] as String? ?? w['czph'] as String? ?? '',
           syllablesJson: Value(w["syllables"] != null ? jsonEncode(w["syllables"]) : null),
+          en: Value(w['en'] as String? ?? ''),
         ));
         idx++;
       }
@@ -305,7 +306,8 @@ class VocabRepository {
               w.cz.like(searchPattern) |
               w.th.like(searchPattern) |
               w.skph.like(searchPattern) |
-              w.czph.like(searchPattern))
+              w.czph.like(searchPattern) |
+              w.en.like(searchPattern))
           ..orderBy([(w) => OrderingTerm.asc(w.id)]))
         .get();
   }

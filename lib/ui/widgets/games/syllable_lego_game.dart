@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
@@ -167,7 +169,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         const SizedBox(height: 8),
         if (widget.word != null)
           Text(
-              'Ako sa píše: ${widget.word!.sk.isNotEmpty ? widget.word!.sk : widget.word!.cz}?',
+              '${AppTexts.howToWrite(ref.read(languageProvider))} ${AppTexts.primaryText(ref.read(languageProvider), widget.word!.sk, widget.word!.cz, widget.word!.en)}?',
               style: const TextStyle(fontSize: 18, color: Colors.grey)),
         if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true) && widget.word != null)
           Text('(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',

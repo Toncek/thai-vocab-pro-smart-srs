@@ -24,6 +24,7 @@ class Words extends Table {
   TextColumn get czph => text()();
   TextColumn get skph => text()();
   TextColumn get syllablesJson => text().nullable()();
+  TextColumn get en => text().withDefault(const Constant(''))();
 }
 
 class CardProgress extends Table {
@@ -63,7 +64,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.connection);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -78,6 +79,9 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) {
             await m.createTable(scriptProgress);
             await m.addColumn(words, words.syllablesJson);
+          }
+          if (from < 5) {
+            await m.addColumn(words, words.en);
           }
         },
       );

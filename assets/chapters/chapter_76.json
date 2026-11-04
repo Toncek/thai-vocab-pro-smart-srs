@@ -2,6 +2,7 @@
   "id": 76,
   "blockId": 8,
   "name": "Svět - kontinenty, moře, zálivy",
+  "name_en": "World - continents, seas, bays",
   "orderIndex": 75,
   "words": [
     {
@@ -9,6 +10,7 @@
       "th": "โลก",
       "cz": "svět",
       "sk": "svet",
+      "en": "world",
       "czph": "lók",
       "skph": "lók",
       "syllables": [
@@ -27,6 +29,7 @@
       "th": "ขั้วโลกเหนือ",
       "cz": "severní pól",
       "sk": "severný pól",
+      "en": "North Pole",
       "czph": "khua lók núa",
       "skph": "khua lók núa",
       "syllables": [
@@ -61,6 +64,7 @@
       "th": "ขั้วโลกใต้",
       "cz": "jižní pól",
       "sk": "jižní pól",
+      "en": "South Pole",
       "czph": "khua lók táj",
       "skph": "khua lók táj",
       "syllables": [
@@ -95,6 +99,7 @@
       "th": "เส้นศูนย์สูตร",
       "cz": "rovník",
       "sk": "rovník",
+      "en": "Equator",
       "czph": "sén sún sút",
       "skph": "sén sún sút",
       "syllables": [
@@ -117,7 +122,7 @@
         {
           "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ja"
@@ -133,7 +138,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -145,13 +150,14 @@
       "th": "ทวีป",
       "cz": "kontinent",
       "sk": "kontinent",
+      "en": "continent",
       "czph": "thvíp",
       "skph": "thvíp",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -171,13 +177,14 @@
       "th": "ทวีปอเมริกาหนือ",
       "cz": "Severní Amerika",
       "sk": "Severná Amerika",
+      "en": "North America",
       "czph": "thvíp améryká núa",
       "skph": "thvíp améryká núa",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -193,7 +200,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -237,13 +244,14 @@
       "th": "ทวีปอเมริกาใต้",
       "cz": "Jižní Amerika",
       "sk": "Južná Amerika",
+      "en": "South America",
       "czph": "thvíp améryká táj",
       "skph": "thvíp améryká táj",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -259,7 +267,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -303,13 +311,14 @@
       "th": "ทวีปยุโรป",
       "cz": "Evropa",
       "sk": "Evropa",
+      "en": "Europe",
       "czph": "thvíp juróp",
       "skph": "thvíp juróp",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -345,13 +354,14 @@
       "th": "ทวีปอัฟริกา",
       "cz": "Afrika",
       "sk": "Afrika",
+      "en": "Africa",
       "czph": "thvíp afryká",
       "skph": "thvíp afryká",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -367,7 +377,7 @@
         {
           "raw_syllable": "อัฟ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ฟ (p)",
           "tone_mark": "",
           "transcribed_syllable": "ap"
@@ -395,13 +405,14 @@
       "th": "ทวีปเอเชย",
       "cz": "Asie",
       "sk": "Ázia",
+      "en": "Asia",
       "czph": "thvíp ésíja",
       "skph": "thvíp ésíja",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -437,13 +448,14 @@
       "th": "ทวีปออศเตรเลีย",
       "cz": "Austrálie",
       "sk": "Austrália",
+      "en": "Australia",
       "czph": "thvíp óstrélija",
       "skph": "thvíp óstrélija",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -459,7 +471,7 @@
         {
           "raw_syllable": "ออ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "aa"
@@ -467,7 +479,7 @@
         {
           "raw_syllable": "ศ",
           "initial_consonant": "ศ (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -483,7 +495,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -503,13 +515,14 @@
       "th": "ทวีปแอนตาร์กติกา",
       "cz": "Antarktida",
       "sk": "Antarktída",
+      "en": "Antarctic",
       "czph": "thvíp éntáktiká",
       "skph": "thvíp éntáktiká",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -541,7 +554,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -549,7 +562,7 @@
         {
           "raw_syllable": "ก",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ka"
@@ -577,13 +590,14 @@
       "th": "มหาสมุทร",
       "cz": "oceán",
       "sk": "oceán",
+      "en": "Ocean",
       "czph": "mahásamút",
       "skph": "mahásamút",
       "syllables": [
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -599,7 +613,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -615,7 +629,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -627,13 +641,14 @@
       "th": "มหาสมุทรแปชิฟูก",
       "cz": "Pacifik",
       "sk": "Pacifik",
+      "en": "Pacific",
       "czph": "mahásamút pésifik",
       "skph": "mahásamút pésifik",
       "syllables": [
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -649,7 +664,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -665,7 +680,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -701,13 +716,14 @@
       "th": "มหาสมุทรแอตแลนติก",
       "cz": "Atlantik",
       "sk": "Atlantik",
+      "en": "Atlantic",
       "czph": "mahásamút étléntik",
       "skph": "mahásamút étléntik",
       "syllables": [
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -723,7 +739,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -739,7 +755,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -775,13 +791,14 @@
       "th": "มหาสมุทรอนิ เดีย",
       "cz": "Indický oceán",
       "sk": "Indický oceán",
+      "en": "Indian Ocean",
       "czph": "mahásamút indíja",
       "skph": "mahásamút indíja",
       "syllables": [
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -797,7 +814,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -813,7 +830,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -821,7 +838,7 @@
         {
           "raw_syllable": "อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "a"
@@ -849,13 +866,14 @@
       "th": "ทะเล",
       "cz": "moře",
       "sk": "more",
+      "en": "Sea",
       "czph": "thalé",
       "skph": "thalé",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -883,13 +901,14 @@
       "th": "ทะเลเมดิเตอรเรเนียน์",
       "cz": "Středozemní moře",
       "sk": "Středozemní moře",
+      "en": "Mediterranean",
       "czph": "thalé médytérénýjan",
       "skph": "thalé médytérénýjan",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -937,7 +956,7 @@
         {
           "raw_syllable": "อร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ara"
@@ -961,7 +980,7 @@
         {
           "raw_syllable": "น์",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "na"
@@ -973,13 +992,14 @@
       "th": "ทะเลดํา",
       "cz": "Černé moře",
       "sk": "Čierne more",
+      "en": "Black Sea",
       "czph": "thalé dam",
       "skph": "thalé dam",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -1015,13 +1035,14 @@
       "th": "ทะเลศาบแคสเปฺ๊ยน",
       "cz": "Kaspické moře",
       "sk": "Kaspijské more",
+      "en": "Caspian Sea",
       "czph": "thalésáp khéspijan",
       "skph": "thalésáp khéspijan",
       "syllables": [
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -1069,7 +1090,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -1091,6 +1112,7 @@
       "th": "เขาเคยเดินทางไปทวีปยุโรปครับ",
       "cz": "Cestoval do Evropy.",
       "sk": "Cestoval do Európy.",
+      "en": "He traveled to Europe.",
       "czph": "khau khéj dön tháng paj thvíp juróp khrap",
       "skph": "khau khéj dön tháng paj thvíp juróp khrap"
     },
@@ -1099,6 +1121,7 @@
       "th": "มหาสมุทรแปซิฟิกใหญ่ที่สุดในโลกค่ะ",
       "cz": "Tichý oceán je největší na světě.",
       "sk": "Tichý oceán je najväčší na svete.",
+      "en": "The Pacific Ocean is the largest in the world.",
       "czph": "mahásamút pé si fik jaj thí sut naj lók kha",
       "skph": "mahásamút pé si fik jaj thí sut naj lók kha"
     },
@@ -1107,6 +1130,7 @@
       "th": "อ่าวไทยมีปลามากมาย",
       "cz": "Thajský záliv má spoustu ryb.",
       "sk": "Thajský záliv má veľa rýb.",
+      "en": "The Gulf of Thailand has plenty of fish.",
       "czph": "áu thaj mí plá mák máj",
       "skph": "áu thaj mí plá mák máj"
     },
@@ -1115,6 +1139,7 @@
       "th": "เราอยากไปเที่ยวแอฟริกาครับ",
       "cz": "Chceme jet na výlet do Afriky.",
       "sk": "Chceme ísť na výlet do Afriky.",
+      "en": "We want to go on a trip to Africa.",
       "czph": "rao ják paj thiau ép ri ká khrap",
       "skph": "rao ják paj thiau ép ri ká khrap"
     },
@@ -1123,6 +1148,7 @@
       "th": "ทวีปอเมริกาใต้มีธรรมชาติสวยงามค่ะ",
       "cz": "Jižní Amerika má krásnou přírodu.",
       "sk": "Južná Amerika má krásnu prírodu.",
+      "en": "South America has beautiful nature.",
       "czph": "thvíp améryká táj mí tham čáty suaj gám kha",
       "skph": "thvíp améryká táj mí tham čáty suaj gám kha"
     }

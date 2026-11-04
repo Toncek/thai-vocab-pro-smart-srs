@@ -2,6 +2,7 @@
   "id": 79,
   "blockId": 8,
   "name": "Thajské národní svátky",
+  "name_en": "Thai National Holidays",
   "orderIndex": 78,
   "words": [
     {
@@ -9,13 +10,14 @@
       "th": "วันหยุด",
       "cz": "svátek, pracovní volno",
       "sk": "sviatok, voľno",
+      "en": "holiday, leave of absence",
       "czph": "van jut",
       "skph": "van jut",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -35,13 +37,14 @@
       "th": "วันขึ้นปฺใหม่",
       "cz": "Nový rok",
       "sk": "Nový rok",
+      "en": "New Year",
       "czph": "van khun pí máj",
       "skph": "van khun pí máj",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -57,7 +60,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -77,13 +80,14 @@
       "th": "วันมาฆบูชา",
       "cz": "všichni svatí",
       "sk": "všichni svatí",
+      "en": "All saints",
       "czph": "van má khabúčá",
       "skph": "van má khabúčá",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -119,13 +123,14 @@
       "th": "วันจักรี",
       "cz": "den dynastie Džakrý",
       "sk": "deň dynastie Džakrý",
+      "en": "day of the Jakří dynasty",
       "czph": "van džakrí",
       "skph": "van džakrí",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -133,7 +138,7 @@
         {
           "raw_syllable": "จัก",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "džak"
@@ -153,13 +158,14 @@
       "th": "วันครอบครัว",
       "cz": "den rodiny",
       "sk": "deň rodiny",
+      "en": "Family Day",
       "czph": "van khróp khrúa",
       "skph": "van khróp khrúa",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -187,13 +193,14 @@
       "th": "วันแรงงาน",
       "cz": "svátek práce",
       "sk": "sviatok práce",
+      "en": "Labor Day",
       "czph": "van réng ngán",
       "skph": "van réng ngán",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -221,13 +228,14 @@
       "th": "วันฉัตรมงคล",
       "cz": "den korunovace",
       "sk": "deň korunovácie",
+      "en": "day of coronation",
       "czph": "van čat mong khon",
       "skph": "van čat mong khon",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -235,7 +243,7 @@
         {
           "raw_syllable": "ฉัต",
           "initial_consonant": "ฉ (č)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "čat"
@@ -243,7 +251,7 @@
         {
           "raw_syllable": "ร",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ra"
@@ -271,13 +279,14 @@
       "th": "วันวิสาขบูชา",
       "cz": "narození, osvícení a",
       "sk": "narození, osvícení a",
+      "en": "birth, enlightenment, and",
       "czph": "van visák kha búčá",
       "skph": "van visák kha búčá",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -321,13 +330,14 @@
       "th": "วนั เฉลิมพระราชินิ",
       "cz": "narozeniny královny",
       "sk": "narozeniny královny",
+      "en": "Queen's birthday",
       "czph": "van čaloém phra rá činý",
       "skph": "van čaloém phra rá činý",
       "syllables": [
         {
           "raw_syllable": "ว",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "va"
@@ -335,7 +345,7 @@
         {
           "raw_syllable": "นั",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "na"
@@ -403,13 +413,14 @@
       "th": "วันแม่",
       "cz": "den matky (královna)",
       "sk": "deň matky (kráľovná)",
+      "en": "Mother's Day",
       "czph": "van maé",
       "skph": "van maé",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -429,13 +440,14 @@
       "th": "วันปูยะมหาราช",
       "cz": "(výročí úmrtí krále",
       "sk": "(výročí úmrtí krále",
+      "en": "(anniversary of the king's death",
       "czph": "van pijamahárát",
       "skph": "van pijamahárát",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -451,7 +463,7 @@
         {
           "raw_syllable": "ย",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ja"
@@ -467,7 +479,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -495,13 +507,14 @@
       "th": "วันเฉลิมพระเจ้าอยู่ทัว",
       "cz": "narozeniny krále",
       "sk": "narodeniny kráľa",
+      "en": "King's birthday",
       "czph": "van čaloém phradžau jú húa",
       "skph": "van čaloém phradžau jú húa",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -569,13 +582,14 @@
       "th": "วันพ่อ",
       "cz": "den otce (krále)",
       "sk": "deň otca (kráľa)",
+      "en": "Father's Day",
       "czph": "van phó",
       "skph": "van phó",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -595,13 +609,14 @@
       "th": "วันรัฐธรรมนูญ",
       "cz": "den ústavy",
       "sk": "deň ústavy",
+      "en": "day of the Constitution",
       "czph": "van rat thatham manún",
       "skph": "van rat thatham manún",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -609,7 +624,7 @@
         {
           "raw_syllable": "รัฐ",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ฐ (t)",
           "tone_mark": "",
           "transcribed_syllable": "rat"
@@ -625,7 +640,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -645,13 +660,14 @@
       "th": "วันสิ้นปฺ",
       "cz": "konec roku (silvestr)",
       "sk": "konec roku (silvestr)",
+      "en": "end of year (New Year's Eve)",
       "czph": "van sin pí",
       "skph": "van sin pí",
       "syllables": [
         {
           "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "van"
@@ -667,7 +683,7 @@
         {
           "raw_syllable": "ป",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pa"
@@ -681,6 +697,7 @@
       "th": "วันสงกรานต์เป็นวันปีใหม่ไทยครับ",
       "cz": "Songkran je thajský Nový rok.",
       "sk": "Songkran je thajský Nový rok.",
+      "en": "Songkran is Thai New Year's.",
       "czph": "van song krán pen van pí maj thaj khrap",
       "skph": "van song krán pen van pí maj thaj khrap"
     },
@@ -689,6 +706,7 @@
       "th": "วันลอยกระทงสนุกมากค่ะ",
       "cz": "Svátky Loy Krathong jsou velmi zábavné.",
       "sk": "Sviatok Loy Krathong je veľmi zábavný.",
+      "en": "Loy Krathong holidays are very entertaining.",
       "czph": "van lój kona thong sanuk mák kha",
       "skph": "van lój kona thong sanuk mák kha"
     },
@@ -697,6 +715,7 @@
       "th": "วันพ่อแห่งชาติคือวันที่ห้าธันวาคม",
       "cz": "Národní den otců je 5. prosince.",
       "sk": "Národný deň otcov je 5. decembra.",
+      "en": "The National Father's Day is December 5th.",
       "czph": "van phó héng čáty khü van thí há than vá khom",
       "skph": "van phó héng čáty khü van thí há than vá khom"
     },
@@ -705,6 +724,7 @@
       "th": "วันหยุดนี้คุณจะไปไหนครับ",
       "cz": "Kam pojedete během tohoto svátku?",
       "sk": "Kam pôjdete počas tohto sviatku?",
+      "en": "Where are you going during this holiday?",
       "czph": "van jut ný khun dža paj naj khrap",
       "skph": "van jut ný khun dža paj naj khrap"
     },
@@ -713,6 +733,7 @@
       "th": "เราไปทำบุญที่วัดวันวิสาขบูชาค่ะ",
       "cz": "Na svátek Visakha Bucha jdeme dělat zásluhy do chrámu.",
       "sk": "Na sviatok Visakha Bucha ideme robiť zásluhy do chrámu.",
+      "en": "On Visakha Bucha Day, we're going to take credit for the temple.",
       "czph": "rao paj tham bun thí vat van visák kha búčá kha",
       "skph": "rao paj tham bun thí vat van visák kha búčá kha"
     }

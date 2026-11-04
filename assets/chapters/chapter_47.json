@@ -2,6 +2,7 @@
   "id": 47,
   "blockId": 5,
   "name": "Divadlo, kino",
+  "name_en": "Theater, cinema",
   "orderIndex": 46,
   "words": [
     {
@@ -9,6 +10,7 @@
       "th": "โรงละคร",
       "cz": "divadlo",
       "sk": "divadlo",
+      "en": "theatre",
       "czph": "róng lakhón",
       "skph": "róng lakhón",
       "syllables": [
@@ -23,7 +25,7 @@
         {
           "raw_syllable": "ล",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "la"
@@ -51,6 +53,7 @@
       "th": "ตั๋ว",
       "cz": "vstupenka",
       "sk": "vstupenka",
+      "en": "ticket",
       "czph": "tua",
       "skph": "tua",
       "syllables": [
@@ -69,6 +72,7 @@
       "th": "เวที",
       "cz": "jeviště",
       "sk": "javisko",
+      "en": "stage",
       "czph": "véthý",
       "skph": "véthý",
       "syllables": [
@@ -95,6 +99,7 @@
       "th": "ม่าน",
       "cz": "opona",
       "sk": "opona",
+      "en": "Curtain",
       "czph": "mán",
       "skph": "mán",
       "syllables": [
@@ -113,6 +118,7 @@
       "th": "ผู้ชม",
       "cz": "publikum",
       "sk": "publikum",
+      "en": "audience",
       "czph": "phú čom",
       "skph": "phú čom",
       "syllables": [
@@ -139,6 +145,7 @@
       "th": "แสงสว่าง",
       "cz": "světlo",
       "sk": "svetlo",
+      "en": "light",
       "czph": "séngsaváng",
       "skph": "séngsaváng",
       "syllables": [
@@ -165,6 +172,7 @@
       "th": "ไฟ",
       "cz": "světlo (svítilna)",
       "sk": "svetlo (baterka)",
+      "en": "light (lamp)",
       "czph": "faj",
       "skph": "faj",
       "syllables": [
@@ -183,6 +191,7 @@
       "th": "ที่นั่งชม",
       "cz": "křeslo",
       "sk": "křeslo",
+      "en": "chair",
       "czph": "thý nang čom",
       "skph": "thý nang čom",
       "syllables": [
@@ -197,7 +206,7 @@
         {
           "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "nang"
@@ -217,13 +226,14 @@
       "th": "นักแสดง",
       "cz": "herec",
       "sk": "herec",
+      "en": "actor",
       "czph": "nak sadéng",
       "skph": "nak sadéng",
       "syllables": [
         {
           "raw_syllable": "นัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -243,6 +253,7 @@
       "th": "ดารา",
       "cz": "herečka (hvězda)",
       "sk": "herečka (hviezda)",
+      "en": "actress (star)",
       "czph": "dárá",
       "skph": "dárá",
       "syllables": [
@@ -269,6 +280,7 @@
       "th": "โรงหนัง",
       "cz": "kino",
       "sk": "kino",
+      "en": "cinema",
       "czph": "róng nang",
       "skph": "róng nang",
       "syllables": [
@@ -283,7 +295,7 @@
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -295,6 +307,7 @@
       "th": "โรงภาพยนตร ์",
       "cz": "kino",
       "sk": "kino",
+      "en": "cinema",
       "czph": "róng pháp phajon",
       "skph": "róng pháp phajon",
       "syllables": [
@@ -345,6 +358,7 @@
       "th": "ที่ขายตั๋ว",
       "cz": "pokladna",
       "sk": "pokladna",
+      "en": "Treasury",
       "czph": "thý kháj tua",
       "skph": "thý kháj tua",
       "syllables": [
@@ -379,6 +393,7 @@
       "th": "จอหนัง",
       "cz": "filmové plátno",
       "sk": "filmové plátno",
+      "en": "Film screen",
       "czph": "džó nang",
       "skph": "džó nang",
       "syllables": [
@@ -393,7 +408,7 @@
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -405,6 +420,7 @@
       "th": "ผู้กํากับ",
       "cz": "režisér",
       "sk": "režisér",
+      "en": "director",
       "czph": "phú kampak",
       "skph": "phú kampak",
       "syllables": [
@@ -427,7 +443,7 @@
         {
           "raw_syllable": "กับ",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "kap"
@@ -439,6 +455,7 @@
       "th": "เครืองฉายหนัง",
       "cz": "filmový projektor",
       "sk": "filmový projektor",
+      "en": "Film projector",
       "czph": "khrúang čáj nang",
       "skph": "khrúang čáj nang",
       "syllables": [
@@ -453,7 +470,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -469,7 +486,7 @@
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -481,6 +498,7 @@
       "th": "ห้องฉายหนัง",
       "cz": "projekční místnost",
       "sk": "projekčná miestnosť",
+      "en": "projection room",
       "czph": "hóng čáj nang",
       "skph": "hóng čáj nang",
       "syllables": [
@@ -503,7 +521,7 @@
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -515,13 +533,14 @@
       "th": "หนัง",
       "cz": "film (představení)",
       "sk": "film (predstavenie)",
+      "en": "film (performance)",
       "czph": "nang",
       "skph": "nang",
       "syllables": [
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -533,6 +552,7 @@
       "th": "ภาพยนตร์",
       "cz": "film (představení)",
       "sk": "film (predstavenie)",
+      "en": "film (performance)",
       "czph": "pháp phajon",
       "skph": "pháp phajon",
       "syllables": [
@@ -555,7 +575,7 @@
         {
           "raw_syllable": "ร์",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ra"
@@ -567,13 +587,14 @@
       "th": "พนักงานเดินตั๋ว",
       "cz": "uvaděč",
       "sk": "uvádzač",
+      "en": "usher",
       "czph": "phanak ngán dén tua",
       "skph": "phanak ngán dén tua",
       "syllables": [
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -581,7 +602,7 @@
         {
           "raw_syllable": "นัก",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "nak"
@@ -619,6 +640,7 @@
       "th": "เราจะไปดูหนังเรื่องอะไรดีครับ",
       "cz": "Na jaký film se půjdeme podívat?",
       "sk": "Na aký film sa pôjdeme pozrieť?",
+      "en": "What movie are we going to watch?",
       "czph": "rao dža paj dú nang rúang a raj dý khrap",
       "skph": "rao dža paj dú nang rúang a raj dý khrap"
     },
@@ -627,6 +649,7 @@
       "th": "ตั๋วหนังราคาเท่าไหร่คะ",
       "cz": "Kolik stojí lístek do kina?",
       "sk": "Koľko stojí lístok do kina?",
+      "en": "How much is a movie ticket?",
       "czph": "tua nang rá khá thao raj kha",
       "skph": "tua nang rá khá thao raj kha"
     },
@@ -635,6 +658,7 @@
       "th": "โรงละครอยู่ที่ไหนครับ",
       "cz": "Kde se nachází divadlo?",
       "sk": "Kde sa nachádza divadlo?",
+      "en": "Where is the theatre?",
       "czph": "róng lakhón jú thí naj khrap",
       "skph": "róng lakhón jú thí naj khrap"
     },
@@ -643,6 +667,7 @@
       "th": "การแสดงสนุกมากเลยค่ะ",
       "cz": "Představení bylo velmi zábavné.",
       "sk": "Predstavenie bolo veľmi zábavné.",
+      "en": "The show was very entertaining.",
       "czph": "kán sédng sanuk mák loéj kha",
       "skph": "kán sédng sanuk mák loéj kha"
     },
@@ -651,6 +676,7 @@
       "th": "ฉันชอบกินป๊อปคอร์นเวลาดูหนัง",
       "cz": "Ráda jím popcorn při sledování filmu.",
       "sk": "Rada jem pukance pri sledovaní filmu.",
+      "en": "I like to eat popcorn while watching a movie.",
       "czph": "čan čóp kin póp khóna velá dú nang",
       "skph": "čan čóp kin póp khóna velá dú nang"
     }

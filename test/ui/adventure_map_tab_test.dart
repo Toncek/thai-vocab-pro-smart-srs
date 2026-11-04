@@ -114,6 +114,7 @@ void main() {
       sk: 'ahoj_sk',
       czph: 'sabaidee czph',
       skph: 'sabaidee skph',
+      en: '',
     );
 
     SharedPreferences.setMockInitialValues({'language_preference': 'sk'});

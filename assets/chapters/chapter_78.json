@@ -2,6 +2,7 @@
   "id": 78,
   "blockId": 8,
   "name": "Thajsko - provincie",
+  "name_en": "Thailand - Province",
   "orderIndex": 77,
   "words": [
     {
@@ -9,13 +10,14 @@
       "th": "จังหวัด",
       "cz": "provincie",
       "sk": "provincie",
+      "en": "Province",
       "czph": "džang vat",
       "skph": "džang vat",
       "syllables": [
         {
           "raw_syllable": "จัง",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "džang"
@@ -23,7 +25,7 @@
         {
           "raw_syllable": "หวัด",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "vat"
@@ -35,6 +37,7 @@
       "th": "อํานาจเจริญ",
       "cz": "Amnat Charoen",
       "sk": "Amnat Charoen",
+      "en": "Amnat Charoen",
       "czph": "amnát džarén",
       "skph": "amnát džarén",
       "syllables": [
@@ -57,7 +60,7 @@
         {
           "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dža"
@@ -85,6 +88,7 @@
       "th": "อางทอง",
       "cz": "Ang Thong",
       "sk": "Ang Thong",
+      "en": "Ang Thong",
       "czph": "áng thong",
       "skph": "áng thong",
       "syllables": [
@@ -99,7 +103,7 @@
         {
           "raw_syllable": "ง",
           "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ga"
@@ -119,6 +123,7 @@
       "th": "อยุธยา",
       "cz": "Ayuthaya",
       "sk": "Ayuthaya",
+      "en": "Ayuthaya",
       "czph": "ajuthajá",
       "skph": "ajuthajá",
       "syllables": [
@@ -133,7 +138,7 @@
         {
           "raw_syllable": "ธ",
           "initial_consonant": "ธ (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -153,6 +158,7 @@
       "th": "กรุงเทพ",
       "cz": "Bangkok",
       "sk": "Bangkok",
+      "en": "Bangkok",
       "czph": "krung thép",
       "skph": "krung thép",
       "syllables": [
@@ -179,6 +185,7 @@
       "th": "บุรีรัมย",
       "cz": "Buriram",
       "sk": "Buriram",
+      "en": "Buriram",
       "czph": "burý ram",
       "skph": "burý ram",
       "syllables": [
@@ -201,7 +208,7 @@
         {
           "raw_syllable": "รัม",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "ram"
@@ -209,7 +216,7 @@
         {
           "raw_syllable": "ย",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ja"
@@ -221,13 +228,14 @@
       "th": "ฉะเชิงเทรา",
       "cz": "Chachoengsao",
       "sk": "Chachoengsao",
+      "en": "Chachoengsao",
       "czph": "čačengsao",
       "skph": "čačengsao",
       "syllables": [
         {
           "raw_syllable": "ฉ",
           "initial_consonant": "ฉ (č)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ča"
@@ -271,13 +279,14 @@
       "th": "ชัยนาท",
       "cz": "Chai Nat",
       "sk": "Chai Nat",
+      "en": "Chai Nat",
       "czph": "čaj nát",
       "skph": "čaj nát",
       "syllables": [
         {
           "raw_syllable": "ชัย",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
           "transcribed_syllable": "čaj"
@@ -297,13 +306,14 @@
       "th": "ชัยภูมิ",
       "cz": "Chaiyaphum",
       "sk": "Chaiyaphum",
+      "en": "Chaiyaphum",
       "czph": "čajaphúmi",
       "skph": "čajaphúmi",
       "syllables": [
         {
           "raw_syllable": "ชัย",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
           "transcribed_syllable": "čaj"
@@ -331,13 +341,14 @@
       "th": "จันทบุรี",
       "cz": "Chanthaburi",
       "sk": "Chanthaburi",
+      "en": "Chanthaburi",
       "czph": "džantha burý",
       "skph": "džantha burý",
       "syllables": [
         {
           "raw_syllable": "จัน",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "džan"
@@ -345,7 +356,7 @@
         {
           "raw_syllable": "ท",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
@@ -373,6 +384,7 @@
       "th": "เชียงใหม",
       "cz": "Chiang Mai",
       "sk": "Chiang Mai",
+      "en": "Chiang Mai",
       "czph": "čiang maj",
       "skph": "čiang maj",
       "syllables": [
@@ -399,6 +411,7 @@
       "th": "เชียงราย",
       "cz": "Chiang Rai",
       "sk": "Chiang Rai",
+      "en": "Chiang Rai",
       "czph": "čiang ráj",
       "skph": "čiang ráj",
       "syllables": [
@@ -425,6 +438,7 @@
       "th": "ชลบุริ",
       "cz": "Chonburi",
       "sk": "Chonburi",
+      "en": "Chonburi",
       "czph": "čon burý",
       "skph": "čon burý",
       "syllables": [
@@ -459,6 +473,7 @@
       "th": "ชุมพร",
       "cz": "Chumphon",
       "sk": "Chumphon",
+      "en": "Chumphon",
       "czph": "čum phon",
       "skph": "čum phon",
       "syllables": [
@@ -485,6 +500,7 @@
       "th": "กาฬสินธุ",
       "cz": "Kalasin",
       "sk": "Kalasin",
+      "en": "Kalasin",
       "czph": "kálasinthu",
       "skph": "kálasinthu",
       "syllables": [
@@ -519,6 +535,7 @@
       "th": "กาํ แพงเพชร",
       "cz": "Kamphaeng Phet",
       "sk": "Kamphaeng Phet",
+      "en": "Kamphaeng Phet",
       "czph": "kamphéng phét",
       "skph": "kamphéng phét",
       "syllables": [
@@ -561,6 +578,7 @@
       "th": "กาญจนบุรี",
       "cz": "Kanchanaburi",
       "sk": "Kanchanaburi",
+      "en": "Kanchanaburi",
       "czph": "kándžana burý",
       "skph": "kándžana burý",
       "syllables": [
@@ -603,6 +621,7 @@
       "th": "ขอนแกน",
       "cz": "Khon Kaen",
       "sk": "Khon Kaen",
+      "en": "Khon Kaen",
       "czph": "khon kén",
       "skph": "khon kén",
       "syllables": [
@@ -629,6 +648,7 @@
       "th": "กระบ ี่",
       "cz": "Krabi",
       "sk": "Krabi",
+      "en": "Crabs",
       "czph": "krabí",
       "skph": "krabí",
       "syllables": [
@@ -671,6 +691,7 @@
       "th": "ลําปาง",
       "cz": "Lampang",
       "sk": "Lampang",
+      "en": "Lampang",
       "czph": "lampáng",
       "skph": "lampáng",
       "syllables": [
@@ -699,6 +720,7 @@
       "th": "เชียงใหม่เป็นเมืองที่สวยงามครับ",
       "cz": "Chiang Mai je krásné město.",
       "sk": "Chiang Mai je krásne mesto.",
+      "en": "Chiang Mai is a beautiful city.",
       "czph": "čiang maj pen múang thí suaj gám khrap",
       "skph": "čiang maj pen múang thí suaj gám khrap"
     },
@@ -707,6 +729,7 @@
       "th": "ฉันเกิดที่จังหวัดขอนแก่นค่ะ",
       "cz": "Narodila jsem se v provincii Khon Kaen.",
       "sk": "Narodila som sa v provincii Khon Kaen.",
+      "en": "I was born in Khon Kaen Province.",
       "czph": "čan köt thí džang vat khón kén kha",
       "skph": "čan köt thí džang vat khón kén kha"
     },
@@ -715,6 +738,7 @@
       "th": "เราจะไปเที่ยวภูเก็ตพรุ่งนี้",
       "cz": "Zítra jedeme na výlet na Phuket.",
       "sk": "Zajtra ideme na výlet na Phuket.",
+      "en": "We're going on a trip to Phuket tomorrow.",
       "czph": "rao dža paj thiau phúket phrung ný",
       "skph": "rao dža paj thiau phúket phrung ný"
     },
@@ -723,6 +747,7 @@
       "th": "ขับรถไปชลบุรีใช้เวลาหลายชั่วโมงครับ",
       "cz": "Cesta autem do Chonburi trvá několik hodin.",
       "sk": "Cesta autom do Chonburi trvá niekoľko hodín.",
+      "en": "Driving to Chonburi takes several hours.",
       "czph": "khap rot paj čon burý čaj velá láj čúa móng khrap",
       "skph": "khap rot paj čon burý čaj velá láj čúa móng khrap"
     },
@@ -731,6 +756,7 @@
       "th": "อาหารทะเลที่ระยองอร่อยมากค่ะ",
       "cz": "Mořské plody v Rayongu jsou velmi chutné.",
       "sk": "Morské plody v Rayongu sú veľmi chutné.",
+      "en": "Seafood in Rayong is very tasty.",
       "czph": "á hán thalé thí rajong arój mák kha",
       "skph": "á hán thalé thí rajong arój mák kha"
     }

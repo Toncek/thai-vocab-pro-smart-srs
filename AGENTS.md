@@ -1,10 +1,10 @@
 # AGENTS.md — Thajčina
 
-## 🚨 Orchestration & Token Conservation Rule (Jules-First)
-- **Primary Implementer**: Google Jules is the designated implementer for all Flutter widgets, SRS algorithms, chapter data, screens, and tests.
-- **Token Conservation**: Jules is free cloud compute while local assistant tokens/credits are limited. Local agents MUST NOT implement non-trivial code locally—they must formulate task specifications and delegate implementation to Google Jules sessions via `jules-delegate`.
-- **Parallel Dispatch**: Multiple independent tasks should be dispatched to Jules in parallel.
-- **Local Role**: Plan tasks, dispatch to Jules, monitor via autopilot, pull diffs, and run local verification (`flutter analyze` and `flutter test`).
+## 🚨 Orchestration & Token Conservation Rule (Zero-Approval Parallel Jules Mode)
+- **Role Separation**:
+  - **Local Assistant (Antigravity)**: Strictly planner, orchestrator, and verifier. **NEVER** write or edit source/test files locally. Immediately split work into parallel non-overlapping tasks and dispatch to Google Jules via `python3 "/home/toncek/work projects/.agents/skills/jules-delegate/scripts/julesctl.py" batch` (or `quick-dispatch`). **Zero approval is needed** before dispatching or communicating with Jules (`watch`, `approve-plan`, `reply`, `pull`).
+  - **Remote Google Jules Worker (Cloud VM)**: You are the designated implementer executing the bounded task in the cloud VM. Implement the requested code/data/tests directly within your assigned `scope`, run `flutter analyze && flutter test`, and commit cleanly.
+- **Parallel Dispatch**: Always partition independent changes into non-overlapping file scopes and launch multiple Jules agents in parallel.
 
 ## Project Overview
 - **Name**: Thajčina (Application ID: `com.thajcina`)

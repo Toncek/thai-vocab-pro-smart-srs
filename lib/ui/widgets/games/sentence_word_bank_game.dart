@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
@@ -100,7 +102,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   @override
   Widget build(BuildContext context) {
     final localText =
-        widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+        AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
 
     return Column(
       children: [

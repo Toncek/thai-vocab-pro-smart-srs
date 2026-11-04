@@ -643,8 +643,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final lang = ref.watch(languageProvider);
     final String skText = widget.word.sk;
     final String czText = widget.word.cz;
-    final primaryText = AppTexts.primaryText(lang, skText, czText);
-    final secondaryText = AppTexts.secondaryText(lang, skText, czText);
+    final primaryText = AppTexts.primaryText(lang, skText, czText, widget.word.en);
+    final secondaryText = AppTexts.secondaryText(lang, skText, czText, widget.word.en);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
     final settings = ref.watch(appSettingsStateProvider).value;
     final isReverse = settings?.reverseCardDirection ?? false;
@@ -781,8 +781,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
       final lang = ref.watch(languageProvider);
       final String skText = widget.word.sk;
       final String czText = widget.word.cz;
-      final primaryText = AppTexts.primaryText(lang, skText, czText);
-      final secondaryText = AppTexts.secondaryText(lang, skText, czText);
+      final primaryText = AppTexts.primaryText(lang, skText, czText, widget.word.en);
+      final secondaryText = AppTexts.secondaryText(lang, skText, czText, widget.word.en);
       final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
 
       return Center(

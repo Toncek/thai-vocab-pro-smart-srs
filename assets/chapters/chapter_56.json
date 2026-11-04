@@ -2,6 +2,7 @@
   "id": 56,
   "blockId": 6,
   "name": "Zdravotní péče - nemocnice",
+  "name_en": "Health care - hospitals",
   "orderIndex": 55,
   "words": [
     {
@@ -9,6 +10,7 @@
       "th": "การรักษาพยาบาล",
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
+      "en": "health care",
       "czph": "kánraksá phajábán",
       "skph": "kánraksá phajábán",
       "syllables": [
@@ -23,7 +25,7 @@
         {
           "raw_syllable": "รัก",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "rak"
@@ -39,7 +41,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -67,6 +69,7 @@
       "th": "โรงพยาบาล",
       "cz": "nemocnice",
       "sk": "nemocnica",
+      "en": "Hospital",
       "czph": "róng pha já bán",
       "skph": "róng pha já bán",
       "syllables": [
@@ -81,7 +84,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -109,6 +112,7 @@
       "th": "แผนกตา",
       "cz": "oční (oddělení)",
       "sk": "oční (oddělení)",
+      "en": "Eye (separation)",
       "czph": "phanék tá",
       "skph": "phanék tá",
       "syllables": [
@@ -135,6 +139,7 @@
       "th": "แผนกศัลยกรรม",
       "cz": "chirurgie",
       "sk": "chirurgia",
+      "en": "Surgery",
       "czph": "phanék sanjakam",
       "skph": "phanék sanjakam",
       "syllables": [
@@ -149,7 +154,7 @@
         {
           "raw_syllable": "ศัล",
           "initial_consonant": "ศ (s)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ล (n)",
           "tone_mark": "",
           "transcribed_syllable": "san"
@@ -157,7 +162,7 @@
         {
           "raw_syllable": "ย",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ja"
@@ -173,7 +178,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -185,6 +190,7 @@
       "th": "แผนกอายุรกรรม",
       "cz": "vnitřní lék.(interna)",
       "sk": "vnútorná lek. (interná)",
+      "en": "Internal drug.",
       "czph": "phanék ájurakam",
       "skph": "phanék ájurakam",
       "syllables": [
@@ -223,7 +229,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -235,6 +241,7 @@
       "th": "แผนกสูตินารีเวช",
       "cz": "porodnictví a gynekol.",
       "sk": "porodníctvo a gynekológia",
+      "en": "obstetrics and gynecols.",
       "czph": "phanék sútynárývét",
       "skph": "phanék sútynárývét",
       "syllables": [
@@ -293,6 +300,7 @@
       "th": "แผนกทันตกรรม",
       "cz": "zubní (oddělení)",
       "sk": "zubné (oddelenie)",
+      "en": "dental (separation)",
       "czph": "phanék thantakam",
       "skph": "phanék thantakam",
       "syllables": [
@@ -307,7 +315,7 @@
         {
           "raw_syllable": "ทัน",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "than"
@@ -315,7 +323,7 @@
         {
           "raw_syllable": "ต",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ta"
@@ -331,7 +339,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -343,6 +351,7 @@
       "th": "แผนกโรคผิวหนัง",
       "cz": "kožní (oddělení)",
       "sk": "kožné (oddelenie)",
+      "en": "Skin (separation)",
       "czph": "phanék rók phjú nang",
       "skph": "phanék rók phjú nang",
       "syllables": [
@@ -373,7 +382,7 @@
         {
           "raw_syllable": "หนัง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "nang"
@@ -385,6 +394,7 @@
       "th": "แผนกเด็ก",
       "cz": "dětské (oddělení)",
       "sk": "dětské (oddělení)",
+      "en": "Child (separation)",
       "czph": "phanék dek",
       "skph": "phanék dek",
       "syllables": [
@@ -411,6 +421,7 @@
       "th": "แผนกศัลยกรรมตกแต่ง",
       "cz": "plastická chirurgie",
       "sk": "plastická chirurgia",
+      "en": "plastic surgery",
       "czph": "phanék sanjakam tokténg",
       "skph": "phanék sanjakam tokténg",
       "syllables": [
@@ -425,7 +436,7 @@
         {
           "raw_syllable": "ศัล",
           "initial_consonant": "ศ (s)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ล (n)",
           "tone_mark": "",
           "transcribed_syllable": "san"
@@ -433,7 +444,7 @@
         {
           "raw_syllable": "ย",
           "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ja"
@@ -449,7 +460,7 @@
         {
           "raw_syllable": "ม",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
@@ -477,6 +488,7 @@
       "th": "แผนกหู คอ จมูก",
       "cz": "ušní, krční, nosní",
       "sk": "ušné, krčné, nosné",
+      "en": "Ear, cervical, nasal",
       "czph": "phanék hú, khó, džamúk",
       "skph": "phanék hú, khó, džamúk",
       "syllables": [
@@ -507,7 +519,7 @@
         {
           "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dža"
@@ -527,6 +539,7 @@
       "th": "แผนกโรคทางเดินปัสสาวะ",
       "cz": "urologie",
       "sk": "urológia",
+      "en": "urology",
       "czph": "phanék rókthángdén patsáva",
       "skph": "phanék rókthángdén patsáva",
       "syllables": [
@@ -565,7 +578,7 @@
         {
           "raw_syllable": "ปัส",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ส (t)",
           "tone_mark": "",
           "transcribed_syllable": "pat"
@@ -581,7 +594,7 @@
         {
           "raw_syllable": "ว",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "va"
@@ -601,6 +614,7 @@
       "th": "แผนกประสาทวิทยา",
       "cz": "neurologie",
       "sk": "neurológia",
+      "en": "Neurology",
       "czph": "phanék prasát vythajá",
       "skph": "phanék prasát vythajá",
       "syllables": [
@@ -659,6 +673,7 @@
       "th": "การผ่าตัด",
       "cz": "operace",
       "sk": "operácia",
+      "en": "operations",
       "czph": "kánphátat",
       "skph": "kánphátat",
       "syllables": [
@@ -681,7 +696,7 @@
         {
           "raw_syllable": "ตัด",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "tat"
@@ -693,6 +708,7 @@
       "th": "ห้องตรวจโรค",
       "cz": "vyšetřovna",
       "sk": "vyšetřovna",
+      "en": "exam room",
       "czph": "hong truat rók",
       "skph": "hong truat rók",
       "syllables": [
@@ -727,6 +743,7 @@
       "th": "คลีนิค",
       "cz": "klinika",
       "sk": "klinika",
+      "en": "Clinic",
       "czph": "khlínyk",
       "skph": "khlínyk",
       "syllables": [
@@ -753,6 +770,7 @@
       "th": "การประกันสขุ ภาพ",
       "cz": "zdravotní pojištění",
       "sk": "zdravotné poistenie",
+      "en": "health insurance",
       "czph": "kánprakan sukhapháp",
       "skph": "kánprakan sukhapháp",
       "syllables": [
@@ -783,7 +801,7 @@
         {
           "raw_syllable": "กัน",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "kan"
@@ -791,7 +809,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -819,6 +837,7 @@
       "th": "การรักษาพยาบาล",
       "cz": "nemocniční léčba",
       "sk": "nemocničná liečba",
+      "en": "hospital treatment",
       "czph": "kánraksá phajábán",
       "skph": "kánraksá phajábán",
       "syllables": [
@@ -833,7 +852,7 @@
         {
           "raw_syllable": "รัก",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ั",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "rak"
@@ -849,7 +868,7 @@
         {
           "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pha"
@@ -877,6 +896,7 @@
       "th": "ป็วย/ไม่สบาย",
       "cz": "nemocný",
       "sk": "chorý",
+      "en": "sick",
       "czph": "puaj / majsabáj",
       "skph": "puaj / majsabáj",
       "syllables": [
@@ -907,7 +927,7 @@
         {
           "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit vowel)",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
@@ -927,6 +947,7 @@
       "th": "หายป็วย",
       "cz": "uzdravit",
       "sk": "vyliečiť",
+      "en": "Heal",
       "czph": "háj puaj",
       "skph": "háj puaj",
       "syllables": [
@@ -955,6 +976,7 @@
       "th": "โรงพยาบาลอยู่ไกลจากที่นี่ไหมครับ",
       "cz": "Je nemocnice daleko odsud?",
       "sk": "Je nemocnica ďaleko odtiaľto?",
+      "en": "Is the hospital far from here?",
       "czph": "róng pha já bán jú klaj džák thí ný maj khrap",
       "skph": "róng pha já bán jú klaj džák thí ný maj khrap"
     },
@@ -963,6 +985,7 @@
       "th": "ฉันจะไปเยี่ยมเพื่อนที่โรงพยาบาลค่ะ",
       "cz": "Jdu navštívit přítele v nemocnici.",
       "sk": "Idem navštíviť priateľa v nemocnici.",
+      "en": "I'm going to visit a friend at the hospital.",
       "czph": "čan dža paj jiam phúan thí róng pha já bán kha",
       "skph": "čan dža paj jiam phúan thí róng pha já bán kha"
     },
@@ -971,6 +994,7 @@
       "th": "หมออยู่ในห้องฉุกเฉินครับ",
       "cz": "Lékař je na pohotovosti.",
       "sk": "Lekár je na pohotovosti.",
+      "en": "The doctor's in the ER.",
       "czph": "mó jú naj hóng čuk čön khrap",
       "skph": "mó jú naj hóng čuk čön khrap"
     },
@@ -979,6 +1003,7 @@
       "th": "พยาบาลใจดีมาก",
       "cz": "Zdravotní sestra je velmi milá.",
       "sk": "Zdravotná sestra je veľmi milá.",
+      "en": "The nurse is very nice.",
       "czph": "phajá bán džaj dý mák",
       "skph": "phajá bán džaj dý mák"
     },
@@ -987,6 +1012,7 @@
       "th": "กรุณากรอกประวัติผู้ป่วยค่ะ",
       "cz": "Prosím, vyplňte kartu pacienta.",
       "sk": "Prosím, vyplňte kartu pacienta.",
+      "en": "Please fill out the patient's chart.",
       "czph": "kun ná krók pona vaty phú puaj kha",
       "skph": "kun ná krók pona vaty phú puaj kha"
     }

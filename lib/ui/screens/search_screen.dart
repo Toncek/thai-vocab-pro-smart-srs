@@ -129,8 +129,8 @@ class _WordRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(languageProvider);
-    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz);
-    final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz);
+    final primaryText = AppTexts.primaryText(lang, word.sk, word.cz, word.en);
+    final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
     final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
 
     return Card(

@@ -138,6 +138,10 @@ class AboutScreen extends ConsumerWidget {
                     value: 'cs',
                     label: Text('Čeština'),
                   ),
+                  ButtonSegment(
+                    value: 'en',
+                    label: Text('English'),
+                  ),
                 ],
                 selected: {lang},
                 onSelectionChanged: (Set<String> newSelection) {
@@ -639,7 +643,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
         ),
         const SizedBox(height: 8),
         Text(
-          widget.lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.',
+          widget.lang == 'en' ? 'I am a language enthusiast who wanted to create a modern and fast app for expats and travelers in Thailand.' : (widget.lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: context.themeTextSecondary,
                 height: 1.5,
@@ -689,9 +693,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            widget.lang == 'sk'
-                                ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭'
-                                : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭',
+                            widget.lang == 'en' ? 'Coding, Thailand and the energy of a language nerd. Thanks for using the app! 🇹🇭' : (widget.lang == 'sk' ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭' : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭'),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -790,10 +792,10 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
                 const SizedBox(width: 12),
                 Text(
                   widget.isPremium
-                      ? (widget.lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet')
+                      ? (widget.lang == 'en' ? 'Premium account' : (widget.lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet'))
                       : (widget.billing.tier == AccessTier.core
-                          ? 'Core účet'
-                          : (widget.lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze')),
+                          ? (widget.lang == 'en' ? 'Core account' : 'Core účet')
+                          : (widget.lang == 'en' ? 'Free version' : (widget.lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze'))),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: context.themeTextPrimary,
@@ -819,7 +821,7 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
                       ),
                     );
                   },
-                  child: Text(widget.lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti'),
+                  child: Text(widget.lang == 'en' ? 'View options' : (widget.lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti')),
                 ),
               ),
             ],

@@ -274,9 +274,16 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
   late final GeneratedColumn<String> syllablesJson = GeneratedColumn<String>(
       'syllables_json', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _enMeta = const VerificationMeta('en');
+  @override
+  late final GeneratedColumn<String> en = GeneratedColumn<String>(
+      'en', aliasedName, false,
+      type: DriftSqlType.string,
+      requiredDuringInsert: false,
+      defaultValue: const Constant(''));
   @override
   List<GeneratedColumn> get $columns =>
-      [id, chapterId, cz, sk, th, czph, skph, syllablesJson];
+      [id, chapterId, cz, sk, th, czph, skph, syllablesJson, en];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -329,6 +336,9 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
           syllablesJson.isAcceptableOrUnknown(
               data['syllables_json']!, _syllablesJsonMeta));
     }
+    if (data.containsKey('en')) {
+      context.handle(_enMeta, en.isAcceptableOrUnknown(data['en']!, _enMeta));
+    }
     return context;
   }
 
@@ -354,6 +364,8 @@ class $WordsTable extends Words with TableInfo<$WordsTable, Word> {
           .read(DriftSqlType.string, data['${effectivePrefix}skph'])!,
       syllablesJson: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}syllables_json']),
+      en: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}en'])!,
     );
   }
 
@@ -372,6 +384,7 @@ class Word extends DataClass implements Insertable<Word> {
   final String czph;
   final String skph;
   final String? syllablesJson;
+  final String en;
   const Word(
       {required this.id,
       required this.chapterId,
@@ -380,7 +393,8 @@ class Word extends DataClass implements Insertable<Word> {
       required this.th,
       required this.czph,
       required this.skph,
-      this.syllablesJson});
+      this.syllablesJson,
+      required this.en});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -394,6 +408,7 @@ class Word extends DataClass implements Insertable<Word> {
     if (!nullToAbsent || syllablesJson != null) {
       map['syllables_json'] = Variable<String>(syllablesJson);
     }
+    map['en'] = Variable<String>(en);
     return map;
   }
 
@@ -409,6 +424,7 @@ class Word extends DataClass implements Insertable<Word> {
       syllablesJson: syllablesJson == null && nullToAbsent
           ? const Value.absent()
           : Value(syllablesJson),
+      en: Value(en),
     );
   }
 
@@ -424,6 +440,7 @@ class Word extends DataClass implements Insertable<Word> {
       czph: serializer.fromJson<String>(json['czph']),
       skph: serializer.fromJson<String>(json['skph']),
       syllablesJson: serializer.fromJson<String?>(json['syllablesJson']),
+      en: serializer.fromJson<String>(json['en']),
     );
   }
   @override
@@ -438,6 +455,7 @@ class Word extends DataClass implements Insertable<Word> {
       'czph': serializer.toJson<String>(czph),
       'skph': serializer.toJson<String>(skph),
       'syllablesJson': serializer.toJson<String?>(syllablesJson),
+      'en': serializer.toJson<String>(en),
     };
   }
 
@@ -449,7 +467,8 @@ class Word extends DataClass implements Insertable<Word> {
           String? th,
           String? czph,
           String? skph,
-          Value<String?> syllablesJson = const Value.absent()}) =>
+          Value<String?> syllablesJson = const Value.absent(),
+          String? en}) =>
       Word(
         id: id ?? this.id,
         chapterId: chapterId ?? this.chapterId,
@@ -460,6 +479,7 @@ class Word extends DataClass implements Insertable<Word> {
         skph: skph ?? this.skph,
         syllablesJson:
             syllablesJson.present ? syllablesJson.value : this.syllablesJson,
+        en: en ?? this.en,
       );
   Word copyWithCompanion(WordsCompanion data) {
     return Word(
@@ -473,6 +493,7 @@ class Word extends DataClass implements Insertable<Word> {
       syllablesJson: data.syllablesJson.present
           ? data.syllablesJson.value
           : this.syllablesJson,
+      en: data.en.present ? data.en.value : this.en,
     );
   }
 
@@ -486,14 +507,15 @@ class Word extends DataClass implements Insertable<Word> {
           ..write('th: $th, ')
           ..write('czph: $czph, ')
           ..write('skph: $skph, ')
-          ..write('syllablesJson: $syllablesJson')
+          ..write('syllablesJson: $syllablesJson, ')
+          ..write('en: $en')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(id, chapterId, cz, sk, th, czph, skph, syllablesJson);
+      Object.hash(id, chapterId, cz, sk, th, czph, skph, syllablesJson, en);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -505,7 +527,8 @@ class Word extends DataClass implements Insertable<Word> {
           other.th == this.th &&
           other.czph == this.czph &&
           other.skph == this.skph &&
-          other.syllablesJson == this.syllablesJson);
+          other.syllablesJson == this.syllablesJson &&
+          other.en == this.en);
 }
 
 class WordsCompanion extends UpdateCompanion<Word> {
@@ -517,6 +540,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
   final Value<String> czph;
   final Value<String> skph;
   final Value<String?> syllablesJson;
+  final Value<String> en;
   const WordsCompanion({
     this.id = const Value.absent(),
     this.chapterId = const Value.absent(),
@@ -526,6 +550,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     this.czph = const Value.absent(),
     this.skph = const Value.absent(),
     this.syllablesJson = const Value.absent(),
+    this.en = const Value.absent(),
   });
   WordsCompanion.insert({
     this.id = const Value.absent(),
@@ -536,6 +561,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     required String czph,
     required String skph,
     this.syllablesJson = const Value.absent(),
+    this.en = const Value.absent(),
   })  : chapterId = Value(chapterId),
         cz = Value(cz),
         sk = Value(sk),
@@ -551,6 +577,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
     Expression<String>? czph,
     Expression<String>? skph,
     Expression<String>? syllablesJson,
+    Expression<String>? en,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -561,6 +588,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
       if (czph != null) 'czph': czph,
       if (skph != null) 'skph': skph,
       if (syllablesJson != null) 'syllables_json': syllablesJson,
+      if (en != null) 'en': en,
     });
   }
 
@@ -572,7 +600,8 @@ class WordsCompanion extends UpdateCompanion<Word> {
       Value<String>? th,
       Value<String>? czph,
       Value<String>? skph,
-      Value<String?>? syllablesJson}) {
+      Value<String?>? syllablesJson,
+      Value<String>? en}) {
     return WordsCompanion(
       id: id ?? this.id,
       chapterId: chapterId ?? this.chapterId,
@@ -582,6 +611,7 @@ class WordsCompanion extends UpdateCompanion<Word> {
       czph: czph ?? this.czph,
       skph: skph ?? this.skph,
       syllablesJson: syllablesJson ?? this.syllablesJson,
+      en: en ?? this.en,
     );
   }
 
@@ -612,6 +642,9 @@ class WordsCompanion extends UpdateCompanion<Word> {
     if (syllablesJson.present) {
       map['syllables_json'] = Variable<String>(syllablesJson.value);
     }
+    if (en.present) {
+      map['en'] = Variable<String>(en.value);
+    }
     return map;
   }
 
@@ -625,7 +658,8 @@ class WordsCompanion extends UpdateCompanion<Word> {
           ..write('th: $th, ')
           ..write('czph: $czph, ')
           ..write('skph: $skph, ')
-          ..write('syllablesJson: $syllablesJson')
+          ..write('syllablesJson: $syllablesJson, ')
+          ..write('en: $en')
           ..write(')'))
         .toString();
   }
@@ -1820,6 +1854,7 @@ typedef $$WordsTableCreateCompanionBuilder = WordsCompanion Function({
   required String czph,
   required String skph,
   Value<String?> syllablesJson,
+  Value<String> en,
 });
 typedef $$WordsTableUpdateCompanionBuilder = WordsCompanion Function({
   Value<int> id,
@@ -1830,6 +1865,7 @@ typedef $$WordsTableUpdateCompanionBuilder = WordsCompanion Function({
   Value<String> czph,
   Value<String> skph,
   Value<String?> syllablesJson,
+  Value<String> en,
 });
 
 final class $$WordsTableReferences
@@ -1893,6 +1929,9 @@ class $$WordsTableFilterComposer extends Composer<_$AppDatabase, $WordsTable> {
 
   ColumnFilters<String> get syllablesJson => $composableBuilder(
       column: $table.syllablesJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get en => $composableBuilder(
+      column: $table.en, builder: (column) => ColumnFilters(column));
 
   $$ChaptersTableFilterComposer get chapterId {
     final $$ChaptersTableFilterComposer composer = $composerBuilder(
@@ -1967,6 +2006,9 @@ class $$WordsTableOrderingComposer
       column: $table.syllablesJson,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get en => $composableBuilder(
+      column: $table.en, builder: (column) => ColumnOrderings(column));
+
   $$ChaptersTableOrderingComposer get chapterId {
     final $$ChaptersTableOrderingComposer composer = $composerBuilder(
         composer: this,
@@ -2017,6 +2059,9 @@ class $$WordsTableAnnotationComposer
 
   GeneratedColumn<String> get syllablesJson => $composableBuilder(
       column: $table.syllablesJson, builder: (column) => column);
+
+  GeneratedColumn<String> get en =>
+      $composableBuilder(column: $table.en, builder: (column) => column);
 
   $$ChaptersTableAnnotationComposer get chapterId {
     final $$ChaptersTableAnnotationComposer composer = $composerBuilder(
@@ -2091,6 +2136,7 @@ class $$WordsTableTableManager extends RootTableManager<
             Value<String> czph = const Value.absent(),
             Value<String> skph = const Value.absent(),
             Value<String?> syllablesJson = const Value.absent(),
+            Value<String> en = const Value.absent(),
           }) =>
               WordsCompanion(
             id: id,
@@ -2101,6 +2147,7 @@ class $$WordsTableTableManager extends RootTableManager<
             czph: czph,
             skph: skph,
             syllablesJson: syllablesJson,
+            en: en,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
@@ -2111,6 +2158,7 @@ class $$WordsTableTableManager extends RootTableManager<
             required String czph,
             required String skph,
             Value<String?> syllablesJson = const Value.absent(),
+            Value<String> en = const Value.absent(),
           }) =>
               WordsCompanion.insert(
             id: id,
@@ -2121,6 +2169,7 @@ class $$WordsTableTableManager extends RootTableManager<
             czph: czph,
             skph: skph,
             syllablesJson: syllablesJson,
+            en: en,
           ),
           withReferenceMapper: (p0) => p0
               .map((e) =>

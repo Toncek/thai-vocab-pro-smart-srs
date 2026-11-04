@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
@@ -62,11 +64,12 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
   }
 
   void _setupChoices() {
-    final correct = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+    final lang = ref.read(languageProvider);
+    final correct = (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     final distractors = widget.chapterWords
         .where((w) => w.id != widget.word.id)
-        .map((w) => w.sk.isNotEmpty ? w.sk : w.cz)
+        .map((w) => AppTexts.primaryText(lang, w.sk, w.cz, w.en))
         .where((s) => s.isNotEmpty && s != correct)
         .toSet()
         .toList();
@@ -105,7 +108,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
     }
 
     final correctAns =
-        widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

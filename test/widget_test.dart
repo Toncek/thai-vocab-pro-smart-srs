@@ -20,7 +20,8 @@ void main() {
       th: 'Back TH',
       czph: 'Back CZPH',
       skph: 'Back SKPH',
-    );
+      en: '',
+      );
 
     bool flippedState = false;
 
@@ -98,7 +99,8 @@ void main() {
       th: 'Bottom TH',
       czph: 'Bottom CZPH',
       skph: 'Bottom SKPH',
-    );
+      en: '',
+      );
 
     await tester.pumpWidget(
       ProviderScope(

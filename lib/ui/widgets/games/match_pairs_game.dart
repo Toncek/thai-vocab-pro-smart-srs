@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
@@ -63,7 +65,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
 
   void _setupGame() {
     final t1 = widget.word.th;
-    final l1 = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+    final l1 = AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
 
     _thaiCards = [t1];
     _localCards = [l1];
@@ -85,7 +87,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
     for (var w in allDistractors) {
       if (_thaiCards.length >= 4) break;
       
-      final localWord = w.sk.isNotEmpty ? w.sk : w.cz;
+      final localWord = AppTexts.primaryText(ref.read(languageProvider), w.sk, w.cz, w.en);
       if (!usedThai.contains(w.th) && !usedLocal.contains(localWord)) {
         usedThai.add(w.th);
         usedLocal.add(localWord);
@@ -118,7 +120,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
   void _checkMatch() {
     if (_selectedThai != null && _selectedLocal != null) {
       final t1 = widget.word.th;
-      final l1 = widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz;
+      final l1 = AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
 
       bool isMatch = false;
       if (_selectedThai == t1 && _selectedLocal == l1) {
@@ -131,7 +133,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
         );
         if (matchedWord.id != widget.word.id) {
           final localMatched =
-              matchedWord.sk.isNotEmpty ? matchedWord.sk : matchedWord.cz;
+              AppTexts.primaryText(ref.read(languageProvider), matchedWord.sk, matchedWord.cz, matchedWord.en);
           if (localMatched == _selectedLocal) {
             isMatch = true;
           }
