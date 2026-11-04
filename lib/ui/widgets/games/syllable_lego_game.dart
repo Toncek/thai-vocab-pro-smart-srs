@@ -22,6 +22,7 @@ class SyllableLegoGame extends ConsumerStatefulWidget {
 
 class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   String? _highlightedSlot;
+  bool _isShowingFeedback = false;
   bool _isJaekLookMode = false;
 
   final Map<String, String?> _slots = {
@@ -121,6 +122,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   }
 
   void _checkAnswer() async {
+    setState(() => _isShowingFeedback = true);
     bool correct = true;
     if (_targetSyllable.initialConsonantChar.isNotEmpty &&
         _slots['initial'] != _targetSyllable.initialConsonantChar) { correct = false; }
@@ -193,10 +195,11 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           }).toList(),
         ),
         const SizedBox(height: 32),
-        ElevatedButton(
-          onPressed: _checkAnswer,
-          child: const Text('Skontrolovať'),
-        ),
+        if (!_isShowingFeedback)
+          ElevatedButton(
+            onPressed: _checkAnswer,
+            child: const Text('Skontrolovať'),
+          ),
         const SizedBox(height: 32),
       ],
     );
@@ -285,7 +288,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               alignment: Alignment.center,
               child: placedValue != null
                   ? GestureDetector(
-                      onTap: isLocked ? null : () {
+                      onTap: (isLocked || _isShowingFeedback) ? null : () {
                         setState(() {
                           final p = _slots[type];
                           if (p != null) {
