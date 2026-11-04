@@ -17,7 +17,7 @@ class AppTexts {
   static String versionLabel(String lang) => lang == 'th' ? 'เวอร์ชัน' : (lang == 'en' ? 'Version' : 'Verzia');
 
   // Feedback & Buttons
-  static String correct(String lang) => lang == 'th' ? 'ถูกต้อง' : (lang == 'th' ? 'Correct' : (lang == 'en' ? 'Correct' : (lang == 'sk' ? 'Správne' : 'Správně')));
+  static String correct(String lang) => lang == 'th' ? 'ถูกต้อง!' : (lang == 'en' ? 'Correct!' : (lang == 'sk' ? 'Správne!' : 'Správně!'));
   static String wrong(String lang) => lang == 'th' ? 'ไม่ถูกต้อง' : (lang == 'th' ? 'Wrong' : (lang == 'en' ? 'Wrong' : (lang == 'sk' ? 'Nesprávne' : 'Nesprávně')));
   static String checkButton(String lang) => lang == 'th' ? 'ตรวจสอบ' : (lang == 'th' ? 'Check' : (lang == 'en' ? 'Check' : (lang == 'sk' ? 'Skontrolovať' : 'Zkontrolovat')));
   static String greatJob(String lang) => lang == 'th' ? 'ทำได้ดีมาก!' : (lang == 'th' ? 'Great job!' : (lang == 'en' ? 'Great job!' : (lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!')));
@@ -40,7 +40,7 @@ class AppTexts {
   static String lowClass(String lang) => lang == 'th' ? 'อักษรต่ำ' : (lang == 'th' ? 'Low class' : (lang == 'en' ? 'Low class' : (lang == 'sk' ? 'Nízka trieda' : 'Nízká třída')));
 
   // Study & SRS
-  static String flipCard(String lang) => lang == 'th' ? 'พลิกการ์ด' : (lang == 'th' ? 'Flip card' : (lang == 'en' ? 'Flip card' : (lang == 'sk' ? 'Otočiť kartu' : 'Otočit kartu')));
+  static String flipCard(String lang) => lang == 'th' ? 'แตะเพื่อพลิก' : (lang == 'en' ? 'Tap to flip' : (lang == 'sk' ? 'Ťukni pre otočenie' : 'Klepni pro otočení'));
   static String wordBreakdown(String lang) => lang == 'th' ? 'แยกส่วนคำ' : (lang == 'th' ? 'Word breakdown' : (lang == 'en' ? 'Word breakdown' : (lang == 'sk' ? 'Rozbor slova' : 'Rozbor slova')));
   static String noLessonsFound(String lang) => lang == 'th' ? 'ไม่พบบทเรียน' : (lang == 'th' ? 'No lessons found' : (lang == 'en' ? 'No lessons found' : (lang == 'sk' ? 'Žiadne lekcie nenájdené' : 'Žádné lekce nenalezeny')));
   static String tryAgain(String lang) => lang == 'th' ? 'ลองอีกครั้ง' : (lang == 'th' ? 'Try again' : (lang == 'en' ? 'Try again' : (lang == 'sk' ? 'Skúsiť znova' : 'Zkusit znovu')));
@@ -94,9 +94,9 @@ class AppTexts {
   static String dueCards(String lang) => lang == 'th' ? 'ถึงกำหนด' : (lang == 'th' ? 'Due' : (lang == 'en' ? 'Due' : (lang == 'sk' ? 'Na opakovanie' : 'K opakování')));
   static String learnedCards(String lang) => lang == 'th' ? 'เรียนรู้แล้ว' : (lang == 'th' ? 'Learned' : (lang == 'en' ? 'Learned' : (lang == 'sk' ? 'Naučené' : 'Naučeno')));
 
-  static String ratingAgain(String lang) => lang == 'th' ? 'อีกครั้ง' : (lang == 'en' ? 'Again' : 'Znovu');
-  static String ratingHard(String lang) => lang == 'th' ? 'ยาก' : (lang == 'en' ? 'Hard' : 'Náročné');
-  static String ratingOk(String lang) => lang == 'th' ? 'พอใช้' : 'OK';
+  static String ratingAgain(String lang) => lang == 'th' ? 'อีกครั้ง' : (lang == 'en' ? 'Again' : (lang == 'sk' ? 'Znovu' : 'Znovu'));
+  static String ratingHard(String lang) => lang == 'th' ? 'ยาก' : (lang == 'en' ? 'Hard' : (lang == 'sk' ? 'Náročné' : 'Náročné'));
+  static String ratingOk(String lang) => lang == 'th' ? 'พอใช้' : (lang == 'en' ? 'OK' : (lang == 'sk' ? 'OK' : 'OK'));
   static String ratingEasy(String lang) => lang == 'th' ? 'ง่าย' : (lang == 'th' ? 'Easy' : (lang == 'en' ? 'Easy' : (lang == 'sk' ? 'Ľahké' : 'Snadné')));
 
   static String newWords(String lang) => lang == 'th' ? 'New words' : (lang == 'en' ? 'New words' : (lang == 'sk' ? 'Nové slová' : 'Nová slova'));
@@ -214,6 +214,10 @@ class AppTexts {
 
   static String drawWordCharPrompt(String lang, String word) =>
       lang == 'th' ? 'Draw character for word: $word' : (lang == 'th' ? 'วาดตัวอักษรสำหรับคำ: $word' : (lang == 'en' ? 'Draw character for word: $word' : (lang == 'sk' ? 'Nakresli znak pre slovo: $word' : 'Nakresli znak pro slovo: $word')));
+
+    static String wrongAnswerWithDetail(String lang, String detail) => lang == 'th' ? 'คำตอบที่ผิด: $detail' : (lang == 'en' ? 'Wrong answer: $detail' : (lang == 'sk' ? 'Nesprávna odpoveď: $detail' : 'Nesprávná odpověď: $detail'));
+    static String questionProgress(String lang, int index, int total) => lang == 'th' ? 'คำถาม $index จาก $total' : (lang == 'en' ? 'Question $index of $total' : (lang == 'sk' ? 'Otázka $index z $total' : 'Otázka $index z $total'));
+  static String noQuestionsInLesson(String lang) => lang == 'th' ? 'ไม่มีคำถามในบทเรียนนี้' : (lang == 'en' ? 'No questions in this lesson.' : (lang == 'sk' ? 'Žiadne otázky v tejto lekcii.' : 'Žádné otázky v této lekci.'));
 
   static String localizeClass(String c, String lang) {
     final lower = c.toLowerCase();

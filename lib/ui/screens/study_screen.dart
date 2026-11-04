@@ -692,7 +692,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                           Icon(Icons.touch_app,
                               size: 16, color: context.themeTextSecondary),
                           const SizedBox(width: 8),
-                          Text('Ťukni pre otočenie',
+                          Text(AppTexts.flipCard(ref.watch(languageProvider)),
                               style: TextStyle(
                                   color: context.themeTextSecondary, fontSize: 13)),
                         ],
@@ -760,7 +760,7 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                     Icon(Icons.touch_app,
                         size: 16, color: context.themeTextSecondary),
                     const SizedBox(width: 8),
-                    Text('Ťukni pre otočenie',
+                    Text(AppTexts.flipCard(ref.watch(languageProvider)),
                         style: TextStyle(
                             color: context.themeTextSecondary, fontSize: 13)),
                   ],

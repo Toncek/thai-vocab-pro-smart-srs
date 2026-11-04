@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/view_models/game_lesson_view_model.dart';
@@ -157,7 +159,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           }
 
           if (state.queue.isEmpty) {
-            return const Center(child: Text('Žiadne otázky v tejto lekcii.'));
+            return Center(child: Text(AppTexts.noQuestionsInLesson(ref.watch(languageProvider))));
           }
 
           final question = state.queue[state.currentIndex];
@@ -253,7 +255,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        _lastAnswerCorrect! ? 'Správne!' : 'Nesprávna odpoveď: ${question.word.sk.isNotEmpty ? question.word.sk : question.word.cz}',
+                        _lastAnswerCorrect! ? AppTexts.correct(ref.watch(languageProvider)) : AppTexts.wrongAnswerWithDetail(ref.watch(languageProvider), question.word.sk.isNotEmpty ? question.word.sk : question.word.cz),
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _lastAnswerCorrect! ? Colors.green.shade800 : Colors.red.shade800),
                       ),
                     ),
@@ -267,7 +269,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     backgroundColor: _lastAnswerCorrect! ? Colors.green : Colors.red,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text('Pokračovať', style: TextStyle(fontSize: 18)),
+                  child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18)),
                 ),
               ],
             ),

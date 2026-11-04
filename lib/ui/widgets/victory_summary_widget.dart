@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/tts_service.dart';
@@ -47,9 +49,9 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
             ],
           ),
           const SizedBox(height: 32),
-          const Text('Skvelá práca!', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.amber)),
+          Text(AppTexts.victoryGoodJob(ref.watch(languageProvider)), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.amber)),
           const SizedBox(height: 8),
-          const Text('Pozri sa, čo si sa dnes naučil', style: TextStyle(fontSize: 16, color: Colors.grey)),
+          Text(AppTexts.victorySubtext(ref.watch(languageProvider)), style: const TextStyle(fontSize: 16, color: Colors.grey)),
           const SizedBox(height: 24),
 
           Expanded(
@@ -108,7 +110,7 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             ),
-            child: const Text('Pokračovať', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
