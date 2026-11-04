@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/services/sound_effects_service.dart';
 
-class VictorySummaryWidget extends ConsumerWidget {
+class VictorySummaryWidget extends ConsumerStatefulWidget {
   final int xp;
   final int streak;
   final VoidCallback onContinue;
@@ -18,7 +19,18 @@ class VictorySummaryWidget extends ConsumerWidget {
   });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<VictorySummaryWidget> createState() => _VictorySummaryWidgetState();
+}
+
+class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => ref.read(soundEffectsServiceProvider).playVictory());
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(24.0),
       child: Column(
@@ -42,9 +54,9 @@ class VictorySummaryWidget extends ConsumerWidget {
 
           Expanded(
             child: ListView.builder(
-              itemCount: practicedWords.length,
+              itemCount: widget.practicedWords.length,
               itemBuilder: (context, index) {
-                final word = practicedWords[index];
+                final word = widget.practicedWords[index];
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(12),
@@ -89,7 +101,7 @@ class VictorySummaryWidget extends ConsumerWidget {
 
           const SizedBox(height: 24),
           ElevatedButton(
-            onPressed: onContinue,
+            onPressed: widget.onContinue,
             style: ElevatedButton.styleFrom(
               minimumSize: const Size(double.infinity, 56),
               backgroundColor: Colors.orange,

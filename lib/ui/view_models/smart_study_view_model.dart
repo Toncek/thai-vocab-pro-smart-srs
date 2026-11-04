@@ -3,6 +3,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/services/streak_service.dart';
+import 'package:thajcina/services/sound_effects_service.dart';
 
 class SmartStudySessionState {
   final SmartQueueService? queueService;
@@ -65,6 +66,12 @@ class SmartStudyViewModel extends AsyncNotifier<SmartStudySessionState> {
 
   Future<void> reviewCard(int rating) async {
     if (state.value == null || state.value!.queueService == null) return;
+
+    if (rating == 0) {
+      ref.read(soundEffectsServiceProvider).playWrong();
+    } else {
+      ref.read(soundEffectsServiceProvider).playCorrect();
+    }
 
     final current = state.value!;
     await current.queueService!.advance(rating);

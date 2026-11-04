@@ -33,7 +33,7 @@ final class AppSettingsStateProvider
   AppSettingsState create() => AppSettingsState();
 }
 
-String _$appSettingsStateHash() => r'0f162af81d401f0e52d50597bc3d987ffb23a208';
+String _$appSettingsStateHash() => r'30d6e52ccae32c52aa54b49d1680da5a0277460d';
 
 abstract class _$AppSettingsState extends $AsyncNotifier<AppSettings> {
   FutureOr<AppSettings> build();

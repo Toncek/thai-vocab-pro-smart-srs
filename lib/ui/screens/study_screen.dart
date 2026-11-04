@@ -15,6 +15,7 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/notification_service.dart';
 import 'package:thajcina/models/notification_preferences.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/sound_effects_service.dart';
 
 import 'summary_screen.dart';
 
@@ -313,6 +314,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Future<void> _onRatingPressed(int rating) async {
+    if (rating == 0) {
+      ref.read(soundEffectsServiceProvider).playWrong();
+    } else {
+      ref.read(soundEffectsServiceProvider).playCorrect();
+    }
     final repo = ref.read(vocabRepositoryProvider);
     final word = widget.words[currentIndex];
 

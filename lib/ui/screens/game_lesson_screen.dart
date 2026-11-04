@@ -16,6 +16,7 @@ import 'package:thajcina/ui/widgets/games/sentence_word_bank_game.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
 import 'package:thajcina/ui/widgets/games/word_intro_card.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/services/sound_effects_service.dart';
 
 class GameLessonScreen extends ConsumerStatefulWidget {
   final int chapterId;
@@ -54,6 +55,49 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
+          IconButton(
+            icon: Icon(
+              ref.watch(appSettingsStateProvider).value?.soundEffectsEnabled ?? true
+                  ? Icons.volume_up_rounded
+                  : Icons.volume_off_rounded,
+              color: Colors.grey,
+            ),
+            onPressed: () {
+              final current = ref.read(appSettingsStateProvider).value?.soundEffectsEnabled ?? true;
+              ref.read(appSettingsStateProvider.notifier).setSoundEffectsEnabled(!current);
+            },
+          ),
+          InkWell(
+            onTap: () {
+              final current = ref.read(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+              ref.read(appSettingsStateProvider.notifier).setShowPhoneticsInGames(!current);
+            },
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+              decoration: BoxDecoration(
+                color: (ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true)
+                    ? const Color(0xFFCCFBF1)
+                    : Colors.transparent,
+                border: Border.all(
+                  color: const Color(0xFF0D9488),
+                  width: 1,
+                ),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                'ก / fonetika',
+                style: TextStyle(
+                  color: (ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true)
+                      ? const Color(0xFF0F766E)
+                      : Colors.grey,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+            ),
+          ),
           stateAsync.when(
             data: (state) => IgnorePointer(
               ignoring: true,
@@ -70,15 +114,6 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             ),
             loading: () => const SizedBox.shrink(),
             error: (_, __) => const SizedBox.shrink(),
-          ),
-          IconButton(
-            icon: ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true
-                ? const Text('ก/a', style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold))
-                : const Text('ก/a', style: TextStyle(color: Colors.grey, decoration: TextDecoration.lineThrough)),
-            onPressed: () {
-              final current = ref.read(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
-              ref.read(appSettingsStateProvider.notifier).setShowPhoneticsInGames(!current);
-            },
           ),
         ],
         title: stateAsync.when(
@@ -151,6 +186,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       setState(() {
         _lastAnswerCorrect = correct;
       });
+      if (correct) {
+        ref.read(soundEffectsServiceProvider).playCorrect();
+      } else {
+        ref.read(soundEffectsServiceProvider).playWrong();
+      }
     }
 
     void proceed() {
@@ -236,7 +276,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       );
     }
 
-    return content;
+    return IgnorePointer(
+      ignoring: _lastAnswerCorrect != null,
+      child: content,
+    );
   }
 }
 

@@ -234,6 +234,40 @@ class AboutScreen extends ConsumerWidget {
                       ),
                       SwitchListTile(
                         title: Text(
+                          lang == 'sk' ? 'Zvukové efekty (zvučky)' : 'Zvukové efekty (zvučky)',
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: context.themeTextPrimary,
+                              ),
+                        ),
+                        secondary: Icon(Icons.volume_up_rounded, color: context.themePrimary),
+                        value: settings.soundEffectsEnabled,
+                        activeTrackColor: context.themePrimary,
+                        onChanged: (bool value) {
+                          ref
+                              .read(appSettingsStateProvider.notifier)
+                              .setSoundEffectsEnabled(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      SwitchListTile(
+                        title: Text(
+                          lang == 'sk' ? 'Vibrácie pri odpovedi' : 'Vibrace při odpovědi',
+                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: context.themeTextPrimary,
+                              ),
+                        ),
+                        secondary: Icon(Icons.vibration, color: context.themePrimary),
+                        value: settings.hapticsEnabled,
+                        activeTrackColor: context.themePrimary,
+                        onChanged: (bool value) {
+                          ref
+                              .read(appSettingsStateProvider.notifier)
+                              .setHapticsEnabled(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      SwitchListTile(
+                        title: Text(
                           AppTexts.reverseCardDirectionLabel(lang),
                           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                                 color: context.themeTextPrimary,
@@ -526,8 +560,12 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
         height: 104,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: context.themePrimary.withValues(alpha: 0.1),
+          color: Theme.of(context).brightness == Brightness.light ? const Color(0xFFFEF3C7) : const Color(0xFFCCFBF1).withValues(alpha: 0.1),
           shape: BoxShape.circle,
+          border: Border.all(
+            color: Theme.of(context).brightness == Brightness.light ? const Color(0xFFFDE68A) : context.themePrimary.withValues(alpha: 0.5),
+            width: 2,
+          ),
         ),
         alignment: Alignment.center,
         child: mascotImage,
