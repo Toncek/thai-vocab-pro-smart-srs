@@ -20,6 +20,7 @@ import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/screens/notification_settings_screen.dart';
+import 'package:thajcina/ui/widgets/cloud_backup_section.dart';
 
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -155,6 +156,8 @@ class AboutScreen extends ConsumerWidget {
                 },
               ),
             ),
+            const SizedBox(height: 24),
+            const CloudBackupSection(),
             const SizedBox(height: 32),
             Text(
               AppTexts.appearance(lang),

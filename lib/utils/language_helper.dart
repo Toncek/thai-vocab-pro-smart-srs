@@ -191,6 +191,21 @@ class AppTexts {
   static String listenAndChooseMeaning(String lang) => lang == 'th' ? 'ตั้งใจฟังและเลือกความหมายที่ถูกต้อง' : (lang == 'en' ? 'Listen carefully and choose the right meaning' : (lang == 'sk' ? 'Počúvaj pozorne a vyber správny význam' : 'Poslouchej pozorně a vyber správný význam'));
   static String arrangeWordsSentence(String lang) => lang == 'th' ? 'แต่งประโยค' : (lang == 'en' ? 'Form a sentence' : (lang == 'sk' ? 'Zlož vetu' : 'Slož větu'));
   static String showHintGame(String lang) => lang == 'th' ? 'แสดงคำใบ้' : (lang == 'en' ? 'Show hint' : (lang == 'sk' ? 'Zobraziť nápovedu' : 'Zobrazit nápovědu'));
+
+  // Cloud Backup
+  static String cloudBackup(String lang) => lang == 'th' ? 'บัญชี Google และสำรองข้อมูล' : (lang == 'en' ? 'Google Account & Cloud Backup' : (lang == 'sk' ? 'Google účet a záloha v cloude' : 'Google účet a záloha v cloudu'));
+  static String signInGoogle(String lang) => lang == 'th' ? 'ลงชื่อเข้าใช้ด้วย Google' : (lang == 'en' ? 'Sign in with Google' : (lang == 'sk' ? 'Prihlásiť sa cez Google' : 'Přihlásit se přes Google'));
+  static String signOut(String lang) => lang == 'th' ? 'ออกจากระบบ' : (lang == 'en' ? 'Sign Out' : (lang == 'sk' ? 'Odhlásiť sa' : 'Odhlásit se'));
+  static String lastBackup(String lang) => lang == 'th' ? 'สำรองข้อมูลล่าสุด' : (lang == 'en' ? 'Last backup' : (lang == 'sk' ? 'Posledná záloha' : 'Poslední záloha'));
+  static String backupToDrive(String lang) => lang == 'th' ? 'สำรองข้อมูลไปยัง Google Drive' : (lang == 'en' ? 'Backup to Google Drive' : (lang == 'sk' ? 'Zálohovať na Google Drive' : 'Zálohovat na Google Drive'));
+  static String restoreFromDrive(String lang) => lang == 'th' ? 'กู้คืนจาก Google Drive' : (lang == 'en' ? 'Restore from Google Drive' : (lang == 'sk' ? 'Obnoviť z Google Drive' : 'Obnovit z Google Drive'));
+  static String restoreConfirmation(String lang) => lang == 'th' ? 'คุณแน่ใจหรือไม่ว่าต้องการกู้คืนข้อมูล? ซึ่งจะเขียนทับความคืบหน้าปัจจุบันของคุณ' : (lang == 'en' ? 'Are you sure you want to restore? This will overwrite current progress.' : (lang == 'sk' ? 'Ste si istí, že chcete obnoviť dáta? Toto prepíše váš aktuálny postup.' : 'Jste si jisti, že chcete obnovit data? Toto přepíše váš aktuální postup.'));
+  static String cancel(String lang) => lang == 'th' ? 'ยกเลิก' : (lang == 'en' ? 'Cancel' : (lang == 'sk' ? 'Zrušiť' : 'Zrušit'));
+  static String restore(String lang) => lang == 'th' ? 'กู้คืน' : (lang == 'en' ? 'Restore' : (lang == 'sk' ? 'Obnoviť' : 'Obnovit'));
+  static String backupSuccess(String lang) => lang == 'th' ? 'สำรองข้อมูลสำเร็จ' : (lang == 'en' ? 'Backup successful' : (lang == 'sk' ? 'Záloha úspešná' : 'Záloha úspěšná'));
+  static String backupError(String lang) => lang == 'th' ? 'เกิดข้อผิดพลาดในการสำรองข้อมูล' : (lang == 'en' ? 'Backup failed' : (lang == 'sk' ? 'Chyba pri zálohovaní' : 'Chyba při zálohování'));
+  static String restoreSuccess(String lang) => lang == 'th' ? 'กู้คืนข้อมูลสำเร็จ' : (lang == 'en' ? 'Restore successful' : (lang == 'sk' ? 'Obnova úspešná' : 'Obnova úspěšná'));
+  static String restoreError(String lang) => lang == 'th' ? 'เกิดข้อผิดพลาดในการกู้คืนข้อมูล' : (lang == 'en' ? 'Restore failed' : (lang == 'sk' ? 'Chyba pri obnove' : 'Chyba při obnově'));
   static String listeningEarsTitle(String lang) => lang == 'th' ? 'หูของคัมซีก' : (lang == 'en' ? 'Kamzik\'s Ear' : (lang == 'sk' ? 'Ucho Kamzíka' : 'Ucho Kamzíka'));
   static String syllableSlotInitial(String lang) => lang == 'th' ? 'พยัญชนะต้น' : (lang == 'en' ? 'Initial' : (lang == 'sk' ? 'Začiatočná' : 'Počáteční'));
   static String syllableSlotVowel(String lang) => lang == 'th' ? 'สระ' : (lang == 'en' ? 'Vowel' : (lang == 'sk' ? 'Samohláska' : 'Samohláska'));
