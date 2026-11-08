@@ -178,6 +178,7 @@ class AppTexts {
 
   static String nextButton(String lang) => lang == 'th' ? 'Next' : (lang == 'en' ? 'Next' : (lang == 'sk' ? 'Ďalej' : 'Dále'));
   static String continueButton(String lang) => lang == 'th' ? 'ดำเนินการต่อ' : (lang == 'th' ? 'Continue' : (lang == 'en' ? 'Continue' : (lang == 'sk' ? 'Pokračovať' : 'Pokračovat')));
+  static String retryButton(String lang) => lang == 'th' ? 'ลองอีกครั้ง' : (lang == 'en' ? 'Retry' : (lang == 'sk' ? 'Zopakovať' : 'Zopakovat'));
   static String backButton(String lang) => lang == 'th' ? 'Back' : (lang == 'en' ? 'Back' : (lang == 'sk' ? 'Späť' : 'Zpět'));
   static String skipButton(String lang) => lang == 'th' ? 'Skip' : (lang == 'en' ? 'Skip' : (lang == 'sk' ? 'Preskočiť' : 'Přeskočit'));
   static String startLearningButton(String lang) => lang == 'th' ? 'Start learning' : (lang == 'en' ? 'Start learning' : (lang == 'sk' ? 'Začať učiť sa' : 'Začít se učit'));

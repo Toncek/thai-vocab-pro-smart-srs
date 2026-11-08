@@ -206,6 +206,12 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       }
     }
 
+    void retry() {
+      setState(() {
+        _lastAnswerCorrect = null;
+      });
+    }
+
     final key = ValueKey('step_${currentIndex}_${question.word.id}_${question.type.name}');
 
     Widget content;
@@ -262,15 +268,44 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: proceed,
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size(double.infinity, 50),
-                    backgroundColor: _lastAnswerCorrect! ? Colors.green : Colors.red,
-                    foregroundColor: Colors.white,
+                if (_lastAnswerCorrect!)
+                  ElevatedButton(
+                    onPressed: proceed,
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 50),
+                      backgroundColor: Colors.green,
+                      foregroundColor: Colors.white,
+                    ),
+                    child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18)),
+                  )
+                else
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: retry,
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 50),
+                            side: const BorderSide(color: Colors.red, width: 2),
+                            foregroundColor: Colors.red,
+                          ),
+                          child: Text(AppTexts.retryButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: proceed,
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 50),
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                          ),
+                          child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        ),
+                      ),
+                    ],
                   ),
-                  child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18)),
-                ),
               ],
             ),
           ),
