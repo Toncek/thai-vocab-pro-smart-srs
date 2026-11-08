@@ -3,7 +3,14 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 
 final googleAuthServiceProvider = Provider<GoogleAuthService>((ref) {
-  return GoogleAuthService();
+  final service = GoogleAuthService();
+  service.signInSilently();
+  return service;
+});
+
+final googleUserProvider = StreamProvider<GoogleSignInAccount?>((ref) {
+  final authService = ref.watch(googleAuthServiceProvider);
+  return authService.onCurrentUserChanged;
 });
 
 class GoogleAuthService {
@@ -32,6 +39,7 @@ class GoogleAuthService {
   }
 
   Future<void> signOut() async {
+    try { await _googleSignIn.disconnect(); } catch (_) {}
     await _googleSignIn.signOut();
   }
 

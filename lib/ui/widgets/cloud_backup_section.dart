@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/cloud_backup_service.dart';
 import 'package:thajcina/services/google_auth_service.dart';
 import 'package:thajcina/services/language_provider.dart';
@@ -23,10 +22,7 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
   void initState() {
     super.initState();
     _loadLastBackup();
-    final authService = ref.read(googleAuthServiceProvider);
-    authService.signInSilently().then((_) {
-      if (mounted) setState(() {});
-    });
+    ref.read(googleAuthServiceProvider);
   }
 
   Future<void> _loadLastBackup() async {
@@ -115,9 +111,6 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
       await backupService.restoreFromDrive();
       await _loadLastBackup();
       
-      // Invalidate providers to force UI reload
-      ref.invalidate(appSettingsStateProvider);
-      
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -144,7 +137,8 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
     final authService = ref.watch(googleAuthServiceProvider);
-    final user = authService.currentUser;
+    final userAsyncValue = ref.watch(googleUserProvider);
+    final user = userAsyncValue.value ?? authService.currentUser;
 
     return Container(
       decoration: BoxDecoration(
@@ -180,7 +174,24 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: _handleSignIn,
-                  icon: const Icon(Icons.login),
+                  icon: Container(
+                    width: 24,
+                    height: 24,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'G',
+                        style: TextStyle(
+                          color: Colors.blue,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                  ),
                   label: Text(AppTexts.signInGoogle(lang)),
                 ),
               ),
@@ -200,10 +211,10 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                   ),
                   title: Text(user.displayName ?? user.email, style: TextStyle(color: context.themeTextPrimary)),
                   subtitle: Text(user.email, style: TextStyle(color: context.themeTextSecondary)),
-                  trailing: IconButton(
-                    icon: Icon(Icons.logout, color: context.themeTextSecondary),
+                  trailing: TextButton.icon(
+                    icon: const Icon(Icons.logout, color: Colors.red),
+                    label: Text(AppTexts.signOut(lang), style: const TextStyle(color: Colors.red)),
                     onPressed: _handleSignOut,
-                    tooltip: AppTexts.signOut(lang),
                   ),
                 ),
                 Padding(

@@ -8,11 +8,13 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/cloud_backup_model.dart';
 import 'package:thajcina/services/google_auth_service.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 
 final cloudBackupServiceProvider = Provider<CloudBackupService>((ref) {
   return CloudBackupService(
     ref.read(appDatabaseProvider),
     ref.read(googleAuthServiceProvider),
+    ref,
   );
 });
 
@@ -32,10 +34,11 @@ class GoogleAuthClient extends http.BaseClient {
 class CloudBackupService {
   final AppDatabase _db;
   final GoogleAuthService _authService;
+  final Ref _ref;
   static const String backupFileName = 'thai_vocab_pro_backup.json';
   static const String lastBackupKey = 'last_backup_timestamp';
 
-  CloudBackupService(this._db, this._authService);
+  CloudBackupService(this._db, this._authService, this._ref);
 
   Future<drive.DriveApi> _getDriveApi() async {
     final headers = await _authService.getAuthHeaders();
@@ -169,5 +172,8 @@ class CloudBackupService {
     if (model.settings.containsKey('completed_adventure_nodes')) await prefs.setString('completed_adventure_nodes', model.settings['completed_adventure_nodes']);
 
     await prefs.setString(lastBackupKey, model.timestamp);
+    
+    // Invalidate providers
+    _ref.invalidate(appSettingsStateProvider);
   }
 }
