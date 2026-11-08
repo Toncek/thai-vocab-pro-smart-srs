@@ -119,45 +119,44 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         queue.add(GameQuestion(word, GameType.intro));
       }
 
-      // 1. GameType.wordIntro
-      // 2. GameType.matchPairs
-      // 3. GameType.lego
-      // 4. GameType.tracing
-      // 5. GameType.story / GameType.listening / GameType.sentenceBank
-
-      // Step 2-5: Follow cognitive load pacing loops
-
-      // Step 2: MatchPairs (batch)
-      final Set<String> seenTh = {};
-      final Set<String> seenTr = {};
-      for (var word in limitedWords) {
-        final tr = word.sk.isNotEmpty ? word.sk : word.cz;
-        if (word.th.length <= 18 && !seenTh.contains(word.th) && !seenTr.contains(tr)) {
-          seenTh.add(word.th);
-          seenTr.add(tr);
+      // Based on nodeIndex, isolate games:
+      // Node 0: Vocabulary (MatchPairs, Story)
+      // Node 1: Syllables (Lego)
+      // Node 2: Tracing (Tracing)
+      // Node 3: Listening (Listening)
+      
+      if (nodeIndex == 0) {
+        final Set<String> seenTh = {};
+        final Set<String> seenTr = {};
+        for (var word in limitedWords) {
+          final tr = word.sk.isNotEmpty ? word.sk : word.cz;
+          if (word.th.length <= 18 && !seenTh.contains(word.th) && !seenTr.contains(tr)) {
+            seenTh.add(word.th);
+            seenTr.add(tr);
+            queue.add(GameQuestion(word, GameType.matchPairs));
+          }
+        }
+        for (var word in limitedWords) {
+          queue.add(GameQuestion(word, GameType.story));
+        }
+      } else if (nodeIndex == 1) {
+        for (var word in limitedWords) {
+          queue.add(GameQuestion(word, GameType.lego));
+        }
+      } else if (nodeIndex == 2) {
+        for (var word in limitedWords) {
+          queue.add(GameQuestion(word, GameType.tracing));
+        }
+      } else if (nodeIndex == 3) {
+        for (var word in limitedWords) {
+          queue.add(GameQuestion(word, GameType.listening));
+        }
+      } else {
+        // Fallback to match pairs and story for unknown nodes
+        for (var word in limitedWords) {
           queue.add(GameQuestion(word, GameType.matchPairs));
         }
-      }
-
-      // Step 3: Lego (batch)
-      for (var word in limitedWords) {
-        queue.add(GameQuestion(word, GameType.lego));
-      }
-
-      // Step 4: Tracing (batch)
-      for (var word in limitedWords) {
-        queue.add(GameQuestion(word, GameType.tracing));
-      }
-
-      // Step 5: Contextual Game (batch)
-      for (var word in limitedWords) {
-        if (nodeIndex == 0) {
-          queue.add(GameQuestion(word, GameType.story));
-        } else if (nodeIndex == 1) {
-          queue.add(GameQuestion(word, GameType.listening));
-        } else if (nodeIndex == 2) {
-          queue.add(GameQuestion(word, GameType.sentenceBank));
-        } else {
+        for (var word in limitedWords) {
           queue.add(GameQuestion(word, GameType.story));
         }
       }

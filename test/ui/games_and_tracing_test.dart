@@ -186,38 +186,47 @@ void main() {
 
     SharedPreferences.setMockInitialValues({});
 
-    final viewModel = container.read(gameLessonProvider.notifier);
-    await viewModel.initialize(1, 0);
+    // --- NODE 0: Vocabulary ---
+    final viewModel0 = container.read(gameLessonProvider.notifier);
+    await viewModel0.initialize(1, 0);
+    final state0 = container.read(gameLessonProvider).value!;
 
-    final state = container.read(gameLessonProvider).value!;
+    expect(state0.queue.isNotEmpty, true);
+    // 3 Intro, 3 MatchPairs, 3 Story
+    expect(state0.queue.length, 9);
+    expect(state0.queue[0].type, GameType.intro);
+    expect(state0.queue[3].type, GameType.matchPairs);
+    expect(state0.queue[6].type, GameType.story);
 
-    // Check order for node 0:
-    // batch = 1 word (since mock repo will return e.g. 4 words, 4/4 = 1 word per batch)
-    // Intro, MatchPairs, Lego, Tracing, Story
-    expect(state.queue.isNotEmpty, true);
-    // There are 4 words, batch size = max(3, 4/4) = 3
-    // Intro for 3 words
-    expect(state.queue[0].type, GameType.intro);
-    expect(state.queue[1].type, GameType.intro);
-    expect(state.queue[2].type, GameType.intro);
+    // --- NODE 1: Syllables ---
+    final viewModel1 = container.read(gameLessonProvider.notifier);
+    await viewModel1.initialize(1, 1);
+    final state1 = container.read(gameLessonProvider).value!;
+    
+    // 3 Intro, 3 Lego
+    expect(state1.queue.length, 6);
+    expect(state1.queue[0].type, GameType.intro);
+    expect(state1.queue[3].type, GameType.lego);
 
-    // Now the logic is batched by game type.
+    // --- NODE 2: Tracing ---
+    final viewModel2 = container.read(gameLessonProvider.notifier);
+    await viewModel2.initialize(1, 2);
+    final state2 = container.read(gameLessonProvider).value!;
+    
+    // 3 Intro, 3 Tracing
+    expect(state2.queue.length, 6);
+    expect(state2.queue[0].type, GameType.intro);
+    expect(state2.queue[3].type, GameType.tracing);
 
-    expect(state.queue[3].type, GameType.matchPairs);
-    expect(state.queue[4].type, GameType.matchPairs);
-    expect(state.queue[5].type, GameType.matchPairs);
-
-    expect(state.queue[6].type, GameType.lego);
-    expect(state.queue[7].type, GameType.lego);
-    expect(state.queue[8].type, GameType.lego);
-
-    expect(state.queue[9].type, GameType.tracing);
-    expect(state.queue[10].type, GameType.tracing);
-    expect(state.queue[11].type, GameType.tracing);
-
-    expect(state.queue[12].type, GameType.story);
-    expect(state.queue[13].type, GameType.story);
-    expect(state.queue[14].type, GameType.story);
+    // --- NODE 3: Listening ---
+    final viewModel3 = container.read(gameLessonProvider.notifier);
+    await viewModel3.initialize(1, 3);
+    final state3 = container.read(gameLessonProvider).value!;
+    
+    // 3 Intro, 3 Listening
+    expect(state3.queue.length, 6);
+    expect(state3.queue[0].type, GameType.intro);
+    expect(state3.queue[3].type, GameType.listening);
   });
 
   testWidgets('WordIntroCard renders slow audio button with rate 0.6', (tester) async {
