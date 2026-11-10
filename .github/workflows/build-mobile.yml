@@ -65,47 +65,42 @@ jobs:
         run: flutter build apk --release --build-number=$((100 + ${{ github.run_number }})) --build-name="1.0.${{ github.run_number }}"
 
       - name: Upload Debug APK
+        id: upload-debug
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: android-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
-          retention-days: 2
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
 
       - name: Upload Release APK
+        id: upload-release
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: android-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 2
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
 
-  build-ios:
-    runs-on: macos-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build iOS Release
-        run: flutter build ios --release --no-codesign --build-number=$((100 + ${{ github.run_number }})) --build-name="1.0.${{ github.run_number }}"
-
-      - name: Package into IPA
+      - name: Report APK upload availability
+        env:
+          DEBUG_UPLOAD: ${{ steps.upload-debug.outcome }}
+          RELEASE_UPLOAD: ${{ steps.upload-release.outcome }}
         run: |
-          cd build/ios/iphoneos
-          mkdir Payload
-          cp -r Runner.app Payload/
-          zip -r app-release-unsigned.ipa Payload
-
-      - name: Upload Release IPA
-        uses: actions/upload-artifact@v4
-        with:
-          name: ios-release-ipa
-          path: build/ios/iphoneos/app-release-unsigned.ipa
-          retention-days: 2
+          for variant in debug release; do
+            if [ "$variant" = debug ]; then
+              outcome="$DEBUG_UPLOAD"
+            else
+              outcome="$RELEASE_UPLOAD"
+            fi
+            if [ "$outcome" = success ]; then
+              echo "- Android $variant APK is available in this run's artifacts (1-day retention)." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::Android $variant APK built successfully, but upload failed. No download is available for this variant. Check the upload step; after storage cleanup GitHub quota recalculation can take 6-12 hours."
+              echo "- Android $variant APK built successfully, but its download is unavailable because upload failed. Check the upload step for details." >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
