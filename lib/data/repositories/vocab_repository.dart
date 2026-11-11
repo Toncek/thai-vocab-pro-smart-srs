@@ -34,7 +34,7 @@ bool isLearnedCard(CardProgressData p) => !isNewCard(p) && p.interval >= 7;
 bool isDueCard(CardProgressData p, DateTime now) =>
     !isNewCard(p) && !p.nextReviewDate.isAfter(now);
 
-const String kCurrentContentVersion = "1.0.3";
+const String kCurrentContentVersion = "2.0.0";
 
 class VocabRepository {
   VocabRepository(this._db);

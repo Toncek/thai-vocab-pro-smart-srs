@@ -22,22 +22,27 @@ import 'package:thajcina/ui/widgets/alphabet_overview_sheet.dart';
 import 'tabs/adventure_map_tab.dart';
 import 'tabs/alphabet_studio_tab.dart';
 
-class HomeScreen extends ConsumerStatefulWidget {
+class HomeTabIndexNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void setIndex(int index) => state = index;
+}
+
+final homeTabIndexProvider =
+    NotifierProvider<HomeTabIndexNotifier, int>(HomeTabIndexNotifier.new);
+
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  ConsumerState<HomeScreen> createState() => _HomeScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final currentIndex = ref.watch(homeTabIndexProvider);
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
-  int _currentIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.themeBackground,
       body: IndexedStack(
-        index: _currentIndex,
+        index: currentIndex,
         children: const [
           AdventureMapTabWidget(),
           AlphabetStudioTabWidget(),
@@ -45,23 +50,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
+        currentIndex: currentIndex,
         onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
+          ref.read(homeTabIndexProvider.notifier).setIndex(index);
         },
         items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.map),
+            icon: const Icon(Icons.map),
             label: AppTexts.tabAdventure(ref.watch(languageProvider)),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.sort_by_alpha),
+            icon: const Icon(Icons.sort_by_alpha),
             label: AppTexts.tabAlphabet(ref.watch(languageProvider)),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.style),
+            icon: const Icon(Icons.style),
             label: AppTexts.tabFlashcards(ref.watch(languageProvider)),
           ),
         ],
@@ -151,6 +154,73 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                 Theme.of(context).textTheme.bodyLarge?.copyWith(
                                       color: context.themeTextSecondary,
                                     ),
+                          ),
+                          const SizedBox(height: 20),
+                          InkWell(
+                            onTap: () {
+                              ref
+                                  .read(homeTabIndexProvider.notifier)
+                                  .setIndex(0);
+                            },
+                            borderRadius: BorderRadius.circular(16),
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Colors.teal.shade700,
+                                    Colors.teal.shade500,
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.teal.withValues(alpha: 0.3),
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  const Text('🏔️',
+                                      style: TextStyle(fontSize: 32)),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          lang == 'sk'
+                                              ? 'Kamzíkova thajská odysea'
+                                              : 'Kamzíkova thajská odysea',
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          lang == 'sk'
+                                              ? '8 aktov, 80 kapitol a dialógy s postavami!'
+                                              : '8 aktů, 80 kapitol a dialogy s postavami!',
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Icon(Icons.arrow_forward_ios,
+                                      color: Colors.white, size: 16),
+                                ],
+                              ),
+                            ),
                           ),
                           const SizedBox(height: 24),
                           const StudyWorkloadWidget(),

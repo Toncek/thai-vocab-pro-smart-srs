@@ -527,6 +527,25 @@ class _AlphabetStudioTabWidgetState
                       _showConsonantBottomSheet(cons);
                     },
                   ),
+                  const SizedBox(height: 20),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.music_note),
+                    label: const Text('Tónové štúdio & Pravidlá'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.purple,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
+                      textStyle: const TextStyle(fontSize: 16),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const ToneStudioScreen()),
+                      );
+                    },
+                  ),
                 ],
               ),
             )

@@ -36,8 +36,14 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-        () => ref.read(storyServiceProvider).migrateLegacyCompletedNodes());
+    Future.microtask(() async {
+      final storyRepo = ref.read(storyContentRepositoryProvider);
+      if (!storyRepo.isLoaded) {
+        await storyRepo.load();
+        if (mounted) setState(() {});
+      }
+      ref.read(storyServiceProvider).migrateLegacyCompletedNodes();
+    });
   }
 
   void _scrollToActiveNode(String activeNodeKey) {

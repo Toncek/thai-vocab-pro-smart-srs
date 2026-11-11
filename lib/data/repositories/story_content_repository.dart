@@ -1,10 +1,13 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/story_models.dart';
 
 final storyContentRepositoryProvider = Provider<StoryContentRepository>((ref) {
-  return StoryContentRepository();
+  final repo = StoryContentRepository();
+  repo.load();
+  return repo;
 });
 
 class StoryContentRepository {
@@ -30,12 +33,16 @@ class StoryContentRepository {
   List<StoryScene> get scenes => _curriculum?.scenes ?? [];
 
   Future<void> load({String? jsonString}) async {
-    final rawJson = jsonString ??
-        await rootBundle.loadString('assets/story_curriculum.json');
-    final Map<String, dynamic> decoded =
-        json.decode(rawJson) as Map<String, dynamic>;
-    final parsed = StoryCurriculum.fromJson(decoded);
-    _populate(parsed);
+    try {
+      final rawJson = jsonString ??
+          await rootBundle.loadString('assets/story_curriculum.json');
+      final Map<String, dynamic> decoded =
+          json.decode(rawJson) as Map<String, dynamic>;
+      final parsed = StoryCurriculum.fromJson(decoded);
+      _populate(parsed);
+    } catch (e, st) {
+      debugPrint('StoryContentRepository load error: $e\n$st');
+    }
   }
 
   void loadCurriculum(StoryCurriculum curriculum) {

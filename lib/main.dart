@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/onboarding_service.dart';
@@ -71,6 +72,9 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
         await repo.initializeFromAssets();
         await prefs.setString('synced_content_version', kCurrentContentVersion);
       }
+
+      // Initialize Story Curriculum
+      await ref.read(storyContentRepositoryProvider).load();
 
       if (mounted) {
         setState(() {
