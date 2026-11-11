@@ -123,24 +123,20 @@ class VocabRepository {
 
       final wordsJson = data['words'] as List<dynamic>? ?? [];
       final sentencesJson = data['sentences'] as List<dynamic>? ?? [];
-      final allItems = [...wordsJson, ...sentencesJson];
 
       final wordCompanions = <WordsCompanion>[];
-      var idx = 1;
+      var wIdx = 1;
 
-      for (final rawWord in allItems) {
+      for (final rawWord in wordsJson) {
         final w = rawWord as Map<String, dynamic>;
         int? wordId;
         final rawId = w['id'];
         if (rawId is int) {
           wordId = rawId;
         } else if (rawId is String) {
-          // E.g., w_1_0 or s_1_0
-          // For words we can just use the digits, but sentences might conflict.
-          // Let's ensure uniqueness by generating our own ID based on idx.
-          wordId = (chapterId * 1000 + idx);
+          wordId = (chapterId * 1000 + wIdx);
         }
-        wordId ??= (chapterId * 1000 + idx);
+        wordId ??= (chapterId * 1000 + wIdx);
 
         wordCompanions.add(WordsCompanion.insert(
           id: Value(wordId),
@@ -153,13 +149,51 @@ class VocabRepository {
           syllablesJson: Value(w["syllables"] != null ? jsonEncode(w["syllables"]) : null),
           en: Value(w['en'] as String? ?? ''),
         ));
-        idx++;
+        wIdx++;
       }
 
       if (wordCompanions.isNotEmpty) {
         await _db.batch((batch) {
           batch.insertAllOnConflictUpdate(_db.words, wordCompanions);
         });
+      }
+
+      var sIdx = 0;
+      for (final rawSentence in sentencesJson) {
+        final s = rawSentence as Map<String, dynamic>;
+        final rawId = s['id']?.toString() ?? 's_${chapterId}_$sIdx';
+        final contentKey = rawId;
+        final sourceId = rawId;
+
+        final existing = await (_db.select(_db.sentences)
+              ..where((tbl) => tbl.contentKey.equals(contentKey)))
+            .getSingleOrNull();
+
+        final companion = SentencesCompanion(
+          id: existing != null ? Value(existing.id) : const Value.absent(),
+          contentKey: Value(contentKey),
+          chapterId: Value(chapterId),
+          sourceId: Value(sourceId),
+          sortIndex: Value(sIdx),
+          th: Value(s['th'] as String? ?? ''),
+          cz: Value(s['cz'] as String? ?? ''),
+          sk: Value(s['sk'] as String? ?? ''),
+          en: Value(s['en'] as String? ?? ''),
+          czph: Value(s['czph'] as String? ?? ''),
+          skph: Value(s['skph'] as String? ?? ''),
+          segmentsJson: Value(s['segments'] != null ? jsonEncode(s['segments']) : null),
+          tagsJson: Value(s['tags'] != null ? jsonEncode(s['tags']) : null),
+          difficulty: Value((s['difficulty'] as num?)?.toInt() ?? 1),
+          reviewable: Value((s['reviewable'] as bool?) ?? true),
+        );
+
+        if (existing != null) {
+          await (_db.update(_db.sentences)..where((tbl) => tbl.id.equals(existing.id)))
+              .write(companion);
+        } else {
+          await _db.into(_db.sentences).insert(companion);
+        }
+        sIdx++;
       }
     });
   }
@@ -476,6 +510,8 @@ class VocabRepository {
               isHidden: Value(progress.isHidden),
               lastRating: Value(progress.lastRating),
               isSynced: const Value(false),
+              lapseCount: Value(progress.lapseCount),
+              lastReviewedAt: Value(progress.lastReviewedAt),
             )),
       );
     });
@@ -493,6 +529,8 @@ class VocabRepository {
             isHidden: Value(progress.isHidden),
             lastRating: Value(progress.lastRating),
             isSynced: const Value(false),
+            lapseCount: Value(progress.lapseCount),
+            lastReviewedAt: Value(progress.lastReviewedAt),
           ),
         );
   }
@@ -555,5 +593,163 @@ class VocabRepository {
 
     seenWords.shuffle(Random());
     return seenWords.take(limit).toList();
+  }
+
+  /// Gets all sentences for a specific chapter in deterministic order.
+  Future<List<Sentence>> getSentencesForChapter(int chapterId) async {
+    return await (_db.select(_db.sentences)
+          ..where((s) => s.chapterId.equals(chapterId))
+          ..orderBy([(s) => OrderingTerm.asc(s.sortIndex), (s) => OrderingTerm.asc(s.id)]))
+        .get();
+  }
+
+  /// Gets all reviewable sentences due for review.
+  Future<List<Sentence>> getAllDueSentences() async {
+    final now = DateTime.now();
+    final sentences = await (_db.select(_db.sentences)
+          ..where((s) => s.reviewable.equals(true)))
+        .get();
+    if (sentences.isEmpty) return [];
+
+    final ids = sentences.map((s) => s.id).toList();
+    final progress = await getProgressForSentences(ids);
+    return sentences.where((s) {
+      final p = progress[s.id];
+      if (p == null || p.isHidden) return false;
+      return !p.nextReviewDate.isAfter(now);
+    }).toList();
+  }
+
+  /// Gets new reviewable sentences (never reviewed).
+  Future<List<Sentence>> getAllNewSentences({int limit = 10}) async {
+    final sentences = await (_db.select(_db.sentences)
+          ..where((s) => s.reviewable.equals(true)))
+        .get();
+    if (sentences.isEmpty) return [];
+
+    final ids = sentences.map((s) => s.id).toList();
+    final progress = await getProgressForSentences(ids);
+    final newSentences = sentences.where((s) {
+      final p = progress[s.id];
+      if (p?.isHidden == true) return false;
+      return p == null || p.lastRating == null;
+    }).toList();
+
+    return newSentences.take(limit).toList();
+  }
+
+  /// Returns progress for given sentence IDs.
+  Future<Map<int, SentenceProgressData>> getProgressForSentences(List<int> sentenceIds) async {
+    if (sentenceIds.isEmpty) return {};
+    final progress = await (_db.select(_db.sentenceProgress)
+          ..where((p) => p.sentenceId.isIn(sentenceIds)))
+        .get();
+    final existing = {for (final p in progress) p.sentenceId: p};
+    final missing = sentenceIds.where((id) => !existing.containsKey(id)).toList();
+    for (final id in missing) {
+      existing[id] = SentenceProgressData(
+        sentenceId: id,
+        easeFactor: 2.5,
+        interval: 1,
+        repetitions: 0,
+        nextReviewDate: DateTime.now(),
+        isHidden: false,
+        lastRating: null,
+        lapseCount: 0,
+      );
+    }
+    return existing;
+  }
+
+  /// Upserts single sentence progress row.
+  Future<void> updateSentenceProgress(SentenceProgressData progress) async {
+    await _db.into(_db.sentenceProgress).insertOnConflictUpdate(
+      SentenceProgressCompanion.insert(
+        sentenceId: Value(progress.sentenceId),
+        easeFactor: Value(progress.easeFactor),
+        interval: Value(progress.interval),
+        repetitions: Value(progress.repetitions),
+        nextReviewDate: progress.nextReviewDate,
+        lastRating: Value(progress.lastRating),
+        lastReviewedAt: Value(progress.lastReviewedAt),
+        lapseCount: Value(progress.lapseCount),
+        isHidden: Value(progress.isHidden),
+      ),
+    );
+  }
+
+  /// Batch update for sentence progress.
+  Future<void> updateSentenceProgressBatch(List<SentenceProgressData> progressList) async {
+    if (progressList.isEmpty) return;
+    await _db.batch((batch) {
+      for (final p in progressList) {
+        batch.insert(
+          _db.sentenceProgress,
+          SentenceProgressCompanion.insert(
+            sentenceId: Value(p.sentenceId),
+            easeFactor: Value(p.easeFactor),
+            interval: Value(p.interval),
+            repetitions: Value(p.repetitions),
+            nextReviewDate: p.nextReviewDate,
+            lastRating: Value(p.lastRating),
+            lastReviewedAt: Value(p.lastReviewedAt),
+            lapseCount: Value(p.lapseCount),
+            isHidden: Value(p.isHidden),
+          ),
+          mode: InsertMode.insertOrReplace,
+        );
+      }
+    });
+  }
+
+  /// Reconciles legacy database state where sentences were mis-modeled as rows in [Words].
+  /// Matches pseudo-words against the canonical [Sentences] table for each chapter.
+  /// If a legacy row has [CardProgress], copies it into [SentenceProgress].
+  /// Deletes the legacy [CardProgress] and [Words] row only after successful verification.
+  /// Any row that cannot be confidently matched to a known sentence is preserved.
+  Future<int> reconcileLegacySentences() async {
+    var reconciledCount = 0;
+    final chapters = await _db.select(_db.chapters).get();
+
+    for (final chapter in chapters) {
+      final sentences = await getSentencesForChapter(chapter.id);
+      if (sentences.isEmpty) continue;
+
+      final sentenceByThai = {for (final s in sentences) s.th.trim(): s};
+      final words = await getWordsForChapter(chapter.id);
+
+      for (final w in words) {
+        final matchingSentence = sentenceByThai[w.th.trim()];
+        if (matchingSentence != null) {
+          // Matched a legacy sentence row in Words table
+          await _db.transaction(() async {
+            final cardProg = await (_db.select(_db.cardProgress)
+                  ..where((p) => p.wordId.equals(w.id)))
+                .getSingleOrNull();
+
+            if (cardProg != null) {
+              await _db.into(_db.sentenceProgress).insertOnConflictUpdate(
+                SentenceProgressCompanion.insert(
+                  sentenceId: Value(matchingSentence.id),
+                  easeFactor: Value(cardProg.easeFactor),
+                  interval: Value(cardProg.interval),
+                  repetitions: Value(cardProg.repetitions),
+                  nextReviewDate: cardProg.nextReviewDate,
+                  lastRating: Value(cardProg.lastRating),
+                  lastReviewedAt: Value(cardProg.lastReviewedAt),
+                  lapseCount: Value(cardProg.lapseCount),
+                  isHidden: Value(cardProg.isHidden),
+                ),
+              );
+              await (_db.delete(_db.cardProgress)..where((p) => p.wordId.equals(w.id))).go();
+            }
+
+            await (_db.delete(_db.words)..where((tbl) => tbl.id.equals(w.id))).go();
+            reconciledCount++;
+          });
+        }
+      }
+    }
+    return reconciledCount;
   }
 }
