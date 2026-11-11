@@ -1,26 +1,31 @@
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/services/language_provider.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class SentenceWordBankGame extends ConsumerStatefulWidget {
-  final Word word;
+  final Word? word;
+  final Sentence? sentence;
+  final List<String>? segments;
   final List<Word> chapterWords;
   final Function(bool) onAnswer;
 
-  const SentenceWordBankGame(
-      {super.key,
-      required this.word,
-      required this.chapterWords,
-      required this.onAnswer});
+  const SentenceWordBankGame({
+    super.key,
+    this.word,
+    this.sentence,
+    this.segments,
+    required this.chapterWords,
+    required this.onAnswer,
+  });
 
   @override
-  ConsumerState<SentenceWordBankGame> createState() =>
-      _SentenceWordBankGameState();
+  ConsumerState<SentenceWordBankGame> createState() => _SentenceWordBankGameState();
 }
 
 class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
@@ -28,17 +33,28 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   late List<String> _availableWords;
   final List<String> _selectedWords = [];
 
+  String get _thaiText => widget.sentence?.th ?? widget.word?.th ?? '';
+
   @override
   void initState() {
     super.initState();
     _setupGame();
   }
 
-  String _getPhonetic(String thaiWord) {
-    if (widget.word.parsedSyllables.isNotEmpty) {
+  String _getPhonetic(String thaiSegment) {
+    if (widget.sentence != null) {
+      final czph = widget.sentence!.czph;
+      final skph = widget.sentence!.skph;
+      final fullPhonetic = skph.isNotEmpty ? skph : czph;
+      if (fullPhonetic.isNotEmpty && _targetWords.length == 1) {
+        return fullPhonetic;
+      }
+    }
+
+    if (widget.word != null && widget.word!.parsedSyllables.isNotEmpty) {
       try {
-        return widget.word.parsedSyllables
-            .firstWhere((s) => s.rawSyllable == thaiWord)
+        return widget.word!.parsedSyllables
+            .firstWhere((s) => s.rawSyllable == thaiSegment)
             .transcribedSyllable;
       } catch (_) {}
     }
@@ -46,12 +62,9 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
     try {
       final w = widget.chapterWords.firstWhere((w) {
         if (w.parsedSyllables.isNotEmpty) {
-          return w.parsedSyllables.first.rawSyllable == thaiWord;
+          return w.parsedSyllables.first.rawSyllable == thaiSegment;
         }
-        if (w.th.contains(' ')) {
-          return w.th.split(' ').first == thaiWord;
-        }
-        return w.th == thaiWord;
+        return w.th == thaiSegment;
       });
       if (w.parsedSyllables.isNotEmpty) {
         return w.parsedSyllables.first.transcribedSyllable;
@@ -62,23 +75,26 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   }
 
   void _setupGame() {
-    final t1 = widget.word.th;
-
-    // Build from syllables if parsed, else split by space, else treat as whole word
-    if (widget.word.parsedSyllables.isNotEmpty) {
-      _targetWords =
-          widget.word.parsedSyllables.map((s) => s.rawSyllable).toList();
-    } else if (t1.contains(' ')) {
-      _targetWords = t1.split(' ');
+    if (widget.segments != null && widget.segments!.isNotEmpty) {
+      _targetWords = List.from(widget.segments!);
+    } else if (widget.sentence != null) {
+      _targetWords = [_thaiText];
+    } else if (widget.word != null) {
+      if (widget.word!.parsedSyllables.isNotEmpty) {
+        _targetWords = widget.word!.parsedSyllables.map((s) => s.rawSyllable).toList();
+      } else if (widget.word!.th.contains(' ')) {
+        _targetWords = widget.word!.th.split(' ');
+      } else {
+        _targetWords = [widget.word!.th];
+      }
     } else {
-      _targetWords = [t1];
+      _targetWords = [];
     }
 
-    // Add distractors
     _availableWords = List.from(_targetWords);
 
     final distractors = widget.chapterWords
-        .where((w) => w.id != widget.word.id)
+        .where((w) => w.th != _thaiText)
         .map((w) => w.parsedSyllables.isNotEmpty
             ? w.parsedSyllables.first.rawSyllable
             : (w.th.contains(' ') ? w.th.split(' ').first : w.th))
@@ -95,18 +111,30 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   }
 
   void _checkAnswer() {
-    bool isMatch = _selectedWords.join('') == _targetWords.join('');
-    widget.onAnswer(isMatch);
+    final reconstructed = _selectedWords.join('');
+    final targetFull = _targetWords.join('');
+    final bool isExactMatch = reconstructed == targetFull &&
+        listEquals(_selectedWords, _targetWords);
+    widget.onAnswer(isExactMatch);
   }
 
   @override
   Widget build(BuildContext context) {
-    final localText =
-        AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
+    final lang = ref.read(languageProvider);
+    final String localText;
+    if (widget.sentence != null) {
+      localText = AppTexts.primaryText(lang, widget.sentence!.sk, widget.sentence!.cz, widget.sentence!.en);
+    } else if (widget.word != null) {
+      localText = AppTexts.primaryText(lang, widget.word!.sk, widget.word!.cz, widget.word!.en);
+    } else {
+      localText = '';
+    }
+
+    final showPhonetics = ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
 
     return Column(
       children: [
-        Text(AppTexts.arrangeWordsSentence(ref.read(languageProvider)),
+        Text(AppTexts.arrangeWordsSentence(lang),
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
         Container(
@@ -125,11 +153,14 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                   const Icon(Icons.person, size: 40, color: Colors.blue),
                   const SizedBox(width: 16),
                   Expanded(
-                      child: Text(localText,
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                          ))),
+                    child: Text(
+                      localText,
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                      ),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -138,16 +169,12 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                 children: [
                   IconButton(
                     icon: const Icon(Icons.volume_up, color: Colors.blue),
-                    onPressed: () =>
-                        ref.read(ttsServiceProvider).speak(widget.word.th),
+                    onPressed: () => ref.read(ttsServiceProvider).speak(_thaiText),
                   ),
                   const SizedBox(width: 16),
                   IconButton(
-                    icon: const Icon(Icons.pest_control_rodent,
-                        color: Colors.green),
-                    onPressed: () => ref
-                        .read(ttsServiceProvider)
-                        .speak(widget.word.th, rate: 0.2),
+                    icon: const Icon(Icons.pest_control_rodent, color: Colors.green),
+                    onPressed: () => ref.read(ttsServiceProvider).speak(_thaiText, rate: 0.5),
                   ),
                 ],
               ),
@@ -164,43 +191,32 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                 ? Colors.grey.shade800
                 : Colors.grey.shade50,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-                color: Colors.grey.withValues(alpha: 0.3),
-                style: BorderStyle.solid,
-                width: 2),
+            border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
           ),
           child: _selectedWords.isEmpty
               ? const Center(
                   child: Text('_ _ _',
                       style: TextStyle(
-                          fontSize: 24,
-                          color: Colors.grey,
-                          fontWeight: FontWeight.bold)))
+                          fontSize: 24, color: Colors.grey, fontWeight: FontWeight.bold)))
               : Wrap(
                   spacing: 8,
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
-                  children: _selectedWords.map((word) {
-                    final showPhonetics = ref
-                            .watch(appSettingsStateProvider)
-                            .value
-                            ?.showPhoneticsInGames ??
-                        true;
+                  children: _selectedWords.map((seg) {
                     return ActionChip(
                       label: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(word, style: const TextStyle(fontSize: 18)),
+                          Text(seg, style: const TextStyle(fontSize: 18)),
                           if (showPhonetics)
-                            Text(_getPhonetic(word),
-                                style: const TextStyle(
-                                    fontSize: 10, color: Colors.grey)),
+                            Text(_getPhonetic(seg),
+                                style: const TextStyle(fontSize: 10, color: Colors.grey)),
                         ],
                       ),
                       onPressed: () {
                         setState(() {
-                          _selectedWords.remove(word);
-                          _availableWords.add(word);
+                          _selectedWords.remove(seg);
+                          _availableWords.add(seg);
                         });
                       },
                     );
@@ -212,21 +228,15 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
           spacing: 12,
           runSpacing: 12,
           alignment: WrapAlignment.center,
-          children: _availableWords.map((word) {
-            final showPhonetics = ref
-                    .watch(appSettingsStateProvider)
-                    .value
-                    ?.showPhoneticsInGames ??
-                true;
+          children: _availableWords.map((seg) {
             return ActionChip(
               label: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(word, style: const TextStyle(fontSize: 18)),
+                  Text(seg, style: const TextStyle(fontSize: 18)),
                   if (showPhonetics)
-                    Text(_getPhonetic(word),
-                        style:
-                            const TextStyle(fontSize: 10, color: Colors.grey)),
+                    Text(_getPhonetic(seg),
+                        style: const TextStyle(fontSize: 10, color: Colors.grey)),
                 ],
               ),
               backgroundColor: Theme.of(context).colorScheme.surface,
@@ -236,8 +246,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
               ),
               onPressed: () {
                 setState(() {
-                  _availableWords.remove(word);
-                  _selectedWords.add(word);
+                  _availableWords.remove(seg);
+                  _selectedWords.add(seg);
                 });
               },
             );
@@ -249,7 +259,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
           style: ElevatedButton.styleFrom(
             minimumSize: const Size(double.infinity, 50),
           ),
-          child: Text(AppTexts.checkButton(ref.read(languageProvider))),
+          child: Text(AppTexts.checkButton(lang)),
         ),
         const SizedBox(height: 16),
       ],

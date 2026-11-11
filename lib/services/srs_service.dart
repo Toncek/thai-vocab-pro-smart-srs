@@ -79,6 +79,38 @@ class SrsService {
     );
   }
 
+  /// Applies one review to a [SentenceProgressData] using the same canonical scheduling policy.
+  SentenceProgressData reviewSentence(
+    SentenceProgressData current,
+    int rating, {
+    DateTime? now,
+  }) {
+    final cardEquivalent = CardProgressData(
+      wordId: current.sentenceId,
+      easeFactor: current.easeFactor,
+      interval: current.interval,
+      repetitions: current.repetitions,
+      nextReviewDate: current.nextReviewDate,
+      isHidden: current.isHidden,
+      lastRating: current.lastRating,
+      isSynced: false,
+      lapseCount: current.lapseCount,
+      lastReviewedAt: current.lastReviewedAt,
+    );
+    final reviewed = review(cardEquivalent, rating, now: now);
+    return SentenceProgressData(
+      sentenceId: current.sentenceId,
+      easeFactor: reviewed.easeFactor,
+      interval: reviewed.interval,
+      repetitions: reviewed.repetitions,
+      nextReviewDate: reviewed.nextReviewDate,
+      isHidden: reviewed.isHidden,
+      lastRating: reviewed.lastRating,
+      lapseCount: reviewed.lapseCount,
+      lastReviewedAt: reviewed.lastReviewedAt,
+    );
+  }
+
   double _nextEaseFactor(double easeFactor, int rating) {
     final q = 4 - rating;
     final delta = 0.1 - q * (0.08 + q * 0.02);

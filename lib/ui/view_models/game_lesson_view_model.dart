@@ -1,24 +1,107 @@
+import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/data/repositories/vocab_repository.dart';
-import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 
 enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening }
 
-class GameQuestion {
-  final Word word;
+sealed class LessonQuestion {
   final GameType type;
-  bool passedOnFirstTry = true;
+  bool passedOnFirstTry;
 
-  GameQuestion(this.word, this.type);
+  LessonQuestion(this.type, {this.passedOnFirstTry = true});
+
+  LessonQuestion cloneForRetry();
+}
+
+class WordQuestion extends LessonQuestion {
+  final Word word;
+  final bool isReview;
+
+  WordQuestion({
+    required this.word,
+    required GameType type,
+    this.isReview = false,
+    bool passedOnFirstTry = true,
+  }) : super(type, passedOnFirstTry: passedOnFirstTry);
+
+  @override
+  WordQuestion cloneForRetry() => WordQuestion(
+        word: word,
+        type: type,
+        isReview: isReview,
+        passedOnFirstTry: false,
+      );
+}
+
+class SentenceQuestion extends LessonQuestion {
+  final Sentence sentence;
+  final List<String> segments;
+  final bool isReview;
+
+  SentenceQuestion({
+    required this.sentence,
+    required this.segments,
+    required GameType type,
+    this.isReview = false,
+    bool passedOnFirstTry = true,
+  }) : super(type, passedOnFirstTry: passedOnFirstTry);
+
+  @override
+  SentenceQuestion cloneForRetry() => SentenceQuestion(
+        sentence: sentence,
+        segments: segments,
+        type: type,
+        isReview: isReview,
+        passedOnFirstTry: false,
+      );
+}
+
+class DialogueQuestion extends LessonQuestion {
+  final String sceneId;
+  final String questionId;
+  final Word? focusWord;
+  final bool isReview;
+
+  DialogueQuestion({
+    required this.sceneId,
+    required this.questionId,
+    this.focusWord,
+    required GameType type,
+    this.isReview = false,
+    bool passedOnFirstTry = true,
+  }) : super(type, passedOnFirstTry: passedOnFirstTry);
+
+  @override
+  DialogueQuestion cloneForRetry() => DialogueQuestion(
+        sceneId: sceneId,
+        questionId: questionId,
+        focusWord: focusWord,
+        type: type,
+        isReview: isReview,
+        passedOnFirstTry: false,
+      );
+}
+
+typedef GameQuestion = LessonQuestion;
+
+extension LessonQuestionExtension on LessonQuestion {
+  Word? get word {
+    final self = this;
+    if (self is WordQuestion) return self.word;
+    if (self is DialogueQuestion) return self.focusWord;
+    return null;
+  }
 }
 
 class GameLessonState {
   final List<Word> chapterWords;
-  final List<GameQuestion> queue;
+  final List<LessonQuestion> queue;
   final int currentIndex;
   final int streak;
   final int xp;
@@ -33,9 +116,12 @@ class GameLessonState {
     this.isFinished = false,
   });
 
+  List<Word> get practicedWords =>
+      queue.whereType<WordQuestion>().map((q) => q.word).toSet().toList();
+
   GameLessonState copyWith({
     List<Word>? chapterWords,
-    List<GameQuestion>? queue,
+    List<LessonQuestion>? queue,
     int? currentIndex,
     int? streak,
     int? xp,
@@ -61,6 +147,21 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     return const AsyncValue.loading();
   }
 
+  static List<List<T>> partitionFourWay<T>(List<T> items) {
+    final total = items.length;
+    final base = total ~/ 4;
+    final remainder = total % 4;
+    final partitions = <List<T>>[];
+    int currentStart = 0;
+    for (int node = 0; node < 4; node++) {
+      final size = base + (node < remainder ? 1 : 0);
+      final end = currentStart + size;
+      partitions.add(items.sublist(currentStart, end));
+      currentStart = end;
+    }
+    return partitions;
+  }
+
   Future<void> initialize(int chapterId, int nodeIndex) async {
     this.chapterId = chapterId;
     this.nodeIndex = nodeIndex;
@@ -78,86 +179,99 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       final wordIds = words.map((w) => w.id).toList();
       final progressMap = await repo.getProgressForWords(wordIds);
 
-      // Sort words: prioritize unseen (lastRating == null), then lower intervals
-      final sortedWords = List<Word>.from(words)..sort((a, b) {
-        final pa = progressMap[a.id];
-        final pb = progressMap[b.id];
-        final aSeen = pa != null && pa.lastRating != null;
-        final bSeen = pb != null && pb.lastRating != null;
+      final partitions = partitionFourWay(words);
+      final safeNode = nodeIndex.clamp(0, 3);
+      List<Word> batchWords = partitions[safeNode];
+      bool isFallbackReview = false;
 
-        if (!aSeen && bSeen) return -1;
-        if (aSeen && !bSeen) return 1;
-        if (aSeen && bSeen) return pa.interval.compareTo(pb.interval);
-        return 0;
-      });
-
-      // Dynamic chunking: calculate batch based on nodeIndex
-      // The total chapter words should be partitioned into 4 batches since there are 4 nodes
-      // If there are less than 4 words, use what we have. Otherwise roughly size/4 per node.
-      final int length = sortedWords.length;
-      final int batchSize = (length / 4).ceil().clamp(3, 4).toInt();
-      final startIndex = length > 0 ? (nodeIndex * batchSize) % length : 0;
-      final limitedWords = <Word>[];
-      if (length > 0) {
-        for (int i = 0; i < batchSize; i++) {
-          final index = (startIndex + i) % length;
-          if (limitedWords.length < length) { // Prevent duplicates if sortedWords < batchSize
-              limitedWords.add(sortedWords[index]);
-          }
-        }
+      if (batchWords.isEmpty && words.isNotEmpty) {
+        batchWords = words.take(4).toList();
+        isFallbackReview = true;
       }
 
-      final queue = <GameQuestion>[];
+      final queue = <LessonQuestion>[];
 
-      // Introduce new words only if they haven't been seen yet
-      final unseenWords = limitedWords.where((word) {
-        final p = progressMap[word.id];
+      // Introduce unseen words
+      final unseenWords = batchWords.where((w) {
+        final p = progressMap[w.id];
         return p == null || p.lastRating == null;
       }).toList();
 
-      for (var word in unseenWords) {
-        queue.add(GameQuestion(word, GameType.intro));
+      for (final word in unseenWords) {
+        queue.add(WordQuestion(word: word, type: GameType.intro, isReview: isFallbackReview));
       }
 
-      // Based on nodeIndex, isolate games:
-      // Node 0: Vocabulary (MatchPairs, Story)
-      // Node 1: Syllables (Lego)
-      // Node 2: Tracing (Tracing)
-      // Node 3: Listening (Listening)
-      
-      if (nodeIndex == 0) {
+      if (safeNode == 0) {
         final Set<String> seenTh = {};
         final Set<String> seenTr = {};
-        for (var word in limitedWords) {
+        for (final word in batchWords) {
           final tr = word.sk.isNotEmpty ? word.sk : word.cz;
           if (word.th.length <= 18 && !seenTh.contains(word.th) && !seenTr.contains(tr)) {
             seenTh.add(word.th);
             seenTr.add(tr);
-            queue.add(GameQuestion(word, GameType.matchPairs));
+            queue.add(WordQuestion(
+              word: word,
+              type: GameType.matchPairs,
+              isReview: isFallbackReview,
+            ));
           }
         }
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.story));
+        for (final word in batchWords) {
+          queue.add(WordQuestion(
+            word: word,
+            type: GameType.story,
+            isReview: isFallbackReview,
+          ));
         }
-      } else if (nodeIndex == 1) {
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.lego));
+      } else if (safeNode == 1) {
+        for (final word in batchWords) {
+          queue.add(WordQuestion(
+            word: word,
+            type: GameType.lego,
+            isReview: isFallbackReview,
+          ));
         }
-      } else if (nodeIndex == 2) {
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.tracing));
+      } else if (safeNode == 2) {
+        for (final word in batchWords) {
+          queue.add(WordQuestion(
+            word: word,
+            type: GameType.tracing,
+            isReview: isFallbackReview,
+          ));
         }
-      } else if (nodeIndex == 3) {
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.listening));
+
+        final sentences = await repo.getSentencesForChapter(chapterId);
+        for (final s in sentences) {
+          if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
+            try {
+              final List<dynamic> raw = json.decode(s.segmentsJson!) as List<dynamic>;
+              final segments = raw.map((e) => e.toString()).toList();
+              if (segments.isNotEmpty) {
+                queue.add(SentenceQuestion(
+                  sentence: s,
+                  segments: segments,
+                  type: GameType.sentenceBank,
+                ));
+              }
+            } catch (_) {}
+          }
         }
       } else {
-        // Fallback to match pairs and story for unknown nodes
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.matchPairs));
+        for (final word in batchWords) {
+          queue.add(WordQuestion(
+            word: word,
+            type: GameType.listening,
+            isReview: isFallbackReview,
+          ));
         }
-        for (var word in limitedWords) {
-          queue.add(GameQuestion(word, GameType.story));
+        for (final word in batchWords) {
+          queue.add(DialogueQuestion(
+            sceneId: 'ch${chapterId.toString().padLeft(2, '0')}_node3',
+            questionId: 'q_${chapterId}_3',
+            focusWord: word,
+            type: GameType.story,
+            isReview: isFallbackReview,
+          ));
         }
       }
 
@@ -175,42 +289,98 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     final repo = ref.read(vocabRepositoryProvider);
     final srs = ref.read(srsServiceProvider);
 
-    final progressMap = await repo.getProgressForWords([currentQuestion.word.id]);
-    final currentProgress = progressMap[currentQuestion.word.id] ?? CardProgressData(
-      wordId: currentQuestion.word.id,
-      easeFactor: 2.5,
-      interval: 0,
-      repetitions: 0,
-      nextReviewDate: DateTime.now(),
-      isHidden: false,
-      isSynced: false,
-      lapseCount: 0,
-    );
+    if (currentQuestion is WordQuestion) {
+      final word = currentQuestion.word;
+      final progressMap = await repo.getProgressForWords([word.id]);
+      final currentProgress = progressMap[word.id] ??
+          CardProgressData(
+            wordId: word.id,
+            easeFactor: 2.5,
+            interval: 0,
+            repetitions: 0,
+            nextReviewDate: DateTime.now(),
+            isHidden: false,
+            isSynced: false,
+            lapseCount: 0,
+          );
+
+      if (isCorrect) {
+        final rating = currentQuestion.passedOnFirstTry ? 3 : 2;
+        final newProgress = srs.review(currentProgress, rating);
+        await repo.updateCardProgress(newProgress);
+      } else {
+        currentQuestion.passedOnFirstTry = false;
+        final newProgress = srs.review(currentProgress, 0);
+        await repo.updateCardProgress(newProgress);
+      }
+    } else if (currentQuestion is SentenceQuestion) {
+      final sentence = currentQuestion.sentence;
+      final progressMap = await repo.getProgressForSentences([sentence.id]);
+      final currentProgress = progressMap[sentence.id] ??
+          SentenceProgressData(
+            sentenceId: sentence.id,
+            easeFactor: 2.5,
+            interval: 0,
+            repetitions: 0,
+            nextReviewDate: DateTime.now(),
+            isHidden: false,
+            lapseCount: 0,
+          );
+
+      if (isCorrect) {
+        final rating = currentQuestion.passedOnFirstTry ? 3 : 2;
+        final newProgress = srs.reviewSentence(currentProgress, rating);
+        await repo.updateSentenceProgress(newProgress);
+      } else {
+        currentQuestion.passedOnFirstTry = false;
+        final newProgress = srs.reviewSentence(currentProgress, 0);
+        await repo.updateSentenceProgress(newProgress);
+      }
+    } else if (currentQuestion is DialogueQuestion && currentQuestion.focusWord != null) {
+      final word = currentQuestion.focusWord!;
+      final progressMap = await repo.getProgressForWords([word.id]);
+      final currentProgress = progressMap[word.id] ??
+          CardProgressData(
+            wordId: word.id,
+            easeFactor: 2.5,
+            interval: 0,
+            repetitions: 0,
+            nextReviewDate: DateTime.now(),
+            isHidden: false,
+            isSynced: false,
+            lapseCount: 0,
+          );
+
+      if (isCorrect) {
+        final rating = currentQuestion.passedOnFirstTry ? 3 : 2;
+        final newProgress = srs.review(currentProgress, rating);
+        await repo.updateCardProgress(newProgress);
+      } else {
+        currentQuestion.passedOnFirstTry = false;
+        final newProgress = srs.review(currentProgress, 0);
+        await repo.updateCardProgress(newProgress);
+      }
+    }
 
     if (isCorrect) {
-      final newProgress = currentQuestion.passedOnFirstTry
-          ? srs.review(currentProgress, 3)
-          : srs.review(currentProgress, 2);
-      await repo.updateCardProgress(newProgress);
-
       final nextIndex = currentState.currentIndex + 1;
       if (nextIndex >= currentState.queue.length) {
-        // Finalize all words practiced in this lesson to guarantee lastRating != null
-        final practicedWords = currentState.queue.map((q) => q.word).toSet().toList();
+        final practicedWords = currentState.practicedWords;
         final finalProgressMap = await repo.getProgressForWords(practicedWords.map((w) => w.id).toList());
         for (final w in practicedWords) {
           final p = finalProgressMap[w.id];
           if (p == null || p.lastRating == null) {
-            final defProgress = p ?? CardProgressData(
-              wordId: w.id,
-              easeFactor: 2.5,
-              interval: 0,
-              repetitions: 0,
-              nextReviewDate: DateTime.now(),
-              isHidden: false,
-              isSynced: false,
-              lapseCount: 0,
-            );
+            final defProgress = p ??
+                CardProgressData(
+                  wordId: w.id,
+                  easeFactor: 2.5,
+                  interval: 0,
+                  repetitions: 0,
+                  nextReviewDate: DateTime.now(),
+                  isHidden: false,
+                  isSynced: false,
+                  lapseCount: 0,
+                );
             await repo.updateCardProgress(srs.review(defProgress, 3));
           }
         }
@@ -218,6 +388,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         final cId = chapterId;
         final nId = nodeIndex;
         if (cId != null && nId != null) {
+          await ref.read(storyServiceProvider).completeNode(cId, nId);
           await ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(cId, nId);
         }
         await ref.read(streakServiceProvider).incrementCardsToday();
@@ -238,11 +409,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       }
     } else {
       currentQuestion.passedOnFirstTry = false;
-      final newProgress = srs.review(currentProgress, 0);
-      await repo.updateCardProgress(newProgress);
-
-      final newQueue = List<GameQuestion>.from(currentState.queue);
-      newQueue.add(GameQuestion(currentQuestion.word, currentQuestion.type));
+      final newQueue = List<LessonQuestion>.from(currentState.queue);
+      newQueue.add(currentQuestion.cloneForRetry());
 
       state = AsyncValue.data(currentState.copyWith(
         streak: 0,
@@ -253,6 +421,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
   }
 }
 
-final gameLessonProvider = NotifierProvider<GameLessonViewModel, AsyncValue<GameLessonState>>(
+final gameLessonProvider =
+    NotifierProvider<GameLessonViewModel, AsyncValue<GameLessonState>>(
   GameLessonViewModel.new,
 );

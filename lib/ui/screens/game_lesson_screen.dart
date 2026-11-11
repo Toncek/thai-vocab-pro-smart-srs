@@ -149,7 +149,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             return VictorySummaryWidget(
               xp: state.xp,
               streak: state.streak,
-              practicedWords: state.queue.map((q) => q.word).toSet().toList(),
+              practicedWords: state.practicedWords,
               onContinue: () {
                 ref.invalidate(homeChaptersProvider);
                 ref.invalidate(streakProvider);
@@ -201,8 +201,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         _lastAnswerCorrect = null;
       });
       ref.read(gameLessonProvider.notifier).submitAnswer(wasCorrect);
-      if (!wasCorrect) {
-        WordBottomSheet.show(context, ref, question.word);
+      if (!wasCorrect && question.word != null) {
+        WordBottomSheet.show(context, ref, question.word!);
       }
     }
 
@@ -212,31 +212,50 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       });
     }
 
-    final key = ValueKey('step_${currentIndex}_${question.word.id}_${question.type.name}');
+    final keyId = question is WordQuestion
+        ? 'w_${question.word.id}'
+        : (question is SentenceQuestion
+            ? 's_${question.sentence.id}'
+            : 'q_$currentIndex');
+    final key = ValueKey('step_${currentIndex}_${keyId}_${question.type.name}');
 
     Widget content;
-    switch (question.type) {
-      case GameType.intro:
-        content = WordIntroCard(key: key, word: question.word, onContinue: () => onAnswer(true));
-        break;
-      case GameType.story:
-        content = StoryEncounterGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
-      case GameType.tracing:
-        content = CharacterTracingWidget(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
-      case GameType.lego:
-        content = SyllableLegoGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
-      case GameType.matchPairs:
-        content = MatchPairsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
-      case GameType.sentenceBank:
-        content = SentenceWordBankGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
-      case GameType.listening:
-        content = ListeningEarsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
-        break;
+    if (question is SentenceQuestion) {
+      content = SentenceWordBankGame(
+        key: key,
+        sentence: question.sentence,
+        segments: question.segments,
+        chapterWords: chapterWords,
+        onAnswer: onAnswer,
+      );
+    } else if (question is WordQuestion) {
+      switch (question.type) {
+        case GameType.intro:
+          content = WordIntroCard(key: key, word: question.word, onContinue: () => onAnswer(true));
+          break;
+        case GameType.story:
+          content = StoryEncounterGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+        case GameType.tracing:
+          content = CharacterTracingWidget(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+        case GameType.lego:
+          content = SyllableLegoGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+        case GameType.matchPairs:
+          content = MatchPairsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+        case GameType.sentenceBank:
+          content = SentenceWordBankGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+        case GameType.listening:
+          content = ListeningEarsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          break;
+      }
+    } else if (question is DialogueQuestion && question.focusWord != null) {
+      content = StoryEncounterGame(key: key, word: question.focusWord!, chapterWords: chapterWords, onAnswer: onAnswer);
+    } else {
+      content = const SizedBox.shrink();
     }
 
     if (_lastAnswerCorrect != null) {
@@ -261,7 +280,17 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        _lastAnswerCorrect! ? AppTexts.correct(ref.watch(languageProvider)) : AppTexts.wrongAnswerWithDetail(ref.watch(languageProvider), question.word.sk.isNotEmpty ? question.word.sk : question.word.cz),
+                        _lastAnswerCorrect!
+                            ? AppTexts.correct(ref.watch(languageProvider))
+                            : (question is WordQuestion
+                                ? AppTexts.wrongAnswerWithDetail(
+                                    ref.watch(languageProvider),
+                                    question.word.sk.isNotEmpty ? question.word.sk : question.word.cz)
+                                : (question is SentenceQuestion
+                                    ? AppTexts.wrongAnswerWithDetail(
+                                        ref.watch(languageProvider),
+                                        question.sentence.sk.isNotEmpty ? question.sentence.sk : question.sentence.cz)
+                                    : AppTexts.wrong(ref.watch(languageProvider)))),
                         style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _lastAnswerCorrect! ? Colors.green.shade800 : Colors.red.shade800),
                       ),
                     ),

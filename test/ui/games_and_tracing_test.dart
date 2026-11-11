@@ -218,15 +218,16 @@ void main() {
     expect(state2.queue[0].type, GameType.intro);
     expect(state2.queue[3].type, GameType.tracing);
 
-    // --- NODE 3: Listening ---
+    // --- NODE 3: Listening & Dialogue ---
     final viewModel3 = container.read(gameLessonProvider.notifier);
     await viewModel3.initialize(1, 3);
     final state3 = container.read(gameLessonProvider).value!;
     
-    // 3 Intro, 3 Listening
-    expect(state3.queue.length, 6);
+    // 3 Intro, 3 Listening, 3 Dialogue
+    expect(state3.queue.length, 9);
     expect(state3.queue[0].type, GameType.intro);
     expect(state3.queue[3].type, GameType.listening);
+    expect(state3.queue[6].type, GameType.story);
   });
 
   testWidgets('WordIntroCard renders slow audio button with rate 0.6', (tester) async {
@@ -257,13 +258,23 @@ void main() {
 class MockVocabRepo implements VocabRepository {
   @override
   Future<List<Word>> getWordsForChapter(int chapterId) async {
-    return [
-      Word(id: 1, chapterId: 1, th: 'ก', cz: 'A', sk: 'A', czph: 'ko', skph: 'ko', en: ''),
-      Word(id: 2, chapterId: 1, th: 'ข', cz: 'B', sk: 'B', czph: 'kho', skph: 'kho', en: ''),
-      Word(id: 3, chapterId: 1, th: 'ค', cz: 'C', sk: 'C', czph: 'kho', skph: 'kho', en: ''),
-      Word(id: 4, chapterId: 1, th: 'ง', cz: 'D', sk: 'D', czph: 'ngo', skph: 'ngo', en: ''),
-    ];
+    return List.generate(
+      12,
+      (i) => Word(
+        id: i + 1,
+        chapterId: 1,
+        th: 'คำ${i + 1}',
+        cz: 'Slovo ${i + 1}',
+        sk: 'Slovo ${i + 1}',
+        czph: 'kham ${i + 1}',
+        skph: 'kham ${i + 1}',
+        en: '',
+      ),
+    );
   }
+
+  @override
+  Future<List<Sentence>> getSentencesForChapter(int chapterId) async => [];
 
   @override
   Future<Map<int, CardProgressData>> getProgressForWords(List<int> wordIds) async {
