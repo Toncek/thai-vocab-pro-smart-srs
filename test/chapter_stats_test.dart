@@ -35,6 +35,7 @@ void main() {
       nextReviewDate: DateTime.now(),
       isHidden: true,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     // word 2: new
@@ -50,6 +51,7 @@ void main() {
       isHidden: false,
       lastRating: 3,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     // word 4: learning, due
@@ -62,6 +64,7 @@ void main() {
       isHidden: false,
       lastRating: 3,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     // word 5: learned, not due
@@ -74,6 +77,7 @@ void main() {
       isHidden: false,
       lastRating: 4,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     // word 6: learned, due
@@ -86,6 +90,7 @@ void main() {
       isHidden: false,
       lastRating: 4,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     final stats = await repo.getChapterStats(1);

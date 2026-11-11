@@ -271,6 +271,7 @@ class VocabRepository {
         isHidden: false,
         lastRating: null,
         isSynced: false,
+        lapseCount: 0,
       );
     }
     return existing;
@@ -434,6 +435,7 @@ class VocabRepository {
       isHidden: false,
       lastRating: null,
       isSynced: false,
+      lapseCount: 0,
     );
 
     await updateCardProgress(progress.copyWith(isHidden: hidden));

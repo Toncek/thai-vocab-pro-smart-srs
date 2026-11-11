@@ -50,6 +50,7 @@ void main() {
           isHidden: false,
           lastRating: 2,
           isSynced: false,
+          lapseCount: 0,
         ));
 
     // Select chapter 1

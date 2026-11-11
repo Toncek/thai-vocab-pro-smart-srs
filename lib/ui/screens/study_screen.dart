@@ -333,6 +333,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           isHidden: false,
           lastRating: null,
           isSynced: false,
+          lapseCount: 0,
         );
 
     final srsService = ref.read(srsServiceProvider);
@@ -385,6 +386,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           isHidden: false,
           lastRating: null,
           isSynced: false,
+          lapseCount: 0,
         );
 
     _pendingProgress[word.id] = currentProgress.copyWith(

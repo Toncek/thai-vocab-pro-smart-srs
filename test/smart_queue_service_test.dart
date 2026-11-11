@@ -43,6 +43,7 @@ void main() {
       isHidden: false,
       lastRating: 3,
       isSynced: false,
+      lapseCount: 0,
     ));
 
     await queueService.initialize();
@@ -87,6 +88,7 @@ void main() {
       isHidden: false,
       lastRating: 3,
       isSynced: false,
+      lapseCount: 0,
     ));
     // Word 2: New card
     await db.into(db.words).insert(WordsCompanion.insert(

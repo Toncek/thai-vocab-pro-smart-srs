@@ -62,6 +62,9 @@ class SrsService {
       newNextReviewDate = clock.add(Duration(days: newInterval));
     }
 
+    final bool isLapse = rating == 0 || (rating == 2 && current.interval >= 7);
+    final int newLapseCount = isLapse ? current.lapseCount + 1 : current.lapseCount;
+
     return CardProgressData(
       wordId: current.wordId,
       easeFactor: newEase,
@@ -71,6 +74,8 @@ class SrsService {
       isHidden: current.isHidden,
       lastRating: rating,
       isSynced: false,
+      lapseCount: newLapseCount,
+      lastReviewedAt: clock,
     );
   }
 

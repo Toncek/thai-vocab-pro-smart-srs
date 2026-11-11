@@ -43,6 +43,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
         // Learning
         CardProgressData(
@@ -53,6 +54,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
         CardProgressData(
           wordId: 3,
@@ -62,6 +64,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
         // Review
         CardProgressData(
@@ -72,6 +75,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
         CardProgressData(
           wordId: 5,
@@ -81,6 +85,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
         // Mastered
         CardProgressData(
@@ -91,6 +96,7 @@ void main() {
           nextReviewDate: now,
           isHidden: false,
           isSynced: true,
+          lapseCount: 0,
         ),
       ];
 
@@ -113,13 +119,13 @@ void main() {
         final now = DateTime.now();
         final cards = [
             CardProgressData(
-                wordId: 1, easeFactor: 2.5, interval: 25, repetitions: 3, nextReviewDate: now, isHidden: false, isSynced: true
+                wordId: 1, easeFactor: 2.5, interval: 25, repetitions: 3, nextReviewDate: now, isHidden: false, isSynced: true, lapseCount: 0
             ),
             CardProgressData(
-                wordId: 2, easeFactor: 2.5, interval: 30, repetitions: 4, nextReviewDate: now, isHidden: false, isSynced: true
+                wordId: 2, easeFactor: 2.5, interval: 30, repetitions: 4, nextReviewDate: now, isHidden: false, isSynced: true, lapseCount: 0
             ),
             CardProgressData(
-                wordId: 3, easeFactor: 2.5, interval: 5, repetitions: 1, nextReviewDate: now, isHidden: false, isSynced: true
+                wordId: 3, easeFactor: 2.5, interval: 5, repetitions: 1, nextReviewDate: now, isHidden: false, isSynced: true, lapseCount: 0
             ), // not mastered enough
         ];
         

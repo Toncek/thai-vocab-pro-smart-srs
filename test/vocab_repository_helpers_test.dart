@@ -20,6 +20,7 @@ void main() {
         isHidden: false,
         lastRating: null,
         isSynced: false,
+        lapseCount: 0,
       );
       expect(isNewCard(p), isTrue);
       expect(isLearningCard(p), isFalse);
@@ -37,6 +38,7 @@ void main() {
         isHidden: false,
         lastRating: 2,
         isSynced: false,
+        lapseCount: 0,
       );
       final p6 = CardProgressData(
         wordId: 1,
@@ -47,6 +49,7 @@ void main() {
         isHidden: false,
         lastRating: 3,
         isSynced: false,
+        lapseCount: 0,
       );
 
       expect(isLearningCard(p0), isTrue);
@@ -68,6 +71,7 @@ void main() {
         isHidden: false,
         lastRating: 3,
         isSynced: false,
+        lapseCount: 0,
       );
       final p100 = CardProgressData(
         wordId: 1,
@@ -78,6 +82,7 @@ void main() {
         isHidden: false,
         lastRating: 4,
         isSynced: false,
+        lapseCount: 0,
       );
 
       expect(isLearnedCard(p7), isTrue);
@@ -100,6 +105,7 @@ void main() {
         isHidden: false,
         lastRating: 3,
         isSynced: false,
+        lapseCount: 0,
       );
       final exactDue = CardProgressData(
         wordId: 1,
@@ -110,6 +116,7 @@ void main() {
         isHidden: false,
         lastRating: 3,
         isSynced: false,
+        lapseCount: 0,
       );
       final notDue = CardProgressData(
         wordId: 1,
@@ -120,6 +127,7 @@ void main() {
         isHidden: false,
         lastRating: 3,
         isSynced: false,
+        lapseCount: 0,
       );
 
       expect(isDueCard(due, now), isTrue);

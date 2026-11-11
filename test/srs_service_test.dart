@@ -28,6 +28,7 @@ void main() {
       isHidden: false,
       lastRating: null,
       isSynced: true,
+      lapseCount: 0,
     );
   }
 

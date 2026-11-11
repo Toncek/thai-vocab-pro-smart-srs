@@ -77,6 +77,7 @@ class StudyViewModel extends Notifier<StudySessionState> {
           isHidden: false,
           lastRating: null,
           isSynced: false,
+          lapseCount: 0,
         );
 
     final updatedProgress = _srsService.review(currentProgress, rating);

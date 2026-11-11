@@ -76,6 +76,7 @@ void main() {
       isHidden: false,
       lastRating: 4,
       isSynced: false,
+      lapseCount: 0,
     );
     await repo.updateCardProgress(progress1);
 

@@ -184,6 +184,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       nextReviewDate: DateTime.now(),
       isHidden: false,
       isSynced: false,
+      lapseCount: 0,
     );
 
     if (isCorrect) {
@@ -208,6 +209,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
               nextReviewDate: DateTime.now(),
               isHidden: false,
               isSynced: false,
+              lapseCount: 0,
             );
             await repo.updateCardProgress(srs.review(defProgress, 3));
           }
