@@ -24,7 +24,8 @@ class ChapterDetailScreen extends ConsumerStatefulWidget {
   final String chapterName;
 
   @override
-  ConsumerState<ChapterDetailScreen> createState() => _ChapterDetailScreenState();
+  ConsumerState<ChapterDetailScreen> createState() =>
+      _ChapterDetailScreenState();
 }
 
 class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
@@ -58,7 +59,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       body: wordsAsync.when(
         data: (words) => progressAsync.when(
           data: (progressMap) => statsAsync.when(
-            data: (stats) => _buildContent(context, words, progressMap, stats, lang, matchingModule),
+            data: (stats) => _buildContent(
+                context, words, progressMap, stats, lang, matchingModule),
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (e, _) => Center(child: Text('Error: $e')),
           ),
@@ -99,15 +101,21 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                 const SizedBox(height: 24),
                 // Primary Actions
                 ElevatedButton(
-                  onPressed: hasWordsToReview ? () => _startReview(context, dueOnly: true) : null,
+                  onPressed: hasWordsToReview
+                      ? () => _startReview(context, dueOnly: true)
+                      : null,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.themePrimary,
                   ),
-                  child: Text(hasWordsToReview ? 'Spustiť opakovanie (${stats.due})' : 'Všetko zopakované 🎉'),
+                  child: Text(hasWordsToReview
+                      ? 'Spustiť opakovanie (${stats.due})'
+                      : 'Všetko zopakované 🎉'),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                  onPressed: canPracticeAll ? () => _startReview(context, dueOnly: false) : null,
+                  onPressed: canPracticeAll
+                      ? () => _startReview(context, dueOnly: false)
+                      : null,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: context.themePrimary,
                     side: BorderSide(color: context.themePrimary, width: 2),
@@ -140,18 +148,35 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   physics: const NeverScrollableScrollPhysics(),
                   childAspectRatio: 2.5,
                   children: [
-                    _StatCard(label: AppTexts.newCards(lang), count: stats.newWords, color: context.statusColors.newCards),
-                    _StatCard(label: AppTexts.dueCards(lang), count: stats.due, color: context.statusColors.reviewDue),
-                    _StatCard(label: 'Učím sa', count: stats.learning, color: const Color(0xFF3B82F6)),
-                    _StatCard(label: AppTexts.learnedCards(lang), count: stats.learned, color: context.statusColors.learned),
+                    _StatCard(
+                        label: AppTexts.newCards(lang),
+                        count: stats.newWords,
+                        color: context.statusColors.newCards),
+                    _StatCard(
+                        label: AppTexts.dueCards(lang),
+                        count: stats.due,
+                        color: context.statusColors.reviewDue),
+                    _StatCard(
+                        label: 'Učím sa',
+                        count: stats.learning,
+                        color: const Color(0xFF3B82F6)),
+                    _StatCard(
+                        label: AppTexts.learnedCards(lang),
+                        count: stats.learned,
+                        color: context.statusColors.learned),
                     GestureDetector(
-                      onLongPress: stats.hidden > 0 ? () => _confirmResetHidden(context) : null,
-                      child: _StatCard(label: 'Skryté', count: stats.hidden, color: context.statusColors.hidden),
+                      onLongPress: stats.hidden > 0
+                          ? () => _confirmResetHidden(context)
+                          : null,
+                      child: _StatCard(
+                          label: 'Skryté',
+                          count: stats.hidden,
+                          color: context.statusColors.hidden),
                     ),
                   ],
                 ),
                 const SizedBox(height: 40),
-                
+
                 Text(
                   AppTexts.wordsLabel(lang),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -163,17 +188,19 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
             ),
           ),
         ),
-        
+
         // Script Learning Section
         if (matchingModule != null && matchingModule.consonants.isNotEmpty)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => GameLessonScreen(chapterId: widget.chapterId, nodeIndex: 0),
+                      builder: (_) => GameLessonScreen(
+                          chapterId: widget.chapterId, nodeIndex: 0),
                     ),
                   );
                 },
@@ -197,7 +224,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   final word = words[index];
                   final progress = progressMap[word.id];
                   final isHidden = progress?.isHidden == true;
-                  
+
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: _WordRow(
@@ -215,10 +242,13 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     );
   }
 
-  Future<void> _startReview(BuildContext context, {required bool dueOnly}) async {
+  Future<void> _startReview(BuildContext context,
+      {required bool dueOnly}) async {
     final words = dueOnly
         ? await ref.read(vocabRepositoryProvider).getAllDueWords()
-        : await ref.read(vocabRepositoryProvider).getStudyWordsForChapter(widget.chapterId);
+        : await ref
+            .read(vocabRepositoryProvider)
+            .getStudyWordsForChapter(widget.chapterId);
 
     if (!context.mounted) return;
 
@@ -244,12 +274,15 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       builder: (context) {
         return AlertDialog(
           title: const Text('Obnoviť skryté karty?'),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          content: const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          content:
+              const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: Text('Zrušiť', style: TextStyle(color: context.themeTextSecondary)),
+              child: Text('Zrušiť',
+                  style: TextStyle(color: context.themeTextSecondary)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.of(context).pop(true),
@@ -263,11 +296,12 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
       },
     ).then((confirmed) {
       if (confirmed == true) {
-        ref.read(vocabRepositoryProvider).resetHiddenWordsInChapter(widget.chapterId);
+        ref
+            .read(vocabRepositoryProvider)
+            .resetHiddenWordsInChapter(widget.chapterId);
       }
     });
   }
-
 }
 
 class _StatCard extends StatelessWidget {
@@ -342,8 +376,10 @@ class _WordRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(languageProvider);
     final primaryText = AppTexts.primaryText(lang, word.sk, word.cz, word.en);
-    final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final secondaryText =
+        AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
+    final showSecondary =
+        secondaryText != primaryText && secondaryText.isNotEmpty;
     return Card(
       elevation: 0,
       color: context.themeSurface,
@@ -368,17 +404,19 @@ class _WordRow extends ConsumerWidget {
                         primaryText,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
-                              decoration: isHidden ? TextDecoration.lineThrough : null,
+                              decoration:
+                                  isHidden ? TextDecoration.lineThrough : null,
                             ),
                       ),
                       if (showSecondary) ...[
                         const SizedBox(height: 2),
                         Text(
                           secondaryText,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: context.themeTextSecondary,
-                                fontStyle: FontStyle.italic,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: context.themeTextSecondary,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                         ),
                       ],
                     ],

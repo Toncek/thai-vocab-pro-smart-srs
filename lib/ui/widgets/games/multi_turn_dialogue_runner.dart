@@ -26,10 +26,12 @@ class MultiTurnDialogueRunner extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<MultiTurnDialogueRunner> createState() => _MultiTurnDialogueRunnerState();
+  ConsumerState<MultiTurnDialogueRunner> createState() =>
+      _MultiTurnDialogueRunnerState();
 }
 
-class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunner> {
+class _MultiTurnDialogueRunnerState
+    extends ConsumerState<MultiTurnDialogueRunner> {
   int _currentStepIndex = 0; // 0..lines.length-1, then question
   bool _showingQuestion = false;
   StoryChoice? _selectedChoice;
@@ -107,7 +109,9 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
   }
 
   void _onQuestionResolved() async {
-    await ref.read(storyServiceProvider).completeNode(widget.chapterId, widget.nodeIndex);
+    await ref
+        .read(storyServiceProvider)
+        .completeNode(widget.chapterId, widget.nodeIndex);
     widget.onAnswer(true);
   }
 
@@ -123,24 +127,34 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
     final repo = ref.watch(storyContentRepositoryProvider);
     final lang = ref.watch(languageProvider);
     final act = repo.getActById(widget.scene.actId);
-    final showPhonetics = ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
-    final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
+    final showPhonetics =
+        ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+    final autoPlay =
+        ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
 
     final lineIds = widget.scene.openingLineIds;
-    final currentLineId = lineIds.isNotEmpty && _currentStepIndex < lineIds.length
-        ? lineIds[_currentStepIndex]
-        : null;
-    final currentLine = currentLineId != null ? repo.getDialogueLineById(currentLineId) : null;
+    final currentLineId =
+        lineIds.isNotEmpty && _currentStepIndex < lineIds.length
+            ? lineIds[_currentStepIndex]
+            : null;
+    final currentLine =
+        currentLineId != null ? repo.getDialogueLineById(currentLineId) : null;
 
-    if (currentLine != null && autoPlay && _lastPlayedLineId != currentLine.id && !_showingQuestion) {
+    if (currentLine != null &&
+        autoPlay &&
+        _lastPlayedLineId != currentLine.id &&
+        !_showingQuestion) {
       _lastPlayedLineId = currentLine.id;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _playLineAudio(currentLine);
       });
     }
 
-    final questionId = widget.scene.questionIds.isNotEmpty ? widget.scene.questionIds.first : null;
-    final question = questionId != null ? repo.getQuestionById(questionId) : null;
+    final questionId = widget.scene.questionIds.isNotEmpty
+        ? widget.scene.questionIds.first
+        : null;
+    final question =
+        questionId != null ? repo.getQuestionById(questionId) : null;
 
     return SingleChildScrollView(
       child: Column(
@@ -176,14 +190,19 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
               const SizedBox(width: 6),
               Text(
                 act?.title.forLocale(lang) ?? 'Kamzík\'s Thai Odyssey',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.themePrimary),
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: context.themePrimary),
               ),
             ],
           ),
           const SizedBox(height: 4),
           Text(
             widget.scene.objective.forLocale(lang),
-            style: TextStyle(fontSize: 14, color: Theme.of(context).textTheme.bodyMedium?.color),
+            style: TextStyle(
+                fontSize: 14,
+                color: Theme.of(context).textTheme.bodyMedium?.color),
           ),
         ],
       ),
@@ -198,10 +217,13 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
   ) {
     final isKamzik = line.speakerId == 'kamzik';
     final npc = !isKamzik ? repo.getNpcById(line.speakerId) : null;
-    final speakerName = isKamzik ? 'Kamzík' : (npc?.displayName.forLocale(lang) ?? line.speakerId);
+    final speakerName = isKamzik
+        ? 'Kamzík'
+        : (npc?.displayName.forLocale(lang) ?? line.speakerId);
 
     final phonetic = (lang == 'sk' || lang == 'skph') ? line.skph : line.czph;
-    final translation = lang == 'sk' ? line.sk : (lang == 'en' ? line.en : line.cz);
+    final translation =
+        lang == 'sk' ? line.sk : (lang == 'en' ? line.en : line.cz);
 
     return Card(
       elevation: 2,
@@ -221,8 +243,11 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
                       : CircleAvatar(
                           backgroundColor: Colors.teal.shade100,
                           child: Text(
-                            npc?.nameTh.isNotEmpty == true ? npc!.nameTh.characters.first : '?',
-                            style: GoogleFonts.sarabun(fontSize: 20, fontWeight: FontWeight.bold),
+                            npc?.nameTh.isNotEmpty == true
+                                ? npc!.nameTh.characters.first
+                                : '?',
+                            style: GoogleFonts.sarabun(
+                                fontSize: 20, fontWeight: FontWeight.bold),
                           ),
                         ),
                 ),
@@ -231,9 +256,13 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(speakerName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                      Text(speakerName,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 16)),
                       if (npc != null && npc.nameTh.isNotEmpty)
-                        Text(npc.nameTh, style: GoogleFonts.sarabun(fontSize: 12, color: Colors.grey.shade600)),
+                        Text(npc.nameTh,
+                            style: GoogleFonts.sarabun(
+                                fontSize: 12, color: Colors.grey.shade600)),
                     ],
                   ),
                 ),
@@ -242,7 +271,8 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
                   onPressed: () => _playLineAudio(line),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.pest_control_rodent, color: Colors.green),
+                  icon: const Icon(Icons.pest_control_rodent,
+                      color: Colors.green),
                   onPressed: () => _playLineAudio(line, rate: 0.6),
                 ),
               ],
@@ -250,29 +280,42 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
             const Divider(height: 24),
             Text(
               line.thai,
-              style: GoogleFonts.sarabun(fontSize: 22, fontWeight: FontWeight.w600, height: 1.5),
+              style: GoogleFonts.sarabun(
+                  fontSize: 22, fontWeight: FontWeight.w600, height: 1.5),
             ),
             if (showPhonetics && phonetic.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text(phonetic, style: TextStyle(fontSize: 13, color: Colors.teal.shade700, fontStyle: FontStyle.italic)),
+              Text(phonetic,
+                  style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.teal.shade700,
+                      fontStyle: FontStyle.italic)),
             ],
             if (_showTranslation && translation.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text(translation, style: const TextStyle(fontSize: 15, color: Colors.grey)),
+              Text(translation,
+                  style: const TextStyle(fontSize: 15, color: Colors.grey)),
             ],
             const SizedBox(height: 20),
             Row(
               children: [
                 TextButton.icon(
-                  onPressed: () => setState(() => _showTranslation = !_showTranslation),
-                  icon: Icon(_showTranslation ? Icons.visibility_off : Icons.visibility, size: 16),
-                  label: Text(_showTranslation ? 'Skryť preklad' : 'Ukázať preklad'),
+                  onPressed: () =>
+                      setState(() => _showTranslation = !_showTranslation),
+                  icon: Icon(
+                      _showTranslation
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                      size: 16),
+                  label: Text(
+                      _showTranslation ? 'Skryť preklad' : 'Ukázať preklad'),
                 ),
                 const Spacer(),
                 ElevatedButton(
                   onPressed: _advanceTurn,
                   style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 12),
                     backgroundColor: Colors.teal,
                     foregroundColor: Colors.white,
                   ),
@@ -293,7 +336,10 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
     bool showPhonetics,
   ) {
     final promptLine = repo.getDialogueLineById(question.promptLineId);
-    final choices = question.choiceIds.map((id) => repo.getChoiceById(id)).whereType<StoryChoice>().toList();
+    final choices = question.choiceIds
+        .map((id) => repo.getChoiceById(id))
+        .whereType<StoryChoice>()
+        .toList();
 
     return Card(
       elevation: 2,
@@ -306,13 +352,19 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
             if (promptLine != null) ...[
               Row(
                 children: [
-                  const Icon(Icons.forum_outlined, size: 20, color: Colors.teal),
+                  const Icon(Icons.forum_outlined,
+                      size: 20, color: Colors.teal),
                   const SizedBox(width: 8),
-                  Text('Kontext dialógu', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.teal.shade800)),
+                  Text('Kontext dialógu',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.teal.shade800)),
                 ],
               ),
               const SizedBox(height: 6),
-              Text(promptLine.thai, style: GoogleFonts.sarabun(fontSize: 18, fontWeight: FontWeight.w500)),
+              Text(promptLine.thai,
+                  style: GoogleFonts.sarabun(
+                      fontSize: 18, fontWeight: FontWeight.w500)),
               const Divider(height: 24),
             ],
             Text(
@@ -322,19 +374,26 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
             const SizedBox(height: 12),
             ...choices.map((choice) {
               final isSelected = _selectedChoice?.id == choice.id;
-              final phonetic = (lang == 'sk' || lang == 'skph') ? choice.skph : choice.czph;
-              final translation = lang == 'sk' ? choice.sk : (lang == 'en' ? choice.en : choice.cz);
+              final phonetic =
+                  (lang == 'sk' || lang == 'skph') ? choice.skph : choice.czph;
+              final translation = lang == 'sk'
+                  ? choice.sk
+                  : (lang == 'en' ? choice.en : choice.cz);
 
               return Padding(
                 padding: const EdgeInsets.only(bottom: 8.0),
                 child: InkWell(
-                  onTap: _isChoiceCorrect == null ? () => _onChoiceSelected(choice, question) : null,
+                  onTap: _isChoiceCorrect == null
+                      ? () => _onChoiceSelected(choice, question)
+                      : null,
                   borderRadius: BorderRadius.circular(12),
                   child: Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? (choice.isCorrect ? Colors.green.shade50 : Colors.red.shade50)
+                          ? (choice.isCorrect
+                              ? Colors.green.shade50
+                              : Colors.red.shade50)
                           : context.themeSurface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
@@ -350,17 +409,29 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(choice.thai, style: GoogleFonts.sarabun(fontSize: 18, fontWeight: FontWeight.bold)),
+                              Text(choice.thai,
+                                  style: GoogleFonts.sarabun(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold)),
                               if (showPhonetics && phonetic.isNotEmpty)
-                                Text(phonetic, style: TextStyle(fontSize: 12, color: Colors.teal.shade700)),
+                                Text(phonetic,
+                                    style: TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.teal.shade700)),
                               if (translation.isNotEmpty)
-                                Text(translation, style: const TextStyle(fontSize: 13, color: Colors.grey)),
+                                Text(translation,
+                                    style: const TextStyle(
+                                        fontSize: 13, color: Colors.grey)),
                             ],
                           ),
                         ),
                         if (isSelected)
-                          Icon(choice.isCorrect ? Icons.check_circle : Icons.cancel,
-                              color: choice.isCorrect ? Colors.green : Colors.red),
+                          Icon(
+                              choice.isCorrect
+                                  ? Icons.check_circle
+                                  : Icons.cancel,
+                              color:
+                                  choice.isCorrect ? Colors.green : Colors.red),
                       ],
                     ),
                   ),
@@ -372,14 +443,18 @@ class _MultiTurnDialogueRunnerState extends ConsumerState<MultiTurnDialogueRunne
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: _isChoiceCorrect! ? Colors.green.shade50 : Colors.red.shade50,
+                  color: _isChoiceCorrect!
+                      ? Colors.green.shade50
+                      : Colors.red.shade50,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   question.explanation.forLocale(lang),
                   style: TextStyle(
                     fontSize: 14,
-                    color: _isChoiceCorrect! ? Colors.green.shade900 : Colors.red.shade900,
+                    color: _isChoiceCorrect!
+                        ? Colors.green.shade900
+                        : Colors.red.shade900,
                   ),
                 ),
               ),

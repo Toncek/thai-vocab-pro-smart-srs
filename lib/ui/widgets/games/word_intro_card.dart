@@ -63,16 +63,20 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
             Expanded(
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 decoration: BoxDecoration(
                   color: Theme.of(context).brightness == Brightness.dark
                       ? Colors.blue.withValues(alpha: 0.1)
                       : Colors.blue.shade50,
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.blue.withValues(alpha: 0.3), width: 2),
+                  border: Border.all(
+                      color: Colors.blue.withValues(alpha: 0.3), width: 2),
                   boxShadow: const [
                     BoxShadow(
-                        color: Colors.black12, blurRadius: 6, offset: Offset(0, 3))
+                        color: Colors.black12,
+                        blurRadius: 6,
+                        offset: Offset(0, 3))
                   ],
                 ),
                 child: Column(
@@ -83,13 +87,17 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                     Text(
                       widget.word.th,
                       style: const TextStyle(
-                          fontSize: 34, fontWeight: FontWeight.bold, height: 1.3),
+                          fontSize: 34,
+                          fontWeight: FontWeight.bold,
+                          height: 1.3),
                       textAlign: TextAlign.center,
                     ),
                     if (showPhonetics || _manuallyRevealed) ...[
                       const SizedBox(height: 6),
                       Text(
-                        widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph,
+                        widget.word.skph.isNotEmpty
+                            ? widget.word.skph
+                            : widget.word.czph,
                         style: const TextStyle(
                             fontSize: 18,
                             color: Colors.grey,
@@ -102,7 +110,8 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                             .read(scriptMasteryServiceProvider)
                             .getSupportLevelForWord(widget.word),
                         builder: (context, snapshot) {
-                          final level = snapshot.data ?? PhoneticSupportLevel.full;
+                          final level =
+                              snapshot.data ?? PhoneticSupportLevel.full;
                           if (level == PhoneticSupportLevel.full) {
                             return Padding(
                               padding: const EdgeInsets.only(top: 6),
@@ -119,14 +128,21 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                             );
                           } else if (level == PhoneticSupportLevel.reduced) {
                             return TextButton(
-                              onPressed: () => setState(() => _manuallyRevealed = true),
-                              child: const Text('Zobraziť fonetiku', style: TextStyle(fontSize: 12)),
+                              onPressed: () =>
+                                  setState(() => _manuallyRevealed = true),
+                              child: const Text('Zobraziť fonetiku',
+                                  style: TextStyle(fontSize: 12)),
                             );
                           } else {
                             return TextButton.icon(
-                              onPressed: () => setState(() => _manuallyRevealed = true),
-                              icon: const Icon(Icons.check_circle_outline, size: 14, color: Colors.green),
-                              label: const Text('Znaky ovládaš • Zobraziť fonetiku', style: TextStyle(fontSize: 12, color: Colors.green)),
+                              onPressed: () =>
+                                  setState(() => _manuallyRevealed = true),
+                              icon: const Icon(Icons.check_circle_outline,
+                                  size: 14, color: Colors.green),
+                              label: const Text(
+                                  'Znaky ovládaš • Zobraziť fonetiku',
+                                  style: TextStyle(
+                                      fontSize: 12, color: Colors.green)),
                             );
                           }
                         },
@@ -134,63 +150,94 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                     ],
                     const SizedBox(height: 10),
                     Text(
-                      AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en),
-                      style:
-                          const TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                      AppTexts.primaryText(ref.read(languageProvider),
+                          widget.word.sk, widget.word.cz, widget.word.en),
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.w600),
                       textAlign: TextAlign.center,
                     ),
                     if (widget.word.th.length == 1)
                       FutureBuilder<ScriptCurriculum>(
-                        future: ref.read(vocabRepositoryProvider).getScriptCurriculum(),
+                        future: ref
+                            .read(vocabRepositoryProvider)
+                            .getScriptCurriculum(),
                         builder: (context, snapshot) {
                           if (snapshot.hasData) {
-                            final cons = snapshot.data!.consonants.where((c) => c.char == widget.word.th).firstOrNull;
+                            final cons = snapshot.data!.consonants
+                                .where((c) => c.char == widget.word.th)
+                                .firstOrNull;
                             if (cons != null) {
                               final lang = ref.read(languageProvider);
                               final clsStr = cons.localizedClass(lang);
                               Color clsColor = Colors.blue;
                               final lower = clsStr.toLowerCase();
-                              if (lower.contains('stredná') || lower.contains('střední')) clsColor = const Color(0xFF2E8B57);
-                              if (lower.contains('vysoká')) clsColor = const Color(0xFF0288D1);
-                              if (lower.contains('nízka') || lower.contains('nízká')) clsColor = const Color(0xFFF57C00);
+                              if (lower.contains('stredná') ||
+                                  lower.contains('střední')) {
+                                clsColor = const Color(0xFF2E8B57);
+                              }
+                              if (lower.contains('vysoká')) {
+                                clsColor = const Color(0xFF0288D1);
+                              }
+                              if (lower.contains('nízka') ||
+                                  lower.contains('nízká')) {
+                                clsColor = const Color(0xFFF57C00);
+                              }
 
                               return Column(
                                 children: [
                                   const SizedBox(height: 12),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 4),
                                     decoration: BoxDecoration(
                                       color: clsColor.withValues(alpha: 0.15),
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: clsColor.withValues(alpha: 0.5)),
+                                      border: Border.all(
+                                          color:
+                                              clsColor.withValues(alpha: 0.5)),
                                     ),
                                     child: Text(
                                       clsStr,
-                                      style: TextStyle(color: clsColor, fontWeight: FontWeight.bold, fontSize: 12),
+                                      style: TextStyle(
+                                          color: clsColor,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12),
                                     ),
                                   ),
-                                  if (AppTexts.kLookAlikePairs.containsKey(cons.char)) ...[
+                                  if (AppTexts.kLookAlikePairs
+                                      .containsKey(cons.char)) ...[
                                     const SizedBox(height: 8),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
                                       decoration: BoxDecoration(
-                                        color: Colors.orange.withValues(alpha: 0.15),
+                                        color: Colors.orange
+                                            .withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(16),
-                                        border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
+                                        border: Border.all(
+                                            color: Colors.orange
+                                                .withValues(alpha: 0.5)),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.warning_amber_rounded, size: 16, color: Colors.orange),
+                                          const Icon(
+                                              Icons.warning_amber_rounded,
+                                              size: 16,
+                                              color: Colors.orange),
                                           const SizedBox(width: 6),
                                           Text(
                                             AppTexts.lookAlikeAlert(lang),
-                                            style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 12),
+                                            style: const TextStyle(
+                                                color: Colors.orange,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 12),
                                           ),
                                           const SizedBox(width: 8),
                                           Text(
                                             '${cons.char} vs ${AppTexts.kLookAlikePairs[cons.char]!.join(', ')}',
-                                            style: const TextStyle(fontSize: 18, height: 1.8),
+                                            style: const TextStyle(
+                                                fontSize: 18, height: 1.8),
                                           ),
                                         ],
                                       ),
@@ -216,8 +263,9 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                         IconButton(
                           iconSize: 40,
                           icon: const Icon(Icons.volume_up, color: Colors.blue),
-                          onPressed: () =>
-                              ref.read(ttsServiceProvider).speak(widget.word.th),
+                          onPressed: () => ref
+                              .read(ttsServiceProvider)
+                              .speak(widget.word.th),
                         ),
                         const SizedBox(width: 24),
                         IconButton(
@@ -240,11 +288,12 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                 minimumSize: const Size(double.infinity, 52),
                 backgroundColor: Colors.blue,
                 foregroundColor: Colors.white,
-                shape:
-                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
               ),
               child: Text(AppTexts.continueButton(ref.read(languageProvider)),
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.bold)),
             ),
             const SizedBox(height: 8),
           ],

@@ -109,7 +109,9 @@ class _ToneDiscriminationGameWidgetState
                   word: question.wordA,
                   tone: question.toneA,
                   isSelected: _answered && question.correctWordIndex == 0,
-                  isWrongSelected: _answered && !_isCorrect && question.correctWordIndex != 0,
+                  isWrongSelected: _answered &&
+                      !_isCorrect &&
+                      question.correctWordIndex != 0,
                   onTap: () => _handleSelection(0),
                   disabled: _answered,
                 ),
@@ -120,7 +122,9 @@ class _ToneDiscriminationGameWidgetState
                   word: question.wordB,
                   tone: question.toneB,
                   isSelected: _answered && question.correctWordIndex == 1,
-                  isWrongSelected: _answered && !_isCorrect && question.correctWordIndex != 1,
+                  isWrongSelected: _answered &&
+                      !_isCorrect &&
+                      question.correctWordIndex != 1,
                   onTap: () => _handleSelection(1),
                   disabled: _answered,
                 ),

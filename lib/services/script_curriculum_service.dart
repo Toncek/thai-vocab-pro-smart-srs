@@ -2,50 +2,358 @@ import 'package:thajcina/data/models/script_element.dart';
 
 class ScriptCurriculumService {
   final List<Map<String, String>> consonants = [
-    {'char': 'ก', 'name': 'ก ไก่ (kó kaj)', 'class': 'stredná', 'initialSound': 'k', 'finalSound': '-k', 'tip': 'Tvrdé "k" ako v slove kapor.'},
-    {'char': 'ข', 'name': 'ข ไข่ (khó khaj)', 'class': 'vysoká', 'initialSound': 'kh', 'finalSound': '-k', 'tip': 'S prídychom "kh".'},
-    {'char': 'ฃ', 'name': 'ฃ ขวด (khó khuat)', 'class': 'vysoká', 'initialSound': 'kh', 'finalSound': '-k', 'tip': 'Zastarané, nepoužíva sa.'},
-    {'char': 'ค', 'name': 'ค ควาย (khó khwaj)', 'class': 'nízka', 'initialSound': 'kh', 'finalSound': '-k', 'tip': 'S prídychom "kh".'},
-    {'char': 'ฅ', 'name': 'ฅ คน (khó khon)', 'class': 'nízka', 'initialSound': 'kh', 'finalSound': '-k', 'tip': 'Zastarané, nepoužíva sa.'},
-    {'char': 'ฆ', 'name': 'ฆ ระฆัง (khó ra-khang)', 'class': 'nízka', 'initialSound': 'kh', 'finalSound': '-k', 'tip': 'S prídychom "kh".'},
-    {'char': 'ง', 'name': 'ง งู (ngó ngu)', 'class': 'nízka', 'initialSound': 'ng', 'finalSound': '-ng', 'tip': 'Ako "ng" v slove banka.'},
-    {'char': 'จ', 'name': 'จ จาน (čó čán)', 'class': 'stredná', 'initialSound': 'č', 'finalSound': '-t', 'tip': 'Ostré "č".'},
-    {'char': 'ฉ', 'name': 'ฉ ฉิ่ง (čhó čhing)', 'class': 'vysoká', 'initialSound': 'čh', 'finalSound': '-', 'tip': 'S prídychom "čh".'},
-    {'char': 'ช', 'name': 'ช ช้าง (čhó čháng)', 'class': 'nízka', 'initialSound': 'čh', 'finalSound': '-t', 'tip': 'S prídychom "čh".'},
-    {'char': 'ซ', 'name': 'ซ โซ่ (só só)', 'class': 'nízka', 'initialSound': 's', 'finalSound': '-t', 'tip': 'Znie ako naše "s".'},
-    {'char': 'ฌ', 'name': 'ฌ เฌอ (čhó čhə)', 'class': 'nízka', 'initialSound': 'čh', 'finalSound': '-', 'tip': 'Zriedkavé "čh".'},
-    {'char': 'ญ', 'name': 'ญ หญิง (jó jing)', 'class': 'nízka', 'initialSound': 'j', 'finalSound': '-n', 'tip': 'Mäkké "j".'},
-    {'char': 'ฎ', 'name': 'ฎ ชฎา (dó čha-dá)', 'class': 'stredná', 'initialSound': 'd', 'finalSound': '-t', 'tip': 'Znie ako naše "d".'},
-    {'char': 'ฏ', 'name': 'ฏ ปฏัก (tó pa-tak)', 'class': 'stredná', 'initialSound': 't', 'finalSound': '-t', 'tip': 'Ostré "t".'},
-    {'char': 'ฐ', 'name': 'ฐ ฐาน (thó thán)', 'class': 'vysoká', 'initialSound': 'th', 'finalSound': '-t', 'tip': 'S prídychom "th".'},
-    {'char': 'ฑ', 'name': 'ฑ มณโฑ (thó mon-thó)', 'class': 'nízka', 'initialSound': 'th/d', 'finalSound': '-t', 'tip': 'Môže znieť ako "th" alebo "d".'},
-    {'char': 'ฒ', 'name': 'ฒ ผู้เฒ่า (thó phû-thaw)', 'class': 'nízka', 'initialSound': 'th', 'finalSound': '-t', 'tip': 'S prídychom "th".'},
-    {'char': 'ณ', 'name': 'ณ เณร (nó nén)', 'class': 'nízka', 'initialSound': 'n', 'finalSound': '-n', 'tip': 'Znie ako naše "n".'},
-    {'char': 'ด', 'name': 'ด เด็ก (dó dek)', 'class': 'stredná', 'initialSound': 'd', 'finalSound': '-t', 'tip': 'Znie ako naše "d".'},
-    {'char': 'ต', 'name': 'ต เต่า (tó taw)', 'class': 'stredná', 'initialSound': 't', 'finalSound': '-t', 'tip': 'Ostré "t".'},
-    {'char': 'ถ', 'name': 'ถ ถุง (thó thung)', 'class': 'vysoká', 'initialSound': 'th', 'finalSound': '-t', 'tip': 'S prídychom "th".'},
-    {'char': 'ท', 'name': 'ท ทหาร (thó tha-hán)', 'class': 'nízka', 'initialSound': 'th', 'finalSound': '-t', 'tip': 'S prídychom "th".'},
-    {'char': 'ธ', 'name': 'ธ ธง (thó thong)', 'class': 'nízka', 'initialSound': 'th', 'finalSound': '-t', 'tip': 'S prídychom "th".'},
-    {'char': 'น', 'name': 'น หนู (nó nǔ)', 'class': 'nízka', 'initialSound': 'n', 'finalSound': '-n', 'tip': 'Znie ako naše "n".'},
-    {'char': 'บ', 'name': 'บ ใบไม้ (bó baj-máj)', 'class': 'stredná', 'initialSound': 'b', 'finalSound': '-p', 'tip': 'Znie ako naše "b".'},
-    {'char': 'ป', 'name': 'ป ปลา (pó plá)', 'class': 'stredná', 'initialSound': 'p', 'finalSound': '-p', 'tip': 'Ostré "p".'},
-    {'char': 'ผ', 'name': 'ผ ผึ้ง (phó phueng)', 'class': 'vysoká', 'initialSound': 'ph', 'finalSound': '-', 'tip': 'S prídychom "ph".'},
-    {'char': 'ฝ', 'name': 'ฝ ฝา (fó fá)', 'class': 'vysoká', 'initialSound': 'f', 'finalSound': '-', 'tip': 'Znie ako naše "f".'},
-    {'char': 'พ', 'name': 'พ พาน (phó phán)', 'class': 'nízka', 'initialSound': 'ph', 'finalSound': '-p', 'tip': 'S prídychom "ph".'},
-    {'char': 'ฟ', 'name': 'ฟ ฟัน (fó fan)', 'class': 'nízka', 'initialSound': 'f', 'finalSound': '-p', 'tip': 'Znie ako naše "f".'},
-    {'char': 'ภ', 'name': 'ภ สำเภา (phó sǎm-phaw)', 'class': 'nízka', 'initialSound': 'ph', 'finalSound': '-p', 'tip': 'S prídychom "ph".'},
-    {'char': 'ม', 'name': 'ม ม้า (mó má)', 'class': 'nízka', 'initialSound': 'm', 'finalSound': '-m', 'tip': 'Znie ako naše "m".'},
-    {'char': 'ย', 'name': 'ย ยักษ์ (jó jak)', 'class': 'nízka', 'initialSound': 'j', 'finalSound': '-j', 'tip': 'Znie ako naše "j".'},
-    {'char': 'ร', 'name': 'ร เรือ (ró ruea)', 'class': 'nízka', 'initialSound': 'r', 'finalSound': '-n', 'tip': 'Znie ako naše "r".'},
-    {'char': 'ล', 'name': 'ล ลิง (ló ling)', 'class': 'nízka', 'initialSound': 'l', 'finalSound': '-n', 'tip': 'Znie ako naše "l".'},
-    {'char': 'ว', 'name': 'ว แหวน (wó waen)', 'class': 'nízka', 'initialSound': 'w', 'finalSound': '-w', 'tip': 'Znie ako obojperné "w".'},
-    {'char': 'ศ', 'name': 'ศ ศาลา (só sǎ-lá)', 'class': 'vysoká', 'initialSound': 's', 'finalSound': '-t', 'tip': 'Znie ako naše "s".'},
-    {'char': 'ษ', 'name': 'ษ ฤๅษี (só rue-sǐ)', 'class': 'vysoká', 'initialSound': 's', 'finalSound': '-t', 'tip': 'Znie ako naše "s".'},
-    {'char': 'ส', 'name': 'ส เสือ (só sǔea)', 'class': 'vysoká', 'initialSound': 's', 'finalSound': '-t', 'tip': 'Znie ako naše "s".'},
-    {'char': 'ห', 'name': 'ห หีบ (hó hìp)', 'class': 'vysoká', 'initialSound': 'h', 'finalSound': '-', 'tip': 'Znie ako naše "h".'},
-    {'char': 'ฬ', 'name': 'ฬ จุฬา (ló ču-lá)', 'class': 'nízka', 'initialSound': 'l', 'finalSound': '-n', 'tip': 'Znie ako naše "l".'},
-    {'char': 'อ', 'name': 'อ อ่าง (ó áng)', 'class': 'stredná', 'initialSound': '?', 'finalSound': '-', 'tip': 'Nemá vlastný zvuk (nosia samohlásky).'},
-    {'char': 'ฮ', 'name': 'ฮ นกฮูก (hó nok-hûk)', 'class': 'nízka', 'initialSound': 'h', 'finalSound': '-', 'tip': 'Znie ako naše "h".'},
+    {
+      'char': 'ก',
+      'name': 'ก ไก่ (kó kaj)',
+      'class': 'stredná',
+      'initialSound': 'k',
+      'finalSound': '-k',
+      'tip': 'Tvrdé "k" ako v slove kapor.'
+    },
+    {
+      'char': 'ข',
+      'name': 'ข ไข่ (khó khaj)',
+      'class': 'vysoká',
+      'initialSound': 'kh',
+      'finalSound': '-k',
+      'tip': 'S prídychom "kh".'
+    },
+    {
+      'char': 'ฃ',
+      'name': 'ฃ ขวด (khó khuat)',
+      'class': 'vysoká',
+      'initialSound': 'kh',
+      'finalSound': '-k',
+      'tip': 'Zastarané, nepoužíva sa.'
+    },
+    {
+      'char': 'ค',
+      'name': 'ค ควาย (khó khwaj)',
+      'class': 'nízka',
+      'initialSound': 'kh',
+      'finalSound': '-k',
+      'tip': 'S prídychom "kh".'
+    },
+    {
+      'char': 'ฅ',
+      'name': 'ฅ คน (khó khon)',
+      'class': 'nízka',
+      'initialSound': 'kh',
+      'finalSound': '-k',
+      'tip': 'Zastarané, nepoužíva sa.'
+    },
+    {
+      'char': 'ฆ',
+      'name': 'ฆ ระฆัง (khó ra-khang)',
+      'class': 'nízka',
+      'initialSound': 'kh',
+      'finalSound': '-k',
+      'tip': 'S prídychom "kh".'
+    },
+    {
+      'char': 'ง',
+      'name': 'ง งู (ngó ngu)',
+      'class': 'nízka',
+      'initialSound': 'ng',
+      'finalSound': '-ng',
+      'tip': 'Ako "ng" v slove banka.'
+    },
+    {
+      'char': 'จ',
+      'name': 'จ จาน (čó čán)',
+      'class': 'stredná',
+      'initialSound': 'č',
+      'finalSound': '-t',
+      'tip': 'Ostré "č".'
+    },
+    {
+      'char': 'ฉ',
+      'name': 'ฉ ฉิ่ง (čhó čhing)',
+      'class': 'vysoká',
+      'initialSound': 'čh',
+      'finalSound': '-',
+      'tip': 'S prídychom "čh".'
+    },
+    {
+      'char': 'ช',
+      'name': 'ช ช้าง (čhó čháng)',
+      'class': 'nízka',
+      'initialSound': 'čh',
+      'finalSound': '-t',
+      'tip': 'S prídychom "čh".'
+    },
+    {
+      'char': 'ซ',
+      'name': 'ซ โซ่ (só só)',
+      'class': 'nízka',
+      'initialSound': 's',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "s".'
+    },
+    {
+      'char': 'ฌ',
+      'name': 'ฌ เฌอ (čhó čhə)',
+      'class': 'nízka',
+      'initialSound': 'čh',
+      'finalSound': '-',
+      'tip': 'Zriedkavé "čh".'
+    },
+    {
+      'char': 'ญ',
+      'name': 'ญ หญิง (jó jing)',
+      'class': 'nízka',
+      'initialSound': 'j',
+      'finalSound': '-n',
+      'tip': 'Mäkké "j".'
+    },
+    {
+      'char': 'ฎ',
+      'name': 'ฎ ชฎา (dó čha-dá)',
+      'class': 'stredná',
+      'initialSound': 'd',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "d".'
+    },
+    {
+      'char': 'ฏ',
+      'name': 'ฏ ปฏัก (tó pa-tak)',
+      'class': 'stredná',
+      'initialSound': 't',
+      'finalSound': '-t',
+      'tip': 'Ostré "t".'
+    },
+    {
+      'char': 'ฐ',
+      'name': 'ฐ ฐาน (thó thán)',
+      'class': 'vysoká',
+      'initialSound': 'th',
+      'finalSound': '-t',
+      'tip': 'S prídychom "th".'
+    },
+    {
+      'char': 'ฑ',
+      'name': 'ฑ มณโฑ (thó mon-thó)',
+      'class': 'nízka',
+      'initialSound': 'th/d',
+      'finalSound': '-t',
+      'tip': 'Môže znieť ako "th" alebo "d".'
+    },
+    {
+      'char': 'ฒ',
+      'name': 'ฒ ผู้เฒ่า (thó phû-thaw)',
+      'class': 'nízka',
+      'initialSound': 'th',
+      'finalSound': '-t',
+      'tip': 'S prídychom "th".'
+    },
+    {
+      'char': 'ณ',
+      'name': 'ณ เณร (nó nén)',
+      'class': 'nízka',
+      'initialSound': 'n',
+      'finalSound': '-n',
+      'tip': 'Znie ako naše "n".'
+    },
+    {
+      'char': 'ด',
+      'name': 'ด เด็ก (dó dek)',
+      'class': 'stredná',
+      'initialSound': 'd',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "d".'
+    },
+    {
+      'char': 'ต',
+      'name': 'ต เต่า (tó taw)',
+      'class': 'stredná',
+      'initialSound': 't',
+      'finalSound': '-t',
+      'tip': 'Ostré "t".'
+    },
+    {
+      'char': 'ถ',
+      'name': 'ถ ถุง (thó thung)',
+      'class': 'vysoká',
+      'initialSound': 'th',
+      'finalSound': '-t',
+      'tip': 'S prídychom "th".'
+    },
+    {
+      'char': 'ท',
+      'name': 'ท ทหาร (thó tha-hán)',
+      'class': 'nízka',
+      'initialSound': 'th',
+      'finalSound': '-t',
+      'tip': 'S prídychom "th".'
+    },
+    {
+      'char': 'ธ',
+      'name': 'ธ ธง (thó thong)',
+      'class': 'nízka',
+      'initialSound': 'th',
+      'finalSound': '-t',
+      'tip': 'S prídychom "th".'
+    },
+    {
+      'char': 'น',
+      'name': 'น หนู (nó nǔ)',
+      'class': 'nízka',
+      'initialSound': 'n',
+      'finalSound': '-n',
+      'tip': 'Znie ako naše "n".'
+    },
+    {
+      'char': 'บ',
+      'name': 'บ ใบไม้ (bó baj-máj)',
+      'class': 'stredná',
+      'initialSound': 'b',
+      'finalSound': '-p',
+      'tip': 'Znie ako naše "b".'
+    },
+    {
+      'char': 'ป',
+      'name': 'ป ปลา (pó plá)',
+      'class': 'stredná',
+      'initialSound': 'p',
+      'finalSound': '-p',
+      'tip': 'Ostré "p".'
+    },
+    {
+      'char': 'ผ',
+      'name': 'ผ ผึ้ง (phó phueng)',
+      'class': 'vysoká',
+      'initialSound': 'ph',
+      'finalSound': '-',
+      'tip': 'S prídychom "ph".'
+    },
+    {
+      'char': 'ฝ',
+      'name': 'ฝ ฝา (fó fá)',
+      'class': 'vysoká',
+      'initialSound': 'f',
+      'finalSound': '-',
+      'tip': 'Znie ako naše "f".'
+    },
+    {
+      'char': 'พ',
+      'name': 'พ พาน (phó phán)',
+      'class': 'nízka',
+      'initialSound': 'ph',
+      'finalSound': '-p',
+      'tip': 'S prídychom "ph".'
+    },
+    {
+      'char': 'ฟ',
+      'name': 'ฟ ฟัน (fó fan)',
+      'class': 'nízka',
+      'initialSound': 'f',
+      'finalSound': '-p',
+      'tip': 'Znie ako naše "f".'
+    },
+    {
+      'char': 'ภ',
+      'name': 'ภ สำเภา (phó sǎm-phaw)',
+      'class': 'nízka',
+      'initialSound': 'ph',
+      'finalSound': '-p',
+      'tip': 'S prídychom "ph".'
+    },
+    {
+      'char': 'ม',
+      'name': 'ม ม้า (mó má)',
+      'class': 'nízka',
+      'initialSound': 'm',
+      'finalSound': '-m',
+      'tip': 'Znie ako naše "m".'
+    },
+    {
+      'char': 'ย',
+      'name': 'ย ยักษ์ (jó jak)',
+      'class': 'nízka',
+      'initialSound': 'j',
+      'finalSound': '-j',
+      'tip': 'Znie ako naše "j".'
+    },
+    {
+      'char': 'ร',
+      'name': 'ร เรือ (ró ruea)',
+      'class': 'nízka',
+      'initialSound': 'r',
+      'finalSound': '-n',
+      'tip': 'Znie ako naše "r".'
+    },
+    {
+      'char': 'ล',
+      'name': 'ล ลิง (ló ling)',
+      'class': 'nízka',
+      'initialSound': 'l',
+      'finalSound': '-n',
+      'tip': 'Znie ako naše "l".'
+    },
+    {
+      'char': 'ว',
+      'name': 'ว แหวน (wó waen)',
+      'class': 'nízka',
+      'initialSound': 'w',
+      'finalSound': '-w',
+      'tip': 'Znie ako obojperné "w".'
+    },
+    {
+      'char': 'ศ',
+      'name': 'ศ ศาลา (só sǎ-lá)',
+      'class': 'vysoká',
+      'initialSound': 's',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "s".'
+    },
+    {
+      'char': 'ษ',
+      'name': 'ษ ฤๅษี (só rue-sǐ)',
+      'class': 'vysoká',
+      'initialSound': 's',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "s".'
+    },
+    {
+      'char': 'ส',
+      'name': 'ส เสือ (só sǔea)',
+      'class': 'vysoká',
+      'initialSound': 's',
+      'finalSound': '-t',
+      'tip': 'Znie ako naše "s".'
+    },
+    {
+      'char': 'ห',
+      'name': 'ห หีบ (hó hìp)',
+      'class': 'vysoká',
+      'initialSound': 'h',
+      'finalSound': '-',
+      'tip': 'Znie ako naše "h".'
+    },
+    {
+      'char': 'ฬ',
+      'name': 'ฬ จุฬา (ló ču-lá)',
+      'class': 'nízka',
+      'initialSound': 'l',
+      'finalSound': '-n',
+      'tip': 'Znie ako naše "l".'
+    },
+    {
+      'char': 'อ',
+      'name': 'อ อ่าง (ó áng)',
+      'class': 'stredná',
+      'initialSound': '?',
+      'finalSound': '-',
+      'tip': 'Nemá vlastný zvuk (nosia samohlásky).'
+    },
+    {
+      'char': 'ฮ',
+      'name': 'ฮ นกฮูก (hó nok-hûk)',
+      'class': 'nízka',
+      'initialSound': 'h',
+      'finalSound': '-',
+      'tip': 'Znie ako naše "h".'
+    },
   ];
 
   final List<Map<String, String>> vowels = [
@@ -53,37 +361,117 @@ class ScriptCurriculumService {
     {'char': 'า', 'phonetic': 'á', 'length': 'dlhá', 'position': 'za'},
     {'char': 'ิ', 'phonetic': 'i', 'length': 'krátka', 'position': 'nad'},
     {'char': 'ี', 'phonetic': 'í', 'length': 'dlhá', 'position': 'nad'},
-    {'char': 'ึ', 'phonetic': 'ue (krátke)', 'length': 'krátka', 'position': 'nad'},
+    {
+      'char': 'ึ',
+      'phonetic': 'ue (krátke)',
+      'length': 'krátka',
+      'position': 'nad'
+    },
     {'char': 'ื', 'phonetic': 'ue (dlhé)', 'length': 'dlhá', 'position': 'nad'},
     {'char': 'ุ', 'phonetic': 'u', 'length': 'krátka', 'position': 'pod'},
     {'char': 'ู', 'phonetic': 'ú', 'length': 'dlhá', 'position': 'pod'},
     {'char': 'เ-ะ', 'phonetic': 'e', 'length': 'krátka', 'position': 'okolo'},
     {'char': 'เ-', 'phonetic': 'é', 'length': 'dlhá', 'position': 'pred'},
-    {'char': 'แ-ะ', 'phonetic': 'ae (krátke)', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'แ-', 'phonetic': 'ae (dlhé)', 'length': 'dlhá', 'position': 'pred'},
+    {
+      'char': 'แ-ะ',
+      'phonetic': 'ae (krátke)',
+      'length': 'krátka',
+      'position': 'okolo'
+    },
+    {
+      'char': 'แ-',
+      'phonetic': 'ae (dlhé)',
+      'length': 'dlhá',
+      'position': 'pred'
+    },
     {'char': 'โ-ะ', 'phonetic': 'o', 'length': 'krátka', 'position': 'okolo'},
     {'char': 'โ-', 'phonetic': 'ó', 'length': 'dlhá', 'position': 'pred'},
-    {'char': 'เ-าะ', 'phonetic': 'o (otvorené)', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'อ', 'phonetic': 'ó (otvorené)', 'length': 'dlhá', 'position': 'za'},
+    {
+      'char': 'เ-าะ',
+      'phonetic': 'o (otvorené)',
+      'length': 'krátka',
+      'position': 'okolo'
+    },
+    {
+      'char': 'อ',
+      'phonetic': 'ó (otvorené)',
+      'length': 'dlhá',
+      'position': 'za'
+    },
     {'char': 'เ-อะ', 'phonetic': 'oe', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'เ-อ', 'phonetic': 'oe (dlhé)', 'length': 'dlhá', 'position': 'okolo'},
-    {'char': 'เอียะ', 'phonetic': 'ia (krátke)', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'เอีย', 'phonetic': 'ia (dlhé)', 'length': 'dlhá', 'position': 'okolo'},
-    {'char': 'เอือะ', 'phonetic': 'uea (krátke)', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'เอือ', 'phonetic': 'uea (dlhé)', 'length': 'dlhá', 'position': 'okolo'},
-    {'char': 'อัวะ', 'phonetic': 'ua (krátke)', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'อัว', 'phonetic': 'ua (dlhé)', 'length': 'dlhá', 'position': 'okolo'},
+    {
+      'char': 'เ-อ',
+      'phonetic': 'oe (dlhé)',
+      'length': 'dlhá',
+      'position': 'okolo'
+    },
+    {
+      'char': 'เอียะ',
+      'phonetic': 'ia (krátke)',
+      'length': 'krátka',
+      'position': 'okolo'
+    },
+    {
+      'char': 'เอีย',
+      'phonetic': 'ia (dlhé)',
+      'length': 'dlhá',
+      'position': 'okolo'
+    },
+    {
+      'char': 'เอือะ',
+      'phonetic': 'uea (krátke)',
+      'length': 'krátka',
+      'position': 'okolo'
+    },
+    {
+      'char': 'เอือ',
+      'phonetic': 'uea (dlhé)',
+      'length': 'dlhá',
+      'position': 'okolo'
+    },
+    {
+      'char': 'อัวะ',
+      'phonetic': 'ua (krátke)',
+      'length': 'krátka',
+      'position': 'okolo'
+    },
+    {
+      'char': 'อัว',
+      'phonetic': 'ua (dlhé)',
+      'length': 'dlhá',
+      'position': 'okolo'
+    },
     {'char': 'ำ', 'phonetic': 'am', 'length': 'krátka', 'position': 'nad a za'},
     {'char': 'ใ-', 'phonetic': 'aj', 'length': 'krátka', 'position': 'pred'},
     {'char': 'ไ-', 'phonetic': 'aj', 'length': 'krátka', 'position': 'pred'},
     {'char': 'เ-า', 'phonetic': 'aw', 'length': 'krátka', 'position': 'okolo'},
-    {'char': 'ฤ', 'phonetic': 'rue', 'length': 'krátka', 'position': 'samostatne'},
-    {'char': 'ฤๅ', 'phonetic': 'rue (dlhé)', 'length': 'dlhá', 'position': 'samostatne'},
-    {'char': 'ฦ', 'phonetic': 'lue', 'length': 'krátka', 'position': 'samostatne'},
-    {'char': 'ฦๅ', 'phonetic': 'lue (dlhé)', 'length': 'dlhá', 'position': 'samostatne'},
+    {
+      'char': 'ฤ',
+      'phonetic': 'rue',
+      'length': 'krátka',
+      'position': 'samostatne'
+    },
+    {
+      'char': 'ฤๅ',
+      'phonetic': 'rue (dlhé)',
+      'length': 'dlhá',
+      'position': 'samostatne'
+    },
+    {
+      'char': 'ฦ',
+      'phonetic': 'lue',
+      'length': 'krátka',
+      'position': 'samostatne'
+    },
+    {
+      'char': 'ฦๅ',
+      'phonetic': 'lue (dlhé)',
+      'length': 'dlhá',
+      'position': 'samostatne'
+    },
   ];
 
-    int getUnlockedStageForChapter(int chapterId, Set<String> completedNodes) {
+  int getUnlockedStageForChapter(int chapterId, Set<String> completedNodes) {
     if (chapterId <= 5) return 1; // Stage 1 (Core Mid-Class Anchors)
     if (chapterId <= 15) return 2; // Stage 2 (Acoustic Contrast & Look-Alike)
     if (chapterId <= 30) return 3; // Stage 3 (Spatial Synthesis & Jaek Look)
@@ -92,11 +480,22 @@ class ScriptCurriculumService {
 
   List<String> getConfusablePairsForPractice(List<String> targetChars) {
     final Map<String, String> lookAlike = {
-      'บ': 'group1', 'ป': 'group1', 'ษ': 'group1',
-      'ด': 'group2', 'ค': 'group2', 'ต': 'group2',
-      'ข': 'group3', 'ช': 'group3', 'ซ': 'group3',
-      'พ': 'group4', 'ฟ': 'group4', 'ผ': 'group4', 'ฝ': 'group4',
-      'ถ': 'group5', 'ภ': 'group5', 'ฤ': 'group5'
+      'บ': 'group1',
+      'ป': 'group1',
+      'ษ': 'group1',
+      'ด': 'group2',
+      'ค': 'group2',
+      'ต': 'group2',
+      'ข': 'group3',
+      'ช': 'group3',
+      'ซ': 'group3',
+      'พ': 'group4',
+      'ฟ': 'group4',
+      'ผ': 'group4',
+      'ฝ': 'group4',
+      'ถ': 'group5',
+      'ภ': 'group5',
+      'ฤ': 'group5'
     };
 
     Set<String> result = {};
@@ -131,7 +530,8 @@ class ScriptCurriculumService {
         name: v['char'] ?? '',
         type: v['length'] ?? '',
         transcription: v['phonetic'] ?? '',
-        explanation: '${v['length'] ?? ''} samohláska, pozícia: ${v['position'] ?? ''}',
+        explanation:
+            '${v['length'] ?? ''} samohláska, pozícia: ${v['position'] ?? ''}',
         freq: 100,
       );
     }).toList();

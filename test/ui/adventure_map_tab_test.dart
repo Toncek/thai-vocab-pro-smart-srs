@@ -43,7 +43,8 @@ void main() {
     expect(find.text(AppTexts.noLessonsFound('sk')), findsOneWidget);
   });
 
-  testWidgets('AdventureMapTabWidget renders dynamic crowns and quick-jump button',
+  testWidgets(
+      'AdventureMapTabWidget renders dynamic crowns and quick-jump button',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({
       'completed_adventure_nodes': ['chapter_1_node_0', 'chapter_1_node_1'],
@@ -62,7 +63,8 @@ void main() {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
-          homeChaptersProvider.overrideWith((ref) => Stream.value([mockChapter])),
+          homeChaptersProvider
+              .overrideWith((ref) => Stream.value([mockChapter])),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -85,10 +87,11 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
   });
 
-  testWidgets('AdventureMapTabWidget renders WindingPathPainter and KamzikMascotWidget with badge',
+  testWidgets(
+      'AdventureMapTabWidget renders WindingPathPainter and KamzikMascotWidget with badge',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
-    
+
     final mockChapter = ChapterWithStats(
       chapter: const Chapter(id: 1, name: 'Test Chapter', orderIndex: 1),
       newCount: 0,
@@ -102,7 +105,8 @@ void main() {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
-          homeChaptersProvider.overrideWith((ref) => Stream.value([mockChapter])),
+          homeChaptersProvider
+              .overrideWith((ref) => Stream.value([mockChapter])),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -116,12 +120,13 @@ void main() {
 
     // Verify CustomPaint is present in the hierarchy for winding path
     expect(find.byType(CustomPaint), findsWidgets);
-    
+
     // Check Kamzik mascot has its text
     expect(find.text('Kam skočíme dnes? Vyber si políčko!'), findsOneWidget);
   });
 
-  testWidgets('WordBottomSheet rendering logic for Slovak', (WidgetTester tester) async {
+  testWidgets('WordBottomSheet rendering logic for Slovak',
+      (WidgetTester tester) async {
     final mockWord = Word(
       id: 1,
       chapterId: 1,

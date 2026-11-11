@@ -30,7 +30,8 @@ class TravelJournalSheet extends ConsumerWidget {
       future: storyService.getUnlockedJournalEntries(),
       builder: (context, snapshot) {
         final unlockedSet = {
-          for (final entry in snapshot.data ?? <StoryJournalEntry>[]) entry.artifactId
+          for (final entry in snapshot.data ?? <StoryJournalEntry>[])
+            entry.artifactId
         };
 
         return DraggableScrollableSheet(
@@ -41,7 +42,8 @@ class TravelJournalSheet extends ConsumerWidget {
             return Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: Column(
                 children: [
@@ -55,19 +57,26 @@ class TravelJournalSheet extends ConsumerWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
                       children: [
                         const Icon(Icons.book_outlined, color: Colors.teal),
                         const SizedBox(width: 8),
                         Text(
-                          lang == 'sk' ? 'Cestovateľský denník' : 'Cestovatelský deník',
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          lang == 'sk'
+                              ? 'Cestovateľský denník'
+                              : 'Cestovatelský deník',
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold),
                         ),
                         const Spacer(),
                         Text(
                           '${unlockedSet.length} / ${artifacts.length}',
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.teal),
+                          style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.teal),
                         ),
                       ],
                     ),
@@ -80,10 +89,12 @@ class TravelJournalSheet extends ConsumerWidget {
                             controller: scrollController,
                             padding: const EdgeInsets.all(16),
                             itemCount: artifacts.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 12),
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: 12),
                             itemBuilder: (context, index) {
                               final artifact = artifacts[index];
-                              final isUnlocked = unlockedSet.contains(artifact.id);
+                              final isUnlocked =
+                                  unlockedSet.contains(artifact.id);
 
                               return Container(
                                 padding: const EdgeInsets.all(14),
@@ -99,39 +110,60 @@ class TravelJournalSheet extends ConsumerWidget {
                                 ),
                                 child: isUnlocked
                                     ? Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Row(
                                             children: [
-                                              const Icon(Icons.verified, size: 18, color: Colors.teal),
+                                              const Icon(Icons.verified,
+                                                  size: 18, color: Colors.teal),
                                               const SizedBox(width: 6),
                                               Text(
                                                 artifact.title.forLocale(lang),
-                                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                                                style: const TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 16),
                                               ),
                                               const Spacer(),
                                               Text(
                                                 'Kap. ${artifact.chapterId}',
-                                                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                                                style: TextStyle(
+                                                    fontSize: 12,
+                                                    color:
+                                                        Colors.grey.shade600),
                                               ),
                                             ],
                                           ),
                                           const SizedBox(height: 6),
                                           Text(
-                                            artifact.description.forLocale(lang),
-                                            style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+                                            artifact.description
+                                                .forLocale(lang),
+                                            style: TextStyle(
+                                                fontSize: 13,
+                                                color: Colors.grey.shade700),
                                           ),
-                                          if (artifact.thaiContent.isNotEmpty) ...[
+                                          if (artifact
+                                              .thaiContent.isNotEmpty) ...[
                                             const SizedBox(height: 10),
                                             Wrap(
                                               spacing: 8,
                                               runSpacing: 6,
-                                              children: artifact.thaiContent.map((th) {
+                                              children: artifact.thaiContent
+                                                  .map((th) {
                                                 return ActionChip(
-                                                  avatar: const Icon(Icons.volume_up, size: 14, color: Colors.teal),
-                                                  label: Text(th, style: GoogleFonts.sarabun(fontSize: 14)),
+                                                  avatar: const Icon(
+                                                      Icons.volume_up,
+                                                      size: 14,
+                                                      color: Colors.teal),
+                                                  label: Text(th,
+                                                      style:
+                                                          GoogleFonts.sarabun(
+                                                              fontSize: 14)),
                                                   onPressed: () {
-                                                    ref.read(ttsServiceProvider).speak(th);
+                                                    ref
+                                                        .read(
+                                                            ttsServiceProvider)
+                                                        .speak(th);
                                                   },
                                                 );
                                               }).toList(),
@@ -141,19 +173,30 @@ class TravelJournalSheet extends ConsumerWidget {
                                       )
                                     : Row(
                                         children: [
-                                          Icon(Icons.lock_outline, size: 22, color: Colors.grey.shade400),
+                                          Icon(Icons.lock_outline,
+                                              size: 22,
+                                              color: Colors.grey.shade400),
                                           const SizedBox(width: 12),
                                           Expanded(
                                             child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               children: [
                                                 Text(
-                                                  artifact.title.forLocale(lang),
-                                                  style: TextStyle(color: Colors.grey.shade500, fontWeight: FontWeight.w600),
+                                                  artifact.title
+                                                      .forLocale(lang),
+                                                  style: TextStyle(
+                                                      color:
+                                                          Colors.grey.shade500,
+                                                      fontWeight:
+                                                          FontWeight.w600),
                                                 ),
                                                 Text(
                                                   'Odomkne sa po dokončení ${artifact.chapterId}. kapitoly',
-                                                  style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                                                  style: TextStyle(
+                                                      fontSize: 12,
+                                                      color:
+                                                          Colors.grey.shade400),
                                                 ),
                                               ],
                                             ),

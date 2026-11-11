@@ -127,7 +127,8 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
             const SizedBox(height: 16),
             Row(
               children: [
-                const Icon(Icons.history_edu_rounded, color: Colors.purple, size: 24),
+                const Icon(Icons.history_edu_rounded,
+                    color: Colors.purple, size: 24),
                 const SizedBox(width: 8),
                 Text(
                   'Spomienková ozvena',
@@ -139,15 +140,20 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 ),
                 const Spacer(),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: Colors.red.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.red.withValues(alpha: 0.3)),
+                    border:
+                        Border.all(color: Colors.red.withValues(alpha: 0.3)),
                   ),
                   child: Text(
                     'Chyby: ${widget.progress.lapseCount}',
-                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Colors.red),
+                    style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.red),
                   ),
                 ),
               ],
@@ -167,7 +173,8 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                       backgroundColor: Colors.purple.shade200,
                       child: Text(
                         npc.displayName.sk.characters.first,
-                        style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.purple),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, color: Colors.purple),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -197,8 +204,10 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.volume_up_rounded, color: Colors.purple),
-                    onPressed: () => ref.read(ttsServiceProvider).speak(widget.word.th),
+                    icon: const Icon(Icons.volume_up_rounded,
+                        color: Colors.purple),
+                    onPressed: () =>
+                        ref.read(ttsServiceProvider).speak(widget.word.th),
                   ),
                 ],
               ),
@@ -211,9 +220,12 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                   backgroundColor: Colors.purple,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text('Odhaliť význam', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                child: const Text('Odhaliť význam',
+                    style:
+                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               ),
             ] else ...[
               const SizedBox(height: 8),
@@ -222,12 +234,16 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                   children: [
                     Text(
                       phonetic,
-                      style: TextStyle(fontSize: 16, color: Colors.purple.shade700, fontStyle: FontStyle.italic),
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.purple.shade700,
+                          fontStyle: FontStyle.italic),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       translation,
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),

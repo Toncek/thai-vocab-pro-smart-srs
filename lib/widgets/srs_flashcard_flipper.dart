@@ -21,10 +21,12 @@ class SrsFlashcardFlipper extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<SrsFlashcardFlipper> createState() => _SrsFlashcardFlipperState();
+  ConsumerState<SrsFlashcardFlipper> createState() =>
+      _SrsFlashcardFlipperState();
 }
 
-class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with SingleTickerProviderStateMixin {
+class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
   bool _isFlipped = false;
@@ -105,7 +107,11 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with 
         ),
         AnimatedSize(
           duration: const Duration(milliseconds: 300),
-          child: _isFlipped ? Padding(padding: const EdgeInsets.only(top: 16), child: _buildRatingBar()) : const SizedBox(width: double.infinity),
+          child: _isFlipped
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: _buildRatingBar())
+              : const SizedBox(width: double.infinity),
         ),
       ],
     );
@@ -114,7 +120,10 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with 
   Widget _buildFrontFace(BuildContext context) {
     final syllables = widget.word.parsedSyllables;
     final service = ScriptCurriculumService();
-    final consonantMap = {for (var c in service.consonants) c['char'] as String: c['class'] as String};
+    final consonantMap = {
+      for (var c in service.consonants)
+        c['char'] as String: c['class'] as String
+    };
 
     return Card(
       elevation: 4,
@@ -145,10 +154,10 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with 
               children: syllables.map((s) {
                 final initChar = s.initialConsonantChar;
                 if (initChar.isEmpty) return const SizedBox.shrink();
-                
+
                 final toneClass = consonantMap[initChar] ?? '';
                 if (toneClass.isEmpty) return const SizedBox.shrink();
-                
+
                 return _buildClassBadge(context, toneClass);
               }).toList(),
             ),
@@ -205,7 +214,8 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with 
               right: 0,
               child: IconButton(
                 icon: const Icon(Icons.volume_up),
-                onPressed: () => ref.read(ttsServiceProvider).speak(widget.word.th),
+                onPressed: () =>
+                    ref.read(ttsServiceProvider).speak(widget.word.th),
                 color: context.themeTextSecondary,
               ),
             ),
@@ -214,7 +224,9 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper> with 
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    widget.word.czph.isNotEmpty ? widget.word.czph : widget.word.skph,
+                    widget.word.czph.isNotEmpty
+                        ? widget.word.czph
+                        : widget.word.skph,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 32,
@@ -309,7 +321,8 @@ class _RatingButton extends StatelessWidget {
             ),
           ),
           onPressed: onPressed,
-          child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+          child:
+              Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
         ),
       ),
     );

@@ -60,10 +60,12 @@ class SelectedChaptersNotifier extends Notifier<List<int>> {
 }
 
 /// Provides the ChapterSelectionService singleton.
-final chapterSelectionServiceProvider = Provider<ChapterSelectionService>((ref) {
+final chapterSelectionServiceProvider =
+    Provider<ChapterSelectionService>((ref) {
   return ChapterSelectionService();
 });
 
 /// Provides reactive chapter selection state.
 final selectedChapterIdsProvider =
-    NotifierProvider<SelectedChaptersNotifier, List<int>>(SelectedChaptersNotifier.new);
+    NotifierProvider<SelectedChaptersNotifier, List<int>>(
+        SelectedChaptersNotifier.new);

@@ -22,7 +22,8 @@ class NotificationPreferences {
   }
 }
 
-class NotificationPreferencesNotifier extends Notifier<AsyncValue<NotificationPreferences>> {
+class NotificationPreferencesNotifier
+    extends Notifier<AsyncValue<NotificationPreferences>> {
   @override
   AsyncValue<NotificationPreferences> build() {
     _loadPrefs();
@@ -50,6 +51,7 @@ class NotificationPreferencesNotifier extends Notifier<AsyncValue<NotificationPr
   }
 }
 
-final notificationPreferencesProvider = NotifierProvider<NotificationPreferencesNotifier, AsyncValue<NotificationPreferences>>(() {
+final notificationPreferencesProvider = NotifierProvider<
+    NotificationPreferencesNotifier, AsyncValue<NotificationPreferences>>(() {
   return NotificationPreferencesNotifier();
 });

@@ -24,16 +24,22 @@ void main() {
       expect(settings.hapticsEnabled, true);
     });
 
-    test('setSoundEffectsEnabled should update state and SharedPreferences', () async {
-      await container.read(appSettingsStateProvider.notifier).setSoundEffectsEnabled(false);
+    test('setSoundEffectsEnabled should update state and SharedPreferences',
+        () async {
+      await container
+          .read(appSettingsStateProvider.notifier)
+          .setSoundEffectsEnabled(false);
       final settings = await container.read(appSettingsStateProvider.future);
       expect(settings.soundEffectsEnabled, false);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('sound_effects_enabled'), false);
     });
 
-    test('setHapticsEnabled should update state and SharedPreferences', () async {
-      await container.read(appSettingsStateProvider.notifier).setHapticsEnabled(false);
+    test('setHapticsEnabled should update state and SharedPreferences',
+        () async {
+      await container
+          .read(appSettingsStateProvider.notifier)
+          .setHapticsEnabled(false);
       final settings = await container.read(appSettingsStateProvider.future);
       expect(settings.hapticsEnabled, false);
       final prefs = await SharedPreferences.getInstance();
@@ -43,13 +49,13 @@ void main() {
     test('SoundEffectsService synthesizeJingleWav returns valid WAV bytes', () {
       final service = container.read(soundEffectsServiceProvider);
       final wavBytes = service.synthesizeJingleWav([440.0]); // A4
-      
+
       // WAV Header length should be 44 bytes
       expect(wavBytes.length, greaterThan(44));
-      
+
       // Check for RIFF header
       expect(String.fromCharCodes(wavBytes.sublist(0, 4)), 'RIFF');
-      
+
       // Check for WAVE format
       expect(String.fromCharCodes(wavBytes.sublist(8, 12)), 'WAVE');
     });

@@ -16,7 +16,11 @@ class SyllableLegoGame extends ConsumerStatefulWidget {
   final Function(bool) onAnswer;
 
   const SyllableLegoGame(
-      {super.key, this.word, this.explicitSyllable, this.chapterWords, required this.onAnswer});
+      {super.key,
+      this.word,
+      this.explicitSyllable,
+      this.chapterWords,
+      required this.onAnswer});
 
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
@@ -55,7 +59,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           vowelPattern: '',
           finalConsonant: '',
           toneMark: '',
-          transcribedSyllable: widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph,
+          transcribedSyllable: widget.word!.skph.isNotEmpty
+              ? widget.word!.skph
+              : widget.word!.czph,
         );
       } else {
         _targetSyllable = syllables.first;
@@ -96,26 +102,36 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         if (sys.isEmpty) return false;
         final s = sys.first;
         return s.vowelPatternChar == _targetSyllable.vowelPatternChar &&
-               s.finalConsonantChar == _targetSyllable.finalConsonantChar &&
-               s.toneMark == _targetSyllable.toneMark;
+            s.finalConsonantChar == _targetSyllable.finalConsonantChar &&
+            s.toneMark == _targetSyllable.toneMark;
       }).toList();
 
       if (sameFrameWords.isNotEmpty) {
         _isJaekLookMode = true;
         // Lock frame slots
-        _slots['vowel'] = _targetSyllable.vowelPatternChar.isNotEmpty ? _targetSyllable.vowelPatternChar : null;
-        _slots['final'] = _targetSyllable.finalConsonantChar.isNotEmpty ? _targetSyllable.finalConsonantChar : null;
-        _slots['tone'] = _targetSyllable.toneMark.isNotEmpty ? _targetSyllable.toneMark : null;
+        _slots['vowel'] = _targetSyllable.vowelPatternChar.isNotEmpty
+            ? _targetSyllable.vowelPatternChar
+            : null;
+        _slots['final'] = _targetSyllable.finalConsonantChar.isNotEmpty
+            ? _targetSyllable.finalConsonantChar
+            : null;
+        _slots['tone'] = _targetSyllable.toneMark.isNotEmpty
+            ? _targetSyllable.toneMark
+            : null;
 
         // Remove frame pieces from available
-        _availablePieces.removeWhere((p) => p == _targetSyllable.vowelPatternChar || p == _targetSyllable.finalConsonantChar || p == _targetSyllable.toneMark);
+        _availablePieces.removeWhere((p) =>
+            p == _targetSyllable.vowelPatternChar ||
+            p == _targetSyllable.finalConsonantChar ||
+            p == _targetSyllable.toneMark);
 
         // Add distractors from same frame words
         for (var w in sameFrameWords) {
-           final s = w.parsedSyllables.first;
-           if (s.initialConsonantChar.isNotEmpty && !_availablePieces.contains(s.initialConsonantChar)) {
-             _availablePieces.add(s.initialConsonantChar);
-           }
+          final s = w.parsedSyllables.first;
+          if (s.initialConsonantChar.isNotEmpty &&
+              !_availablePieces.contains(s.initialConsonantChar)) {
+            _availablePieces.add(s.initialConsonantChar);
+          }
         }
       }
     }
@@ -127,13 +143,21 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     setState(() => _isShowingFeedback = true);
     bool correct = true;
     if (_targetSyllable.initialConsonantChar.isNotEmpty &&
-        _slots['initial'] != _targetSyllable.initialConsonantChar) { correct = false; }
+        _slots['initial'] != _targetSyllable.initialConsonantChar) {
+      correct = false;
+    }
     if (_targetSyllable.vowelPatternChar.isNotEmpty &&
-        _slots['vowel'] != _targetSyllable.vowelPatternChar) { correct = false; }
+        _slots['vowel'] != _targetSyllable.vowelPatternChar) {
+      correct = false;
+    }
     if (_targetSyllable.finalConsonantChar.isNotEmpty &&
-        _slots['final'] != _targetSyllable.finalConsonantChar) { correct = false; }
+        _slots['final'] != _targetSyllable.finalConsonantChar) {
+      correct = false;
+    }
     if (_targetSyllable.toneMark.isNotEmpty &&
-        _slots['tone'] != _targetSyllable.toneMark) { correct = false; }
+        _slots['tone'] != _targetSyllable.toneMark) {
+      correct = false;
+    }
 
     if (!correct) {
       widget.onAnswer(false);
@@ -153,7 +177,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
 
     if (mounted) setState(() => _highlightedSlot = null);
-    if (mounted) ref.read(ttsServiceProvider).speak(_targetSyllable.rawSyllable);
+    if (mounted) {
+      ref.read(ttsServiceProvider).speak(_targetSyllable.rawSyllable);
+    }
 
     await Future.delayed(const Duration(milliseconds: 800));
     if (mounted) widget.onAnswer(true);
@@ -171,8 +197,11 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           Text(
               '${AppTexts.howToWrite(ref.read(languageProvider))} ${AppTexts.primaryText(ref.read(languageProvider), widget.word!.sk, widget.word!.cz, widget.word!.en)}?',
               style: const TextStyle(fontSize: 18, color: Colors.grey)),
-        if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true) && widget.word != null)
-          Text('(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',
+        if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ??
+                true) &&
+            widget.word != null)
+          Text(
+              '(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',
               style: const TextStyle(
                   fontSize: 16,
                   color: Colors.grey,
@@ -208,10 +237,16 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   }
 
   Widget _buildSpatialCompass() {
-    final hasTop = _targetSyllable.toneMark.isNotEmpty || 'ิีึืั'.contains(_targetSyllable.vowelPatternChar);
+    final hasTop = _targetSyllable.toneMark.isNotEmpty ||
+        'ิีึืั'.contains(_targetSyllable.vowelPatternChar);
     final hasBottom = 'ุู'.contains(_targetSyllable.vowelPatternChar);
     final hasLeft = 'เแไใโ'.contains(_targetSyllable.vowelPatternChar);
-    final hasRight = _targetSyllable.finalConsonantChar.isNotEmpty || 'าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty);
+    final hasRight = _targetSyllable.finalConsonantChar.isNotEmpty ||
+        'าะ'.contains(_targetSyllable.vowelPatternChar) ||
+        (!hasTop &&
+            !hasBottom &&
+            !hasLeft &&
+            _targetSyllable.vowelPatternChar.isNotEmpty);
 
     return Column(
       children: [
@@ -220,9 +255,15 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (_targetSyllable.toneMark.isNotEmpty)
-                _buildSlot('tone', AppTexts.syllableSlotTone(ref.read(languageProvider)), Colors.purple),
+                _buildSlot(
+                    'tone',
+                    AppTexts.syllableSlotTone(ref.read(languageProvider)),
+                    Colors.purple),
               if (hasTop && _targetSyllable.toneMark.isEmpty)
-                _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
+                _buildSlot(
+                    'vowel',
+                    AppTexts.syllableSlotVowel(ref.read(languageProvider)),
+                    Colors.orange),
             ],
           ),
         const SizedBox(height: 8),
@@ -230,25 +271,48 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (hasLeft) ...[
-              _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
+              _buildSlot(
+                  'vowel',
+                  AppTexts.syllableSlotVowel(ref.read(languageProvider)),
+                  Colors.orange),
               const SizedBox(width: 8),
             ],
-            _buildSlot('initial', AppTexts.syllableSlotInitial(ref.read(languageProvider)), Colors.blue),
+            _buildSlot(
+                'initial',
+                AppTexts.syllableSlotInitial(ref.read(languageProvider)),
+                Colors.blue),
             if (hasRight) ...[
               const SizedBox(width: 8),
-              if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
-                _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
+              if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
+                  (!hasTop &&
+                      !hasBottom &&
+                      !hasLeft &&
+                      _targetSyllable.vowelPatternChar.isNotEmpty))
+                _buildSlot(
+                    'vowel',
+                    AppTexts.syllableSlotVowel(ref.read(languageProvider)),
+                    Colors.orange),
               if (_targetSyllable.finalConsonantChar.isNotEmpty) ...[
-                if ('าะ'.contains(_targetSyllable.vowelPatternChar) || (!hasTop && !hasBottom && !hasLeft && _targetSyllable.vowelPatternChar.isNotEmpty))
+                if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
+                    (!hasTop &&
+                        !hasBottom &&
+                        !hasLeft &&
+                        _targetSyllable.vowelPatternChar.isNotEmpty))
                   const SizedBox(width: 8),
-                _buildSlot('final', AppTexts.syllableSlotFinal(ref.read(languageProvider)), Colors.green),
+                _buildSlot(
+                    'final',
+                    AppTexts.syllableSlotFinal(ref.read(languageProvider)),
+                    Colors.green),
               ]
             ],
           ],
         ),
         const SizedBox(height: 8),
         if (hasBottom)
-          _buildSlot('vowel', AppTexts.syllableSlotVowel(ref.read(languageProvider)), Colors.orange),
+          _buildSlot(
+              'vowel',
+              AppTexts.syllableSlotVowel(ref.read(languageProvider)),
+              Colors.orange),
       ],
     );
   }
@@ -256,15 +320,22 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   Widget _buildSlot(String type, String label, Color color) {
     bool isLocked = _isJaekLookMode && type != 'initial';
     bool isHighlighted = false;
-    if (_highlightedSlot == 'initial' && type == 'initial') isHighlighted = true;
-    if (_highlightedSlot == 'vowel_final' && (type == 'vowel' || type == 'final')) isHighlighted = true;
-    if (_highlightedSlot == 'tone' && type == 'tone') isHighlighted = true;
+    if (_highlightedSlot == 'initial' && type == 'initial') {
+      isHighlighted = true;
+    }
+    if (_highlightedSlot == 'vowel_final' &&
+        (type == 'vowel' || type == 'final')) {
+      isHighlighted = true;
+    }
+    if (_highlightedSlot == 'tone' && type == 'tone') {
+      isHighlighted = true;
+    }
 
     return DragTarget<String>(
       onAcceptWithDetails: (details) {
         setState(() {
           if (_slots[type] != null) {
-             _availablePieces.add(_slots[type]!);
+            _availablePieces.add(_slots[type]!);
           }
           _slots[type] = details.data;
           _availablePieces.remove(details.data);
@@ -280,25 +351,30 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               decoration: BoxDecoration(
                 color: placedValue != null
                     ? color.withValues(alpha: 0.2)
-                    : Theme.of(context).brightness == Brightness.dark ? Colors.grey.shade800 : Colors.grey.shade200,
+                    : Theme.of(context).brightness == Brightness.dark
+                        ? Colors.grey.shade800
+                        : Colors.grey.shade200,
                 border: Border.all(
-                    color:
-                        candidateData.isNotEmpty ? color : Colors.grey.withValues(alpha: 0.3),
+                    color: candidateData.isNotEmpty
+                        ? color
+                        : Colors.grey.withValues(alpha: 0.3),
                     width: 2),
                 borderRadius: BorderRadius.circular(12),
               ),
               alignment: Alignment.center,
               child: placedValue != null
                   ? GestureDetector(
-                      onTap: (isLocked || _isShowingFeedback) ? null : () {
-                        setState(() {
-                          final p = _slots[type];
-                          if (p != null) {
-                             _availablePieces.add(p);
-                             _slots[type] = null;
-                          }
-                        });
-                      },
+                      onTap: (isLocked || _isShowingFeedback)
+                          ? null
+                          : () {
+                              setState(() {
+                                final p = _slots[type];
+                                if (p != null) {
+                                  _availablePieces.add(p);
+                                  _slots[type] = null;
+                                }
+                              });
+                            },
                       child: AnimatedScale(
                         scale: isHighlighted ? 1.2 : 1.0,
                         duration: const Duration(milliseconds: 300),
@@ -310,8 +386,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                       ),
                     )
                   : Text('?',
-                      style:
-                          TextStyle(color: Colors.grey.withValues(alpha: 0.5), fontSize: 24)),
+                      style: TextStyle(
+                          color: Colors.grey.withValues(alpha: 0.5),
+                          fontSize: 24)),
             ),
             const SizedBox(height: 4),
             Text(label, style: TextStyle(fontSize: 10, color: color)),

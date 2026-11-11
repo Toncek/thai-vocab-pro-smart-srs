@@ -47,12 +47,14 @@ class ScriptProgress extends Table {
   TextColumn get charId => text()(); // The character e.g. "ก"
   RealColumn get readingEaseFactor => real().withDefault(const Constant(2.5))();
   IntColumn get readingInterval => integer().withDefault(const Constant(0))();
-  IntColumn get readingRepetitions => integer().withDefault(const Constant(0))();
+  IntColumn get readingRepetitions =>
+      integer().withDefault(const Constant(0))();
   DateTimeColumn get readingNextReviewDate => dateTime()();
 
   RealColumn get writingEaseFactor => real().withDefault(const Constant(2.5))();
   IntColumn get writingInterval => integer().withDefault(const Constant(0))();
-  IntColumn get writingRepetitions => integer().withDefault(const Constant(0))();
+  IntColumn get writingRepetitions =>
+      integer().withDefault(const Constant(0))();
   DateTimeColumn get writingNextReviewDate => dateTime()();
 
   @override
@@ -95,7 +97,8 @@ class SentenceProgress extends Table {
 class StoryProgress extends Table {
   IntColumn get chapterId => integer().references(Chapters, #id)();
   IntColumn get nodeIndex => integer()(); // 0-3
-  TextColumn get status => text().withDefault(const Constant('locked'))(); // locked, available, inProgress, completed
+  TextColumn get status => text().withDefault(
+      const Constant('locked'))(); // locked, available, inProgress, completed
   TextColumn get sceneId => text().nullable()();
   IntColumn get dialogueTurnIndex => integer().withDefault(const Constant(0))();
   TextColumn get storyFlagsJson => text().nullable()();
@@ -112,7 +115,8 @@ class StoryProgress extends Table {
 class NpcAffinity extends Table {
   TextColumn get npcId => text()();
   IntColumn get score => integer().withDefault(const Constant(0))();
-  TextColumn get relationshipStage => text().withDefault(const Constant('acquaintance'))();
+  TextColumn get relationshipStage =>
+      text().withDefault(const Constant('acquaintance'))();
   DateTimeColumn get lastInteractionAt => dateTime().nullable()();
   TextColumn get unlockedMemoriesJson => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();

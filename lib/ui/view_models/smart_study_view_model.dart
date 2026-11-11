@@ -55,13 +55,15 @@ class SmartStudyViewModel extends AsyncNotifier<SmartStudySessionState> {
       await service.initialize();
       state = AsyncData(SmartStudySessionState(queueService: service));
     } catch (e, st) {
-      state = AsyncError('Vyskytla sa neočakávaná chyba. Skúste to prosím znova.', st);
+      state = AsyncError(
+          'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.', st);
     }
   }
 
   void flipCard() {
     if (state.value == null) return;
-    state = AsyncData(state.value!.copyWith(isFlipped: !state.value!.isFlipped));
+    state =
+        AsyncData(state.value!.copyWith(isFlipped: !state.value!.isFlipped));
   }
 
   Future<void> reviewCard(int rating) async {

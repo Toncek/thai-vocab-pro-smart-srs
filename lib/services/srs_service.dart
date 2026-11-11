@@ -63,7 +63,8 @@ class SrsService {
     }
 
     final bool isLapse = rating == 0 || (rating == 2 && current.interval >= 7);
-    final int newLapseCount = isLapse ? current.lapseCount + 1 : current.lapseCount;
+    final int newLapseCount =
+        isLapse ? current.lapseCount + 1 : current.lapseCount;
 
     return CardProgressData(
       wordId: current.wordId,

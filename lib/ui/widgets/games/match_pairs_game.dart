@@ -22,7 +22,8 @@ class MatchPairsGame extends ConsumerStatefulWidget {
   ConsumerState<MatchPairsGame> createState() => _MatchPairsGameState();
 }
 
-class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTickerProviderStateMixin {
+class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
+    with SingleTickerProviderStateMixin {
   late List<String> _thaiCards;
   late List<String> _localCards;
 
@@ -56,7 +57,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
       _setupGame();
     }
   }
-  
+
   @override
   void dispose() {
     _shakeController.dispose();
@@ -65,7 +66,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
 
   void _setupGame() {
     final t1 = widget.word.th;
-    final l1 = AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
+    final l1 = AppTexts.primaryText(ref.read(languageProvider), widget.word.sk,
+        widget.word.cz, widget.word.en);
 
     _thaiCards = [t1];
     _localCards = [l1];
@@ -73,21 +75,24 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
     final Set<String> usedThai = {t1};
     final Set<String> usedLocal = {l1};
 
-    final distractors = widget.chapterWords.where((w) => w.id != widget.word.id).toList();
-    
+    final distractors =
+        widget.chapterWords.where((w) => w.id != widget.word.id).toList();
+
     // Prefer words with th.length <= 18 first
-    var preferredDistractors = distractors.where((w) => w.th.length <= 18).toList();
+    var preferredDistractors =
+        distractors.where((w) => w.th.length <= 18).toList();
     preferredDistractors.shuffle();
-    
+
     var otherDistractors = distractors.where((w) => w.th.length > 18).toList();
     otherDistractors.shuffle();
-    
+
     final allDistractors = preferredDistractors + otherDistractors;
 
     for (var w in allDistractors) {
       if (_thaiCards.length >= 4) break;
-      
-      final localWord = AppTexts.primaryText(ref.read(languageProvider), w.sk, w.cz, w.en);
+
+      final localWord =
+          AppTexts.primaryText(ref.read(languageProvider), w.sk, w.cz, w.en);
       if (!usedThai.contains(w.th) && !usedLocal.contains(localWord)) {
         usedThai.add(w.th);
         usedLocal.add(localWord);
@@ -120,7 +125,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
   void _checkMatch() {
     if (_selectedThai != null && _selectedLocal != null) {
       final t1 = widget.word.th;
-      final l1 = AppTexts.primaryText(ref.read(languageProvider), widget.word.sk, widget.word.cz, widget.word.en);
+      final l1 = AppTexts.primaryText(ref.read(languageProvider),
+          widget.word.sk, widget.word.cz, widget.word.en);
 
       bool isMatch = false;
       if (_selectedThai == t1 && _selectedLocal == l1) {
@@ -132,8 +138,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
           orElse: () => widget.word, // fallback
         );
         if (matchedWord.id != widget.word.id) {
-          final localMatched =
-              AppTexts.primaryText(ref.read(languageProvider), matchedWord.sk, matchedWord.cz, matchedWord.en);
+          final localMatched = AppTexts.primaryText(ref.read(languageProvider),
+              matchedWord.sk, matchedWord.cz, matchedWord.en);
           if (localMatched == _selectedLocal) {
             isMatch = true;
           }
@@ -184,8 +190,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
                   child: Wrap(
                     runSpacing: 12,
                     children: _thaiCards
-                      .map((th) => _buildCard(th, _selectedThai == th, true))
-                      .toList(),
+                        .map((th) => _buildCard(th, _selectedThai == th, true))
+                        .toList(),
                   ),
                 ),
                 const SizedBox(width: 16),
@@ -223,8 +229,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
     final isMismatch = isThai ? _mismatchThai == text : _mismatchLocal == text;
 
     Color bgColor = Theme.of(context).colorScheme.surface;
-    Color borderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFFCBD5E1) : const Color(0xFF334155);
-    Color bottomBorderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFF94A3B8) : const Color(0xFF1E293B);
+    Color borderColor = Theme.of(context).brightness == Brightness.light
+        ? const Color(0xFFCBD5E1)
+        : const Color(0xFF334155);
+    Color bottomBorderColor = Theme.of(context).brightness == Brightness.light
+        ? const Color(0xFF94A3B8)
+        : const Color(0xFF1E293B);
 
     if (isMatched) {
       bgColor = const Color(0xFFDCFCE7);
@@ -239,7 +249,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
       borderColor = const Color(0xFF0284C7);
       bottomBorderColor = const Color(0xFF0369A1);
     }
-    
+
     Widget cardContent = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 72),
       child: Container(
@@ -251,7 +261,9 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
           border: Border.all(color: borderColor, width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: isMatched || isMismatch || isSelected ? borderColor : bottomBorderColor,
+              color: isMatched || isMismatch || isSelected
+                  ? borderColor
+                  : bottomBorderColor,
               offset: const Offset(0, 2.5),
               blurRadius: 0,
             ),
@@ -271,16 +283,24 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
                       fontSize: isThai ? (text.length > 12 ? 16 : 20) : 16,
                       height: isThai ? 1.4 : null,
                       fontWeight: FontWeight.bold,
-                      color: isMatched 
-                          ? const Color(0xFF16A34A) 
-                          : (isMismatch ? const Color(0xFFE11D48) : (isSelected ? const Color(0xFF0284C7) : Theme.of(context).textTheme.bodyLarge?.color)),
+                      color: isMatched
+                          ? const Color(0xFF16A34A)
+                          : (isMismatch
+                              ? const Color(0xFFE11D48)
+                              : (isSelected
+                                  ? const Color(0xFF0284C7)
+                                  : Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.color)),
                     ),
                     textAlign: TextAlign.center,
                   ),
                 ),
                 if (isMatched) ...[
                   const SizedBox(width: 6),
-                  const Icon(Icons.check_circle, size: 16, color: Color(0xFF16A34A)),
+                  const Icon(Icons.check_circle,
+                      size: 16, color: Color(0xFF16A34A)),
                 ],
               ],
             ),
@@ -295,7 +315,11 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
                 _getPhonetic(text),
                 style: TextStyle(
                   fontSize: 12,
-                  color: isMatched ? const Color(0xFF16A34A) : (isMismatch ? const Color(0xFFE11D48) : const Color(0xFF0D9488)),
+                  color: isMatched
+                      ? const Color(0xFF16A34A)
+                      : (isMismatch
+                          ? const Color(0xFFE11D48)
+                          : const Color(0xFF0D9488)),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -320,8 +344,10 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame> with SingleTick
     }
 
     return GestureDetector(
-      onTap: isMatched || (isThai && _selectedThai != null && _selectedThai != text) || (!isThai && _selectedLocal != null && _selectedLocal != text) 
-          ? null 
+      onTap: isMatched ||
+              (isThai && _selectedThai != null && _selectedThai != text) ||
+              (!isThai && _selectedLocal != null && _selectedLocal != text)
+          ? null
           : () => isThai ? _onThaiSelected(text) : _onLocalSelected(text),
       child: cardContent,
     );

@@ -26,7 +26,8 @@ final chapterWordsProvider =
 
 /// Progress map for a chapter's words.
 final chapterProgressProvider =
-    FutureProvider.family<Map<int, CardProgressData>, int>((ref, chapterId) async {
+    FutureProvider.family<Map<int, CardProgressData>, int>(
+        (ref, chapterId) async {
   ref.watch(homeChaptersProvider); // trigger on any DB change
   final repo = ref.watch(vocabRepositoryProvider);
   final words = await repo.getWordsForChapter(chapterId);

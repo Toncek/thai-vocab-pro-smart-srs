@@ -89,8 +89,10 @@ class ScriptMasteryService {
   /// Returns true if the learner has demonstrated both reading and writing mastery.
   static bool isCharacterMastered(ScriptProgressData? prog) {
     if (prog == null) return false;
-    final readingMastered = prog.readingRepetitions >= 2 || prog.readingInterval >= 3;
-    final writingMastered = prog.writingRepetitions >= 1 || prog.writingInterval >= 1;
+    final readingMastered =
+        prog.readingRepetitions >= 2 || prog.readingInterval >= 3;
+    final writingMastered =
+        prog.writingRepetitions >= 1 || prog.writingInterval >= 1;
     return readingMastered && writingMastered;
   }
 

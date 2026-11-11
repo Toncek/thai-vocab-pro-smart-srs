@@ -16,7 +16,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('T06: Balanced Four-Way Vocabulary Partitioning', () {
-    test('Partitions deterministic edge cases: 0, 1, 2, 3, 4, 5, 17, 20, 25, 30', () {
+    test(
+        'Partitions deterministic edge cases: 0, 1, 2, 3, 4, 5, 17, 20, 25, 30',
+        () {
       final testCases = [0, 1, 2, 3, 4, 5, 17, 20, 25, 30];
 
       for (final total in testCases) {
@@ -24,7 +26,8 @@ void main() {
         final partitions = GameLessonViewModel.partitionFourWay(items);
 
         expect(partitions.length, equals(4),
-            reason: 'Should always produce exactly 4 partitions for total=$total');
+            reason:
+                'Should always produce exactly 4 partitions for total=$total');
 
         final union = <int>{};
         int sumSizes = 0;
@@ -34,12 +37,14 @@ void main() {
           for (final item in part) {
             final added = union.add(item);
             expect(added, isTrue,
-                reason: 'Item $item should appear at most once (no duplicates)');
+                reason:
+                    'Item $item should appear at most once (no duplicates)');
           }
         }
 
         expect(sumSizes, equals(total),
-            reason: 'Sum of partition sizes should equal total for total=$total');
+            reason:
+                'Sum of partition sizes should equal total for total=$total');
         expect(union.length, equals(total),
             reason: 'Every item 0..total-1 should be present (no omissions)');
 
@@ -54,23 +59,28 @@ void main() {
 
     test('Specific partition sizes match mathematical expectation', () {
       // Total 5 -> sizes: 2, 1, 1, 1
-      final p5 = GameLessonViewModel.partitionFourWay(List.generate(5, (i) => i));
+      final p5 =
+          GameLessonViewModel.partitionFourWay(List.generate(5, (i) => i));
       expect(p5.map((p) => p.length).toList(), equals([2, 1, 1, 1]));
 
       // Total 17 -> base 4, rem 1 -> sizes: 5, 4, 4, 4
-      final p17 = GameLessonViewModel.partitionFourWay(List.generate(17, (i) => i));
+      final p17 =
+          GameLessonViewModel.partitionFourWay(List.generate(17, (i) => i));
       expect(p17.map((p) => p.length).toList(), equals([5, 4, 4, 4]));
 
       // Total 20 -> base 5, rem 0 -> sizes: 5, 5, 5, 5
-      final p20 = GameLessonViewModel.partitionFourWay(List.generate(20, (i) => i));
+      final p20 =
+          GameLessonViewModel.partitionFourWay(List.generate(20, (i) => i));
       expect(p20.map((p) => p.length).toList(), equals([5, 5, 5, 5]));
 
       // Total 25 -> base 6, rem 1 -> sizes: 7, 6, 6, 6
-      final p25 = GameLessonViewModel.partitionFourWay(List.generate(25, (i) => i));
+      final p25 =
+          GameLessonViewModel.partitionFourWay(List.generate(25, (i) => i));
       expect(p25.map((p) => p.length).toList(), equals([7, 6, 6, 6]));
 
       // Total 30 -> base 7, rem 2 -> sizes: 8, 8, 7, 7
-      final p30 = GameLessonViewModel.partitionFourWay(List.generate(30, (i) => i));
+      final p30 =
+          GameLessonViewModel.partitionFourWay(List.generate(30, (i) => i));
       expect(p30.map((p) => p.length).toList(), equals([8, 8, 7, 7]));
     });
   });
@@ -150,20 +160,24 @@ void main() {
       expect(sentences.first.th, equals('สวัสดีครับ'));
     });
 
-    test('Node 2 includes SentenceQuestion from reviewed Sentences table', () async {
+    test('Node 2 includes SentenceQuestion from reviewed Sentences table',
+        () async {
       final vm = container.read(gameLessonProvider.notifier);
       await vm.initialize(1, 2);
 
       final state = container.read(gameLessonProvider).value!;
       expect(state.queue.isNotEmpty, isTrue);
 
-      final sentenceQuestions = state.queue.whereType<SentenceQuestion>().toList();
+      final sentenceQuestions =
+          state.queue.whereType<SentenceQuestion>().toList();
       expect(sentenceQuestions.length, equals(1));
       expect(sentenceQuestions.first.sentence.th, equals('สวัสดีครับ'));
       expect(sentenceQuestions.first.segments, equals(['สวัสดี', 'ครับ']));
     });
 
-    test('Sentence answer updates SentenceProgress and never writes CardProgress', () async {
+    test(
+        'Sentence answer updates SentenceProgress and never writes CardProgress',
+        () async {
       final vm = container.read(gameLessonProvider.notifier);
       await vm.initialize(1, 2);
 
@@ -199,7 +213,9 @@ void main() {
       expect(dbCardRows, isEmpty);
     });
 
-    test('Node completion persists to StoryProgress and completedAdventureNodes', () async {
+    test(
+        'Node completion persists to StoryProgress and completedAdventureNodes',
+        () async {
       final vm = container.read(gameLessonProvider.notifier);
       await vm.initialize(1, 0);
 
@@ -226,7 +242,9 @@ void main() {
   });
 
   group('T06: SentenceWordBankGame Widget Verification', () {
-    testWidgets('SentenceWordBankGame uses segments and reconstructs exact target', (tester) async {
+    testWidgets(
+        'SentenceWordBankGame uses segments and reconstructs exact target',
+        (tester) async {
       bool? answeredCorrectly;
 
       const sentence = Sentence(

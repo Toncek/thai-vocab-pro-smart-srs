@@ -19,9 +19,9 @@ void main() {
       controller.addPoint(const Offset(0, 0));
       controller.addPoint(const Offset(10, 10));
       controller.addPoint(null);
-      
+
       expect(controller.points.length, 3);
-      
+
       controller.clear();
       expect(controller.points, isEmpty);
     });
@@ -31,22 +31,23 @@ void main() {
       controller.addPoint(const Offset(10, 10));
       controller.addPoint(const Offset(20, 0));
       controller.addPoint(const Offset(30, 10));
-      
+
       final path = controller.smoothPath;
       final metrics = path.computeMetrics().toList();
-      
+
       expect(metrics.isNotEmpty, isTrue);
     });
 
-    test('calculateAccuracy returns high score for closely identical paths', () {
+    test('calculateAccuracy returns high score for closely identical paths',
+        () {
       controller.addPoint(const Offset(0, 0));
       controller.addPoint(const Offset(50, 0));
       controller.addPoint(const Offset(100, 0));
-      
+
       final guidePath = Path()
         ..moveTo(0, 0)
         ..lineTo(100, 0);
-        
+
       final accuracy = controller.calculateAccuracy(guidePath);
       expect(accuracy, greaterThan(99.0));
       expect(accuracy, lessThanOrEqualTo(100.0));
@@ -56,26 +57,28 @@ void main() {
       controller.addPoint(const Offset(0, 100));
       controller.addPoint(const Offset(50, 100));
       controller.addPoint(const Offset(100, 100));
-      
+
       final guidePath = Path()
         ..moveTo(0, 0)
         ..lineTo(100, 0);
-        
+
       final accuracy = controller.calculateAccuracy(guidePath);
       expect(accuracy, equals(0.0));
     });
 
-    test('calculateAccuracy returns between 0% and 100% for partially off paths', () {
+    test(
+        'calculateAccuracy returns between 0% and 100% for partially off paths',
+        () {
       controller.addPoint(const Offset(0, 25));
       controller.addPoint(const Offset(50, 25));
       controller.addPoint(const Offset(100, 25));
-      
+
       final guidePath = Path()
         ..moveTo(0, 0)
         ..lineTo(100, 0);
-        
+
       final accuracy = controller.calculateAccuracy(guidePath);
-      
+
       expect(accuracy, greaterThan(0.0));
       expect(accuracy, lessThan(100.0));
     });

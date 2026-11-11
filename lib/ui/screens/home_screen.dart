@@ -14,7 +14,6 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
-
 import 'package:thajcina/services/chapter_access_service.dart';
 
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
@@ -86,287 +85,280 @@ class _FlashcardsTabWidget extends ConsumerWidget {
     return SafeArea(
       bottom: false,
       child: chaptersAsync.when(
-          data: (chapters) {
-            final totalDue =
-                chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
-            final totalNew =
-                chapters.fold<int>(0, (sum, c) => sum + c.newCount);
+        data: (chapters) {
+          final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+          final totalNew = chapters.fold<int>(0, (sum, c) => sum + c.newCount);
 
-            // Compute selected chapter word count for sticky button
-            final selectedChapters =
-                chapters.where((c) => selectedIds.contains(c.chapter.id));
-            final selectedWordCount = selectedChapters.fold<int>(
-                0, (sum, c) => sum + c.newCount + c.dueCount);
+          // Compute selected chapter word count for sticky button
+          final selectedChapters =
+              chapters.where((c) => selectedIds.contains(c.chapter.id));
+          final selectedWordCount = selectedChapters.fold<int>(
+              0, (sum, c) => sum + c.newCount + c.dueCount);
 
-            return Stack(
-              children: [
-                CustomScrollView(
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
-                      sliver: SliverToBoxAdapter(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Header row with streak
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: const _GreetingText(),
-                                ),
-                                // Streak badge
-                                streakAsync.when(
-                                  data: (streak) =>
-                                      _StreakBadge(streak: streak),
-                                  loading: () => const SizedBox.shrink(),
-                                  error: (_, __) => const SizedBox.shrink(),
-                                ),
-                                IconButton(
-                                  icon: const Icon(Icons.search),
-                                  color: context.themeTextSecondary,
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const SearchScreen(),
-                                      ),
-                                    );
-                                  },
-                                ),
-                                IconButton(
-                                  icon: const Icon(Icons.settings_outlined),
-                                  color: context.themeTextSecondary,
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            const AboutScreen(),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Máte $totalDue slov na zopakovanie a $totalNew nových slov.',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyLarge
-                                  ?.copyWith(
-                                    color: context.themeTextSecondary,
-                                  ),
-                            ),
-                            const SizedBox(height: 24),
-                            const StudyWorkloadWidget(),
-                            // Compact Quick Actions
-                            GridView.count(
-                              crossAxisCount: 2,
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              crossAxisSpacing: 12,
-                              mainAxisSpacing: 12,
-                              childAspectRatio: 2.5,
-                              children: [
-                                if (totalNew > 0)
-                                  _QuickActionChip(
-                                    title: AppTexts.newCards(lang),
-                                    count: totalNew,
-                                    color: context.statusColors.newCards,
-                                    icon: Icons.auto_awesome,
-                                    onTap: () => _openNewWords(context, ref),
-                                  ),
-                                if (totalDue > 0)
-                                  _QuickActionChip(
-                                    title: AppTexts.dueCards(lang),
-                                    count: totalDue,
-                                    color: context.statusColors.reviewDue,
-                                    icon: Icons.repeat_rounded,
-                                    onTap: () => _openDueWords(context, ref),
-                                  ),
-                                _QuickActionChip(
-                                  title: 'Precvičiť',
-                                  count: totalDue,
-                                  countText: '∞',
-                                  color: context.statusColors.learned,
-                                  icon: Icons.school_rounded,
-                                  showBadge: totalDue > 0,
-                                  onTap: () => _openPracticeWords(context, ref),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 32),
-
-                            // Kategórie header with Select All toggle
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    'Kategórie',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge
-                                        ?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                  ),
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    final accessibleIds = chapters
-                                        .where((c) => accessService.canAccess(
-                                            c.chapter.id, userTier))
-                                        .map((c) => c.chapter.id)
-                                        .toList();
-                                    final notifier = ref.read(
-                                        selectedChapterIdsProvider.notifier);
-
-                                    // If all accessible are already selected, deselect all.
-                                    // Otherwise, select all accessible.
-                                    final allAccessibleSelected =
-                                        accessibleIds.every((id) =>
-                                            selectedIds.contains(id));
-
-                                    if (allAccessibleSelected &&
-                                        selectedIds.isNotEmpty) {
-                                      notifier.deselectAll();
-                                    } else {
-                                      notifier.selectAll(accessibleIds);
-                                    }
-                                  },
-                                  child: Text(
-                                    selectedIds.length == chapters.length
-                                        ? 'Zrušiť všetko'
-                                        : 'Vybrať všetko',
-                                    style: TextStyle(
-                                      color: context.themePrimary,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
+          return Stack(
+            children: [
+              CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+                    sliver: SliverToBoxAdapter(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Header row with streak
+                          Row(
+                            children: [
+                              Expanded(
+                                child: const _GreetingText(),
+                              ),
+                              // Streak badge
+                              streakAsync.when(
+                                data: (streak) => _StreakBadge(streak: streak),
+                                loading: () => const SizedBox.shrink(),
+                                error: (_, __) => const SizedBox.shrink(),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.search),
+                                color: context.themeTextSecondary,
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const SearchScreen(),
                                     ),
+                                  );
+                                },
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.settings_outlined),
+                                color: context.themeTextSecondary,
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const AboutScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            'Máte $totalDue slov na zopakovanie a $totalNew nových slov.',
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      color: context.themeTextSecondary,
+                                    ),
+                          ),
+                          const SizedBox(height: 24),
+                          const StudyWorkloadWidget(),
+                          // Compact Quick Actions
+                          GridView.count(
+                            crossAxisCount: 2,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                            childAspectRatio: 2.5,
+                            children: [
+                              if (totalNew > 0)
+                                _QuickActionChip(
+                                  title: AppTexts.newCards(lang),
+                                  count: totalNew,
+                                  color: context.statusColors.newCards,
+                                  icon: Icons.auto_awesome,
+                                  onTap: () => _openNewWords(context, ref),
+                                ),
+                              if (totalDue > 0)
+                                _QuickActionChip(
+                                  title: AppTexts.dueCards(lang),
+                                  count: totalDue,
+                                  color: context.statusColors.reviewDue,
+                                  icon: Icons.repeat_rounded,
+                                  onTap: () => _openDueWords(context, ref),
+                                ),
+                              _QuickActionChip(
+                                title: 'Precvičiť',
+                                count: totalDue,
+                                countText: '∞',
+                                color: context.statusColors.learned,
+                                icon: Icons.school_rounded,
+                                showBadge: totalDue > 0,
+                                onTap: () => _openPracticeWords(context, ref),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 32),
+
+                          // Kategórie header with Select All toggle
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  'Kategórie',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleLarge
+                                      ?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  final accessibleIds = chapters
+                                      .where((c) => accessService.canAccess(
+                                          c.chapter.id, userTier))
+                                      .map((c) => c.chapter.id)
+                                      .toList();
+                                  final notifier = ref.read(
+                                      selectedChapterIdsProvider.notifier);
+
+                                  // If all accessible are already selected, deselect all.
+                                  // Otherwise, select all accessible.
+                                  final allAccessibleSelected = accessibleIds
+                                      .every((id) => selectedIds.contains(id));
+
+                                  if (allAccessibleSelected &&
+                                      selectedIds.isNotEmpty) {
+                                    notifier.deselectAll();
+                                  } else {
+                                    notifier.selectAll(accessibleIds);
+                                  }
+                                },
+                                child: Text(
+                                  selectedIds.length == chapters.length
+                                      ? 'Zrušiť všetko'
+                                      : 'Vybrať všetko',
+                                  style: TextStyle(
+                                    color: context.themePrimary,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
                                   ),
                                 ),
-                              ],
-                            ),
-
-                          ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  if (chapters.isEmpty)
+                    SliverToBoxAdapter(
+                      child: Center(
+                          child: Text(AppTexts.noCategoriesYet(
+                              ref.watch(languageProvider)))),
+                    )
+                  else ...[
+                    SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24.0, vertical: 8.0),
+                        child: OutlinedButton.icon(
+                          onPressed: () => AlphabetOverviewSheet.show(context),
+                          icon: const Icon(Icons.sort_by_alpha),
+                          label: Text(AppTexts.thaiAlphabet(
+                              ref.watch(languageProvider))),
                         ),
                       ),
                     ),
-                    if (chapters.isEmpty)
-                      SliverToBoxAdapter(
-                        child: Center(child: Text(AppTexts.noCategoriesYet(ref.watch(languageProvider)))),
-                      )
-                    else ...[
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 8.0),
-                          child: OutlinedButton.icon(
-                            onPressed: () => AlphabetOverviewSheet.show(context),
-                            icon: const Icon(Icons.sort_by_alpha),
-                            label: Text(AppTexts.thaiAlphabet(ref.watch(languageProvider))),
-                          ),
-                        ),
-                      ),
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                            24,
-                            0,
-                            24,
-                            selectedIds.isNotEmpty
-                                ? 120
-                                : 32), // extra padding for sticky bar
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                            (context, index) {
-                              final item = chapters[index];
-                              final isSelected =
-                                  selectedIds.contains(item.chapter.id);
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                          24,
+                          0,
+                          24,
+                          selectedIds.isNotEmpty
+                              ? 120
+                              : 32), // extra padding for sticky bar
+                      sliver: SliverList(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                            final item = chapters[index];
+                            final isSelected =
+                                selectedIds.contains(item.chapter.id);
 
-
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: _SelectableChapterTile(
-                                  item: item,
-                                  isSelected: isSelected,
-                                  onCheckboxChanged: () {
-                                    ref
-                                        .read(
-                                            selectedChapterIdsProvider.notifier)
-                                        .toggle(item.chapter.id);
-                                  },
-                                  onTap: () {
-
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute<void>(
-                                        builder: (_) => ChapterDetailScreen(
-                                          chapterId: item.chapter.id,
-                                          chapterName: item.chapter.name,
-                                        ),
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: _SelectableChapterTile(
+                                item: item,
+                                isSelected: isSelected,
+                                onCheckboxChanged: () {
+                                  ref
+                                      .read(selectedChapterIdsProvider.notifier)
+                                      .toggle(item.chapter.id);
+                                },
+                                onTap: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => ChapterDetailScreen(
+                                        chapterId: item.chapter.id,
+                                        chapterName: item.chapter.name,
                                       ),
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                            childCount: chapters.length,
-                          ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                          childCount: chapters.length,
                         ),
                       ),
-                    ]
-                  ],
-                ),
-
-                // Sticky bottom bar
-                if (selectedIds.isNotEmpty)
-                  Positioned(
-                    bottom: 0,
-                    left: 0,
-                    right: 0,
-                    child: _StickyBottomBar(
-                      wordCount: selectedWordCount,
-                      onTap: () async {
-                        final result = await Navigator.of(context).push<bool>(
-                          MaterialPageRoute<bool>(
-                            builder: (_) => SmartStudyScreen(
-                              selectedChapterIds: selectedIds,
-                            ),
-                          ),
-                        );
-                        if (result == true) {
-                          ref.invalidate(homeChaptersProvider);
-                          ref.invalidate(selectedChaptersStatsProvider);
-                        }
-                      },
-                      onPracticeTap: () => _openPracticeSelectedWords(
-                          context, ref, selectedIds.toList()),
                     ),
-                  ),
-              ],
-            );
-          },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stack) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppTexts.errorLoadingCategories(ref.watch(languageProvider)),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
+                  ]
                 ],
               ),
+
+              // Sticky bottom bar
+              if (selectedIds.isNotEmpty)
+                Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: _StickyBottomBar(
+                    wordCount: selectedWordCount,
+                    onTap: () async {
+                      final result = await Navigator.of(context).push<bool>(
+                        MaterialPageRoute<bool>(
+                          builder: (_) => SmartStudyScreen(
+                            selectedChapterIds: selectedIds,
+                          ),
+                        ),
+                      );
+                      if (result == true) {
+                        ref.invalidate(homeChaptersProvider);
+                        ref.invalidate(selectedChaptersStatsProvider);
+                      }
+                    },
+                    onPracticeTap: () => _openPracticeSelectedWords(
+                        context, ref, selectedIds.toList()),
+                  ),
+                ),
+            ],
+          );
+        },
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stack) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  size: 48,
+                  color: Theme.of(context).colorScheme.error,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  AppTexts.errorLoadingCategories(ref.watch(languageProvider)),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ],
             ),
           ),
+        ),
       ),
     );
   }
@@ -380,7 +372,8 @@ class _FlashcardsTabWidget extends ConsumerWidget {
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: AppTexts.newWords(lang)),
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: AppTexts.newWords(lang)),
       ),
     );
     if (result == true) {
@@ -397,7 +390,8 @@ class _FlashcardsTabWidget extends ConsumerWidget {
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: AppTexts.dueCards(lang)),
+        builder: (_) =>
+            StudyScreen(words: words, chapterName: AppTexts.dueCards(lang)),
       ),
     );
     if (result == true) {
@@ -414,8 +408,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: 'Precvičovanie'),
+        builder: (_) => StudyScreen(words: words, chapterName: 'Precvičovanie'),
       ),
     );
     if (result == true) {
@@ -435,8 +428,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
 
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: 'Precvičovanie'),
+        builder: (_) => StudyScreen(words: words, chapterName: 'Precvičovanie'),
       ),
     );
     if (result == true) {
@@ -456,7 +448,8 @@ class _StreakBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isActive = streak > 0;
-    final color = isActive ? const Color(0xFFF97316) : context.themeTextSecondary;
+    final color =
+        isActive ? const Color(0xFFF97316) : context.themeTextSecondary;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -615,8 +608,8 @@ class _GreetingTextState extends State<_GreetingText> {
   Widget build(BuildContext context) {
     String greeting = 'Ahoj krub';
     if (_tapCount >= 4) {
-      greeting = _alternateGreetings[
-          (_tapCount - 4) % _alternateGreetings.length];
+      greeting =
+          _alternateGreetings[(_tapCount - 4) % _alternateGreetings.length];
     }
 
     return GestureDetector(
@@ -751,7 +744,8 @@ class _SelectableChapterTile extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: context.statusColors.learned.withValues(alpha: 0.1),
+                      color:
+                          context.statusColors.learned.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(

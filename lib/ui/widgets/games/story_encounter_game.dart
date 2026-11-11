@@ -33,11 +33,12 @@ class StoryEncounterGame extends ConsumerStatefulWidget {
   ConsumerState<StoryEncounterGame> createState() => _StoryEncounterGameState();
 }
 
-class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with SingleTickerProviderStateMixin {
+class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
+    with SingleTickerProviderStateMixin {
   bool _audioPlayed = false;
   List<String> _choices = [];
   bool _showHint = false;
-  
+
   bool _isAnswered = false;
   bool _isCorrect = false;
   String? _selectedChoice;
@@ -65,7 +66,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
       _setupChoices();
     }
   }
-  
+
   @override
   void dispose() {
     _shakeController.dispose();
@@ -74,7 +75,10 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
 
   void _setupChoices() {
     final lang = ref.read(languageProvider);
-    final correct = (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+    final correct =
+        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+            ? widget.word.en
+            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     final distractors = widget.chapterWords
         .where((w) => w.id != widget.word.id)
@@ -99,7 +103,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
       _audioPlayed = true;
     }
   }
-  
+
   void _playSlowAudio() {
     if (widget.word.th.isNotEmpty) {
       ref.read(ttsServiceProvider).speak(widget.word.th, rate: 0.6);
@@ -112,9 +116,12 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
     final cId = widget.chapterId ?? widget.word.chapterId;
     final nId = widget.nodeIndex;
     final contentRepo = ref.watch(storyContentRepositoryProvider);
-    final effectiveScene = widget.scene ?? (nId != null ? contentRepo.getSceneForNode(cId, nId) : null);
+    final effectiveScene = widget.scene ??
+        (nId != null ? contentRepo.getSceneForNode(cId, nId) : null);
 
-    if (effectiveScene != null && (effectiveScene.openingLineIds.isNotEmpty || effectiveScene.questionIds.isNotEmpty)) {
+    if (effectiveScene != null &&
+        (effectiveScene.openingLineIds.isNotEmpty ||
+            effectiveScene.questionIds.isNotEmpty)) {
       return MultiTurnDialogueRunner(
         scene: effectiveScene,
         chapterId: cId,
@@ -123,7 +130,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
       );
     }
 
-    final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
+    final autoPlay =
+        ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
     if (!_audioPlayed && autoPlay) {
       Future.delayed(const Duration(milliseconds: 300), _playAudio);
     } else if (!_audioPlayed) {
@@ -131,7 +139,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
     }
 
     final correctAns =
-        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+            ? widget.word.en
+            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -140,7 +150,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
           width: 120,
           height: 120,
           decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.light ? Colors.blue.shade50 : Colors.blue.shade900.withValues(alpha: 0.3),
+            color: Theme.of(context).brightness == Brightness.light
+                ? Colors.blue.shade50
+                : Colors.blue.shade900.withValues(alpha: 0.3),
             shape: BoxShape.circle,
             border: Border.all(color: Colors.blue.shade300, width: 3),
             boxShadow: [
@@ -158,7 +170,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                 padding: const EdgeInsets.only(top: 10),
                 child: KamzikMascotWidget(
                   state: _isAnswered
-                      ? (_isCorrect ? MascotState.celebration : MascotState.mistake)
+                      ? (_isCorrect
+                          ? MascotState.celebration
+                          : MascotState.mistake)
                       : MascotState.idle,
                 ),
               ),
@@ -173,7 +187,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
+              border: Border.all(
+                  color: Colors.grey.withValues(alpha: 0.3), width: 2),
               boxShadow: const [
                 BoxShadow(
                     color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))
@@ -185,20 +200,22 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.volume_up, color: Colors.blue, size: 28),
+                      icon: const Icon(Icons.volume_up,
+                          color: Colors.blue, size: 28),
                       onPressed: _playAudio,
                     ),
                     IconButton(
-                      icon: const Icon(Icons.pets, color: Colors.blue, size: 28),
+                      icon:
+                          const Icon(Icons.pets, color: Colors.blue, size: 28),
                       onPressed: _playSlowAudio,
                     ),
                     const SizedBox(width: 8),
                     Text(
                       widget.word.th,
                       style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                   ],
@@ -232,7 +249,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                 ] else ...[
                   TextButton(
                     onPressed: () => setState(() => _showHint = true),
-                    child: Text(AppTexts.showHintGame(ref.read(languageProvider))),
+                    child:
+                        Text(AppTexts.showHintGame(ref.read(languageProvider))),
                   ),
                 ]
               ],
@@ -248,10 +266,15 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
             final isSelected = _selectedChoice == choice;
             final isMismatch = isSelected && !(_isCorrect);
             final isMatched = isSelected && _isCorrect;
-            
+
             Color bgColor = Theme.of(context).colorScheme.surface;
-            Color borderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFFCBD5E1) : const Color(0xFF334155);
-            Color bottomBorderColor = Theme.of(context).brightness == Brightness.light ? const Color(0xFF94A3B8) : const Color(0xFF1E293B);
+            Color borderColor = Theme.of(context).brightness == Brightness.light
+                ? const Color(0xFFCBD5E1)
+                : const Color(0xFF334155);
+            Color bottomBorderColor =
+                Theme.of(context).brightness == Brightness.light
+                    ? const Color(0xFF94A3B8)
+                    : const Color(0xFF1E293B);
 
             if (isMatched) {
               bgColor = const Color(0xFFDCFCE7);
@@ -262,12 +285,13 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
               borderColor = const Color(0xFFE11D48);
               bottomBorderColor = const Color(0xFFBE123C);
             }
-            
+
             Widget cardContent = ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 64),
               child: Container(
                 width: MediaQuery.of(context).size.width * 0.4,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: bgColor,
@@ -275,7 +299,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                   border: Border.all(color: borderColor, width: 1.5),
                   boxShadow: [
                     BoxShadow(
-                      color: isMatched || isMismatch ? borderColor : bottomBorderColor,
+                      color: isMatched || isMismatch
+                          ? borderColor
+                          : bottomBorderColor,
                       offset: const Offset(0, 2.5),
                       blurRadius: 0,
                     ),
@@ -289,17 +315,23 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
                         choice,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                            fontSize: 16, 
-                            fontWeight: FontWeight.bold,
-                            color: isMatched 
-                                ? const Color(0xFF16A34A) 
-                                : (isMismatch ? const Color(0xFFE11D48) : Theme.of(context).textTheme.bodyLarge?.color),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: isMatched
+                              ? const Color(0xFF16A34A)
+                              : (isMismatch
+                                  ? const Color(0xFFE11D48)
+                                  : Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.color),
                         ),
                       ),
                     ),
                     if (isMatched) ...[
                       const SizedBox(width: 6),
-                      const Icon(Icons.check_circle, size: 16, color: Color(0xFF16A34A)),
+                      const Icon(Icons.check_circle,
+                          size: 16, color: Color(0xFF16A34A)),
                     ],
                   ],
                 ),
@@ -321,25 +353,27 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
             }
 
             return GestureDetector(
-              onTap: _isAnswered ? null : () {
-                setState(() {
-                  _isAnswered = true;
-                  _selectedChoice = choice;
-                  _isCorrect = (choice == correctAns);
-                });
-                
-                if (!_isCorrect) {
-                  _shakeController.forward(from: 0).then((_) {
-                    Future.delayed(const Duration(milliseconds: 300), () {
-                      if (mounted) widget.onAnswer(false);
-                    });
-                  });
-                } else {
-                  Future.delayed(const Duration(milliseconds: 600), () {
-                    if (mounted) widget.onAnswer(true);
-                  });
-                }
-              },
+              onTap: _isAnswered
+                  ? null
+                  : () {
+                      setState(() {
+                        _isAnswered = true;
+                        _selectedChoice = choice;
+                        _isCorrect = (choice == correctAns);
+                      });
+
+                      if (!_isCorrect) {
+                        _shakeController.forward(from: 0).then((_) {
+                          Future.delayed(const Duration(milliseconds: 300), () {
+                            if (mounted) widget.onAnswer(false);
+                          });
+                        });
+                      } else {
+                        Future.delayed(const Duration(milliseconds: 600), () {
+                          if (mounted) widget.onAnswer(true);
+                        });
+                      }
+                    },
               child: cardContent,
             );
           }).toList(),

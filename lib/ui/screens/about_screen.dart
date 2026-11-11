@@ -49,14 +49,18 @@ class AboutScreen extends ConsumerWidget {
       // Basic validation before passing to repository
       final data = jsonDecode(jsonString) as Map<String, dynamic>;
 
-      if (!data.containsKey('id') || !data.containsKey('name') || !data.containsKey('words')) {
+      if (!data.containsKey('id') ||
+          !data.containsKey('name') ||
+          !data.containsKey('words')) {
         throw const FormatException('Neplatný formát súboru');
       }
 
       final words = data['words'] as List<dynamic>;
       for (final rawWord in words) {
         final w = rawWord as Map<String, dynamic>;
-        if (!w.containsKey('cz') || !w.containsKey('th') || !w.containsKey('czph')) {
+        if (!w.containsKey('cz') ||
+            !w.containsKey('th') ||
+            !w.containsKey('czph')) {
           throw const FormatException('Neplatný formát súboru');
         }
       }
@@ -67,7 +71,8 @@ class AboutScreen extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ Kapitola ${data['name']} načítaná — ${words.length} slov'),
+            content: Text(
+                '✅ Kapitola ${data['name']} načítaná — ${words.length} slov'),
             backgroundColor: Colors.green,
           ),
         );
@@ -207,7 +212,9 @@ class AboutScreen extends ConsumerWidget {
               child: ElevatedButton.icon(
                 onPressed: () => _importChapter(context, ref),
                 icon: const Icon(Icons.folder_open),
-                label: Text(lang == 'sk' ? 'Načítať kapitoly zo súboru' : 'Načíst kapitoly ze souboru'),
+                label: Text(lang == 'sk'
+                    ? 'Načítať kapitoly zo súboru'
+                    : 'Načíst kapitoly ze souboru'),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
@@ -230,9 +237,10 @@ class AboutScreen extends ConsumerWidget {
                       SwitchListTile(
                         title: Text(
                           AppTexts.autoPlayThaiLabel(lang),
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: context.themeTextPrimary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: context.themeTextPrimary,
+                                  ),
                         ),
                         value: settings.autoPlayThaiOnReveal,
                         activeTrackColor: context.themePrimary,
@@ -246,11 +254,13 @@ class AboutScreen extends ConsumerWidget {
                       SwitchListTile(
                         title: Text(
                           AppTexts.soundEffectsToggle(lang),
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: context.themeTextPrimary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: context.themeTextPrimary,
+                                  ),
                         ),
-                        secondary: Icon(Icons.volume_up_rounded, color: context.themePrimary),
+                        secondary: Icon(Icons.volume_up_rounded,
+                            color: context.themePrimary),
                         value: settings.soundEffectsEnabled,
                         activeTrackColor: context.themePrimary,
                         onChanged: (bool value) {
@@ -263,11 +273,13 @@ class AboutScreen extends ConsumerWidget {
                       SwitchListTile(
                         title: Text(
                           AppTexts.hapticsToggle(lang),
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: context.themeTextPrimary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: context.themeTextPrimary,
+                                  ),
                         ),
-                        secondary: Icon(Icons.vibration, color: context.themePrimary),
+                        secondary:
+                            Icon(Icons.vibration, color: context.themePrimary),
                         value: settings.hapticsEnabled,
                         activeTrackColor: context.themePrimary,
                         onChanged: (bool value) {
@@ -280,17 +292,20 @@ class AboutScreen extends ConsumerWidget {
                       SwitchListTile(
                         title: Text(
                           AppTexts.reverseCardDirectionLabel(lang),
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: context.themeTextPrimary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: context.themeTextPrimary,
+                                  ),
                         ),
                         subtitle: Text(
                           AppTexts.reverseCardDirectionSubtitle(lang),
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: context.themeTextSecondary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: context.themeTextSecondary,
+                                  ),
                         ),
-                        secondary: Icon(Icons.swap_horiz, color: context.themePrimary),
+                        secondary:
+                            Icon(Icons.swap_horiz, color: context.themePrimary),
                         value: settings.reverseCardDirection,
                         activeTrackColor: context.themePrimary,
                         onChanged: (bool value) {
@@ -302,10 +317,12 @@ class AboutScreen extends ConsumerWidget {
                       ),
                       ListTile(
                         title: Text('Otestovať thajský hlas',
-                            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                  color: context.themeTextPrimary,
-                                )),
-                        leading: Icon(Icons.record_voice_over, color: context.themePrimary),
+                            style:
+                                Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                      color: context.themeTextPrimary,
+                                    )),
+                        leading: Icon(Icons.record_voice_over,
+                            color: context.themePrimary),
                         onTap: () {
                           ref.read(ttsServiceProvider).speak('สวัสดีครับ');
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -316,7 +333,8 @@ class AboutScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (e, st) => const SizedBox.shrink(),
                 );
               },
@@ -356,7 +374,9 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              lang == 'sk' ? 'Táto aplikácia je navrhnutá pre Čechov a Slovákov na efektívne učenie sa thajských slovíčok. Funguje plne offline a využíva metódu rozloženého opakovania (Spaced Repetition System - SRS), vďaka ktorej si slovíčka zapamätáte natrvalo.' : 'Tato aplikace je navržena pro Čechy a Slováky k efektivnímu učení thajských slovíček. Funguje plně offline a využívá metodu rozloženého opakování (Spaced Repetition System - SRS), díky které si slovíčka zapamatujete natrvalo.',
+              lang == 'sk'
+                  ? 'Táto aplikácia je navrhnutá pre Čechov a Slovákov na efektívne učenie sa thajských slovíčok. Funguje plne offline a využíva metódu rozloženého opakovania (Spaced Repetition System - SRS), vďaka ktorej si slovíčka zapamätáte natrvalo.'
+                  : 'Tato aplikace je navržena pro Čechy a Slováky k efektivnímu učení thajských slovíček. Funguje plně offline a využívá metodu rozloženého opakování (Spaced Repetition System - SRS), díky které si slovíčka zapamatujete natrvalo.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: context.themeTextSecondary,
                     height: 1.5,
@@ -389,7 +409,9 @@ class AboutScreen extends ConsumerWidget {
                   }
                 },
                 icon: const Icon(Icons.help_outline),
-                label: Text(lang == 'sk' ? 'Zobraziť úvodnú inštruktáž' : 'Zobrazit úvodní instruktáž'),
+                label: Text(lang == 'sk'
+                    ? 'Zobraziť úvodnú inštruktáž'
+                    : 'Zobrazit úvodní instruktáž'),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   side: BorderSide(color: context.themePrimary),
@@ -404,7 +426,16 @@ class AboutScreen extends ConsumerWidget {
   }
 }
 
-enum MascotState { idle, blink, bow, rare, secret, themeLight, themeDark, themeSystem }
+enum MascotState {
+  idle,
+  blink,
+  bow,
+  rare,
+  secret,
+  themeLight,
+  themeDark,
+  themeSystem
+}
 
 class _InteractiveMascot extends ConsumerStatefulWidget {
   const _InteractiveMascot();
@@ -475,7 +506,8 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
     } else if (_tapCount == 2) {
       _setStateWithTimeout(MascotState.bow, const Duration(milliseconds: 500));
     } else {
-      _setStateWithTimeout(MascotState.blink, const Duration(milliseconds: 200));
+      _setStateWithTimeout(
+          MascotState.blink, const Duration(milliseconds: 200));
     }
   }
 
@@ -490,11 +522,14 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
     ref.listen<ThemeMode>(themeModeProvider, (previous, next) {
       if (previous == next) return;
       if (next == ThemeMode.light) {
-        _setStateWithTimeout(MascotState.themeLight, const Duration(milliseconds: 600));
+        _setStateWithTimeout(
+            MascotState.themeLight, const Duration(milliseconds: 600));
       } else if (next == ThemeMode.dark) {
-        _setStateWithTimeout(MascotState.themeDark, const Duration(milliseconds: 600));
+        _setStateWithTimeout(
+            MascotState.themeDark, const Duration(milliseconds: 600));
       } else {
-        _setStateWithTimeout(MascotState.themeSystem, const Duration(milliseconds: 600));
+        _setStateWithTimeout(
+            MascotState.themeSystem, const Duration(milliseconds: 600));
       }
     });
 
@@ -571,10 +606,14 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
         height: 104,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Theme.of(context).brightness == Brightness.light ? const Color(0xFFFEF3C7) : const Color(0xFFCCFBF1).withValues(alpha: 0.1),
+          color: Theme.of(context).brightness == Brightness.light
+              ? const Color(0xFFFEF3C7)
+              : const Color(0xFFCCFBF1).withValues(alpha: 0.1),
           shape: BoxShape.circle,
           border: Border.all(
-            color: Theme.of(context).brightness == Brightness.light ? const Color(0xFFFDE68A) : context.themePrimary.withValues(alpha: 0.5),
+            color: Theme.of(context).brightness == Brightness.light
+                ? const Color(0xFFFDE68A)
+                : context.themePrimary.withValues(alpha: 0.5),
             width: 2,
           ),
         ),
@@ -584,7 +623,6 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
     );
   }
 }
-
 
 class _AuthorEasterEggWidget extends StatefulWidget {
   final String lang;
@@ -650,7 +688,11 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
         ),
         const SizedBox(height: 8),
         Text(
-          widget.lang == 'en' ? 'I am a language enthusiast who wanted to create a modern and fast app for expats and travelers in Thailand.' : (widget.lang == 'sk' ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.' : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.'),
+          widget.lang == 'en'
+              ? 'I am a language enthusiast who wanted to create a modern and fast app for expats and travelers in Thailand.'
+              : (widget.lang == 'sk'
+                  ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.'
+                  : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.'),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: context.themeTextSecondary,
                 height: 1.5,
@@ -676,7 +718,6 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
           transitionBuilder: (Widget child, Animation<double> animation) {
             return SizeTransition(
               sizeFactor: animation,
-
               child: FadeTransition(opacity: animation, child: child),
             );
           },
@@ -700,7 +741,11 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            widget.lang == 'en' ? 'Coding, Thailand and the energy of a language nerd. Thanks for using the app! 🇹🇭' : (widget.lang == 'sk' ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭' : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭'),
+                            widget.lang == 'en'
+                                ? 'Coding, Thailand and the energy of a language nerd. Thanks for using the app! 🇹🇭'
+                                : (widget.lang == 'sk'
+                                    ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭'
+                                    : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭'),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -785,7 +830,8 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
               children: [
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 300),
-                  transitionBuilder: (Widget child, Animation<double> animation) {
+                  transitionBuilder:
+                      (Widget child, Animation<double> animation) {
                     return ScaleTransition(scale: animation, child: child);
                   },
                   child: Icon(
@@ -799,10 +845,18 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
                 const SizedBox(width: 12),
                 Text(
                   widget.isPremium
-                      ? (widget.lang == 'en' ? 'Premium account' : (widget.lang == 'sk' ? 'Prémiový účet' : 'Prémiový účet'))
+                      ? (widget.lang == 'en'
+                          ? 'Premium account'
+                          : (widget.lang == 'sk'
+                              ? 'Prémiový účet'
+                              : 'Prémiový účet'))
                       : (widget.billing.tier == AccessTier.core
                           ? (widget.lang == 'en' ? 'Core account' : 'Core účet')
-                          : (widget.lang == 'en' ? 'Free version' : (widget.lang == 'sk' ? 'Bezplatná verzia' : 'Bezplatná verze'))),
+                          : (widget.lang == 'en'
+                              ? 'Free version'
+                              : (widget.lang == 'sk'
+                                  ? 'Bezplatná verzia'
+                                  : 'Bezplatná verze'))),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: context.themeTextPrimary,
@@ -828,7 +882,11 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
                       ),
                     );
                   },
-                  child: Text(widget.lang == 'en' ? 'View options' : (widget.lang == 'sk' ? 'Zobraziť možnosti' : 'Zobrazit možnosti')),
+                  child: Text(widget.lang == 'en'
+                      ? 'View options'
+                      : (widget.lang == 'sk'
+                          ? 'Zobraziť možnosti'
+                          : 'Zobrazit možnosti')),
                 ),
               ),
             ],

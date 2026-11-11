@@ -38,7 +38,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       _isLoading = true;
     });
 
-    final results = await ref.read(vocabRepositoryProvider).searchWords(query.trim());
+    final results =
+        await ref.read(vocabRepositoryProvider).searchWords(query.trim());
 
     if (mounted) {
       setState(() {
@@ -95,7 +96,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       ),
                     )
               : ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   itemCount: _searchResults.length,
                   itemBuilder: (context, index) {
                     final word = _searchResults[index];
@@ -103,7 +105,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: _WordRow(
                         word: word,
-                        isHidden: false, // For search results, we can just show them
+                        isHidden:
+                            false, // For search results, we can just show them
                         onTap: () {
                           WordBottomSheet.show(context, ref, word);
                         },
@@ -130,8 +133,10 @@ class _WordRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(languageProvider);
     final primaryText = AppTexts.primaryText(lang, word.sk, word.cz, word.en);
-    final secondaryText = AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final secondaryText =
+        AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
+    final showSecondary =
+        secondaryText != primaryText && secondaryText.isNotEmpty;
 
     return Card(
       elevation: 0,
@@ -157,17 +162,19 @@ class _WordRow extends ConsumerWidget {
                         primaryText,
                         style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
-                              decoration: isHidden ? TextDecoration.lineThrough : null,
+                              decoration:
+                                  isHidden ? TextDecoration.lineThrough : null,
                             ),
                       ),
                       if (showSecondary) ...[
                         const SizedBox(height: 2),
                         Text(
                           secondaryText,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: context.themeTextSecondary,
-                                fontStyle: FontStyle.italic,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: context.themeTextSecondary,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                         ),
                       ],
                     ],

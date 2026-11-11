@@ -87,7 +87,8 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
   Widget _buildMascotImage() {
     final assetName = _getAssetForState();
     return AnimatedBuilder(
-      animation: Listenable.merge([_idleController, _jumpController, _shakeController]),
+      animation: Listenable.merge(
+          [_idleController, _jumpController, _shakeController]),
       builder: (context, child) {
         double dy = 0;
         double dx = 0;

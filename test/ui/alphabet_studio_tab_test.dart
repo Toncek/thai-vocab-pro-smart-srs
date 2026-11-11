@@ -23,10 +23,12 @@ class MockVocabRepository implements VocabRepository {
   }
 
   @override
-  Future<void> recordScriptReadingPractice(String charId, {required bool isCorrect, DateTime? now}) async {}
+  Future<void> recordScriptReadingPractice(String charId,
+      {required bool isCorrect, DateTime? now}) async {}
 
   @override
-  Future<void> recordScriptWritingPractice(String charId, {required bool isCorrect, DateTime? now}) async {}
+  Future<void> recordScriptWritingPractice(String charId,
+      {required bool isCorrect, DateTime? now}) async {}
 }
 
 void main() {
@@ -78,16 +80,16 @@ void main() {
 
     expect(find.text('Spoluhlásky (44)'), findsOneWidget);
     expect(find.text('Samohlásky (32)'), findsOneWidget);
-    
+
     // Check consonant is rendered
     expect(find.text('ก'), findsOneWidget);
-    
+
     // Tap on consonant
     await tester.tap(find.text('ก'));
     await tester.pumpAndSettle();
-    
+
     expect(find.text('ก ไก่ (ko kai)'), findsOneWidget);
-    
+
     // Dismiss bottom sheet
     await tester.ensureVisible(find.text('Pokračovať'));
     await tester.tap(find.text('Pokračovať'));
@@ -97,7 +99,7 @@ void main() {
     // Tap second tab
     await tester.tap(find.text('Samohlásky (32)'));
     await tester.pumpAndSettle();
-    
+
     // Check vowel is rendered
     expect(find.text('ะ'), findsOneWidget);
   });

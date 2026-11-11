@@ -4,7 +4,8 @@ import 'package:thajcina/widgets/syllable_builder_widget.dart';
 
 void main() {
   group('SyllableBuilderWidget Tests', () {
-    testWidgets('renders available tiles and slots', (WidgetTester tester) async {
+    testWidgets('renders available tiles and slots',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -27,11 +28,13 @@ void main() {
 
       // Verify all tiles are present
       expect(find.text('ช'), findsOneWidget);
-      expect(find.text('้า'), findsOneWidget); // Wait, Thai script might separate vowel and tone, but here they are combined as a tile. 
+      expect(find.text('้า'),
+          findsOneWidget); // Wait, Thai script might separate vowel and tone, but here they are combined as a tile.
       // Let's refine the test with simple separable tiles:
     });
 
-    testWidgets('placing tiles triggers completion callback correctly (True)', (WidgetTester tester) async {
+    testWidgets('placing tiles triggers completion callback correctly (True)',
+        (WidgetTester tester) async {
       bool? isCorrectResult;
 
       await tester.pumpWidget(
@@ -52,34 +55,35 @@ void main() {
 
       // Tap tile then tap slot
       // Slots: Initial (I), Vowel (V), Final (F), ToneMark (T).
-      
+
       // Tap 'ก' then tap 'I' slot
       await tester.tap(find.text('ก'));
       await tester.pump();
       await tester.tap(find.text('I'));
       await tester.pump();
-      
+
       // Tap 'ิ' then tap 'V' slot
       await tester.tap(find.text('ิ'));
       await tester.pump();
       await tester.tap(find.text('V'));
       await tester.pump();
-      
+
       // Tap 'น' then tap 'F' slot
       await tester.tap(find.text('น'));
       await tester.pump();
       await tester.tap(find.text('F'));
       await tester.pump();
 
-      // Wait, there are 4 slots. If we only have 3 tiles, the completion might not trigger 
-      // if it requires all slots filled or all tiles used. 
+      // Wait, there are 4 slots. If we only have 3 tiles, the completion might not trigger
+      // if it requires all slots filled or all tiles used.
       // Our logic: `if (slots.every((s) => s.tile != null) || remainingTiles.isEmpty)`
       // Since remainingTiles is empty, it should trigger.
 
       expect(isCorrectResult, isTrue);
     });
 
-    testWidgets('placing tiles triggers completion callback correctly (False)', (WidgetTester tester) async {
+    testWidgets('placing tiles triggers completion callback correctly (False)',
+        (WidgetTester tester) async {
       bool? isCorrectResult;
 
       await tester.pumpWidget(
@@ -100,12 +104,12 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('I'));
       await tester.pump();
-      
+
       await tester.tap(find.text('ิ'));
       await tester.pump();
       await tester.tap(find.text('V'));
       await tester.pump();
-      
+
       await tester.tap(find.text('ก'));
       await tester.pump();
       await tester.tap(find.text('F'));
@@ -142,10 +146,12 @@ void main() {
 
       // Should be back to 'I'
       expect(find.text('I'), findsOneWidget);
-      expect(find.text('ก'), findsOneWidget); // Tile is back in the available list
+      expect(
+          find.text('ก'), findsOneWidget); // Tile is back in the available list
     });
-    
-    testWidgets('Tapping a slot removes the tile back to available', (WidgetTester tester) async {
+
+    testWidgets('Tapping a slot removes the tile back to available',
+        (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -157,23 +163,23 @@ void main() {
           ),
         ),
       );
-      
+
       // Tap tile then tap slot
       await tester.tap(find.text('ก'));
       await tester.pump();
       await tester.tap(find.text('I'));
       await tester.pump();
-      
+
       // Verify in slot
       expect(find.text('I'), findsNothing);
       // 'ก' is in the slot, the wrap tile list shouldn't have 'ก'
       // To strictly verify, we can check how many 'ก' texts there are. It should be 1.
       expect(find.text('ก'), findsOneWidget);
-      
+
       // Tap the slot
       await tester.tap(find.text('ก'));
       await tester.pump();
-      
+
       // Should be back to 'I'
       expect(find.text('I'), findsOneWidget);
     });

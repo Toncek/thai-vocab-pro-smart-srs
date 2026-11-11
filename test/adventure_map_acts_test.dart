@@ -63,19 +63,25 @@ void main() {
         expect(act.chapterIds.isNotEmpty, isTrue);
         for (final ch in act.chapterIds) {
           final isNew = mappedChapters.add(ch);
-          expect(isNew, isTrue, reason: 'Chapter $ch mapped more than once across acts');
+          expect(isNew, isTrue,
+              reason: 'Chapter $ch mapped more than once across acts');
         }
       }
 
       expect(mappedChapters.length, equals(80));
       for (int i = 1; i <= 80; i++) {
-        expect(mappedChapters.contains(i), isTrue, reason: 'Chapter $i is missing from acts');
+        expect(mappedChapters.contains(i), isTrue,
+            reason: 'Chapter $i is missing from acts');
       }
     });
 
-    test('WorldSceneryPainter renders distinct palettes for light and dark modes', () {
-      final painterLight = WorldSceneryPainter(chapterId: 1, biomeId: 'river_city', isDark: false);
-      final painterDark = WorldSceneryPainter(chapterId: 1, biomeId: 'river_city', isDark: true);
+    test(
+        'WorldSceneryPainter renders distinct palettes for light and dark modes',
+        () {
+      final painterLight = WorldSceneryPainter(
+          chapterId: 1, biomeId: 'river_city', isDark: false);
+      final painterDark = WorldSceneryPainter(
+          chapterId: 1, biomeId: 'river_city', isDark: true);
 
       expect(painterLight.isDark, isFalse);
       expect(painterDark.isDark, isTrue);
@@ -84,7 +90,8 @@ void main() {
   });
 
   group('T08: SharedPreferences to StoryProgress Migration', () {
-    test('Migrates existing completedAdventureNodes safely into StoryProgress', () async {
+    test('Migrates existing completedAdventureNodes safely into StoryProgress',
+        () async {
       final migratedCount = await storyService.migrateLegacyCompletedNodes();
       expect(migratedCount, equals(4));
 
@@ -122,7 +129,9 @@ void main() {
   });
 
   group('T08: ChapterAccessService Entitlements', () {
-    test('Can access representative chapters 1, 10, 20, 50, 80 as 100% free offline', () {
+    test(
+        'Can access representative chapters 1, 10, 20, 50, 80 as 100% free offline',
+        () {
       final access = ChapterAccessService(AccessTier.free);
       for (final ch in [1, 10, 20, 50, 80]) {
         expect(access.canAccess(ch, AccessTier.free), isTrue);
@@ -151,7 +160,8 @@ void main() {
             appDatabaseProvider.overrideWithValue(db),
             storyContentRepositoryProvider.overrideWithValue(storyRepo),
             storyServiceProvider.overrideWithValue(storyService),
-            homeChaptersProvider.overrideWith((ref) => Stream.value(mockChapters)),
+            homeChaptersProvider
+                .overrideWith((ref) => Stream.value(mockChapters)),
             languageProvider.overrideWith(() => TestLanguageNotifier('sk')),
           ],
           child: MaterialApp(

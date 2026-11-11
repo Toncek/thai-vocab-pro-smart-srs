@@ -110,7 +110,7 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
       final backupService = ref.read(cloudBackupServiceProvider);
       await backupService.restoreFromDrive();
       await _loadLastBackup();
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -169,7 +169,8 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
             )
           else if (user == null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
@@ -209,26 +210,32 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                         ? Text(user.displayName?.substring(0, 1) ?? 'G')
                         : null,
                   ),
-                  title: Text(user.displayName ?? user.email, style: TextStyle(color: context.themeTextPrimary)),
-                  subtitle: Text(user.email, style: TextStyle(color: context.themeTextSecondary)),
+                  title: Text(user.displayName ?? user.email,
+                      style: TextStyle(color: context.themeTextPrimary)),
+                  subtitle: Text(user.email,
+                      style: TextStyle(color: context.themeTextSecondary)),
                   trailing: TextButton.icon(
                     icon: const Icon(Icons.logout, color: Colors.red),
-                    label: Text(AppTexts.signOut(lang), style: const TextStyle(color: Colors.red)),
+                    label: Text(AppTexts.signOut(lang),
+                        style: const TextStyle(color: Colors.red)),
                     onPressed: _handleSignOut,
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 16.0, vertical: 8.0),
                   child: Row(
                     children: [
-                      Icon(Icons.cloud_upload, color: context.themeTextSecondary, size: 20),
+                      Icon(Icons.cloud_upload,
+                          color: context.themeTextSecondary, size: 20),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           '${AppTexts.lastBackup(lang)}: ${_formatTimestamp(_lastBackupTimestamp)}',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: context.themeTextSecondary,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: context.themeTextSecondary,
+                                  ),
                         ),
                       ),
                     ],
@@ -241,7 +248,10 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () => _handleBackup(lang),
-                          child: Text(AppTexts.backupToDrive(lang), textAlign: TextAlign.center,),
+                          child: Text(
+                            AppTexts.backupToDrive(lang),
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -251,7 +261,10 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                           style: OutlinedButton.styleFrom(
                             foregroundColor: Colors.red,
                           ),
-                          child: Text(AppTexts.restoreFromDrive(lang), textAlign: TextAlign.center,),
+                          child: Text(
+                            AppTexts.restoreFromDrive(lang),
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ),
                     ],

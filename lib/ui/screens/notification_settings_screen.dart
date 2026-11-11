@@ -27,10 +27,13 @@ class NotificationSettingsScreen extends ConsumerWidget {
                 value: prefs.dailyReminderEnabled,
                 onChanged: (val) async {
                   if (val) {
-                    final granted = await notificationService.requestPermission();
+                    final granted =
+                        await notificationService.requestPermission();
                     if (!granted && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Nepodarilo sa získať povolenie na upozornenia')),
+                        const SnackBar(
+                            content: Text(
+                                'Nepodarilo sa získať povolenie na upozornenia')),
                       );
                       return;
                     }
@@ -40,7 +43,8 @@ class NotificationSettingsScreen extends ConsumerWidget {
                   await notifier.updatePreferences(newPrefs);
 
                   if (val) {
-                    await notificationService.scheduleDailyReminder(newPrefs.reminderTime);
+                    await notificationService
+                        .scheduleDailyReminder(newPrefs.reminderTime);
                   } else {
                     await notificationService.cancelReminder();
                   }

@@ -61,13 +61,15 @@ class Billing extends _$Billing {
     state = state.copyWith(tier: savedTier);
 
     // 2. Initialize IAP stream
-    final Stream<List<PurchaseDetails>> purchaseUpdated = _inAppPurchase.purchaseStream;
+    final Stream<List<PurchaseDetails>> purchaseUpdated =
+        _inAppPurchase.purchaseStream;
     _subscription = purchaseUpdated.listen(
       _onPurchaseUpdate,
       onDone: () => _subscription?.cancel(),
       onError: (error) {
         final lang = ref.read(languageProvider);
-        state = state.copyWith(errorMessage: AppTexts.errorStoreCommunication(lang));
+        state = state.copyWith(
+            errorMessage: AppTexts.errorStoreCommunication(lang));
       },
     );
 
@@ -86,7 +88,8 @@ class Billing extends _$Billing {
       }
 
       const Set<String> kIds = <String>{_coreUnlockId, _premiumUnlockId};
-      final ProductDetailsResponse response = await _inAppPurchase.queryProductDetails(kIds);
+      final ProductDetailsResponse response =
+          await _inAppPurchase.queryProductDetails(kIds);
 
       state = state.copyWith(products: response.productDetails);
     } catch (e) {
@@ -94,7 +97,8 @@ class Billing extends _$Billing {
     }
   }
 
-  Future<void> _onPurchaseUpdate(List<PurchaseDetails> purchaseDetailsList) async {
+  Future<void> _onPurchaseUpdate(
+      List<PurchaseDetails> purchaseDetailsList) async {
     for (var purchaseDetails in purchaseDetailsList) {
       if (purchaseDetails.status == PurchaseStatus.pending) {
         state = state.copyWith(isLoading: true, errorMessage: null);
@@ -133,11 +137,11 @@ class Billing extends _$Billing {
               }
             }
           } else {
-             final lang = ref.read(languageProvider);
-             state = state.copyWith(
-                isLoading: false,
-                errorMessage: AppTexts.errorPurchaseFailed(lang),
-             );
+            final lang = ref.read(languageProvider);
+            state = state.copyWith(
+              isLoading: false,
+              errorMessage: AppTexts.errorPurchaseFailed(lang),
+            );
           }
         }
 
@@ -209,7 +213,8 @@ class Billing extends _$Billing {
         (p) => p.id == productId,
         orElse: () => throw Exception('Product not found'),
       );
-      final PurchaseParam purchaseParam = PurchaseParam(productDetails: product);
+      final PurchaseParam purchaseParam =
+          PurchaseParam(productDetails: product);
       await _inAppPurchase.buyNonConsumable(purchaseParam: purchaseParam);
     } catch (e) {
       final lang = ref.read(languageProvider);
@@ -226,8 +231,8 @@ class Billing extends _$Billing {
       state = state.copyWith(isLoading: false);
     } catch (e) {
       final lang = ref.read(languageProvider);
-      state =
-          state.copyWith(isLoading: false, errorMessage: AppTexts.errorRestoreFailed(lang));
+      state = state.copyWith(
+          isLoading: false, errorMessage: AppTexts.errorRestoreFailed(lang));
     }
   }
 

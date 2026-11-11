@@ -26,7 +26,8 @@ void main() {
 
     Widget createWidgetUnderTest({
       required List<ClusterDrillCard> cards,
-      required Function(bool isCorrect, ClusterDrillCard card) onAnswerSubmitted,
+      required Function(bool isCorrect, ClusterDrillCard card)
+          onAnswerSubmitted,
     }) {
       return MaterialApp(
         theme: AppTheme.lightTheme,
@@ -61,7 +62,8 @@ void main() {
       expect(find.text('False Cluster (ควบไม่แท้)'), findsOneWidget);
     });
 
-    testWidgets('select true cluster correctly triggers callback and shows feedback',
+    testWidgets(
+        'select true cluster correctly triggers callback and shows feedback',
         (WidgetTester tester) async {
       bool? isCorrectResult;
       ClusterDrillCard? cardResult;
@@ -90,7 +92,8 @@ void main() {
       expect(find.text('Next'), findsOneWidget);
     });
 
-    testWidgets('select false cluster correctly triggers callback and shows feedback',
+    testWidgets(
+        'select false cluster correctly triggers callback and shows feedback',
         (WidgetTester tester) async {
       bool? isCorrectResult;
       ClusterDrillCard? cardResult;
@@ -118,7 +121,7 @@ void main() {
       );
       expect(find.text('Next'), findsOneWidget);
     });
-    
+
     testWidgets('moves to next card correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         createWidgetUnderTest(
@@ -129,20 +132,21 @@ void main() {
 
       await tester.tap(find.text('True Cluster (ควบแท้)'));
       await tester.pump();
-      
+
       await tester.tap(find.text('Next'));
       await tester.pump();
 
       expect(find.text('ทราบ'), findsOneWidget);
       expect(find.text('Cluster: ทร'), findsOneWidget);
       expect(find.text('[s]'), findsOneWidget);
-      
+
       await tester.tap(find.text('False Cluster (ควบไม่แท้)'));
       await tester.pump();
-      
+
       expect(find.text('Correct!'), findsOneWidget);
       expect(
-        find.text('False Cluster: The pronunciation changes or the second consonant is silent.'),
+        find.text(
+            'False Cluster: The pronunciation changes or the second consonant is silent.'),
         findsOneWidget,
       );
       expect(find.text('Finish'), findsOneWidget);

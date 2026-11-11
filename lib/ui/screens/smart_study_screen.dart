@@ -66,7 +66,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                 final currentItem = state.queueService?.currentCard;
                 if (currentItem != null) {
                   return IconButton(
-                    icon: Icon(Icons.visibility_off, color: context.themeTextSecondary),
+                    icon: Icon(Icons.visibility_off,
+                        color: context.themeTextSecondary),
                     tooltip: 'Skryť',
                     onPressed: () async {
                       await state.queueService?.skipAndHideCurrent(hide: true);
@@ -105,7 +106,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   ),
                   const SizedBox(height: 24),
                   ElevatedButton(
-                    onPressed: () => viewModel.initializeQueue(widget.selectedChapterIds),
+                    onPressed: () =>
+                        viewModel.initializeQueue(widget.selectedChapterIds),
                     child: const Text('Skúsiť znova'),
                   ),
                 ],
@@ -125,7 +127,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
 
             final currentItem = queueService.currentCard!;
             final currentWord = currentItem.word;
-            final isLandscape = MediaQuery.of(context).orientation == Orientation.landscape;
+            final isLandscape =
+                MediaQuery.of(context).orientation == Orientation.landscape;
             final lang = ref.watch(languageProvider);
 
             return Stack(
@@ -146,16 +149,19 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                     isFlipped: state.isFlipped,
                                     onTap: () => viewModel.flipCard(),
                                   ),
-                                  if (currentItem.type == QueueItemType.newCard &&
+                                  if (currentItem.type ==
+                                          QueueItemType.newCard &&
                                       currentItem.timesSeenInSession == 0)
                                     Positioned(
                                       top: 16,
                                       left: 16,
                                       child: Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 6),
                                         decoration: BoxDecoration(
                                           color: context.statusColors.newCards,
-                                          borderRadius: BorderRadius.circular(12),
+                                          borderRadius:
+                                              BorderRadius.circular(12),
                                         ),
                                         child: const Text(
                                           'Nové',
@@ -178,12 +184,14 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                 ignoring: !state.isFlipped,
                                 child: isLandscape
                                     ? Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceEvenly,
                                         children: [
                                           Expanded(
                                               child: _buildRatingButton(
                                                   AppTexts.ratingAgain(lang),
-                                                  context.statusColors.reviewDue,
+                                                  context
+                                                      .statusColors.reviewDue,
                                                   0,
                                                   isLandscape,
                                                   viewModel)),
@@ -219,8 +227,10 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                             children: [
                                               Expanded(
                                                   child: _buildRatingButton(
-                                                      AppTexts.ratingAgain(lang),
-                                                      context.statusColors.reviewDue,
+                                                      AppTexts.ratingAgain(
+                                                          lang),
+                                                      context.statusColors
+                                                          .reviewDue,
                                                       0,
                                                       isLandscape,
                                                       viewModel)),
@@ -228,7 +238,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                               Expanded(
                                                   child: _buildRatingButton(
                                                       AppTexts.ratingHard(lang),
-                                                      context.statusColors.newCards,
+                                                      context.statusColors
+                                                          .newCards,
                                                       2,
                                                       isLandscape,
                                                       viewModel)),
@@ -240,7 +251,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                               Expanded(
                                                   child: _buildRatingButton(
                                                       'OK',
-                                                      context.statusColors.learned,
+                                                      context
+                                                          .statusColors.learned,
                                                       3,
                                                       isLandscape,
                                                       viewModel)),
@@ -248,7 +260,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                               Expanded(
                                                   child: _buildRatingButton(
                                                       AppTexts.ratingEasy(lang),
-                                                      context.statusColors.learned,
+                                                      context
+                                                          .statusColors.learned,
                                                       4,
                                                       isLandscape,
                                                       viewModel)),
@@ -271,13 +284,15 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                     right: 0,
                     child: Center(
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 12),
                         decoration: BoxDecoration(
                           color: context.statusColors.learned,
                           borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: context.statusColors.learned.withValues(alpha: 0.3),
+                              color: context.statusColors.learned
+                                  .withValues(alpha: 0.3),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             )
@@ -286,7 +301,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.local_fire_department, color: Colors.white),
+                            Icon(Icons.local_fire_department,
+                                color: Colors.white),
                             SizedBox(width: 8),
                             Text(
                               'Ide ti to skvele!',
@@ -336,7 +352,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
     );
   }
 
-  Widget _buildRatingButton(String text, Color color, int rating, bool isLandscape, SmartStudyViewModel viewModel) {
+  Widget _buildRatingButton(String text, Color color, int rating,
+      bool isLandscape, SmartStudyViewModel viewModel) {
     return SizedBox(
       height: isLandscape ? null : 64,
       child: ElevatedButton(
@@ -382,10 +399,10 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
           totalCards: stats.cardsStudied,
           newWords: stats.newWordsStudied,
           reviewedCards: stats.reviewedCount,
-          learnedCards: 0, // SmartQueue doesn't track this perfectly for summary
+          learnedCards:
+              0, // SmartQueue doesn't track this perfectly for summary
           currentStreak: streak,
           // onContinue
-
         ),
       ),
     );

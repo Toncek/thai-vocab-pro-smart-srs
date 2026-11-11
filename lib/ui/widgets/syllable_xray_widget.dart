@@ -36,24 +36,34 @@ class SyllableXRayWidget extends ConsumerWidget {
           spacing: 12,
           runSpacing: 12,
           alignment: WrapAlignment.center,
-          children: syllables.map((s) => _buildSyllableCard(context, ref, s)).toList(),
+          children: syllables
+              .map((s) => _buildSyllableCard(context, ref, s))
+              .toList(),
         ),
       ],
     );
   }
 
-  Widget _buildSyllableCard(BuildContext context, WidgetRef ref, SyllableBreakdown s) {
+  Widget _buildSyllableCard(
+      BuildContext context, WidgetRef ref, SyllableBreakdown s) {
     bool isLive = true;
     if (s.finalConsonantChar.isNotEmpty) {
-      isLive = const {'ม', 'น', 'ง', 'ย', 'ว', 'ณ', 'ญ', 'ร', 'ล', 'ฬ'}.contains(s.finalConsonantChar);
+      isLive = const {'ม', 'น', 'ง', 'ย', 'ว', 'ณ', 'ญ', 'ร', 'ล', 'ฬ'}
+          .contains(s.finalConsonantChar);
     } else {
-      final bool isShort = s.isImplicitVowel || const {'ะ', 'ิ', 'ึ', 'ุ', '็', 'ั'}.any((c) => s.vowelPatternChar.contains(c));
+      final bool isShort = s.isImplicitVowel ||
+          const {'ะ', 'ิ', 'ึ', 'ุ', '็', 'ั'}
+              .any((c) => s.vowelPatternChar.contains(c));
       isLive = !isShort;
     }
     final lang = ref.watch(languageProvider);
-    final pillColor = isLive ? const Color(0xFF2E8B57) : const Color(0xFFF57C00);
-    final pillText = isLive ? AppTexts.liveSyllable(lang) : AppTexts.deadSyllable(lang);
-    final pillTooltip = isLive ? AppTexts.liveSyllableTooltip(lang) : AppTexts.deadSyllableTooltip(lang);
+    final pillColor =
+        isLive ? const Color(0xFF2E8B57) : const Color(0xFFF57C00);
+    final pillText =
+        isLive ? AppTexts.liveSyllable(lang) : AppTexts.deadSyllable(lang);
+    final pillTooltip = isLive
+        ? AppTexts.liveSyllableTooltip(lang)
+        : AppTexts.deadSyllableTooltip(lang);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -79,12 +89,20 @@ class SyllableXRayWidget extends ConsumerWidget {
                 border: Border.all(color: pillColor.withValues(alpha: 0.5)),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(pillText, style: TextStyle(fontSize: 10, color: pillColor, fontWeight: FontWeight.bold)),
+              child: Text(pillText,
+                  style: TextStyle(
+                      fontSize: 10,
+                      color: pillColor,
+                      fontWeight: FontWeight.bold)),
             ),
           ),
           if (s.isImplicitVowel) ...[
             const SizedBox(height: 2),
-            Text(s.vowelExplanation, style: const TextStyle(fontSize: 12, color: Colors.orange, fontStyle: FontStyle.italic)),
+            Text(s.vowelExplanation,
+                style: const TextStyle(
+                    fontSize: 12,
+                    color: Colors.orange,
+                    fontStyle: FontStyle.italic)),
           ],
           const SizedBox(height: 4),
           Text(

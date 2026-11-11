@@ -39,11 +39,28 @@ class SyllableBreakdown {
   bool get isSilent => isKarant;
 
   bool get isImplicitVowel => !isSilent && vowelPattern.startsWith("(implicit");
-  String get vowelExplanation => isImplicitVowel ? (vowelPattern.contains("'o'") ? "skryté 'o'" : "skryté 'a'") : "";
+  String get vowelExplanation => isImplicitVowel
+      ? (vowelPattern.contains("'o'") ? "skryté 'o'" : "skryté 'a'")
+      : "";
 
   bool get isLiveSyllable {
     // Ends in stop sound k/p/t -> Kham Taai
-    const stopFinals = ['ก', 'ข', 'ค', 'บ', 'ป', 'พ', 'ด', 'จ', 'ต', 'ถ', 'ท', 'ส', 'ศ', 'ษ'];
+    const stopFinals = [
+      'ก',
+      'ข',
+      'ค',
+      'บ',
+      'ป',
+      'พ',
+      'ด',
+      'จ',
+      'ต',
+      'ถ',
+      'ท',
+      'ส',
+      'ศ',
+      'ษ'
+    ];
     final finalChar = finalConsonantChar;
     if (stopFinals.contains(finalChar)) return false;
 
@@ -53,16 +70,29 @@ class SyllableBreakdown {
 
     // No final consonant. Depends on vowel length.
     if (finalChar.isEmpty) {
-        // We do a simple heuristic if it's not a short open vowel.
-        // Or we can check if it's a short open vowel: -ะ, -ิ, -ึ, -ุ, เ-ะ, แ-ะ, โ-ะ, เ-าะ, เ-อะ, เอียะ, เอือะ, อัวะ
-        const shortVowels = ['ะ', 'ิ', 'ึ', 'ุ', 'เ-ะ', 'แ-ะ', 'โ-ะ', 'เ-าะ', 'เ-อะ', 'เอียะ', 'เอือะ', 'อัวะ'];
-        if (shortVowels.contains(vowelPatternChar)) return false;
+      // We do a simple heuristic if it's not a short open vowel.
+      // Or we can check if it's a short open vowel: -ะ, -ิ, -ึ, -ุ, เ-ะ, แ-ะ, โ-ะ, เ-าะ, เ-อะ, เอียะ, เอือะ, อัวะ
+      const shortVowels = [
+        'ะ',
+        'ิ',
+        'ึ',
+        'ุ',
+        'เ-ะ',
+        'แ-ะ',
+        'โ-ะ',
+        'เ-าะ',
+        'เ-อะ',
+        'เอียะ',
+        'เอือะ',
+        'อัวะ'
+      ];
+      if (shortVowels.contains(vowelPatternChar)) return false;
 
-        // Compound short am, ai, ai, ao are technically considered sonorant endings (m, y, y, w) in traditional grammar for live/dead rules.
-        const specialShort = ['ำ', 'ใ-', 'ไ-', 'เ-า', 'ฤ', 'ฦ'];
-        if (specialShort.contains(vowelPatternChar)) return true;
+      // Compound short am, ai, ai, ao are technically considered sonorant endings (m, y, y, w) in traditional grammar for live/dead rules.
+      const specialShort = ['ำ', 'ใ-', 'ไ-', 'เ-า', 'ฤ', 'ฦ'];
+      if (specialShort.contains(vowelPatternChar)) return true;
 
-        return true; // Assume long vowel open syllable
+      return true; // Assume long vowel open syllable
     }
 
     return true; // Fallback to live
@@ -70,17 +100,25 @@ class SyllableBreakdown {
 
   String get vowelSpatialZone {
     final v = vowelPatternChar;
-    if (['เ-', 'แ-', 'ไ-', 'ใ-', 'โ-'].contains(v)) return 'left';
-    if (['-า', 'า', '-ะ', 'ะ', '-ำ', 'ำ'].contains(v)) return 'right';
-    if (['-ิ', 'ิ', '-ี', 'ี', '-ึ', 'ึ', '-ื', 'ื', '-ั', 'ั'].contains(v)) return 'top';
-    if (['-ุ', 'ุ', '-ู', 'ู'].contains(v)) return 'bottom';
+    if (['เ-', 'แ-', 'ไ-', 'ใ-', 'โ-'].contains(v)) {
+      return 'left';
+    }
+    if (['-า', 'า', '-ะ', 'ะ', '-ำ', 'ำ'].contains(v)) {
+      return 'right';
+    }
+    if (['-ิ', 'ิ', '-ี', 'ี', '-ึ', 'ึ', '-ื', 'ื', '-ั', 'ั'].contains(v)) {
+      return 'top';
+    }
+    if (['-ุ', 'ุ', '-ู', 'ู'].contains(v)) {
+      return 'bottom';
+    }
     return 'compound';
   }
 
   String _extractChar(String s) {
     if (s.isEmpty) return '';
     if (s.startsWith("(implicit vowel)") || s.startsWith("(implicit 'o')")) {
-        return '';
+      return '';
     }
     final match = RegExp(r'^([^\s(]+)').firstMatch(s);
     if (match != null) {
@@ -92,10 +130,10 @@ class SyllableBreakdown {
   String _extractPhonetic(String s) {
     if (s.isEmpty) return '';
     if (s.startsWith("(implicit vowel)") || s.startsWith("(implicit 'o')")) {
-        final match = RegExp(r'\)\s*\((.*?)\)').firstMatch(s);
-        if (match != null) {
-            return match.group(1) ?? '';
-        }
+      final match = RegExp(r'\)\s*\((.*?)\)').firstMatch(s);
+      if (match != null) {
+        return match.group(1) ?? '';
+      }
     }
     final match = RegExp(r'\((.*?)\)').firstMatch(s);
     if (match != null) {

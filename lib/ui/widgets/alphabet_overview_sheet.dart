@@ -31,7 +31,8 @@ class AlphabetOverviewSheet {
                       scrollController: scrollController,
                     );
                   },
-                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (e, st) => Center(child: Text('Error: $e')),
                 );
               },
@@ -89,8 +90,18 @@ class _AlphabetOverviewContent extends StatelessWidget {
                 Expanded(
                   child: TabBarView(
                     children: [
-                      _buildGrid(context, curriculum.consonants.map((c) => _GridItem(char: c.char, subtitle: c.name)).toList()),
-                      _buildGrid(context, curriculum.vowels.map((c) => _GridItem(char: c.char, subtitle: c.transcription)).toList()),
+                      _buildGrid(
+                          context,
+                          curriculum.consonants
+                              .map((c) =>
+                                  _GridItem(char: c.char, subtitle: c.name))
+                              .toList()),
+                      _buildGrid(
+                          context,
+                          curriculum.vowels
+                              .map((c) => _GridItem(
+                                  char: c.char, subtitle: c.transcription))
+                              .toList()),
                     ],
                   ),
                 ),
@@ -119,7 +130,8 @@ class _AlphabetOverviewContent extends StatelessWidget {
           decoration: BoxDecoration(
             color: context.themeBackground,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: context.themeTextSecondary.withValues(alpha: 0.1)),
+            border: Border.all(
+                color: context.themeTextSecondary.withValues(alpha: 0.1)),
           ),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,

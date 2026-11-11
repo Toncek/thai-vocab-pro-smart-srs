@@ -45,7 +45,7 @@ void main() {
 
     test('fetches from network and caches in memory and on disk', () async {
       final bytes = await cacheManager.getAudio('hello', rate: 1.0);
-      
+
       expect(bytes, Uint8List.fromList([1, 2, 3]));
       expect(networkFetchCount, 1);
       expect(fallbackGenerateCount, 0);
@@ -69,7 +69,7 @@ void main() {
 
     test('falls back to generator when network returns null', () async {
       final bytes = await cacheManager.getAudio('network_empty');
-      
+
       expect(bytes, Uint8List.fromList([4, 5, 6]));
       expect(networkFetchCount, 1);
       expect(fallbackGenerateCount, 1);
@@ -77,7 +77,7 @@ void main() {
 
     test('falls back to generator when network throws exception', () async {
       final bytes = await cacheManager.getAudio('network_fail');
-      
+
       expect(bytes, Uint8List.fromList([4, 5, 6]));
       expect(networkFetchCount, 1);
       expect(fallbackGenerateCount, 1);
@@ -85,28 +85,28 @@ void main() {
 
     test('prefetch fetches multiple files without blocking', () async {
       cacheManager.prefetch(['word1', 'word2', 'word3']);
-      
+
       // Allow microtasks to complete
       await Future.delayed(const Duration(milliseconds: 100));
 
       expect(networkFetchCount, 3);
-      
+
       // Verify files exist in cache directory
       final cacheDir = Directory(p.join(testDir.path, 'audio_cache'));
       expect(await cacheDir.exists(), isTrue);
-      
+
       final files = await cacheDir.list().toList();
       expect(files.length, 3);
     });
 
     test('clearDiskCache deletes the cache directory', () async {
       await cacheManager.getAudio('clear_test');
-      
+
       final cacheDir = Directory(p.join(testDir.path, 'audio_cache'));
       expect(await cacheDir.exists(), isTrue);
 
       await cacheManager.clearDiskCache();
-      
+
       expect(await cacheDir.exists(), isFalse);
     });
   });

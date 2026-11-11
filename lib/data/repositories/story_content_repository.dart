@@ -30,8 +30,10 @@ class StoryContentRepository {
   List<StoryScene> get scenes => _curriculum?.scenes ?? [];
 
   Future<void> load({String? jsonString}) async {
-    final rawJson = jsonString ?? await rootBundle.loadString('assets/story_curriculum.json');
-    final Map<String, dynamic> decoded = json.decode(rawJson) as Map<String, dynamic>;
+    final rawJson = jsonString ??
+        await rootBundle.loadString('assets/story_curriculum.json');
+    final Map<String, dynamic> decoded =
+        json.decode(rawJson) as Map<String, dynamic>;
     final parsed = StoryCurriculum.fromJson(decoded);
     _populate(parsed);
   }
@@ -138,7 +140,8 @@ class StoryContentRepository {
 
     for (final scene in curr.scenes) {
       if (scene.nodeIndex < 0 || scene.nodeIndex > 3) {
-        errors.add('Scene ${scene.id} has invalid nodeIndex ${scene.nodeIndex} (expected 0-3)');
+        errors.add(
+            'Scene ${scene.id} has invalid nodeIndex ${scene.nodeIndex} (expected 0-3)');
       }
       if (!_actsById.containsKey(scene.actId)) {
         errors.add('Scene ${scene.id} references missing act ${scene.actId}');
@@ -150,7 +153,8 @@ class StoryContentRepository {
       }
       for (final lineId in scene.openingLineIds) {
         if (!_dialogueLinesById.containsKey(lineId)) {
-          errors.add('Scene ${scene.id} references missing opening line $lineId');
+          errors
+              .add('Scene ${scene.id} references missing opening line $lineId');
         }
       }
       for (final qId in scene.questionIds) {
@@ -160,21 +164,26 @@ class StoryContentRepository {
       }
       if (scene.journalArtifactId != null &&
           !_artifactsById.containsKey(scene.journalArtifactId)) {
-        errors.add('Scene ${scene.id} references missing artifact ${scene.journalArtifactId}');
+        errors.add(
+            'Scene ${scene.id} references missing artifact ${scene.journalArtifactId}');
       }
     }
 
     for (final q in curr.questions) {
-      if (q.promptLineId.isNotEmpty && !_dialogueLinesById.containsKey(q.promptLineId)) {
-        errors.add('Question ${q.id} references missing prompt line ${q.promptLineId}');
+      if (q.promptLineId.isNotEmpty &&
+          !_dialogueLinesById.containsKey(q.promptLineId)) {
+        errors.add(
+            'Question ${q.id} references missing prompt line ${q.promptLineId}');
       }
       for (final cId in q.choiceIds) {
         if (!_choicesById.containsKey(cId)) {
           errors.add('Question ${q.id} references missing choice $cId');
         }
       }
-      if (q.correctChoiceId.isNotEmpty && !q.choiceIds.contains(q.correctChoiceId)) {
-        errors.add('Question ${q.id} correctChoiceId ${q.correctChoiceId} is not in choiceIds');
+      if (q.correctChoiceId.isNotEmpty &&
+          !q.choiceIds.contains(q.correctChoiceId)) {
+        errors.add(
+            'Question ${q.id} correctChoiceId ${q.correctChoiceId} is not in choiceIds');
       }
     }
 

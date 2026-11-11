@@ -222,9 +222,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               child: LinearProgressIndicator(
                 value: progress,
                 minHeight: 8,
-                backgroundColor: context.themeTextSecondary.withValues(alpha: 0.2),
-                valueColor:
-                    AlwaysStoppedAnimation<Color>(context.themePrimary),
+                backgroundColor:
+                    context.themeTextSecondary.withValues(alpha: 0.2),
+                valueColor: AlwaysStoppedAnimation<Color>(context.themePrimary),
               ),
             ),
           ),
@@ -251,13 +251,17 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       child: isLandscape
           ? Row(
               children: [
-                _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444), isLandscape),
+                _buildRatingButton(AppTexts.ratingAgain(lang), 0,
+                    const Color(0xFFEF4444), isLandscape),
                 const SizedBox(width: 12),
-                _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316), isLandscape),
+                _buildRatingButton(AppTexts.ratingHard(lang), 2,
+                    const Color(0xFFF97316), isLandscape),
                 const SizedBox(width: 12),
-                _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary, isLandscape),
+                _buildRatingButton(AppTexts.ratingOk(lang), 3,
+                    context.themePrimary, isLandscape),
                 const SizedBox(width: 12),
-                _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981), isLandscape),
+                _buildRatingButton(AppTexts.ratingEasy(lang), 4,
+                    const Color(0xFF10B981), isLandscape),
               ],
             )
           : Column(
@@ -265,17 +269,21 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               children: [
                 Row(
                   children: [
-                    _buildRatingButton(AppTexts.ratingAgain(lang), 0, const Color(0xFFEF4444), isLandscape),
+                    _buildRatingButton(AppTexts.ratingAgain(lang), 0,
+                        const Color(0xFFEF4444), isLandscape),
                     const SizedBox(width: 12),
-                    _buildRatingButton(AppTexts.ratingHard(lang), 2, const Color(0xFFF97316), isLandscape),
+                    _buildRatingButton(AppTexts.ratingHard(lang), 2,
+                        const Color(0xFFF97316), isLandscape),
                   ],
                 ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
-                    _buildRatingButton(AppTexts.ratingOk(lang), 3, context.themePrimary, isLandscape),
+                    _buildRatingButton(AppTexts.ratingOk(lang), 3,
+                        context.themePrimary, isLandscape),
                     const SizedBox(width: 12),
-                    _buildRatingButton(AppTexts.ratingEasy(lang), 4, const Color(0xFF10B981), isLandscape),
+                    _buildRatingButton(AppTexts.ratingEasy(lang), 4,
+                        const Color(0xFF10B981), isLandscape),
                   ],
                 ),
               ],
@@ -283,7 +291,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
   }
 
-  Widget _buildRatingButton(String text, int rating, Color color, bool isLandscape) {
+  Widget _buildRatingButton(
+      String text, int rating, Color color, bool isLandscape) {
     return Expanded(
       child: ElevatedButton(
         onPressed: () => _onRatingPressed(rating),
@@ -451,7 +460,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     // Assuming provider handles the refresh
     final notifPrefs = ref.read(notificationPreferencesProvider).value;
     if (notifPrefs != null && notifPrefs.dailyReminderEnabled) {
-      ref.read(notificationServiceProvider).scheduleDailyReminder(notifPrefs.reminderTime);
+      ref
+          .read(notificationServiceProvider)
+          .scheduleDailyReminder(notifPrefs.reminderTime);
     }
 
     if (!mounted) return;
@@ -478,7 +489,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           title: const Text('Ukončiť učenie?'),
           content: const SingleChildScrollView(
-            child: Text('Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+            child: Text(
+                'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
           ),
           actionsPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -581,11 +593,11 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final settings = ref.read(appSettingsStateProvider).value;
     if (settings != null && settings.autoPlayThaiOnReveal) {
       if (settings.reverseCardDirection && !widget.isFlipped) {
-         // Auto-play on front in reverse mode
-         ref.read(ttsServiceProvider).speak(widget.word.th);
+        // Auto-play on front in reverse mode
+        ref.read(ttsServiceProvider).speak(widget.word.th);
       } else if (!settings.reverseCardDirection && widget.isFlipped) {
-         // Auto-play on back in normal mode
-         ref.read(ttsServiceProvider).speak(widget.word.th);
+        // Auto-play on back in normal mode
+        ref.read(ttsServiceProvider).speak(widget.word.th);
       }
     }
   }
@@ -645,9 +657,12 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     final lang = ref.watch(languageProvider);
     final String skText = widget.word.sk;
     final String czText = widget.word.cz;
-    final primaryText = AppTexts.primaryText(lang, skText, czText, widget.word.en);
-    final secondaryText = AppTexts.secondaryText(lang, skText, czText, widget.word.en);
-    final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+    final primaryText =
+        AppTexts.primaryText(lang, skText, czText, widget.word.en);
+    final secondaryText =
+        AppTexts.secondaryText(lang, skText, czText, widget.word.en);
+    final showSecondary =
+        secondaryText != primaryText && secondaryText.isNotEmpty;
     final settings = ref.watch(appSettingsStateProvider).value;
     final isReverse = settings?.reverseCardDirection ?? false;
 
@@ -683,7 +698,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                     ),
                     const SizedBox(height: 48),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
                       decoration: BoxDecoration(
                         color: context.themeBackground,
                         borderRadius: BorderRadius.circular(20),
@@ -696,7 +712,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                           const SizedBox(width: 8),
                           Text(AppTexts.flipCard(ref.watch(languageProvider)),
                               style: TextStyle(
-                                  color: context.themeTextSecondary, fontSize: 13)),
+                                  color: context.themeTextSecondary,
+                                  fontSize: 13)),
                         ],
                       ),
                     ),
@@ -751,7 +768,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
               ],
               const SizedBox(height: 48),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: context.themeBackground,
                   borderRadius: BorderRadius.circular(20),
@@ -783,9 +801,12 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
       final lang = ref.watch(languageProvider);
       final String skText = widget.word.sk;
       final String czText = widget.word.cz;
-      final primaryText = AppTexts.primaryText(lang, skText, czText, widget.word.en);
-      final secondaryText = AppTexts.secondaryText(lang, skText, czText, widget.word.en);
-      final showSecondary = secondaryText != primaryText && secondaryText.isNotEmpty;
+      final primaryText =
+          AppTexts.primaryText(lang, skText, czText, widget.word.en);
+      final secondaryText =
+          AppTexts.secondaryText(lang, skText, czText, widget.word.en);
+      final showSecondary =
+          secondaryText != primaryText && secondaryText.isNotEmpty;
 
       return Center(
         child: SingleChildScrollView(

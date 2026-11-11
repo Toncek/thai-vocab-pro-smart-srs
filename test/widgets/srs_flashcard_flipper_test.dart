@@ -20,7 +20,8 @@ void main() {
     th: 'หมา',
     czph: 'mǎa',
     skph: 'mǎa',
-    syllablesJson: '[{"raw_syllable": "หมา", "initial_consonant": "หม (high)", "vowel_pattern": "า", "final_consonant": "", "tone_mark": "", "transcribed_syllable": "mǎa"}]',
+    syllablesJson:
+        '[{"raw_syllable": "หมา", "initial_consonant": "หม (high)", "vowel_pattern": "า", "final_consonant": "", "tone_mark": "", "transcribed_syllable": "mǎa"}]',
     en: 'dog',
   );
 

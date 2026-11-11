@@ -17,7 +17,8 @@ void main() {
     await db.close();
   });
 
-  test('upsertChapterFromJson splits words and sentences into distinct tables', () async {
+  test('upsertChapterFromJson splits words and sentences into distinct tables',
+      () async {
     const jsonString = '''
     {
       "chapter_id": 1,
@@ -66,7 +67,8 @@ void main() {
     expect(sentences.first.th, "สวัสดีครับ");
   });
 
-  test('upsertChapterFromJson is idempotent and preserves stable content keys', () async {
+  test('upsertChapterFromJson is idempotent and preserves stable content keys',
+      () async {
     const jsonString = '''
     {
       "chapter_id": 1,
@@ -128,18 +130,21 @@ void main() {
     expect(dueSentences.any((s) => s.id == sId), isTrue);
   });
 
-  test('reconcileLegacySentences converts legacy sentence pseudo-words and preserves progress', () async {
+  test(
+      'reconcileLegacySentences converts legacy sentence pseudo-words and preserves progress',
+      () async {
     // 1. Set up a chapter and genuine word
-    await db.into(db.chapters).insert(ChaptersCompanion.insert(id: const Value(1), name: 'Pozdravy', orderIndex: 0));
+    await db.into(db.chapters).insert(ChaptersCompanion.insert(
+        id: const Value(1), name: 'Pozdravy', orderIndex: 0));
     await db.into(db.words).insert(WordsCompanion.insert(
-      id: const Value(1001),
-      chapterId: 1,
-      th: 'สวัสดี',
-      cz: 'dobrý den',
-      sk: 'dobrý deň',
-      czph: 'sawat dý',
-      skph: 'sawat dý',
-    ));
+          id: const Value(1001),
+          chapterId: 1,
+          th: 'สวัสดี',
+          cz: 'dobrý den',
+          sk: 'dobrý deň',
+          czph: 'sawat dý',
+          skph: 'sawat dý',
+        ));
     await repo.updateCardProgress(CardProgressData(
       wordId: 1001,
       easeFactor: 2.6,
@@ -154,14 +159,14 @@ void main() {
 
     // 2. Insert a legacy sentence-as-word row (ID 1002) with CardProgress
     await db.into(db.words).insert(WordsCompanion.insert(
-      id: const Value(1002),
-      chapterId: 1,
-      th: 'สวัสดีครับ',
-      cz: 'dobrý den (muži)',
-      sk: 'dobrý deň (muži)',
-      czph: 'sawat dý khrap',
-      skph: 'sawat dý khrap',
-    ));
+          id: const Value(1002),
+          chapterId: 1,
+          th: 'สวัสดีครับ',
+          cz: 'dobrý den (muži)',
+          sk: 'dobrý deň (muži)',
+          czph: 'sawat dý khrap',
+          skph: 'sawat dý khrap',
+        ));
     await repo.updateCardProgress(CardProgressData(
       wordId: 1002,
       easeFactor: 2.4,
@@ -176,29 +181,30 @@ void main() {
 
     // 3. Insert an unmatched custom word that should NOT be deleted
     await db.into(db.words).insert(WordsCompanion.insert(
-      id: const Value(1099),
-      chapterId: 1,
-      th: 'คำพิเศษ',
-      cz: 'speciální slovo',
-      sk: 'špeciálne slovo',
-      czph: 'kham phisét',
-      skph: 'kham phisét',
-    ));
+          id: const Value(1099),
+          chapterId: 1,
+          th: 'คำพิเศษ',
+          cz: 'speciální slovo',
+          sk: 'špeciálne slovo',
+          czph: 'kham phisét',
+          skph: 'kham phisét',
+        ));
 
     // 4. Insert canonical sentence in Sentences table
     await db.into(db.sentences).insert(SentencesCompanion.insert(
-      id: const Value(501),
-      contentKey: 's_1_0',
-      chapterId: 1,
-      sourceId: 's_1_0',
-      th: 'สวัสดีครับ',
-      cz: 'dobrý den (muži)',
-      sk: 'dobrý deň (muži)',
-    ));
+          id: const Value(501),
+          contentKey: 's_1_0',
+          chapterId: 1,
+          sourceId: 's_1_0',
+          th: 'สวัสดีครับ',
+          cz: 'dobrý den (muži)',
+          sk: 'dobrý deň (muži)',
+        ));
 
     // 5. Run reconciliation
     final count = await repo.reconcileLegacySentences();
-    expect(count, 1, reason: 'Exactly one legacy sentence row should be reconciled');
+    expect(count, 1,
+        reason: 'Exactly one legacy sentence row should be reconciled');
 
     // 6. Assert legacy row 1002 was removed from Words and its CardProgress was migrated
     final remainingWords = await db.select(db.words).get();
@@ -211,7 +217,9 @@ void main() {
     expect(cp1001?.interval, 4);
 
     // Old CardProgress for 1002 deleted
-    final rawCP = await (db.select(db.cardProgress)..where((p) => p.wordId.equals(1002))).getSingleOrNull();
+    final rawCP = await (db.select(db.cardProgress)
+          ..where((p) => p.wordId.equals(1002)))
+        .getSingleOrNull();
     expect(rawCP, isNull);
 
     // SentenceProgress for sentence 501 created with legacy schedule

@@ -34,7 +34,8 @@ class AppSettings {
       autoPlayThaiOnReveal: autoPlayThaiOnReveal ?? this.autoPlayThaiOnReveal,
       reverseCardDirection: reverseCardDirection ?? this.reverseCardDirection,
       showPhoneticsInGames: showPhoneticsInGames ?? this.showPhoneticsInGames,
-      completedAdventureNodes: completedAdventureNodes ?? this.completedAdventureNodes,
+      completedAdventureNodes:
+          completedAdventureNodes ?? this.completedAdventureNodes,
       soundEffectsEnabled: soundEffectsEnabled ?? this.soundEffectsEnabled,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
     );
@@ -43,22 +44,22 @@ class AppSettings {
 
 @Riverpod(keepAlive: true)
 class AppSettingsState extends _$AppSettingsState {
-  static const _autoPlayKey = 'auto_play_thai_on_reveal';
-  static const _reverseCardDirectionKey = 'reverse_card_direction';
-  static const _showPhoneticsKey = 'show_phonetics_in_games';
-  static const _completedNodesKey = 'completed_adventure_nodes';
-  static const _soundEffectsKey = 'sound_effects_enabled';
-  static const _hapticsKey = 'haptics_enabled';
+  static const String autoPlayKey = 'auto_play_thai_on_reveal';
+  static const String reverseCardDirectionKey = 'reverse_card_direction';
+  static const String showPhoneticsKey = 'show_phonetics_in_games';
+  static const String completedNodesKey = 'completed_adventure_nodes';
+  static const String soundEffectsKey = 'sound_effects_enabled';
+  static const String hapticsKey = 'haptics_enabled';
 
   @override
   FutureOr<AppSettings> build() async {
     final prefs = await SharedPreferences.getInstance();
-    final autoPlay = prefs.getBool(_autoPlayKey) ?? true;
-    final reverseCardDir = prefs.getBool(_reverseCardDirectionKey) ?? false;
-    final showPhonetics = prefs.getBool(_showPhoneticsKey) ?? true;
-    final completedNodes = prefs.getStringList(_completedNodesKey) ?? [];
-    final soundEffects = prefs.getBool(_soundEffectsKey) ?? true;
-    final haptics = prefs.getBool(_hapticsKey) ?? true;
+    final autoPlay = prefs.getBool(autoPlayKey) ?? true;
+    final reverseCardDir = prefs.getBool(reverseCardDirectionKey) ?? false;
+    final showPhonetics = prefs.getBool(showPhoneticsKey) ?? true;
+    final completedNodes = prefs.getStringList(completedNodesKey) ?? [];
+    final soundEffects = prefs.getBool(soundEffectsKey) ?? true;
+    final haptics = prefs.getBool(hapticsKey) ?? true;
     return AppSettings(
       autoPlayThaiOnReveal: autoPlay,
       reverseCardDirection: reverseCardDir,
@@ -71,7 +72,7 @@ class AppSettingsState extends _$AppSettingsState {
 
   Future<void> setAutoPlayThaiOnReveal(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_autoPlayKey, value);
+    await prefs.setBool(autoPlayKey, value);
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(autoPlayThaiOnReveal: value));
@@ -80,7 +81,7 @@ class AppSettingsState extends _$AppSettingsState {
 
   Future<void> setReverseCardDirection(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_reverseCardDirectionKey, value);
+    await prefs.setBool(reverseCardDirectionKey, value);
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(reverseCardDirection: value));
@@ -89,7 +90,7 @@ class AppSettingsState extends _$AppSettingsState {
 
   Future<void> setShowPhoneticsInGames(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_showPhoneticsKey, value);
+    await prefs.setBool(showPhoneticsKey, value);
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(showPhoneticsInGames: value));
@@ -98,7 +99,7 @@ class AppSettingsState extends _$AppSettingsState {
 
   Future<void> setSoundEffectsEnabled(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_soundEffectsKey, value);
+    await prefs.setBool(soundEffectsKey, value);
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(soundEffectsEnabled: value));
@@ -107,7 +108,7 @@ class AppSettingsState extends _$AppSettingsState {
 
   Future<void> setHapticsEnabled(bool value) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_hapticsKey, value);
+    await prefs.setBool(hapticsKey, value);
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(hapticsEnabled: value));
@@ -120,11 +121,13 @@ class AppSettingsState extends _$AppSettingsState {
 
     final currentState = state.value;
     if (currentState != null) {
-      final updatedList = List<String>.from(currentState.completedAdventureNodes);
+      final updatedList =
+          List<String>.from(currentState.completedAdventureNodes);
       if (!updatedList.contains(keyStr)) {
         updatedList.add(keyStr);
-        await prefs.setStringList(_completedNodesKey, updatedList);
-        state = AsyncData(currentState.copyWith(completedAdventureNodes: updatedList));
+        await prefs.setStringList(completedNodesKey, updatedList);
+        state = AsyncData(
+            currentState.copyWith(completedAdventureNodes: updatedList));
       }
     }
   }

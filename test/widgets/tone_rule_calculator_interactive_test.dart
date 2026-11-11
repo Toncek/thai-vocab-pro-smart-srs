@@ -60,16 +60,18 @@ void main() {
           resultRationale = rationale;
         },
       ));
-      
+
       // Default is mid + long + none + live. Wait for initial calculation.
       await tester.pumpAndSettle();
-      
+
       expect(resultTone, 'MID');
-      expect(resultRationale, 'Live Syllable Rule: mid class consonant in a live syllable = mid tone.');
+      expect(resultRationale,
+          'Live Syllable Rule: mid class consonant in a live syllable = mid tone.');
       expect(find.text('MID'), findsOneWidget);
     });
 
-    testWidgets('calculates mid + mai ek correctly', (WidgetTester tester) async {
+    testWidgets('calculates mid + mai ek correctly',
+        (WidgetTester tester) async {
       String? resultTone;
       String? resultRationale;
 
@@ -84,11 +86,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(resultTone, 'LOW');
-      expect(resultRationale, 'Tone Mark Rule: mid class consonant + maiEk mark = low tone.');
+      expect(resultRationale,
+          'Tone Mark Rule: mid class consonant + maiEk mark = low tone.');
       expect(find.text('LOW'), findsOneWidget);
     });
-    
-    testWidgets('calculates high + none + live correctly', (WidgetTester tester) async {
+
+    testWidgets('calculates high + none + live correctly',
+        (WidgetTester tester) async {
       String? resultTone;
       String? resultRationale;
 
@@ -103,11 +107,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(resultTone, 'RISING');
-      expect(resultRationale, 'Live Syllable Rule: high class consonant in a live syllable = rising tone.');
+      expect(resultRationale,
+          'Live Syllable Rule: high class consonant in a live syllable = rising tone.');
       expect(find.text('RISING'), findsOneWidget);
     });
 
-    testWidgets('calculates low + mai tho correctly', (WidgetTester tester) async {
+    testWidgets('calculates low + mai tho correctly',
+        (WidgetTester tester) async {
       String? resultTone;
       String? resultRationale;
 
@@ -120,16 +126,18 @@ void main() {
 
       await tester.tap(find.text('Low (ต่ำ)'));
       await tester.pumpAndSettle();
-      
+
       await tester.tap(find.text('Mai Tho (้)'));
       await tester.pumpAndSettle();
 
       expect(resultTone, 'HIGH');
-      expect(resultRationale, 'Tone Mark Rule: low class consonant + maiTho mark = high tone.');
+      expect(resultRationale,
+          'Tone Mark Rule: low class consonant + maiTho mark = high tone.');
       expect(find.text('HIGH'), findsOneWidget);
     });
-    
-    testWidgets('calculates low + short + dead correctly', (WidgetTester tester) async {
+
+    testWidgets('calculates low + short + dead correctly',
+        (WidgetTester tester) async {
       String? resultTone;
       String? resultRationale;
 
@@ -142,17 +150,18 @@ void main() {
 
       await tester.tap(find.text('Low (ต่ำ)'));
       await tester.pumpAndSettle();
-      
+
       await tester.ensureVisible(find.text('Dead (คำตาย)'));
       await tester.tap(find.text('Dead (คำตาย)'));
       await tester.pumpAndSettle();
-      
+
       await tester.ensureVisible(find.text('Short (สั้น)'));
       await tester.tap(find.text('Short (สั้น)'));
       await tester.pumpAndSettle();
 
       expect(resultTone, 'HIGH');
-      expect(resultRationale, 'Dead Syllable Rule: low class consonant + short vowel in a dead syllable = high tone.');
+      expect(resultRationale,
+          'Dead Syllable Rule: low class consonant + short vowel in a dead syllable = high tone.');
       expect(find.text('HIGH'), findsOneWidget);
     });
   });

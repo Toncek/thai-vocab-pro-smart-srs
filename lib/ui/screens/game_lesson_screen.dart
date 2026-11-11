@@ -38,9 +38,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-      ref.read(gameLessonProvider.notifier).initialize(widget.chapterId, widget.nodeIndex)
-    );
+    Future.microtask(() => ref
+        .read(gameLessonProvider.notifier)
+        .initialize(widget.chapterId, widget.nodeIndex));
   }
 
   @override
@@ -59,27 +59,44 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         actions: [
           IconButton(
             icon: Icon(
-              ref.watch(appSettingsStateProvider).value?.soundEffectsEnabled ?? true
+              ref.watch(appSettingsStateProvider).value?.soundEffectsEnabled ??
+                      true
                   ? Icons.volume_up_rounded
                   : Icons.volume_off_rounded,
               color: Colors.grey,
             ),
             onPressed: () {
-              final current = ref.read(appSettingsStateProvider).value?.soundEffectsEnabled ?? true;
-              ref.read(appSettingsStateProvider.notifier).setSoundEffectsEnabled(!current);
+              final current = ref
+                      .read(appSettingsStateProvider)
+                      .value
+                      ?.soundEffectsEnabled ??
+                  true;
+              ref
+                  .read(appSettingsStateProvider.notifier)
+                  .setSoundEffectsEnabled(!current);
             },
           ),
           InkWell(
             onTap: () {
-              final current = ref.read(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
-              ref.read(appSettingsStateProvider.notifier).setShowPhoneticsInGames(!current);
+              final current = ref
+                      .read(appSettingsStateProvider)
+                      .value
+                      ?.showPhoneticsInGames ??
+                  true;
+              ref
+                  .read(appSettingsStateProvider.notifier)
+                  .setShowPhoneticsInGames(!current);
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
               decoration: BoxDecoration(
-                color: (ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true)
+                color: (ref
+                            .watch(appSettingsStateProvider)
+                            .value
+                            ?.showPhoneticsInGames ??
+                        true)
                     ? const Color(0xFFCCFBF1)
                     : Colors.transparent,
                 border: Border.all(
@@ -91,7 +108,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
               child: Text(
                 'ก / fonetika',
                 style: TextStyle(
-                  color: (ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true)
+                  color: (ref
+                              .watch(appSettingsStateProvider)
+                              .value
+                              ?.showPhoneticsInGames ??
+                          true)
                       ? const Color(0xFF0F766E)
                       : Colors.grey,
                   fontWeight: FontWeight.bold,
@@ -109,7 +130,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                   width: 36,
                   height: 36,
                   child: KamzikMascotWidget(
-                    state: state.streak > 2 ? MascotState.celebration : MascotState.idle,
+                    state: state.streak > 2
+                        ? MascotState.celebration
+                        : MascotState.idle,
                   ),
                 ),
               ),
@@ -120,7 +143,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         ],
         title: stateAsync.when(
           data: (state) {
-            final progress = state.queue.isEmpty ? 0.0 : state.currentIndex / state.queue.length;
+            final progress = state.queue.isEmpty
+                ? 0.0
+                : state.currentIndex / state.queue.length;
             return Row(
               children: [
                 Expanded(
@@ -130,7 +155,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                       value: progress,
                       minHeight: 12,
                       backgroundColor: Colors.grey.shade200,
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.green.shade400),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(Colors.green.shade400),
                     ),
                   ),
                 ),
@@ -159,7 +185,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           }
 
           if (state.queue.isEmpty) {
-            return Center(child: Text(AppTexts.noQuestionsInLesson(ref.watch(languageProvider))));
+            return Center(
+                child: Text(
+                    AppTexts.noQuestionsInLesson(ref.watch(languageProvider))));
           }
 
           final question = state.queue[state.currentIndex];
@@ -167,7 +195,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: _buildGameWidget(question, state.chapterWords, state.currentIndex),
+              child: _buildGameWidget(
+                  question, state.chapterWords, state.currentIndex),
             ),
           );
         },
@@ -179,11 +208,12 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
 
   bool? _lastAnswerCorrect;
 
-  Widget _buildGameWidget(GameQuestion question, List<Word> chapterWords, int currentIndex) {
+  Widget _buildGameWidget(
+      GameQuestion question, List<Word> chapterWords, int currentIndex) {
     void onAnswer(bool correct) {
       if (question.type == GameType.intro) {
-         ref.read(gameLessonProvider.notifier).submitAnswer(true);
-         return;
+        ref.read(gameLessonProvider.notifier).submitAnswer(true);
+        return;
       }
       setState(() {
         _lastAnswerCorrect = correct;
@@ -231,7 +261,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
     } else if (question is WordQuestion) {
       switch (question.type) {
         case GameType.intro:
-          content = WordIntroCard(key: key, word: question.word, onContinue: () => onAnswer(true));
+          content = WordIntroCard(
+              key: key, word: question.word, onContinue: () => onAnswer(true));
           break;
         case GameType.story:
           content = StoryEncounterGame(
@@ -244,19 +275,39 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           );
           break;
         case GameType.tracing:
-          content = CharacterTracingWidget(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = CharacterTracingWidget(
+              key: key,
+              word: question.word,
+              chapterWords: chapterWords,
+              onAnswer: onAnswer);
           break;
         case GameType.lego:
-          content = SyllableLegoGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = SyllableLegoGame(
+              key: key,
+              word: question.word,
+              chapterWords: chapterWords,
+              onAnswer: onAnswer);
           break;
         case GameType.matchPairs:
-          content = MatchPairsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = MatchPairsGame(
+              key: key,
+              word: question.word,
+              chapterWords: chapterWords,
+              onAnswer: onAnswer);
           break;
         case GameType.sentenceBank:
-          content = SentenceWordBankGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = SentenceWordBankGame(
+              key: key,
+              word: question.word,
+              chapterWords: chapterWords,
+              onAnswer: onAnswer);
           break;
         case GameType.listening:
-          content = ListeningEarsGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = ListeningEarsGame(
+              key: key,
+              word: question.word,
+              chapterWords: chapterWords,
+              onAnswer: onAnswer);
           break;
       }
     } else if (question is DialogueQuestion && question.focusWord != null) {
@@ -280,9 +331,13 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: _lastAnswerCorrect! ? Colors.green.shade50 : Colors.red.shade50,
+              color: _lastAnswerCorrect!
+                  ? Colors.green.shade50
+                  : Colors.red.shade50,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _lastAnswerCorrect! ? Colors.green : Colors.red, width: 2),
+              border: Border.all(
+                  color: _lastAnswerCorrect! ? Colors.green : Colors.red,
+                  width: 2),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -290,7 +345,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(_lastAnswerCorrect! ? Icons.check_circle : Icons.cancel, color: _lastAnswerCorrect! ? Colors.green : Colors.red, size: 28),
+                    Icon(
+                        _lastAnswerCorrect! ? Icons.check_circle : Icons.cancel,
+                        color: _lastAnswerCorrect! ? Colors.green : Colors.red,
+                        size: 28),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -299,13 +357,23 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                             : (question is WordQuestion
                                 ? AppTexts.wrongAnswerWithDetail(
                                     ref.watch(languageProvider),
-                                    question.word.sk.isNotEmpty ? question.word.sk : question.word.cz)
+                                    question.word.sk.isNotEmpty
+                                        ? question.word.sk
+                                        : question.word.cz)
                                 : (question is SentenceQuestion
                                     ? AppTexts.wrongAnswerWithDetail(
                                         ref.watch(languageProvider),
-                                        question.sentence.sk.isNotEmpty ? question.sentence.sk : question.sentence.cz)
-                                    : AppTexts.wrong(ref.watch(languageProvider)))),
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: _lastAnswerCorrect! ? Colors.green.shade800 : Colors.red.shade800),
+                                        question.sentence.sk.isNotEmpty
+                                            ? question.sentence.sk
+                                            : question.sentence.cz)
+                                    : AppTexts.wrong(
+                                        ref.watch(languageProvider)))),
+                        style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: _lastAnswerCorrect!
+                                ? Colors.green.shade800
+                                : Colors.red.shade800),
                       ),
                     ),
                   ],
@@ -319,7 +387,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
                     ),
-                    child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18)),
+                    child: Text(
+                        AppTexts.continueButton(ref.watch(languageProvider)),
+                        style: const TextStyle(fontSize: 18)),
                   )
                 else
                   Row(
@@ -332,7 +402,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                             side: const BorderSide(color: Colors.red, width: 2),
                             foregroundColor: Colors.red,
                           ),
-                          child: Text(AppTexts.retryButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          child: Text(
+                              AppTexts.retryButton(ref.watch(languageProvider)),
+                              style: const TextStyle(
+                                  fontSize: 18, fontWeight: FontWeight.bold)),
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -344,7 +417,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                             backgroundColor: Colors.red,
                             foregroundColor: Colors.white,
                           ),
-                          child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          child: Text(
+                              AppTexts.continueButton(
+                                  ref.watch(languageProvider)),
+                              style: const TextStyle(
+                                  fontSize: 18, fontWeight: FontWeight.bold)),
                         ),
                       ),
                     ],

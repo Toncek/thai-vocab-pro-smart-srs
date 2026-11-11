@@ -75,7 +75,8 @@ void main() {
       expect(result.mergedCards.first.repetition, 2);
     });
 
-    test('reconcileCards incoming wins by later timestamp (equal repetitions)', () {
+    test('reconcileCards incoming wins by later timestamp (equal repetitions)',
+        () {
       final local = SyncCardRecord(
         id: '1',
         word: 'apple',
@@ -116,7 +117,8 @@ void main() {
         repetition: 2,
         easeFactor: 2.6,
         intervalDays: 6,
-        lastReviewedAt: now.add(const Duration(days: 1)), // Later, but fewer reps
+        lastReviewedAt:
+            now.add(const Duration(days: 1)), // Later, but fewer reps
       );
 
       final result = service.reconcileCards([local], [incoming]);
@@ -127,7 +129,8 @@ void main() {
       expect(result.mergedCards.first.repetition, 3);
     });
 
-    test('reconcileCards local wins by later timestamp (equal repetitions)', () {
+    test('reconcileCards local wins by later timestamp (equal repetitions)',
+        () {
       final local = SyncCardRecord(
         id: '1',
         word: 'apple',

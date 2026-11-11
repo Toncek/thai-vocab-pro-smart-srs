@@ -125,15 +125,21 @@ class SmartQueueService {
       now: now,
     );
 
-    final toInject = candidates.where((w) => !existingWordIds.contains(w.id)).take(limit).toList();
+    final toInject = candidates
+        .where((w) => !existingWordIds.contains(w.id))
+        .take(limit)
+        .toList();
     if (toInject.isEmpty) return 0;
 
-    final progressMap = await repo.getProgressForWords(toInject.map((w) => w.id).toList());
-    final echoItems = toInject.map((w) => QueueItem(
-      word: w,
-      progress: progressMap[w.id]!,
-      type: QueueItemType.memoryEcho,
-    )).toList();
+    final progressMap =
+        await repo.getProgressForWords(toInject.map((w) => w.id).toList());
+    final echoItems = toInject
+        .map((w) => QueueItem(
+              word: w,
+              progress: progressMap[w.id]!,
+              type: QueueItemType.memoryEcho,
+            ))
+        .toList();
 
     _interleaveNewCards(echoItems);
     return echoItems.length;
@@ -263,7 +269,8 @@ class SmartQueueService {
 
   /// Checks waiting items and promotes them back into the active queue.
   void _promoteWaiting() {
-    final ready = _waiting.where((item) => _advanceCounter >= item.requeueAfter).toList();
+    final ready =
+        _waiting.where((item) => _advanceCounter >= item.requeueAfter).toList();
     for (final item in ready) {
       _waiting.remove(item);
       // Insert at a random position in the second half of the queue for variety
@@ -278,13 +285,18 @@ class SmartQueueService {
   Future<void> _replenish() async {
     // Get new words not yet seen in this session
     final candidates = await repo.getNewWordsForChapters(chapterIds, limit: 10);
-    final fresh = candidates.where((w) => !_sessionNewWordIds.contains(w.id)).take(5).toList();
+    final fresh = candidates
+        .where((w) => !_sessionNewWordIds.contains(w.id))
+        .take(5)
+        .toList();
 
     if (fresh.isEmpty) {
       // No more new cards — also try to get due cards that have become due during session
       final dueWords = await repo.getDueWordsForChapters(chapterIds);
       final freshDue = dueWords
-          .where((w) => !_queue.any((q) => q.word.id == w.id) && !_waiting.any((q) => q.word.id == w.id))
+          .where((w) =>
+              !_queue.any((q) => q.word.id == w.id) &&
+              !_waiting.any((q) => q.word.id == w.id))
           .take(5)
           .toList();
       if (freshDue.isNotEmpty) {

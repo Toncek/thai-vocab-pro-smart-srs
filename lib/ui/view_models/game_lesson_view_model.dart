@@ -8,7 +8,15 @@ import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 
-enum GameType { intro, story, tracing, lego, matchPairs, sentenceBank, listening }
+enum GameType {
+  intro,
+  story,
+  tracing,
+  lego,
+  matchPairs,
+  sentenceBank,
+  listening
+}
 
 sealed class LessonQuestion {
   final GameType type;
@@ -172,7 +180,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       final words = await repo.getWordsForChapter(chapterId);
 
       if (words.isEmpty) {
-        state = AsyncValue.data(GameLessonState(queue: [], chapterWords: words));
+        state =
+            AsyncValue.data(GameLessonState(queue: [], chapterWords: words));
         return;
       }
 
@@ -198,7 +207,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       }).toList();
 
       for (final word in unseenWords) {
-        queue.add(WordQuestion(word: word, type: GameType.intro, isReview: isFallbackReview));
+        queue.add(WordQuestion(
+            word: word, type: GameType.intro, isReview: isFallbackReview));
       }
 
       if (safeNode == 0) {
@@ -206,7 +216,9 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         final Set<String> seenTr = {};
         for (final word in batchWords) {
           final tr = word.sk.isNotEmpty ? word.sk : word.cz;
-          if (word.th.length <= 18 && !seenTh.contains(word.th) && !seenTr.contains(tr)) {
+          if (word.th.length <= 18 &&
+              !seenTh.contains(word.th) &&
+              !seenTr.contains(tr)) {
             seenTh.add(word.th);
             seenTr.add(tr);
             queue.add(WordQuestion(
@@ -244,7 +256,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         for (final s in sentences) {
           if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
             try {
-              final List<dynamic> raw = json.decode(s.segmentsJson!) as List<dynamic>;
+              final List<dynamic> raw =
+                  json.decode(s.segmentsJson!) as List<dynamic>;
               final segments = raw.map((e) => e.toString()).toList();
               if (segments.isNotEmpty) {
                 queue.add(SentenceQuestion(
@@ -275,7 +288,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         }
       }
 
-      state = AsyncValue.data(GameLessonState(queue: queue, chapterWords: words));
+      state =
+          AsyncValue.data(GameLessonState(queue: queue, chapterWords: words));
     } catch (e, st) {
       state = AsyncValue.error(e, st);
     }
@@ -336,7 +350,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         final newProgress = srs.reviewSentence(currentProgress, 0);
         await repo.updateSentenceProgress(newProgress);
       }
-    } else if (currentQuestion is DialogueQuestion && currentQuestion.focusWord != null) {
+    } else if (currentQuestion is DialogueQuestion &&
+        currentQuestion.focusWord != null) {
       final word = currentQuestion.focusWord!;
       final progressMap = await repo.getProgressForWords([word.id]);
       final currentProgress = progressMap[word.id] ??
@@ -366,7 +381,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       final nextIndex = currentState.currentIndex + 1;
       if (nextIndex >= currentState.queue.length) {
         final practicedWords = currentState.practicedWords;
-        final finalProgressMap = await repo.getProgressForWords(practicedWords.map((w) => w.id).toList());
+        final finalProgressMap = await repo
+            .getProgressForWords(practicedWords.map((w) => w.id).toList());
         for (final w in practicedWords) {
           final p = finalProgressMap[w.id];
           if (p == null || p.lastRating == null) {
@@ -389,7 +405,9 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         final nId = nodeIndex;
         if (cId != null && nId != null) {
           await ref.read(storyServiceProvider).completeNode(cId, nId);
-          await ref.read(appSettingsStateProvider.notifier).markAdventureNodeCompleted(cId, nId);
+          await ref
+              .read(appSettingsStateProvider.notifier)
+              .markAdventureNodeCompleted(cId, nId);
         }
         await ref.read(streakServiceProvider).incrementCardsToday();
         ref.invalidate(homeChaptersProvider);

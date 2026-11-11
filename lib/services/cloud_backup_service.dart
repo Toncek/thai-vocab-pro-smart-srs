@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:http/http.dart' as http;
@@ -7,8 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/cloud_backup_model.dart';
-import 'package:thajcina/services/google_auth_service.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/google_auth_service.dart';
 
 final cloudBackupServiceProvider = Provider<CloudBackupService>((ref) {
   return CloudBackupService(
@@ -34,11 +33,11 @@ class GoogleAuthClient extends http.BaseClient {
 class CloudBackupService {
   final AppDatabase _db;
   final GoogleAuthService _authService;
-  final Ref _ref;
+  final Ref? _ref;
   static const String backupFileName = 'thai_vocab_pro_backup.json';
   static const String lastBackupKey = 'last_backup_timestamp';
 
-  CloudBackupService(this._db, this._authService, this._ref);
+  CloudBackupService(this._db, this._authService, [this._ref]);
 
   Future<drive.DriveApi> _getDriveApi() async {
     final headers = await _authService.getAuthHeaders();
@@ -46,20 +45,31 @@ class CloudBackupService {
     return drive.DriveApi(client);
   }
 
-  Future<void> backupToDrive() async {
-    final driveApi = await _getDriveApi();
-
-    // 1. Read Drift database data
+  /// Builds a validated [CloudBackupModel] at schemaVersion 2.
+  Future<CloudBackupModel> createBackupModel() async {
+    // 1. Read Drift database progress
     final cardProgressRecords = await _db.select(_db.cardProgress).get();
+    final sentenceProgressRecords =
+        await _db.select(_db.sentenceProgress).get();
     final scriptProgressRecords = await _db.select(_db.scriptProgress).get();
+    final storyProgressRecords = await _db.select(_db.storyProgress).get();
+    final npcAffinityRecords = await _db.select(_db.npcAffinity).get();
+    final journalRecords = await _db.select(_db.storyJournalEntries).get();
 
-    final cardProgressJson = cardProgressRecords.map((c) => c.toJson()).toList();
-    final scriptProgressJson = scriptProgressRecords.map((s) => s.toJson()).toList();
+    final cardProgressJson =
+        cardProgressRecords.map((c) => c.toJson()).toList();
+    final sentenceProgressJson =
+        sentenceProgressRecords.map((s) => s.toJson()).toList();
+    final scriptProgressJson =
+        scriptProgressRecords.map((s) => s.toJson()).toList();
+    final storyProgressJson =
+        storyProgressRecords.map((st) => st.toJson()).toList();
+    final npcAffinityJson = npcAffinityRecords.map((a) => a.toJson()).toList();
+    final journalJson = journalRecords.map((j) => j.toJson()).toList();
 
-    // 2. Read SharedPreferences (streak & settings)
+    // 2. Read SharedPreferences using canonical keys
     final prefs = await SharedPreferences.getInstance();
-    
-    // Streak
+
     final streakCount = prefs.getInt('streak_count') ?? 0;
     final lastStudyDate = prefs.getString('last_study_date') ?? '';
     final cardsToday = prefs.getInt('cards_today') ?? 0;
@@ -71,41 +81,224 @@ class CloudBackupService {
       'cards_today_date': cardsTodayDate,
     };
 
-    // Settings
-    final autoPlayThai = prefs.getBool('auto_play_thai') ?? true;
-    final showPhonetics = prefs.getBool('show_phonetics') ?? true;
-    final reverseCard = prefs.getBool('reverse_card') ?? false;
-    final soundEffects = prefs.getBool('sound_effects') ?? true;
-    final haptics = prefs.getBool('haptics_enabled') ?? true;
-    final completedNodesStr = prefs.getString('completed_adventure_nodes') ?? '[]';
+    final autoPlay = prefs.getBool(AppSettingsState.autoPlayKey) ?? true;
+    final showPhonetics =
+        prefs.getBool(AppSettingsState.showPhoneticsKey) ?? true;
+    final reverseCard =
+        prefs.getBool(AppSettingsState.reverseCardDirectionKey) ?? false;
+    final soundEffects =
+        prefs.getBool(AppSettingsState.soundEffectsKey) ?? true;
+    final haptics = prefs.getBool(AppSettingsState.hapticsKey) ?? true;
+    final completedNodes =
+        prefs.getStringList(AppSettingsState.completedNodesKey) ?? [];
 
     final settingsMap = {
-      'auto_play_thai': autoPlayThai,
-      'show_phonetics': showPhonetics,
-      'reverse_card': reverseCard,
-      'sound_effects': soundEffects,
-      'haptics_enabled': haptics,
-      'completed_adventure_nodes': completedNodesStr,
+      AppSettingsState.autoPlayKey: autoPlay,
+      AppSettingsState.showPhoneticsKey: showPhonetics,
+      AppSettingsState.reverseCardDirectionKey: reverseCard,
+      AppSettingsState.soundEffectsKey: soundEffects,
+      AppSettingsState.hapticsKey: haptics,
+      AppSettingsState.completedNodesKey: completedNodes,
     };
 
-    // 3. Create Model
-    final backupTimestamp = DateTime.now().toIso8601String();
-    final model = CloudBackupModel(
-      schemaVersion: 1,
-      timestamp: backupTimestamp,
+    return CloudBackupModel(
+      schemaVersion: 2,
+      timestamp: DateTime.now().toIso8601String(),
       cardProgress: cardProgressJson,
+      sentenceProgress: sentenceProgressJson,
       scriptProgress: scriptProgressJson,
+      storyProgress: storyProgressJson,
+      npcAffinity: npcAffinityJson,
+      storyJournalEntries: journalJson,
       streak: streakMap,
       settings: settingsMap,
     );
+  }
 
+  /// Restores progress from [model] with backwards-compatibility for schemaVersion 1
+  /// and atomic FK-validated database transactions.
+  Future<void> restoreFromBackupModel(CloudBackupModel model) async {
+    // 1. Restore database progress in an atomic transaction
+    await _db.transaction(() async {
+      final validWords =
+          await (_db.selectOnly(_db.words)..addColumns([_db.words.id])).get();
+      final validWordIds = validWords.map((r) => r.read(_db.words.id)!).toSet();
+
+      final validSentences = await (_db.selectOnly(_db.sentences)
+            ..addColumns([_db.sentences.id]))
+          .get();
+      final validSentenceIds =
+          validSentences.map((r) => r.read(_db.sentences.id)!).toSet();
+
+      final validChapters = await (_db.selectOnly(_db.chapters)
+            ..addColumns([_db.chapters.id]))
+          .get();
+      final validChapterIds =
+          validChapters.map((r) => r.read(_db.chapters.id)!).toSet();
+
+      for (var rawCard in model.cardProgress) {
+        try {
+          final cardJson = Map<String, dynamic>.from(rawCard);
+          cardJson['isSynced'] ??= false;
+          cardJson['lapseCount'] ??= 0;
+          cardJson['isHidden'] ??= false;
+          final data = CardProgressData.fromJson(cardJson);
+          if (validWordIds.isEmpty || validWordIds.contains(data.wordId)) {
+            await _db.into(_db.cardProgress).insertOnConflictUpdate(data);
+          }
+        } catch (_) {}
+      }
+
+      for (var rawSentence in model.sentenceProgress) {
+        try {
+          final sentenceJson = Map<String, dynamic>.from(rawSentence);
+          sentenceJson['lapseCount'] ??= 0;
+          sentenceJson['isHidden'] ??= false;
+          sentenceJson['easeFactor'] ??= 2.5;
+          sentenceJson['interval'] ??= 0;
+          sentenceJson['repetitions'] ??= 0;
+          final data = SentenceProgressData.fromJson(sentenceJson);
+          if (validSentenceIds.isEmpty ||
+              validSentenceIds.contains(data.sentenceId)) {
+            await _db.into(_db.sentenceProgress).insertOnConflictUpdate(data);
+          }
+        } catch (_) {}
+      }
+
+      for (var rawScript in model.scriptProgress) {
+        try {
+          final scriptJson = Map<String, dynamic>.from(rawScript);
+          final data = ScriptProgressData.fromJson(scriptJson);
+          await _db.into(_db.scriptProgress).insertOnConflictUpdate(data);
+        } catch (_) {}
+      }
+
+      for (var rawStory in model.storyProgress) {
+        try {
+          final storyJson = Map<String, dynamic>.from(rawStory);
+          storyJson['status'] ??= 'locked';
+          storyJson['dialogueTurnIndex'] ??= 0;
+          storyJson['attemptCount'] ??= 0;
+          storyJson['xpAwarded'] ??= 0;
+          storyJson['updatedAt'] ??= DateTime.now().toIso8601String();
+          final data = StoryProgressData.fromJson(storyJson);
+          if (validChapterIds.isEmpty ||
+              validChapterIds.contains(data.chapterId)) {
+            await _db.into(_db.storyProgress).insertOnConflictUpdate(data);
+          }
+        } catch (_) {}
+      }
+
+      for (var rawAffinity in model.npcAffinity) {
+        try {
+          final affJson = Map<String, dynamic>.from(rawAffinity);
+          affJson['score'] ??= 0;
+          affJson['relationshipStage'] ??= 'acquaintance';
+          affJson['updatedAt'] ??= DateTime.now().toIso8601String();
+          final data = NpcAffinityData.fromJson(affJson);
+          await _db.into(_db.npcAffinity).insertOnConflictUpdate(data);
+        } catch (_) {}
+      }
+
+      for (var rawJournal in model.storyJournalEntries) {
+        try {
+          final jJson = Map<String, dynamic>.from(rawJournal);
+          jJson['unlockedAt'] ??= DateTime.now().toIso8601String();
+          final data = StoryJournalEntry.fromJson(jJson);
+          if (validChapterIds.isEmpty ||
+              validChapterIds.contains(data.chapterId)) {
+            await _db
+                .into(_db.storyJournalEntries)
+                .insertOnConflictUpdate(data);
+          }
+        } catch (_) {}
+      }
+    });
+
+    // 2. Restore SharedPreferences
+    final prefs = await SharedPreferences.getInstance();
+
+    if (model.streak.containsKey('streak_count')) {
+      await prefs.setInt('streak_count', model.streak['streak_count']);
+    }
+    if (model.streak.containsKey('last_study_date')) {
+      await prefs.setString('last_study_date', model.streak['last_study_date']);
+    }
+    if (model.streak.containsKey('cards_today')) {
+      await prefs.setInt('cards_today', model.streak['cards_today']);
+    }
+    if (model.streak.containsKey('cards_today_date')) {
+      await prefs.setString(
+          'cards_today_date', model.streak['cards_today_date']);
+    }
+
+    // Support both canonical v2 keys and legacy v1 keys
+    final autoPlay = model.settings[AppSettingsState.autoPlayKey] ??
+        model.settings['auto_play_thai'];
+    if (autoPlay is bool) {
+      await prefs.setBool(AppSettingsState.autoPlayKey, autoPlay);
+    }
+
+    final showPhonetics = model.settings[AppSettingsState.showPhoneticsKey] ??
+        model.settings['show_phonetics'];
+    if (showPhonetics is bool) {
+      await prefs.setBool(AppSettingsState.showPhoneticsKey, showPhonetics);
+    }
+
+    final reverseCard =
+        model.settings[AppSettingsState.reverseCardDirectionKey] ??
+            model.settings['reverse_card'];
+    if (reverseCard is bool) {
+      await prefs.setBool(
+          AppSettingsState.reverseCardDirectionKey, reverseCard);
+    }
+
+    final soundEffects = model.settings[AppSettingsState.soundEffectsKey] ??
+        model.settings['sound_effects'];
+    if (soundEffects is bool) {
+      await prefs.setBool(AppSettingsState.soundEffectsKey, soundEffects);
+    }
+
+    final haptics = model.settings[AppSettingsState.hapticsKey] ??
+        model.settings['haptics_enabled'];
+    if (haptics is bool) {
+      await prefs.setBool(AppSettingsState.hapticsKey, haptics);
+    }
+
+    // Completed nodes: list or legacy JSON string
+    final rawNodes = model.settings[AppSettingsState.completedNodesKey] ??
+        model.settings['completed_adventure_nodes'];
+    List<String> parsedNodes = [];
+    if (rawNodes is List) {
+      parsedNodes = rawNodes.map((e) => e.toString()).toList();
+    } else if (rawNodes is String && rawNodes.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawNodes);
+        if (decoded is List) {
+          parsedNodes = decoded.map((e) => e.toString()).toList();
+        }
+      } catch (_) {}
+    }
+    if (parsedNodes.isNotEmpty) {
+      await prefs.setStringList(
+          AppSettingsState.completedNodesKey, parsedNodes);
+    }
+
+    await prefs.setString(lastBackupKey, model.timestamp);
+    _ref?.invalidate(appSettingsStateProvider);
+  }
+
+  Future<void> backupToDrive() async {
+    final driveApi = await _getDriveApi();
+    final model = await createBackupModel();
     final fileContent = jsonEncode(model.toJson());
 
-    // 4. Upload to Drive (AppData)
     final q = "name = '$backupFileName' and 'appDataFolder' in parents";
     final fileList = await driveApi.files.list(q: q, spaces: 'appDataFolder');
-    
-    final drive.File driveFile = drive.File()..name = backupFileName..parents = ['appDataFolder'];
+
+    final drive.File driveFile = drive.File()
+      ..name = backupFileName
+      ..parents = ['appDataFolder'];
     final media = drive.Media(
       Stream.value(utf8.encode(fileContent)),
       utf8.encode(fileContent).length,
@@ -113,13 +306,14 @@ class CloudBackupService {
 
     if (fileList.files != null && fileList.files!.isNotEmpty) {
       final existingFileId = fileList.files!.first.id!;
-      await driveApi.files.update(driveFile, existingFileId, uploadMedia: media);
+      await driveApi.files
+          .update(driveFile, existingFileId, uploadMedia: media);
     } else {
       await driveApi.files.create(driveFile, uploadMedia: media);
     }
 
-    // 5. Save timestamp
-    await prefs.setString(lastBackupKey, backupTimestamp);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(lastBackupKey, model.timestamp);
   }
 
   Future<void> restoreFromDrive() async {
@@ -133,47 +327,20 @@ class CloudBackupService {
     }
 
     final existingFileId = fileList.files!.first.id!;
-    final response = await driveApi.files.get(existingFileId, downloadOptions: drive.DownloadOptions.fullMedia) as drive.Media;
-    
+    final response = await driveApi.files.get(
+      existingFileId,
+      downloadOptions: drive.DownloadOptions.fullMedia,
+    ) as drive.Media;
+
     final List<int> bytes = [];
     await for (var chunk in response.stream) {
       bytes.addAll(chunk);
     }
-    
+
     final fileContent = utf8.decode(bytes);
     final jsonMap = jsonDecode(fileContent) as Map<String, dynamic>;
     final model = CloudBackupModel.fromJson(jsonMap);
 
-    // 1. Restore database progress
-    await _db.batch((batch) {
-      for (var cardJson in model.cardProgress) {
-        batch.insert(_db.cardProgress, CardProgressData.fromJson(cardJson), mode: InsertMode.insertOrReplace);
-      }
-      for (var scriptJson in model.scriptProgress) {
-        batch.insert(_db.scriptProgress, ScriptProgressData.fromJson(scriptJson), mode: InsertMode.insertOrReplace);
-      }
-    });
-
-    // 2. Restore SharedPreferences
-    final prefs = await SharedPreferences.getInstance();
-    
-    // Streak
-    if (model.streak.containsKey('streak_count')) await prefs.setInt('streak_count', model.streak['streak_count']);
-    if (model.streak.containsKey('last_study_date')) await prefs.setString('last_study_date', model.streak['last_study_date']);
-    if (model.streak.containsKey('cards_today')) await prefs.setInt('cards_today', model.streak['cards_today']);
-    if (model.streak.containsKey('cards_today_date')) await prefs.setString('cards_today_date', model.streak['cards_today_date']);
-
-    // Settings
-    if (model.settings.containsKey('auto_play_thai')) await prefs.setBool('auto_play_thai', model.settings['auto_play_thai']);
-    if (model.settings.containsKey('show_phonetics')) await prefs.setBool('show_phonetics', model.settings['show_phonetics']);
-    if (model.settings.containsKey('reverse_card')) await prefs.setBool('reverse_card', model.settings['reverse_card']);
-    if (model.settings.containsKey('sound_effects')) await prefs.setBool('sound_effects', model.settings['sound_effects']);
-    if (model.settings.containsKey('haptics_enabled')) await prefs.setBool('haptics_enabled', model.settings['haptics_enabled']);
-    if (model.settings.containsKey('completed_adventure_nodes')) await prefs.setString('completed_adventure_nodes', model.settings['completed_adventure_nodes']);
-
-    await prefs.setString(lastBackupKey, model.timestamp);
-    
-    // Invalidate providers
-    _ref.invalidate(appSettingsStateProvider);
+    await restoreFromBackupModel(model);
   }
 }

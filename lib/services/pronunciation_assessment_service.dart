@@ -16,7 +16,8 @@ class AssessmentResult {
 }
 
 class PronunciationAssessmentService {
-  AssessmentResult evaluatePronunciation(List<double> userPitchSamples, ThaiTone targetTone) {
+  AssessmentResult evaluatePronunciation(
+      List<double> userPitchSamples, ThaiTone targetTone) {
     if (userPitchSamples.isEmpty) {
       return AssessmentResult(
         score: 0,
@@ -41,15 +42,15 @@ class PronunciationAssessmentService {
     scoreDouble = scoreDouble.clamp(0.0, 100.0);
 
     bool isPassing = scoreDouble >= 80.0;
-    
+
     String feedbackEn = 'Good tone!';
     String feedbackSk = 'Dobrý tón!';
-    
+
     if (!isPassing) {
-        feedbackEn = _getFeedbackEn(targetTone);
-        feedbackSk = _getFeedbackSk(targetTone);
+      feedbackEn = _getFeedbackEn(targetTone);
+      feedbackSk = _getFeedbackSk(targetTone);
     }
-    
+
     return AssessmentResult(
       score: scoreDouble,
       isPassing: isPassing,
@@ -59,30 +60,40 @@ class PronunciationAssessmentService {
   }
 
   String _getFeedbackEn(ThaiTone tone) {
-      switch (tone) {
-          case ThaiTone.mid: return 'Try to keep your voice flat and steady.';
-          case ThaiTone.low: return 'Start low and keep it low.';
-          case ThaiTone.falling: return 'Start high and drop sharply.';
-          case ThaiTone.high: return 'Start high and go slightly higher.';
-          case ThaiTone.rising: return 'Drop slightly then rise sharply.';
-      }
+    switch (tone) {
+      case ThaiTone.mid:
+        return 'Try to keep your voice flat and steady.';
+      case ThaiTone.low:
+        return 'Start low and keep it low.';
+      case ThaiTone.falling:
+        return 'Start high and drop sharply.';
+      case ThaiTone.high:
+        return 'Start high and go slightly higher.';
+      case ThaiTone.rising:
+        return 'Drop slightly then rise sharply.';
+    }
   }
 
   String _getFeedbackSk(ThaiTone tone) {
-      switch (tone) {
-          case ThaiTone.mid: return 'Snažte sa udržať hlas rovný a stabilný.';
-          case ThaiTone.low: return 'Začnite nízko a udržte hlas nízko.';
-          case ThaiTone.falling: return 'Začnite vysoko a prudko klesnite.';
-          case ThaiTone.high: return 'Začnite vysoko a choďte ešte vyššie.';
-          case ThaiTone.rising: return 'Mierne klesnite a potom prudko stúpnite.';
-      }
+    switch (tone) {
+      case ThaiTone.mid:
+        return 'Snažte sa udržať hlas rovný a stabilný.';
+      case ThaiTone.low:
+        return 'Začnite nízko a udržte hlas nízko.';
+      case ThaiTone.falling:
+        return 'Začnite vysoko a prudko klesnite.';
+      case ThaiTone.high:
+        return 'Začnite vysoko a choďte ešte vyššie.';
+      case ThaiTone.rising:
+        return 'Mierne klesnite a potom prudko stúpnite.';
+    }
   }
 
   List<double> _normalizeContour(List<double> samples) {
     if (samples.isEmpty) return [];
     double minVal = samples.reduce(min);
     double maxVal = samples.reduce(max);
-    
+
     if (maxVal - minVal < 0.0001) {
       return List.filled(samples.length, 0.5); // Flat line
     }
@@ -113,9 +124,9 @@ class PronunciationAssessmentService {
         case ThaiTone.rising:
           // Rising tone: dips from 0.5 to 0.0, then rises to 1.0
           if (t < 0.5) {
-             contour.add(0.5 - t); // t=0 -> 0.5, t=0.5 -> 0.0
+            contour.add(0.5 - t); // t=0 -> 0.5, t=0.5 -> 0.0
           } else {
-             contour.add((t - 0.5) * 2.0); // t=0.5 -> 0.0, t=1.0 -> 1.0
+            contour.add((t - 0.5) * 2.0); // t=0.5 -> 0.0, t=1.0 -> 1.0
           }
           break;
       }

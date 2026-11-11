@@ -40,7 +40,8 @@ class NpcRapportSheet extends ConsumerWidget {
             return Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: Column(
                 children: [
@@ -54,14 +55,19 @@ class NpcRapportSheet extends ConsumerWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Row(
                       children: [
-                        const Icon(Icons.people_alt_rounded, color: Colors.teal),
+                        const Icon(Icons.people_alt_rounded,
+                            color: Colors.teal),
                         const SizedBox(width: 8),
                         Text(
-                          lang == 'sk' ? 'Vzťahy s postavami' : 'Vztahy s postavami',
-                          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                          lang == 'sk'
+                              ? 'Vzťahy s postavami'
+                              : 'Vztahy s postavami',
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -84,7 +90,8 @@ class NpcRapportSheet extends ConsumerWidget {
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+                            border: Border.all(
+                                color: Colors.grey.withValues(alpha: 0.2)),
                           ),
                           child: Row(
                             children: [
@@ -92,8 +99,12 @@ class NpcRapportSheet extends ConsumerWidget {
                                 radius: 24,
                                 backgroundColor: Colors.teal.shade100,
                                 child: Text(
-                                  npc.nameTh.isNotEmpty ? npc.nameTh.characters.first : '?',
-                                  style: GoogleFonts.sarabun(fontSize: 18, fontWeight: FontWeight.bold),
+                                  npc.nameTh.isNotEmpty
+                                      ? npc.nameTh.characters.first
+                                      : '?',
+                                  style: GoogleFonts.sarabun(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -105,12 +116,16 @@ class NpcRapportSheet extends ConsumerWidget {
                                       children: [
                                         Text(
                                           npc.displayName.forLocale(lang),
-                                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 15),
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
                                           npc.nameTh,
-                                          style: GoogleFonts.sarabun(fontSize: 12, color: Colors.grey.shade600),
+                                          style: GoogleFonts.sarabun(
+                                              fontSize: 12,
+                                              color: Colors.grey.shade600),
                                         ),
                                         const Spacer(),
                                         _buildStageBadge(stage),
@@ -119,7 +134,9 @@ class NpcRapportSheet extends ConsumerWidget {
                                     const SizedBox(height: 4),
                                     Text(
                                       npc.role,
-                                      style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey.shade600),
                                     ),
                                     const SizedBox(height: 8),
                                     ClipRRect(
@@ -128,7 +145,9 @@ class NpcRapportSheet extends ConsumerWidget {
                                         value: (score / 100).clamp(0.0, 1.0),
                                         minHeight: 6,
                                         backgroundColor: Colors.grey.shade200,
-                                        valueColor: const AlwaysStoppedAnimation<Color>(Colors.teal),
+                                        valueColor:
+                                            const AlwaysStoppedAnimation<Color>(
+                                                Colors.teal),
                                       ),
                                     ),
                                   ],
@@ -179,8 +198,11 @@ class NpcRapportSheet extends ConsumerWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
-      child: Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: fg)),
+      decoration:
+          BoxDecoration(color: bg, borderRadius: BorderRadius.circular(10)),
+      child: Text(label,
+          style:
+              TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: fg)),
     );
   }
 }

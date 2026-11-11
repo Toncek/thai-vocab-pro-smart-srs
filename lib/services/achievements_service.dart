@@ -16,7 +16,8 @@ class AchievementsService {
   Future<void> checkStreakMilestone(int streak) async {
     final milestones = [3, 7, 14, 30, 100];
     if (milestones.contains(streak)) {
-      await _unlockAchievement('streak_$streak', '🔥 $streak-dňový streak!', 'Učili ste sa $streak dní po sebe!');
+      await _unlockAchievement('streak_$streak', '🔥 $streak-dňový streak!',
+          'Učili ste sa $streak dní po sebe!');
     }
   }
 
@@ -24,18 +25,19 @@ class AchievementsService {
     final milestones = [10, 50, 100, 500];
     for (var m in milestones) {
       if (learnedCount >= m) {
-        await _unlockAchievement('mastered_$m', '🏆 $m naučených slovíčok!', 'Gratulujeme k dosiahnutiu tohto míľnika!');
+        await _unlockAchievement('mastered_$m', '🏆 $m naučených slovíčok!',
+            'Gratulujeme k dosiahnutiu tohto míľnika!');
       }
     }
   }
 
   Future<void> checkPerfectSession(bool isPerfect) async {
     if (isPerfect) {
-       _toastService.showToast(ToastMessage(
-          title: 'Perfektné sedenie! 🌟',
-          body: 'Všetky odpovede boli správne!',
-          type: ToastType.achievement,
-       ));
+      _toastService.showToast(ToastMessage(
+        title: 'Perfektné sedenie! 🌟',
+        body: 'Všetky odpovede boli správne!',
+        type: ToastType.achievement,
+      ));
     }
   }
 

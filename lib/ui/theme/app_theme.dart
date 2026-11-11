@@ -47,7 +47,8 @@ class AppStatusColors extends ThemeExtension<AppStatusColors> {
 extension ThemeContextX on BuildContext {
   ColorScheme get colorScheme => Theme.of(this).colorScheme;
   TextTheme get textTheme => Theme.of(this).textTheme;
-  AppStatusColors get statusColors => Theme.of(this).extension<AppStatusColors>()!;
+  AppStatusColors get statusColors =>
+      Theme.of(this).extension<AppStatusColors>()!;
 
   Color get themePrimary => colorScheme.primary;
   Color get themeBackground => Theme.of(this).scaffoldBackgroundColor;
@@ -65,7 +66,7 @@ class AppTheme {
   static const Color primary = Color(0xFF00897B); // Teal
   static const Color background = Color(0xFFF8FAFC); // Soft Neutral Off-White
   static const Color surface = Color(0xFFFFFFFF); // Pure White
-  
+
   // Status Colors Light
   static const Color reviewDue = Color(0xFFF97316); // Soft Orange
   static const Color newCards = Color(0xFF3B82F6); // Calm Blue

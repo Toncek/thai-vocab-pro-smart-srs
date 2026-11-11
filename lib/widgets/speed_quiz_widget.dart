@@ -23,19 +23,19 @@ class SpeedQuizWidget extends ConsumerStatefulWidget {
 
 class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
   static const int _gameDurationSeconds = 60;
-  
+
   late List<Word> _remainingWords;
   Word? _currentWord;
   List<String> _currentOptions = [];
-  
+
   int _secondsRemaining = _gameDurationSeconds;
   Timer? _timer;
-  
+
   int _score = 0;
   int _streak = 0;
   int _maxStreak = 0;
   int _multiplier = 1;
-  
+
   final Random _random = Random();
 
   @override
@@ -75,32 +75,34 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
       // Loop words if they run out before 60 seconds
       _remainingWords = List.of(widget.chapterWords)..shuffle(_random);
     }
-    
+
     _currentWord = _remainingWords.removeLast();
-    
+
     // Generate options
     final lang = ref.read(languageProvider);
-    final correctTranslation = AppTexts.primaryText(lang, _currentWord!.sk, _currentWord!.cz, _currentWord!.en);
-    
+    final correctTranslation = AppTexts.primaryText(
+        lang, _currentWord!.sk, _currentWord!.cz, _currentWord!.en);
+
     _currentOptions = [correctTranslation];
-    
+
     final distractors = List<Word>.from(widget.chapterWords)
       ..removeWhere((w) => w.id == _currentWord!.id)
       ..shuffle(_random);
-      
+
     for (var w in distractors.take(3)) {
       _currentOptions.add(AppTexts.primaryText(lang, w.sk, w.cz, w.en));
     }
-    
+
     _currentOptions.shuffle(_random);
   }
 
   void _onOptionSelected(String option) {
     if (_secondsRemaining <= 0 || _currentWord == null) return;
-    
+
     final lang = ref.read(languageProvider);
-    final correctTranslation = AppTexts.primaryText(lang, _currentWord!.sk, _currentWord!.cz, _currentWord!.en);
-    
+    final correctTranslation = AppTexts.primaryText(
+        lang, _currentWord!.sk, _currentWord!.cz, _currentWord!.en);
+
     if (option == correctTranslation) {
       // Correct
       setState(() {
@@ -108,14 +110,14 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
         if (_streak > _maxStreak) {
           _maxStreak = _streak;
         }
-        
+
         // Update multiplier based on streak (e.g., every 3 correct increases multiplier)
         _multiplier = 1 + (_streak ~/ 3);
         if (_multiplier > 5) _multiplier = 5; // Cap multiplier at 5x
-        
+
         // Base score is 10
         _score += 10 * _multiplier;
-        
+
         _nextQuestion();
       });
     } else {
@@ -144,9 +146,12 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
             children: [
               // Timer
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
-                  color: _secondsRemaining <= 10 ? Colors.red.shade100 : Colors.blue.shade100,
+                  color: _secondsRemaining <= 10
+                      ? Colors.red.shade100
+                      : Colors.blue.shade100,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: _secondsRemaining <= 10 ? Colors.red : Colors.blue,
@@ -165,13 +170,14 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: _secondsRemaining <= 10 ? Colors.red : Colors.blue,
+                        color:
+                            _secondsRemaining <= 10 ? Colors.red : Colors.blue,
                       ),
                     ),
                   ],
                 ),
               ),
-              
+
               // Score & Multiplier
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
@@ -196,16 +202,17 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
             ],
           ),
         ),
-        
+
         const SizedBox(height: 20),
-        
+
         // Question Card
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Card(
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24.0),
@@ -222,36 +229,38 @@ class _SpeedQuizWidgetState extends ConsumerState<SpeedQuizWidget> {
             ),
           ),
         ),
-        
+
         const SizedBox(height: 32),
-        
+
         // Options
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Column(
-            children: _currentOptions.map((option) => Padding(
-              padding: const EdgeInsets.only(bottom: 12.0),
-              child: SizedBox(
-                width: double.infinity,
-                height: 60,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: () => _onOptionSelected(option),
-                  child: Text(
-                    option,
-                    style: const TextStyle(fontSize: 18),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-            )).toList(),
+            children: _currentOptions
+                .map((option) => Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: 60,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () => _onOptionSelected(option),
+                          child: Text(
+                            option,
+                            style: const TextStyle(fontSize: 18),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
+                    ))
+                .toList(),
           ),
         ),
-        
+
         const SizedBox(height: 24),
       ],
     );

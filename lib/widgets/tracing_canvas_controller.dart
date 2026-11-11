@@ -73,9 +73,9 @@ class TracingCanvasController {
     for (final metric in smoothMetrics) {
       final length = metric.length;
       if (length == 0) continue;
-      
+
       final step = length / samplePoints;
-      
+
       for (double d = 0; d <= length; d += step) {
         final pos = metric.getTangentForOffset(d)?.position;
         if (pos == null) continue;
@@ -84,7 +84,7 @@ class TracingCanvasController {
         for (final guideMetric in guideMetrics) {
           final guideLength = guideMetric.length;
           if (guideLength == 0) continue;
-          
+
           final guideStep = guideLength / (samplePoints * 2);
           for (double gd = 0; gd <= guideLength; gd += guideStep) {
             final guidePos = guideMetric.getTangentForOffset(gd)?.position;
@@ -96,7 +96,7 @@ class TracingCanvasController {
             }
           }
         }
-        
+
         if (minDistance != double.infinity) {
           totalError += minDistance;
           samples++;
@@ -108,7 +108,7 @@ class TracingCanvasController {
 
     final avgError = totalError / samples;
     const double maxTolerance = 50.0;
-    
+
     double accuracy = 100.0 * (1.0 - (avgError / maxTolerance));
     return accuracy.clamp(0.0, 100.0);
   }

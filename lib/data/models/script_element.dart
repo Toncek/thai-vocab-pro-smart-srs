@@ -57,13 +57,18 @@ class ScriptConsonant {
   }
 
   String localizedClass(String lang) {
-    if (consonantClass.toLowerCase() == 'mid' || consonantClass.toLowerCase() == 'stredná' || consonantClass.toLowerCase() == 'střední') {
+    if (consonantClass.toLowerCase() == 'mid' ||
+        consonantClass.toLowerCase() == 'stredná' ||
+        consonantClass.toLowerCase() == 'střední') {
       return lang == 'sk' ? 'stredná' : 'střední';
     }
-    if (consonantClass.toLowerCase() == 'high' || consonantClass.toLowerCase() == 'vysoká') {
+    if (consonantClass.toLowerCase() == 'high' ||
+        consonantClass.toLowerCase() == 'vysoká') {
       return lang == 'sk' ? 'vysoká' : 'vysoká';
     }
-    if (consonantClass.toLowerCase() == 'low' || consonantClass.toLowerCase() == 'nízka' || consonantClass.toLowerCase() == 'nízká') {
+    if (consonantClass.toLowerCase() == 'low' ||
+        consonantClass.toLowerCase() == 'nízka' ||
+        consonantClass.toLowerCase() == 'nízká') {
       return lang == 'sk' ? 'nízka' : 'nízká';
     }
     return consonantClass;
@@ -204,9 +209,17 @@ class ScriptModule {
     final rulesList = json['rules'] as List<dynamic>? ?? [];
     return ScriptModule(
       chapterId: (json['chapter_id'] as num?)?.toInt() ?? 0,
-      consonants: (json['consonants'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
-      vowels: (json['vowels'] as List<dynamic>?)?.map((e) => e.toString()).toList() ?? [],
-      rules: rulesList.map((e) => ScriptRule.fromJson(e as Map<String, dynamic>)).toList(),
+      consonants: (json['consonants'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
+      vowels: (json['vowels'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
+          [],
+      rules: rulesList
+          .map((e) => ScriptRule.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 }
@@ -228,9 +241,15 @@ class ScriptCurriculum {
     final modList = json['script_modules'] as List<dynamic>? ?? [];
 
     return ScriptCurriculum(
-      consonants: consList.map((e) => ScriptConsonant.fromJson(e as Map<String, dynamic>)).toList(),
-      vowels: vowList.map((e) => ScriptVowel.fromJson(e as Map<String, dynamic>)).toList(),
-      scriptModules: modList.map((e) => ScriptModule.fromJson(e as Map<String, dynamic>)).toList(),
+      consonants: consList
+          .map((e) => ScriptConsonant.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      vowels: vowList
+          .map((e) => ScriptVowel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      scriptModules: modList
+          .map((e) => ScriptModule.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 }

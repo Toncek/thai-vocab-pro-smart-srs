@@ -19,8 +19,9 @@ class GoogleAuthService {
   );
 
   GoogleSignInAccount? get currentUser => _googleSignIn.currentUser;
-  
-  Stream<GoogleSignInAccount?> get onCurrentUserChanged => _googleSignIn.onCurrentUserChanged;
+
+  Stream<GoogleSignInAccount?> get onCurrentUserChanged =>
+      _googleSignIn.onCurrentUserChanged;
 
   Future<GoogleSignInAccount?> signIn() async {
     try {
@@ -39,7 +40,9 @@ class GoogleAuthService {
   }
 
   Future<void> signOut() async {
-    try { await _googleSignIn.disconnect(); } catch (_) {}
+    try {
+      await _googleSignIn.disconnect();
+    } catch (_) {}
     await _googleSignIn.signOut();
   }
 

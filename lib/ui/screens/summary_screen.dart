@@ -149,14 +149,14 @@ class SummaryScreen extends StatelessWidget {
                             const Icon(Icons.local_fire_department,
                                 color: Color(0xFFF97316), size: 28),
                             const SizedBox(width: 12),
-                      Flexible(
-                        child: Text(
-                          'Aktuálny streak: $currentStreak ${currentStreak == 1 ? 'deň' : 'dní'}',
-                          style: const TextStyle(
-                            color: Color(0xFFF97316),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                          ),
+                            Flexible(
+                              child: Text(
+                                'Aktuálny streak: $currentStreak ${currentStreak == 1 ? 'deň' : 'dní'}',
+                                style: const TextStyle(
+                                  color: Color(0xFFF97316),
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 18,
+                                ),
                               ),
                             ),
                           ],

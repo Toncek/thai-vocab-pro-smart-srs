@@ -40,7 +40,8 @@ void main() {
     expect(find.text('low'), findsOneWidget);
   });
 
-  testWidgets('selects correct option increments score and shows positive feedback',
+  testWidgets(
+      'selects correct option increments score and shows positive feedback',
       (WidgetTester tester) async {
     final questions = [
       const TonePairQuestion(
@@ -57,8 +58,7 @@ void main() {
     await tester.pumpWidget(createTestWidget(questions, (s, t) {}));
 
     // Select correct option
-    
-    
+
     // Tap the specific option card (wordA)
     final optionCard = find.widgetWithText(InkWell, 'ปา');
     await tester.tap(optionCard);

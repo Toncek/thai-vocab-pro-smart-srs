@@ -42,7 +42,10 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   void _setupChoices() {
     final lang = ref.read(languageProvider);
-    final correct = (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+    final correct =
+        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+            ? widget.word.en
+            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     final distractors = widget.chapterWords
         .where((w) => w.id != widget.word.id)
@@ -70,7 +73,8 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   @override
   Widget build(BuildContext context) {
-    final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
+    final autoPlay =
+        ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
     if (!_audioPlayed && autoPlay) {
       Future.delayed(
           const Duration(milliseconds: 300), () => _playAudio(rate: 1.0));
@@ -79,7 +83,9 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
     }
 
     final correctAns =
-        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty) ? widget.word.en : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+            ? widget.word.en
+            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,

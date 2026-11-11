@@ -73,9 +73,9 @@ class DeckSyncService {
       } else if (local != incoming) {
         // Conflict
         conflictCount++;
-        
+
         bool incomingWins = false;
-        
+
         if (incoming.repetition > local.repetition) {
           incomingWins = true;
         } else if (incoming.repetition == local.repetition) {

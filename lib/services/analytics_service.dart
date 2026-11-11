@@ -46,7 +46,8 @@ class StubAnalyticsService implements AnalyticsService {
     required AccessTier requiredTier,
     required AccessTier userTier,
   }) {
-    debugPrint('Analytics: paywall_open (source: $source, required_tier: ${requiredTier.name}, user_tier: ${userTier.name})');
+    debugPrint(
+        'Analytics: paywall_open (source: $source, required_tier: ${requiredTier.name}, user_tier: ${userTier.name})');
   }
 
   @override
@@ -102,7 +103,8 @@ class StubAnalyticsService implements AnalyticsService {
     required int chapterId,
     required AccessTier requiredTier,
   }) {
-    debugPrint('Analytics: chapter_locked_tap (chapter_id: $chapterId, required_tier: ${requiredTier.name})');
+    debugPrint(
+        'Analytics: chapter_locked_tap (chapter_id: $chapterId, required_tier: ${requiredTier.name})');
   }
 }
 

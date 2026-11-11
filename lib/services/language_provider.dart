@@ -17,7 +17,8 @@ class LanguageNotifier extends _$LanguageNotifier {
     final prefs = await SharedPreferences.getInstance();
     var lang = prefs.getString(_langPrefKey);
     if (lang == 'cz') lang = 'cs';
-    if (lang != null && (lang == 'sk' || lang == 'cs' || lang == 'en' || lang == 'th')) {
+    if (lang != null &&
+        (lang == 'sk' || lang == 'cs' || lang == 'en' || lang == 'th')) {
       state = lang;
     }
   }

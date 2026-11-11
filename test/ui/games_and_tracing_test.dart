@@ -14,7 +14,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 
-
 void main() {
   final testWord = const Word(
     id: 1,
@@ -27,7 +26,8 @@ void main() {
     en: '',
   );
 
-  testWidgets('CharacterTracingWidget renders directional arrow and continues', (tester) async {
+  testWidgets('CharacterTracingWidget renders directional arrow and continues',
+      (tester) async {
     bool answered = false;
 
     await tester.pumpWidget(
@@ -63,7 +63,8 @@ void main() {
     expect(answered, isTrue);
   });
 
-  testWidgets('MatchPairsGame shows phonetics and matches pairs', (tester) async {
+  testWidgets('MatchPairsGame shows phonetics and matches pairs',
+      (tester) async {
     bool completed = false;
 
     await tester.pumpWidget(
@@ -95,17 +96,19 @@ void main() {
 
     await tester.tap(find.text('Ahoj'));
     await tester.pumpAndSettle();
-    
+
     // Assert check icon appears for the match
     expect(find.byIcon(Icons.check_circle), findsWidgets);
-    
+
     // Wait for the delay logic to finish calling onAnswer
     await tester.pump(const Duration(seconds: 1));
 
     expect(completed, isTrue);
   });
 
-  testWidgets('VictorySummaryWidget renders normal and slow snail audio buttons', (tester) async {
+  testWidgets(
+      'VictorySummaryWidget renders normal and slow snail audio buttons',
+      (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -136,7 +139,8 @@ void main() {
     await tester.pump();
   });
 
-  testWidgets('SyllableLegoGame tests spatial slots and tap-to-remove undo', (tester) async {
+  testWidgets('SyllableLegoGame tests spatial slots and tap-to-remove undo',
+      (tester) async {
     // A syllable breakdown that forces a left vowel (e.g. เ)
     final explicitSyllable = SyllableBreakdown(
       rawSyllable: 'เก',
@@ -154,8 +158,7 @@ void main() {
           home: Scaffold(
             body: SyllableLegoGame(
               explicitSyllable: explicitSyllable,
-              onAnswer: (val) {
-              },
+              onAnswer: (val) {},
             ),
           ),
         ),
@@ -176,13 +179,12 @@ void main() {
     expect(find.text('เ'), findsWidgets);
   });
 
-  test('GameLessonViewModel queue batching order follows cognitive pacing', () async {
-    final container = ProviderContainer(
-      overrides: [
-        vocabRepositoryProvider.overrideWithValue(MockVocabRepo()),
-        srsServiceProvider.overrideWithValue(MockSrsService()),
-      ]
-    );
+  test('GameLessonViewModel queue batching order follows cognitive pacing',
+      () async {
+    final container = ProviderContainer(overrides: [
+      vocabRepositoryProvider.overrideWithValue(MockVocabRepo()),
+      srsServiceProvider.overrideWithValue(MockSrsService()),
+    ]);
 
     SharedPreferences.setMockInitialValues({});
 
@@ -202,7 +204,7 @@ void main() {
     final viewModel1 = container.read(gameLessonProvider.notifier);
     await viewModel1.initialize(1, 1);
     final state1 = container.read(gameLessonProvider).value!;
-    
+
     // 3 Intro, 3 Lego
     expect(state1.queue.length, 6);
     expect(state1.queue[0].type, GameType.intro);
@@ -212,7 +214,7 @@ void main() {
     final viewModel2 = container.read(gameLessonProvider.notifier);
     await viewModel2.initialize(1, 2);
     final state2 = container.read(gameLessonProvider).value!;
-    
+
     // 3 Intro, 3 Tracing
     expect(state2.queue.length, 6);
     expect(state2.queue[0].type, GameType.intro);
@@ -222,7 +224,7 @@ void main() {
     final viewModel3 = container.read(gameLessonProvider.notifier);
     await viewModel3.initialize(1, 3);
     final state3 = container.read(gameLessonProvider).value!;
-    
+
     // 3 Intro, 3 Listening, 3 Dialogue
     expect(state3.queue.length, 9);
     expect(state3.queue[0].type, GameType.intro);
@@ -230,7 +232,8 @@ void main() {
     expect(state3.queue[6].type, GameType.story);
   });
 
-  testWidgets('WordIntroCard renders slow audio button with rate 0.6', (tester) async {
+  testWidgets('WordIntroCard renders slow audio button with rate 0.6',
+      (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
@@ -277,7 +280,8 @@ class MockVocabRepo implements VocabRepository {
   Future<List<Sentence>> getSentencesForChapter(int chapterId) async => [];
 
   @override
-  Future<Map<int, CardProgressData>> getProgressForWords(List<int> wordIds) async {
+  Future<Map<int, CardProgressData>> getProgressForWords(
+      List<int> wordIds) async {
     return {};
   }
 
@@ -289,9 +293,11 @@ class MockVocabRepo implements VocabRepository {
 
 class MockSrsService implements SrsService {
   @override
-  CardProgressData review(CardProgressData current, int rating, {DateTime? now}) {
+  CardProgressData review(CardProgressData current, int rating,
+      {DateTime? now}) {
     return current;
   }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

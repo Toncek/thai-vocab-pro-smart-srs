@@ -37,81 +37,81 @@ void main() {
 
     // Seed Chapter 1 & 2
     await db.into(db.chapters).insert(
-      const ChaptersCompanion(
-        id: Value(1),
-        name: Value('Chapter 1'),
-        orderIndex: Value(1),
-      ),
-    );
+          const ChaptersCompanion(
+            id: Value(1),
+            name: Value('Chapter 1'),
+            orderIndex: Value(1),
+          ),
+        );
     await db.into(db.chapters).insert(
-      const ChaptersCompanion(
-        id: Value(2),
-        name: Value('Chapter 2'),
-        orderIndex: Value(2),
-      ),
-    );
+          const ChaptersCompanion(
+            id: Value(2),
+            name: Value('Chapter 2'),
+            orderIndex: Value(2),
+          ),
+        );
 
     // Seed words
     // Word 1: Due, high lapse (4 lapses)
     await db.into(db.words).insert(
-      const WordsCompanion(
-        id: Value(101),
-        chapterId: Value(1),
-        th: Value('กา'),
-        cz: Value('vrána'),
-        sk: Value('vrana'),
-        czph: Value('kaa'),
-        skph: Value('kaa'),
-      ),
-    );
+          const WordsCompanion(
+            id: Value(101),
+            chapterId: Value(1),
+            th: Value('กา'),
+            cz: Value('vrána'),
+            sk: Value('vrana'),
+            czph: Value('kaa'),
+            skph: Value('kaa'),
+          ),
+        );
     // Word 2: Due, low lapse (1 lapse)
     await db.into(db.words).insert(
-      const WordsCompanion(
-        id: Value(102),
-        chapterId: Value(1),
-        th: Value('มา'),
-        cz: Value('přijít'),
-        sk: Value('prísť'),
-        czph: Value('maa'),
-        skph: Value('maa'),
-      ),
-    );
+          const WordsCompanion(
+            id: Value(102),
+            chapterId: Value(1),
+            th: Value('มา'),
+            cz: Value('přijít'),
+            sk: Value('prísť'),
+            czph: Value('maa'),
+            skph: Value('maa'),
+          ),
+        );
     // Word 3: Not due, high lapse (5 lapses)
     await db.into(db.words).insert(
-      const WordsCompanion(
-        id: Value(103),
-        chapterId: Value(1),
-        th: Value('ตา'),
-        cz: Value('oko'),
-        sk: Value('oko'),
-        czph: Value('taa'),
-        skph: Value('taa'),
-      ),
-    );
+          const WordsCompanion(
+            id: Value(103),
+            chapterId: Value(1),
+            th: Value('ตา'),
+            cz: Value('oko'),
+            sk: Value('oko'),
+            czph: Value('taa'),
+            skph: Value('taa'),
+          ),
+        );
     // Word 4: Due, high lapse, but hidden
     await db.into(db.words).insert(
-      const WordsCompanion(
-        id: Value(104),
-        chapterId: Value(1),
-        th: Value('ขา'),
-        cz: Value('noha'),
-        sk: Value('noha'),
-        czph: Value('khaa'),
-        skph: Value('khaa'),
-      ),
-    );
+          const WordsCompanion(
+            id: Value(104),
+            chapterId: Value(1),
+            th: Value('ขา'),
+            cz: Value('noha'),
+            sk: Value('noha'),
+            czph: Value('khaa'),
+            skph: Value('khaa'),
+          ),
+        );
     // Word 5: Chapter 2, due, high lapse (4 lapses)
     await db.into(db.words).insert(
-      const WordsCompanion(
-        id: Value(201),
-        chapterId: Value(2),
-        th: Value('ดี'),
-        cz: Value('dobrý'),
-        sk: Value('dobrý'),
-        czph: Value('dii'),
-        skph: Value('dii'),
-      ),
-    );
+          const WordsCompanion(
+            id: Value(201),
+            chapterId: Value(2),
+            th: Value('ดี'),
+            cz: Value('dobrý'),
+            sk: Value('dobrý'),
+            czph: Value('dii'),
+            skph: Value('dii'),
+          ),
+        );
 
     final pastDate = DateTime.now().subtract(const Duration(days: 1));
     final futureDate = DateTime.now().add(const Duration(days: 5));
@@ -236,7 +236,9 @@ void main() {
   });
 
   group('T09: Memory Echo Filtering & Ingestion', () {
-    test('getMemoryEchoWords returns only due, lapse >= 4, accessible, non-hidden cards', () async {
+    test(
+        'getMemoryEchoWords returns only due, lapse >= 4, accessible, non-hidden cards',
+        () async {
       // Only Chapter 1 accessible
       final echoesCh1 = await repo.getMemoryEchoWords(
         accessibleChapterIds: [1],
@@ -259,7 +261,8 @@ void main() {
       expect(ids, equals({101, 201}));
     });
 
-    test('SmartQueueService.injectMemoryEchoes injects without duplication', () async {
+    test('SmartQueueService.injectMemoryEchoes injects without duplication',
+        () async {
       final queueService = SmartQueueService(
         repo: repo,
         srsService: srsService,
@@ -267,17 +270,20 @@ void main() {
       );
 
       // Simulate session after cards studied or when queue is replenished
-      final count = await queueService.injectMemoryEchoes(limit: 2, lapseThreshold: 4);
+      final count =
+          await queueService.injectMemoryEchoes(limit: 2, lapseThreshold: 4);
       expect(count, greaterThanOrEqualTo(1));
 
       // Re-injecting immediately injects 0 duplicates because they are now in the session
-      final countAgain = await queueService.injectMemoryEchoes(limit: 2, lapseThreshold: 4);
+      final countAgain =
+          await queueService.injectMemoryEchoes(limit: 2, lapseThreshold: 4);
       expect(countAgain, equals(0));
     });
   });
 
   group('T09: Script Mastery Reading & Writing Progression', () {
-    test('Reading and writing practice record independently without clobbering', () async {
+    test('Reading and writing practice record independently without clobbering',
+        () async {
       const char = 'ก';
 
       // Record reading practice
@@ -302,7 +308,8 @@ void main() {
     });
 
     test('ScriptMasteryService computes progressive support levels', () {
-      final masteryService = ScriptMasteryService(repo: repo, showPhoneticsOverride: false);
+      final masteryService =
+          ScriptMasteryService(repo: repo, showPhoneticsOverride: false);
 
       final now = DateTime.now();
       // 'ก' is mastered
@@ -362,7 +369,8 @@ void main() {
   });
 
   group('T09: UI Widgets', () {
-    testWidgets('WordIntroCard renders with script mastery support', (tester) async {
+    testWidgets('WordIntroCard renders with script mastery support',
+        (tester) async {
       final word = Word(
         id: 101,
         chapterId: 1,

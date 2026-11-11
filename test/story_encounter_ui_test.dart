@@ -47,7 +47,8 @@ void main() {
         appDatabaseProvider.overrideWithValue(db),
         storyContentRepositoryProvider.overrideWithValue(storyRepo),
         storyServiceProvider.overrideWithValue(storyService),
-        languageProvider.overrideWith(() => TestLanguageNotifier(initialLanguage)),
+        languageProvider
+            .overrideWith(() => TestLanguageNotifier(initialLanguage)),
       ],
       child: MaterialApp(
         home: Scaffold(body: child),
@@ -56,7 +57,8 @@ void main() {
   }
 
   group('T07: MultiTurnDialogueRunner Widget', () {
-    testWidgets('Renders real multi-turn conversation from curriculum JSON', (tester) async {
+    testWidgets('Renders real multi-turn conversation from curriculum JSON',
+        (tester) async {
       final scene = storyRepo.getSceneForNode(1, 0)!;
 
       await tester.pumpWidget(
@@ -97,7 +99,8 @@ void main() {
       expect(find.text('ลาก่อนครับ'), findsOneWidget);
     });
 
-    testWidgets('Wrong answer displays explanation and allows recovery retry', (tester) async {
+    testWidgets('Wrong answer displays explanation and allows recovery retry',
+        (tester) async {
       final scene = storyRepo.getSceneForNode(1, 0)!;
       bool answered = false;
 
@@ -145,7 +148,8 @@ void main() {
       expect(answered, isTrue);
     });
 
-    testWidgets('Translation toggle hides and reveals translation text', (tester) async {
+    testWidgets('Translation toggle hides and reveals translation text',
+        (tester) async {
       final scene = storyRepo.getSceneForNode(1, 0)!;
 
       await tester.pumpWidget(
@@ -181,7 +185,8 @@ void main() {
   });
 
   group('T07: StoryEncounterGame Fallback Behavior', () {
-    testWidgets('Falls back smoothly to word encounter for unauthored nodes', (tester) async {
+    testWidgets('Falls back smoothly to word encounter for unauthored nodes',
+        (tester) async {
       const fallbackWord = Word(
         id: 99,
         chapterId: 99,

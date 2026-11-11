@@ -3,7 +3,8 @@ import 'package:just_audio/just_audio.dart';
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 
-final audioPlaybackControllerProvider = Provider<AudioPlaybackController>((ref) {
+final audioPlaybackControllerProvider =
+    Provider<AudioPlaybackController>((ref) {
   final controller = AudioPlaybackController();
   ref.onDispose(() {
     controller.dispose();
@@ -17,9 +18,11 @@ class AudioPlaybackController {
   bool _shouldStop = false;
   int _currentPlayId = 0;
 
-  AudioPlaybackController({AudioPlayer? player}) : _audioPlayer = player ?? AudioPlayer();
+  AudioPlaybackController({AudioPlayer? player})
+      : _audioPlayer = player ?? AudioPlayer();
 
-  Future<void> play(String assetPath, {
+  Future<void> play(
+    String assetPath, {
     double tempo = 1.0,
     int loopCount = 1,
     Duration pauseInterval = const Duration(milliseconds: 500),
@@ -37,10 +40,10 @@ class AudioPlaybackController {
 
       for (int i = 0; i < loopCount; i++) {
         if (_shouldStop || _currentPlayId != playId) break;
-        
+
         await _audioPlayer.seek(Duration.zero);
         await _audioPlayer.play();
-        
+
         if (i < loopCount - 1 && !_shouldStop && _currentPlayId == playId) {
           await Future.delayed(pauseInterval);
         }
@@ -63,7 +66,7 @@ class AudioPlaybackController {
   }
 
   bool get isPlaying => _isPlaying;
-  
+
   void dispose() {
     _audioPlayer.dispose();
   }

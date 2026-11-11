@@ -68,18 +68,19 @@ void main() {
     ),
   ];
 
-  testWidgets('Renders correctly with timer, score, and card', (WidgetTester tester) async {
+  testWidgets('Renders correctly with timer, score, and card',
+      (WidgetTester tester) async {
     await tester.pumpWidget(buildTestWidget(sampleWords, (score, streak) {}));
     await tester.pump();
 
     expect(find.text('60'), findsOneWidget); // Initial timer
     expect(find.text('Score: 0'), findsOneWidget); // Initial score
-    
+
     // One of the Thai words should be displayed
-    final wordText = find.byWidgetPredicate((widget) => 
-      widget is Text && sampleWords.map((w) => w.th).contains(widget.data));
+    final wordText = find.byWidgetPredicate((widget) =>
+        widget is Text && sampleWords.map((w) => w.th).contains(widget.data));
     expect(wordText, findsOneWidget);
-    
+
     // The options should be displayed
     expect(find.byType(ElevatedButton), findsWidgets);
   });
@@ -93,47 +94,54 @@ void main() {
     // Advance time by 2 seconds
     await tester.pump(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
-    
+
     expect(find.text('58'), findsOneWidget);
   });
 
-  testWidgets('Correct answer increases streak and score, incorrect resets streak', (WidgetTester tester) async {
+  testWidgets(
+      'Correct answer increases streak and score, incorrect resets streak',
+      (WidgetTester tester) async {
     await tester.pumpWidget(buildTestWidget(sampleWords, (score, streak) {}));
     await tester.pump();
 
     // Find the displayed Thai word
     final wordWidgets = tester.widgetList<Text>(find.byType(Text)).toList();
-    final displayedThai = wordWidgets.firstWhere((w) => sampleWords.map((word) => word.th).contains(w.data)).data;
-    
+    final displayedThai = wordWidgets
+        .firstWhere((w) => sampleWords.map((word) => word.th).contains(w.data))
+        .data;
+
     final currentWord = sampleWords.firstWhere((w) => w.th == displayedThai);
     final correctSk = currentWord.sk;
-    
+
     // Tap the correct answer
     await tester.tap(find.text(correctSk));
     await tester.pump();
-    
+
     // Score should be 10, Streak should be 1
     expect(find.text('Score: 10'), findsOneWidget);
-    
+
     // Tap an incorrect answer
     final newWordWidgets = tester.widgetList<Text>(find.byType(Text)).toList();
-    final newDisplayedThai = newWordWidgets.firstWhere((w) => sampleWords.map((word) => word.th).contains(w.data)).data;
-    
+    final newDisplayedThai = newWordWidgets
+        .firstWhere((w) => sampleWords.map((word) => word.th).contains(w.data))
+        .data;
+
     final nextWord = sampleWords.firstWhere((w) => w.th == newDisplayedThai);
     final incorrectSk = sampleWords.firstWhere((w) => w.th != nextWord.th).sk;
-    
+
     await tester.tap(find.text(incorrectSk));
     await tester.pump();
-    
+
     // Score remains 10 (incorrect answer), Streak should be reset (no multiplier shown since streak is 0)
     expect(find.text('Score: 10'), findsOneWidget);
     expect(find.textContaining('Multiplier'), findsNothing);
   });
-  
-  testWidgets('Completes and calls callback when timer reaches 0', (WidgetTester tester) async {
+
+  testWidgets('Completes and calls callback when timer reaches 0',
+      (WidgetTester tester) async {
     int finalScore = -1;
     int finalStreak = -1;
-    
+
     await tester.pumpWidget(buildTestWidget(sampleWords, (score, streak) {
       finalScore = score;
       finalStreak = streak;
@@ -144,7 +152,7 @@ void main() {
     for (int i = 0; i <= 60; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
-    
+
     expect(finalScore, 0);
     expect(finalStreak, 0);
   });

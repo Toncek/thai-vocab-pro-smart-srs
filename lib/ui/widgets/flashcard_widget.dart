@@ -11,7 +11,8 @@ import 'package:thajcina/ui/widgets/syllable_xray_widget.dart';
 
 /// Tap to flip between Czech/Slovak (front) and phonetics + Thai (back).
 class FlashcardWidget extends ConsumerStatefulWidget {
-  const FlashcardWidget({required this.word, this.onFlip, this.stage, super.key});
+  const FlashcardWidget(
+      {required this.word, this.onFlip, this.stage, super.key});
   final int? stage;
 
   final Word word;
@@ -29,7 +30,8 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final showPhonetics = ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+    final showPhonetics =
+        ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
     final shouldHidePhonetics = !showPhonetics || (widget.stage ?? 0) >= 3;
     return Material(
       elevation: 4,
@@ -66,11 +68,15 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget> {
                       onShowHint: () => setState(() => _showHint = true),
                     )
                   : Center(child: Consumer(builder: (context, ref, _) {
-                    final lang = ref.watch(languageProvider);
-                    final primaryText = AppTexts.primaryText(lang, w.sk, w.cz, w.en);
-                    final secondaryText = AppTexts.secondaryText(lang, w.sk, w.cz, w.en);
-                    return _FrontFace(primaryText: primaryText, secondaryText: secondaryText);
-                  })),
+                      final lang = ref.watch(languageProvider);
+                      final primaryText =
+                          AppTexts.primaryText(lang, w.sk, w.cz, w.en);
+                      final secondaryText =
+                          AppTexts.secondaryText(lang, w.sk, w.cz, w.en);
+                      return _FrontFace(
+                          primaryText: primaryText,
+                          secondaryText: secondaryText);
+                    })),
             ),
           ),
         ),
@@ -87,7 +93,8 @@ class _FrontFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showSecondary = secondaryText.isNotEmpty && secondaryText != primaryText;
+    final showSecondary =
+        secondaryText.isNotEmpty && secondaryText != primaryText;
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
@@ -163,13 +170,17 @@ class _BackFace extends ConsumerWidget {
                   onTap: onShowHint,
                   borderRadius: BorderRadius.circular(12),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     decoration: BoxDecoration(
                       color: Colors.blue.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
+                      border:
+                          Border.all(color: Colors.blue.withValues(alpha: 0.3)),
                     ),
-                    child: Text(AppTexts.showHint(ref.watch(languageProvider)), style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                    child: Text(AppTexts.showHint(ref.watch(languageProvider)),
+                        style: const TextStyle(
+                            color: Colors.blue, fontWeight: FontWeight.bold)),
                   ),
                 )
               else

@@ -50,12 +50,12 @@ class _ToneRuleCalculatorInteractiveWidgetState
     if (_toneMark != ToneMark.none) {
       return 'Tone Mark Rule: ${_consonantClass.name} class consonant + ${_toneMark.name} mark = ${tone.name} tone.';
     }
-    
+
     // No tone mark
     if (_syllableType == SyllableType.live) {
       return 'Live Syllable Rule: ${_consonantClass.name} class consonant in a live syllable = ${tone.name} tone.';
     }
-    
+
     // Dead syllable
     return 'Dead Syllable Rule: ${_consonantClass.name} class consonant + ${_vowelLength.name} vowel in a dead syllable = ${tone.name} tone.';
   }
@@ -85,11 +85,11 @@ class _ToneRuleCalculatorInteractiveWidgetState
     );
     final rationale = _getRationale(tone);
     final toneColor = _getToneColor(tone);
-    
+
     final themeBackground = context.themeBackground;
     final themeSurface = context.themeSurface;
     final themeTextPrimary = context.themeTextPrimary;
-    
+
     return Container(
       color: themeBackground,
       padding: const EdgeInsets.all(16.0),
@@ -98,164 +98,165 @@ class _ToneRuleCalculatorInteractiveWidgetState
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Card(
-            color: themeSurface,
-            elevation: 2,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16.0),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                children: [
-                  Text(
-                    'Resulting Tone',
-                    style: TextStyle(
-                      color: themeTextPrimary,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: toneColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: toneColor,
-                        width: 2,
-                      ),
-                    ),
-                    child: Text(
-                      tone.name.toUpperCase(),
+              color: themeSurface,
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.0),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  children: [
+                    Text(
+                      'Resulting Tone',
                       style: TextStyle(
-                        color: toneColor,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
+                        color: themeTextPrimary,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    rationale,
-                    style: TextStyle(
-                      color: themeTextPrimary,
-                      fontSize: 14,
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: toneColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: toneColor,
+                          width: 2,
+                        ),
+                      ),
+                      child: Text(
+                        tone.name.toUpperCase(),
+                        style: TextStyle(
+                          color: toneColor,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
+                    const SizedBox(height: 16),
+                    Text(
+                      rationale,
+                      style: TextStyle(
+                        color: themeTextPrimary,
+                        fontSize: 14,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 24),
-          _buildSelectorSection(
-            title: 'Consonant Class',
-            children: [
-              _buildChoiceChip<ConsonantClass>(
-                label: 'Mid (กลาง)',
-                value: ConsonantClass.mid,
-                groupValue: _consonantClass,
-                onChanged: (val) {
-                  setState(() => _consonantClass = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ConsonantClass>(
-                label: 'High (สูง)',
-                value: ConsonantClass.high,
-                groupValue: _consonantClass,
-                onChanged: (val) {
-                  setState(() => _consonantClass = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ConsonantClass>(
-                label: 'Low (ต่ำ)',
-                value: ConsonantClass.low,
-                groupValue: _consonantClass,
-                onChanged: (val) {
-                  setState(() => _consonantClass = val);
-                  _calculateAndNotify();
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _buildSelectorSection(
-            title: 'Vowel Length',
-            children: [
-              _buildChoiceChip<VowelLength>(
-                label: 'Short (สั้น)',
-                value: VowelLength.short,
-                groupValue: _vowelLength,
-                onChanged: (val) {
-                  setState(() => _vowelLength = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<VowelLength>(
-                label: 'Long (ยาว)',
-                value: VowelLength.long,
-                groupValue: _vowelLength,
-                onChanged: (val) {
-                  setState(() => _vowelLength = val);
-                  _calculateAndNotify();
-                },
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          _buildSelectorSection(
-            title: 'Tone Mark',
-            children: [
-              _buildChoiceChip<ToneMark>(
-                label: 'None',
-                value: ToneMark.none,
-                groupValue: _toneMark,
-                onChanged: (val) {
-                  setState(() => _toneMark = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ToneMark>(
-                label: 'Mai Ek (่)',
-                value: ToneMark.maiEk,
-                groupValue: _toneMark,
-                onChanged: (val) {
-                  setState(() => _toneMark = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ToneMark>(
-                label: 'Mai Tho (้)',
-                value: ToneMark.maiTho,
-                groupValue: _toneMark,
-                onChanged: (val) {
-                  setState(() => _toneMark = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ToneMark>(
-                label: 'Mai Tri (๊)',
-                value: ToneMark.maiTri,
-                groupValue: _toneMark,
-                onChanged: (val) {
-                  setState(() => _toneMark = val);
-                  _calculateAndNotify();
-                },
-              ),
-              _buildChoiceChip<ToneMark>(
-                label: 'Mai Chattawa (๋)',
-                value: ToneMark.maiChattawa,
-                groupValue: _toneMark,
-                onChanged: (val) {
-                  setState(() => _toneMark = val);
-                  _calculateAndNotify();
-                },
-              ),
-            ],
-          ),
+            const SizedBox(height: 24),
+            _buildSelectorSection(
+              title: 'Consonant Class',
+              children: [
+                _buildChoiceChip<ConsonantClass>(
+                  label: 'Mid (กลาง)',
+                  value: ConsonantClass.mid,
+                  groupValue: _consonantClass,
+                  onChanged: (val) {
+                    setState(() => _consonantClass = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ConsonantClass>(
+                  label: 'High (สูง)',
+                  value: ConsonantClass.high,
+                  groupValue: _consonantClass,
+                  onChanged: (val) {
+                    setState(() => _consonantClass = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ConsonantClass>(
+                  label: 'Low (ต่ำ)',
+                  value: ConsonantClass.low,
+                  groupValue: _consonantClass,
+                  onChanged: (val) {
+                    setState(() => _consonantClass = val);
+                    _calculateAndNotify();
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            _buildSelectorSection(
+              title: 'Vowel Length',
+              children: [
+                _buildChoiceChip<VowelLength>(
+                  label: 'Short (สั้น)',
+                  value: VowelLength.short,
+                  groupValue: _vowelLength,
+                  onChanged: (val) {
+                    setState(() => _vowelLength = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<VowelLength>(
+                  label: 'Long (ยาว)',
+                  value: VowelLength.long,
+                  groupValue: _vowelLength,
+                  onChanged: (val) {
+                    setState(() => _vowelLength = val);
+                    _calculateAndNotify();
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            _buildSelectorSection(
+              title: 'Tone Mark',
+              children: [
+                _buildChoiceChip<ToneMark>(
+                  label: 'None',
+                  value: ToneMark.none,
+                  groupValue: _toneMark,
+                  onChanged: (val) {
+                    setState(() => _toneMark = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ToneMark>(
+                  label: 'Mai Ek (่)',
+                  value: ToneMark.maiEk,
+                  groupValue: _toneMark,
+                  onChanged: (val) {
+                    setState(() => _toneMark = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ToneMark>(
+                  label: 'Mai Tho (้)',
+                  value: ToneMark.maiTho,
+                  groupValue: _toneMark,
+                  onChanged: (val) {
+                    setState(() => _toneMark = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ToneMark>(
+                  label: 'Mai Tri (๊)',
+                  value: ToneMark.maiTri,
+                  groupValue: _toneMark,
+                  onChanged: (val) {
+                    setState(() => _toneMark = val);
+                    _calculateAndNotify();
+                  },
+                ),
+                _buildChoiceChip<ToneMark>(
+                  label: 'Mai Chattawa (๋)',
+                  value: ToneMark.maiChattawa,
+                  groupValue: _toneMark,
+                  onChanged: (val) {
+                    setState(() => _toneMark = val);
+                    _calculateAndNotify();
+                  },
+                ),
+              ],
+            ),
             const SizedBox(height: 16),
             _buildSelectorSection(
               title: 'Syllable Ending',

@@ -59,9 +59,10 @@ class _CharacterTracingWidgetState
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
-    final currentChar = targetString.isNotEmpty && _currentCharIndex < targetString.length
-        ? targetString[_currentCharIndex]
-        : targetString;
+    final currentChar =
+        targetString.isNotEmpty && _currentCharIndex < targetString.length
+            ? targetString[_currentCharIndex]
+            : targetString;
 
     final displayPrompt = widget.word != null
         ? AppTexts.drawWordCharPrompt(lang, targetString)
@@ -86,7 +87,10 @@ class _CharacterTracingWidgetState
                 children: [
                   Text(
                     displayPrompt,
-                    style: const TextStyle(fontSize: 18, color: Colors.grey, fontWeight: FontWeight.w500),
+                    style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.grey,
+                        fontWeight: FontWeight.w500),
                     textAlign: TextAlign.center,
                   ),
                   if (ref
@@ -123,10 +127,12 @@ class _CharacterTracingWidgetState
           margin: const EdgeInsets.symmetric(horizontal: 16),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
+            color:
+                Theme.of(context).colorScheme.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+              color:
+                  Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
             ),
           ),
           child: Column(
@@ -134,7 +140,8 @@ class _CharacterTracingWidgetState
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.edit_note, size: 18, color: Theme.of(context).colorScheme.primary),
+                  Icon(Icons.edit_note,
+                      size: 18, color: Theme.of(context).colorScheme.primary),
                   const SizedBox(width: 6),
                   Text(
                     AppTexts.strokeGuideTitle(lang),
@@ -152,7 +159,11 @@ class _CharacterTracingWidgetState
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.85),
+                  color: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.color
+                      ?.withValues(alpha: 0.85),
                 ),
               ),
             ],
@@ -167,7 +178,8 @@ class _CharacterTracingWidgetState
               color: Theme.of(context).brightness == Brightness.dark
                   ? Colors.grey.shade800
                   : Colors.grey.shade100,
-              border: Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
+              border: Border.all(
+                  color: Colors.grey.withValues(alpha: 0.3), width: 2),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Listener(
@@ -250,7 +262,9 @@ class _CharacterTracingWidgetState
                     final char = widget.consonant?.char ??
                         (targetString.isNotEmpty ? targetString[0] : '');
                     if (char.isNotEmpty) {
-                      ref.read(vocabRepositoryProvider).recordScriptWritingPractice(
+                      ref
+                          .read(vocabRepositoryProvider)
+                          .recordScriptWritingPractice(
                             char,
                             isCorrect: true,
                           );
@@ -333,17 +347,21 @@ class _TracingPainter extends CustomPainter {
 
     if (isDep) {
       if (['ุ', 'ู', 'ฺ'].contains(targetChar)) {
-        startOffset = Offset(size.width / 2 - 10, textOffset.dy + textPainter.height - 40);
+        startOffset = Offset(
+            size.width / 2 - 10, textOffset.dy + textPainter.height - 40);
       } else {
         startOffset = Offset(size.width / 2 + 10, textOffset.dy + 25);
       }
     } else if (loopless.contains(targetChar)) {
-      startOffset = Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 35);
+      startOffset =
+          Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 35);
     } else if (bottomLeftLoop.contains(targetChar)) {
-      startOffset = Offset(textOffset.dx + 65, textOffset.dy + textPainter.height - 50);
+      startOffset =
+          Offset(textOffset.dx + 65, textOffset.dy + textPainter.height - 50);
     } else if (topInnerLoop.contains(targetChar)) {
       startOffset = Offset(textOffset.dx + 70, textOffset.dy + 65);
-    } else { // top-left loop default
+    } else {
+      // top-left loop default
       startOffset = Offset(textOffset.dx + 45, textOffset.dy + 50);
     }
 
@@ -462,7 +480,6 @@ class _TracingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TracingPainter oldDelegate) {
-    return oldDelegate.points != points ||
-        oldDelegate.targetChar != targetChar;
+    return oldDelegate.points != points || oldDelegate.targetChar != targetChar;
   }
 }

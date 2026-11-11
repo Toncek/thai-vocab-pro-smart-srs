@@ -81,7 +81,8 @@ class StudyViewModel extends Notifier<StudySessionState> {
         );
 
     final updatedProgress = _srsService.review(currentProgress, rating);
-    final newPendingProgress = Map<int, CardProgressData>.from(state.pendingProgress);
+    final newPendingProgress =
+        Map<int, CardProgressData>.from(state.pendingProgress);
     newPendingProgress[word.id] = updatedProgress;
 
     final newPendingDeleted = Set<int>.from(state.pendingDeleted);
@@ -111,7 +112,8 @@ class StudyViewModel extends Notifier<StudySessionState> {
     if (state.isSessionCommitted) return;
 
     if (state.pendingProgress.isNotEmpty) {
-      await _repo.updateCardProgressBatch(state.pendingProgress.values.toList());
+      await _repo
+          .updateCardProgressBatch(state.pendingProgress.values.toList());
     }
 
     if (state.pendingDeleted.isNotEmpty) {
@@ -137,7 +139,7 @@ class StudyViewModel extends Notifier<StudySessionState> {
   }
 
   void discardSession() {
-      state = state.copyWith(
+    state = state.copyWith(
       pendingProgress: {},
       pendingHidden: {},
       pendingDeleted: {},
@@ -146,5 +148,4 @@ class StudyViewModel extends Notifier<StudySessionState> {
 }
 
 final studyViewModelProvider =
-    NotifierProvider<StudyViewModel, StudySessionState>(
-        StudyViewModel.new);
+    NotifierProvider<StudyViewModel, StudySessionState>(StudyViewModel.new);

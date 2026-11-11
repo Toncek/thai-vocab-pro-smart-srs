@@ -3,7 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:thajcina/widgets/tone_practice_card.dart';
 
 void main() {
-  testWidgets('TonePracticeCard renders minimal pairs and handles callbacks', (WidgetTester tester) async {
+  testWidgets('TonePracticeCard renders minimal pairs and handles callbacks',
+      (WidgetTester tester) async {
     final pairs = [
       const ToneMinimalPair(
         word: 'เขา',
@@ -50,13 +51,13 @@ void main() {
     expect(find.text('เขา'), findsOneWidget);
     expect(find.text('เข่า'), findsOneWidget);
     expect(find.text('เข้า'), findsOneWidget);
-    
+
     expect(find.text('Rising - khǎo'), findsOneWidget);
     expect(find.text('he/she/they / on/ona/oni'), findsOneWidget);
-    
+
     expect(find.text('Low - khào'), findsOneWidget);
     expect(find.text('knee / koleno'), findsOneWidget);
-    
+
     expect(find.text('Falling - khâo'), findsOneWidget);
     expect(find.text('to enter / vstúpiť'), findsOneWidget);
 

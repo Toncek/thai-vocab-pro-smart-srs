@@ -73,13 +73,18 @@ class StoryAct {
     return StoryAct(
       id: json['id'] as String,
       order: (json['order'] as num).toInt(),
-      title: LocalizedText.fromJson(Map<String, dynamic>.from(json['title'] ?? {})),
-      chapterIds: (json['chapterIds'] as List<dynamic>).map((e) => (e as num).toInt()).toList(),
+      title: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['title'] ?? {})),
+      chapterIds: (json['chapterIds'] as List<dynamic>)
+          .map((e) => (e as num).toInt())
+          .toList(),
       biomeId: json['biomeId'] as String,
       locationId: json['locationId'] as String,
-      summary: LocalizedText.fromJson(Map<String, dynamic>.from(json['summary'] ?? {})),
+      summary: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['summary'] ?? {})),
       objectiveId: json['objectiveId'] as String,
-      npcIds: (json['npcIds'] as List<dynamic>).map((e) => e.toString()).toList(),
+      npcIds:
+          (json['npcIds'] as List<dynamic>).map((e) => e.toString()).toList(),
       chapterMilestoneId: json['chapterMilestoneId'] as String,
     );
   }
@@ -115,12 +120,18 @@ class StoryNpc {
       id: json['id'] as String,
       nameTh: json['nameTh'] as String? ?? '',
       romanizedName: json['romanizedName'] as String? ?? '',
-      displayName: LocalizedText.fromJson(Map<String, dynamic>.from(json['displayName'] ?? {})),
+      displayName: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['displayName'] ?? {})),
       role: json['role'] as String? ?? '',
       voiceProfile: json['voiceProfile'] as String? ?? '',
       defaultRegister: json['defaultRegister'] as String? ?? '',
-      personalityTags: (json['personalityTags'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-      associatedChapterIds: (json['associatedChapterIds'] as List<dynamic>? ?? []).map((e) => (e as num).toInt()).toList(),
+      personalityTags: (json['personalityTags'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      associatedChapterIds:
+          (json['associatedChapterIds'] as List<dynamic>? ?? [])
+              .map((e) => (e as num).toInt())
+              .toList(),
       affinityEnabled: json['affinityEnabled'] as bool? ?? false,
     );
   }
@@ -182,12 +193,21 @@ class StoryScene {
       nodeIndex: (json['nodeIndex'] as num).toInt(),
       actId: json['actId'] as String,
       locationId: json['locationId'] as String,
-      npcIds: (json['npcIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      npcIds: (json['npcIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       sceneType: json['sceneType'] as String? ?? 'encounter',
-      objective: LocalizedText.fromJson(Map<String, dynamic>.from(json['objective'] ?? {})),
-      openingLineIds: (json['openingLineIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-      questionIds: (json['questionIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-      completionFlags: (json['completionFlags'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      objective: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['objective'] ?? {})),
+      openingLineIds: (json['openingLineIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      questionIds: (json['questionIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      completionFlags: (json['completionFlags'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       journalArtifactId: json['journalArtifactId'] as String?,
     );
   }
@@ -235,7 +255,9 @@ class StoryDialogueLine {
       sk: json['sk'] as String? ?? '',
       en: json['en'] as String? ?? '',
       intent: json['intent'] as String? ?? '',
-      learningTargetIds: (json['learningTargetIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      learningTargetIds: (json['learningTargetIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
     );
   }
 }
@@ -271,10 +293,15 @@ class StoryQuestion {
       sceneId: json['sceneId'] as String,
       type: json['type'] as String? ?? 'replyInContext',
       promptLineId: json['promptLineId'] as String? ?? '',
-      targetIds: (json['targetIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-      choiceIds: (json['choiceIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      targetIds: (json['targetIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      choiceIds: (json['choiceIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       correctChoiceId: json['correctChoiceId'] as String? ?? '',
-      explanation: LocalizedText.fromJson(Map<String, dynamic>.from(json['explanation'] ?? {})),
+      explanation: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['explanation'] ?? {})),
       retryPolicy: json['retryPolicy'] as String? ?? 'explain_then_retry',
       affinityEventId: json['affinityEventId'] as String?,
     );
@@ -319,7 +346,9 @@ class StoryChoice {
       sk: json['sk'] as String? ?? '',
       en: json['en'] as String? ?? '',
       isCorrect: json['isCorrect'] as bool? ?? false,
-      storyFlags: (json['storyFlags'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      storyFlags: (json['storyFlags'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       affinityDelta: (json['affinityDelta'] as num?)?.toInt() ?? 0,
     );
   }
@@ -351,10 +380,16 @@ class StoryJournalArtifact {
       id: json['id'] as String,
       chapterId: (json['chapterId'] as num).toInt(),
       actId: json['actId'] as String,
-      title: LocalizedText.fromJson(Map<String, dynamic>.from(json['title'] ?? {})),
-      description: LocalizedText.fromJson(Map<String, dynamic>.from(json['description'] ?? {})),
-      thaiContent: (json['thaiContent'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
-      learningTargetIds: (json['learningTargetIds'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      title: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['title'] ?? {})),
+      description: LocalizedText.fromJson(
+          Map<String, dynamic>.from(json['description'] ?? {})),
+      thaiContent: (json['thaiContent'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
+      learningTargetIds: (json['learningTargetIds'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       artifactType: json['artifactType'] as String? ?? 'conversation_card',
     );
   }
@@ -392,14 +427,30 @@ class StoryCurriculum {
       schemaVersion: (json['schemaVersion'] as num?)?.toInt() ?? 1,
       contentVersion: json['contentVersion'] as String? ?? '1.0.0',
       storyId: json['storyId'] as String? ?? 'kamziks_thai_odyssey',
-      acts: (json['acts'] as List<dynamic>? ?? []).map((e) => StoryAct.fromJson(e as Map<String, dynamic>)).toList(),
-      npcs: (json['npcs'] as List<dynamic>? ?? []).map((e) => StoryNpc.fromJson(e as Map<String, dynamic>)).toList(),
-      biomes: (json['biomes'] as List<dynamic>? ?? []).map((e) => StoryBiome.fromJson(e as Map<String, dynamic>)).toList(),
-      scenes: (json['scenes'] as List<dynamic>? ?? []).map((e) => StoryScene.fromJson(e as Map<String, dynamic>)).toList(),
-      dialogueLines: (json['dialogueLines'] as List<dynamic>? ?? []).map((e) => StoryDialogueLine.fromJson(e as Map<String, dynamic>)).toList(),
-      questions: (json['questions'] as List<dynamic>? ?? []).map((e) => StoryQuestion.fromJson(e as Map<String, dynamic>)).toList(),
-      choices: (json['choices'] as List<dynamic>? ?? []).map((e) => StoryChoice.fromJson(e as Map<String, dynamic>)).toList(),
-      journalArtifacts: (json['journalArtifacts'] as List<dynamic>? ?? []).map((e) => StoryJournalArtifact.fromJson(e as Map<String, dynamic>)).toList(),
+      acts: (json['acts'] as List<dynamic>? ?? [])
+          .map((e) => StoryAct.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      npcs: (json['npcs'] as List<dynamic>? ?? [])
+          .map((e) => StoryNpc.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      biomes: (json['biomes'] as List<dynamic>? ?? [])
+          .map((e) => StoryBiome.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      scenes: (json['scenes'] as List<dynamic>? ?? [])
+          .map((e) => StoryScene.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      dialogueLines: (json['dialogueLines'] as List<dynamic>? ?? [])
+          .map((e) => StoryDialogueLine.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      questions: (json['questions'] as List<dynamic>? ?? [])
+          .map((e) => StoryQuestion.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      choices: (json['choices'] as List<dynamic>? ?? [])
+          .map((e) => StoryChoice.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      journalArtifacts: (json['journalArtifacts'] as List<dynamic>? ?? [])
+          .map((e) => StoryJournalArtifact.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
   }
 }

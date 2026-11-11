@@ -82,7 +82,8 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
       if (mounted) {
         setState(() {
           isLoading = false;
-          errorMessage = 'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
+          errorMessage =
+              'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
         });
       }
     }
@@ -93,7 +94,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
     if (isLoading) {
       return const WelcomeSplashScreen();
     }
-    
+
     if (errorMessage != null) {
       return Scaffold(
         body: Center(
@@ -112,7 +113,8 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
     final onboardingState = ref.watch(onboardingProvider);
 
     return onboardingState.when(
-      data: (hasSeen) => hasSeen ? const HomeScreen() : const OnboardingScreen(),
+      data: (hasSeen) =>
+          hasSeen ? const HomeScreen() : const OnboardingScreen(),
       loading: () => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),

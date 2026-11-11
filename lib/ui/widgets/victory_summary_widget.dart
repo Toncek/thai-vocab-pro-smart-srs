@@ -5,6 +5,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/services/sound_effects_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class VictorySummaryWidget extends ConsumerStatefulWidget {
   final int xp;
@@ -21,7 +22,8 @@ class VictorySummaryWidget extends ConsumerStatefulWidget {
   });
 
   @override
-  ConsumerState<VictorySummaryWidget> createState() => _VictorySummaryWidgetState();
+  ConsumerState<VictorySummaryWidget> createState() =>
+      _VictorySummaryWidgetState();
 }
 
 class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
@@ -49,11 +51,15 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
             ],
           ),
           const SizedBox(height: 32),
-          Text(AppTexts.victoryGoodJob(ref.watch(languageProvider)), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.amber)),
+          Text(AppTexts.victoryGoodJob(ref.watch(languageProvider)),
+              style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.amber)),
           const SizedBox(height: 8),
-          Text(AppTexts.victorySubtext(ref.watch(languageProvider)), style: const TextStyle(fontSize: 16, color: Colors.grey)),
+          Text(AppTexts.victorySubtext(ref.watch(languageProvider)),
+              style: const TextStyle(fontSize: 16, color: Colors.grey)),
           const SizedBox(height: 24),
-
           Expanded(
             child: ListView.builder(
               itemCount: widget.practicedWords.length,
@@ -63,10 +69,16 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
                   margin: const EdgeInsets.only(bottom: 12),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: context.themeSurface,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.grey.shade300),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
+                    border:
+                        Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+                    boxShadow: const [
+                      BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 2,
+                          offset: Offset(0, 2))
+                    ],
                   ),
                   child: Row(
                     children: [
@@ -74,10 +86,15 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(word.th, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                            Text(word.skph.isNotEmpty ? word.skph : word.czph, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                            Text(word.th,
+                                style: const TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.bold)),
+                            Text(word.skph.isNotEmpty ? word.skph : word.czph,
+                                style: const TextStyle(
+                                    fontSize: 14, color: Colors.grey)),
                             const SizedBox(height: 4),
-                            Text(word.sk.isNotEmpty ? word.sk : word.cz, style: const TextStyle(fontSize: 16)),
+                            Text(word.sk.isNotEmpty ? word.sk : word.cz,
+                                style: const TextStyle(fontSize: 16)),
                           ],
                         ),
                       ),
@@ -85,12 +102,16 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.volume_up, color: Colors.blue),
-                            onPressed: () => ref.read(ttsServiceProvider).speak(word.th),
+                            icon:
+                                const Icon(Icons.volume_up, color: Colors.blue),
+                            onPressed: () =>
+                                ref.read(ttsServiceProvider).speak(word.th),
                           ),
                           IconButton(
                             icon: const Icon(Icons.pets, color: Colors.green),
-                            onPressed: () => ref.read(ttsServiceProvider).speak(word.th, rate: 0.6),
+                            onPressed: () => ref
+                                .read(ttsServiceProvider)
+                                .speak(word.th, rate: 0.6),
                           ),
                         ],
                       ),
@@ -100,7 +121,6 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
               },
             ),
           ),
-
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: widget.onContinue,
@@ -108,9 +128,12 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
               minimumSize: const Size(double.infinity, 56),
               backgroundColor: Colors.orange,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
             ),
-            child: Text(AppTexts.continueButton(ref.watch(languageProvider)), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            child: Text(AppTexts.continueButton(ref.watch(languageProvider)),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ),
         ],
       ),

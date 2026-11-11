@@ -51,7 +51,8 @@ class VocabRepository {
       _scriptCurriculum = ScriptCurriculum.fromJson(data);
       return _scriptCurriculum!;
     } catch (e) {
-      debugPrint('Failed to load assets/script_curriculum.json: $e. Using in-memory fallback.');
+      debugPrint(
+          'Failed to load assets/script_curriculum.json: $e. Using in-memory fallback.');
       _scriptCurriculum = ScriptCurriculumService.getFallbackCurriculum();
       return _scriptCurriculum!;
     }
@@ -65,8 +66,10 @@ class VocabRepository {
   Future<void> initializeFromAssets() async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
 
-    final chapterPaths = manifest.listAssets()
-        .where((String key) => key.startsWith('assets/chapters/') && key.endsWith('.json'))
+    final chapterPaths = manifest
+        .listAssets()
+        .where((String key) =>
+            key.startsWith('assets/chapters/') && key.endsWith('.json'))
         .toList();
 
     for (final path in chapterPaths) {
@@ -75,7 +78,7 @@ class VocabRepository {
     }
 
     final scriptCurriculum = await getScriptCurriculum();
-    
+
     await _db.transaction(() async {
       final companions = <ScriptProgressCompanion>[];
       final now = DateTime.now();
@@ -104,8 +107,12 @@ class VocabRepository {
   Future<void> upsertChapterFromJson(String jsonString) async {
     final data = await isolateJsonDecode(jsonString);
 
-    final chapterId = (data['chapter_id'] as num?)?.toInt() ?? (data['id'] as num?)?.toInt();
-    final name = data['title_sk'] as String? ?? data['title_cz'] as String? ?? data['name'] as String? ?? 'Unknown Chapter';
+    final chapterId =
+        (data['chapter_id'] as num?)?.toInt() ?? (data['id'] as num?)?.toInt();
+    final name = data['title_sk'] as String? ??
+        data['title_cz'] as String? ??
+        data['name'] as String? ??
+        'Unknown Chapter';
     final orderIndex = (data['orderIndex'] as num?)?.toInt() ?? chapterId ?? 0;
 
     if (chapterId == null) {
@@ -114,12 +121,12 @@ class VocabRepository {
 
     await _db.transaction(() async {
       await _db.into(_db.chapters).insertOnConflictUpdate(
-        ChaptersCompanion.insert(
-          id: Value(chapterId),
-          name: name,
-          orderIndex: orderIndex,
-        ),
-      );
+            ChaptersCompanion.insert(
+              id: Value(chapterId),
+              name: name,
+              orderIndex: orderIndex,
+            ),
+          );
 
       final wordsJson = data['words'] as List<dynamic>? ?? [];
       final sentencesJson = data['sentences'] as List<dynamic>? ?? [];
@@ -146,7 +153,8 @@ class VocabRepository {
           th: w['th'] as String? ?? '',
           czph: w['czph'] as String? ?? '',
           skph: w['skph'] as String? ?? w['czph'] as String? ?? '',
-          syllablesJson: Value(w["syllables"] != null ? jsonEncode(w["syllables"]) : null),
+          syllablesJson:
+              Value(w["syllables"] != null ? jsonEncode(w["syllables"]) : null),
           en: Value(w['en'] as String? ?? ''),
         ));
         wIdx++;
@@ -181,14 +189,16 @@ class VocabRepository {
           en: Value(s['en'] as String? ?? ''),
           czph: Value(s['czph'] as String? ?? ''),
           skph: Value(s['skph'] as String? ?? ''),
-          segmentsJson: Value(s['segments'] != null ? jsonEncode(s['segments']) : null),
+          segmentsJson:
+              Value(s['segments'] != null ? jsonEncode(s['segments']) : null),
           tagsJson: Value(s['tags'] != null ? jsonEncode(s['tags']) : null),
           difficulty: Value((s['difficulty'] as num?)?.toInt() ?? 1),
           reviewable: Value((s['reviewable'] as bool?) ?? true),
         );
 
         if (existing != null) {
-          await (_db.update(_db.sentences)..where((tbl) => tbl.id.equals(existing.id)))
+          await (_db.update(_db.sentences)
+                ..where((tbl) => tbl.id.equals(existing.id)))
               .write(companion);
         } else {
           await _db.into(_db.sentences).insert(companion);
@@ -233,7 +243,8 @@ class VocabRepository {
         .get();
 
     final query = _db.select(_db.words).join([
-      leftOuterJoin(_db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
+      leftOuterJoin(
+          _db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
     ]);
 
     final rows = await query.get();
@@ -288,7 +299,8 @@ class VocabRepository {
   }
 
   /// Returns progress for the given word IDs, keyed by wordId.
-  Future<Map<int, CardProgressData>> getProgressForWords(List<int> wordIds) async {
+  Future<Map<int, CardProgressData>> getProgressForWords(
+      List<int> wordIds) async {
     if (wordIds.isEmpty) return {};
     final progress = await (_db.select(_db.cardProgress)
           ..where((p) => p.wordId.isIn(wordIds)))
@@ -460,17 +472,18 @@ class VocabRepository {
   /// Marks a specific word hidden or visible.
   Future<void> setWordHidden(int wordId, bool hidden) async {
     final current = await getProgressForWords([wordId]);
-    final progress = current[wordId] ?? CardProgressData(
-      wordId: wordId,
-      easeFactor: 2.5,
-      interval: 1,
-      repetitions: 0,
-      nextReviewDate: DateTime.now(),
-      isHidden: false,
-      lastRating: null,
-      isSynced: false,
-      lapseCount: 0,
-    );
+    final progress = current[wordId] ??
+        CardProgressData(
+          wordId: wordId,
+          easeFactor: 2.5,
+          interval: 1,
+          repetitions: 0,
+          nextReviewDate: DateTime.now(),
+          isHidden: false,
+          lastRating: null,
+          isSynced: false,
+          lapseCount: 0,
+        );
 
     await updateCardProgress(progress.copyWith(isHidden: hidden));
   }
@@ -493,10 +506,12 @@ class VocabRepository {
 
   Future<void> deleteProgressForWordIds(List<int> wordIds) async {
     if (wordIds.isEmpty) return;
-    await (_db.delete(_db.cardProgress)..where((p) => p.wordId.isIn(wordIds))).go();
+    await (_db.delete(_db.cardProgress)..where((p) => p.wordId.isIn(wordIds)))
+        .go();
   }
 
-  Future<void> updateCardProgressBatch(List<CardProgressData> progressList) async {
+  Future<void> updateCardProgressBatch(
+      List<CardProgressData> progressList) async {
     if (progressList.isEmpty) return;
     await _db.batch((batch) {
       batch.insertAllOnConflictUpdate(
@@ -561,7 +576,8 @@ class VocabRepository {
   }
 
   /// Gets new words from specific chapters (lastRating == null, not hidden).
-  Future<List<Word>> getNewWordsForChapters(List<int> chapterIds, {int limit = 5}) async {
+  Future<List<Word>> getNewWordsForChapters(List<int> chapterIds,
+      {int limit = 5}) async {
     if (chapterIds.isEmpty) return [];
     final words = await getWordsForChapters(chapterIds);
     if (words.isEmpty) return [];
@@ -579,7 +595,8 @@ class VocabRepository {
   }
 
   /// Gets all seen words from specific chapters (lastRating != null, not hidden).
-  Future<List<Word>> getSeenWordsForChapters(List<int> chapterIds, {int limit = 50}) async {
+  Future<List<Word>> getSeenWordsForChapters(List<int> chapterIds,
+      {int limit = 50}) async {
     if (chapterIds.isEmpty) return [];
     final words = await getWordsForChapters(chapterIds);
     if (words.isEmpty) return [];
@@ -607,7 +624,8 @@ class VocabRepository {
     final clock = now ?? DateTime.now();
 
     final query = _db.select(_db.words).join([
-      innerJoin(_db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
+      innerJoin(
+          _db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
     ])
       ..where(_db.words.chapterId.isIn(accessibleChapterIds))
       ..where(_db.cardProgress.isHidden.equals(false))
@@ -682,7 +700,8 @@ class VocabRepository {
             writingEaseFactor: Value(existing?.writingEaseFactor ?? 2.5),
             writingInterval: Value(existing?.writingInterval ?? 0),
             writingRepetitions: Value(existing?.writingRepetitions ?? 0),
-            writingNextReviewDate: Value(existing?.writingNextReviewDate ?? clock),
+            writingNextReviewDate:
+                Value(existing?.writingNextReviewDate ?? clock),
           ),
         );
   }
@@ -729,7 +748,8 @@ class VocabRepository {
             readingEaseFactor: Value(existing?.readingEaseFactor ?? 2.5),
             readingInterval: Value(existing?.readingInterval ?? 0),
             readingRepetitions: Value(existing?.readingRepetitions ?? 0),
-            readingNextReviewDate: Value(existing?.readingNextReviewDate ?? clock),
+            readingNextReviewDate:
+                Value(existing?.readingNextReviewDate ?? clock),
             writingEaseFactor: Value(newEase),
             writingInterval: Value(newInterval),
             writingRepetitions: Value(newReps),
@@ -742,7 +762,10 @@ class VocabRepository {
   Future<List<Sentence>> getSentencesForChapter(int chapterId) async {
     return await (_db.select(_db.sentences)
           ..where((s) => s.chapterId.equals(chapterId))
-          ..orderBy([(s) => OrderingTerm.asc(s.sortIndex), (s) => OrderingTerm.asc(s.id)]))
+          ..orderBy([
+            (s) => OrderingTerm.asc(s.sortIndex),
+            (s) => OrderingTerm.asc(s.id)
+          ]))
         .get();
   }
 
@@ -782,13 +805,15 @@ class VocabRepository {
   }
 
   /// Returns progress for given sentence IDs.
-  Future<Map<int, SentenceProgressData>> getProgressForSentences(List<int> sentenceIds) async {
+  Future<Map<int, SentenceProgressData>> getProgressForSentences(
+      List<int> sentenceIds) async {
     if (sentenceIds.isEmpty) return {};
     final progress = await (_db.select(_db.sentenceProgress)
           ..where((p) => p.sentenceId.isIn(sentenceIds)))
         .get();
     final existing = {for (final p in progress) p.sentenceId: p};
-    final missing = sentenceIds.where((id) => !existing.containsKey(id)).toList();
+    final missing =
+        sentenceIds.where((id) => !existing.containsKey(id)).toList();
     for (final id in missing) {
       existing[id] = SentenceProgressData(
         sentenceId: id,
@@ -807,22 +832,23 @@ class VocabRepository {
   /// Upserts single sentence progress row.
   Future<void> updateSentenceProgress(SentenceProgressData progress) async {
     await _db.into(_db.sentenceProgress).insertOnConflictUpdate(
-      SentenceProgressCompanion.insert(
-        sentenceId: Value(progress.sentenceId),
-        easeFactor: Value(progress.easeFactor),
-        interval: Value(progress.interval),
-        repetitions: Value(progress.repetitions),
-        nextReviewDate: progress.nextReviewDate,
-        lastRating: Value(progress.lastRating),
-        lastReviewedAt: Value(progress.lastReviewedAt),
-        lapseCount: Value(progress.lapseCount),
-        isHidden: Value(progress.isHidden),
-      ),
-    );
+          SentenceProgressCompanion.insert(
+            sentenceId: Value(progress.sentenceId),
+            easeFactor: Value(progress.easeFactor),
+            interval: Value(progress.interval),
+            repetitions: Value(progress.repetitions),
+            nextReviewDate: progress.nextReviewDate,
+            lastRating: Value(progress.lastRating),
+            lastReviewedAt: Value(progress.lastReviewedAt),
+            lapseCount: Value(progress.lapseCount),
+            isHidden: Value(progress.isHidden),
+          ),
+        );
   }
 
   /// Batch update for sentence progress.
-  Future<void> updateSentenceProgressBatch(List<SentenceProgressData> progressList) async {
+  Future<void> updateSentenceProgressBatch(
+      List<SentenceProgressData> progressList) async {
     if (progressList.isEmpty) return;
     await _db.batch((batch) {
       for (final p in progressList) {
@@ -872,22 +898,25 @@ class VocabRepository {
 
             if (cardProg != null) {
               await _db.into(_db.sentenceProgress).insertOnConflictUpdate(
-                SentenceProgressCompanion.insert(
-                  sentenceId: Value(matchingSentence.id),
-                  easeFactor: Value(cardProg.easeFactor),
-                  interval: Value(cardProg.interval),
-                  repetitions: Value(cardProg.repetitions),
-                  nextReviewDate: cardProg.nextReviewDate,
-                  lastRating: Value(cardProg.lastRating),
-                  lastReviewedAt: Value(cardProg.lastReviewedAt),
-                  lapseCount: Value(cardProg.lapseCount),
-                  isHidden: Value(cardProg.isHidden),
-                ),
-              );
-              await (_db.delete(_db.cardProgress)..where((p) => p.wordId.equals(w.id))).go();
+                    SentenceProgressCompanion.insert(
+                      sentenceId: Value(matchingSentence.id),
+                      easeFactor: Value(cardProg.easeFactor),
+                      interval: Value(cardProg.interval),
+                      repetitions: Value(cardProg.repetitions),
+                      nextReviewDate: cardProg.nextReviewDate,
+                      lastRating: Value(cardProg.lastRating),
+                      lastReviewedAt: Value(cardProg.lastReviewedAt),
+                      lapseCount: Value(cardProg.lapseCount),
+                      isHidden: Value(cardProg.isHidden),
+                    ),
+                  );
+              await (_db.delete(_db.cardProgress)
+                    ..where((p) => p.wordId.equals(w.id)))
+                  .go();
             }
 
-            await (_db.delete(_db.words)..where((tbl) => tbl.id.equals(w.id))).go();
+            await (_db.delete(_db.words)..where((tbl) => tbl.id.equals(w.id)))
+                .go();
             reconciledCount++;
           });
         }

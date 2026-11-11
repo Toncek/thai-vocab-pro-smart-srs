@@ -39,7 +39,8 @@ class ToastService extends Notifier<List<ToastMessage>> {
   }
 }
 
-final toastServiceProvider = NotifierProvider<ToastService, List<ToastMessage>>(() {
+final toastServiceProvider =
+    NotifierProvider<ToastService, List<ToastMessage>>(() {
   return ToastService();
 });
 

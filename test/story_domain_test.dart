@@ -40,7 +40,8 @@ void main() {
   });
 
   group('StoryContentRepository & Curriculum Data Integrity', () {
-    test('Curriculum parses offline and meets curriculum scope requirements', () {
+    test('Curriculum parses offline and meets curriculum scope requirements',
+        () {
       final stopwatch = Stopwatch()..start();
       final curr = contentRepo.curriculum;
       stopwatch.stop();
@@ -56,12 +57,16 @@ void main() {
       expect(stopwatch.elapsedMilliseconds, lessThan(100));
     });
 
-    test('All 80 live chapters are mapped across the 8 acts without gaps or duplicates', () {
+    test(
+        'All 80 live chapters are mapped across the 8 acts without gaps or duplicates',
+        () {
       final expectedChapters = List.generate(80, (i) => i + 1).toSet();
-      final validationErrors = contentRepo.validate(expectedChapterIds: expectedChapters);
+      final validationErrors =
+          contentRepo.validate(expectedChapterIds: expectedChapters);
 
       expect(validationErrors, isEmpty,
-          reason: 'Curriculum validation should find zero dangling references or chapter mapping errors');
+          reason:
+              'Curriculum validation should find zero dangling references or chapter mapping errors');
     });
 
     test('All 9 canonical recurring NPCs exist and have valid properties', () {
@@ -86,7 +91,9 @@ void main() {
       }
     });
 
-    test('Chapter 1 multi-turn sample scene has full dialogue, choices, and artifact', () {
+    test(
+        'Chapter 1 multi-turn sample scene has full dialogue, choices, and artifact',
+        () {
       final scene = contentRepo.getSceneForNode(1, 0);
       expect(scene, isNotNull);
       expect(scene!.chapterId, equals(1));
@@ -106,7 +113,8 @@ void main() {
       expect(question!.choiceIds.length, greaterThanOrEqualTo(2));
       expect(question.correctChoiceId, isNotEmpty);
 
-      final artifact = contentRepo.getJournalArtifactById(scene.journalArtifactId!);
+      final artifact =
+          contentRepo.getJournalArtifactById(scene.journalArtifactId!);
       expect(artifact, isNotNull);
       expect(artifact!.title.cz, isNotEmpty);
       expect(artifact.thaiContent, isNotEmpty);
@@ -119,7 +127,8 @@ void main() {
   });
 
   group('StoryService State Machine & Persistence', () {
-    test('startOrResumeNode creates initial progress row and advances dialogue', () async {
+    test('startOrResumeNode creates initial progress row and advances dialogue',
+        () async {
       final initial = await storyService.startOrResumeNode(1, 0);
       expect(initial.chapterId, equals(1));
       expect(initial.nodeIndex, equals(0));
@@ -131,7 +140,8 @@ void main() {
       expect(updated?.dialogueTurnIndex, equals(2));
     });
 
-    test('resolveChoice updates story flags and applies affinity delta', () async {
+    test('resolveChoice updates story flags and applies affinity delta',
+        () async {
       await storyService.startOrResumeNode(1, 0);
 
       // Choice in ch01_q01: ch01_q01_a
@@ -154,7 +164,8 @@ void main() {
       expect(affinities.first.relationshipStage, equals('stranger'));
     });
 
-    test('Affinity deltas clamp cleanly between 0 and 100 with stages', () async {
+    test('Affinity deltas clamp cleanly between 0 and 100 with stages',
+        () async {
       // Lower bound clamping
       var score = await storyService.applyAffinityDelta('mali', -50);
       expect(score, equals(0));
@@ -188,7 +199,8 @@ void main() {
       expect(score, equals(100));
     });
 
-    test('completeNode is strictly idempotent with XP and artifact unlocks', () async {
+    test('completeNode is strictly idempotent with XP and artifact unlocks',
+        () async {
       await storyService.startOrResumeNode(1, 0);
 
       // First completion awards XP and unlocks artifact

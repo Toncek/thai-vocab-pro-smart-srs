@@ -34,19 +34,21 @@ class NotificationService {
 
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings(
-            requestAlertPermission: true,
-            requestBadgePermission: true,
-            requestSoundPermission: true,
-        );
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
 
-    const InitializationSettings initializationSettings = InitializationSettings(
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsIOS,
     );
 
     await flutterLocalNotificationsPlugin.initialize(
       settings: initializationSettings,
-      onDidReceiveNotificationResponse: (NotificationResponse response) async {},
+      onDidReceiveNotificationResponse:
+          (NotificationResponse response) async {},
     );
   }
 
@@ -60,9 +62,9 @@ class NotificationService {
         .resolvePlatformSpecificImplementation<
             IOSFlutterLocalNotificationsPlugin>()
         ?.requestPermissions(
-        alert: true,
-        badge: true,
-        sound: true,
+          alert: true,
+          badge: true,
+          sound: true,
         );
 
     return (result ?? false) || (iosResult ?? false);
@@ -79,34 +81,35 @@ class NotificationService {
     final streak = _currentStreak;
 
     for (int i = 0; i < 7; i++) {
-        final scheduledDate = _nextInstanceOfTime(time).add(Duration(days: i));
+      final scheduledDate = _nextInstanceOfTime(time).add(Duration(days: i));
 
-        String title = 'Čas na štúdium! 📚';
-        String body = 'Máte nové slovíčka na učenie.';
+      String title = 'Čas na štúdium! 📚';
+      String body = 'Máte nové slovíčka na učenie.';
 
-        if (dueWords.isNotEmpty) {
-            body = 'Máte ${dueWords.length} slovíčok na opakovanie! 📚';
-        } else if (streak > 0) {
-            body = 'Udržte si svoj $streak-dňový streak! Naučte sa dnes nové slovíčka 🔥';
-        } else {
-            body = 'Váš streak skončil. Začnite odznova ešte dnes! 💪';
-        }
+      if (dueWords.isNotEmpty) {
+        body = 'Máte ${dueWords.length} slovíčok na opakovanie! 📚';
+      } else if (streak > 0) {
+        body =
+            'Udržte si svoj $streak-dňový streak! Naučte sa dnes nové slovíčka 🔥';
+      } else {
+        body = 'Váš streak skončil. Začnite odznova ešte dnes! 💪';
+      }
 
-        await flutterLocalNotificationsPlugin.zonedSchedule(
-            id: i,
-            title: title,
-            body: body,
-            scheduledDate: scheduledDate,
-            notificationDetails: const NotificationDetails(
-              android: AndroidNotificationDetails(
-                  'daily_reminder',
-                  'Daily Reminder',
-                  channelDescription: 'Pripomenutie denného štúdia',
-              ),
-              iOS: DarwinNotificationDetails(),
-            ),
-            androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        );
+      await flutterLocalNotificationsPlugin.zonedSchedule(
+        id: i,
+        title: title,
+        body: body,
+        scheduledDate: scheduledDate,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'daily_reminder',
+            'Daily Reminder',
+            channelDescription: 'Pripomenutie denného štúdia',
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      );
     }
   }
 

@@ -1,49 +1,311 @@
 class AppTexts {
+  static String _select(
+    String lang, {
+    required String sk,
+    required String cz,
+    required String en,
+    required String th,
+  }) {
+    switch (lang) {
+      case 'th':
+        return th;
+      case 'cs':
+      case 'cz':
+      case 'czph':
+        return cz;
+      case 'en':
+        return en;
+      case 'sk':
+      case 'skph':
+      default:
+        return sk;
+    }
+  }
 
   // Navigation
-  static String tabAdventure(String lang) => lang == 'th' ? 'การผจญภัย' : (lang == 'th' ? 'Adventure' : (lang == 'en' ? 'Adventure' : (lang == 'sk' ? 'Dobrodružstvo' : 'Dobrodružství')));
-  static String tabAlphabet(String lang) => lang == 'th' ? 'ตัวอักษร' : (lang == 'th' ? 'Alphabet & Writing' : (lang == 'en' ? 'Alphabet & Writing' : (lang == 'sk' ? 'Abeceda & Písanie' : 'Abeceda & Psaní')));
-  static String tabFlashcards(String lang) => lang == 'th' ? 'แฟลชการ์ด' : (lang == 'th' ? 'Flashcards & Overview' : (lang == 'en' ? 'Flashcards & Overview' : (lang == 'sk' ? 'Kartičky & Prehľad' : 'Kartičky & Přehled')));
-  
+  static String tabAdventure(String lang) => _select(
+        lang,
+        sk: 'Dobrodružstvo',
+        cz: 'Dobrodružství',
+        en: 'Adventure',
+        th: 'การผจญภัย',
+      );
+
+  static String tabAlphabet(String lang) => _select(
+        lang,
+        sk: 'Abeceda & Písanie',
+        cz: 'Abeceda & Psaní',
+        en: 'Alphabet & Writing',
+        th: 'ตัวอักษร',
+      );
+
+  static String tabFlashcards(String lang) => _select(
+        lang,
+        sk: 'Kartičky & Prehľad',
+        cz: 'Kartičky & Přehled',
+        en: 'Flashcards & Overview',
+        th: 'แฟลชการ์ด',
+      );
+
   // App settings & About
-  static String appearance(String lang) => lang == 'th' ? 'ลักษณะที่ปรากฏ' : (lang == 'th' ? 'Appearance' : (lang == 'en' ? 'Appearance' : (lang == 'sk' ? 'Vzhľad' : 'Vzhled')));
-  static String language(String lang) => lang == 'th' ? 'ภาษา' : (lang == 'en' ? 'Language' : 'Jazyk');
-  static String themeSystem(String lang) => lang == 'th' ? 'ระบบ' : (lang == 'en' ? 'System' : 'Systém');
-  static String themeLight(String lang) => lang == 'th' ? 'สว่าง' : (lang == 'th' ? 'Light' : (lang == 'en' ? 'Light' : (lang == 'sk' ? 'Svetlá' : 'Světlá')));
-  static String themeDark(String lang) => lang == 'th' ? 'มืด' : (lang == 'en' ? 'Dark' : 'Tmavá');
-  static String soundEffectsToggle(String lang) => lang == 'th' ? 'เอฟเฟกต์เสียง' : (lang == 'th' ? 'Sound effects' : (lang == 'en' ? 'Sound effects' : (lang == 'sk' ? 'Zvukové efekty' : 'Zvukové efekty')));
-  static String hapticsToggle(String lang) => lang == 'th' ? 'การสั่นเมื่อตอบสนอง' : (lang == 'th' ? 'Haptics on answer' : (lang == 'en' ? 'Haptics on answer' : (lang == 'sk' ? 'Vibrácie pri odpovedi' : 'Vibrace při odpovědi')));
-  static String aboutApp(String lang) => lang == 'th' ? 'เกี่ยวกับแอป' : (lang == 'th' ? 'About app' : (lang == 'en' ? 'About app' : (lang == 'sk' ? 'O aplikácii' : 'O aplikaci')));
-  static String versionLabel(String lang) => lang == 'th' ? 'เวอร์ชัน' : (lang == 'en' ? 'Version' : 'Verzia');
+  static String appearance(String lang) => _select(
+        lang,
+        sk: 'Vzhľad',
+        cz: 'Vzhled',
+        en: 'Appearance',
+        th: 'ลักษณะที่ปรากฏ',
+      );
+
+  static String language(String lang) => _select(
+        lang,
+        sk: 'Jazyk',
+        cz: 'Jazyk',
+        en: 'Language',
+        th: 'ภาษา',
+      );
+
+  static String themeSystem(String lang) => _select(
+        lang,
+        sk: 'Systém',
+        cz: 'Systém',
+        en: 'System',
+        th: 'ระบบ',
+      );
+
+  static String themeLight(String lang) => _select(
+        lang,
+        sk: 'Svetlá',
+        cz: 'Světlá',
+        en: 'Light',
+        th: 'สว่าง',
+      );
+
+  static String themeDark(String lang) => _select(
+        lang,
+        sk: 'Tmavá',
+        cz: 'Tmavá',
+        en: 'Dark',
+        th: 'มืด',
+      );
+
+  static String soundEffectsToggle(String lang) => _select(
+        lang,
+        sk: 'Zvukové efekty',
+        cz: 'Zvukové efekty',
+        en: 'Sound effects',
+        th: 'เอฟเฟกต์เสียง',
+      );
+
+  static String hapticsToggle(String lang) => _select(
+        lang,
+        sk: 'Vibrácie pri odpovedi',
+        cz: 'Vibrace při odpovědi',
+        en: 'Haptics on answer',
+        th: 'การสั่นเมื่อตอบสนอง',
+      );
+
+  static String aboutApp(String lang) => _select(
+        lang,
+        sk: 'O aplikácii',
+        cz: 'O aplikaci',
+        en: 'About app',
+        th: 'เกี่ยวกับแอป',
+      );
+
+  static String versionLabel(String lang) => _select(
+        lang,
+        sk: 'Verzia',
+        cz: 'Verze',
+        en: 'Version',
+        th: 'เวอร์ชัน',
+      );
 
   // Feedback & Buttons
-  static String correct(String lang) => lang == 'th' ? 'ถูกต้อง!' : (lang == 'en' ? 'Correct!' : (lang == 'sk' ? 'Správne!' : 'Správně!'));
-  static String wrong(String lang) => lang == 'th' ? 'ไม่ถูกต้อง' : (lang == 'th' ? 'Wrong' : (lang == 'en' ? 'Wrong' : (lang == 'sk' ? 'Nesprávne' : 'Nesprávně')));
-  static String checkButton(String lang) => lang == 'th' ? 'ตรวจสอบ' : (lang == 'th' ? 'Check' : (lang == 'en' ? 'Check' : (lang == 'sk' ? 'Skontrolovať' : 'Zkontrolovat')));
-  static String greatJob(String lang) => lang == 'th' ? 'ทำได้ดีมาก!' : (lang == 'th' ? 'Great job!' : (lang == 'en' ? 'Great job!' : (lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!')));
-  static String lessonCompleted(String lang) => lang == 'th' ? 'บทเรียนเสร็จสิ้น' : (lang == 'th' ? 'Lesson completed' : (lang == 'en' ? 'Lesson completed' : (lang == 'sk' ? 'Lekcia dokončená' : 'Lekce dokončena')));
-  static String node1(String lang) => lang == 'th' ? 'คำศัพท์ใหม่\n& การออกเสียง' : (lang == 'en' ? 'New words\n& Pronunciation' : (lang == 'sk' ? 'Nové slovíčka\n& Výslovnosť' : 'Nová slovíčka\n& Výslovnost'));
-  static String node2(String lang) => lang == 'th' ? 'ตัวอักษร\n& พยางค์' : (lang == 'en' ? 'Script\n& Syllables' : (lang == 'sk' ? 'Písmo\n& Slabiky' : 'Písmo\n& Slabiky'));
-  static String node3(String lang) => lang == 'th' ? 'การเขียน\n& โครงสร้างประโยค' : (lang == 'en' ? 'Writing\n& Sentences' : (lang == 'sk' ? 'Písanie\n& Stavba viet' : 'Psaní\n& Stavba vět'));
-  static String node4(String lang) => lang == 'th' ? 'การฟัง\n& การทบทวน' : (lang == 'en' ? 'Listening\n& Review' : (lang == 'sk' ? 'Posluch\n& Opakovanie' : 'Poslech\n& Opakování'));
-  static String newWordsNode(String lang) => lang == 'th' ? 'คำศัพท์ใหม่' : (lang == 'th' ? 'New words' : (lang == 'en' ? 'New words' : (lang == 'sk' ? 'Nové slová' : 'Nová slova')));
-  static String scriptSyllablesNode(String lang) => lang == 'th' ? 'ตัวอักษร' : (lang == 'th' ? 'Script & Syllables' : (lang == 'en' ? 'Script & Syllables' : (lang == 'sk' ? 'Písmo a slabiky' : 'Písmo a slabiky')));
-  static String storyDialogueNode(String lang) => lang == 'th' ? 'เรื่องราว' : (lang == 'th' ? 'Story & Dialogue' : (lang == 'en' ? 'Story & Dialogue' : (lang == 'sk' ? 'Príbeh a dialóg' : 'Příběh a dialog')));
+  static String correct(String lang) => _select(
+        lang,
+        sk: 'Správne!',
+        cz: 'Správně!',
+        en: 'Correct!',
+        th: 'ถูกต้อง!',
+      );
+
+  static String wrong(String lang) => _select(
+        lang,
+        sk: 'Nesprávne',
+        cz: 'Nesprávně',
+        en: 'Wrong',
+        th: 'ไม่ถูกต้อง',
+      );
+
+  static String checkButton(String lang) => _select(
+        lang,
+        sk: 'Skontrolovať',
+        cz: 'Zkontrolovat',
+        en: 'Check',
+        th: 'ตรวจสอบ',
+      );
+
+  static String greatJob(String lang) => _select(
+        lang,
+        sk: 'Skvelá práca!',
+        cz: 'Skvělá práce!',
+        en: 'Great job!',
+        th: 'ทำได้ดีมาก!',
+      );
+
+  static String lessonCompleted(String lang) => _select(
+        lang,
+        sk: 'Lekcia dokončená',
+        cz: 'Lekce dokončena',
+        en: 'Lesson completed',
+        th: 'บทเรียนเสร็จสิ้น',
+      );
+
+  static String node1(String lang) => _select(
+        lang,
+        sk: 'Nové slovíčka\n& Výslovnosť',
+        cz: 'Nová slovíčka\n& Výslovnost',
+        en: 'New words\n& Pronunciation',
+        th: 'คำศัพท์ใหม่\n& การออกเสียง',
+      );
+
+  static String node2(String lang) => _select(
+        lang,
+        sk: 'Písmo\n& Slabiky',
+        cz: 'Písmo\n& Slabiky',
+        en: 'Script\n& Syllables',
+        th: 'ตัวอักษร\n& พยางค์',
+      );
+
+  static String node3(String lang) => _select(
+        lang,
+        sk: 'Písanie\n& Stavba viet',
+        cz: 'Psaní\n& Stavba vět',
+        en: 'Writing\n& Sentences',
+        th: 'การเขียน\n& โครงสร้างประโยค',
+      );
+
+  static String node4(String lang) => _select(
+        lang,
+        sk: 'Posluch\n& Opakovanie',
+        cz: 'Poslech\n& Opakování',
+        en: 'Listening\n& Review',
+        th: 'การฟัง\n& การทบทวน',
+      );
+
+  static String newWordsNode(String lang) => _select(
+        lang,
+        sk: 'Nové slová',
+        cz: 'Nová slova',
+        en: 'New words',
+        th: 'คำศัพท์ใหม่',
+      );
+
+  static String scriptSyllablesNode(String lang) => _select(
+        lang,
+        sk: 'Písmo a slabiky',
+        cz: 'Písmo a slabiky',
+        en: 'Script & Syllables',
+        th: 'ตัวอักษร',
+      );
+
+  static String storyDialogueNode(String lang) => _select(
+        lang,
+        sk: 'Príbeh a dialóg',
+        cz: 'Příběh a dialog',
+        en: 'Story & Dialogue',
+        th: 'เรื่องราว',
+      );
 
   // Alphabet & Phonics
-  static String consonants(String lang) => lang == 'th' ? 'พยัญชนะ' : (lang == 'th' ? 'Consonants' : (lang == 'en' ? 'Consonants' : (lang == 'sk' ? 'Spoluhlásky' : 'Souhlásky')));
-  static String vowels(String lang) => lang == 'th' ? 'สระ' : (lang == 'th' ? 'Vowels' : (lang == 'en' ? 'Vowels' : (lang == 'sk' ? 'Samohlásky' : 'Samohlásky')));
-  static String tones(String lang) => lang == 'th' ? 'วรรณยุกต์' : (lang == 'th' ? 'Tones' : (lang == 'en' ? 'Tones' : (lang == 'sk' ? 'Tóny' : 'Tóny')));
-  static String rules(String lang) => lang == 'th' ? 'กฎ' : (lang == 'th' ? 'Rules' : (lang == 'en' ? 'Rules' : (lang == 'sk' ? 'Pravidlá' : 'Pravidla')));
-  static String middleClass(String lang) => lang == 'th' ? 'อักษรกลาง' : (lang == 'th' ? 'Middle class' : (lang == 'en' ? 'Middle class' : (lang == 'sk' ? 'Stredná trieda' : 'Střední třída')));
-  static String highClass(String lang) => lang == 'th' ? 'อักษรสูง' : (lang == 'th' ? 'High class' : (lang == 'en' ? 'High class' : (lang == 'sk' ? 'Vysoká trieda' : 'Vysoká třída')));
-  static String lowClass(String lang) => lang == 'th' ? 'อักษรต่ำ' : (lang == 'th' ? 'Low class' : (lang == 'en' ? 'Low class' : (lang == 'sk' ? 'Nízka trieda' : 'Nízká třída')));
+  static String consonants(String lang) => _select(
+        lang,
+        sk: 'Spoluhlásky',
+        cz: 'Souhlásky',
+        en: 'Consonants',
+        th: 'พยัญชนะ',
+      );
+
+  static String vowels(String lang) => _select(
+        lang,
+        sk: 'Samohlásky',
+        cz: 'Samohlásky',
+        en: 'Vowels',
+        th: 'สระ',
+      );
+
+  static String tones(String lang) => _select(
+        lang,
+        sk: 'Tóny',
+        cz: 'Tóny',
+        en: 'Tones',
+        th: 'วรรณยุกต์',
+      );
+
+  static String rules(String lang) => _select(
+        lang,
+        sk: 'Pravidlá',
+        cz: 'Pravidla',
+        en: 'Rules',
+        th: 'กฎ',
+      );
+
+  static String middleClass(String lang) => _select(
+        lang,
+        sk: 'Stredná trieda',
+        cz: 'Střední třída',
+        en: 'Middle class',
+        th: 'อักษรกลาง',
+      );
+
+  static String highClass(String lang) => _select(
+        lang,
+        sk: 'Vysoká trieda',
+        cz: 'Vysoká třída',
+        en: 'High class',
+        th: 'อักษรสูง',
+      );
+
+  static String lowClass(String lang) => _select(
+        lang,
+        sk: 'Nízka trieda',
+        cz: 'Nízká třída',
+        en: 'Low class',
+        th: 'อักษรต่ำ',
+      );
 
   // Study & SRS
-  static String flipCard(String lang) => lang == 'th' ? 'แตะเพื่อพลิก' : (lang == 'en' ? 'Tap to flip' : (lang == 'sk' ? 'Ťukni pre otočenie' : 'Klepni pro otočení'));
-  static String wordBreakdown(String lang) => lang == 'th' ? 'แยกส่วนคำ' : (lang == 'th' ? 'Word breakdown' : (lang == 'en' ? 'Word breakdown' : (lang == 'sk' ? 'Rozbor slova' : 'Rozbor slova')));
-  static String noLessonsFound(String lang) => lang == 'th' ? 'ไม่พบบทเรียน' : (lang == 'th' ? 'No lessons found' : (lang == 'en' ? 'No lessons found' : (lang == 'sk' ? 'Žiadne lekcie nenájdené' : 'Žádné lekce nenalezeny')));
-  static String tryAgain(String lang) => lang == 'th' ? 'ลองอีกครั้ง' : (lang == 'th' ? 'Try again' : (lang == 'en' ? 'Try again' : (lang == 'sk' ? 'Skúsiť znova' : 'Zkusit znovu')));
+  static String flipCard(String lang) => _select(
+        lang,
+        sk: 'Ťukni pre otočenie',
+        cz: 'Klepni pro otočení',
+        en: 'Tap to flip',
+        th: 'แตะเพื่อพลิก',
+      );
+
+  static String wordBreakdown(String lang) => _select(
+        lang,
+        sk: 'Rozbor slova',
+        cz: 'Rozbor slova',
+        en: 'Word breakdown',
+        th: 'แยกส่วนคำ',
+      );
+
+  static String noLessonsFound(String lang) => _select(
+        lang,
+        sk: 'Žiadne lekcie nenájdené',
+        cz: 'Žádné lekce nenalezeny',
+        en: 'No lessons found',
+        th: 'ไม่พบบทเรียน',
+      );
+
+  static String tryAgain(String lang) => _select(
+        lang,
+        sk: 'Skúsiť znova',
+        cz: 'Zkusit znovu',
+        en: 'Try again',
+        th: 'ลองอีกครั้ง',
+      );
 
   static const Map<String, List<String>> kLookAlikePairs = {
     'บ': ['ป', 'ษ'],
@@ -63,207 +325,978 @@ class AppTexts {
     'ภ': ['ถ', 'ฤ'],
     'ฤ': ['ถ', 'ภ'],
   };
-  static String lookAlikeAlert(String lang) => lang == 'th' ? 'ระวังตัวอักษรที่คล้ายกัน!' : (lang == 'th' ? 'Beware of the look-alike!' : (lang == 'en' ? 'Beware of the look-alike!' : (lang == 'sk' ? 'Pozor na dvojníka!' : 'Pozor na dvojníka!')));
-  static String liveSyllable(String lang) => lang == 'th' ? 'คำเป็น' : (lang == 'th' ? 'Live Syllable – Kham Pen' : (lang == 'en' ? 'Live Syllable – Kham Pen' : (lang == 'sk' ? 'Živá slabika – Kham Pen' : 'Živá slabika – Kham Pen')));
-  static String deadSyllable(String lang) => lang == 'th' ? 'คำตาย' : (lang == 'th' ? 'Dead Syllable – Kham Taai' : (lang == 'en' ? 'Dead Syllable – Kham Taai' : (lang == 'sk' ? 'Mŕtva slabika – Kham Taai' : 'Mrtvá slabika – Kham Taai')));
-  static String liveSyllableTooltip(String lang) => lang == 'th' ? 'ลงท้ายด้วยตัวสะกด (m, n, ng, j, w) หรือสระเสียงยาว' : (lang == 'th' ? 'Ends with a sonorant consonant (m, n, ng, j, w) or a long vowel' : (lang == 'en' ? 'Ends with a sonorant consonant (m, n, ng, j, w) or a long vowel' : (lang == 'sk' ? 'Končí na znelú spoluhlásku (m, n, ng, j, w) alebo dlhú samohlásku' : 'Končí na znělou souhlásku (m, n, ng, j, w) nebo dlouhou samohlásku')));
-  static String deadSyllableTooltip(String lang) => lang == 'th' ? 'ลงท้ายด้วยตัวสะกดแม่ กก กบ กด (k, p, t) หรือสระเสียงสั้น' : (lang == 'th' ? 'Ends with a stop consonant (k, p, t) or a short vowel' : (lang == 'en' ? 'Ends with a stop consonant (k, p, t) or a short vowel' : (lang == 'sk' ? 'Končí na razenú spoluhlásku (k, p, t) alebo krátku samohlásku' : 'Končí na raženou souhlásku (k, p, t) nebo krátkou samohlásku')));
-  static String errorLoadingCategories(String lang) => lang == 'th' ? 'ไม่สามารถโหลดหมวดหมู่ได้' : (lang == 'en' ? 'Could not load categories' : (lang == 'sk' ? 'Nedalo sa načítať kategórie' : 'Nelze načíst kategorie'));
-  static String searchHint(String lang) => lang == 'th' ? 'ค้นหา...' : (lang == 'en' ? 'Search...' : (lang == 'sk' ? 'Hľadať...' : 'Hledat...'));
-  static String wordsLabel(String lang) => lang == 'th' ? 'คำศัพท์' : (lang == 'en' ? 'Words' : (lang == 'sk' ? 'Slovíčka' : 'Slovíčka'));
-  static String noCategoriesYet(String lang) => lang == 'th' ? 'ยังไม่มีหมวดหมู่' : (lang == 'en' ? 'No categories yet.' : (lang == 'sk' ? 'Zatiaľ žiadne kategórie.' : 'Zatím žádné kategorie.'));
-  static String consonantsCount(String lang, int count) => lang == 'th' ? 'พยัญชนะ ($count)' : (lang == 'en' ? 'Consonants ($count)' : (lang == 'sk' ? 'Spoluhlásky ($count)' : 'Souhlásky ($count)'));
-  static String vowelsCount(String lang, int count) => lang == 'th' ? 'สระ ($count)' : (lang == 'en' ? 'Vowels ($count)' : (lang == 'sk' ? 'Samohlásky ($count)' : 'Samohlásky ($count)'));
-  static String studyWorkloadHeader(String lang) => lang == 'th' ? 'แผนการเรียน' : (lang == 'en' ? 'Study Workload' : (lang == 'sk' ? 'Záťaž učenia' : 'Zátěž učení'));
-  static String toReviewCount(String lang, int count) => lang == 'th' ? 'ต้องทบทวน ($count)' : (lang == 'en' ? 'To review ($count)' : (lang == 'sk' ? 'Na opakovanie ($count)' : 'Na opakování ($count)'));
-  static String newToLearnCount(String lang, int count) => lang == 'th' ? 'เรียนรู้ใหม่ ($count)' : (lang == 'en' ? 'New to learn ($count)' : (lang == 'sk' ? 'Nové na učenie ($count)' : 'Nové na učení ($count)'));
-  static String learnedToday(String lang) => lang == 'th' ? 'เรียนรู้วันนี้' : (lang == 'en' ? 'Learned today' : (lang == 'sk' ? 'Dnes naučené' : 'Dnes naučeno'));
-  static String thaiAlphabet(String lang) => lang == 'th' ? 'ตัวอักษรไทย' : (lang == 'en' ? 'Thai alphabet' : (lang == 'sk' ? 'Thajská abeceda' : 'Thajská abeceda'));
-  static String filterAll(String lang) => lang == 'th' ? 'ทั้งหมด' : (lang == 'en' ? 'All' : (lang == 'sk' ? 'Všetky' : 'Všechny'));
-  static String filterKnown(String lang) => lang == 'th' ? 'รู้แล้ว' : (lang == 'en' ? 'Known' : (lang == 'sk' ? 'Známe' : 'Známé'));
-  static String filterLearning(String lang) => lang == 'th' ? 'กำลังเรียน' : (lang == 'en' ? 'Learning' : (lang == 'sk' ? 'Na učenie' : 'Na učení'));
-  static String filterNew(String lang) => lang == 'th' ? 'ใหม่' : (lang == 'en' ? 'New' : (lang == 'sk' ? 'Nové' : 'Nové'));
-  static String chapterDetailsHeader(String lang) => lang == 'th' ? 'รายละเอียดบทเรียน' : (lang == 'en' ? 'Chapter Details' : (lang == 'sk' ? 'Detail lekcie' : 'Detail lekce'));
-  static String chapterStatusNew(String lang) => lang == 'th' ? 'ใหม่' : (lang == 'en' ? 'New' : (lang == 'sk' ? 'Nové' : 'Nové'));
-  static String chapterStatusLearning(String lang) => lang == 'th' ? 'กำลังเรียน' : (lang == 'en' ? 'Learning' : (lang == 'sk' ? 'Učím sa' : 'Učím se'));
-  static String chapterStatusCompleted(String lang) => lang == 'th' ? 'เสร็จสิ้น' : (lang == 'en' ? 'Completed' : (lang == 'sk' ? 'Hotovo' : 'Hotovo'));
-  static String showHint(String lang) => lang == 'th' ? '💡 Show hint (anchor / phonetics)' : (lang == 'en' ? '💡 Show hint (anchor / phonetics)' : (lang == 'sk' ? '💡 Ukázať nápovedu (kotva / prepis)' : '💡 Ukázat nápovědu (kotva / přepis)'));
 
-  static String settings(String lang) => lang == 'th' ? 'การตั้งค่า' : (lang == 'th' ? 'Settings' : (lang == 'en' ? 'Settings' : (lang == 'sk' ? 'Nastavenia' : 'Nastavení')));
-  static String newCards(String lang) => lang == 'th' ? 'ใหม่' : (lang == 'th' ? 'New' : (lang == 'en' ? 'New' : (lang == 'sk' ? 'Nové' : 'Nová')));
-  static String dueCards(String lang) => lang == 'th' ? 'ถึงกำหนด' : (lang == 'th' ? 'Due' : (lang == 'en' ? 'Due' : (lang == 'sk' ? 'Na opakovanie' : 'K opakování')));
-  static String learnedCards(String lang) => lang == 'th' ? 'เรียนรู้แล้ว' : (lang == 'th' ? 'Learned' : (lang == 'en' ? 'Learned' : (lang == 'sk' ? 'Naučené' : 'Naučeno')));
+  static String lookAlikeAlert(String lang) => _select(
+        lang,
+        sk: 'Pozor na dvojníka!',
+        cz: 'Pozor na dvojníka!',
+        en: 'Beware of the look-alike!',
+        th: 'ระวังตัวอักษรที่คล้ายกัน!',
+      );
 
-  static String ratingAgain(String lang) => lang == 'th' ? 'อีกครั้ง' : (lang == 'en' ? 'Again' : (lang == 'sk' ? 'Znovu' : 'Znovu'));
-  static String ratingHard(String lang) => lang == 'th' ? 'ยาก' : (lang == 'en' ? 'Hard' : (lang == 'sk' ? 'Náročné' : 'Náročné'));
-  static String ratingOk(String lang) => lang == 'th' ? 'พอใช้' : (lang == 'en' ? 'OK' : (lang == 'sk' ? 'OK' : 'OK'));
-  static String ratingEasy(String lang) => lang == 'th' ? 'ง่าย' : (lang == 'th' ? 'Easy' : (lang == 'en' ? 'Easy' : (lang == 'sk' ? 'Ľahké' : 'Snadné')));
+  static String liveSyllable(String lang) => _select(
+        lang,
+        sk: 'Živá slabika – Kham Pen',
+        cz: 'Živá slabika – Kham Pen',
+        en: 'Live Syllable – Kham Pen',
+        th: 'คำเป็น',
+      );
 
-  static String newWords(String lang) => lang == 'th' ? 'New words' : (lang == 'en' ? 'New words' : (lang == 'sk' ? 'Nové slová' : 'Nová slova'));
-  static String reviewedCards(String lang) => lang == 'th' ? 'Reviewed' : (lang == 'en' ? 'Reviewed' : (lang == 'sk' ? 'Zopakované' : 'Zopakováno'));
-  static String learnedCardsDetail(String lang) => lang == 'th' ? 'Learned (Easy)' : (lang == 'en' ? 'Learned (Easy)' : (lang == 'sk' ? 'Naučené (Ľahké)' : 'Naučeno (Snadné)'));
+  static String deadSyllable(String lang) => _select(
+        lang,
+        sk: 'Mŕtva slabika – Kham Taai',
+        cz: 'Mrtvá slabika – Kham Taai',
+        en: 'Dead Syllable – Kham Taai',
+        th: 'คำตาย',
+      );
 
-  static String scriptAndReading(String lang) => lang == 'th' ? 'Script and Reading' : (lang == 'en' ? 'Script and Reading' : (lang == 'sk' ? 'Písmo a čítanie' : 'Písmo a čtení'));
+  static String liveSyllableTooltip(String lang) => _select(
+        lang,
+        sk: 'Končí na znelú spoluhlásku (m, n, ng, j, w) alebo dlhú samohlásku',
+        cz: 'Končí na znělou souhlásku (m, n, ng, j, w) nebo dlouhou samohlásku',
+        en: 'Ends with a sonorant consonant (m, n, ng, j, w) or a long vowel',
+        th: 'ลงท้ายด้วยตัวสะกด (m, n, ng, j, w) หรือสระเสียงยาว',
+      );
+
+  static String deadSyllableTooltip(String lang) => _select(
+        lang,
+        sk: 'Končí na razenú spoluhlásku (k, p, t) alebo krátku samohlásku',
+        cz: 'Končí na raženou souhlásku (k, p, t) nebo krátkou samohlásku',
+        en: 'Ends with a stop consonant (k, p, t) or a short vowel',
+        th: 'ลงท้ายด้วยตัวสะกดแม่ กก กบ กด (k, p, t) หรือสระเสียงสั้น',
+      );
+
+  static String errorLoadingCategories(String lang) => _select(
+        lang,
+        sk: 'Nedalo sa načítať kategórie',
+        cz: 'Nelze načíst kategorie',
+        en: 'Could not load categories',
+        th: 'ไม่สามารถโหลดหมวดหมู่ได้',
+      );
+
+  static String searchHint(String lang) => _select(
+        lang,
+        sk: 'Hľadať...',
+        cz: 'Hledat...',
+        en: 'Search...',
+        th: 'ค้นหา...',
+      );
+
+  static String wordsLabel(String lang) => _select(
+        lang,
+        sk: 'Slovíčka',
+        cz: 'Slovíčka',
+        en: 'Words',
+        th: 'คำศัพท์',
+      );
+
+  static String noCategoriesYet(String lang) => _select(
+        lang,
+        sk: 'Zatiaľ žiadne kategórie.',
+        cz: 'Zatím žádné kategorie.',
+        en: 'No categories yet.',
+        th: 'ยังไม่มีหมวดหมู่',
+      );
+
+  static String consonantsCount(String lang, int count) => _select(
+        lang,
+        sk: 'Spoluhlásky ($count)',
+        cz: 'Souhlásky ($count)',
+        en: 'Consonants ($count)',
+        th: 'พยัญชนะ ($count)',
+      );
+
+  static String vowelsCount(String lang, int count) => _select(
+        lang,
+        sk: 'Samohlásky ($count)',
+        cz: 'Samohlásky ($count)',
+        en: 'Vowels ($count)',
+        th: 'สระ ($count)',
+      );
+
+  static String studyWorkloadHeader(String lang) => _select(
+        lang,
+        sk: 'Záťaž učenia',
+        cz: 'Zátěž učení',
+        en: 'Study Workload',
+        th: 'แผนการเรียน',
+      );
+
+  static String toReviewCount(String lang, int count) => _select(
+        lang,
+        sk: 'Na opakovanie ($count)',
+        cz: 'Na opakování ($count)',
+        en: 'To review ($count)',
+        th: 'ต้องทบทวน ($count)',
+      );
+
+  static String newToLearnCount(String lang, int count) => _select(
+        lang,
+        sk: 'Nové na učenie ($count)',
+        cz: 'Nové na učení ($count)',
+        en: 'New to learn ($count)',
+        th: 'เรียนรู้ใหม่ ($count)',
+      );
+
+  static String learnedToday(String lang) => _select(
+        lang,
+        sk: 'Dnes naučené',
+        cz: 'Dnes naučeno',
+        en: 'Learned today',
+        th: 'เรียนรู้วันนี้',
+      );
+
+  static String thaiAlphabet(String lang) => _select(
+        lang,
+        sk: 'Thajská abeceda',
+        cz: 'Thajská abeceda',
+        en: 'Thai alphabet',
+        th: 'ตัวอักษรไทย',
+      );
+
+  static String filterAll(String lang) => _select(
+        lang,
+        sk: 'Všetky',
+        cz: 'Všechny',
+        en: 'All',
+        th: 'ทั้งหมด',
+      );
+
+  static String filterKnown(String lang) => _select(
+        lang,
+        sk: 'Známe',
+        cz: 'Známé',
+        en: 'Known',
+        th: 'รู้แล้ว',
+      );
+
+  static String filterLearning(String lang) => _select(
+        lang,
+        sk: 'Na učenie',
+        cz: 'Na učení',
+        en: 'Learning',
+        th: 'กำลังเรียน',
+      );
+
+  static String filterNew(String lang) => _select(
+        lang,
+        sk: 'Nové',
+        cz: 'Nové',
+        en: 'New',
+        th: 'ใหม่',
+      );
+
+  static String chapterDetailsHeader(String lang) => _select(
+        lang,
+        sk: 'Detail lekcie',
+        cz: 'Detail lekce',
+        en: 'Chapter Details',
+        th: 'รายละเอียดบทเรียน',
+      );
+
+  static String chapterStatusNew(String lang) => _select(
+        lang,
+        sk: 'Nové',
+        cz: 'Nové',
+        en: 'New',
+        th: 'ใหม่',
+      );
+
+  static String chapterStatusLearning(String lang) => _select(
+        lang,
+        sk: 'Učím sa',
+        cz: 'Učím se',
+        en: 'Learning',
+        th: 'กำลังเรียน',
+      );
+
+  static String chapterStatusCompleted(String lang) => _select(
+        lang,
+        sk: 'Hotovo',
+        cz: 'Hotovo',
+        en: 'Completed',
+        th: 'เสร็จสิ้น',
+      );
+
+  static String showHint(String lang) => _select(
+        lang,
+        sk: '💡 Ukázať nápovedu (kotva / prepis)',
+        cz: '💡 Ukázat nápovědu (kotva / přepis)',
+        en: '💡 Show hint (anchor / phonetics)',
+        th: '💡 คำใบ้ (พยางค์ / คำอ่าน)',
+      );
+
+  static String settings(String lang) => _select(
+        lang,
+        sk: 'Nastavenia',
+        cz: 'Nastavení',
+        en: 'Settings',
+        th: 'การตั้งค่า',
+      );
+
+  static String newCards(String lang) => _select(
+        lang,
+        sk: 'Nové',
+        cz: 'Nová',
+        en: 'New',
+        th: 'ใหม่',
+      );
+
+  static String dueCards(String lang) => _select(
+        lang,
+        sk: 'Na opakovanie',
+        cz: 'K opakování',
+        en: 'Due',
+        th: 'ถึงกำหนด',
+      );
+
+  static String learnedCards(String lang) => _select(
+        lang,
+        sk: 'Naučené',
+        cz: 'Naučeno',
+        en: 'Learned',
+        th: 'เรียนรู้แล้ว',
+      );
+
+  static String ratingAgain(String lang) => _select(
+        lang,
+        sk: 'Znovu',
+        cz: 'Znovu',
+        en: 'Again',
+        th: 'อีกครั้ง',
+      );
+
+  static String ratingHard(String lang) => _select(
+        lang,
+        sk: 'Náročné',
+        cz: 'Náročné',
+        en: 'Hard',
+        th: 'ยาก',
+      );
+
+  static String ratingOk(String lang) => _select(
+        lang,
+        sk: 'OK',
+        cz: 'OK',
+        en: 'OK',
+        th: 'พอใช้',
+      );
+
+  static String ratingEasy(String lang) => _select(
+        lang,
+        sk: 'Ľahké',
+        cz: 'Snadné',
+        en: 'Easy',
+        th: 'ง่าย',
+      );
+
+  static String newWords(String lang) => _select(
+        lang,
+        sk: 'Nové slová',
+        cz: 'Nová slova',
+        en: 'New words',
+        th: 'คำศัพท์ใหม่',
+      );
+
+  static String reviewedCards(String lang) => _select(
+        lang,
+        sk: 'Zopakované',
+        cz: 'Zopakováno',
+        en: 'Reviewed',
+        th: 'ทบทวนแล้ว',
+      );
+
+  static String learnedCardsDetail(String lang) => _select(
+        lang,
+        sk: 'Naučené (Ľahké)',
+        cz: 'Naučeno (Snadné)',
+        en: 'Learned (Easy)',
+        th: 'เรียนรู้แล้ว (ง่าย)',
+      );
+
+  static String scriptAndReading(String lang) => _select(
+        lang,
+        sk: 'Písmo a čítanie',
+        cz: 'Písmo a čtení',
+        en: 'Script and Reading',
+        th: 'การอ่านและการเขียน',
+      );
 
   static String primaryText(String lang, String sk, String cz, [String? en]) {
-    if (lang == 'th') {
-      return (en != null && en.isNotEmpty) ? en : (sk.isNotEmpty ? sk : cz);
+    switch (lang) {
+      case 'th':
+      case 'en':
+        return (en != null && en.isNotEmpty) ? en : (sk.isNotEmpty ? sk : cz);
+      case 'cz':
+      case 'czph':
+        return cz.isNotEmpty ? cz : sk;
+      case 'sk':
+      case 'skph':
+      default:
+        return sk.isNotEmpty ? sk : cz;
     }
-    if (lang == 'en') {
-      return (en != null && en.isNotEmpty) ? en : (sk.isNotEmpty ? sk : cz);
-    }
-    if (lang == 'sk') {
-      return sk.isNotEmpty ? sk : cz;
-    }
-    return cz;
   }
 
   static String secondaryText(String lang, String sk, String cz, [String? en]) {
-    if (lang == 'th') {
-      return sk.isNotEmpty ? sk : cz;
+    switch (lang) {
+      case 'th':
+      case 'en':
+        return sk.isNotEmpty ? sk : cz;
+      case 'sk':
+      case 'skph':
+        return cz;
+      case 'cz':
+      case 'czph':
+      default:
+        return sk;
     }
-    if (lang == 'en') {
-      return sk.isNotEmpty ? sk : cz;
-    }
-    if (lang == 'sk') {
-      return cz;
-    }
-    return sk;
   }
 
   // Paywall
   static String paywallTitle(String lang) => 'Premium';
-  static String paywallUnlockAll(String lang) => lang == 'th' ? 'Unlock all content' : (lang == 'en' ? 'Unlock all content' : (lang == 'sk' ? 'Odomknite všetok obsah' : 'Odemkněte veškerý obsah'));
-  static String paywallDescription(String lang) => lang == 'th' ? 'Get access to Core and Premium lessons and take your Thai to the next level.' : (lang == 'en' ? 'Get access to Core and Premium lessons and take your Thai to the next level.' : (lang == 'sk' ? 'Získajte prístup k Core a Premium lekciám a posuňte svoju thajčinu na vyššiu úroveň.' : 'Získejte přístup ke Core a Premium lekcím a posuňte svou thajštinu na vyšší úroveň.'));
+
+  static String paywallUnlockAll(String lang) => _select(
+        lang,
+        sk: 'Odomknite všetok obsah',
+        cz: 'Odemkněte veškerý obsah',
+        en: 'Unlock all content',
+        th: 'ปลดล็อกเนื้อหาทั้งหมด',
+      );
+
+  static String paywallDescription(String lang) => _select(
+        lang,
+        sk: 'Získajte prístup k Core a Premium lekciám a posuňte svoju thajčinu na vyššiu úroveň.',
+        cz: 'Získejte přístup ke Core a Premium lekcím a posuňte svou thajštinu na vyšší úroveň.',
+        en: 'Get access to Core and Premium lessons and take your Thai to the next level.',
+        th: 'เข้าถึงบทเรียน Core และ Premium เพื่อพัฒนาทักษะภาษาไทยของคุณ',
+      );
 
   static String coreTierName(String lang) => 'Core';
-  static String coreTierDesc(String lang) => lang == 'th' ? 'Basic vocabulary' : (lang == 'en' ? 'Basic vocabulary' : (lang == 'sk' ? 'Základná slovná zásoba' : 'Základní slovní zásoba'));
-  static String coreBenefit1(String lang) => lang == 'th' ? 'Lessons 9-30' : (lang == 'en' ? 'Lessons 9-30' : (lang == 'sk' ? 'Lekcie 9-30' : 'Lekce 9-30'));
-  static String coreBenefit2(String lang) => lang == 'th' ? 'Conversation basics' : (lang == 'en' ? 'Conversation basics' : (lang == 'sk' ? 'Základy konverzácie' : 'Základy konverzace'));
+  static String coreTierDesc(String lang) => _select(
+        lang,
+        sk: 'Základná slovná zásoba',
+        cz: 'Základní slovní zásoba',
+        en: 'Basic vocabulary',
+        th: 'คำศัพท์พื้นฐาน',
+      );
+
+  static String coreBenefit1(String lang) => _select(
+        lang,
+        sk: 'Lekcie 9-30',
+        cz: 'Lekce 9-30',
+        en: 'Lessons 9-30',
+        th: 'บทเรียน 9-30',
+      );
+
+  static String coreBenefit2(String lang) => _select(
+        lang,
+        sk: 'Základy konverzácie',
+        cz: 'Základy konverzace',
+        en: 'Conversation basics',
+        th: 'บทสนทนาเบื้องต้น',
+      );
 
   static String premiumTierName(String lang) => 'Premium';
-  static String premiumTierDesc(String lang) => lang == 'th' ? 'Complete course' : (lang == 'en' ? 'Complete course' : (lang == 'sk' ? 'Kompletný kurz' : 'Kompletní kurz'));
-  static String premiumBenefit1(String lang) => lang == 'th' ? 'All lessons (1-80)' : (lang == 'en' ? 'All lessons (1-80)' : (lang == 'sk' ? 'Všetky lekcie (1-80)' : 'Všechny lekce (1-80)'));
-  static String premiumBenefit2(String lang) => lang == 'th' ? 'Advanced phrases' : (lang == 'en' ? 'Advanced phrases' : (lang == 'sk' ? 'Pokročilé fráze' : 'Pokročilé fráze'));
-  static String premiumBenefit3(String lang) => lang == 'th' ? 'All future updates' : (lang == 'en' ? 'All future updates' : (lang == 'sk' ? 'Všetky budúce aktualizácie' : 'Všechny budoucí aktualizace'));
+  static String premiumTierDesc(String lang) => _select(
+        lang,
+        sk: 'Kompletný kurz',
+        cz: 'Kompletní kurz',
+        en: 'Complete course',
+        th: 'หลักสูตรเต็ม',
+      );
 
-  static String buyButton(String lang) => lang == 'th' ? 'Buy' : (lang == 'en' ? 'Buy' : (lang == 'sk' ? 'Kúpiť' : 'Koupit'));
-  static String restorePurchases(String lang) => lang == 'th' ? 'Restore purchases' : (lang == 'en' ? 'Restore purchases' : (lang == 'sk' ? 'Obnoviť nákupy' : 'Obnovit nákupy'));
+  static String premiumBenefit1(String lang) => _select(
+        lang,
+        sk: 'Všetky lekcie (1-80)',
+        cz: 'Všechny lekce (1-80)',
+        en: 'All lessons (1-80)',
+        th: 'ทุกบทเรียน (1-80)',
+      );
 
-  static String errorStoreCommunication(String lang) => lang == 'th' ? 'Error communicating with store.' : (lang == 'en' ? 'Error communicating with store.' : (lang == 'sk' ? 'Chyba pri komunikácii s obchodom.' : 'Chyba při komunikaci s obchodem.'));
-  static String errorPurchaseFailed(String lang) => lang == 'th' ? 'Purchase failed.' : (lang == 'en' ? 'Purchase failed.' : (lang == 'sk' ? 'Nákup sa nepodaril.' : 'Nákup se nezdařil.'));
-  static String errorProductNotFound(String lang) => lang == 'th' ? 'Product not found.' : (lang == 'en' ? 'Product not found.' : (lang == 'sk' ? 'Produkt nebol nájdený.' : 'Produkt nebyl nalezen.'));
-  static String errorRestoreFailed(String lang) => lang == 'th' ? 'Restore purchases failed.' : (lang == 'en' ? 'Restore purchases failed.' : (lang == 'sk' ? 'Obnovenie nákupov zlyhalo.' : 'Obnovení nákupů selhalo.'));
+  static String premiumBenefit2(String lang) => _select(
+        lang,
+        sk: 'Pokročilé fráze',
+        cz: 'Pokročilé fráze',
+        en: 'Advanced phrases',
+        th: 'วลีระดับสูง',
+      );
 
-  static String autoPlayThaiLabel(String lang) => lang == 'th' ? 'Auto-play Thai pronunciation when flipping card' : (lang == 'en' ? 'Auto-play Thai pronunciation when flipping card' : (lang == 'sk' ? 'Automaticky prehrať thajskú výslovnosť pri otočení karty' : 'Automaticky přehrát thajskou výslovnost při otočení karty'));
+  static String premiumBenefit3(String lang) => _select(
+        lang,
+        sk: 'Všetky budúce aktualizácie',
+        cz: 'Všechny budoucí aktualizace',
+        en: 'All future updates',
+        th: 'การอัปเดตในอนาคตทั้งหมด',
+      );
 
-  static String reverseCardDirectionLabel(String lang) => lang == 'th' ? 'Reverse mode (Thai → translation)' : (lang == 'en' ? 'Reverse mode (Thai → translation)' : (lang == 'sk' ? 'Otočený režim (Thajčina → preklad)' : 'Otočený režim (Thajština → překlad)'));
+  static String buyButton(String lang) => _select(
+        lang,
+        sk: 'Kúpiť',
+        cz: 'Koupit',
+        en: 'Buy',
+        th: 'ซื้อ',
+      );
 
-  static String reverseCardDirectionSubtitle(String lang) => lang == 'th' ? 'First you see the Thai word, then the translation' : (lang == 'en' ? 'First you see the Thai word, then the translation' : (lang == 'sk' ? 'Najskôr vidíš thajské slovo, potom preklad' : 'Nejdřív vidíš thajské slovo, potom překlad'));
+  static String restorePurchases(String lang) => _select(
+        lang,
+        sk: 'Obnoviť nákupy',
+        cz: 'Obnovit nákupy',
+        en: 'Restore purchases',
+        th: 'กู้คืนการซื้อ',
+      );
 
-  static String learningHeader(String lang) => lang == 'th' ? 'Learning' : (lang == 'en' ? 'Learning' : (lang == 'sk' ? 'Učenie' : 'Učení'));
+  static String errorStoreCommunication(String lang) => _select(
+        lang,
+        sk: 'Chyba pri komunikácii s obchodom.',
+        cz: 'Chyba při komunikaci s obchodem.',
+        en: 'Error communicating with store.',
+        th: 'เกิดข้อผิดพลาดในการเชื่อมต่อกับร้านค้า',
+      );
+
+  static String errorPurchaseFailed(String lang) => _select(
+        lang,
+        sk: 'Nákup sa nepodaril.',
+        cz: 'Nákup se nezdařil.',
+        en: 'Purchase failed.',
+        th: 'การซื้อไม่สำเร็จ',
+      );
+
+  static String errorProductNotFound(String lang) => _select(
+        lang,
+        sk: 'Produkt nebol nájdený.',
+        cz: 'Produkt nebyl nalezen.',
+        en: 'Product not found.',
+        th: 'ไม่พบสินค้า',
+      );
+
+  static String errorRestoreFailed(String lang) => _select(
+        lang,
+        sk: 'Obnovenie nákupov zlyhalo.',
+        cz: 'Obnovení nákupů selhalo.',
+        en: 'Restore purchases failed.',
+        th: 'การกู้คืนการซื้อไม่สำเร็จ',
+      );
+
+  static String autoPlayThaiLabel(String lang) => _select(
+        lang,
+        sk: 'Automaticky prehrať thajskú výslovnosť pri otočení karty',
+        cz: 'Automaticky přehrát thajskou výslovnost při otočení karty',
+        en: 'Auto-play Thai pronunciation when flipping card',
+        th: 'เล่นเสียงอ่านภาษาไทยอัตโนมัติเมื่อพลิกการ์ด',
+      );
+
+  static String reverseCardDirectionLabel(String lang) => _select(
+        lang,
+        sk: 'Otočený režim (Thajčina → preklad)',
+        cz: 'Otočený režim (Thajština → překlad)',
+        en: 'Reverse mode (Thai → translation)',
+        th: 'โหมดสลับด้าน (ภาษาไทย → คำแปล)',
+      );
+
+  static String reverseCardDirectionSubtitle(String lang) => _select(
+        lang,
+        sk: 'Najskôr vidíš thajské slovo, potom preklad',
+        cz: 'Nejdřív vidíš thajské slovo, potom překlad',
+        en: 'First you see the Thai word, then the translation',
+        th: 'คุณจะเห็นคำภาษาไทยก่อน จากนั้นจึงเห็นคำแปล',
+      );
+
+  static String learningHeader(String lang) => _select(
+        lang,
+        sk: 'Učenie',
+        cz: 'Učení',
+        en: 'Learning',
+        th: 'การเรียนรู้',
+      );
 
   // Onboarding
-  static String onboarding1Title(String lang) => lang == 'th' ? 'Welcome to Thai' : (lang == 'en' ? 'Welcome to Thai' : (lang == 'sk' ? 'Vitaj v Thajčine' : 'Vítej v Thajštině'));
-  static String onboarding1Desc(String lang) => lang == 'th' ? 'This app is designed specifically for you. Learn Thai directly, step by step.' : (lang == 'en' ? 'This app is designed specifically for you. Learn Thai directly, step by step.' : (lang == 'sk' ? 'Táto aplikácia je navrhnutá špeciálne pre Slovákov a Čechov. Uč sa thajčinu priamo zo slovenčiny, bez nutnosti ovládať angličtinu.' : 'Tato aplikace je navržena speciálně pro Čechy a Slováky. Uč se thajštinu přímo z češtiny, bez nutnosti ovládat angličtinu.'));
+  static String onboarding1Title(String lang) => _select(
+        lang,
+        sk: 'Vitaj v Thajčine',
+        cz: 'Vítej v Thajštině',
+        en: 'Welcome to Thai',
+        th: 'ยินดีต้อนรับสู่ภาษาไทย',
+      );
 
-  static String onboarding2Title(String lang) => lang == 'th' ? 'How learning works' : (lang == 'en' ? 'How learning works' : (lang == 'sk' ? 'Ako funguje učenie' : 'Jak funguje učení'));
-  static String onboarding2Desc(String lang) => lang == 'th' ? 'We use flashcards and spaced repetition (SRS). The app reminds you of words exactly when you need to review them, so you remember them forever.' : (lang == 'en' ? 'We use flashcards and spaced repetition (SRS). The app reminds you of words exactly when you need to review them, so you remember them forever.' : (lang == 'sk' ? 'Využívame metódu kartičiek a rozloženého opakovania (SRS). Aplikácia ti pripomenie slovíčka práve vtedy, keď si ich potrebuješ zopakovať, aby si si ich zapamätal navždy.' : 'Využíváme metodu kartiček a rozloženého opakování (SRS). Aplikace ti připomene slovíčka právě tehdy, když si je potřebuješ zopakovat, aby sis je zapamatoval navždy.'));
+  static String onboarding1Desc(String lang) => _select(
+        lang,
+        sk: 'Táto aplikácia je navrhnutá špeciálne pre Slovákov a Čechov. Uč sa thajčinu priamo, krok za krokom.',
+        cz: 'Tato aplikace je navržena speciálně pro Čechy a Slováky. Uč se thajštinu přímo, krok za krokem.',
+        en: 'This app is designed specifically for you. Learn Thai directly, step by step.',
+        th: 'แอปนี้ออกแบบมาเพื่อคุณโดยเฉพาะ เรียนภาษาไทยได้อย่างง่ายดายทีละขั้นตอน',
+      );
 
-  static String onboarding3Title(String lang) => lang == 'th' ? 'Transcription and pronunciation' : (lang == 'en' ? 'Transcription and pronunciation' : (lang == 'sk' ? 'Prepis a výslovnosť' : 'Přepis a výslovnost'));
-  static String onboarding3Desc(String lang) => lang == 'th' ? 'Thai transcription is made practical, not academic. The goal is for you to be able to communicate in Thailand in real life. Click on the speaker to listen to the Thai pronunciation.' : (lang == 'en' ? 'Thai transcription is made practical, not academic. The goal is for you to be able to communicate in Thailand in real life. Click on the speaker to listen to the Thai pronunciation.' : (lang == 'sk' ? 'Thajský prepis je robený prakticky pre Slovákov, nie akademicky. Cieľom je, aby si sa vedel v Thajsku reálne dohovoriť. Klikni na reproduktor a vypočuj si thajskú výslovnosť.' : 'Thajský přepis je dělaný prakticky pro Čechy, ne akademicky. Cílem je, abys se věděl v Thajsku reálně domluvit. Klikni na reproduktor a poslechni si thajskou výslovnost.'));
+  static String onboarding2Title(String lang) => _select(
+        lang,
+        sk: 'Ako funguje učenie',
+        cz: 'Jak funguje učení',
+        en: 'How learning works',
+        th: 'การเรียนรู้ทำงานอย่างไร',
+      );
 
-  static String onboarding4Title(String lang) => lang == 'th' ? 'Chapters and topics' : (lang == 'en' ? 'Chapters and topics' : (lang == 'sk' ? 'Kapitoly a témy' : 'Kapitoly a témata'));
-  static String onboarding4Desc(String lang) => lang == 'th' ? 'The content is divided into clear chapters. You can choose those that interest you first. The actual marking of chapters takes place in the main list.' : (lang == 'en' ? 'The content is divided into clear chapters. You can choose those that interest you first. The actual marking of chapters takes place in the main list.' : (lang == 'sk' ? 'Obsah je rozdelený do prehľadných kapitol. Môžeš si vybrať tie, ktoré ťa zaujímajú ako prvé. Samotné označovanie kapitol prebieha v hlavnom zozname.' : 'Obsah je rozdělen do přehledných kapitol. Můžeš si vybrat ty, které tě zajímají jako první. Samotné označování kapitol probíhá v hlavním seznamu.'));
+  static String onboarding2Desc(String lang) => _select(
+        lang,
+        sk: 'Využívame metódu kartičiek a rozloženého opakovania (SRS). Aplikácia ti pripomenie slovíčka práve vtedy, keď si ich potrebuješ zopakovať.',
+        cz: 'Využíváme metodu kartiček a rozloženého opakování (SRS). Aplikace ti připomene slovíčka právě tehdy, když si je potřebuješ zopakovat.',
+        en: 'We use flashcards and spaced repetition (SRS). The app reminds you of words exactly when you need to review them.',
+        th: 'เราใช้แฟลชการ์ดและการทบทวนแบบเว้นระยะ (SRS) เพื่อช่วยให้คุณจำคำศัพท์ได้อย่างแม่นยำ',
+      );
 
-  static String nextButton(String lang) => lang == 'th' ? 'Next' : (lang == 'en' ? 'Next' : (lang == 'sk' ? 'Ďalej' : 'Dále'));
-  static String continueButton(String lang) => lang == 'th' ? 'ดำเนินการต่อ' : (lang == 'th' ? 'Continue' : (lang == 'en' ? 'Continue' : (lang == 'sk' ? 'Pokračovať' : 'Pokračovat')));
-  static String retryButton(String lang) => lang == 'th' ? 'ลองอีกครั้ง' : (lang == 'en' ? 'Retry' : (lang == 'sk' ? 'Zopakovať' : 'Zopakovat'));
-  static String backButton(String lang) => lang == 'th' ? 'Back' : (lang == 'en' ? 'Back' : (lang == 'sk' ? 'Späť' : 'Zpět'));
-  static String skipButton(String lang) => lang == 'th' ? 'Skip' : (lang == 'en' ? 'Skip' : (lang == 'sk' ? 'Preskočiť' : 'Přeskočit'));
-  static String startLearningButton(String lang) => lang == 'th' ? 'Start learning' : (lang == 'en' ? 'Start learning' : (lang == 'sk' ? 'Začať učiť sa' : 'Začít se učit'));
-  static String viewChaptersButton(String lang) => lang == 'th' ? 'View chapters' : (lang == 'en' ? 'View chapters' : (lang == 'sk' ? 'Pozrieť kapitoly' : 'Prohlédnout kapitoly'));
+  static String onboarding3Title(String lang) => _select(
+        lang,
+        sk: 'Prepis a výslovnosť',
+        cz: 'Přepis a výslovnost',
+        en: 'Transcription and pronunciation',
+        th: 'คำอ่านและการออกเสียง',
+      );
 
-  static String onboardingExampleMeaning(String lang) => lang == 'th' ? 'Hello / Good day' : (lang == 'en' ? 'Hello / Good day' : (lang == 'sk' ? 'Ahoj / Dobrý deň' : 'Ahoj / Dobrý den'));
+  static String onboarding3Desc(String lang) => _select(
+        lang,
+        sk: 'Thajský prepis je robený prakticky, nie akademicky. Cieľom je, aby si sa vedel v Thajsku reálne dohovoriť.',
+        cz: 'Thajský přepis je dělaný prakticky, ne akademicky. Cílem je, abys se věděl v Thajsku reálně domluvit.',
+        en: 'Thai transcription is made practical, not academic. The goal is for you to communicate in Thailand in real life.',
+        th: 'คำอ่านภาษาไทยเน้นการใช้งานจริง เพื่อให้คุณสามารถสื่อสารในชีวิตประจำวันได้',
+      );
+
+  static String onboarding4Title(String lang) => _select(
+        lang,
+        sk: 'Kapitoly a témy',
+        cz: 'Kapitoly a témata',
+        en: 'Chapters and topics',
+        th: 'บทเรียนและหัวข้อ',
+      );
+
+  static String onboarding4Desc(String lang) => _select(
+        lang,
+        sk: 'Obsah je rozdelený do prehľadných kapitol. Môžeš si vybrať tie, ktoré ťa zaujímajú ako prvé.',
+        cz: 'Obsah je rozdělen do přehledných kapitol. Můžeš si vybrat ty, které tě zajímají jako první.',
+        en: 'The content is divided into clear chapters. You can choose those that interest you first.',
+        th: 'เนื้อหาแบ่งออกเป็นบทเรียนที่ชัดเจน คุณสามารถเลือกเรียนเรื่องที่สนใจได้ก่อน',
+      );
+
+  static String nextButton(String lang) => _select(
+        lang,
+        sk: 'Ďalej',
+        cz: 'Dále',
+        en: 'Next',
+        th: 'ถัดไป',
+      );
+
+  static String continueButton(String lang) => _select(
+        lang,
+        sk: 'Pokračovať',
+        cz: 'Pokračovat',
+        en: 'Continue',
+        th: 'ดำเนินการต่อ',
+      );
+
+  static String retryButton(String lang) => _select(
+        lang,
+        sk: 'Zopakovať',
+        cz: 'Zopakovat',
+        en: 'Retry',
+        th: 'ลองอีกครั้ง',
+      );
+
+  static String backButton(String lang) => _select(
+        lang,
+        sk: 'Späť',
+        cz: 'Zpět',
+        en: 'Back',
+        th: 'ย้อนกลับ',
+      );
+
+  static String skipButton(String lang) => _select(
+        lang,
+        sk: 'Preskočiť',
+        cz: 'Přeskočit',
+        en: 'Skip',
+        th: 'ข้าม',
+      );
+
+  static String startLearningButton(String lang) => _select(
+        lang,
+        sk: 'Začať učiť sa',
+        cz: 'Začít se učit',
+        en: 'Start learning',
+        th: 'เริ่มเรียนรู้',
+      );
+
+  static String viewChaptersButton(String lang) => _select(
+        lang,
+        sk: 'Pozrieť kapitoly',
+        cz: 'Prohlédnout kapitoly',
+        en: 'View chapters',
+        th: 'ดูบทเรียน',
+      );
+
+  static String onboardingExampleMeaning(String lang) => _select(
+        lang,
+        sk: 'Ahoj / Dobrý deň',
+        cz: 'Ahoj / Dobrý den',
+        en: 'Hello / Good day',
+        th: 'สวัสดี',
+      );
 
   // Games & Adventure
-  static String matchPairsTitle(String lang) => lang == 'th' ? 'จับคู่!' : (lang == 'en' ? 'Match pairs!' : (lang == 'sk' ? 'Spoj dvojice!' : 'Spoj dvojice!'));
-  static String syllableLegoTitle(String lang) => lang == 'th' ? 'สร้างพยางค์!' : (lang == 'en' ? 'Build syllable!' : (lang == 'sk' ? 'Zostav slabiku!' : 'Sestav slabiku!'));
-  static String listenAndChooseMeaning(String lang) => lang == 'th' ? 'ตั้งใจฟังและเลือกความหมายที่ถูกต้อง' : (lang == 'en' ? 'Listen carefully and choose the right meaning' : (lang == 'sk' ? 'Počúvaj pozorne a vyber správny význam' : 'Poslouchej pozorně a vyber správný význam'));
-  static String arrangeWordsSentence(String lang) => lang == 'th' ? 'แต่งประโยค' : (lang == 'en' ? 'Form a sentence' : (lang == 'sk' ? 'Zlož vetu' : 'Slož větu'));
-  static String showHintGame(String lang) => lang == 'th' ? 'แสดงคำใบ้' : (lang == 'en' ? 'Show hint' : (lang == 'sk' ? 'Zobraziť nápovedu' : 'Zobrazit nápovědu'));
+  static String matchPairsTitle(String lang) => _select(
+        lang,
+        sk: 'Spoj dvojice!',
+        cz: 'Spoj dvojice!',
+        en: 'Match pairs!',
+        th: 'จับคู่!',
+      );
+
+  static String syllableLegoTitle(String lang) => _select(
+        lang,
+        sk: 'Zostav slabiku!',
+        cz: 'Sestav slabiku!',
+        en: 'Build syllable!',
+        th: 'สร้างพยางค์!',
+      );
+
+  static String listenAndChooseMeaning(String lang) => _select(
+        lang,
+        sk: 'Počúvaj pozorne a vyber správny význam',
+        cz: 'Poslouchej pozorně a vyber správný význam',
+        en: 'Listen carefully and choose the right meaning',
+        th: 'ตั้งใจฟังและเลือกความหมายที่ถูกต้อง',
+      );
+
+  static String arrangeWordsSentence(String lang) => _select(
+        lang,
+        sk: 'Zlož vetu',
+        cz: 'Slož větu',
+        en: 'Form a sentence',
+        th: 'แต่งประโยค',
+      );
+
+  static String showHintGame(String lang) => _select(
+        lang,
+        sk: 'Zobraziť nápovedu',
+        cz: 'Zobrazit nápovědu',
+        en: 'Show hint',
+        th: 'แสดงคำใบ้',
+      );
 
   // Cloud Backup
-  static String cloudBackup(String lang) => lang == 'th' ? 'บัญชี Google และสำรองข้อมูล' : (lang == 'en' ? 'Google Account & Cloud Backup' : (lang == 'sk' ? 'Google účet a záloha v cloude' : 'Google účet a záloha v cloudu'));
-  static String signInGoogle(String lang) => lang == 'th' ? 'ลงชื่อเข้าใช้ด้วย Google' : (lang == 'en' ? 'Sign in with Google' : (lang == 'sk' ? 'Prihlásiť sa cez Google' : 'Přihlásit se přes Google'));
-  static String signOut(String lang) => lang == 'th' ? 'ออกจากระบบ' : (lang == 'en' ? 'Sign Out' : (lang == 'sk' ? 'Odhlásiť sa' : 'Odhlásit se'));
-  static String lastBackup(String lang) => lang == 'th' ? 'สำรองข้อมูลล่าสุด' : (lang == 'en' ? 'Last backup' : (lang == 'sk' ? 'Posledná záloha' : 'Poslední záloha'));
-  static String backupToDrive(String lang) => lang == 'th' ? 'สำรองข้อมูลไปยัง Google Drive' : (lang == 'en' ? 'Backup to Google Drive' : (lang == 'sk' ? 'Zálohovať na Google Drive' : 'Zálohovat na Google Drive'));
-  static String restoreFromDrive(String lang) => lang == 'th' ? 'กู้คืนจาก Google Drive' : (lang == 'en' ? 'Restore from Google Drive' : (lang == 'sk' ? 'Obnoviť z Google Drive' : 'Obnovit z Google Drive'));
-  static String restoreConfirmation(String lang) => lang == 'th' ? 'คุณแน่ใจหรือไม่ว่าต้องการกู้คืนข้อมูล? ซึ่งจะเขียนทับความคืบหน้าปัจจุบันของคุณ' : (lang == 'en' ? 'Are you sure you want to restore? This will overwrite current progress.' : (lang == 'sk' ? 'Ste si istí, že chcete obnoviť dáta? Toto prepíše váš aktuálny postup.' : 'Jste si jisti, že chcete obnovit data? Toto přepíše váš aktuální postup.'));
-  static String cancel(String lang) => lang == 'th' ? 'ยกเลิก' : (lang == 'en' ? 'Cancel' : (lang == 'sk' ? 'Zrušiť' : 'Zrušit'));
-  static String restore(String lang) => lang == 'th' ? 'กู้คืน' : (lang == 'en' ? 'Restore' : (lang == 'sk' ? 'Obnoviť' : 'Obnovit'));
-  static String backupSuccess(String lang) => lang == 'th' ? 'สำรองข้อมูลสำเร็จ' : (lang == 'en' ? 'Backup successful' : (lang == 'sk' ? 'Záloha úspešná' : 'Záloha úspěšná'));
-  static String backupError(String lang) => lang == 'th' ? 'เกิดข้อผิดพลาดในการสำรองข้อมูล' : (lang == 'en' ? 'Backup failed' : (lang == 'sk' ? 'Chyba pri zálohovaní' : 'Chyba při zálohování'));
-  static String restoreSuccess(String lang) => lang == 'th' ? 'กู้คืนข้อมูลสำเร็จ' : (lang == 'en' ? 'Restore successful' : (lang == 'sk' ? 'Obnova úspešná' : 'Obnova úspěšná'));
-  static String restoreError(String lang) => lang == 'th' ? 'เกิดข้อผิดพลาดในการกู้คืนข้อมูล' : (lang == 'en' ? 'Restore failed' : (lang == 'sk' ? 'Chyba pri obnove' : 'Chyba při obnově'));
-  static String listeningEarsTitle(String lang) => lang == 'th' ? 'หูของคัมซีก' : (lang == 'en' ? 'Kamzik\'s Ear' : (lang == 'sk' ? 'Ucho Kamzíka' : 'Ucho Kamzíka'));
-  static String syllableSlotInitial(String lang) => lang == 'th' ? 'พยัญชนะต้น' : (lang == 'en' ? 'Initial' : (lang == 'sk' ? 'Začiatočná' : 'Počáteční'));
-  static String syllableSlotVowel(String lang) => lang == 'th' ? 'สระ' : (lang == 'en' ? 'Vowel' : (lang == 'sk' ? 'Samohláska' : 'Samohláska'));
-  static String syllableSlotFinal(String lang) => lang == 'th' ? 'ตัวสะกด' : (lang == 'en' ? 'Final' : (lang == 'sk' ? 'Koncová' : 'Koncová'));
-  static String syllableSlotTone(String lang) => lang == 'th' ? 'วรรณยุกต์' : (lang == 'en' ? 'Tone' : (lang == 'sk' ? 'Tón' : 'Tón'));
-  static String victoryGoodJob(String lang) => lang == 'th' ? 'Great job!' : (lang == 'en' ? 'Great job!' : (lang == 'sk' ? 'Skvelá práca!' : 'Skvělá práce!'));
-  static String victorySubtext(String lang) => lang == 'th' ? 'See what you learned today' : (lang == 'en' ? 'See what you learned today' : (lang == 'sk' ? 'Pozri sa, čo si sa dnes naučil' : 'Podívej se, co ses dnes naučil'));
-  static String newWordHeader(String lang) => lang == 'th' ? 'New word! Tap to play' : (lang == 'en' ? 'New word! Tap to play' : (lang == 'sk' ? 'Nové slovo! Ťukni pre prehratie' : 'Nové slovo! Klepni pro přehrání'));
-  static String howToWrite(String lang) => lang == 'th' ? 'How to write:' : (lang == 'en' ? 'How to write:' : (lang == 'sk' ? 'Ako sa píše:' : 'Jak se píše:'));
-  static String continueJourney(String lang) => lang == 'th' ? 'Continue journey' : (lang == 'en' ? 'Continue journey' : (lang == 'sk' ? 'Pokračovať v ceste' : 'Pokračovat v cestě'));
+  static String cloudBackup(String lang) => _select(
+        lang,
+        sk: 'Google účet a záloha v cloude',
+        cz: 'Google účet a záloha v cloudu',
+        en: 'Google Account & Cloud Backup',
+        th: 'บัญชี Google และสำรองข้อมูล',
+      );
+
+  static String signInGoogle(String lang) => _select(
+        lang,
+        sk: 'Prihlásiť sa cez Google',
+        cz: 'Přihlásit se přes Google',
+        en: 'Sign in with Google',
+        th: 'ลงชื่อเข้าใช้ด้วย Google',
+      );
+
+  static String signOut(String lang) => _select(
+        lang,
+        sk: 'Odhlásiť sa',
+        cz: 'Odhlásit se',
+        en: 'Sign Out',
+        th: 'ออกจากระบบ',
+      );
+
+  static String lastBackup(String lang) => _select(
+        lang,
+        sk: 'Posledná záloha',
+        cz: 'Poslední záloha',
+        en: 'Last backup',
+        th: 'สำรองข้อมูลล่าสุด',
+      );
+
+  static String backupToDrive(String lang) => _select(
+        lang,
+        sk: 'Zálohovať na Google Drive',
+        cz: 'Zálohovat na Google Drive',
+        en: 'Backup to Google Drive',
+        th: 'สำรองข้อมูลไปยัง Google Drive',
+      );
+
+  static String restoreFromDrive(String lang) => _select(
+        lang,
+        sk: 'Obnoviť z Google Drive',
+        cz: 'Obnovit z Google Drive',
+        en: 'Restore from Google Drive',
+        th: 'กู้คืนจาก Google Drive',
+      );
+
+  static String restoreConfirmation(String lang) => _select(
+        lang,
+        sk: 'Ste si istí, že chcete obnoviť dáta? Toto prepíše váš aktuálny postup.',
+        cz: 'Jste si jisti, že chcete obnovit data? Toto přepíše váš aktuální postup.',
+        en: 'Are you sure you want to restore? This will overwrite current progress.',
+        th: 'คุณแน่ใจหรือไม่ว่าต้องการกู้คืนข้อมูล? ซึ่งจะเขียนทับความคืบหน้าปัจจุบันของคุณ',
+      );
+
+  static String cancel(String lang) => _select(
+        lang,
+        sk: 'Zrušiť',
+        cz: 'Zrušit',
+        en: 'Cancel',
+        th: 'ยกเลิก',
+      );
+
+  static String restore(String lang) => _select(
+        lang,
+        sk: 'Obnoviť',
+        cz: 'Obnovit',
+        en: 'Restore',
+        th: 'กู้คืน',
+      );
+
+  static String backupSuccess(String lang) => _select(
+        lang,
+        sk: 'Záloha úspešná',
+        cz: 'Záloha úspěšná',
+        en: 'Backup successful',
+        th: 'สำรองข้อมูลสำเร็จ',
+      );
+
+  static String backupError(String lang) => _select(
+        lang,
+        sk: 'Chyba pri zálohovaní',
+        cz: 'Chyba při zálohování',
+        en: 'Backup failed',
+        th: 'เกิดข้อผิดพลาดในการสำรองข้อมูล',
+      );
+
+  static String restoreSuccess(String lang) => _select(
+        lang,
+        sk: 'Obnova úspešná',
+        cz: 'Obnova úspěšná',
+        en: 'Restore successful',
+        th: 'กู้คืนข้อมูลสำเร็จ',
+      );
+
+  static String restoreError(String lang) => _select(
+        lang,
+        sk: 'Chyba pri obnove',
+        cz: 'Chyba při obnově',
+        en: 'Restore failed',
+        th: 'เกิดข้อผิดพลาดในการกู้คืนข้อมูล',
+      );
+
+  static String listeningEarsTitle(String lang) => _select(
+        lang,
+        sk: 'Ucho Kamzíka',
+        cz: 'Ucho Kamzíka',
+        en: 'Kamzik\'s Ear',
+        th: 'หูของคัมซีก',
+      );
+
+  static String syllableSlotInitial(String lang) => _select(
+        lang,
+        sk: 'Začiatočná',
+        cz: 'Počáteční',
+        en: 'Initial',
+        th: 'พยัญชนะต้น',
+      );
+
+  static String syllableSlotVowel(String lang) => _select(
+        lang,
+        sk: 'Samohláska',
+        cz: 'Samohláska',
+        en: 'Vowel',
+        th: 'สระ',
+      );
+
+  static String syllableSlotFinal(String lang) => _select(
+        lang,
+        sk: 'Koncová',
+        cz: 'Koncová',
+        en: 'Final',
+        th: 'ตัวสะกด',
+      );
+
+  static String syllableSlotTone(String lang) => _select(
+        lang,
+        sk: 'Tón',
+        cz: 'Tón',
+        en: 'Tone',
+        th: 'วรรณยุกต์',
+      );
+
+  static String victoryGoodJob(String lang) => _select(
+        lang,
+        sk: 'Skvelá práca!',
+        cz: 'Skvělá práce!',
+        en: 'Great job!',
+        th: 'ทำได้ดีมาก!',
+      );
+
+  static String victorySubtext(String lang) => _select(
+        lang,
+        sk: 'Pozri sa, čo si sa dnes naučil',
+        cz: 'Podívej se, co ses dnes naučil',
+        en: 'See what you learned today',
+        th: 'ดูสิ่งที่คุณได้เรียนรู้ในวันนี้',
+      );
+
+  static String newWordHeader(String lang) => _select(
+        lang,
+        sk: 'Nové slovo! Ťukni pre prehratie',
+        cz: 'Nové slovo! Klepni pro přehrání',
+        en: 'New word! Tap to play',
+        th: 'คำใหม่! แตะเพื่อฟังเสียง',
+      );
+
+  static String howToWrite(String lang) => _select(
+        lang,
+        sk: 'Ako sa píše:',
+        cz: 'Jak se píše:',
+        en: 'How to write:',
+        th: 'วิธีเขียน:',
+      );
+
+  static String continueJourney(String lang) => _select(
+        lang,
+        sk: 'Pokračovať v ceste',
+        cz: 'Pokračovat v cestě',
+        en: 'Continue journey',
+        th: 'เดินทางต่อ',
+      );
+
   static String practicedWordsCount(String lang, int count, int total) =>
-      lang == 'th' ? '$count/$total practiced' : (lang == 'th' ? 'ฝึกฝนแล้ว $count/$total' : (lang == 'en' ? '$count/$total practiced' : (lang == 'sk' ? '$count/$total precvičené' : '$count/$total procvičeno')));
+      _select(
+        lang,
+        sk: '$count/$total precvičené',
+        cz: '$count/$total procvičeno',
+        en: '$count/$total practiced',
+        th: 'ฝึกฝนแล้ว $count/$total',
+      );
 
-  static String strokeGuideTitle(String lang) =>
-      lang == 'th' ? 'How to write this character:' : (lang == 'th' ? 'วิธีเขียนตัวอักษรนี้:' : (lang == 'en' ? 'How to write this character:' : (lang == 'sk' ? 'Ako písať tento znak:' : 'Jak psát tento znak:')));
+  static String strokeGuideTitle(String lang) => _select(
+        lang,
+        sk: 'Ako písať tento znak:',
+        cz: 'Jak psát tento znak:',
+        en: 'How to write this character:',
+        th: 'วิธีเขียนตัวอักษรนี้:',
+      );
 
-  static String strokeGuideInstructions(String lang) => lang == 'th' ? 'Start with a small circle (loop) at point 1 and draw a smooth stroke in the direction of the arrow.' : (lang == 'en' ? 'Start with a small circle (loop) at point 1 and draw a smooth stroke in the direction of the arrow.' : (lang == 'sk' ? 'Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.' : 'Začni malým kroužkem (smyčkou) v bodě 1 a táhni plynulým tahem ve směru šipky.'));
+  static String strokeGuideInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.',
+        cz: 'Začni malým kroužkem (smyčkou) v bodě 1 a táhni plynulým tahem ve směru šipky.',
+        en: 'Start with a small circle (loop) at point 1 and draw a smooth stroke in the direction of the arrow.',
+        th: 'เริ่มต้นด้วยวงกลมเล็ก ๆ ที่จุด 1 แล้วลากเส้นตามทิศทางของลูกศร',
+      );
 
-  static String strokeGuideVowelInstructions(String lang) => lang == 'th' ? 'Start at point 1 and draw a smooth stroke in the direction of the arrow.' : (lang == 'en' ? 'Start at point 1 and draw a smooth stroke in the direction of the arrow.' : (lang == 'sk' ? 'Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.' : 'Začni v bodě 1 a táhni plynulým tahem ve směru šipky.'));
+  static String strokeGuideVowelInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni v bode 1 a ťahaj plynulým ťahom v smere šípky.',
+        cz: 'Začni v bodě 1 a táhni plynulým tahem ve směru šipky.',
+        en: 'Start at point 1 and draw a smooth stroke in the direction of the arrow.',
+        th: 'เริ่มต้นที่จุด 1 แล้วลากเส้นตามทิศทางของลูกศร',
+      );
 
-  static String strokeGuideKoKaiInstructions(String lang) => lang == 'th' ? 'Start at the bottom left at point 1, draw upwards, create a beak and curve downwards.' : (lang == 'en' ? 'Start at the bottom left at point 1, draw upwards, create a beak and curve downwards.' : (lang == 'sk' ? 'Začni vľavo dole v bode 1, ťahaj hore, vytvor zobáčik a oblúkom dole.' : 'Začni vlevo dole v bodě 1, táhni nahoru, vytvoř zobáček a obloukem dolů.'));
+  static String strokeGuideKoKaiInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni vľavo dole v bode 1, ťahaj hore, vytvor zobáčik a oblúkom dole.',
+        cz: 'Začni vlevo dole v bodě 1, táhni nahoru, vytvoř zobáček a obloukem dolů.',
+        en: 'Start at the bottom left at point 1, draw upwards, create a beak and curve downwards.',
+        th: 'เริ่มต้นจากด้านล่างซ้ายที่จุด 1 ลากขึ้น ทำจะงอยปาก แล้วโค้งลงมา',
+      );
 
-  static String clearCanvasButton(String lang) =>
-      lang == 'th' ? 'Clear' : (lang == 'th' ? 'ล้าง' : (lang == 'en' ? 'Clear' : (lang == 'sk' ? 'Zmazať' : 'Smazat')));
+  static String clearCanvasButton(String lang) => _select(
+        lang,
+        sk: 'Zmazať',
+        cz: 'Smazat',
+        en: 'Clear',
+        th: 'ล้าง',
+      );
 
-  static String nextCharButton(String lang) =>
-      lang == 'th' ? 'Next character' : (lang == 'th' ? 'ตัวอักษรต่อไป' : (lang == 'en' ? 'Next character' : (lang == 'sk' ? 'Ďalší znak' : 'Další znak')));
+  static String nextCharButton(String lang) => _select(
+        lang,
+        sk: 'Ďalší znak',
+        cz: 'Další znak',
+        en: 'Next character',
+        th: 'ตัวอักษรต่อไป',
+      );
 
-  static String drawCharPrompt(String lang, String char) =>
-      lang == 'th' ? 'Draw character: $char' : (lang == 'th' ? 'วาดตัวอักษร: $char' : (lang == 'en' ? 'Draw character: $char' : (lang == 'sk' ? 'Nakresli znak: $char' : 'Nakresli znak: $char')));
+  static String drawCharPrompt(String lang, String char) => _select(
+        lang,
+        sk: 'Nakresli znak: $char',
+        cz: 'Nakresli znak: $char',
+        en: 'Draw character: $char',
+        th: 'วาดตัวอักษร: $char',
+      );
 
-  static String drawWordCharPrompt(String lang, String word) =>
-      lang == 'th' ? 'Draw character for word: $word' : (lang == 'th' ? 'วาดตัวอักษรสำหรับคำ: $word' : (lang == 'en' ? 'Draw character for word: $word' : (lang == 'sk' ? 'Nakresli znak pre slovo: $word' : 'Nakresli znak pro slovo: $word')));
+  static String drawWordCharPrompt(String lang, String word) => _select(
+        lang,
+        sk: 'Nakresli znak pre slovo: $word',
+        cz: 'Nakresli znak pro slovo: $word',
+        en: 'Draw character for word: $word',
+        th: 'วาดตัวอักษรสำหรับคำ: $word',
+      );
 
-    static String wrongAnswerWithDetail(String lang, String detail) => lang == 'th' ? 'คำตอบที่ผิด: $detail' : (lang == 'en' ? 'Wrong answer: $detail' : (lang == 'sk' ? 'Nesprávna odpoveď: $detail' : 'Nesprávná odpověď: $detail'));
-    static String questionProgress(String lang, int index, int total) => lang == 'th' ? 'คำถาม $index จาก $total' : (lang == 'en' ? 'Question $index of $total' : (lang == 'sk' ? 'Otázka $index z $total' : 'Otázka $index z $total'));
-  static String noQuestionsInLesson(String lang) => lang == 'th' ? 'ไม่มีคำถามในบทเรียนนี้' : (lang == 'en' ? 'No questions in this lesson.' : (lang == 'sk' ? 'Žiadne otázky v tejto lekcii.' : 'Žádné otázky v této lekci.'));
+  static String wrongAnswerWithDetail(String lang, String detail) => _select(
+        lang,
+        sk: 'Nesprávna odpoveď: $detail',
+        cz: 'Nesprávná odpověď: $detail',
+        en: 'Wrong answer: $detail',
+        th: 'คำตอบที่ผิด: $detail',
+      );
+
+  static String questionProgress(String lang, int index, int total) => _select(
+        lang,
+        sk: 'Otázka $index z $total',
+        cz: 'Otázka $index z $total',
+        en: 'Question $index of $total',
+        th: 'คำถาม $index จาก $total',
+      );
+
+  static String noQuestionsInLesson(String lang) => _select(
+        lang,
+        sk: 'Žiadne otázky v tejto lekcii.',
+        cz: 'Žádné otázky v této lekci.',
+        en: 'No questions in this lesson.',
+        th: 'ไม่มีคำถามในบทเรียนนี้',
+      );
 
   static String localizeClass(String c, String lang) {
     final lower = c.toLowerCase();
     if (lower == 'mid' || lower == 'stredná' || lower == 'střední') {
-      return lang == 'th' ? 'Middle class (กลาง)' : (lang == 'en' ? 'Middle class (กลาง)' : (lang == 'sk' ? 'Stredná trieda (กลาง)' : 'Střední třída (กลาง)'));
+      return _select(
+        lang,
+        sk: 'Stredná trieda (กลาง)',
+        cz: 'Střední třída (กลาง)',
+        en: 'Middle class (กลาง)',
+        th: 'อักษรกลาง',
+      );
     }
     if (lower == 'high' || lower == 'vysoká') {
-      return lang == 'th' ? 'High class (สูง)' : (lang == 'en' ? 'High class (สูง)' : (lang == 'sk' ? 'Vysoká trieda (สูง)' : 'Vysoká třída (สูง)'));
+      return _select(
+        lang,
+        sk: 'Vysoká trieda (สูง)',
+        cz: 'Vysoká třída (สูง)',
+        en: 'High class (สูง)',
+        th: 'อักษรสูง',
+      );
     }
     if (lower == 'low' || lower == 'nízka' || lower == 'nízká') {
-      return lang == 'th' ? 'Low class (ต่ำ)' : (lang == 'en' ? 'Low class (ต่ำ)' : (lang == 'sk' ? 'Nízka trieda (ต่ำ)' : 'Nízká třída (ต่ำ)'));
+      return _select(
+        lang,
+        sk: 'Nízka trieda (ต่ำ)',
+        cz: 'Nízká třída (ต่ำ)',
+        en: 'Low class (ต่ำ)',
+        th: 'อักษรต่ำ',
+      );
     }
     return c;
   }
 
   static String localizeConsonantExplanation(String text, String lang) {
     if (text.isEmpty) return '';
-    // Strip any English text after | or /
     String cleaned = text.split('|')[0].split('/')[0].trim();
-    if (lang == 'en') return cleaned; // Already basically English before translation
+    if (lang == 'en') return cleaned;
     if (lang == 'sk') {
       cleaned = cleaned
           .replaceAll('Střední souhláska', 'Stredná spoluhláska')
@@ -307,7 +1340,7 @@ class AppTexts {
     if (cleaned.endsWith('.')) {
       cleaned = cleaned.substring(0, cleaned.length - 1).trim();
     }
-    if (lang == 'en') return cleaned; // Already basically English before translation
+    if (lang == 'en') return cleaned;
     if (lang == 'sk') {
       cleaned = cleaned
           .replaceAll('Krátké', 'Krátke')

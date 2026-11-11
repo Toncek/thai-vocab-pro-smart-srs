@@ -78,25 +78,27 @@ class _SyllableBuilderWidgetState extends State<SyllableBuilderWidget> {
     }
   }
 
-
   void _checkCompletion() {
     if (slots.every((s) => s.tile != null) || remainingTiles.isEmpty) {
       // Build the string based on Thai visual order:
       // Left vowel (if any), Initial Consonant, Top/Bottom Vowel, Tone Mark, Final Consonant, Right Vowel.
-      // But for simplicity of validation and typical Thai spelling order, 
+      // But for simplicity of validation and typical Thai spelling order,
       // let's assume we can just check if the components match the target word.
       // Actually, if we just assemble them in visual order:
       String assembled = '';
-      
-      String? initial = slots.firstWhere((s) => s.type == SlotType.initialConsonant).tile;
+
+      String? initial =
+          slots.firstWhere((s) => s.type == SlotType.initialConsonant).tile;
       String? vowel = slots.firstWhere((s) => s.type == SlotType.vowel).tile;
-      String? finalCons = slots.firstWhere((s) => s.type == SlotType.finalConsonant).tile;
+      String? finalCons =
+          slots.firstWhere((s) => s.type == SlotType.finalConsonant).tile;
       String? tone = slots.firstWhere((s) => s.type == SlotType.toneMark).tile;
-      
+
       // Basic heuristic for visual string assembly for Thai
       // If vowel has left part (เ, แ, โ, ใ, ไ), it goes before initial consonant
-      bool isLeftVowel = vowel != null && ['เ', 'แ', 'โ', 'ใ', 'ไ'].contains(vowel);
-      
+      bool isLeftVowel =
+          vowel != null && ['เ', 'แ', 'โ', 'ใ', 'ไ'].contains(vowel);
+
       if (isLeftVowel) {
         assembled += vowel;
         assembled += initial ?? '';
@@ -111,7 +113,7 @@ class _SyllableBuilderWidgetState extends State<SyllableBuilderWidget> {
         assembled += tone ?? '';
         assembled += finalCons ?? '';
       }
-      
+
       bool isCorrect = assembled == widget.targetWord;
       widget.onWordCompleted(isCorrect);
     }
@@ -166,7 +168,9 @@ class _SyllableBuilderWidgetState extends State<SyllableBuilderWidget> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: isSelected ? Colors.blue : Colors.blue.withValues(alpha: 0.2),
-          border: isSelected ? Border.all(color: Colors.blueAccent, width: 2) : null,
+          border: isSelected
+              ? Border.all(color: Colors.blueAccent, width: 2)
+              : null,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(

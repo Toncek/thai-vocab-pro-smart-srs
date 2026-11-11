@@ -37,7 +37,8 @@ class ReviewItem {
 class Sm2Scheduler {
   const Sm2Scheduler();
 
-  ReviewItem calculateNextReview(ReviewItem item, ReviewRating rating, {DateTime? now}) {
+  ReviewItem calculateNextReview(ReviewItem item, ReviewRating rating,
+      {DateTime? now}) {
     now ??= DateTime.now();
 
     int q;
@@ -56,7 +57,8 @@ class Sm2Scheduler {
         break;
     }
 
-    double newEaseFactor = item.easeFactor + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+    double newEaseFactor =
+        item.easeFactor + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
     newEaseFactor = math.max(1.3, newEaseFactor);
 
     int newRepetitionNumber;
@@ -71,7 +73,7 @@ class Sm2Scheduler {
     } else {
       // Hard, Good, Easy
       newRepetitionNumber = item.repetitionNumber + 1;
-      
+
       if (newRepetitionNumber == 1) {
         newIntervalDays = 1;
       } else if (newRepetitionNumber == 2) {

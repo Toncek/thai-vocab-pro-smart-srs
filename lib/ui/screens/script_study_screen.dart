@@ -31,7 +31,9 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
   Future<void> _loadCurriculum() async {
     final repo = ref.read(vocabRepositoryProvider);
     final curriculum = await repo.getScriptCurriculum();
-    final matches = curriculum.consonants.where((c) => widget.module.consonants.contains(c.char)).toList();
+    final matches = curriculum.consonants
+        .where((c) => widget.module.consonants.contains(c.char))
+        .toList();
     setState(() {
       _consonants = matches;
     });
@@ -93,7 +95,8 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                             vowelPattern: "a",
                             finalConsonant: "",
                             toneMark: "",
-                            transcribedSyllable: '${_consonants[_currentIndex].initial}a',
+                            transcribedSyllable:
+                                '${_consonants[_currentIndex].initial}a',
                           ),
                           onAnswer: (_) => _nextStep(),
                         ),

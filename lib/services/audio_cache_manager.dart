@@ -11,12 +11,12 @@ final audioCacheManagerProvider = Provider<AudioCacheManager>((ref) {
 
 class AudioCacheManager {
   final Map<String, Uint8List> _memoryCache = {};
-  
+
   // Hooks for testing
   Future<Uint8List?> Function(String word, double rate) networkFetcher;
   Future<Uint8List> Function(String word, double rate) fallbackGenerator;
   Future<Directory> Function() directoryProvider;
-  
+
   AudioCacheManager({
     Future<Uint8List?> Function(String, double)? networkFetcher,
     Future<Uint8List> Function(String, double)? fallbackGenerator,
@@ -25,12 +25,14 @@ class AudioCacheManager {
         fallbackGenerator = fallbackGenerator ?? _defaultFallbackGenerator,
         directoryProvider = directoryProvider ?? getTemporaryDirectory;
 
-  static Future<Uint8List?> _defaultNetworkFetcher(String word, double rate) async {
+  static Future<Uint8List?> _defaultNetworkFetcher(
+      String word, double rate) async {
     // In a real app, this would fetch from a network endpoint
-    return null; 
+    return null;
   }
 
-  static Future<Uint8List> _defaultFallbackGenerator(String word, double rate) async {
+  static Future<Uint8List> _defaultFallbackGenerator(
+      String word, double rate) async {
     // Generate some fallback TTS audio or empty bytes
     return Uint8List(0);
   }

@@ -19,12 +19,14 @@ class SrsHeatCalendarService {
     return 4;
   }
 
-  int calculateStreak(List<DailyActivityRecord> records, DateTime referenceDate) {
+  int calculateStreak(
+      List<DailyActivityRecord> records, DateTime referenceDate) {
     if (records.isEmpty) return 0;
 
     // Normalize reference date to start of day
-    final refDate = DateTime(referenceDate.year, referenceDate.month, referenceDate.day);
-    
+    final refDate =
+        DateTime(referenceDate.year, referenceDate.month, referenceDate.day);
+
     // Sort records descending by date
     final sortedRecords = records.toList()
       ..sort((a, b) => b.date.compareTo(a.date));
@@ -38,15 +40,15 @@ class SrsHeatCalendarService {
 
     int streak = 0;
     DateTime expectedDate = refDate;
-    
+
     DateTime mostRecentActiveDate = DateTime(
       validRecords.first.date.year,
       validRecords.first.date.month,
       validRecords.first.date.day,
     );
-    
+
     final differenceToRef = refDate.difference(mostRecentActiveDate).inDays;
-    
+
     if (differenceToRef > 1) {
       // Streak broken (last activity was > 1 day ago)
       return 0;
@@ -59,13 +61,14 @@ class SrsHeatCalendarService {
     DateTime? lastProcessedDate;
 
     for (var record in validRecords) {
-      final recordDate = DateTime(record.date.year, record.date.month, record.date.day);
-      
+      final recordDate =
+          DateTime(record.date.year, record.date.month, record.date.day);
+
       // Skip if we already processed this date (in case of multiple records per day)
       if (lastProcessedDate == recordDate) {
         continue;
       }
-      
+
       if (recordDate == expectedDate) {
         streak++;
         expectedDate = expectedDate.subtract(const Duration(days: 1));
@@ -80,11 +83,13 @@ class SrsHeatCalendarService {
 
   /// Generates a yearly matrix (List of 52 or 53 weeks, each a List of 7 DailyActivityRecords).
   /// Empty days are represented by records with reviewCount = 0.
-  List<List<DailyActivityRecord>> generateYearlyMatrix(List<DailyActivityRecord> records, int year) {
+  List<List<DailyActivityRecord>> generateYearlyMatrix(
+      List<DailyActivityRecord> records, int year) {
     // Map dates to records for O(1) lookup
     final Map<DateTime, DailyActivityRecord> recordMap = {};
     for (var record in records) {
-      final date = DateTime(record.date.year, record.date.month, record.date.day);
+      final date =
+          DateTime(record.date.year, record.date.month, record.date.day);
       recordMap[date] = record;
     }
 
@@ -92,22 +97,22 @@ class SrsHeatCalendarService {
     List<DailyActivityRecord> currentWeek = [];
 
     DateTime currentDate = DateTime(year, 1, 1);
-    
+
     // Add padding for the first week to align with Sunday start
     // In Dart DateTime, 1 is Monday, 7 is Sunday.
     int startDayOfWeek = currentDate.weekday;
-    int padDays = startDayOfWeek == 7 ? 0 : startDayOfWeek; 
-    
+    int padDays = startDayOfWeek == 7 ? 0 : startDayOfWeek;
+
     for (int i = 0; i < padDays; i++) {
-        currentWeek.add(DailyActivityRecord(
-            date: currentDate.subtract(Duration(days: padDays - i)),
-            reviewCount: 0,
-            averageAccuracy: 0.0,
-        ));
+      currentWeek.add(DailyActivityRecord(
+        date: currentDate.subtract(Duration(days: padDays - i)),
+        reviewCount: 0,
+        averageAccuracy: 0.0,
+      ));
     }
 
     while (currentDate.year == year) {
-      final record = recordMap[currentDate] ?? 
+      final record = recordMap[currentDate] ??
           DailyActivityRecord(
             date: currentDate,
             reviewCount: 0,
@@ -128,9 +133,9 @@ class SrsHeatCalendarService {
     if (currentWeek.isNotEmpty) {
       while (currentWeek.length < 7) {
         currentWeek.add(DailyActivityRecord(
-            date: currentDate,
-            reviewCount: 0,
-            averageAccuracy: 0.0,
+          date: currentDate,
+          reviewCount: 0,
+          averageAccuracy: 0.0,
         ));
         currentDate = currentDate.add(const Duration(days: 1));
       }

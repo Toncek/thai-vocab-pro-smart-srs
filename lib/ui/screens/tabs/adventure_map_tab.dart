@@ -25,7 +25,8 @@ class AdventureMapTabWidget extends ConsumerStatefulWidget {
   const AdventureMapTabWidget({super.key});
 
   @override
-  ConsumerState<AdventureMapTabWidget> createState() => _AdventureMapTabWidgetState();
+  ConsumerState<AdventureMapTabWidget> createState() =>
+      _AdventureMapTabWidgetState();
 }
 
 class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
@@ -35,7 +36,8 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => ref.read(storyServiceProvider).migrateLegacyCompletedNodes());
+    Future.microtask(
+        () => ref.read(storyServiceProvider).migrateLegacyCompletedNodes());
   }
 
   void _scrollToActiveNode(String activeNodeKey) {
@@ -61,7 +63,9 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
     final chaptersAsync = ref.watch(homeChaptersProvider);
     final streakAsync = ref.watch(streakProvider);
     final streak = streakAsync.value ?? 0;
-    final completedNodes = ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ?? [];
+    final completedNodes =
+        ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ??
+            [];
     final storyRepo = ref.watch(storyContentRepositoryProvider);
     final lang = ref.watch(languageProvider);
 
@@ -148,39 +152,52 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                           children: [
                             const Text(
                               '🇹🇭 Thajčina',
-                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  fontSize: 24, fontWeight: FontWeight.bold),
                             ),
                             const Spacer(),
                             IconButton(
-                              icon: const Icon(Icons.people_alt_rounded, color: Colors.teal),
+                              icon: const Icon(Icons.people_alt_rounded,
+                                  color: Colors.teal),
                               tooltip: 'Postavy',
                               onPressed: () => NpcRapportSheet.show(context),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.book_outlined, color: Colors.teal),
+                              icon: const Icon(Icons.book_outlined,
+                                  color: Colors.teal),
                               tooltip: 'Denník',
                               onPressed: () => TravelJournalSheet.show(context),
                             ),
                             const SizedBox(width: 4),
-                            const Icon(Icons.emoji_events, color: Colors.amber, size: 20),
+                            const Icon(Icons.emoji_events,
+                                color: Colors.amber, size: 20),
                             const SizedBox(width: 2),
                             Text(
                               '${completedNodes.length}',
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.amber),
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.amber),
                             ),
                             const SizedBox(width: 6),
-                            const Icon(Icons.local_fire_department, color: Colors.orange, size: 20),
+                            const Icon(Icons.local_fire_department,
+                                color: Colors.orange, size: 20),
                             const SizedBox(width: 2),
                             Text(
                               '$streak',
-                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.orange),
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.orange),
                             ),
                             const SizedBox(width: 8),
                             IconButton(
-                              icon: const Icon(Icons.settings, color: Colors.grey),
+                              icon: const Icon(Icons.settings,
+                                  color: Colors.grey),
                               onPressed: () => Navigator.push(
                                 context,
-                                MaterialPageRoute(builder: (_) => const AboutScreen()),
+                                MaterialPageRoute(
+                                    builder: (_) => const AboutScreen()),
                               ),
                             ),
                           ],
@@ -192,8 +209,11 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         speechText: 'Kam skočíme dnes? Vyber si políčko!',
                       ),
                       FutureBuilder<List<Word>>(
-                        future: ref.read(vocabRepositoryProvider).getMemoryEchoWords(
-                              accessibleChapterIds: chapters.map((c) => c.chapter.id).toList(),
+                        future: ref
+                            .read(vocabRepositoryProvider)
+                            .getMemoryEchoWords(
+                              accessibleChapterIds:
+                                  chapters.map((c) => c.chapter.id).toList(),
                               lapseThreshold: 4,
                               limit: 1,
                             ),
@@ -207,19 +227,25 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                             decoration: BoxDecoration(
                               color: Colors.purple.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: Colors.purple.withValues(alpha: 0.3)),
+                              border: Border.all(
+                                  color: Colors.purple.withValues(alpha: 0.3)),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.history_edu, color: Colors.purple),
+                                const Icon(Icons.history_edu,
+                                    color: Colors.purple),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       const Text(
                                         'Spomienková ozvena',
-                                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.purple, fontSize: 13),
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.purple,
+                                            fontSize: 13),
                                       ),
                                       Text(
                                         'Máš slovo na precvičenie: ${echoWord.th}',
@@ -230,19 +256,24 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                                 ),
                                 ElevatedButton(
                                   onPressed: () async {
-                                    final progMap = await ref.read(vocabRepositoryProvider).getProgressForWords([echoWord.id]);
+                                    final progMap = await ref
+                                        .read(vocabRepositoryProvider)
+                                        .getProgressForWords([echoWord.id]);
                                     final prog = progMap[echoWord.id];
                                     if (prog != null && context.mounted) {
-                                      await MemoryEchoSheet.show(context, word: echoWord, progress: prog);
+                                      await MemoryEchoSheet.show(context,
+                                          word: echoWord, progress: prog);
                                       ref.invalidate(homeChaptersProvider);
                                     }
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.purple,
                                     foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 8),
                                   ),
-                                  child: const Text('Oživiť', style: TextStyle(fontSize: 12)),
+                                  child: const Text('Oživiť',
+                                      style: TextStyle(fontSize: 12)),
                                 ),
                               ],
                             ),
@@ -343,8 +374,11 @@ class _ActRegionBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.teal.withValues(alpha: 0.3), width: 1.5),
-        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
+        border:
+            Border.all(color: Colors.teal.withValues(alpha: 0.3), width: 1.5),
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,19 +393,26 @@ class _ActRegionBanner extends StatelessWidget {
                 ),
                 child: Text(
                   'Akt ${act.order}',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.teal.shade800),
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: Colors.teal.shade800),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   act.title.forLocale(lang),
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 16),
                 ),
               ),
               Text(
                 '$actCompletedNodes / $totalNodes',
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.teal),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                    color: Colors.teal),
               ),
             ],
           ),
@@ -404,13 +445,16 @@ class _AdventureChapterNode extends StatelessWidget {
   });
 
   void _onNodeTap(BuildContext context, int nodeIndex) async {
-    final prevKey = nodeIndex > 0 ? 'chapter_${item.chapter.id}_node_${nodeIndex - 1}' : null;
+    final prevKey = nodeIndex > 0
+        ? 'chapter_${item.chapter.id}_node_${nodeIndex - 1}'
+        : null;
     final isLocked = prevKey != null && !completedNodes.contains(prevKey);
 
     if (isLocked) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.'),
+          content:
+              Text('Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.'),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -448,7 +492,9 @@ class _AdventureChapterNode extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
+        boxShadow: const [
+          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+        ],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -472,7 +518,8 @@ class _AdventureChapterNode extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.black54,
                       borderRadius: BorderRadius.circular(12),
@@ -488,7 +535,8 @@ class _AdventureChapterNode extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: isDark ? Colors.black54 : Colors.white70,
                       borderRadius: BorderRadius.circular(8),
@@ -508,16 +556,21 @@ class _AdventureChapterNode extends StatelessWidget {
                   const SizedBox(height: 24),
                   Builder(builder: (context) {
                     bool isCompleted(int nodeIndex) {
-                      return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
+                      return completedNodes.contains(
+                          'chapter_${item.chapter.id}_node_$nodeIndex');
                     }
 
-                    String nodeKey(int nodeIndex) => 'chapter_${item.chapter.id}_node_$nodeIndex';
+                    String nodeKey(int nodeIndex) =>
+                        'chapter_${item.chapter.id}_node_$nodeIndex';
 
-                    Widget buildStone(int index, IconData icon, String label, Color stoneColor, double offsetX) {
+                    Widget buildStone(int index, IconData icon, String label,
+                        Color stoneColor, double offsetX) {
                       final keyStr = nodeKey(index);
-                      final key = nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
+                      final key =
+                          nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
                       final prevKey = index > 0 ? nodeKey(index - 1) : null;
-                      final isLocked = prevKey != null && !completedNodes.contains(prevKey);
+                      final isLocked =
+                          prevKey != null && !completedNodes.contains(prevKey);
 
                       return _SteppingStone(
                         key: key,
@@ -525,7 +578,8 @@ class _AdventureChapterNode extends StatelessWidget {
                         icon: isLocked ? Icons.lock_outline : icon,
                         label: label,
                         onTap: () => _onNodeTap(context, index),
-                        stoneColor: isLocked ? Colors.grey.shade400 : stoneColor,
+                        stoneColor:
+                            isLocked ? Colors.grey.shade400 : stoneColor,
                         offsetX: offsetX,
                         isCompleted: isCompleted(index),
                         isActive: activeNodeKey == keyStr,
@@ -545,13 +599,25 @@ class _AdventureChapterNode extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            buildStone(0, Icons.menu_book_rounded, AppTexts.node1(lang), Colors.blue.shade400, -40),
+                            buildStone(
+                                0,
+                                Icons.menu_book_rounded,
+                                AppTexts.node1(lang),
+                                Colors.blue.shade400,
+                                -40),
                             const SizedBox(height: 20),
-                            buildStone(1, Icons.extension, AppTexts.node2(lang), Colors.purple.shade400, 0),
+                            buildStone(1, Icons.extension, AppTexts.node2(lang),
+                                Colors.purple.shade400, 0),
                             const SizedBox(height: 20),
-                            buildStone(2, Icons.edit_rounded, AppTexts.node3(lang), Colors.orange.shade400, 40),
+                            buildStone(
+                                2,
+                                Icons.edit_rounded,
+                                AppTexts.node3(lang),
+                                Colors.orange.shade400,
+                                40),
                             const SizedBox(height: 20),
-                            buildStone(3, Icons.headphones, AppTexts.node4(lang), Colors.teal.shade400, 0),
+                            buildStone(3, Icons.headphones,
+                                AppTexts.node4(lang), Colors.teal.shade400, 0),
                           ],
                         ),
                       ),
@@ -607,9 +673,11 @@ class _WindingPathPainter extends CustomPainter {
       for (final PathMetric metric in path.computeMetrics()) {
         double distance = 0;
         while (distance < metric.length) {
-          final double length =
-              (distance + dashWidth < metric.length) ? dashWidth : metric.length - distance;
-          canvas.drawPath(metric.extractPath(distance, distance + length), paint);
+          final double length = (distance + dashWidth < metric.length)
+              ? dashWidth
+              : metric.length - distance;
+          canvas.drawPath(
+              metric.extractPath(distance, distance + length), paint);
           distance += dashWidth + dashSpace;
         }
       }
@@ -640,7 +708,8 @@ class _WindingPathPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _WindingPathPainter oldDelegate) {
     for (int i = 0; i < completedStates.length; i++) {
-      if (oldDelegate.completedStates.length <= i || oldDelegate.completedStates[i] != completedStates[i]) {
+      if (oldDelegate.completedStates.length <= i ||
+          oldDelegate.completedStates[i] != completedStates[i]) {
         return true;
       }
     }
@@ -689,9 +758,21 @@ class _SteppingStone extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 2 ? Colors.amber.shade300 : Colors.grey.shade300),
-                  Icon(Icons.emoji_events, size: 20, color: goldCrowns >= 1 ? Colors.amber.shade500 : Colors.grey.shade300),
-                  Icon(Icons.emoji_events, size: 16, color: goldCrowns >= 3 ? Colors.amber.shade300 : Colors.grey.shade300),
+                  Icon(Icons.emoji_events,
+                      size: 16,
+                      color: goldCrowns >= 2
+                          ? Colors.amber.shade300
+                          : Colors.grey.shade300),
+                  Icon(Icons.emoji_events,
+                      size: 20,
+                      color: goldCrowns >= 1
+                          ? Colors.amber.shade500
+                          : Colors.grey.shade300),
+                  Icon(Icons.emoji_events,
+                      size: 16,
+                      color: goldCrowns >= 3
+                          ? Colors.amber.shade300
+                          : Colors.grey.shade300),
                 ],
               ),
               const SizedBox(height: 4),
@@ -702,22 +783,33 @@ class _SteppingStone extends StatelessWidget {
                   color: stoneColor,
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: isActive ? Colors.yellowAccent : (isLocked ? Colors.grey.shade300 : Colors.white),
+                    color: isActive
+                        ? Colors.yellowAccent
+                        : (isLocked ? Colors.grey.shade300 : Colors.white),
                     width: isActive ? 4 : 3,
                   ),
                   boxShadow: [
                     if (isActive)
-                      BoxShadow(color: Colors.yellowAccent.withValues(alpha: 0.6), blurRadius: 12, spreadRadius: 4),
-                    const BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 4))
+                      BoxShadow(
+                          color: Colors.yellowAccent.withValues(alpha: 0.6),
+                          blurRadius: 12,
+                          spreadRadius: 4),
+                    const BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 4,
+                        offset: Offset(0, 4))
                   ],
                 ),
-                child: Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
+                child:
+                    Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
               ),
               const SizedBox(height: 8),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).brightness == Brightness.dark ? Colors.black54 : Colors.white70,
+                  color: Theme.of(context).brightness == Brightness.dark
+                      ? Colors.black54
+                      : Colors.white70,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(

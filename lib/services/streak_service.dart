@@ -49,7 +49,8 @@ class StreakService {
       return;
     }
 
-    final yesterdayStr = _dateString(DateTime.now().subtract(const Duration(days: 1)));
+    final yesterdayStr =
+        _dateString(DateTime.now().subtract(const Duration(days: 1)));
     int streak = prefs.getInt(_keyStreakCount) ?? 0;
 
     if (lastStudyDate == yesterdayStr) {
@@ -77,7 +78,8 @@ class StreakService {
     if (streak == 0) return 0;
 
     final todayStr = _todayString();
-    final yesterdayStr = _dateString(DateTime.now().subtract(const Duration(days: 1)));
+    final yesterdayStr =
+        _dateString(DateTime.now().subtract(const Duration(days: 1)));
 
     if (lastStudyDate == todayStr || lastStudyDate == yesterdayStr) {
       return streak;

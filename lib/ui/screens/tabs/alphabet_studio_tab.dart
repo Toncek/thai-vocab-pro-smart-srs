@@ -21,7 +21,8 @@ class AlphabetStudioTabWidget extends ConsumerStatefulWidget {
       _AlphabetStudioTabWidgetState();
 }
 
-class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidget>
+class _AlphabetStudioTabWidgetState
+    extends ConsumerState<AlphabetStudioTabWidget>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final Set<String> _masteredCharacters = {};
@@ -75,12 +76,13 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
   void _showConsonantBottomSheet(ScriptConsonant data) async {
     ref.read(ttsServiceProvider).speak(data.char);
     _markMastered(data.char);
-    
-    final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char);
+
+    final exampleWords =
+        await ref.read(vocabRepositoryProvider).searchWords(data.char);
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
-    
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -94,7 +96,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
               height: MediaQuery.of(context).size.height * 0.85,
               decoration: BoxDecoration(
                 color: context.themeSurface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(24)),
               ),
               padding: const EdgeInsets.all(16),
               child: SingleChildScrollView(
@@ -108,10 +111,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       children: [
                         Text(
                           data.char,
-                          style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                              fontSize: 80, fontWeight: FontWeight.bold),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                          icon: const Icon(Icons.volume_up,
+                              size: 40, color: Colors.blue),
                           onPressed: () {
                             ref.read(ttsServiceProvider).speak(data.char);
                           },
@@ -120,25 +125,32 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                     ),
                     Text(
                       data.name,
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 24, fontWeight: FontWeight.bold),
                     ),
                     if (AppTexts.kLookAlikePairs.containsKey(data.char)) ...[
                       const SizedBox(height: 8),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: Colors.orange.withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
+                          border: Border.all(
+                              color: Colors.orange.withValues(alpha: 0.5)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.warning_amber_rounded, size: 16, color: Colors.orange),
+                            const Icon(Icons.warning_amber_rounded,
+                                size: 16, color: Colors.orange),
                             const SizedBox(width: 6),
                             Text(
                               AppTexts.lookAlikeAlert(lang),
-                              style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 12),
+                              style: const TextStyle(
+                                  color: Colors.orange,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 12),
                             ),
                             const SizedBox(width: 8),
                             Text(
@@ -169,7 +181,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                         Expanded(
                           child: _InfoChip(
                             label: lang == 'sk' ? 'Koniec' : 'Konec',
-                            value: data.finalSound.isEmpty ? '-' : data.finalSound,
+                            value:
+                                data.finalSound.isEmpty ? '-' : data.finalSound,
                           ),
                         ),
                       ],
@@ -187,8 +200,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       ...exampleWords.take(2).map((w) => Text(
-                        '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
-                      )),
+                            '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                          )),
                     ],
                     const SizedBox(height: 16),
                     CharacterTracingWidget(
@@ -215,12 +228,14 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
   void _showVowelBottomSheet(ScriptVowel data) async {
     ref.read(ttsServiceProvider).speak(data.char);
     _markMastered(data.char);
-    
-    final exampleWords = await ref.read(vocabRepositoryProvider).searchWords(data.char.replaceAll('-', ''));
+
+    final exampleWords = await ref
+        .read(vocabRepositoryProvider)
+        .searchWords(data.char.replaceAll('-', ''));
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
-    
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -234,7 +249,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
               height: MediaQuery.of(context).size.height * 0.85,
               decoration: BoxDecoration(
                 color: context.themeSurface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(24)),
               ),
               padding: const EdgeInsets.all(16),
               child: SingleChildScrollView(
@@ -248,10 +264,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       children: [
                         Text(
                           data.char,
-                          style: const TextStyle(fontSize: 80, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                              fontSize: 80, fontWeight: FontWeight.bold),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                          icon: const Icon(Icons.volume_up,
+                              size: 40, color: Colors.blue),
                           onPressed: () {
                             ref.read(ttsServiceProvider).speak(data.char);
                           },
@@ -280,8 +298,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       ...exampleWords.take(2).map((w) => Text(
-                        '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
-                      )),
+                            '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                          )),
                     ],
                     const SizedBox(height: 16),
                     CharacterTracingWidget(
@@ -338,7 +356,9 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
           unselectedLabelColor: Colors.grey,
           indicatorColor: context.themePrimary,
           tabs: [
-            Tab(text: AppTexts.consonantsCount(ref.watch(languageProvider), 44)),
+            Tab(
+                text:
+                    AppTexts.consonantsCount(ref.watch(languageProvider), 44)),
             Tab(text: AppTexts.vowelsCount(ref.watch(languageProvider), 32)),
             Tab(text: AppTexts.learningHeader(ref.watch(languageProvider))),
           ],
@@ -369,7 +389,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       color: context.themeSurface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.grey.shade300),
-                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
+                      boxShadow: const [
+                        BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 2,
+                            offset: Offset(0, 2))
+                      ],
                     ),
                     child: Stack(
                       children: [
@@ -377,19 +402,28 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(cons.char, style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: context.themeTextPrimary)),
+                              Text(cons.char,
+                                  style: TextStyle(
+                                      fontSize: 32,
+                                      fontWeight: FontWeight.bold,
+                                      color: context.themeTextPrimary)),
                               const SizedBox(height: 4),
-                              Text('${cons.initial} \u2192 ${cons.finalSound}', style: TextStyle(fontSize: 12, color: context.themeTextSecondary)),
+                              Text('${cons.initial} \u2192 ${cons.finalSound}',
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: context.themeTextSecondary)),
                               const SizedBox(height: 4),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 4, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: _getClassColor(cons.consonantClass),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: Text(
                                   cons.consonantClass,
-                                  style: const TextStyle(fontSize: 10, color: Colors.white),
+                                  style: const TextStyle(
+                                      fontSize: 10, color: Colors.white),
                                 ),
                               ),
                             ],
@@ -399,7 +433,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                           const Positioned(
                             top: 8,
                             right: 8,
-                            child: Icon(Icons.check_circle, color: Colors.green, size: 16),
+                            child: Icon(Icons.check_circle,
+                                color: Colors.green, size: 16),
                           ),
                       ],
                     ),
@@ -428,7 +463,12 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                       color: context.themeSurface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.grey.shade300),
-                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 2, offset: Offset(0, 2))],
+                      boxShadow: const [
+                        BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 2,
+                            offset: Offset(0, 2))
+                      ],
                     ),
                     child: Stack(
                       children: [
@@ -436,9 +476,16 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(vow.char, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.themeTextPrimary)),
+                              Text(vow.char,
+                                  style: TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                      color: context.themeTextPrimary)),
                               const SizedBox(height: 4),
-                              Text(vow.transcription, style: TextStyle(fontSize: 12, color: context.themeTextSecondary)),
+                              Text(vow.transcription,
+                                  style: TextStyle(
+                                      fontSize: 12,
+                                      color: context.themeTextSecondary)),
                             ],
                           ),
                         ),
@@ -446,7 +493,8 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
                           const Positioned(
                             top: 8,
                             right: 8,
-                            child: Icon(Icons.check_circle, color: Colors.green, size: 16),
+                            child: Icon(Icons.check_circle,
+                                color: Colors.green, size: 16),
                           ),
                       ],
                     ),
@@ -460,19 +508,22 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Vyber si náhodný znak na precvičenie', style: TextStyle(fontSize: 16)),
+                  const Text('Vyber si náhodný znak na precvičenie',
+                      style: TextStyle(fontSize: 16)),
                   const SizedBox(height: 32),
                   ElevatedButton.icon(
                     icon: const Icon(Icons.shuffle),
                     label: const Text('Náhodný znak'),
                     style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
                       textStyle: const TextStyle(fontSize: 18),
                     ),
                     onPressed: () {
                       if (curriculum.consonants.isEmpty) return;
                       final random = Random();
-                      final cons = curriculum.consonants[random.nextInt(curriculum.consonants.length)];
+                      final cons = curriculum.consonants[
+                          random.nextInt(curriculum.consonants.length)];
                       _showConsonantBottomSheet(cons);
                     },
                   ),
@@ -489,9 +540,15 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
 
   Color _getClassColor(String c) {
     final lower = c.toLowerCase();
-    if (lower.contains('stredná') || lower.contains('střední')) return const Color(0xFF2E8B57);
-    if (lower.contains('vysoká')) return const Color(0xFF0288D1);
-    if (lower.contains('nízka') || lower.contains('nízká')) return const Color(0xFFF57C00);
+    if (lower.contains('stredná') || lower.contains('střední')) {
+      return const Color(0xFF2E8B57);
+    }
+    if (lower.contains('vysoká')) {
+      return const Color(0xFF0288D1);
+    }
+    if (lower.contains('nízka') || lower.contains('nízká')) {
+      return const Color(0xFFF57C00);
+    }
     return Colors.blue;
   }
 }

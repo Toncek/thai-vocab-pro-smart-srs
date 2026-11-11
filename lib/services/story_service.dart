@@ -46,13 +46,16 @@ class StoryService {
   AppDatabase get db => _db;
   StoryContentRepository get contentRepo => _contentRepo;
 
-  Future<StoryProgressData?> getStoryProgress(int chapterId, int nodeIndex) async {
+  Future<StoryProgressData?> getStoryProgress(
+      int chapterId, int nodeIndex) async {
     return (_db.select(_db.storyProgress)
-          ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+          ..where((t) =>
+              t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
         .getSingleOrNull();
   }
 
-  Future<StoryProgressData> startOrResumeNode(int chapterId, int nodeIndex) async {
+  Future<StoryProgressData> startOrResumeNode(
+      int chapterId, int nodeIndex) async {
     final existing = await getStoryProgress(chapterId, nodeIndex);
     final scene = _contentRepo.getSceneForNode(chapterId, nodeIndex);
     final now = DateTime.now();
@@ -60,7 +63,9 @@ class StoryService {
     if (existing != null) {
       if (existing.status == 'locked') {
         await (_db.update(_db.storyProgress)
-              ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+              ..where((t) =>
+                  t.chapterId.equals(chapterId) &
+                  t.nodeIndex.equals(nodeIndex)))
             .write(StoryProgressCompanion(
           status: const Value('inProgress'),
           updatedAt: Value(now),
@@ -84,10 +89,12 @@ class StoryService {
     return (await getStoryProgress(chapterId, nodeIndex))!;
   }
 
-  Future<void> advanceDialogueTurn(int chapterId, int nodeIndex, int nextTurn) async {
+  Future<void> advanceDialogueTurn(
+      int chapterId, int nodeIndex, int nextTurn) async {
     final now = DateTime.now();
     await (_db.update(_db.storyProgress)
-          ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+          ..where((t) =>
+              t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
         .write(StoryProgressCompanion(
       dialogueTurnIndex: Value(nextTurn),
       updatedAt: Value(now),
@@ -107,15 +114,18 @@ class StoryService {
     final progress = await getStoryProgress(chapterId, nodeIndex);
     if (progress != null && choice != null && choice.storyFlags.isNotEmpty) {
       final existingFlags = <String>{};
-      if (progress.storyFlagsJson != null && progress.storyFlagsJson!.isNotEmpty) {
+      if (progress.storyFlagsJson != null &&
+          progress.storyFlagsJson!.isNotEmpty) {
         try {
-          final List<dynamic> decoded = json.decode(progress.storyFlagsJson!) as List<dynamic>;
+          final List<dynamic> decoded =
+              json.decode(progress.storyFlagsJson!) as List<dynamic>;
           existingFlags.addAll(decoded.map((e) => e.toString()));
         } catch (_) {}
       }
       existingFlags.addAll(choice.storyFlags);
       await (_db.update(_db.storyProgress)
-            ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+            ..where((t) =>
+                t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
           .write(StoryProgressCompanion(
         storyFlagsJson: Value(json.encode(existingFlags.toList())),
         updatedAt: Value(DateTime.now()),
@@ -150,7 +160,8 @@ class StoryService {
     final progress = await getStoryProgress(chapterId, nodeIndex);
     final now = DateTime.now();
 
-    if (progress != null && (progress.status == 'completed' || progress.completedAt != null)) {
+    if (progress != null &&
+        (progress.status == 'completed' || progress.completedAt != null)) {
       return const StoryNodeCompletionResult(
         isFirstCompletion: false,
         xpAwarded: 0,
@@ -174,7 +185,8 @@ class StoryService {
 
     if (progress != null) {
       await (_db.update(_db.storyProgress)
-            ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+            ..where((t) =>
+                t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
           .write(StoryProgressCompanion(
         status: const Value('completed'),
         completedAt: Value(now),
@@ -183,17 +195,17 @@ class StoryService {
       ));
     } else {
       await _db.into(_db.storyProgress).insert(StoryProgressCompanion(
-        chapterId: Value(chapterId),
-        nodeIndex: Value(nodeIndex),
-        status: const Value('completed'),
-        sceneId: Value(scene?.id),
-        dialogueTurnIndex: const Value(0),
-        startedAt: Value(now),
-        completedAt: Value(now),
-        xpAwarded: Value(defaultXp),
-        attemptCount: const Value(1),
-        updatedAt: Value(now),
-      ));
+            chapterId: Value(chapterId),
+            nodeIndex: Value(nodeIndex),
+            status: const Value('completed'),
+            sceneId: Value(scene?.id),
+            dialogueTurnIndex: const Value(0),
+            startedAt: Value(now),
+            completedAt: Value(now),
+            xpAwarded: Value(defaultXp),
+            attemptCount: const Value(1),
+            updatedAt: Value(now),
+          ));
     }
 
     return StoryNodeCompletionResult(
@@ -205,7 +217,8 @@ class StoryService {
 
   Future<int> applyAffinityDelta(String npcId, int delta) async {
     final now = DateTime.now();
-    final existing = await (_db.select(_db.npcAffinity)..where((t) => t.npcId.equals(npcId)))
+    final existing = await (_db.select(_db.npcAffinity)
+          ..where((t) => t.npcId.equals(npcId)))
         .getSingleOrNull();
 
     final currentScore = existing?.score ?? 0;
@@ -247,12 +260,12 @@ class StoryService {
     }
 
     await _db.into(_db.storyJournalEntries).insert(StoryJournalEntriesCompanion(
-      artifactId: Value(artifactId),
-      chapterId: Value(chapterId),
-      actId: Value(actId),
-      unlockedAt: Value(DateTime.now()),
-      metadataJson: Value(metadata != null ? json.encode(metadata) : null),
-    ));
+          artifactId: Value(artifactId),
+          chapterId: Value(chapterId),
+          actId: Value(actId),
+          unlockedAt: Value(DateTime.now()),
+          metadataJson: Value(metadata != null ? json.encode(metadata) : null),
+        ));
     return true;
   }
 
@@ -276,7 +289,10 @@ class StoryService {
       if (match != null) {
         final chapterId = int.tryParse(match.group(1)!);
         final nodeIndex = int.tryParse(match.group(2)!);
-        if (chapterId != null && nodeIndex != null && chapterId >= 1 && chapterId <= 80) {
+        if (chapterId != null &&
+            nodeIndex != null &&
+            chapterId >= 1 &&
+            chapterId <= 80) {
           final existing = await getStoryProgress(chapterId, nodeIndex);
           if (existing == null) {
             await _db.into(_db.storyProgress).insert(StoryProgressCompanion(
@@ -291,7 +307,9 @@ class StoryService {
             migratedCount++;
           } else if (existing.status != 'completed') {
             await (_db.update(_db.storyProgress)
-                  ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+                  ..where((t) =>
+                      t.chapterId.equals(chapterId) &
+                      t.nodeIndex.equals(nodeIndex)))
                 .write(StoryProgressCompanion(
               status: const Value('completed'),
               completedAt: Value(existing.completedAt ?? now),

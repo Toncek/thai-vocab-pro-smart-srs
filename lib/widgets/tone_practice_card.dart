@@ -69,21 +69,26 @@ class TonePracticeCard extends StatelessWidget {
       onTap: () => onSelectWord(pair.word),
     );
   }
-  
+
   String _getToneName(ToneContour tone) {
     switch (tone) {
-      case ToneContour.mid: return 'Mid';
-      case ToneContour.low: return 'Low';
-      case ToneContour.falling: return 'Falling';
-      case ToneContour.high: return 'High';
-      case ToneContour.rising: return 'Rising';
+      case ToneContour.mid:
+        return 'Mid';
+      case ToneContour.low:
+        return 'Low';
+      case ToneContour.falling:
+        return 'Falling';
+      case ToneContour.high:
+        return 'High';
+      case ToneContour.rising:
+        return 'Rising';
     }
   }
 
   Widget _buildToneIcon(ToneContour tone) {
     IconData iconData;
     Color color;
-    
+
     switch (tone) {
       case ToneContour.mid:
         iconData = Icons.horizontal_rule;
@@ -106,7 +111,7 @@ class TonePracticeCard extends StatelessWidget {
         color = Colors.purple;
         break;
     }
-    
+
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
