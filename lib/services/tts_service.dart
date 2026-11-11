@@ -43,4 +43,12 @@ class TtsService {
       debugPrint('Error playing TTS: $e\n$st');
     }
   }
+
+  Future<void> stop() async {
+    try {
+      await _flutterTts.stop();
+    } catch (e, st) {
+      debugPrint('Error stopping TTS: $e\n$st');
+    }
+  }
 }

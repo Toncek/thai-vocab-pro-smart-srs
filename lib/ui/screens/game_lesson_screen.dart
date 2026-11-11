@@ -234,7 +234,14 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           content = WordIntroCard(key: key, word: question.word, onContinue: () => onAnswer(true));
           break;
         case GameType.story:
-          content = StoryEncounterGame(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
+          content = StoryEncounterGame(
+            key: key,
+            word: question.word,
+            chapterWords: chapterWords,
+            onAnswer: onAnswer,
+            chapterId: widget.chapterId,
+            nodeIndex: widget.nodeIndex,
+          );
           break;
         case GameType.tracing:
           content = CharacterTracingWidget(key: key, word: question.word, chapterWords: chapterWords, onAnswer: onAnswer);
@@ -253,7 +260,14 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           break;
       }
     } else if (question is DialogueQuestion && question.focusWord != null) {
-      content = StoryEncounterGame(key: key, word: question.focusWord!, chapterWords: chapterWords, onAnswer: onAnswer);
+      content = StoryEncounterGame(
+        key: key,
+        word: question.focusWord!,
+        chapterWords: chapterWords,
+        onAnswer: onAnswer,
+        chapterId: widget.chapterId,
+        nodeIndex: widget.nodeIndex,
+      );
     } else {
       content = const SizedBox.shrink();
     }

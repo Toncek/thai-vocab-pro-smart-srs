@@ -3,21 +3,30 @@ import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/story_models.dart';
+import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'dart:math';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
+import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
 
 class StoryEncounterGame extends ConsumerStatefulWidget {
   final Word word;
   final List<Word> chapterWords;
   final Function(bool) onAnswer;
+  final int? chapterId;
+  final int? nodeIndex;
+  final StoryScene? scene;
 
   const StoryEncounterGame({
     super.key,
     required this.word,
     required this.chapterWords,
     required this.onAnswer,
+    this.chapterId,
+    this.nodeIndex,
+    this.scene,
   });
 
   @override
@@ -100,6 +109,20 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame> with Si
 
   @override
   Widget build(BuildContext context) {
+    final cId = widget.chapterId ?? widget.word.chapterId;
+    final nId = widget.nodeIndex;
+    final contentRepo = ref.watch(storyContentRepositoryProvider);
+    final effectiveScene = widget.scene ?? (nId != null ? contentRepo.getSceneForNode(cId, nId) : null);
+
+    if (effectiveScene != null && (effectiveScene.openingLineIds.isNotEmpty || effectiveScene.questionIds.isNotEmpty)) {
+      return MultiTurnDialogueRunner(
+        scene: effectiveScene,
+        chapterId: cId,
+        nodeIndex: nId ?? 0,
+        onAnswer: widget.onAnswer,
+      );
+    }
+
     final autoPlay = ref.watch(appSettingsStateProvider).value?.autoPlayThaiOnReveal ?? true;
     if (!_audioPlayed && autoPlay) {
       Future.delayed(const Duration(milliseconds: 300), _playAudio);
