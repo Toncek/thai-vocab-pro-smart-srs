@@ -1,0 +1,166 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('Curriculum Content QA Validator (T02)', () {
+    final chaptersDir = Directory('assets/chapters');
+
+    test('All 80 chapter files exist exactly once with IDs 1..80 and valid orderIndex', () async {
+      expect(chaptersDir.existsSync(), isTrue, reason: 'assets/chapters must exist');
+
+      final files = chaptersDir
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList();
+
+      expect(files.length, 80, reason: 'There must be exactly 80 chapter JSON files');
+
+      final seenIds = <int>{};
+      final seenFiles = <String>{};
+
+      for (int i = 1; i <= 80; i++) {
+        final expectedName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$expectedName');
+        expect(file.existsSync(), isTrue, reason: '$expectedName must exist');
+
+        final content = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final id = (content['id'] as num?)?.toInt() ?? (content['chapter_id'] as num?)?.toInt();
+        expect(id, i, reason: 'Chapter file $expectedName must have id $i');
+        seenIds.add(id!);
+        seenFiles.add(expectedName);
+
+        final orderIndex = (content['orderIndex'] as num?)?.toInt();
+        expect(orderIndex, isNotNull, reason: 'orderIndex must be present in $expectedName');
+        expect(orderIndex, inInclusiveRange(0, 80));
+      }
+
+      expect(seenIds.length, 80);
+      expect(seenFiles.length, 80);
+    });
+
+    test('No duplicate content IDs within any chapter or across the entire pack', () async {
+      final allWordIds = <String>{};
+      final allSentenceIds = <String>{};
+
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final content = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+
+        final words = (content['words'] as List<dynamic>? ?? []);
+        final sentences = (content['sentences'] as List<dynamic>? ?? []);
+
+        for (final w in words) {
+          final id = w['id']?.toString() ?? '';
+          expect(id.isNotEmpty, isTrue, reason: 'Word in $fileName has empty ID');
+          expect(allWordIds.contains(id), isFalse, reason: 'Duplicate word ID: $id in $fileName');
+          allWordIds.add(id);
+        }
+
+        for (final s in sentences) {
+          final id = s['id']?.toString() ?? '';
+          expect(id.isNotEmpty, isTrue, reason: 'Sentence in $fileName has empty ID');
+          expect(allSentenceIds.contains(id), isFalse, reason: 'Duplicate sentence ID: $id in $fileName');
+          allSentenceIds.add(id);
+        }
+      }
+
+      expect(allWordIds.length, 1552, reason: 'Canonical baseline vocabulary count is 1552');
+      expect(allSentenceIds.length, 450, reason: 'Canonical baseline sentence count is 450');
+    });
+
+    test('Required locale fields exist on all vocabulary and sentence records', () async {
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final content = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+
+        final words = (content['words'] as List<dynamic>? ?? []);
+        for (final w in words) {
+          final id = w['id'];
+          expect(w['th']?.toString().isNotEmpty, isTrue, reason: 'Missing th in $id ($fileName)');
+          expect(w['cz']?.toString().isNotEmpty, isTrue, reason: 'Missing cz in $id ($fileName)');
+          expect(w['sk']?.toString().isNotEmpty, isTrue, reason: 'Missing sk in $id ($fileName)');
+          expect(w['en']?.toString().isNotEmpty, isTrue, reason: 'Missing en in $id ($fileName)');
+          expect(w['czph']?.toString().isNotEmpty, isTrue, reason: 'Missing czph in $id ($fileName)');
+          expect(w['skph']?.toString().isNotEmpty, isTrue, reason: 'Missing skph in $id ($fileName)');
+        }
+
+        final sentences = (content['sentences'] as List<dynamic>? ?? []);
+        for (final s in sentences) {
+          final id = s['id'];
+          expect(s['th']?.toString().isNotEmpty, isTrue, reason: 'Missing th in sentence $id ($fileName)');
+          expect(s['cz']?.toString().isNotEmpty, isTrue, reason: 'Missing cz in sentence $id ($fileName)');
+          expect(s['sk']?.toString().isNotEmpty, isTrue, reason: 'Missing sk in sentence $id ($fileName)');
+          expect(s['en']?.toString().isNotEmpty, isTrue, reason: 'Missing en in sentence $id ($fileName)');
+        }
+      }
+    });
+
+    test('Verified English label corrections (name_en) are accurate in chapter files', () async {
+      final corrections = {
+        15: 'Adjectives I',
+        16: 'Adjectives II',
+        18: 'Adverbs',
+        21: 'Words with ใ (Mai Muan)',
+        70: 'Measures and Weights',
+        77: 'Mountains, Rivers and Cardinal Directions',
+      };
+
+      for (final entry in corrections.entries) {
+        final fileName = 'chapter_${entry.key.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final content = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        expect(content['name_en'], entry.value, reason: 'Chapter ${entry.key} name_en mismatch');
+      }
+    });
+
+    test('Ch 30 w_30_0 Thai spelling is corrected to ห้องนั่งเล่น with valid syllables', () async {
+      final file = File('${chaptersDir.path}/chapter_30.json');
+      final content = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final words = content['words'] as List<dynamic>;
+      final w0 = words.firstWhere((w) => w['id'] == 'w_30_0') as Map<String, dynamic>;
+
+      expect(w0['th'], 'ห้องนั่งเล่น');
+      expect(w0['cz'], 'obývací pokoj');
+      expect(w0['sk'], 'obývačka');
+      expect(w0['en'], 'living room');
+      expect(w0['czph'], 'hóng nang len');
+      expect(w0['skph'], 'hóng nang len');
+
+      final syllables = w0['syllables'] as List<dynamic>;
+      expect(syllables.length, 3);
+      expect(syllables[0]['raw_syllable'], 'ห้อง');
+      expect(syllables[1]['raw_syllable'], 'นั่ง');
+      expect(syllables[2]['raw_syllable'], 'เล่น');
+    });
+
+    test('PUA glyph report is generated and all 33 glyphs are catalogued as blocked for review', () async {
+      final reportFile = File('docs/PUA_GLYPH_REPORT.json');
+      expect(reportFile.existsSync(), isTrue, reason: 'docs/PUA_GLYPH_REPORT.json must exist');
+
+      final report = jsonDecode(reportFile.readAsStringSync()) as Map<String, dynamic>;
+      expect(report['total'], 33);
+      final glyphs = report['glyphs'] as List<dynamic>;
+      expect(glyphs.length, 33);
+
+      for (final item in glyphs) {
+        expect(item['status'], 'blocked_for_editorial_review');
+        final code = item['codepoint_int'] as int;
+        expect(code >= 0xE000 && code <= 0xF8FF, isTrue);
+      }
+    });
+
+    test('assets/curriculum.json is documented as legacy unbundled blueprint', () {
+      final legacy = File('assets/curriculum.json');
+      expect(legacy.existsSync(), isTrue);
+
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      expect(pubspec.contains('assets/curriculum.json'), isFalse,
+          reason: 'pubspec must not bundle legacy curriculum.json');
+    });
+  });
+}

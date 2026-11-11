@@ -7,7 +7,7 @@
   "words": [
     {
       "id": "w_30_0",
-      "th": "ห้องน่งั ลน่",
+      "th": "ห้องนั่งเล่น",
       "cz": "obývací pokoj",
       "sk": "obývačka",
       "en": "living room",
@@ -23,36 +23,20 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "น่",
+          "raw_syllable": "นั่ง",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "่",
-          "transcribed_syllable": "na"
-        },
-        {
-          "raw_syllable": "งั",
-          "initial_consonant": "ง (g)",
           "vowel_pattern": "ั (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
-        },
-        {
-          "raw_syllable": "ล",
-          "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "la"
-        },
-        {
-          "raw_syllable": "น่",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "na"
+          "transcribed_syllable": "nang"
+        },
+        {
+          "raw_syllable": "เล่น",
+          "initial_consonant": "ล (l)",
+          "vowel_pattern": "เ (e)",
+          "final_consonant": "น (n)",
+          "tone_mark": "่",
+          "transcribed_syllable": "len"
         }
       ]
     },

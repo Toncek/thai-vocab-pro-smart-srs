@@ -2,7 +2,7 @@
   "id": 18,
   "blockId": 2,
   "name": "Příslovce",
-  "name_en": "Proverbs",
+  "name_en": "Adverbs",
   "orderIndex": 17,
   "words": [
     {
@@ -10,7 +10,7 @@
       "th": "กริยาวิเศษณ์",
       "cz": "příslovce",
       "sk": "príslovky",
-      "en": "Proverbs",
+      "en": "adverbs",
       "czph": "kryjá visét",
       "skph": "kryjá visét",
       "syllables": [

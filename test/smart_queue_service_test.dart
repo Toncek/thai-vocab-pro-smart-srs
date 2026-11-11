@@ -146,25 +146,27 @@ void main() {
     await queueService.initialize();
 
     // 1. Regular advance - should be reverted
+    final firstCardId = queueService.currentCard!.word.id;
+    final otherCardId = firstCardId == 1 ? 2 : 1;
     await queueService.advance(4);
 
-    // 2. Hide card 2 and remove from original progress
-    while (queueService.currentCard?.word.id != 2) {
+    // 2. Hide other card and remove from original progress
+    while (queueService.currentCard?.word.id != otherCardId) {
       await queueService.advance(3);
     }
-    final card2 = queueService.currentCard!;
-    await repo.updateCardProgress(card2.progress.copyWith(isHidden: true));
+    final otherCard = queueService.currentCard!;
+    await repo.updateCardProgress(otherCard.progress.copyWith(isHidden: true));
     await queueService.skipAndHideCurrent();
-    queueService.removeFromOriginalProgress(2);
+    queueService.removeFromOriginalProgress(otherCardId);
 
     await queueService.discardSession();
 
-    final p1 = await repo.getProgressForWords([1]);
-    expect(p1[1]?.repetitions, 0,
-        reason: 'Card 1 progress should have been reverted');
+    final p1 = await repo.getProgressForWords([firstCardId]);
+    expect(p1[firstCardId]?.repetitions, 0,
+        reason: 'First card progress should have been reverted');
 
-    final p2 = await repo.getProgressForWords([2]);
-    expect(p2[2]?.isHidden, isTrue,
-        reason: 'Card 2 hidden status should have been preserved');
+    final p2 = await repo.getProgressForWords([otherCardId]);
+    expect(p2[otherCardId]?.isHidden, isTrue,
+        reason: 'Other card hidden status should have been preserved');
   });
 }
