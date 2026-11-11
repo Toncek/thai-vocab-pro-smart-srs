@@ -16,6 +16,17 @@ class MockVocabRepository implements VocabRepository {
   Future<List<Word>> searchWords(String query) async {
     return [];
   }
+
+  @override
+  Future<Map<String, ScriptProgressData>> getAllScriptProgress() async {
+    return {};
+  }
+
+  @override
+  Future<void> recordScriptReadingPractice(String charId, {required bool isCorrect, DateTime? now}) async {}
+
+  @override
+  Future<void> recordScriptWritingPractice(String charId, {required bool isCorrect, DateTime? now}) async {}
 }
 
 void main() {

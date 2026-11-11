@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -246,6 +247,14 @@ class _CharacterTracingWidgetState
                   setState(() => _isSuccess = true);
                   if (targetString.isNotEmpty) {
                     ref.read(ttsServiceProvider).speak(targetString);
+                    final char = widget.consonant?.char ??
+                        (targetString.isNotEmpty ? targetString[0] : '');
+                    if (char.isNotEmpty) {
+                      ref.read(vocabRepositoryProvider).recordScriptWritingPractice(
+                            char,
+                            isCorrect: true,
+                          );
+                    }
                   }
                   Future.delayed(const Duration(milliseconds: 600), () {
                     widget.onAnswer(true);

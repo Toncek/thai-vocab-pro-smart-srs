@@ -5,7 +5,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
 
 /// The type of a queue item determines its origin and display behavior.
-enum QueueItemType { newCard, review, relearn, reinjected }
+enum QueueItemType { newCard, review, relearn, reinjected, memoryEcho }
 
 /// A single item in the smart study queue.
 class QueueItem {
@@ -103,6 +103,40 @@ class SmartQueueService {
     }
 
     _interleaveNewCards(newItems);
+  }
+
+  /// Injects up to [limit] due memory echo cards (high-lapse cards) into the queue.
+  /// Does not interrupt an active lesson or duplicate cards already in the session.
+  Future<int> injectMemoryEchoes({
+    int limit = 2,
+    int lapseThreshold = 4,
+    DateTime? now,
+  }) async {
+    final existingWordIds = {
+      ..._queue.map((q) => q.word.id),
+      ..._waiting.map((w) => w.word.id),
+      ..._originalProgress.keys,
+    };
+
+    final candidates = await repo.getMemoryEchoWords(
+      accessibleChapterIds: chapterIds,
+      lapseThreshold: lapseThreshold,
+      limit: limit + 5,
+      now: now,
+    );
+
+    final toInject = candidates.where((w) => !existingWordIds.contains(w.id)).take(limit).toList();
+    if (toInject.isEmpty) return 0;
+
+    final progressMap = await repo.getProgressForWords(toInject.map((w) => w.id).toList());
+    final echoItems = toInject.map((w) => QueueItem(
+      word: w,
+      progress: progressMap[w.id]!,
+      type: QueueItemType.memoryEcho,
+    )).toList();
+
+    _interleaveNewCards(echoItems);
+    return echoItems.length;
   }
 
   /// Interleaves new cards into the queue: 1 new card every 5 existing cards.

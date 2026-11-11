@@ -8,6 +8,8 @@ import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/services/script_mastery_service.dart';
+import 'package:thajcina/ui/screens/tone_studio_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 
@@ -32,22 +34,36 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
   }
 
   Future<void> _loadMastery() async {
+    final repo = ref.read(vocabRepositoryProvider);
+    final scriptProgress = await repo.getAllScriptProgress();
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList('mastered_characters') ?? [];
-    setState(() {
-      _masteredCharacters.addAll(list);
-    });
+    final legacyList = prefs.getStringList('mastered_characters') ?? [];
+
+    final mastered = <String>{...legacyList};
+    for (final entry in scriptProgress.entries) {
+      if (ScriptMasteryService.isCharacterMastered(entry.value)) {
+        mastered.add(entry.key);
+      }
+    }
+    if (mounted) {
+      setState(() {
+        _masteredCharacters
+          ..clear()
+          ..addAll(mastered);
+      });
+    }
   }
 
   Future<void> _markMastered(String char) async {
-    if (_masteredCharacters.contains(char)) return;
+    final repo = ref.read(vocabRepositoryProvider);
+    await repo.recordScriptReadingPractice(char, isCorrect: true);
     final prefs = await SharedPreferences.getInstance();
     final list = prefs.getStringList('mastered_characters') ?? [];
-    list.add(char);
-    await prefs.setStringList('mastered_characters', list);
-    setState(() {
-      _masteredCharacters.add(char);
-    });
+    if (!list.contains(char)) {
+      list.add(char);
+      await prefs.setStringList('mastered_characters', list);
+    }
+    await _loadMastery();
   }
 
   @override
@@ -306,6 +322,16 @@ class _AlphabetStudioTabWidgetState extends ConsumerState<AlphabetStudioTabWidge
     return Scaffold(
       appBar: AppBar(
         title: Text(AppTexts.tabAlphabet(ref.watch(languageProvider))),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.music_note_outlined),
+            tooltip: 'Tóny & Pravidlá',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ToneStudioScreen()),
+            ),
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           labelColor: context.themePrimary,

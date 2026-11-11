@@ -595,6 +595,149 @@ class VocabRepository {
     return seenWords.take(limit).toList();
   }
 
+  /// Gets due cards with high lapse counts (Memory Echo candidates).
+  /// Excludes hidden cards and cards beyond accessible chapters.
+  Future<List<Word>> getMemoryEchoWords({
+    required List<int> accessibleChapterIds,
+    int lapseThreshold = 4,
+    int limit = 3,
+    DateTime? now,
+  }) async {
+    if (accessibleChapterIds.isEmpty) return [];
+    final clock = now ?? DateTime.now();
+
+    final query = _db.select(_db.words).join([
+      innerJoin(_db.cardProgress, _db.cardProgress.wordId.equalsExp(_db.words.id)),
+    ])
+      ..where(_db.words.chapterId.isIn(accessibleChapterIds))
+      ..where(_db.cardProgress.isHidden.equals(false))
+      ..where(_db.cardProgress.lapseCount.isBiggerOrEqualValue(lapseThreshold))
+      ..where(_db.cardProgress.nextReviewDate.isSmallerOrEqualValue(clock))
+      ..orderBy([
+        OrderingTerm.desc(_db.cardProgress.lapseCount),
+        OrderingTerm.asc(_db.cardProgress.nextReviewDate),
+      ])
+      ..limit(limit);
+
+    final rows = await query.get();
+    return rows.map((r) => r.readTable(_db.words)).toList();
+  }
+
+  /// Gets progress for a single Thai character.
+  Future<ScriptProgressData?> getScriptProgress(String charId) async {
+    return await (_db.select(_db.scriptProgress)
+          ..where((s) => s.charId.equals(charId)))
+        .getSingleOrNull();
+  }
+
+  /// Gets progress for all script elements.
+  Future<Map<String, ScriptProgressData>> getAllScriptProgress() async {
+    final rows = await _db.select(_db.scriptProgress).get();
+    return {for (final row in rows) row.charId: row};
+  }
+
+  /// Records reading practice for a character, advancing SM-2 metrics.
+  Future<void> recordScriptReadingPractice(
+    String charId, {
+    required bool isCorrect,
+    DateTime? now,
+  }) async {
+    final clock = now ?? DateTime.now();
+    final existing = await getScriptProgress(charId);
+
+    final rating = isCorrect ? 4 : 0;
+    final ease = existing?.readingEaseFactor ?? 2.5;
+    final reps = existing?.readingRepetitions ?? 0;
+    final interval = existing?.readingInterval ?? 0;
+
+    int newReps;
+    int newInterval;
+    DateTime nextReview;
+
+    if (rating == 0) {
+      newReps = 0;
+      newInterval = 0;
+      nextReview = clock.add(const Duration(minutes: 5));
+    } else {
+      newReps = reps + 1;
+      if (newReps == 1) {
+        newInterval = 1;
+      } else if (newReps == 2) {
+        newInterval = 6;
+      } else {
+        newInterval = (interval * ease).round();
+      }
+      nextReview = clock.add(Duration(days: newInterval));
+    }
+
+    final newEase = max(1.3, ease + (isCorrect ? 0.1 : -0.2));
+
+    await _db.into(_db.scriptProgress).insertOnConflictUpdate(
+          ScriptProgressCompanion(
+            charId: Value(charId),
+            readingEaseFactor: Value(newEase),
+            readingInterval: Value(newInterval),
+            readingRepetitions: Value(newReps),
+            readingNextReviewDate: Value(nextReview),
+            writingEaseFactor: Value(existing?.writingEaseFactor ?? 2.5),
+            writingInterval: Value(existing?.writingInterval ?? 0),
+            writingRepetitions: Value(existing?.writingRepetitions ?? 0),
+            writingNextReviewDate: Value(existing?.writingNextReviewDate ?? clock),
+          ),
+        );
+  }
+
+  /// Records writing practice for a character, advancing writing SM-2 metrics independently.
+  Future<void> recordScriptWritingPractice(
+    String charId, {
+    required bool isCorrect,
+    DateTime? now,
+  }) async {
+    final clock = now ?? DateTime.now();
+    final existing = await getScriptProgress(charId);
+
+    final rating = isCorrect ? 4 : 0;
+    final ease = existing?.writingEaseFactor ?? 2.5;
+    final reps = existing?.writingRepetitions ?? 0;
+    final interval = existing?.writingInterval ?? 0;
+
+    int newReps;
+    int newInterval;
+    DateTime nextReview;
+
+    if (rating == 0) {
+      newReps = 0;
+      newInterval = 0;
+      nextReview = clock.add(const Duration(minutes: 5));
+    } else {
+      newReps = reps + 1;
+      if (newReps == 1) {
+        newInterval = 1;
+      } else if (newReps == 2) {
+        newInterval = 6;
+      } else {
+        newInterval = (interval * ease).round();
+      }
+      nextReview = clock.add(Duration(days: newInterval));
+    }
+
+    final newEase = max(1.3, ease + (isCorrect ? 0.1 : -0.2));
+
+    await _db.into(_db.scriptProgress).insertOnConflictUpdate(
+          ScriptProgressCompanion(
+            charId: Value(charId),
+            readingEaseFactor: Value(existing?.readingEaseFactor ?? 2.5),
+            readingInterval: Value(existing?.readingInterval ?? 0),
+            readingRepetitions: Value(existing?.readingRepetitions ?? 0),
+            readingNextReviewDate: Value(existing?.readingNextReviewDate ?? clock),
+            writingEaseFactor: Value(newEase),
+            writingInterval: Value(newInterval),
+            writingRepetitions: Value(newReps),
+            writingNextReviewDate: Value(nextReview),
+          ),
+        );
+  }
+
   /// Gets all sentences for a specific chapter in deterministic order.
   Future<List<Sentence>> getSentencesForChapter(int chapterId) async {
     return await (_db.select(_db.sentences)

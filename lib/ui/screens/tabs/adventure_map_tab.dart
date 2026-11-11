@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:ui';
+import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/story_models.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
@@ -14,6 +15,7 @@ import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
+import 'package:thajcina/ui/widgets/memory_echo_sheet.dart';
 import 'package:thajcina/ui/widgets/npc_rapport_sheet.dart';
 import 'package:thajcina/ui/widgets/travel_journal_sheet.dart';
 import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
@@ -188,6 +190,64 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                       const KamzikMascotWidget(
                         state: MascotState.idle,
                         speechText: 'Kam skočíme dnes? Vyber si políčko!',
+                      ),
+                      FutureBuilder<List<Word>>(
+                        future: ref.read(vocabRepositoryProvider).getMemoryEchoWords(
+                              accessibleChapterIds: chapters.map((c) => c.chapter.id).toList(),
+                              lapseThreshold: 4,
+                              limit: 1,
+                            ),
+                        builder: (context, snapshot) {
+                          final echoWords = snapshot.data ?? [];
+                          if (echoWords.isEmpty) return const SizedBox.shrink();
+                          final echoWord = echoWords.first;
+                          return Container(
+                            margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: Colors.purple.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: Colors.purple.withValues(alpha: 0.3)),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.history_edu, color: Colors.purple),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Spomienková ozvena',
+                                        style: TextStyle(fontWeight: FontWeight.bold, color: Colors.purple, fontSize: 13),
+                                      ),
+                                      Text(
+                                        'Máš slovo na precvičenie: ${echoWord.th}',
+                                        style: const TextStyle(fontSize: 12),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () async {
+                                    final progMap = await ref.read(vocabRepositoryProvider).getProgressForWords([echoWord.id]);
+                                    final prog = progMap[echoWord.id];
+                                    if (prog != null && context.mounted) {
+                                      await MemoryEchoSheet.show(context, word: echoWord, progress: prog);
+                                      ref.invalidate(homeChaptersProvider);
+                                    }
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.purple,
+                                    foregroundColor: Colors.white,
+                                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                  ),
+                                  child: const Text('Oživiť', style: TextStyle(fontSize: 12)),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
