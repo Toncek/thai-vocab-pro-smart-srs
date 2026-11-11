@@ -1,16 +1,22 @@
-import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/ui/view_models/home_view_model.dart';
-import 'package:thajcina/data/models/chapter_with_stats.dart';
-import 'package:thajcina/data/repositories/vocab_repository.dart';
-import 'package:thajcina/ui/screens/game_lesson_screen.dart';
-import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
-import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
-import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
-import 'package:thajcina/services/app_settings_service.dart';
 import 'dart:ui';
+import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/data/models/story_models.dart';
+import 'package:thajcina/data/repositories/story_content_repository.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/chapter_access_service.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/services/story_service.dart';
+import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
+import 'package:thajcina/ui/screens/game_lesson_screen.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
+import 'package:thajcina/ui/widgets/npc_rapport_sheet.dart';
+import 'package:thajcina/ui/widgets/travel_journal_sheet.dart';
+import 'package:thajcina/ui/widgets/world_scenery_painter.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
 class AdventureMapTabWidget extends ConsumerStatefulWidget {
@@ -23,6 +29,12 @@ class AdventureMapTabWidget extends ConsumerStatefulWidget {
 class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   final ScrollController _scrollController = ScrollController();
   final Map<String, GlobalKey> _nodeKeys = {};
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() => ref.read(storyServiceProvider).migrateLegacyCompletedNodes());
+  }
 
   void _scrollToActiveNode(String activeNodeKey) {
     final key = _nodeKeys[activeNodeKey];
@@ -48,6 +60,8 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
     final streakAsync = ref.watch(streakProvider);
     final streak = streakAsync.value ?? 0;
     final completedNodes = ref.watch(appSettingsStateProvider).value?.completedAdventureNodes ?? [];
+    final storyRepo = ref.watch(storyContentRepositoryProvider);
+    final lang = ref.watch(languageProvider);
 
     return chaptersAsync.when(
       data: (chapters) {
@@ -56,13 +70,13 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(AppTexts.noLessonsFound(ref.watch(languageProvider))),
+                Text(AppTexts.noLessonsFound(lang)),
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () {
                     ref.read(vocabRepositoryProvider).initializeFromAssets();
                   },
-                  child: Text(AppTexts.tryAgain(ref.watch(languageProvider))),
+                  child: Text(AppTexts.tryAgain(lang)),
                 ),
               ],
             ),
@@ -85,10 +99,20 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
           if (firstUncompletedNodeKey != null) break;
         }
 
-        final lang = ref.watch(languageProvider);
+        final acts = storyRepo.acts;
+        final chaptersByAct = <String, List<ChapterWithStats>>{};
+        if (acts.isNotEmpty) {
+          for (final act in acts) {
+            chaptersByAct[act.id] = chapters
+                .where((c) => act.chapterIds.contains(c.chapter.id))
+                .toList();
+          }
+        }
 
         return Scaffold(
-          floatingActionButton: firstUncompletedNodeKey != null && activeChapterId != null && nextNodeIndex != null
+          floatingActionButton: firstUncompletedNodeKey != null &&
+                  activeChapterId != null &&
+                  nextNodeIndex != null
               ? FloatingActionButton.extended(
                   onPressed: () async {
                     _scrollToActiveNode(firstUncompletedNodeKey!);
@@ -111,85 +135,112 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
           body: CustomScrollView(
             controller: _scrollController,
             slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 48, bottom: 16),
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.only(left: 16.0),
-                          child: Text(
-                            '🇹🇭 Thajčina',
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 48, bottom: 8),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Row(
+                          children: [
+                            const Text(
+                              '🇹🇭 Thajčina',
+                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                             ),
-                          ),
+                            const Spacer(),
+                            IconButton(
+                              icon: const Icon(Icons.people_alt_rounded, color: Colors.teal),
+                              tooltip: 'Postavy',
+                              onPressed: () => NpcRapportSheet.show(context),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.book_outlined, color: Colors.teal),
+                              tooltip: 'Denník',
+                              onPressed: () => TravelJournalSheet.show(context),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(Icons.emoji_events, color: Colors.amber, size: 20),
+                            const SizedBox(width: 2),
+                            Text(
+                              '${completedNodes.length}',
+                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.amber),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(Icons.local_fire_department, color: Colors.orange, size: 20),
+                            const SizedBox(width: 2),
+                            Text(
+                              '$streak',
+                              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.orange),
+                            ),
+                            const SizedBox(width: 8),
+                            IconButton(
+                              icon: const Icon(Icons.settings, color: Colors.grey),
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => const AboutScreen()),
+                              ),
+                            ),
+                          ],
                         ),
-                        Padding(
-                          padding: const EdgeInsets.only(right: 16.0),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.emoji_events, color: Colors.amber),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${completedNodes.length}',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.amber,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              const Icon(Icons.local_fire_department, color: Colors.orange),
-                              const SizedBox(width: 4),
-                              Text(
-                                '$streak',
-                                style: const TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.orange,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              IconButton(
-                                icon: const Icon(Icons.settings, color: Colors.grey),
-                                onPressed: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutScreen()));
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    const KamzikMascotWidget(
-                      state: MascotState.idle,
-                      speechText: 'Kam skočíme dnes? Vyber si políčko!',
-                    ),
-                  ],
+                      ),
+                      const SizedBox(height: 12),
+                      const KamzikMascotWidget(
+                        state: MascotState.idle,
+                        speechText: 'Kam skočíme dnes? Vyber si políčko!',
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) {
-                    final item = chapters[index];
-                    return _AdventureChapterNode(
-                      item: item,
-                      ref: ref,
-                      completedNodes: completedNodes,
-                      activeNodeKey: firstUncompletedNodeKey,
-                      nodeKeys: _nodeKeys,
-                    );
-                  },
-                  childCount: chapters.length,
+              if (acts.isNotEmpty)
+                ...acts.expand((act) {
+                  final actChapters = chaptersByAct[act.id] ?? [];
+                  if (actChapters.isEmpty) return <Widget>[];
+
+                  return [
+                    SliverToBoxAdapter(
+                      child: _ActRegionBanner(
+                        act: act,
+                        lang: lang,
+                        completedNodes: completedNodes,
+                        actChapters: actChapters,
+                      ),
+                    ),
+                    SliverList(
+                      delegate: SliverChildBuilderDelegate(
+                        (context, index) {
+                          final item = actChapters[index];
+                          return _AdventureChapterNode(
+                            item: item,
+                            ref: ref,
+                            completedNodes: completedNodes,
+                            activeNodeKey: firstUncompletedNodeKey,
+                            nodeKeys: _nodeKeys,
+                            biomeId: act.biomeId,
+                          );
+                        },
+                        childCount: actChapters.length,
+                      ),
+                    ),
+                  ];
+                })
+              else
+                SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final item = chapters[index];
+                      return _AdventureChapterNode(
+                        item: item,
+                        ref: ref,
+                        completedNodes: completedNodes,
+                        activeNodeKey: firstUncompletedNodeKey,
+                        nodeKeys: _nodeKeys,
+                      );
+                    },
+                    childCount: chapters.length,
+                  ),
                 ),
-              ),
               const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           ),
@@ -201,12 +252,87 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   }
 }
 
+class _ActRegionBanner extends StatelessWidget {
+  final StoryAct act;
+  final String lang;
+  final List<String> completedNodes;
+  final List<ChapterWithStats> actChapters;
+
+  const _ActRegionBanner({
+    required this.act,
+    required this.lang,
+    required this.completedNodes,
+    required this.actChapters,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    int actCompletedNodes = 0;
+    final totalNodes = actChapters.length * 4;
+    for (final c in actChapters) {
+      for (int i = 0; i < 4; i++) {
+        if (completedNodes.contains('chapter_${c.chapter.id}_node_$i')) {
+          actCompletedNodes++;
+        }
+      }
+    }
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.themeSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.teal.withValues(alpha: 0.3), width: 1.5),
+        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.teal.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  'Akt ${act.order}',
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.teal.shade800),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  act.title.forLocale(lang),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+              ),
+              Text(
+                '$actCompletedNodes / $totalNodes',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.teal),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            act.summary.forLocale(lang),
+            style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _AdventureChapterNode extends StatelessWidget {
   final ChapterWithStats item;
   final WidgetRef ref;
   final List<String> completedNodes;
   final String? activeNodeKey;
   final Map<String, GlobalKey> nodeKeys;
+  final String? biomeId;
 
   const _AdventureChapterNode({
     required this.item,
@@ -214,9 +340,31 @@ class _AdventureChapterNode extends StatelessWidget {
     required this.completedNodes,
     required this.activeNodeKey,
     required this.nodeKeys,
+    this.biomeId,
   });
 
-  void _launchGame(BuildContext context, int nodeIndex) async {
+  void _onNodeTap(BuildContext context, int nodeIndex) async {
+    final prevKey = nodeIndex > 0 ? 'chapter_${item.chapter.id}_node_${nodeIndex - 1}' : null;
+    final isLocked = prevKey != null && !completedNodes.contains(prevKey);
+
+    if (isLocked) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.'),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+
+    final access = ref.read(chapterAccessServiceProvider);
+    if (!access.canAccess(item.chapter.id, access.currentUserTier)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Táto kapitola je uzamknutá.')),
+      );
+      return;
+    }
+
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -233,15 +381,14 @@ class _AdventureChapterNode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
-        ],
+        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -251,7 +398,11 @@ class _AdventureChapterNode extends StatelessWidget {
               child: IgnorePointer(
                 ignoring: true,
                 child: CustomPaint(
-                  painter: WorldSceneryPainter(chapterId: item.chapter.id),
+                  painter: WorldSceneryPainter(
+                    chapterId: item.chapter.id,
+                    biomeId: biomeId,
+                    isDark: isDark,
+                  ),
                 ),
               ),
             ),
@@ -263,7 +414,7 @@ class _AdventureChapterNode extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.black45,
+                      color: Colors.black54,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -279,9 +430,7 @@ class _AdventureChapterNode extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).brightness == Brightness.dark
-                             ? Colors.black54
-                             : Colors.white70,
+                      color: isDark ? Colors.black54 : Colors.white70,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -297,27 +446,30 @@ class _AdventureChapterNode extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-                  // Path of 4 stepping stones
                   Builder(builder: (context) {
                     bool isCompleted(int nodeIndex) {
                       return completedNodes.contains('chapter_${item.chapter.id}_node_$nodeIndex');
                     }
-                    
+
                     String nodeKey(int nodeIndex) => 'chapter_${item.chapter.id}_node_$nodeIndex';
-                    
+
                     Widget buildStone(int index, IconData icon, String label, Color stoneColor, double offsetX) {
                       final keyStr = nodeKey(index);
                       final key = nodeKeys.putIfAbsent(keyStr, () => GlobalKey());
+                      final prevKey = index > 0 ? nodeKey(index - 1) : null;
+                      final isLocked = prevKey != null && !completedNodes.contains(prevKey);
+
                       return _SteppingStone(
                         key: key,
                         nodeIndex: index,
-                        icon: icon,
+                        icon: isLocked ? Icons.lock_outline : icon,
                         label: label,
-                        onTap: () => _launchGame(context, index),
-                        stoneColor: stoneColor,
+                        onTap: () => _onNodeTap(context, index),
+                        stoneColor: isLocked ? Colors.grey.shade400 : stoneColor,
                         offsetX: offsetX,
                         isCompleted: isCompleted(index),
                         isActive: activeNodeKey == keyStr,
+                        isLocked: isLocked,
                       );
                     }
 
@@ -333,13 +485,13 @@ class _AdventureChapterNode extends StatelessWidget {
                         ),
                         child: Column(
                           children: [
-                            buildStone(0, Icons.menu_book_rounded, AppTexts.node1(ref.watch(languageProvider)), Colors.blue.shade400, -40),
+                            buildStone(0, Icons.menu_book_rounded, AppTexts.node1(lang), Colors.blue.shade400, -40),
                             const SizedBox(height: 20),
-                            buildStone(1, Icons.extension, AppTexts.node2(ref.watch(languageProvider)), Colors.purple.shade400, 0),
+                            buildStone(1, Icons.extension, AppTexts.node2(lang), Colors.purple.shade400, 0),
                             const SizedBox(height: 20),
-                            buildStone(2, Icons.edit_rounded, AppTexts.node3(ref.watch(languageProvider)), Colors.orange.shade400, 40),
+                            buildStone(2, Icons.edit_rounded, AppTexts.node3(lang), Colors.orange.shade400, 40),
                             const SizedBox(height: 20),
-                            buildStone(3, Icons.headphones, AppTexts.node4(ref.watch(languageProvider)), Colors.teal.shade400, 0),
+                            buildStone(3, Icons.headphones, AppTexts.node4(lang), Colors.teal.shade400, 0),
                           ],
                         ),
                       ),
@@ -377,14 +529,10 @@ class _WindingPathPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
 
-    // Approximate positions based on layout
-    final double stoneHeight = 88.0 + 36.0; // Button + text
+    final double stoneHeight = 88.0 + 36.0;
     final double spacing = 20.0;
-    
-    // We adjust exact centers manually for visual fit with the column items
     final double midX = size.width / 2;
-    
-    // Y-centers for each of the 4 nodes
+
     final List<Offset> centers = [
       Offset(midX - 40, stoneHeight / 2),
       Offset(midX, stoneHeight + spacing + (stoneHeight / 2)),
@@ -395,11 +543,12 @@ class _WindingPathPainter extends CustomPainter {
     void drawDashedPath(Path path, Canvas canvas, Paint paint) {
       final double dashWidth = 8.0;
       final double dashSpace = 6.0;
-      
+
       for (final PathMetric metric in path.computeMetrics()) {
         double distance = 0;
         while (distance < metric.length) {
-          final double length = (distance + dashWidth < metric.length) ? dashWidth : metric.length - distance;
+          final double length =
+              (distance + dashWidth < metric.length) ? dashWidth : metric.length - distance;
           canvas.drawPath(metric.extractPath(distance, distance + length), paint);
           distance += dashWidth + dashSpace;
         }
@@ -413,7 +562,6 @@ class _WindingPathPainter extends CustomPainter {
       final path = Path();
       path.moveTo(p1.dx, p1.dy);
 
-      // Create a smooth cubic curve between points
       final double controlYOffset = (p2.dy - p1.dy) / 2;
       path.cubicTo(
         p1.dx,
@@ -449,6 +597,7 @@ class _SteppingStone extends StatelessWidget {
   final Color stoneColor;
   final bool isCompleted;
   final bool isActive;
+  final bool isLocked;
 
   const _SteppingStone({
     super.key,
@@ -460,6 +609,7 @@ class _SteppingStone extends StatelessWidget {
     required this.stoneColor,
     this.isCompleted = false,
     this.isActive = false,
+    this.isLocked = false,
   });
 
   @override
@@ -491,7 +641,10 @@ class _SteppingStone extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: stoneColor,
                   shape: BoxShape.circle,
-                  border: Border.all(color: isActive ? Colors.yellowAccent : Colors.white, width: isActive ? 4 : 3),
+                  border: Border.all(
+                    color: isActive ? Colors.yellowAccent : (isLocked ? Colors.grey.shade300 : Colors.white),
+                    width: isActive ? 4 : 3,
+                  ),
                   boxShadow: [
                     if (isActive)
                       BoxShadow(color: Colors.yellowAccent.withValues(alpha: 0.6), blurRadius: 12, spreadRadius: 4),
@@ -504,9 +657,7 @@ class _SteppingStone extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).brightness == Brightness.dark
-                         ? Colors.black54
-                         : Colors.white70,
+                  color: Theme.of(context).brightness == Brightness.dark ? Colors.black54 : Colors.white70,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(

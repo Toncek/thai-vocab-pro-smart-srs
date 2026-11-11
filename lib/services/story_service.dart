@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../data/database/app_database.dart';
 import '../data/models/story_models.dart';
 import '../data/repositories/story_content_repository.dart';
@@ -261,5 +262,46 @@ class StoryService {
 
   Future<List<NpcAffinityData>> getAllNpcAffinities() async {
     return _db.select(_db.npcAffinity).get();
+  }
+
+  /// Migrates legacy SharedPreferences 'completed_adventure_nodes' entries into StoryProgress.
+  Future<int> migrateLegacyCompletedNodes() async {
+    final prefs = await SharedPreferences.getInstance();
+    final legacyList = prefs.getStringList('completed_adventure_nodes') ?? [];
+    int migratedCount = 0;
+    final now = DateTime.now();
+
+    for (final entry in legacyList) {
+      final match = RegExp(r'^chapter_(\d+)_node_([0-3])$').firstMatch(entry);
+      if (match != null) {
+        final chapterId = int.tryParse(match.group(1)!);
+        final nodeIndex = int.tryParse(match.group(2)!);
+        if (chapterId != null && nodeIndex != null && chapterId >= 1 && chapterId <= 80) {
+          final existing = await getStoryProgress(chapterId, nodeIndex);
+          if (existing == null) {
+            await _db.into(_db.storyProgress).insert(StoryProgressCompanion(
+                  chapterId: Value(chapterId),
+                  nodeIndex: Value(nodeIndex),
+                  status: const Value('completed'),
+                  dialogueTurnIndex: const Value(0),
+                  completedAt: Value(now),
+                  updatedAt: Value(now),
+                  attemptCount: const Value(1),
+                ));
+            migratedCount++;
+          } else if (existing.status != 'completed') {
+            await (_db.update(_db.storyProgress)
+                  ..where((t) => t.chapterId.equals(chapterId) & t.nodeIndex.equals(nodeIndex)))
+                .write(StoryProgressCompanion(
+              status: const Value('completed'),
+              completedAt: Value(existing.completedAt ?? now),
+              updatedAt: Value(now),
+            ));
+            migratedCount++;
+          }
+        }
+      }
+    }
+    return migratedCount;
   }
 }

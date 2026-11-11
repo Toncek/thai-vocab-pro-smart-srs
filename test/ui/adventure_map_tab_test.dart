@@ -1,21 +1,34 @@
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/utils/language_helper.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thajcina/ui/screens/tabs/adventure_map_tab.dart';
-import 'package:thajcina/ui/view_models/home_view_model.dart';
-import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/ui/screens/tabs/adventure_map_tab.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
+import 'package:thajcina/utils/language_helper.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  late AppDatabase db;
+
+  setUp(() {
+    db = AppDatabase.forTesting(NativeDatabase.memory());
+  });
+
+  tearDown(() async {
+    await db.close();
+  });
+
   testWidgets('AdventureMapTabWidget renders correctly when loading',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          appDatabaseProvider.overrideWithValue(db),
           homeChaptersProvider.overrideWith((ref) => Stream.value([])),
         ],
         child: MaterialApp(
@@ -48,6 +61,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          appDatabaseProvider.overrideWithValue(db),
           homeChaptersProvider.overrideWith((ref) => Stream.value([mockChapter])),
         ],
         child: MaterialApp(
@@ -87,6 +101,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          appDatabaseProvider.overrideWithValue(db),
           homeChaptersProvider.overrideWith((ref) => Stream.value([mockChapter])),
         ],
         child: MaterialApp(
