@@ -170,6 +170,10 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     return partitions;
   }
 
+  void reset() {
+    state = const AsyncValue.loading();
+  }
+
   Future<void> initialize(int chapterId, int nodeIndex) async {
     this.chapterId = chapterId;
     this.nodeIndex = nodeIndex;
@@ -177,7 +181,19 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
 
     try {
       final repo = ref.read(vocabRepositoryProvider);
-      final words = await repo.getWordsForChapter(chapterId);
+      var words = await repo.getWordsForChapter(chapterId);
+
+      if (words.isEmpty) {
+        await repo.initializeFromAssets();
+        words = await repo.getWordsForChapter(chapterId);
+      }
+
+      if (words.isEmpty) {
+        final allWords = await repo.getAllWords();
+        if (allWords.isNotEmpty) {
+          words = allWords.take(20).toList();
+        }
+      }
 
       if (words.isEmpty) {
         state =

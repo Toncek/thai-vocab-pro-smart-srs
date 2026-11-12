@@ -27,9 +27,11 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
 
   Future<void> _loadLastBackup() async {
     final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _lastBackupTimestamp = prefs.getString(CloudBackupService.lastBackupKey);
-    });
+    if (mounted) {
+      setState(() {
+        _lastBackupTimestamp = prefs.getString(CloudBackupService.lastBackupKey);
+      });
+    }
   }
 
   String _formatTimestamp(String? timestamp) {
@@ -41,16 +43,28 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
 
   Future<void> _handleSignIn() async {
     setState(() => _isLoading = true);
-    final authService = ref.read(googleAuthServiceProvider);
-    await authService.signIn();
-    setState(() => _isLoading = false);
+    try {
+      final authService = ref.read(googleAuthServiceProvider);
+      await authService.signIn();
+      await _loadLastBackup();
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   Future<void> _handleSignOut() async {
     setState(() => _isLoading = true);
-    final authService = ref.read(googleAuthServiceProvider);
-    await authService.signOut();
-    setState(() => _isLoading = false);
+    try {
+      final authService = ref.read(googleAuthServiceProvider);
+      await authService.signOut();
+      await _loadLastBackup();
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   Future<void> _handleBackup(String lang) async {
@@ -77,7 +91,9 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
         );
       }
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -129,7 +145,9 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
         );
       }
     } finally {
-      setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -207,7 +225,11 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                         ? NetworkImage(user.photoUrl!)
                         : null,
                     child: user.photoUrl == null
-                        ? Text(user.displayName?.substring(0, 1) ?? 'G')
+                        ? Text((user.displayName != null && user.displayName!.isNotEmpty)
+                            ? user.displayName!.substring(0, 1).toUpperCase()
+                            : (user.email.isNotEmpty
+                                ? user.email.substring(0, 1).toUpperCase()
+                                : 'G'))
                         : null,
                   ),
                   title: Text(user.displayName ?? user.email,

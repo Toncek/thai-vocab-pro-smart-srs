@@ -14,6 +14,7 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
 
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
@@ -161,6 +162,35 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                               ref
                                   .read(homeTabIndexProvider.notifier)
                                   .setIndex(0);
+                              final completed = ref
+                                      .read(appSettingsStateProvider)
+                                      .value
+                                      ?.completedAdventureNodes ??
+                                  [];
+                              int targetChapterId = 1;
+                              int targetNodeIndex = 0;
+                              bool found = false;
+                              for (final chapter in chapters) {
+                                for (int i = 0; i < 4; i++) {
+                                  if (!completed.contains(
+                                      'chapter_${chapter.chapter.id}_node_$i')) {
+                                    targetChapterId = chapter.chapter.id;
+                                    targetNodeIndex = i;
+                                    found = true;
+                                    break;
+                                  }
+                                }
+                                if (found) break;
+                              }
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => GameLessonScreen(
+                                    chapterId: targetChapterId,
+                                    nodeIndex: targetNodeIndex,
+                                  ),
+                                ),
+                              );
                             },
                             borderRadius: BorderRadius.circular(16),
                             child: Container(
@@ -697,7 +727,7 @@ class _GreetingTextState extends State<_GreetingText> {
 
 // ─── Selectable Chapter Tile ─────────────────────────────────────
 
-class _SelectableChapterTile extends StatelessWidget {
+class _SelectableChapterTile extends ConsumerWidget {
   const _SelectableChapterTile({
     required this.item,
     required this.isSelected,
@@ -711,7 +741,7 @@ class _SelectableChapterTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final wordCount = item.newCount + item.dueCount;
 
     return Card(
@@ -779,13 +809,27 @@ class _SelectableChapterTile extends StatelessWidget {
 
                 IconButton(
                   icon: const Icon(Icons.videogame_asset, color: Colors.green),
+                  tooltip: 'Minigame',
                   onPressed: () {
+                    final completed = ref
+                            .read(appSettingsStateProvider)
+                            .value
+                            ?.completedAdventureNodes ??
+                        [];
+                    int node = 0;
+                    for (int i = 0; i < 4; i++) {
+                      if (!completed.contains(
+                          'chapter_${item.chapter.id}_node_$i')) {
+                        node = i;
+                        break;
+                      }
+                    }
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (_) => GameLessonScreen(
                           chapterId: item.chapter.id,
-                          nodeIndex: 1,
+                          nodeIndex: node,
                         ),
                       ),
                     );

@@ -122,28 +122,30 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
         }
 
         return Scaffold(
-          floatingActionButton: firstUncompletedNodeKey != null &&
-                  activeChapterId != null &&
-                  nextNodeIndex != null
-              ? FloatingActionButton.extended(
-                  onPressed: () async {
-                    _scrollToActiveNode(firstUncompletedNodeKey!);
-                    await Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => GameLessonScreen(
-                          chapterId: activeChapterId!,
-                          nodeIndex: nextNodeIndex!,
-                        ),
-                      ),
-                    );
-                    ref.invalidate(homeChaptersProvider);
-                    ref.invalidate(streakProvider);
-                  },
-                  label: Text(AppTexts.continueJourney(lang)),
-                  icon: const Icon(Icons.play_arrow),
-                )
-              : null,
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: () async {
+              final targetKey = firstUncompletedNodeKey;
+              final targetChapter =
+                  activeChapterId ?? chapters.first.chapter.id;
+              final targetNode = nextNodeIndex ?? 0;
+              if (targetKey != null) {
+                _scrollToActiveNode(targetKey);
+              }
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => GameLessonScreen(
+                    chapterId: targetChapter,
+                    nodeIndex: targetNode,
+                  ),
+                ),
+              );
+              ref.invalidate(homeChaptersProvider);
+              ref.invalidate(streakProvider);
+            },
+            label: Text(AppTexts.continueJourney(lang)),
+            icon: const Icon(Icons.play_arrow),
+          ),
           body: CustomScrollView(
             controller: _scrollController,
             slivers: [
@@ -457,10 +459,15 @@ class _AdventureChapterNode extends StatelessWidget {
     final isLocked = prevKey != null && !completedNodes.contains(prevKey);
 
     if (isLocked) {
+      final lang = ref.read(languageProvider);
+      final msg = lang == 'en'
+          ? 'Complete node $nodeIndex to unlock this minigame.'
+          : (lang == 'cz'
+              ? 'Dokončete uzel $nodeIndex pro odemknutí tohoto cvičení.'
+              : 'Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text('Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.'),
+          content: Text(msg),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -469,8 +476,14 @@ class _AdventureChapterNode extends StatelessWidget {
 
     final access = ref.read(chapterAccessServiceProvider);
     if (!access.canAccess(item.chapter.id, access.currentUserTier)) {
+      final lang = ref.read(languageProvider);
+      final msg = lang == 'en'
+          ? 'This chapter is locked.'
+          : (lang == 'cz'
+              ? 'Tato kapitola je uzamčena.'
+              : 'Táto kapitola je uzamknutá.');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Táto kapitola je uzamknutá.')),
+        SnackBar(content: Text(msg)),
       );
       return;
     }
@@ -523,19 +536,41 @@ class _AdventureChapterNode extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: Colors.black54,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      '${item.chapter.id}. ${item.chapter.name}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                  InkWell(
+                    onTap: () {
+                      int firstUncompleted = 0;
+                      for (int i = 0; i < 4; i++) {
+                        if (!completedNodes.contains(
+                            'chapter_${item.chapter.id}_node_$i')) {
+                          firstUncompleted = i;
+                          break;
+                        }
+                      }
+                      _onNodeTap(context, firstUncompleted);
+                    },
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.black54,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${item.chapter.id}. ${item.chapter.name}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Icon(Icons.play_circle_fill,
+                              color: Colors.tealAccent, size: 16),
+                        ],
                       ),
                     ),
                   ),
@@ -751,84 +786,90 @@ class _SteppingStone extends StatelessWidget {
   Widget build(BuildContext context) {
     final int goldCrowns = isCompleted ? 3 : 0;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minWidth: 88, minHeight: 88),
+    return SizedBox(
+      width: double.infinity,
+      child: Center(
         child: Transform.translate(
           offset: Offset(offsetX, 0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 96, minHeight: 96),
+              child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.emoji_events,
-                      size: 16,
-                      color: goldCrowns >= 2
-                          ? Colors.amber.shade300
-                          : Colors.grey.shade300),
-                  Icon(Icons.emoji_events,
-                      size: 20,
-                      color: goldCrowns >= 1
-                          ? Colors.amber.shade500
-                          : Colors.grey.shade300),
-                  Icon(Icons.emoji_events,
-                      size: 16,
-                      color: goldCrowns >= 3
-                          ? Colors.amber.shade300
-                          : Colors.grey.shade300),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.emoji_events,
+                          size: 16,
+                          color: goldCrowns >= 2
+                              ? Colors.amber.shade300
+                              : Colors.grey.shade300),
+                      Icon(Icons.emoji_events,
+                          size: 20,
+                          color: goldCrowns >= 1
+                              ? Colors.amber.shade500
+                              : Colors.grey.shade300),
+                      Icon(Icons.emoji_events,
+                          size: 16,
+                          color: goldCrowns >= 3
+                              ? Colors.amber.shade300
+                              : Colors.grey.shade300),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Container(
+                    width: isActive ? 68 : 60,
+                    height: isActive ? 68 : 60,
+                    decoration: BoxDecoration(
+                      color: stoneColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isActive
+                            ? Colors.yellowAccent
+                            : (isLocked ? Colors.grey.shade300 : Colors.white),
+                        width: isActive ? 4 : 3,
+                      ),
+                      boxShadow: [
+                        if (isActive)
+                          BoxShadow(
+                              color: Colors.yellowAccent.withValues(alpha: 0.6),
+                              blurRadius: 12,
+                              spreadRadius: 4),
+                        const BoxShadow(
+                            color: Colors.black26,
+                            blurRadius: 4,
+                            offset: Offset(0, 4))
+                      ],
+                    ),
+                    child:
+                        Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
+                  ),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.black54
+                          : Colors.white70,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: context.themeTextPrimary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 4),
-              Container(
-                width: isActive ? 68 : 60,
-                height: isActive ? 68 : 60,
-                decoration: BoxDecoration(
-                  color: stoneColor,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: isActive
-                        ? Colors.yellowAccent
-                        : (isLocked ? Colors.grey.shade300 : Colors.white),
-                    width: isActive ? 4 : 3,
-                  ),
-                  boxShadow: [
-                    if (isActive)
-                      BoxShadow(
-                          color: Colors.yellowAccent.withValues(alpha: 0.6),
-                          blurRadius: 12,
-                          spreadRadius: 4),
-                    const BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 4,
-                        offset: Offset(0, 4))
-                  ],
-                ),
-                child:
-                    Icon(icon, color: Colors.white, size: isActive ? 34 : 30),
-              ),
-              const SizedBox(height: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.black54
-                      : Colors.white70,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
-                    color: context.themeTextPrimary,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
       ),

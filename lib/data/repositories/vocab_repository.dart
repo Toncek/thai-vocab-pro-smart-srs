@@ -323,6 +323,11 @@ class VocabRepository {
     return existing;
   }
 
+  /// Gets all words in the entire database.
+  Future<List<Word>> getAllWords() async {
+    return await _db.select(_db.words).get();
+  }
+
   /// Gets all words for a specific chapter.
   Future<List<Word>> getWordsForChapter(int chapterId) async {
     return await (_db.select(_db.words)

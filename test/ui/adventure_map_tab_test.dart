@@ -6,6 +6,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/ui/screens/tabs/adventure_map_tab.dart';
+import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
@@ -84,7 +85,65 @@ void main() {
 
     // Verify the floating action button can be tapped
     await tester.tap(find.text('Pokračovať v ceste'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(GameLessonScreen), findsOneWidget);
+  });
+
+  testWidgets(
+      'Stepping stone node 0 and chapter header tap launches GameLessonScreen',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues({
+      'completed_adventure_nodes': <String>[],
+    });
+
+    final mockChapter = ChapterWithStats(
+      chapter: const Chapter(id: 1, name: 'Test Chapter', orderIndex: 1),
+      newCount: 0,
+      learningCount: 0,
+      learnedCount: 0,
+      dueCount: 0,
+      totalCount: 10,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          homeChaptersProvider
+              .overrideWith((ref) => Stream.value([mockChapter])),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AdventureMapTabWidget()),
+        ),
+      ),
+    );
+
     await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Tap on the chapter badge play button
+    final chapterBadgeFinder = find.text('1. Test Chapter');
+    expect(chapterBadgeFinder, findsOneWidget);
+    await tester.tap(chapterBadgeFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(GameLessonScreen), findsOneWidget);
+
+    // Pop back to map via close button
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byType(GameLessonScreen), findsNothing);
+
+    // Tap on node 0 stepping stone directly
+    final node0Finder = find.text(AppTexts.node1('sk'));
+    expect(node0Finder, findsOneWidget);
+    await tester.tap(node0Finder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(GameLessonScreen), findsOneWidget);
   });
 
   testWidgets(

@@ -38,9 +38,12 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() => ref
-        .read(gameLessonProvider.notifier)
-        .initialize(widget.chapterId, widget.nodeIndex));
+    Future.microtask(() {
+      ref.read(gameLessonProvider.notifier).reset();
+      ref
+          .read(gameLessonProvider.notifier)
+          .initialize(widget.chapterId, widget.nodeIndex);
+    });
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 import 'package:http/http.dart' as http;
@@ -36,6 +37,7 @@ class CloudBackupService {
   final Ref? _ref;
   static const String backupFileName = 'thai_vocab_pro_backup.json';
   static const String lastBackupKey = 'last_backup_timestamp';
+  static const MethodChannel _channel = MethodChannel('com.thajcina/cloud_backup');
 
   CloudBackupService(this._db, this._authService, [this._ref]);
 
@@ -289,27 +291,49 @@ class CloudBackupService {
   }
 
   Future<void> backupToDrive() async {
-    final driveApi = await _getDriveApi();
+    final user = _authService.currentUser;
+    if (user == null) {
+      throw Exception('User is not signed in.');
+    }
+
     final model = await createBackupModel();
     final fileContent = jsonEncode(model.toJson());
 
-    final q = "name = '$backupFileName' and 'appDataFolder' in parents";
-    final fileList = await driveApi.files.list(q: q, spaces: 'appDataFolder');
+    bool restSucceeded = false;
+    try {
+      final driveApi = await _getDriveApi();
+      final q = "name = '$backupFileName' and 'appDataFolder' in parents";
+      final fileList = await driveApi.files.list(q: q, spaces: 'appDataFolder');
 
-    final drive.File driveFile = drive.File()
-      ..name = backupFileName
-      ..parents = ['appDataFolder'];
-    final media = drive.Media(
-      Stream.value(utf8.encode(fileContent)),
-      utf8.encode(fileContent).length,
-    );
+      final drive.File driveFile = drive.File()
+        ..name = backupFileName
+        ..parents = ['appDataFolder'];
+      final media = drive.Media(
+        Stream.value(utf8.encode(fileContent)),
+        utf8.encode(fileContent).length,
+      );
 
-    if (fileList.files != null && fileList.files!.isNotEmpty) {
-      final existingFileId = fileList.files!.first.id!;
-      await driveApi.files
-          .update(driveFile, existingFileId, uploadMedia: media);
-    } else {
-      await driveApi.files.create(driveFile, uploadMedia: media);
+      if (fileList.files != null && fileList.files!.isNotEmpty) {
+        final existingFileId = fileList.files!.first.id!;
+        await driveApi.files
+            .update(driveFile, existingFileId, uploadMedia: media);
+      } else {
+        await driveApi.files.create(driveFile, uploadMedia: media);
+      }
+      restSucceeded = true;
+    } catch (_) {
+      restSucceeded = false;
+    }
+
+    if (!restSucceeded) {
+      final result = await _channel.invokeMethod<bool>('saveCloudBackup', {
+        'email': user.email,
+        'fileName': backupFileName,
+        'content': fileContent,
+      });
+      if (result != true) {
+        throw Exception('Cloud backup was cancelled or failed.');
+      }
     }
 
     final prefs = await SharedPreferences.getInstance();
@@ -317,27 +341,43 @@ class CloudBackupService {
   }
 
   Future<void> restoreFromDrive() async {
-    final driveApi = await _getDriveApi();
-
-    final q = "name = '$backupFileName' and 'appDataFolder' in parents";
-    final fileList = await driveApi.files.list(q: q, spaces: 'appDataFolder');
-
-    if (fileList.files == null || fileList.files!.isEmpty) {
-      throw Exception('Backup file not found on Google Drive.');
+    final user = _authService.currentUser;
+    if (user == null) {
+      throw Exception('User is not signed in.');
     }
 
-    final existingFileId = fileList.files!.first.id!;
-    final response = await driveApi.files.get(
-      existingFileId,
-      downloadOptions: drive.DownloadOptions.fullMedia,
-    ) as drive.Media;
+    String? fileContent;
+    try {
+      final driveApi = await _getDriveApi();
+      final q = "name = '$backupFileName' and 'appDataFolder' in parents";
+      final fileList = await driveApi.files.list(q: q, spaces: 'appDataFolder');
 
-    final List<int> bytes = [];
-    await for (var chunk in response.stream) {
-      bytes.addAll(chunk);
+      if (fileList.files != null && fileList.files!.isNotEmpty) {
+        final existingFileId = fileList.files!.first.id!;
+        final response = await driveApi.files.get(
+          existingFileId,
+          downloadOptions: drive.DownloadOptions.fullMedia,
+        ) as drive.Media;
+
+        final List<int> bytes = [];
+        await for (var chunk in response.stream) {
+          bytes.addAll(chunk);
+        }
+        fileContent = utf8.decode(bytes);
+      }
+    } catch (_) {
+      fileContent = null;
     }
 
-    final fileContent = utf8.decode(bytes);
+    if (fileContent == null) {
+      fileContent = await _channel.invokeMethod<String>('readCloudBackup', {
+        'email': user.email,
+      });
+      if (fileContent == null || fileContent.isEmpty) {
+        throw Exception('Backup file not found or operation cancelled.');
+      }
+    }
+
     final jsonMap = jsonDecode(fileContent) as Map<String, dynamic>;
     final model = CloudBackupModel.fromJson(jsonMap);
 
