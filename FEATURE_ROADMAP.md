@@ -190,3 +190,90 @@ Do not start future features while P1 work remains open. The recommended gates a
 - **FEAT-004 — Progressive Active Recall ("Tap-to-Peek") & Live/Dead Syllable Pills:** Render *Živá slabika (Kham Pen)* / *Mŕtva slabika (Kham Taai)* pills in `SyllableXrayWidget` and collapse `skph`/`czph` behind a `"💡 Ukázať prepis"` peek button on Stage 3+ (Ch 16–80) quiz prompts.
 - **FEAT-005 — Integrated Tone Studio Sub-Tab:** Expose `ToneStudioScreen` (`ToneRuleMatrixWidget`, `ToneRuleCalculatorInteractiveWidget`, `ToneDiscriminationGameWidget`) as a `"Tóny & Pravidlá"` sub-tab inside `AlphabetStudioTabWidget`.
 - **FEAT-006 — Narrative & Companion Sheet Wiring:** Link `TravelJournalSheet`, `NpcRapportSheet`, and `MemoryEchoSheet` from the `AdventureMapTabWidget` header and trigger `MultiTurnDialogueRunner` on conversation/boss nodes when story data exists.
+
+# FEATURE_ROADMAP.md — Product & Pedagogical Feature Roadmap
+
+## 1. Essential Features (Must-Have for Core Literacy & Retention)
+
+### FEAT-001 — OBEC 4-Stage Cognitive Load Sequencing & Traiyang Color System
+- **What It Does**: Structures the 44 Thai consonants, 32 vowels, and tone marks into 4 progressive cognitive stages across Chapters 1–80, paired with persistent *Traiyang* tone-class color badges (Mid = Emerald, High = Cerulean, Low = Deep Amber) and *Gor Gai* semantic anchor emojis (`ก ไก่ 🐔`).
+- **Why It Is Valuable / User Problem Solved**: Complete beginners abandon Thai apps when all 44 consonants and complex tone rules are dumped on them at once. Grouping characters by *Traiyang* class from Day 1 builds effortless muscle memory for tone calculation later.
+- **Behavioral Specification**:
+  - **Stage 1 (Chapters 1–5)**: Unlocks the 9 Mid-Class consonants (`ก จ ด ต ฎ ฏ บ ป อ`) with flat, predictable tones and *Gor Gai* anchors.
+  - **Stage 2 (Chapters 6–15)**: Introduces 11 High-Class (naturally rising tone) and 24 Low-Class consonants alongside Look-Alike discrimination pairs.
+  - **Stage 3 (Chapters 16–30)**: Introduces spatial vowel zones, Live Syllables (*Kham Pen*) vs. Dead Syllables (*Kham Taai*), and the 4 tone marks (`-่ -้ -๊ -๋`).
+  - **Stage 4 (Chapters 31–80)**: Introduces consonant clusters, irregular final consonants, and the silent *Karant* mark (`์`).
+- **Where It Belongs**: `lib/data/models/script_element.dart`, `lib/services/script_curriculum_service.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/ui/widgets/games/word_intro_card.dart`.
+- **Dependencies**: `M00` and `M02` (Design System tokens).
+- **Complexity**: Medium.
+- **Potential Risks**: Over-restricting users who want to browse ahead; mitigate by keeping all characters inspectable in `AlphabetStudioTabWidget` while highlighting the current stage on the Adventure Map.
+- **Acceptance Criteria**:
+  1. Every consonant in `ScriptCurriculumService` exposes `toneClass` (`mid`/`high`/`low`), `anchorWordTh`, `anchorEmoji`, `lookAlikeGroup`, and localized `traiyangMnemonicHint`.
+  2. `getUnlockedStageForChapter(chapterId, completedNodes)` accurately returns Stage 1..4.
+  3. Mid, High, and Low class badges render with WCAG AA compliant colors on `WordIntroCard`, `SyllableXrayWidget`, and `AlphabetStudioTabWidget`.
+
+---
+
+### FEAT-002 — "Syllable Forge: Vowel Compass & Jaek Look" Spatial Mini-Game
+- **What It Does**: Upgrades `SyllableLegoGame` into a two-mode spatial literacy game teaching *Jaek Look Sakot Kham* (how vowels wrap around a central consonant in Left, Top, Bottom, and Right zones, and how swapping initial consonants changes meaning).
+- **Why It Is Valuable / User Problem Solved**: In Thai, vowels written to the *left* of a consonant (`เ-`, `แ-`, `ไ-`, `ใ-`, `โ-`) are still pronounced *after* the consonant. Linear left-to-right slots teach the wrong mental model.
+- **Behavioral Specification**:
+  - **Mode A (Spatial Vowel Compass)**: Renders a central Consonant Core slot surrounded by directional Left, Top, Bottom, and Right slots (displaying *only* the slots present in the target syllable). Upon completion, runs a 3-step *Sakot Kham* highlight pulse: (1) Central Initial Consonant pulses first, (2) Vowel + Final Consonant pulse second, (3) Tone mark pulses third while `ttsServiceProvider` speaks the syllable.
+  - **Mode B (Jaek Look Substitution Forge)**: Locks a shared vowel + final consonant frame (e.g., `-าน` or `-า`) and asks the learner to slot in different initial consonants (`ก`, `ม`, `น`) to forge target words from the chapter.
+- **Where It Belongs**: `lib/ui/widgets/games/syllable_lego_game.dart`, `lib/data/models/syllable_breakdown.dart`.
+- **Dependencies**: `BUG-006` fix, `FEAT-001`.
+- **Complexity**: Medium-High.
+- **Acceptance Criteria**:
+  1. Only non-empty slots for the target `SyllableBreakdown` are rendered around the central consonant slot.
+  2. Tapping a filled slot removes the tile back to the bank.
+  3. Completing the syllable triggers the 3-step *Sakot Kham* highlight animation and TTS audio playback.
+
+---
+
+### FEAT-003 — Look-Alike Character Contrast Alerts & Discrimination Drills
+- **What It Does**: Displays a side-by-side `"Pozor na dvojníka!"` (Look-Alike Alert) comparison box on `WordIntroCard` and `AlphabetStudioTabWidget` for visually similar characters (`['บ', 'ป', 'ษ']`, `['ด', 'ค', 'ต']`, `['ข', 'ช', 'ซ']`, `['พ', 'ฟ', 'ผ', 'ฝ']`, `['ถ', 'ภ', 'ฤ']`), and injects look-alike distractors into review quizzes.
+- **Why It Is Valuable / User Problem Solved**: Learners constantly confuse `บ` (short tail) with `ป` (tall tail) or `ด` (inward loop) with `ค` (outward loop). Explicit side-by-side visual contrast accelerates visual discrimination.
+- **Where It Belongs**: `lib/services/script_curriculum_service.dart`, `lib/ui/widgets/games/word_intro_card.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart`.
+- **Dependencies**: `FEAT-001`.
+- **Complexity**: Low-Medium.
+- **Acceptance Criteria**:
+  1. `ScriptCurriculumService.getConfusablePairsForPractice()` returns the look-alike group for any target character.
+  2. `AlphabetStudioTabWidget` detail sheet and `WordIntroCard` display side-by-side comparison chips when `lookAlikeGroup` is non-empty.
+
+---
+
+## 2. Recommended Features (High-Impact Engagement & Mastery)
+
+### FEAT-004 — Progressive Active Recall ("Tap-to-Peek" Phonetic Crutch) + Live/Dead Syllable X-Ray Badges
+- **What It Does**: Adds Live Syllable (*Živá slabika – Kham Pen*) vs. Dead Syllable (*Mŕtva slabika – Kham Taai*) badges to `SyllableXrayWidget`, and transitions quiz screens (`StoryEncounterGame`, `FlashcardWidget`) in Stage 3+ (Chapters 16–80) to hide `skph`/`czph` behind a compact `"💡 Ukázať nápovedu"` peek button.
+- **Why It Is Valuable / User Problem Solved**: Permanent phonetics in intermediate chapters cause learners to read only the Latin letters and ignore the Thai script ("external notebook syndrome").
+- **Where It Belongs**: `lib/data/models/syllable_breakdown.dart`, `lib/ui/widgets/syllable_xray_widget.dart`, `lib/ui/widgets/flashcard_widget.dart`, `lib/ui/widgets/games/story_encounter_game.dart`.
+- **Dependencies**: `BUG-005`, `FEAT-001`.
+- **Complexity**: Low-Medium.
+- **Acceptance Criteria**:
+  1. `SyllableBreakdown.isLiveSyllable` accurately classifies *Kham Pen* vs. *Kham Taai* syllables and renders a localized badge + tooltip in `SyllableXrayWidget`.
+  2. In Chapters 16–80 (or when user toggles active recall), quiz prompts provide a one-tap `"💡 Ukázať nápovedu"` button to reveal `skph`/`czph` on demand.
+
+---
+
+### FEAT-005 — Integrated Tone Studio & Interactive Tone Calculator Access
+- **What It Does**: Connects the existing `ToneStudioScreen` (`lib/ui/screens/tone_studio_screen.dart`), `ToneRuleMatrixWidget` (`lib/widgets/tone_rule_matrix_widget.dart`), `ToneRuleCalculatorInteractiveWidget` (`lib/widgets/tone_rule_calculator_interactive_widget.dart`), and `ToneDiscriminationGameWidget` (`lib/widgets/tone_discrimination_game_widget.dart`) directly into Tab 2 (`AlphabetStudioTabWidget`) as a sub-tab (`"Tóny & Pravidlá"`) and into Stage 3 Adventure Map nodes.
+- **Why It Is Valuable / User Problem Solved**: These rich tone widgets are already implemented and tested in `test/widgets/tone_*_test.dart`, but users lack a prominent entry point from the main navigation bar.
+- **Where It Belongs**: `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/ui/screens/tone_studio_screen.dart`.
+- **Dependencies**: `M01` (Widget consolidation).
+- **Complexity**: Low.
+- **Acceptance Criteria**:
+  1. `AlphabetStudioTabWidget` includes a `"Tóny & Pravidlá"` sub-tab launching `ToneStudioScreen` / interactive tone calculator.
+
+---
+
+## 3. Future / Optional Features (Narrative Depth & Advanced Practice)
+
+### FEAT-006 — Multi-Turn NPC Dialogue Encounters, Travel Journal & Memory Echoes Wiring
+- **What It Does**: Integrates the existing narrative modules—`MultiTurnDialogueRunner` (`lib/ui/widgets/games/multi_turn_dialogue_runner.dart`), `NpcRapportSheet` (`lib/ui/widgets/npc_rapport_sheet.dart`), `TravelJournalSheet` (`lib/ui/widgets/travel_journal_sheet.dart`), and `MemoryEchoSheet` (`lib/ui/widgets/memory_echo_sheet.dart`)—into Stone 3 ("Rozhovor") and every 10th Boss Chapter node on the Adventure Map.
+- **Why It Is Valuable / User Problem Solved**: Turns every 10th review chapter into a memorable conversational boss encounter with recurring Thai NPCs (`assets/story_curriculum.json`).
+- **Where It Belongs**: `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/screens/game_lesson_screen.dart`, `lib/services/story_service.dart`.
+- **Dependencies**: `M03`, `M04`.
+- **Complexity**: Medium.
+- **Acceptance Criteria**:
+  1. Tapping Stone 3 or a 10th-chapter Boss Node launches a multi-turn NPC dialogue step using `story_curriculum.json` and updates `TravelJournalSheet` / `NpcRapportSheet` accessible from the Adventure Map header.

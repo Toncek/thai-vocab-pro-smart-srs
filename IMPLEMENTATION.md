@@ -7,25 +7,40 @@
 
 ---
 
-## 1. Implementation strategy
+# IMPLEMENTATION.md — Architectural & Implementation Status
 
-Implement the story upgrade as a sequence of small, verifiable changes. Do not start by replacing the home screen or writing a large narrative widget. The main risk is not drawing the story UI; it is protecting existing word/SRS data while separating the sentence records that the current importer has incorrectly stored as words.
+> **Canonical Reference:** This document is synchronized with [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) and [`DEVELOPMENT_BACKLOG.md`](./DEVELOPMENT_BACKLOG.md).
 
-The safe order is:
+## 1. Implemented Architecture Summary
+- **Data & Persistence Layer (`lib/data/`)**:
+  - `app_database.dart` (`.g.dart`): Drift SQLite database (v6+ schema) storing `Chapters`, `Words`, `CardProgress`, and `ScriptMastery`.
+  - `vocab_repository.dart`: Version-aware idempotent asset loader seeding `assets/chapters/chapter_01.json`–`chapter_80.json` and `assets/script_curriculum.json`.
+  - `story_content_repository.dart`: Loads `assets/story_curriculum.json` for NPC dialogues and narrative encounters.
+  - `syllable_breakdown.dart` & `script_element.dart`: Domain models for syntactic word breakdown, *Traiyang* consonant classes, and *Gor Gai* anchors.
+- **Services Layer (`lib/services/`)**:
+  - **SRS & Queueing**: `sm2_scheduler.dart`, `srs_service.dart`, `smart_queue_service.dart`, `srs_analytics_service.dart`, `srs_heat_calendar_service.dart`.
+  - **Audio & Speech**: `tts_service.dart` (dual-speed `1.0x` and `0.6x` `th-TH` synthesis), `audio_playback_controller.dart`, `audio_cache_manager.dart`, `sound_effects_service.dart`, `pronunciation_assessment_service.dart`.
+  - **Curriculum & Gamification**: `script_curriculum_service.dart`, `script_mastery_service.dart`, `story_service.dart`, `streak_service.dart`, `achievements_service.dart`, `chapter_access_service.dart` (100% free access across all 80 chapters).
+  - **Settings & Sync**: `app_settings_service.dart` (`autoPlayThaiOnReveal: true`, `showPhoneticsInGames: true`, `completedAdventureNodes`), `language_provider.dart` (`sk`/`cs`), `cloud_backup_service.dart`, `deck_sync_service.dart`, `google_auth_service.dart`.
+- **Presentation Layer (`lib/ui/`)**:
+  - **Startup**: `welcome_splash_screen.dart` -> `onboarding_screen.dart` (4 interactive slides) -> `home_screen.dart`.
+  - **Main 3-Tab Shell (`home_screen.dart`)**:
+    1. `AdventureMapTabWidget` (`lib/ui/screens/tabs/adventure_map_tab.dart`)
+    2. `AlphabetStudioTabWidget` (`lib/ui/screens/tabs/alphabet_studio_tab.dart`) + `ToneStudioScreen` (`lib/ui/screens/tone_studio_screen.dart`)
+    3. `_FlashcardsTabWidget` + `StudyScreen` + `SmartStudyScreen`
+  - **Game Engine (`game_lesson_screen.dart` & `game_lesson_view_model.dart`)**:
+    - Orchestrates `WordIntroCard`, `CharacterTracingWidget`, `SyllableLegoGame`, `MatchPairsGame`, `StoryEncounterGame`, `SentenceWordBankGame`, `ListeningEarsGame`, `MultiTurnDialogueRunner`, and `VictorySummaryWidget`.
 
-1. Freeze and test the current application.
-2. Establish a single canonical curriculum and repair content defects.
-3. Add Drift v6 tables/columns without deleting existing records.
-4. Reconcile legacy rows and import sentences as sentences.
-5. Add story data models, validators, repository, and service.
-6. Make the lesson queue handle typed word and sentence questions with correct four-way partitioning.
-7. Implement the new multi-turn encounter using data-driven scenes.
-8. Upgrade the map, NPC rapport, and journal.
-9. Add Memory Echoes and script weaning.
-10. Repair backup, accessibility, localization, and release QA.
+---
 
-The repository is already a Flutter multi-platform application. Keep `flutter_riverpod`, Drift, `VocabRepository`, `SrsService`, the existing audio stack, chapter entitlements, and current IDs. Avoid a broad directory rewrite while adding the new domain features.
-
+## 1.2. Active Execution Roadmap (`M00`–`M08`)
+Refer to [`DEVELOPMENT_BACKLOG.md`](./DEVELOPMENT_BACKLOG.md) for detailed task instructions:
+- **`M00` (Immediate)**: Fix P0 blockers (`TRC-001` canvas scroll lock, `LES-001` `134px` overflow & mascot `IgnorePointer`, `MAP-001`/`MAP-002` map progress & hit-testing, `REL-001` release parity).
+- **`M01`**: Consolidate `lib/widgets/` into `lib/ui/widgets/`, deduplicate syllable/tracing widgets, decouple `PaywallScreen`, and verify zero PUA glyphs (`ARC-001`–`ARC-003`).
+- **`M02`**: Apply WCAG 2.1 AA *Traiyang* and X-Ray color tokens, fix Dark Mode hardcoded colors, and fix the `91px` right overflow & localization in Alphabet Studio (`DES-001`–`DES-003`).
+- **`M03`**: Fix TTS auto-play across consecutive cards (`ValueKey` + `didUpdateWidget`), add voice diagnostics, and enforce 3–4 word batching (`AUD-001`, `AUD-002`, `ONB-001`, `QUE-001`).
+- **`M04`**: Fix `SyllableXrayWidget` Unicode rendering order (`rawSyllable`), upgrade `SyllableLegoGame` to the spatial Vowel Compass with undo, and add per-character stroke waypoints (`XRY-001`, `LEG-001`, `TRC-002`, `GAM-001`, `GAM-002`).
+- **`M05`–`M08`**: Complete OBEC 4-stage gating, Look-Alike alerts, Tone Studio & Story wiring, version-aware seeding, `360x640` viewport tests, and release automation (`PED-001`–`REL-003`).
 ---
 
 ## 2. Target architecture

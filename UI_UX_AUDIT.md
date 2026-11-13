@@ -300,3 +300,56 @@ Avoid blank fallbacks and indefinite spinners.
 7. Run small-screen, large-font, orientation, and accessibility checks.
 
 Do not begin a wholesale restyle before these targeted fixes are measured.
+
+# UI_UX_AUDIT.md — Visual Design, Usability & Accessibility Audit
+
+## 1. Screen-by-Screen Usability & Visual Findings
+
+### 1.1 Welcome Splash & Onboarding (`welcome_splash_screen.dart`, `onboarding_screen.dart`)
+- **Finding (`CONFIRMED`)**: `WelcomeSplashScreen` displays `KamzikMascotWidget(state: MascotState.bow)` during asset initialization, and `OnboardingScreen` provides a 4-slide interactive setup (Language selection `sk`/`cs`, Adventure Map intro, Phonetics & TTS voice test, and `"Začať dobrodružstvo"` CTA).
+- **UX Recommendation**: Ensure `lib/main.dart` renders `WelcomeSplashScreen` cleanly without flicker during `initializeFromAssets()`, and verify Slide 4 of `OnboardingScreen` persists `onboardingCompleted = true` and routes directly to Tab 1 (`AdventureMapTabWidget`).
+
+### 1.2 Home Screen & 3-Tab Navigation (`home_screen.dart`)
+- **Finding (`CONFIRMED`)**: Bottom navigation switches between Tab 1 (`Dobrodružstvo` / `AdventureMapTabWidget`), Tab 2 (`Abeceda & Písanie` / `AlphabetStudioTabWidget`), and Tab 3 (`Kartičky & Prehľad` / `_FlashcardsTabWidget`).
+- **UX Problem (`BUG-004`)**: In `--release` builds, Tabs 1 and 2 fail to render if an unhandled async asset exception returns an empty container.
+- **Before / After**:
+  - *Before*: `AsyncValue.error` returns `const SizedBox.shrink()`.
+  - *After*: Render a styled, theme-aware fallback card with `KamzikMascotWidget`, a localized explanation, and an `"Obnoviť dáta"` (Retry) button that invokes `vocabRepository.initializeFromAssets(force: true)` and invalidates the provider.
+
+### 1.3 Adventure Map Tab (`adventure_map_tab.dart`)
+- **Finding 1 — Hit Target & Animation Conflict (`BUG-008`, `CONFIRMED`)**: Stepping-stone buttons only register taps when hit dead-center while stationary.
+  - *Before*: `AnimatedBuilder` / `Transform.translate` wraps `GestureDetector`, moving the hit box every frame while `WorldSceneryPainter` sits in the `Stack` without `IgnorePointer`.
+  - *After*: Wrap `WorldSceneryPainter` in `IgnorePointer(ignoring: true)`. Place `GestureDetector(behavior: HitTestBehavior.opaque)` as the stationary outer parent (`minWidth: 88, minHeight: 88`) wrapping both the animated node circle and its text pill below.
+- **Finding 2 — Invisible Progress & Broken Quick-Jump (`BUG-003`, `CONFIRMED`)**: Chapter progress stays at `"0/30 precvičené"` and `🏆 0`, and `"▶ Pokračovať v ceste"` does not respond.
+  - *Before*: Progress counter queries only `item.learnedCount` (`interval >= 7`), ignoring newly practiced words (`item.learningCount`).
+  - *After*: Compute practiced words as `item.learnedCount + item.learningCount` (`lastRating != null`), light up 1 to 3 gold crowns (`🏆`) based on `completedAdventureNodes` in `AppSettingsService`, and wire `"▶ Pokračovať v ceste"` to scroll to and launch the next uncompleted stepping stone.
+
+### 1.4 Game Lesson Screen & Word Intro Card (`game_lesson_screen.dart`, `word_intro_card.dart`)
+- **Finding 1 — `134px` Bottom Overflow & Blocked Continue Button (`BUG-002`, `CONFIRMED`)**:
+  - *Before*: `WordIntroCard` uses a rigid `Column` that overflows by `134 pixels` on standard phone screens, clipping the `🔊` and `🐢` buttons. Simultaneously, `KamzikMascotWidget` is positioned in the bottom-left of `GameLessonScreen`'s `Stack` directly on top of the blue `"Pokračovať"` button.
+  - *After*: Move `KamzikMascotWidget` into the top header row (wrapped in `IgnorePointer` when decorative). Wrap `WordIntroCard` content inside `Expanded(child: SingleChildScrollView(...))` with compact spacing (`12px` instead of `24px`), pinning the `"Pokračovať"` button inside a fixed bottom `SafeArea` bar.
+
+### 1.5 Character Tracing Modal & Widget (`character_tracing_widget.dart`, `alphabet_studio_tab.dart`)
+- **Finding 1 — Vertical Scroll Hijacking (`BUG-001`, `CONFIRMED`)**:
+  - *Before*: Dragging vertically on the canvas scrolls the parent `ModalBottomSheet` / `SingleChildScrollView`.
+  - *After*: Wrap the `260x260` canvas in a `Listener` (`onPointerDown` / `onPointerUp`) that toggles `_isCanvasTouchActive = true` on the parent scroll view, switching its `physics` to `const NeverScrollableScrollPhysics()` and disabling bottom-sheet drag-to-dismiss while drawing.
+- **Finding 2 — Static Floating Arrow & Missing Carrier `อ` (`BUG-009`, `CONFIRMED`)**:
+  - *Before*: Red start dot `1 →` floats at a fixed top-right coordinate; dependent vowel `ั` renders alone (`Nakresli znak pre slovo: ั`).
+  - *After*: Anchor start dot `1` and curved dashed stroke arrows to per-glyph normalized coordinates (`0.0..1.0`) matching the actual loop/beak of each character, and render combining vowels on a muted carrier consonant `อ` (`อั`).
+- **Finding 3 — `91px` Right Overflow & English/Czech Text (`BUG-010`, `CONFIRMED`)**:
+  - *Before*: `Výslovnosť` and `Vysvetlenie` sit in a `Row` without `Expanded`, overflowing right by `91 pixels` and showing `"Krátké A uprostřed slabiky / Short A..."`.
+  - *After*: Wrap the `Vysvetlenie` card in `Expanded` (or stack vertically on narrow screens) and strip all English suffixes, serving pure Slovak (`sk`) or Czech (`cs`) text from `ScriptCurriculumService`.
+
+### 1.6 Syllable X-Ray & Syllable Lego (`syllable_xray_widget.dart`, `syllable_lego_game.dart`)
+- **Finding 1 — Scrambled Thai Script (`BUG-005`, `CONFIRMED`)**:
+  - *Before*: Concatenating `initial + vowel + final` renders `มไ` instead of `ไม่`, `ป็เน` instead of `เป็น`, and leaks `ค(implicit`.
+  - *After*: Render `syllable.rawSyllable` in valid Thai Unicode order using `RichText` character-role coloring, and display human-readable localized chips (`"skryté krátke 'a'"`, `"znak ticha Karant (์)"`).
+- **Finding 2 — Rigid 4-Slot Mismatch (`BUG-006`, `CONFIRMED`)**:
+  - *Before*: Always shows 4 linear boxes (`Začiatočná`, `Samohláska`, `Koncová`, `Tón`), fills them blindly from index 0 to 3, and cannot undo placed tiles.
+  - *After*: Render a spatial **Vowel Compass** (Left, Top, Bottom, Right around the central Consonant Core) showing only the slots present in the target syllable, with tap-to-remove undo and an active syllable indicator (`"Zostav 1. slabiku: maj (z výrazu: maj pen raj)"`).
+
+## 2. Accessibility & Contrast Compliance Summary
+- **WCAG 2.1 AA Contrast**: All foreground/background pairs must achieve at least `4.5:1` for normal text and `3.0:1` for large Thai script (`>= 24sp`) and UI borders.
+- **Touch Targets**: Minimum `48x48 dp` for all buttons and tiles; `88x88 dp` for Adventure Map stepping-stone nodes.
+- **Line Height for Thai Script**: Enforce `GoogleFonts.sarabun(height: 1.75)` across all widgets so upper vowels (`-ิ, -ี, -ึ, -ื`) and tone marks (`-่, -้, -๊, -๋, -์`) never clip.
+

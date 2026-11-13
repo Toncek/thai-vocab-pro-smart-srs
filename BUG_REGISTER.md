@@ -266,3 +266,194 @@ Priority: P0 critical · P1 high · P2 medium · P3 low · P4 optional.
 - **Value:** Give learners a structured way to practice producing Thai, not only recognizing it.
 - **Recommended approach:** First audit platform permission/offline behavior and the existing service; add a clearly optional speaking exercise only if the assessment is reliable.
 - **Verification:** Permission denied/offline/noisy-input tests; never penalize a learner for unavailable microphone or uncertain assessment.
+
+
+
+# BUG_REGISTER.md — Consolidated & Prioritized Defect Register
+
+## Severity Legend
+- **P0 — Critical**: Application or core workflow unusable, data loss, or release build broken.
+- **P1 — High**: Major feature broken, severe pedagogical corruption, or major UX barrier.
+- **P2 — Medium**: Noticeable visual, localization, contrast, or architectural defect.
+- **P3 — Low**: Minor UI redundancy, test gap, or tooling cleanup.
+
+---
+
+### BUG-001 — Vertical Finger Strokes on Character Tracing Canvas Scroll the Screen Instead of Drawing
+- **Category**: UI / Gesture Arena
+- **Priority**: P0 — Critical
+- **Confidence**: CONFIRMED (Device testing & Screenshot 2/4)
+- **Affected Files**: `lib/ui/widgets/games/character_tracing_widget.dart`, `lib/widgets/tracing_canvas_controller.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/ui/screens/script_study_screen.dart`
+- **Reproduction Steps**:
+  1. Open Tab 2 (`Abeceda & Písanie`) or launch a Stone 1 lesson in `GameLessonScreen`.
+  2. Open any character tracing view (`CharacterTracingWidget`).
+  3. Drag a finger vertically (up or down) across the canvas to trace a consonant stem.
+  4. Observe that the entire modal sheet or screen scrolls vertically and the ink stroke breaks.
+- **Root Cause**: `CharacterTracingWidget` is placed inside a `SingleChildScrollView` / `ModalBottomSheet`. When a vertical drag occurs, the parent `Scrollable` wins the gesture arena over the canvas `GestureDetector`.
+- **Recommended Solution**: Wrap the canvas in a `Listener` (`onPointerDown`, `onPointerUp`, `onPointerCancel`) that notifies the parent scroll container to switch its `ScrollPhysics` to `const NeverScrollableScrollPhysics()` (and `enableDrag: false` on modal sheets) while a finger is touching the canvas, or register a custom eager `PanGestureRecognizer` inside `RawGestureDetector`.
+- **Verification Method**: Widget gesture test (`tester.dragFrom`) inside a `SingleChildScrollView` confirming scroll offset remains `0.0` while canvas stroke points increase.
+
+---
+
+### BUG-002 — `WordIntroCard` Overflows Bottom by 134px & `KamzikMascotWidget` Blocks the "Pokračovať" Button
+- **Category**: Layout / Touch Interception
+- **Priority**: P0 — Critical
+- **Confidence**: CONFIRMED (Device Screenshot 3)
+- **Affected Files**: `lib/ui/screens/game_lesson_screen.dart`, `lib/ui/widgets/games/word_intro_card.dart`, `lib/ui/widgets/kamzik_mascot_widget.dart`
+- **Reproduction Steps**:
+  1. Start any lesson on `AdventureMapTabWidget` that begins with a `"Nové slovo!"` (`WordIntroCard`) step.
+  2. Observe the `BOTTOM OVERFLOWED BY 134 PIXELS` yellow/black warning cutting off the `🔊` and `🐢` buttons below `"Rozklad slova"`.
+  3. Tap the blue `"Pokračovať"` button at the bottom; observe that taps on the left/center are swallowed by the overlapping `KamzikMascotWidget` bounding box.
+- **Root Cause**: `WordIntroCard` uses an unscrollable `Column` with large vertical spacers, and `GameLessonScreen` positions `KamzikMascotWidget` in a `Stack` at the bottom-left without `IgnorePointer`.
+- **Recommended Solution**: Wrap decorative `KamzikMascotWidget` instances in `IgnorePointer(ignoring: true)` and relocate the mascot to the top header bar. Make `WordIntroCard`'s body scrollable (`Expanded` + `SingleChildScrollView`) while pinning the `"Pokračovať"` button in a fixed bottom `SafeArea`.
+- **Verification Method**: Widget test pumping `GameLessonScreen` at `Size(360, 640)` verifying zero `FlutterError` overflow exceptions and confirming `tester.tap(find.text('Pokračovať'))` advances `currentIndex`.
+
+---
+
+### BUG-003 — Adventure Map Progress (`0/30 precvičené`), Trophies (`🏆 0`), and `"Pokračovať v ceste"` Button Fail to Update/Navigate
+- **Category**: State Management / Persistence
+- **Priority**: P0 — Critical
+- **Confidence**: CONFIRMED (Device Screenshot 1 & user report)
+- **Affected Files**: `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/view_models/game_lesson_view_model.dart`, `lib/services/app_settings_service.dart`, `lib/data/models/chapter_stats.dart`
+- **Reproduction Steps**:
+  1. Complete a stepping-stone lesson in Chapter 1 (`GameLessonScreen`) and tap `"Pokračovať na mape"`.
+  2. Observe Chapter 1 still displays `"0/30 precvičené"` and `🏆 0`.
+  3. Tap the floating `"▶ Pokračovať v ceste"` button at the bottom-right; nothing happens.
+- **Root Cause**: (1) `AdventureMapTabWidget` displays `item.learnedCount` (`interval >= 7` days) instead of total practiced words (`item.learnedCount + item.learningCount` where `lastRating != null`). (2) `GameLessonViewModel` either fails to persist `"chapter_${chapterId}_node_${nodeIndex}"` into `completedAdventureNodes` or `AdventureMapTabWidget` does not invalidate `homeChaptersProvider` upon route return. (3) The quick-jump button's callback fails to resolve the active node route.
+- **Recommended Solution**: Persist completed node keys in `AppSettingsService`, record word reviews in `SrsService`, invalidate `homeChaptersProvider` and `streakProvider` when popping `GameLessonScreen`, display `learnedCount + learningCount` for `"X/30 precvičené"`, and wire `"▶ Pokračovať v ceste"` to scroll to or launch the first uncompleted node.
+- **Verification Method**: Integration test completing a node in `GameLessonViewModel` and asserting `AdventureMapTabWidget` displays updated crown count and practiced word count.
+
+---
+
+### BUG-004 — Release Build Missing / Blank Adventure Map and Alphabet Studio Tabs
+- **Category**: Build / Asset Bundling / Error Handling
+- **Priority**: P0 — Critical
+- **Confidence**: CONFIRMED (Device Release APK testing)
+- **Affected Files**: `lib/ui/screens/home_screen.dart`, `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/services/script_curriculum_service.dart`, `pubspec.yaml`, `.github/workflows/build-mobile.yml`
+- **Reproduction Steps**:
+  1. Build and install the Release APK (`flutter build apk --release`).
+  2. Launch the app and inspect the bottom tabs (`Dobrodružstvo` and `Abeceda & Písanie`).
+- **Root Cause**: Silent `AsyncValue.error` / `FutureBuilder` fallbacks returning `SizedBox.shrink()` when asset loading or tree-shaking fails in release mode, compounded by CI workflows building from an unmerged branch.
+- **Recommended Solution**: Provide a self-contained fallback in `ScriptCurriculumService` if JSON loading fails, replace silent `SizedBox.shrink()` error states with visible retry UI, ensure all asset paths are declared in `pubspec.yaml`, and verify `.github/workflows/build-mobile.yml` builds the active branch with `--build-number=${{ github.run_number }}`.
+- **Verification Method**: Execute `flutter build apk --release` and verify asset bundle integrity in `curriculum_content_validator_test.dart`.
+
+---
+
+### BUG-005 — Scrambled Thai Unicode Order (`มไ`, `ป็เน`, `รไ`) and Raw `ค(implicit` Leakage in `SyllableXrayWidget`
+- **Category**: Linguistic Rendering / Data Parsing
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device Screenshots)
+- **Affected Files**: `lib/ui/widgets/syllable_xray_widget.dart`, `lib/ui/widgets/word_bottom_sheet.dart`, `lib/ui/widgets/flashcard_widget.dart`, `lib/data/models/syllable_breakdown.dart`
+- **Root Cause**: `SyllableXrayWidget` builds the Thai syllable header by concatenating `initialConsonant + vowelPattern + finalConsonant + toneMark` rather than rendering `syllable.rawSyllable` in valid Thai Unicode sequence, and `SyllableBreakdown` fails to strip `"(implicit 'a')"` before extracting the glyph.
+- **Recommended Solution**: Always render `syllable.rawSyllable` (e.g., `ไม่`, `เป็น`, `ไร`) at the top of each X-Ray card using `RichText` character-role coloring, and map `"implicit 'a'"` / `"implicit 'o'"` to clean localized explanations (`"skryté krátke 'a'"` / `"skryté krátke 'o'"`).
+- **Verification Method**: Unit test in `test/models/syllable_breakdown_test.dart` and widget test checking that `ไม่เป็นไร` renders `ไม่`, `เป็น`, `ไร` and never `มไ`, `ป็เน`, or `(implicit`.
+
+---
+
+### BUG-006 — Rigid 4-Slot Mismatch, Blind Tile Placement, and Missing Undo in `SyllableLegoGame`
+- **Category**: Mini-Game Logic & UX
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device Screenshots)
+- **Affected Files**: `lib/ui/widgets/games/syllable_lego_game.dart`, `lib/ui/view_models/game_lesson_view_model.dart`
+- **Root Cause**: `SyllableLegoGame` hardcodes 4 slots (`Začiatočná`, `Samohláska`, `Koncová`, `Tón`) even when `finalConsonant` or `toneMark` is empty, inserts tapped bank tiles sequentially into slots `0..3` regardless of grammatical role, lacks tap-to-remove on filled slots, and does not indicate which syllable of a multi-syllable phrase is active.
+- **Recommended Solution**: Upgrade `SyllableLegoGame` to dynamically render only the active spatial slots for the target `SyllableBreakdown`, enforce role-matched slot placement, add tap-to-remove undo and a reset button, keep the completed word visible during the `"Správne!"` banner, and highlight the active syllable index (`1/3: "maj"`).
+- **Verification Method**: Widget test in `test/ui/games_and_tracing_test.dart` verifying 2-part syllables render 2 slots, tapping a placed slot returns the tile to the bank, and multi-syllable prompts display the active syllable index.
+
+---
+
+### BUG-007 — Thai TTS Auto-Play Triggers Only on the First Word Card in a Lesson
+- **Category**: Audio / Widget Lifecycle
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device testing)
+- **Affected Files**: `lib/ui/screens/game_lesson_screen.dart`, `lib/ui/widgets/games/word_intro_card.dart`, `lib/ui/widgets/games/story_encounter_game.dart`, `lib/ui/widgets/games/listening_ears_game.dart`
+- **Root Cause**: `GameLessonScreen` does not assign a unique `ValueKey` per step (`state.currentIndex`), so Flutter reuses the existing `State` instance across consecutive `WordIntroCard` steps where `ttsServiceProvider.speak()` is only called in `initState()`.
+- **Recommended Solution**: Add `key: ValueKey('step_${state.currentIndex}_${currentQuestion.word.id}_${currentQuestion.type.name}')` to the active step widget in `GameLessonScreen`, and trigger auto-play in both `initState()` and `didUpdateWidget()` when `autoPlayThaiOnReveal` is `true`.
+- **Verification Method**: Widget test with a mocked `TtsService` advancing through 3 consecutive `WordIntroCard` steps and verifying `tts.speak()` is called 3 times.
+
+---
+
+### BUG-008 — Adventure Map Node Taps Fail During Pulse Animations
+- **Category**: UI / Hit-Testing
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device testing)
+- **Affected Files**: `lib/ui/screens/tabs/adventure_map_tab.dart`
+- **Root Cause**: `GestureDetector` is placed inside an animated `Transform` without `HitTestBehavior.opaque`, and background `CustomPaint` scenery layers are not wrapped in `IgnorePointer`.
+- **Recommended Solution**: Move `GestureDetector(behavior: HitTestBehavior.opaque)` outside the animation transform with a minimum `88x88 dp` hit target, and wrap all decorative `CustomPaint` layers in `IgnorePointer`.
+- **Verification Method**: Widget test tapping node edges and labels in `test/ui/adventure_map_tab_test.dart`.
+
+---
+
+### BUG-009 — Static Top-Right Stroke Arrow (`1 →`) & Detached Dependent Vowels in `CharacterTracingWidget`
+- **Category**: Pedagogical UI / CustomPainter
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device Screenshots 2 & 4)
+- **Affected Files**: `lib/ui/widgets/games/character_tracing_widget.dart`, `lib/services/script_curriculum_service.dart`
+- **Root Cause**: `CharacterTracingWidget` draws the red start indicator (`1 →`) at a single hardcoded top-right offset for all characters instead of using per-glyph loop coordinates, and renders combining vowels (`ั`, `ิ`, `ี`, `ุ`, `ู`) without a carrier `อ`.
+- **Recommended Solution**: Add normalized stroke waypoints (`List<Offset>`) per character group (bottom-left loop for `จ/ด/บ/ป`, beak-first for `ก/ธ/ภ`, top-left loop for `ข/ค/ง/ร`) in `ScriptCurriculumService`, draw curved guide arrows directly along the glyph stroke, and prepend carrier `อ` (`อั`) for dependent vowels.
+- **Verification Method**: Unit and widget tests in `test/ui/games_and_tracing_test.dart` verifying waypoint coordinates and carrier `อ` rendering.
+
+---
+
+### BUG-010 — `RIGHT OVERFLOWED BY 91 PIXELS` & Untranslated Czech/English Text in Alphabet Detail Sheet
+- **Category**: Layout / Localization
+- **Priority**: P1 — High
+- **Confidence**: CONFIRMED (Device Screenshot 4)
+- **Affected Files**: `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/services/script_curriculum_service.dart`, `assets/script_curriculum.json`, `lib/utils/language_helper.dart`
+- **Root Cause**: Unconstrained `Row` around the `Vysvetlenie` pill in `alphabet_studio_tab.dart` and bilingual raw strings (`"Krátké A uprostřed slabiky / Short A..."`) in the script curriculum data.
+- **Recommended Solution**: Wrap the `Vysvetlenie` container in `Expanded` (or use a vertical `Column`), strip all English suffixes, and provide localized Slovak (`sk`) and Czech (`cs`) descriptions.
+- **Verification Method**: Widget test rendering the Alphabet detail modal on a `360px`-wide viewport in both `sk` and `cs` locales with zero overflow or English substrings.
+
+---
+
+### BUG-011 — Duplicate Widget Directories (`lib/ui/widgets/` vs. `lib/widgets/`) & Dormant Paywall Code
+- **Category**: Architecture / Code Hygiene
+- **Priority**: P2 — Medium
+- **Confidence**: CONFIRMED (Source archive inspection)
+- **Affected Files**: `lib/widgets/*`, `lib/ui/widgets/*`, `lib/ui/screens/paywall_screen.dart`, `lib/services/billing_service.dart`
+- **Root Cause**: Iterative agent runs created new widgets in `lib/ui/widgets/` while leaving older or parallel widgets in `lib/widgets/` and legacy paywall files in `lib/ui/screens/`.
+- **Recommended Solution**: Consolidate active widgets under `lib/ui/widgets/`, remove redundant `lib/widgets/syllable_builder_widget.dart` after updating imports in `script_study_screen.dart` and `test/widgets/`, and decouple/remove `PaywallScreen`.
+- **Verification Method**: `flutter analyze` and `flutter test` with zero unused files or duplicate classes.
+
+---
+
+### BUG-012 — Lesson Queue `.take(5)` Word Repetition & Distractor Selection Edge Cases
+- **Category**: SRS / Game Queue Logic
+- **Priority**: P2 — Medium
+- **Confidence**: CONFIRMED (Code correlation)
+- **Affected Files**: `lib/ui/view_models/game_lesson_view_model.dart`, `lib/services/smart_queue_service.dart`
+- **Root Cause**: Naive slicing of chapter word lists repeats the first 5 words instead of partitioning all 22 chapter words progressively across nodes in 3–4 word cognitive batches.
+- **Recommended Solution**: Partition chapter words by `nodeIndex` and unlearned status (`lastRating == null`) in batches of 3–4 words, always prepending `GameType.wordIntro` before quiz steps and pulling distractors dynamically from the chapter pool.
+- **Verification Method**: Unit test in `test/lesson_queue_partition_test.dart` verifying all 22 words of a chapter are covered across nodes without repeating only indices `0..4`.
+
+---
+
+### BUG-013 — Dark Mode Hardcoded Surface Collisions (`1.0:1`) & Low-Class Amber WCAG Failure (`2.70:1`)
+- **Category**: Visual Design / Accessibility
+- **Priority**: P2 — Medium
+- **Confidence**: CONFIRMED (Contrast audit)
+- **Affected Files**: `lib/ui/theme/app_theme.dart`, `lib/ui/widgets/games/*.dart`, `lib/widgets/traiyang_consonant_card.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart`
+- **Root Cause**: Hardcoded `Colors.white`/`Colors.black` in game cards and `#F57C00` Amber on white (`2.70:1` contrast ratio).
+- **Recommended Solution**: Replace all hardcoded colors with `ThemeContextX` tokens (`context.themeSurface`, `context.themeTextPrimary`) and adopt the WCAG AA compliant *Traiyang* and X-Ray tokens defined in `DESIGN_SYSTEM.md` (`#C2410C` in Light Mode at `5.18:1`; `#FB923C` on `#1E293B` in Dark Mode at `6.46:1`).
+- **Verification Method**: Theme contrast unit test and dark-mode widget pump test.
+
+---
+
+### BUG-014 — Residual Phonetic Warnings (`transcription_warnings.json`) & PUA Glyph Edge Cases
+- **Category**: Content Data Quality
+- **Priority**: P2 — Medium
+- **Confidence**: HIGH CONFIDENCE (Archive inspection: `assets/transcription_warnings.json`, `docs/PUA_GLYPH_REPORT.json`)
+- **Affected Files**: `assets/transcription_warnings.json`, `assets/chapters/chapter_*.json`, `docs/PUA_GLYPH_REPORT.json`
+- **Root Cause**: Edge-case words or Private Use Area (PUA) codepoints from upstream font/corpus conversion logged during chapter generation.
+- **Recommended Solution**: Audit all entries in `assets/transcription_warnings.json` and `docs/PUA_GLYPH_REPORT.json`, normalize any PUA codepoints to standard Unicode Thai (`U+0E00–U+0E7F`), and validate in `test/curriculum_content_validator_test.dart`.
+- **Verification Method**: Run `flutter test test/curriculum_content_validator_test.dart` asserting zero PUA characters and valid transcriptions across all 80 chapters.
+
+---
+
+### BUG-015 — Redundant Stacked Action Buttons in Tracing Modal & Missing Service Unit Tests
+- **Category**: UI Polish / QA Coverage
+- **Priority**: P3 — Low
+- **Confidence**: CONFIRMED (Device Screenshot 4 & `test/` inventory)
+- **Affected Files**: `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/ui/widgets/games/character_tracing_widget.dart`, `test/services/`
+- **Root Cause**: Both `CharacterTracingWidget` (`Pokračovať / Ďalej`) and the modal wrapper (`Hotovo`) render bottom action buttons simultaneously; 9 services in `lib/services/` lack unit test files.
+- **Recommended Solution**: Suppress the outer modal's duplicate `Hotovo` button when `CharacterTracingWidget` renders its own action row (`Zmazať` + `Pokračovať`), and add unit tests for untested services in `test/services/`.
+- **Verification Method**: Widget test confirming a single primary completion button in the tracing modal, plus `flutter test test/services/`.

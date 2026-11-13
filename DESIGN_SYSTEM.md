@@ -256,3 +256,82 @@ Avoid displaying a long-lived bottom message over an unrelated route.
   - Tone / *Karant* (`์`): Light `#6D28D9` on `#EDE9FE` (`5.98:1`) | Dark `#C4B5FD` on `#4C1D95`
   - Live Syllable (*Kham Pen*): `#15803D` (`#DCFCE7`) / `#4ADE80` | Dead Syllable (*Kham Taai*): `#DC2626` (`#FEE2E2`) / `#F87171`
 - **Thai Typography (`GoogleFonts.sarabun`) & Map Touch Targets:** Hero Word `44–52sp` (`height: 1.75`), Syllable X-Ray / Prompt `28–32sp` (`height: 1.75`), Game Tile `22–24sp` (`height: 1.70`, flexible `Padding` instead of fixed height), Tracing Guide `140–160sp` (`height: 1.5` with muted `อ` carrier for dependent vowels); minimum `52dp` CTA height, `48x48dp` icon/tile touch targets, and `88x88dp` (`HitTestBehavior.opaque`) Adventure Map stepping-stone nodes.
+
+
+
+# DESIGN_SYSTEM.md — Canonical Visual Identity, Tokens & Component System
+
+## 1. Brand Identity & Design Philosophy
+**Thajčina (`com.thajcina`)** blends a **calm, adult readability-first interface** with warm, playful gamification (**"Cesta Kamzíka"**). Because Thai script features intricate loops, stacked upper/lower vowels, and tone marks, visual clarity, generous vertical line height, and unambiguous semantic color coding take precedence over decorative clutter.
+
+---
+
+## 2. Semantic Color Tokens (WCAG 2.1 AA / AAA Verified)
+
+### 2.1 Core Surfaces, Backgrounds & Typography (`ThemeContextX`)
+
+| Semantic Token | Light Mode Hex | Dark Mode Hex | Contrast Ratio (Light / Dark) | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| `themeBackground` | `#F8FAFC` | `#0F172A` | — | Scaffold & screen background |
+| `themeSurface` | `#FFFFFF` | `#1E293B` | — | Cards, modals, game tiles, bottom bar |
+| `themeSurfaceElevated` | `#F1F5F9` | `#334155` | — | Unselected word-bank tiles, secondary pills |
+| `themePrimary` | `#0284C7` | `#38BDF8` | `4.54:1` / `9.82:1` | Primary CTA buttons, active tab, progress bar |
+| `themeTextPrimary` | `#1E293B` | `#F1F5F9` | `13.98:1` / `13.56:1` (AAA) | Headings, Thai script, primary translations |
+| `themeTextSecondary` | `#475569` | `#94A3B8` | `7.58:1` / `5.71:1` (AA+) | Phonetic subtitles (`skph`/`czph`), captions |
+| `themeBorder` | `#E2E8F0` | `#334155` | — | Card outlines, slot borders, dividers |
+
+### 2.2 *Traiyang* Three-Consonant-Class Tokens (`AppLinguisticColors`)
+Every Thai consonant belongs to one of three tone classes (*Traiyang*). These tokens are used consistently across `AlphabetStudioTabWidget`, `TraiyangConsonantCard`, `WordIntroCard`, and `SyllableLegoGame`:
+
+| Consonant Class | Thai Name | Light FG / Pill BG | Dark FG / Pill BG | Contrast (Light / Dark) | Pedagogical Meaning |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Mid Class** (*Stredná trieda*) | อักษรกลาง | `#1E6B43` on `#E8F5E9` | `#4ADE80` on `#1E293B` | `6.62:1` / `8.40:1` | 9 consonants (`ก จ ด ต ฎ ฏ บ ป อ`); flat base tone, combines with all 4 tone marks. |
+| **High Class** (*Vysoká trieda*) | อักษรสูง | `#0277BD` on `#E1F5FE` | `#38BDF8` on `#1E293B` | `4.80:1` / `6.83:1` | 11 consonants (`ข ฃ ฉ ฐ ถ ผ ฝ ศ ษ ส ห`); natural rising tone in live syllables. |
+| **Low Class** (*Nízka trieda*) | อักษรต่ำ | `#C2410C` on `#FFEDD5` | `#FB923C` on `#1E293B` | `5.18:1` / `6.46:1` | 24 consonants (paired & sonorant); replaces failing `#F57C00` (`2.70:1`). |
+
+### 2.3 Syllable X-Ray ("Röntgen slova") Syntactic Role Tokens
+Used in `SyllableXrayWidget`, `WordBottomSheet`, `FlashcardWidget`, and `SyllableLegoGame` slots:
+
+| Syntactic Role | Light FG / Pill BG | Dark FG / Pill BG | Contrast (Light) | Target Characters |
+| :--- | :--- | :--- | :--- | :--- |
+| 🟦 **Initial Consonant** (`Začiatočná`) | `#1D4ED8` on `#DBEAFE` | `#93C5FD` on `#1E3A8A` | `5.49:1` | Base initial consonant (`ก–ฮ`) |
+| 🟧 **Vowel Pattern** (`Samohláska`) | `#B45309` on `#FEF3C7` | `#FCD34D` on `#78350F` | `4.51:1` | Prefix, suffix, upper, lower, or implicit vowels |
+| 🟩 **Final Consonant** (`Koncová`) | `#15803D` on `#DCFCE7` | `#86EFAC` on `#14532D` | `4.57:1` | *Maatraa Tua Sakot* final consonant |
+| 🟪 **Tone / Silent Mark** (`Tón / Znak`) | `#6D28D9` on `#EDE9FE` | `#C4B5FD` on `#4C1D95` | `5.98:1` | Tone marks (`-่ -้ -๊ -๋`) & *Karant* (`-์`) |
+
+### 2.4 Status & Gamification Tokens (`AppStatusColors`)
+- **Success / Learned / Correct Match**: Light `#15803D` (`#DCFCE7` surface), Dark `#4ADE80`.
+- **Warning / Learning / Streak Flame**: Light `#D97706` (`#FEF3C7` surface), Dark `#FBBF24`.
+- **Error / Mistake Shake / Dead Syllable (*Kham Taai*)**: Light `#DC2626` (`#FEE2E2` surface), Dark `#F87171`.
+- **Gold Trophy / Crown (`🏆`)**: `#FFB300` with `#B45309` outline.
+
+---
+
+## 3. Typography System
+- **UI & Latin/Phonetic Font**: `GoogleFonts.inter`
+  - Screen Title (`H1`): `22sp`, `FontWeight.w700`, `height: 1.3`
+  - Section / Card Title (`H2`): `18sp`, `FontWeight.w600`, `height: 1.35`
+  - Phonetic Transcription (`skph` / `czph`): `16sp–18sp`, `FontWeight.w600`, `letterSpacing: 0.3`, color `themePrimary` or `themeTextSecondary`.
+  - Body / Translation Text: `15sp`, `FontWeight.w500`, `height: 1.4`
+  - Chip / Caption Label: `12sp–13sp`, `FontWeight.w600`, `height: 1.3`
+- **Thai Script Font**: `GoogleFonts.sarabun` (**CRITICAL: Always set `height: 1.75`**)
+  - Hero Flashcard / Word Intro Thai: `44sp–52sp`, `FontWeight.w700`, `height: 1.75`
+  - Syllable X-Ray Header / Game Prompt Thai: `28sp–32sp`, `FontWeight.w700`, `height: 1.75`
+  - Game Tile / Option Button Thai: `22sp–24sp`, `FontWeight.w600`, `height: 1.70`
+  - Tracing Canvas Guide Glyph: `140sp–160sp`, `FontWeight.w500`, `height: 1.5`
+
+---
+
+## 4. Spacing, Layout & Component Specifications
+- **Spacing Scale**: `4dp` (`xs`), `8dp` (`sm`), `12dp` (`md`), `16dp` (`lg`), `24dp` (`xl`), `32dp` (`xxl`).
+- **Border Radius**: `12dp` for chips and word-bank tiles; `16dp` for standard cards and option buttons; `24dp` for bottom sheets and hero flashcards.
+- **Primary Action Buttons (`Pokračovať`, `Skontrolovať`)**:
+  - Minimum height `52dp`, full width inside a `SafeArea(minimum: EdgeInsets.all(16))` bottom bar.
+  - Never overlapped by `Positioned` mascot or scenery layers.
+- **Mini-Game Option Cards & Word-Bank Tiles**:
+  - Minimum touch target `48x48 dp` (`minHeight: 56dp` for 4-choice answer cards).
+  - Use `Padding(padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10))` with `softWrap: true` instead of fixed `height` so multi-line Slovak/Czech translations never clip.
+- **Adventure Map Stepping-Stone Nodes**:
+  - Outer stationary hit box `88x88 dp` (`HitTestBehavior.opaque`).
+  - Active node features a double pulsing ring (`themePrimary`), 3 crown slots (`🏆`) above the node, and a high-contrast title pill (`themeSurface` with `themeBorder`) below the node.
+

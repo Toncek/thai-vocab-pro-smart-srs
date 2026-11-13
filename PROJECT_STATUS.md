@@ -142,4 +142,62 @@ The source implementation, generated files, database, JSON content, dependencies
 
 **NOT VERIFIED — NOT READY TO SIGN OFF**
 
-This is an audit disposition, not a claim that the application cannot run. Release readiness must be decided only after P1 work, the agreed P2 gate, actual build/tests, and manual device verification are complete.
+This is an audit disposition, not a claim that the application cannot run. Release readiness must be decided only after P1 work, the agreed P2 gate, actual build/tests, and manual device verification are complete
+
+
+# PROJECT_STATUS.md — Current Condition, Risk Register & Release Readiness
+
+> **Note:** This document updates and supersedes `IMPLEMENTATION.md` and `LLM_TASKS_BACKLOG.md`.
+
+## 1. Current Project Condition Summary
+- **Curriculum & Assets**: **100% Complete (80/80 Chapters Bundled).** `assets/chapters/chapter_01.json` through `chapter_80.json`, `assets/script_curriculum.json`, and `assets/story_curriculum.json` are present in the repository archive.
+- **Core Services & Database**: **90% Complete.** Drift SQLite v6 schema (`app_database.dart`), SM-2 scheduling (`sm2_scheduler.dart`), streak tracking (`streak_service.dart`), audio caching (`audio_cache_manager.dart`), and cloud backup (`cloud_backup_service.dart`) are implemented and covered by unit tests.
+- **Gamified UI ("Cesta Kamzíka")**: **75% Complete (Blocked by 4 P0 and 6 P1 bugs).** The 3-tab `HomeScreen`, `AdventureMapTabWidget`, `AlphabetStudioTabWidget`, `GameLessonScreen`, `KamzikMascotWidget`, `WorldSceneryPainter`, and all 6 mini-games exist in `lib/ui/`, but suffer from gesture arena conflicts, viewport overflows, scrambled X-Ray Thai rendering, and progress persistence bugs identified during device testing.
+
+---
+
+## 2. Completed Work Inventory
+- [x] Full 80-chapter vocabulary and sentence JSON generation with spaced phonetics (`czph`/`skph`) and `syllables` breakdown arrays.
+- [x] Removal of 30 temporary `patch_*.dart` scripts from the repository root.
+- [x] Extraction of Riverpod ViewModels (`home_view_model.dart`, `study_view_model.dart`, `smart_study_view_model.dart`, `game_lesson_view_model.dart`).
+- [x] Creation of `WelcomeSplashScreen`, redesigned 4-slide `OnboardingScreen`, and `tools/bump_version.dart`.
+- [x] Implementation of `ToneStudioScreen` (`tone_rule_matrix_widget.dart`, `tone_rule_calculator_interactive_widget.dart`) and story/dialogue widgets (`multi_turn_dialogue_runner.dart`, `memory_echo_sheet.dart`, `npc_rapport_sheet.dart`, `travel_journal_sheet.dart`).
+- [x] 45 automated unit, migration, and widget test files under `test/`.
+
+---
+
+## 3. Outstanding Work & Milestone Execution Sequence
+All remaining work is organized into **32 implementation-ready tasks** across **9 sequential milestones** in `DEVELOPMENT_BACKLOG.md`:
+
+| Milestone | Focus Area | Task IDs | Task Count | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **`M00`** | Critical Stability, Gesture Arena & Layout Blockers (P0) | `TRC-001`, `LES-001`, `MAP-001`, `MAP-002`, `REL-001` | 5 | **Next Up (Immediate)** |
+| **`M01`** | Architecture Consolidation, Widget Dedup & PUA Cleanup | `ARC-001`, `ARC-002`, `ARC-003` | 3 | Pending `M00` |
+| **`M02`** | Design System Tokens, Dark Mode Parity & WCAG 2.1 AA | `DES-001`, `DES-002`, `DES-003` | 3 | Pending `M01` |
+| **`M03`** | Core UX, TTS Auto-Play Lifecycle & Batch Queue Pacing | `AUD-001`, `AUD-002`, `ONB-001`, `QUE-001` | 4 | Pending `M02` |
+| **`M04`** | Syllable X-Ray Unicode Fix, Vowel Compass & Stroke Guides | `XRY-001`, `LEG-001`, `TRC-002`, `GAM-001`, `GAM-002` | 5 | Pending `M03` |
+| **`M05`** | OBEC 4-Stage Pedagogy, Look-Alikes, Tone & Story Wiring | `PED-001`, `PED-002`, `PED-003`, `PED-004`, `PED-005` | 5 | Pending `M04` |
+| **`M06`** | Version-Aware DB Seeding & `RepaintBoundary` Optimization | `PRF-001`, `PRF-002` | 2 | Pending `M05` |
+| **`M07`** | Service, ViewModel & `360x640` Viewport Regression Tests | `TST-001`, `TST-002`, `TST-003` | 3 | Pending `M06` |
+| **`M08`** | Auto-Versioning Verification & Final Release Gate | `REL-002`, `REL-003` | 2 | Pending `M07` |
+
+---
+
+## 4. Major Risks & Mitigations
+1. **Risk — Agent Context Loss / Destructive Git Resets During Multi-File Edits**:
+   - *Mitigation*: Enforce `IMPLEMENTATION_RULES.md` Section 1: mandatory `git commit` after every single backlog task and strict prohibition of `git reset --hard`, `git stash`, or `git clean`.
+2. **Risk — Narrow Screen `RenderFlex` Overflows on Verbose Slovak/Czech Translations**:
+   - *Mitigation*: Enforce `TST-003` (`360x640` portrait viewport widget tests) and wrap all card bodies in `SingleChildScrollView` with pinned bottom action bars.
+3. **Risk — Missing Local `th-TH` TTS Voice on User Devices**:
+   - *Mitigation*: `AUD-002` adds `TtsService.isThaiVoiceAvailable()` and a one-tap `"Otestovať thajský hlas"` diagnostic button in Settings (`AboutScreen`).
+
+---
+
+## 5. Release Readiness Checklist
+- [ ] All 5 `M00` P0 blocker tasks (`TRC-001`, `LES-001`, `MAP-001`, `MAP-002`, `REL-001`) merged and verified.
+- [ ] `SyllableXrayWidget` renders valid Thai Unicode order (`ไม่`, `เป็น`, `ไร`) with zero `(implicit` leakage (`XRY-001`).
+- [ ] `SyllableLegoGame` renders dynamic spatial slots with tap-to-undo (`LEG-001`).
+- [ ] `CharacterTracingWidget` locks parent scrolling and renders accurate per-glyph stroke arrows (`TRC-001`, `TRC-002`).
+- [ ] `flutter analyze` passes with **0 errors and 0 warnings**.
+- [ ] `flutter test` passes **100%** across all unit, ViewModel, and `360x640` widget test suites.
+- [ ] `flutter build apk --release` succeeds and renders all 3 tabs identically to debug mode..

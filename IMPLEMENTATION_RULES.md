@@ -231,3 +231,74 @@ Do not introduce a new layer or dependency-injection framework for a single feat
 - **Scroll-Arena & Carrier Protection for Tracing:** Lock parent scroll physics (`NeverScrollableScrollPhysics`) when drawing on `CharacterTracingWidget`, pass `enableDrag: false` on bottom sheets hosting a tracing canvas, and prepend light-gray carrier `อ` for dependent vowels (`อั`).
 - **Non-Blocking Decorative Layers & Overflow Safety:** Wrap decorative `KamzikMascotWidget` and `WorldSceneryPainter` layers in `IgnorePointer`, wrap card interiors in `Expanded` + `SingleChildScrollView`, wrap multi-line text inside `Row`s with `Expanded`/`Flexible`, and verify constrained layouts at `Size(360, 640)`.
 - **Widget & Free-Access Consolidation:** Consolidate active shared widgets under `lib/ui/widgets/` (avoid adding to legacy `lib/widgets/`), and preserve 100% free access across all 80 chapters in `ChapterAccessService` with no active paywall routes.
+
+
+
+# IMPLEMENTATION_RULES.md — Mandatory Engineering & Agent Rules
+
+> **Authority:** This specification governs all autonomous coding agents (Gemini, Jules, Codex, Claude, Cursor, Antigravity) and human engineers working on `thai-vocab-pro-smart-srs` (`com.thajcina`). It harmonizes and extends `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursorrules`.
+
+---
+
+## 1. Git Checkpointing & Anti-Data-Loss Protocol (NON-NEGOTIABLE)
+1. **Mandatory Atomic Commit After Every Task / Phase**:
+   - As soon as a backlog task (e.g., `TRC-001`, `LES-001`) compiles and passes `flutter analyze` and its target `flutter test`, you **MUST** commit immediately before starting the next task:
+     ```bash
+     flutter analyze
+     git add -A
+     git commit -m "fix(TRC-001): lock parent scroll physics during character tracing"
+     ```
+2. **Strictly Forbidden Destructive Git Commands**:
+   - **NEVER** execute `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd` to recover from a syntax or compiler error. Running those commands wipes out completed work from earlier phases.
+   - Fix compiler errors surgically in place. Use `git diff HEAD` to inspect changes since the last task checkpoint.
+3. **Zero Temporary `patch_*.dart` Scripts**:
+   - Edit Dart and JSON files directly using file-editing tools. Never commit temporary `patch_*.dart` or ad-hoc Python mutation scripts to the repository root.
+
+---
+
+## 2. Architecture & State Management Constraints
+1. **Riverpod & ViewModel Separation**:
+   - Complex screens (`HomeScreen`, `StudyScreen`, `SmartStudyScreen`, `GameLessonScreen`) must delegate business logic, queue partitioning, and SRS grading to ViewModels in `lib/ui/view_models/`.
+   - When modifying `@riverpod` annotated classes or Drift tables (`lib/data/database/app_database.dart`), regenerate code using:
+     ```bash
+     dart run build_runner build --delete-conflicting-outputs
+     ```
+2. **Single Canonical Widget Directory (`lib/ui/widgets/`)**:
+   - Do **not** create duplicate widgets in both `lib/widgets/` and `lib/ui/widgets/`. All new or refactored shared widgets belong in `lib/ui/widgets/` (and game widgets in `lib/ui/widgets/games/`).
+3. **100% Free Curriculum Rule**:
+   - All 80 chapters and all features are unlocked for free (`ChapterAccessService` always returns `true`). Never re-introduce paywall gates or subscription upsells.
+
+---
+
+## 3. UI Consistency, Layout & Thai Typography Rules
+1. **Thai Script Vertical Line-Height (`GoogleFonts.sarabun`)**:
+   - Every `TextStyle` rendering Thai characters (`U+0E00–U+0E7F`) **MUST** use `GoogleFonts.sarabun` with `height: 1.7` to `1.8` so upper vowels (`-ิ, -ี, -ึ, -ื`) and tone marks (`-่, -้, -๊, -๋, -์`) are never clipped.
+2. **Valid Unicode Thai Order in `SyllableXrayWidget`**:
+   - Never concatenate `initialConsonant + vowelPattern + finalConsonant + toneMark` to render a Thai syllable. Always render `syllable.rawSyllable` in valid Thai Unicode sequence and strip `"(implicit 'a')"` metadata before rendering glyphs.
+3. **`RenderFlex` Overflow Prevention (`360x640` Minimum Viewport)**:
+   - Wrap multi-word or multi-line text inside `Row` widgets with `Expanded` or `Flexible`.
+   - Use `Wrap(spacing: 8, runSpacing: 8)` instead of unconstrained `Row` widgets for breakdown chips and word banks.
+   - Keep primary action buttons (`"Pokračovať"`, `"Skontrolovať"`) pinned in a bottom `SafeArea` while wrapping card content in `Expanded` + `SingleChildScrollView`.
+4. **Decorative Overlays & Hit-Testing**:
+   - Any decorative `CustomPaint` (`WorldSceneryPainter`) or mascot overlay (`KamzikMascotWidget`) placed inside a `Stack` **MUST** be wrapped in `IgnorePointer(ignoring: true)` so it never steals touch events from buttons or map nodes.
+   - Interactive map nodes must place `GestureDetector(behavior: HitTestBehavior.opaque)` *outside* any pulsing/scaling `Transform`.
+5. **Canvas Gesture Isolation**:
+   - Any freehand drawing canvas (`CharacterTracingWidget`) placed inside a scrollable view must lock parent scroll physics (`NeverScrollableScrollPhysics`) on pointer down and use `details.localPosition` exclusively.
+
+---
+
+## 4. Theme & Localization Rules
+1. **Light & Dark Mode Token Enforcement**:
+   - Never hardcode `Colors.white` or `Colors.black87` on card surfaces or text. Always use `context.themeBackground`, `context.themeSurface`, `context.themeTextPrimary`, `context.themeTextSecondary`, `context.statusColors`, and `context.linguisticColors`.
+2. **Slovak (`sk`) and Czech (`cs`) Parity (`lib/utils/language_helper.dart`)**:
+   - All user-facing strings must be localized in both Slovak (`sk`) and Czech (`cs`) via `AppTexts`.
+   - Never leave English explanations (e.g., `"/ Short A..."`, `"(implicit 'a')"`) in UI widgets or curriculum services.
+   - Always select `word.sk` / `word.skph` when `lang == 'sk'` (fallback `word.cz` / `word.czph`) and `word.cz` / `word.czph` when `lang == 'cs'`.
+
+---
+
+## 5. Data Persistence & Regression Prevention
+1. **Idempotent Database Seeding**:
+   - `VocabRepository.initializeFromAssets()` must never wipe `cardProgress`, `scriptMastery`, or user streaks when updating chapter content. Always use `insertOnConflictUpdate` inside a transaction.
+2. **Mandatory Verification Gate**:
+   - Every task requires running `flutter analyze` (0 errors, 0 warnings) and `flutter test` (100% pass rate) before completion.

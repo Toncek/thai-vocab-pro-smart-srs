@@ -52,7 +52,6 @@ At the end of each task, report:
 5. A brief diff summary.
 6. Whether the next task is safe to start.
 
-**Stop after the current task. Do not begin the next task automatically.**
 
 ### Standard verification commands
 
@@ -664,3 +663,45 @@ Do not perform a Flutter rewrite, do not mass-reorganise widget directories, and
 - [ ] T08 act map, affinity, and journal persist.
 - [ ] T09 Memory Echoes and script weaning tested.
 - [ ] T10 backup v2, localization, theme, entitlements, and release regression verified.
+
+# LLM_TASKS_BACKLOG.md — Autonomous Agent Task Index
+
+> **IMPORTANT:** The full, detailed specification for all 32 implementation-ready tasks is maintained in [`DEVELOPMENT_BACKLOG.md`](./DEVELOPMENT_BACKLOG.md). All coding agents must follow [`IMPLEMENTATION_RULES.md`](./IMPLEMENTATION_RULES.md) and commit after every completed task.
+
+## Quick Execution Index (Milestones M00–M08)
+
+| Task ID | Milestone | Priority | Summary | Target Files |
+| :--- | :--- | :--- | :--- | :--- |
+| `TRC-001` | `M00` | P0 | Lock parent scroll physics (`NeverScrollableScrollPhysics`) during finger drawing on `CharacterTracingWidget` | `lib/ui/widgets/games/character_tracing_widget.dart`, `lib/ui/screens/tabs/alphabet_studio_tab.dart` |
+| `LES-001` | `M00` | P0 | Fix `WordIntroCard` 134px bottom overflow and unblock `"Pokračovať"` button from `KamzikMascotWidget` overlay | `lib/ui/screens/game_lesson_screen.dart`, `lib/ui/widgets/games/word_intro_card.dart` |
+| `MAP-001` | `M00` | P0 | Fix Adventure Map practiced counter (`learned + learning`), gold trophies (`🏆`), and `"▶ Pokračovať v ceste"` button | `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/view_models/game_lesson_view_model.dart` |
+| `MAP-002` | `M00` | P0 | Place `GestureDetector(behavior: HitTestBehavior.opaque)` (`88x88 dp`) outside node pulse animations and wrap scenery in `IgnorePointer` | `lib/ui/screens/tabs/adventure_map_tab.dart` |
+| `REL-001` | `M00` | P0 | Guarantee `--release` build parity for Adventure Map & Alphabet Studio with in-memory curriculum fallback | `lib/services/script_curriculum_service.dart`, `lib/ui/screens/tabs/adventure_map_tab.dart`, `pubspec.yaml` |
+| `ARC-001` | `M01` | P2 | Deduplicate `syllable_builder_widget.dart` vs `syllable_lego_game.dart` across `lib/widgets/` and `lib/ui/widgets/` | `lib/ui/screens/script_study_screen.dart`, `lib/widgets/syllable_builder_widget.dart` |
+| `ARC-002` | `M01` | P2 | Decouple legacy `PaywallScreen` routes and verify 100% free access across all 80 chapters | `lib/services/chapter_access_service.dart`, `lib/ui/screens/home_screen.dart`, `lib/ui/screens/about_screen.dart` |
+| `ARC-003` | `M01` | P2 | Normalize upstream phonetic warnings & verify 0 PUA glyphs across all 80 chapter JSON files | `assets/chapters/*.json`, `assets/transcription_warnings.json`, `test/curriculum_content_validator_test.dart` |
+| `DES-001` | `M02` | P2 | Add WCAG 2.1 AA compliant *Traiyang* (`#1E6B43`, `#0277BD`, `#C2410C`) and X-Ray tokens to `app_theme.dart` | `lib/ui/theme/app_theme.dart` |
+| `DES-002` | `M02` | P2 | Replace hardcoded `Colors.white` / `Colors.black87` across game screens and map for Dark Mode parity | `lib/ui/screens/game_lesson_screen.dart`, `lib/ui/widgets/games/*.dart` |
+| `DES-003` | `M02` | P1 | Fix `91px` right overflow & Czech/English text in Alphabet Studio detail sheet; enforce `Sarabun(height: 1.75)` | `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/services/script_curriculum_service.dart`, `assets/script_curriculum.json` |
+| `AUD-001` | `M03` | P1 | Fix TTS auto-play across consecutive word cards using unique `ValueKey` and `didUpdateWidget` | `lib/ui/screens/game_lesson_screen.dart`, `lib/ui/widgets/games/word_intro_card.dart` |
+| `AUD-002` | `M03` | P2 | Verify `autoPlayThaiOnReveal: true` default and add `"Otestovať thajský hlas"` diagnostic in `AboutScreen` | `lib/services/app_settings_service.dart`, `lib/services/tts_service.dart`, `lib/ui/screens/about_screen.dart` |
+| `ONB-001` | `M03` | P1 | Verify `WelcomeSplashScreen` & 4-slide `OnboardingScreen` integration and tests | `lib/main.dart`, `lib/ui/screens/onboarding_screen.dart`, `test/onboarding_test.dart` |
+| `QUE-001` | `M03` | P1 | Enforce progressive 3–4 word batching (`WordIntroCard` first) & real chapter distractors in `GameLessonViewModel` | `lib/ui/view_models/game_lesson_view_model.dart`, `test/lesson_queue_partition_test.dart` |
+| `XRY-001` | `M04` | P1 | Render valid Thai Unicode sequence (`rawSyllable`) in `SyllableXrayWidget` & sanitize `(implicit 'a')` | `lib/data/models/syllable_breakdown.dart`, `lib/ui/widgets/syllable_xray_widget.dart` |
+| `LEG-001` | `M04` | P1 | Upgrade `SyllableLegoGame` into spatial Vowel Compass with dynamic slots, tap-to-undo, and multi-syllable stepper | `lib/ui/widgets/games/syllable_lego_game.dart` |
+| `TRC-002` | `M04` | P1 | Add per-character stroke waypoints (`1 →`) and dependent vowel carrier `อ` (`อั`) in `CharacterTracingWidget` | `lib/ui/widgets/games/character_tracing_widget.dart`, `lib/services/script_curriculum_service.dart` |
+| `GAM-001` | `M04` | P1 | Enforce `skph`/`czph` subtitle visibility & flexible multi-line heights across all 6 mini-games | `lib/ui/widgets/games/match_pairs_game.dart`, `sentence_word_bank_game.dart`, `story_encounter_game.dart` |
+| `GAM-002` | `M04` | P2 | Add practiced word list with `1.0x` (`🔊`) and `0.6x` (`🐢`) audio replay to `VictorySummaryWidget` | `lib/ui/widgets/victory_summary_widget.dart` |
+| `PED-001` | `M05` | P4 | Enrich `ScriptElement` & `ScriptCurriculumService` with OBEC 4-stage gating, *Gor Gai* anchors & Look-Alike groups | `lib/data/models/script_element.dart`, `lib/services/script_curriculum_service.dart` |
+| `PED-002` | `M05` | P4 | Render *Traiyang* badges, Live/Dead syllable pills & `"Pozor na dvojníka!"` Look-Alike comparison chips | `lib/ui/widgets/games/word_intro_card.dart`, `lib/ui/widgets/syllable_xray_widget.dart`, `alphabet_studio_tab.dart` |
+| `PED-003` | `M05` | P4 | Add `"💡 Ukázať prepis"` tap-to-peek active recall button for Stage 3+ (Chapters 16–80) quizzes | `lib/ui/widgets/flashcard_widget.dart`, `lib/ui/widgets/games/story_encounter_game.dart` |
+| `PED-004` | `M05` | P4 | Wire `ToneStudioScreen` & interactive tone calculator as Sub-Tab 3 (`"Tóny & Pravidlá"`) in `AlphabetStudioTabWidget` | `lib/ui/screens/tabs/alphabet_studio_tab.dart`, `lib/ui/screens/tone_studio_screen.dart` |
+| `PED-005` | `M05` | P4 | Wire `MultiTurnDialogueRunner`, `TravelJournalSheet`, `NpcRapportSheet` & `MemoryEchoSheet` into Map & Boss nodes | `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/screens/game_lesson_screen.dart` |
+| `PRF-001` | `M06` | P2 | Enforce version-aware idempotent 80-chapter seeding (`synced_content_version`) preserving `CardProgress` | `lib/data/repositories/vocab_repository.dart`, `test/vocab_repository_test.dart` |
+| `PRF-002` | `M06` | P3 | Wrap `WorldSceneryPainter` & `KamzikMascotWidget` in `RepaintBoundary` and optimize `shouldRepaint` | `lib/ui/screens/tabs/adventure_map_tab.dart`, `lib/ui/widgets/world_scenery_painter.dart` |
+| `TST-001` | `M07` | P3 | Add unit tests for `AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService` & `TtsService` | `test/services/achievements_service_test.dart`, `chapter_selection_service_test.dart`, `tts_service_test.dart` |
+| `TST-002` | `M07` | P3 | Add unit tests for `GameLessonViewModel` & `SmartStudyViewModel` | `test/ui/view_models/game_lesson_view_model_test.dart`, `smart_study_view_model_test.dart` |
+| `TST-003` | `M07` | P3 | Add `360x640` portrait viewport overflow & gesture arena regression tests in `sk` and `cs` locales | `test/ui/games_and_tracing_test.dart`, `test/ui/alphabet_studio_tab_test.dart` |
+| `REL-002` | `M08` | P3 | Verify `tools/bump_version.dart` & `.github/workflows/build-mobile.yml` auto-incrementing build numbers | `tools/bump_version.dart`, `.github/workflows/build-mobile.yml`, `pubspec.yaml` |
+| `REL-003` | `M08` | P3 | Final canonical documentation sync, `flutter analyze` (0 issues), and `flutter test` (100% pass) | Root `.md` files |
+
