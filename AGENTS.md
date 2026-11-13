@@ -75,4 +75,9 @@ To prevent losing work mid-task or corrupting files during multi-phase tasks, ea
    - After modifying any UI screen or widget, immediately verify:
      1. Class names and constructor names match exactly (e.g., never leave `const HomeScreen` inside `class _FlashcardsTabWidget`).
      2. All imported files exist at the exact relative or package path.
-     3. No duplicate widget files are created in both `lib/ui/widgets/` and `lib/ui/widgets/games/`.
+     3. No duplicate widget files are created across `lib/widgets/`, `lib/ui/widgets/`, and `lib/ui/widgets/games/` (place all new/consolidated shared widgets in `lib/ui/widgets/` and mini-games in `lib/ui/widgets/games/`).
+
+5. **Mandatory UI, Thai Script & Gesture Guards**:
+   - Always render `syllable.rawSyllable` in valid Thai Unicode order in `SyllableXrayWidget` (never concatenate `initial + vowel + final`).
+   - Always lock parent scroll physics (`NeverScrollableScrollPhysics`) when drawing on `CharacterTracingWidget`, pass `enableDrag: false` to modal sheets containing a tracing canvas, and render dependent vowels with light-gray carrier `อ` (`อั`).
+   - Always wrap decorative `KamzikMascotWidget` and `WorldSceneryPainter` layers in `IgnorePointer` and verify layouts at `Size(360, 640)` with `GoogleFonts.sarabun(height: 1.8)`.

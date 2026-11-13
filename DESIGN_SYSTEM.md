@@ -240,3 +240,19 @@ Avoid displaying a long-lived bottom message over an unrelated route.
 4. Do not change every widget in one commit.
 5. Add light/dark widget tests and visual/golden coverage for the most-used workflows.
 6. Check the actual theme after Flutter SDK upgrades; framework default styles may change.
+
+---
+
+## 10. Supplementary OBEC / Traiyang & Syllable X-Ray Tokens (Merged Patch)
+
+- **WCAG 2.1 AA/AAA *Traiyang* Consonant Class Palette (`AppLinguisticColors`):**
+  - **Mid Class (`อักษรกลาง`):** Light `#1E6B43` on `#E8F5E9` (`6.62:1`) | Dark `#4ADE80` on `#1E293B` (`8.40:1`)
+  - **High Class (`อักษรสูง`):** Light `#0277BD` on `#E1F5FE` (`4.80:1`) | Dark `#38BDF8` on `#1E293B` (`6.83:1`)
+  - **Low Class (`อักษรต่ำ`):** Light `#C2410C` on `#FFEDD5` (`5.18:1`) | Dark `#FB923C` on `#1E293B` (`6.46:1`) — replaces `#F57C00` (`2.70:1` fail)
+- **Syllable X-Ray & Live/Dead Tokens:**
+  - Initial Consonant: Light `#1D4ED8` on `#DBEAFE` (`5.49:1`) | Dark `#93C5FD` on `#1E3A8A`
+  - Vowel Pattern: Light `#B45309` on `#FEF3C7` (`4.51:1`) | Dark `#FCD34D` on `#78350F`
+  - Final Consonant: Light `#15803D` on `#DCFCE7` (`4.57:1`) | Dark `#86EFAC` on `#14532D`
+  - Tone / *Karant* (`์`): Light `#6D28D9` on `#EDE9FE` (`5.98:1`) | Dark `#C4B5FD` on `#4C1D95`
+  - Live Syllable (*Kham Pen*): `#15803D` (`#DCFCE7`) / `#4ADE80` | Dead Syllable (*Kham Taai*): `#DC2626` (`#FEE2E2`) / `#F87171`
+- **Thai Typography (`GoogleFonts.sarabun`) & Map Touch Targets:** Hero Word `44–52sp` (`height: 1.75`), Syllable X-Ray / Prompt `28–32sp` (`height: 1.75`), Game Tile `22–24sp` (`height: 1.70`, flexible `Padding` instead of fixed height), Tracing Guide `140–160sp` (`height: 1.5` with muted `อ` carrier for dependent vowels); minimum `52dp` CTA height, `48x48dp` icon/tile touch targets, and `88x88dp` (`HitTestBehavior.opaque`) Adventure Map stepping-stone nodes.

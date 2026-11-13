@@ -293,3 +293,12 @@ Final status must be one of:
 - **Ready** — all mandatory criteria pass.
 - **Conditionally ready** — accepted, documented risks remain.
 - **Not ready** — any critical data, mastery, blank-screen, or release gate remains open.
+
+---
+
+## 11. Merged Regression Checks (360×640 Viewport, Tracing & Mini-Games)
+
+- **Constrained Mobile Viewport (`360x640` @ `1.0x` DPR):** Widget tests for `GameLessonScreen`, `WordIntroCard`, `SyllableLegoGame`, `CharacterTracingWidget`, `AlphabetStudioTabWidget` (including character detail modal), and `AdventureMapTabWidget` must execute with `tester.view.physicalSize = const Size(360, 640); tester.view.devicePixelRatio = 1.0;` in both `sk`/`cs` locales and Light/Dark themes with zero `RenderFlex` overflow exceptions.
+- **Tracing Scroll-Lock & Waypoints:** Mount `CharacterTracingWidget` inside a `SingleChildScrollView`, execute `tester.drag(find.byType(CharacterTracingWidget), const Offset(0, 120))`, assert `scrollController.offset == 0.0` with recorded stroke points > 1, and verify distinct waypoints (`ก`, `จ`, `ข`) plus carrier `อ` on dependent vowels (`ั` → `อั`).
+- **Syllable X-Ray, Forge & Multi-Card TTS:** Assert `SyllableBreakdown` strips `"(implicit 'a')"` and computes `isLiveSyllable` / `vowelSpatialZone`; assert `SyllableXrayWidget` renders `ไม่เป็นไร` in valid Unicode sequence; assert 2-part syllables (`ขอ`) show 2 slots in `SyllableLegoGame` with tap-to-undo; and assert `TtsService.speak()` fires on every consecutive `WordIntroCard` step.
+- **Remaining Unit & ViewModel Coverage Targets:** `test/services/achievements_service_test.dart`, `test/services/chapter_selection_service_test.dart`, `test/ui/view_models/game_lesson_view_model_test.dart`, and `test/ui/view_models/smart_study_view_model_test.dart`.

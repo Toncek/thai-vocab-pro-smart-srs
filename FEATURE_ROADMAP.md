@@ -177,3 +177,16 @@ Do not start future features while P1 work remains open. The recommended gates a
 3. **Reliability gate:** no blank lesson state; all failures are recoverable.
 4. **UX gate:** dark theme, tabs, notifications, localization, and small-screen layout pass.
 5. **Release gate:** clean release APK, full test suite, manual device matrix, backup/restore checks.
+
+---
+
+## 5. Merged OBEC Pedagogical & Mini-Game Enhancements
+
+- **FEAT-001 — OBEC 4-Stage Cognitive Load Sequencing & *Traiyang* Color System:** Group consonants across Stage 1 (Ch 1–5: 9 Mid-Class `ก จ ด ต ฎ ฏ บ ป อ` + *Gor Gai* emoji anchors), Stage 2 (Ch 6–15: 11 High-Class + 24 Low-Class + look-alike pairs), Stage 3 (Ch 16–30: spatial vowel zones, Live/Dead syllables, 4 tone marks `-่ -้ -๊ -๋`), and Stage 4 (Ch 31–80: clusters, irregular finals, *Karant* `์`), keeping all characters browsable in `AlphabetStudioTabWidget`.
+- **FEAT-002 — "Syllable Forge: Vowel Compass & *Jaek Look*" (`SyllableLegoGame`):**
+  - *Mode A (Spatial Vowel Compass):* Central Consonant Core with directional Left/Top/Bottom/Right slots rendered **only** for components present in the target syllable, tap-to-remove undo, multi-syllable stepper (`1/N`), and 3-step *Sakot Kham* highlight pulse + TTS.
+  - *Mode B (Jaek Look Substitution Forge):* Lock a shared rhyme frame (e.g. `-าน`, `-า`) and swap initial consonants (`ก`, `ม`, `น`) to build chapter words.
+- **FEAT-003 — Look-Alike Contrast Alerts (`"Pozor na dvojníka!"`):** Surface side-by-side comparison chips on `WordIntroCard` and `AlphabetStudioTabWidget` for `lookAlikeGroup` sets (`['บ','ป','ษ']`, `['ด','ค','ต']`, `['ข','ช','ซ']`, `['พ','ฟ','ผ','ฝ']`, `['ถ','ภ','ฤ']`).
+- **FEAT-004 — Progressive Active Recall ("Tap-to-Peek") & Live/Dead Syllable Pills:** Render *Živá slabika (Kham Pen)* / *Mŕtva slabika (Kham Taai)* pills in `SyllableXrayWidget` and collapse `skph`/`czph` behind a `"💡 Ukázať prepis"` peek button on Stage 3+ (Ch 16–80) quiz prompts.
+- **FEAT-005 — Integrated Tone Studio Sub-Tab:** Expose `ToneStudioScreen` (`ToneRuleMatrixWidget`, `ToneRuleCalculatorInteractiveWidget`, `ToneDiscriminationGameWidget`) as a `"Tóny & Pravidlá"` sub-tab inside `AlphabetStudioTabWidget`.
+- **FEAT-006 — Narrative & Companion Sheet Wiring:** Link `TravelJournalSheet`, `NpcRapportSheet`, and `MemoryEchoSheet` from the `AdventureMapTabWidget` header and trigger `MultiTurnDialogueRunner` on conversation/boss nodes when story data exists.

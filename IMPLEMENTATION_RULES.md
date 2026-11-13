@@ -222,3 +222,12 @@ Do not introduce a new layer or dependency-injection framework for a single feat
 - Update `MASTER_APP_SPECIFICATION.md` only for product/architecture decisions; update the appropriate backlog/task/status docs for implementation status.
 - Keep the current audit docs factual; mark unverified runtime findings as such.
 - Record commands actually run. Do not claim a build or test passed if it did not execute.
+
+---
+
+## 11. Supplementary Thai Script, Gesture & Layout Guards (Merged Patch)
+
+- **Thai Unicode & Line Height:** Always render `syllable.rawSyllable` in valid Unicode order via `RichText` (never concatenate `initialConsonant + vowelPattern + finalConsonant + toneMark`) and enforce `GoogleFonts.sarabun(height: 1.8)` (minimum `1.6` in compact pills) so stacked upper vowels and tone marks never clip.
+- **Scroll-Arena & Carrier Protection for Tracing:** Lock parent scroll physics (`NeverScrollableScrollPhysics`) when drawing on `CharacterTracingWidget`, pass `enableDrag: false` on bottom sheets hosting a tracing canvas, and prepend light-gray carrier `อ` for dependent vowels (`อั`).
+- **Non-Blocking Decorative Layers & Overflow Safety:** Wrap decorative `KamzikMascotWidget` and `WorldSceneryPainter` layers in `IgnorePointer`, wrap card interiors in `Expanded` + `SingleChildScrollView`, wrap multi-line text inside `Row`s with `Expanded`/`Flexible`, and verify constrained layouts at `Size(360, 640)`.
+- **Widget & Free-Access Consolidation:** Consolidate active shared widgets under `lib/ui/widgets/` (avoid adding to legacy `lib/widgets/`), and preserve 100% free access across all 80 chapters in `ChapterAccessService` with no active paywall routes.
