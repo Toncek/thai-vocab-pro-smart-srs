@@ -4,7 +4,7 @@
 **Status:** DRAFT / NOT RELEASE-APPROVED — PENDING QUALIFIED THAI EDITORIAL REVIEW  
 **Date:** 11 November 2026  
 
-Per project instructions and `LLM_TASKS_BACKLOG.md` (T02), all LLM-generated Thai content is strictly marked as **draft proposal only**. Under no circumstances should this content be marked as production-ready without sign-off from a qualified native Thai linguist/reviewer.
+Per project instructions and [DEVELOPMENT_BACKLOG.md](../DEVELOPMENT_BACKLOG.md) (`TASK-009`, `TASK-016`), all LLM-generated Thai content is strictly marked as **draft proposal only**. Under no circumstances should this content be marked as production-ready without sign-off from a qualified native Thai linguist/reviewer.
 
 ---
 

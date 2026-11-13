@@ -1,83 +1,65 @@
 # AGENTS.md — Thajčina (`com.thajcina`)
 
-## Shared operating rules: Antigravity + Codex
+> **Document Version:** 2.0  
+> **Status:** Active (Canonical Agent Governance & Workflow)  
+> **Owner:** Shared AI Operations Governance (Antigravity + Codex)  
+> **Last Audited:** 2026-11-13  
+> **Related Docs:** [IMPLEMENTATION_RULES.md](IMPLEMENTATION_RULES.md) · [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) · [LLM_TASKS_BACKLOG.md](LLM_TASKS_BACKLOG.md) · [TESTING_STRATEGY.md](TESTING_STRATEGY.md)
 
-`AGENTS.md` is the shared source of truth. Use Antigravity (`agy`) with the signed-in Google AI Pro account and Codex (`codex`) with the signed-in ChatGPT Plus account. Actively use both subscriptions for suitable work; neither is a permanent emergency-only fallback. Use official subscription authentication, never API keys, gateways, unofficial OAuth bridges, or paid API billing for normal work.
+---
 
-### Task ownership and provider allocation
-- Select one owner per task. Antigravity/Gemini is preferred for broad analysis, specifications, architecture, feature decomposition, cross-cutting design, and complex reasoning. For Unity, prefer it for gameplay/system design, Burst/Jobs architecture, visual direction, and large feature planning.
-- Codex is preferred for focused implementation, C#/Kotlin edits, refactoring, Editor/build tooling, tests, compile/debug loops, review, and verification. Codex can own complete features when appropriate. These are defaults, not strict restrictions or quality rankings.
-- Use the other agent for independent review only when the task warrants spending the second plan's allowance. Do not start extra agents by default.
+## 1. Shared Operating Rules: Antigravity + Codex
 
-### Model preferences and quota
-- User preferences, only when available in the current account selector: Antigravity Gemini 4 Argon (High) for complex work; Gemini 3.8 Flash for routine tasks. Codex GPT-6.1 Sol at medium/high reasoning for serious implementation/review; GPT-6 Luna for routine high-volume work; GPT-6 Astra sparingly for unusually hard work only if visible and available in Plus.
-- Model names and access change. Check the live selector and account availability; never hard-code model IDs into scripts or assume access.
-- Before long Antigravity jobs, check `/usage` (or `/quota` if supported) for both the five-hour refresh window and separate weekly limit. Keep AI Credit Overages at **Never**, and CLI `useG1Credits` false, unless the user explicitly authorizes spending.
-- For Codex, check `/status` and the ChatGPT Codex usage dashboard for the model-dependent allowance and reset times; weekly limits may apply. Do not assume the same five-hour schedule as Antigravity.
-- When a plan is low, give the next suitable new task to the other agent. Do not treat provider quota percentages as equivalent. Never restart a task on the other provider while the first may have modified files.
+`AGENTS.md` is the single source of truth for agent governance across Antigravity (`agy`) and Codex (`codex`). Both subscriptions are active peers; use official subscription authentication only (never API keys, unofficial OAuth bridges, or paid API billing for normal work).
 
-### Handoffs, safety, and verification
-- Check `git status` before work and preserve unrelated user changes. Before switching agents, update `TASK_HANDOFF.md` or a structured task note with objective, source documents, decisions, modified files, current diff/state, tests/results, and remaining work.
-- Never let two agents modify the same working tree concurrently. Independent parallel work requires separate Git worktrees and deliberate review/merge.
-- Keep normal sandbox and approval protections. Do not default to unrestricted/yolo/bypass permissions. Commit only when the user requests or authorizes it; stage only relevant files.
-- Preserve project architecture, domain constraints, documentation hierarchy, build/test commands, and deprecated-design warnings. Run appropriate project checks and report exactly what ran and what did not. Do not run app builds for documentation-only changes without a project-specific reason.
-- Read targeted sections and use `rg` for discovery. Keep responses concise; do not dump code or diffs unless requested.
+### 1.1 Task Ownership & Provider Allocation
+- Select **one owner per task**.
+- **Antigravity (`agy`):** Preferred for broad analysis, specifications, architecture, feature decomposition, cross-cutting design, and complex reasoning.
+- **Codex (`codex`):** Preferred for focused implementation, Dart/Flutter/Kotlin edits, refactoring, build tooling, tests, compile/debug loops, and verification.
+- Invoke the second provider for independent review only when the task warrants spending the extra allowance.
 
-## 1. Git Checkpointing & Safety
-1. **Phase Verification**: Run `flutter analyze` after each implementation phase. Create a focused commit only when the user authorizes committing; stage only task-related files.
-2. **Forbidden Git Commands**: NEVER run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd`. Fix errors surgically in place.
-3. **No Temp Scripts**: Edit files directly; delete any `patch_*.dart` before `flutter analyze`.
-4. **Verify**: Ensure class/constructor names match, imports exist, and no duplicate widgets exist across `lib/ui/widgets/` and `lib/ui/widgets/games/`.
+### 1.2 Model Selection & Quota Hygiene
+- Prefer the highest-capability model appropriate in the live selector when available: e.g., high-reasoning models for complex architecture/debugging and faster flash/routine models for mechanical work. Never hard-code model IDs into scripts or assume selector availability.
+- Check quota/usage limits (`/usage` or `/quota` in Antigravity; `/status` in Codex) before long sessions. Keep AI Credit Overages disabled unless explicitly authorized.
+- Never restart an in-flight task on the second provider while the first may have modified files in the same working tree.
 
-## 2. Commands & Stack
-- Commands: `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `dart run tools/bump_version.dart`, `flutter analyze` (0 issues), `flutter test` (100% pass).
-- Stack: Riverpod (`ConsumerWidget`/`Notifier`, ViewModels in `lib/ui/view_models/`), Drift SQLite (`lib/data/database/app_database.dart`, `vocab_repository.dart`), `SharedPreferences` (`AppSettingsService`: `autoPlayThaiOnReveal=true`, `showPhoneticsInGames=true`, `reverseCardDirection=false`, `completedAdventureNodes` keyed `chapter_${chapterId}_node_${nodeIndex}`), `flutter_tts` (`speak` ~0.85–1.0, `speakSlow` ~0.5–0.6).
+### 1.3 Handoffs & Documentation Hierarchy
+- Check `git status` before starting work and preserve unrelated user changes.
+- Before handing off across agents, record a concise structured summary (objective, decisions, modified files, test results, remaining work) or update the active task note in [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md).
+- Never let two agents edit the same working tree concurrently; parallel implementation requires separate Git worktrees.
+- Follow canonical Documentation V2.0 ownership (see [README.md](README.md)). Do not create duplicate spec/backlog documents or ad-hoc task lists.
 
-## 3. Core Product, Game & UI Rules
-1. **Free & Accessible**: 100% free offline 80-chapter Thai SRS game for Slovak (`sk`/`skph`) & Czech (`cs`/`czph`) speakers (`ChapterAccessService` always returns `true` / `AccessTier.free`). Show phonetics alongside Thai by default.
-2. **Pedagogy (`game_lesson_screen.dart`)**:
-   - Never hardcode `.take(5)`; batch 3–4 unlearned words progressively by `nodeIndex` + review words.
-   - Always teach with `WordIntroCard` (`GameType.wordIntro` + Syllable X-Ray `SyllableXrayWidget`) before quizzing (`MatchPairsGame`, `StoryEncounterGame`, `SyllableLegoGame`, `CharacterTracingWidget`, `SentenceWordBankGame`).
-   - Draw distractors dynamically from same-chapter words (never placeholder strings).
-   - `CharacterTracingWidget`: Single canonical file, use `details.localPosition` on `CustomPaint`, render start (`1`), arrows (`➔`), phonetics, TTS, and always-enabled continue button.
-   - `SyllableBreakdown`: Render `rawSyllable` cleanly; never concatenate raw `"(implicit"` onto Thai text.
-3. **UI & Seeding**: Use `context.themeBackground`/`themeSurface`/`themePrimary` (never hardcoded `Colors.white`/`black`), `Wrap`/`Expanded` to prevent overflow, `GoogleFonts.sarabun(height: 1.6..1.8)`, and idempotent `insertOnConflictUpdate` seeding via `synced_content_version` preserving `CardProgress`. Never expose raw `e.toString()` to UI.
+---
 
-## Additional project guidance consolidated from editor rules
+## 2. Git Safety & Anti-Data-Loss Protocol
 
-You are an expert Flutter developer building a language learning app for expats in Thailand.
+1. **Commit Policy (Authoritative):** Commit **only when the user explicitly requests or authorizes it**. Stage only task-related files. (Supersedes any older rule requiring automatic per-task commits.)
+2. **Forbidden Destructive Commands:** **NEVER** run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd`. Fix errors surgically in place and inspect changes with `git diff HEAD`.
+3. **No Temporary Patch Scripts:** Edit files directly with file-editing tools. If any temporary script (`patch_*.dart`, helper scripts) is ever created, delete it before running `flutter analyze` and never commit it.
+4. **Phase Verification:** Run `flutter analyze` (expect `0` issues) and relevant `flutter test` targets after each implementation phase. Report exact commands run and exact counts observed.
 
-Core Architecture:
-- Language: Czech/Slovak -> Thai (with phonetic transcription)
-- Architecture: MVVM with Riverpod 2.x (code generation)
-- Offline-First pattern: Repository pattern acts as single source of truth [web:98]
-- Database: SQLite via Drift (better for complex queries & future cloud sync than Hive)
-- UI/UX: Clean, minimal, using Material 3. Primary color Teal (#00897B).
-- Constraints: Keep files under 200 lines. Focus on performance.
-- Communication: Keep responses concise; provide full file contents only when requested. Do not explain basic Flutter concepts.
+---
 
-## 🚨 CRITICAL: Git Checkpointing & Anti-Data-Loss Protocol (MUST FOLLOW)
+## 3. Core Project Stack & Verification Commands
 
-To prevent losing work mid-task or corrupting files during multi-phase tasks, each coding agent MUST strictly obey these rules:
+- **Stack:** Flutter (Material 3, Primary Teal `#00897B`), Riverpod (`ConsumerWidget`/`Notifier`, ViewModels in `lib/ui/view_models/`), Drift SQLite (`AppDatabase` `schemaVersion = 6`), `SharedPreferences` (`AppSettingsService`), `flutter_tts`.
+- **Verification Commands:**
+  - `flutter pub get`
+  - `dart run build_runner build --delete-conflicting-outputs`
+  - `dart run tools/bump_version.dart`
+  - `flutter analyze` (must pass with `0` issues)
+  - `flutter test` (all active tests must pass; on Linux hosts missing unversioned `libsqlite3.so`, set `LD_LIBRARY_PATH` to a directory symlinking `libsqlite3.so -> libsqlite3.so.0`)
+- **CI Workflows:** [.github/workflows/ci.yml](.github/workflows/ci.yml) and [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml).
 
-1. **Verify Each Completed Phase**:
-   - Run `flutter analyze` after each implementation phase. Commit only when authorized and stage only relevant files.
+---
 
-2. **Forbidden Destructive Git Commands**:
-   - **NEVER** run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd` to recover from a compiler error. Doing so wipes out files created in earlier phases!
-   - If a file has a syntax error or broken import, fix the specific lines surgically in place. If you must inspect what changed since the previous phase, use `git diff HEAD` (which compares against your last phase commit without losing previous phases).
+## 4. Non-Negotiable Product & Engineering Guardrails
 
-3. **Zero Temporary `patch_*.dart` Scripts in Repository**:
-   - Edit source files directly using your file-editing tools.
-   - If you ever write a temporary helper script (such as `patch_*.dart` or a Python script) to batch-update code, you **MUST delete the temporary script (`rm -f patch_*.dart`) immediately** before running `flutter analyze` and committing. Never commit `patch_*.dart` files to Git.
-
-4. **Verify Before Moving to the Next Phase**:
-   - After modifying any UI screen or widget, immediately verify:
-     1. Class names and constructor names match exactly (e.g., never leave `const HomeScreen` inside `class _FlashcardsTabWidget`).
-     2. All imported files exist at the exact relative or package path.
-     3. No duplicate widget files are created across `lib/widgets/`, `lib/ui/widgets/`, and `lib/ui/widgets/games/` (place all new/consolidated shared widgets in `lib/ui/widgets/` and mini-games in `lib/ui/widgets/games/`).
-
-5. **Mandatory UI, Thai Script & Gesture Guards**:
-   - Always render `syllable.rawSyllable` in valid Thai Unicode order in `SyllableXrayWidget` (never concatenate `initial + vowel + final`).
-   - Always lock parent scroll physics (`NeverScrollableScrollPhysics`) when drawing on `CharacterTracingWidget`, pass `enableDrag: false` to modal sheets containing a tracing canvas, and render dependent vowels with light-gray carrier `อ` (`อั`).
-   - Always wrap decorative `KamzikMascotWidget` and `WorldSceneryPainter` layers in `IgnorePointer` and verify layouts at `Size(360, 640)` with `GoogleFonts.sarabun(height: 1.8)`.
+1. **100% Free Offline Access:** Thajčina is a 100% free, offline-first 80-chapter Thai SRS game for Slovak (`sk`/`skph`) and Czech (`cs`/`czph`) learners (`ChapterAccessService` returns `AccessTier.free`). Do not introduce paywalls or lock chapters behind billing tiers.
+2. **Coding & Thai Script Constraints:** Follow [IMPLEMENTATION_RULES.md](IMPLEMENTATION_RULES.md) strictly—especially:
+   - Render `syllable.rawSyllable` directly in Thai Unicode order; never concatenate components or leak `"(implicit"` text.
+   - Lock parent scroll physics during tracing gestures and wrap decorative `KamzikMascotWidget` / `WorldSceneryPainter` layers in `IgnorePointer`.
+   - Use theme helpers (`context.themeBackground`, `context.themeSurface`, `context.themePrimary`) and `GoogleFonts.sarabun(height: 1.6..1.8)`.
+   - Never expose raw `e.toString()` exceptions in UI.
+   - Use [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) + [LLM_TASKS_BACKLOG.md](LLM_TASKS_BACKLOG.md) when picking implementation tasks.
+3. **Documentation-Only vs. Code Changes:** Do not modify application source code during documentation tasks, and keep code diffs separate from doc updates unless explicitly paired. Read targeted ranges (`rg` + ranged reads) and verify symbols before citing them.

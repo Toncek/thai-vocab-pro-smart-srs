@@ -1,9 +1,25 @@
 # Kamzík's Thai Odyssey — 80-Chapter Story Bible
 
-**Document:** `STORY_CURRICULUM_DESIGN.md`  
-**Revision:** 1.0  
-**Date:** 11 November 2026  
-**Content source of truth:** `assets/chapters/chapter_01.json` … `chapter_80.json`
+> **Document Version:** 2.0  
+> **Status:** Active (Canonical Narrative & Curriculum Design Bible)  
+> **Owner:** Curriculum & Narrative Leads  
+> **Last Audited:** 2026-11-13 (verified against `assets/story_curriculum.json` & `assets/chapters/*.json`)  
+> **Content Source of Truth:** `assets/chapters/chapter_01.json` … `chapter_80.json` + `assets/story_curriculum.json`  
+> **Related Docs:** [MASTER_APP_SPECIFICATION.md](MASTER_APP_SPECIFICATION.md) · [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) · [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md)
+
+---
+
+## 0. Verified Asset Implementation Status (2026-11-13)
+
+This document defines the **target narrative bible** across all 8 acts / 80 chapters. Before citing any scene as live in-app content, note the verified current asset state:
+
+| Asset / Scope | Verified Current State | Open Task |
+|---|---|---|
+| `assets/story_curriculum.json` | Contains 320 scene shells (`80 chapters × 4 nodes`), but **only `ch01_node0_arrival_greeting` currently has authored dialogue (`2` lines, `1` question, `2` choices, `1` artifact)**; `319` scenes are empty (`BUG-001`). | [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) (`TASK-009`) |
+| `assets/chapters/chapter_23.json` | Contains only **`2` vocabulary words** and `5` sentences, causing thin batching/distractor fallbacks (`BUG-015`). | `TASK-016` (draft proposals in [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md)) |
+| Shared chapter sentences | **7 chapters** share identical generic sentences (`BUG-016`). | `TASK-016` |
+| Private-Use Area (PUA) Unicode glyphs | **33 PUA glyphs** (e.g., `U+F706`) remain across chapter JSON files, tracked in [docs/PUA_GLYPH_REPORT.json](docs/PUA_GLYPH_REPORT.json) (`BUG-011`). | `TASK-017` |
+| 8 Act biome background art assets | Referenced by story metadata; **no image asset files exist on disk yet** (`BUG-017`). | `TASK-018` |
 
 ---
 
