@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/services/tts_service.dart';
-import 'package:thajcina/widgets/srs_flashcard_flipper.dart';
+import 'package:thajcina/ui/widgets/drills/srs_flashcard_flipper.dart';
 
 class MockTtsService extends Mock implements TtsService {
   @override

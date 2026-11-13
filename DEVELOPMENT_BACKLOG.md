@@ -20,13 +20,13 @@
 
 | Milestone | Theme | Task IDs | Top Priority |
 |---|---|---|---|
-| **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `P2` |
+| **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `DONE` |
 | **M01** | Lesson Runtime Stability & Mini-Game Fluency | `TASK-004`, `TASK-005`, `TASK-006` | `DONE` |
 | **M02** | Story Content Authoring & State Centralization | `TASK-007`, `TASK-008`, `TASK-009` | `P0` |
 | **M03** | Sentence SRS & OBEC Script Progression | `TASK-010`, `TASK-011`, `TASK-012` | `P1` |
 | **M04** | Visual System, Dark Mode Contrast & Localization | `TASK-013`, `TASK-014`, `TASK-015` | `DONE` |
 | **M05** | Curriculum Corpus QA, PUA Cleanup & Biome Art | `TASK-016`, `TASK-017`, `TASK-018` | `P1` |
-| **M06** | Architecture Deduplication & Canvas Performance | `TASK-019`, `TASK-020`, `TASK-021` | `P2` |
+| **M06** | Architecture Deduplication & Canvas Performance | `TASK-019`, `TASK-020`, `TASK-021` | `DONE` |
 | **M07** | Test Coverage & Post-V2 Exploratory Features | `TASK-022`..`TASK-026` | `P2` |
 | **M08** | Release APK Parity & Final Sign-Off | `TASK-027` | `P0` |
 
@@ -35,7 +35,7 @@
 ## 1. Milestone M00 — Data Integrity, Tracing Guides & Backup Safety
 
 ### TASK-001: Curated Per-Character Tracing Stroke Paths & Modal Action Polish
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: UX
 - Scope: Upgrade `CharacterTracingWidget` from heuristic glyph-group start points to curated per-character directional guide paths and streamline modal action ergonomics.
@@ -46,9 +46,9 @@
   - Add curated stroke coordinate/direction metadata for Thai script entries in `CharacterTracingWidget` / script data.
   - Consolidate redundant bottom action controls inside the Alphabet Studio tracing modal.
 - Acceptance criteria:
-  - [ ] Start indicators (`1`) and arrows (`➔`) reflect curated per-glyph paths.
-  - [ ] Skipping still calls `onAnswer(false)` and never records writing mastery.
-  - [ ] Modal fits cleanly at `360x640` without redundant action bars.
+  - [x] Start indicators (`1`) and arrows (`➔`) reflect curated per-glyph paths (`lib/data/models/thai_stroke_guide.dart`, `lib/ui/widgets/games/character_tracing_widget.dart`).
+  - [x] Skipping still calls `onAnswer(false)` and never records writing mastery.
+  - [x] Modal fits cleanly at `360x640` without redundant action bars (`lib/ui/screens/tabs/alphabet_studio_tab.dart`, `test/ui/alphabet_studio_tab_test.dart`).
 - Dependencies: NONE
 - Verification: Widget tests covering stroke guides, skip behavior, and `360x640` layout (`flutter analyze && flutter test`).
 - Source: Audit A `AUD-003`, Audit B `TRC-002`, `BUG-020`, `BUG-021`.
@@ -347,7 +347,7 @@
 - Source: Audit A `AUD-012`, Audit B `ARC-003`, `BUG-011`.
 
 ### TASK-018: Resolve Missing 8 Act Biome Background Assets
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: FEATURE
 - Scope: Supply bundled vector/raster backdrop assets for the 8 Adventure Map acts or remove dangling image path references in favor of a formal `WorldSceneryPainter` palette contract.
@@ -356,7 +356,7 @@
 - Implementation requirements:
   - Either add optimized offline assets under `assets/biomes/` and declare them in `pubspec.yaml`, or update story models/validator to reference procedural `WorldSceneryPainter` themes explicitly.
 - Acceptance criteria:
-  - [ ] Zero missing asset path errors at runtime or in validator tests.
+  - [x] Zero missing asset path errors at runtime or in validator tests (`renderMode: "procedural"` contract in `assets/story_curriculum.json`, `StoryBiome`, `StoryContentRepository.validate()`, `WorldSceneryPainter.supportedBiomeIds`, verified in `test/adventure_map_acts_test.dart`).
 - Dependencies: NONE
 - Verification: Asset validator test + `AdventureMapTabWidget` widget render across Acts I–VIII.
 - Source: Audit A `AUD-013`, `BUG-017`.
@@ -366,7 +366,7 @@
 ## 7. Milestone M06 — Architecture Deduplication & Canvas Performance
 
 ### TASK-019: Consolidate Duplicate `FlashcardWidget` & Legacy `lib/widgets/` Tree
-- Status: IN_PROGRESS (FlashcardWidget unified into lib/ui/widgets/flashcard_widget.dart; study_screen.dart duplicate removed; standalone lib/widgets/ tree consolidation remains)
+- Status: DONE
 - Priority: P2
 - Category: ARCHITECTURE
 - Scope: Reconcile `SmartStudyScreen`'s `study_screen.dart` `FlashcardWidget` import with `lib/ui/widgets/flashcard_widget.dart`, and clean up the parallel `lib/widgets/` (`10` files) vs `lib/ui/widgets/` + `lib/ui/widgets/games/` split.
@@ -377,7 +377,7 @@
   - Migrate active widgets cleanly into `lib/ui/widgets/` or `lib/ui/widgets/games/` and remove obsolete duplicates while keeping all widget tests passing.
 - Acceptance criteria:
   - [x] Only one canonical `FlashcardWidget` implementation exists (`lib/ui/widgets/flashcard_widget.dart` unified; duplicate `_FlashcardWidget` in `study_screen.dart` removed).
-  - [ ] Consolidate standalone `lib/widgets/` directory into `lib/ui/widgets/` and verify all tests pass.
+  - [x] Consolidate standalone `lib/widgets/` directory into `lib/ui/widgets/` and `lib/ui/widgets/drills/`, remove `lib/widgets/`, update imports, and verify all tests pass.
 - Dependencies: `TASK-013` (recommended before unifying `tone_discrimination_game_widget.dart`)
 - Verification: `flutter analyze && flutter test`.
 - Source: Audit A `AUD-016`, Audit B `ARC-001`, `BUG-019`.

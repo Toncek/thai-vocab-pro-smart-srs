@@ -600,42 +600,50 @@
     {
       "id": "river_city",
       "paletteToken": "river_city",
-      "backgroundAsset": "assets/story/biomes/river_city.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "learning_house",
       "paletteToken": "learning_house",
-      "backgroundAsset": "assets/story/biomes/learning_house.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "chiang_mai_home",
       "paletteToken": "chiang_mai_home",
-      "backgroundAsset": "assets/story/biomes/chiang_mai_home.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "city_rhythm",
       "paletteToken": "city_rhythm",
-      "backgroundAsset": "assets/story/biomes/city_rhythm.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "southbound_detour",
       "paletteToken": "southbound_detour",
-      "backgroundAsset": "assets/story/biomes/southbound_detour.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "coastal_nature",
       "paletteToken": "coastal_nature",
-      "backgroundAsset": "assets/story/biomes/coastal_nature.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "life_on_move",
       "paletteToken": "life_on_move",
-      "backgroundAsset": "assets/story/biomes/life_on_move.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     },
     {
       "id": "thai_atlas",
       "paletteToken": "thai_atlas",
-      "backgroundAsset": "assets/story/biomes/thai_atlas.webp"
+      "renderMode": "procedural",
+      "backgroundAsset": ""
     }
   ],
   "scenes": [

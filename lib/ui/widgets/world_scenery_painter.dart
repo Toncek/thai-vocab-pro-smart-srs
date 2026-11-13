@@ -1,6 +1,17 @@
 import 'package:flutter/material.dart';
 
 class WorldSceneryPainter extends CustomPainter {
+  static const Set<String> supportedBiomeIds = {
+    'river_city',
+    'learning_house',
+    'chiang_mai_home',
+    'city_rhythm',
+    'southbound_detour',
+    'coastal_nature',
+    'life_on_move',
+    'thai_atlas',
+  };
+
   final int chapterId;
   final String? biomeId;
   final bool isDark;
@@ -16,7 +27,7 @@ class WorldSceneryPainter extends CustomPainter {
     final rect = Offset.zero & size;
     final paint = Paint();
 
-    final palette = _paletteForBiome(biomeId, chapterId, isDark);
+    final palette = paletteForBiome(biomeId, chapterId: chapterId, isDark: isDark);
 
     paint.shader = LinearGradient(
       begin: Alignment.topLeft,
@@ -37,8 +48,8 @@ class WorldSceneryPainter extends CustomPainter {
         Offset(size.width * 0.15, size.height * 0.8), 80, circlePaint);
   }
 
-  static List<Color> _paletteForBiome(
-      String? biome, int chapterId, bool isDark) {
+  static List<Color> paletteForBiome(
+      String? biome, {int chapterId = 1, bool isDark = false}) {
     final alpha = isDark ? 0.18 : 0.22;
 
     switch (biome) {
@@ -93,9 +104,9 @@ class WorldSceneryPainter extends CustomPainter {
         ];
       case 'thai_atlas':
         return [
-          (isDark ? Colors.amber.shade900 : Colors.yellow.shade50)
+          (isDark ? Colors.yellow.shade900 : Colors.yellow.shade50)
               .withValues(alpha: alpha),
-          (isDark ? Colors.orange.shade800 : Colors.amber.shade100)
+          (isDark ? Colors.amber.shade800 : Colors.amber.shade100)
               .withValues(alpha: alpha),
         ];
       default:
@@ -111,7 +122,8 @@ class WorldSceneryPainter extends CustomPainter {
           'life_on_move',
           'thai_atlas',
         ];
-        return _paletteForBiome(fallbackBiomes[actIndex], chapterId, isDark);
+        return paletteForBiome(fallbackBiomes[actIndex],
+            chapterId: chapterId, isDark: isDark);
     }
   }
 

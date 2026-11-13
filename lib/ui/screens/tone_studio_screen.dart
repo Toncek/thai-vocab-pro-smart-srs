@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
-import 'package:thajcina/widgets/tone_discrimination_game_widget.dart';
-import 'package:thajcina/widgets/tone_rule_calculator_interactive_widget.dart';
-import 'package:thajcina/widgets/tone_rule_matrix_widget.dart';
+import 'package:thajcina/ui/widgets/tone_discrimination_game_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_calculator_interactive_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_matrix_widget.dart';
 
 /// Screen providing comprehensive, optional tone practice and rule references.
 class ToneStudioScreen extends ConsumerStatefulWidget {

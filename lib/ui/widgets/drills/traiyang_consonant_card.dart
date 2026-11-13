@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../data/models/script_element.dart';
-import '../ui/theme/app_theme.dart';
+import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class TraiyangConsonantCard extends StatelessWidget {
   final ScriptConsonant consonant;

@@ -137,6 +137,47 @@ class _AlphabetStudioTabWidgetState
     return list;
   }
 
+  Widget _buildSheetHeader(
+    BuildContext context,
+    BuildContext sheetContext,
+    String char,
+  ) {
+    return Row(
+      children: [
+        const SizedBox(width: 48),
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    char,
+                    style: const TextStyle(
+                        fontSize: 80, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.volume_up, size: 40, color: Colors.blue),
+                onPressed: () {
+                  ref.read(ttsServiceProvider).speak(char);
+                },
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          key: const Key('alphabet_sheet_close_button'),
+          icon: const Icon(Icons.close),
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+          onPressed: () => Navigator.of(sheetContext).pop(),
+        ),
+      ],
+    );
+  }
+
   void _showConsonantBottomSheet(ScriptConsonant data) async {
     ref.read(ttsServiceProvider).speak(data.char);
 
@@ -171,23 +212,7 @@ class _AlphabetStudioTabWidgetState
                     : const BouncingScrollPhysics(),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          data.char,
-                          style: const TextStyle(
-                              fontSize: 80, fontWeight: FontWeight.bold),
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.volume_up,
-                              size: 40, color: Colors.blue),
-                          onPressed: () {
-                            ref.read(ttsServiceProvider).speak(data.char);
-                          },
-                        ),
-                      ],
-                    ),
+                    _buildSheetHeader(context, sheetContext, data.char),
                     Text(
                       data.name,
                       style: const TextStyle(
@@ -204,12 +229,14 @@ class _AlphabetStudioTabWidgetState
                           border: Border.all(
                               color: Colors.orange.withValues(alpha: 0.5)),
                         ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 6,
+                          runSpacing: 4,
                           children: [
                             const Icon(Icons.warning_amber_rounded,
                                 size: 16, color: Colors.orange),
-                            const SizedBox(width: 6),
                             Text(
                               AppTexts.lookAlikeAlert(lang),
                               style: const TextStyle(
@@ -217,7 +244,6 @@ class _AlphabetStudioTabWidgetState
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12),
                             ),
-                            const SizedBox(width: 8),
                             Text(
                               '${data.char} vs ${AppTexts.kLookAlikePairs[data.char]!.join(', ')}',
                               style: const TextStyle(fontSize: 18, height: 1.8),
@@ -280,6 +306,8 @@ class _AlphabetStudioTabWidgetState
                     const SizedBox(height: 16),
                     CharacterTracingWidget(
                       consonant: data,
+                      showSkipButton: false,
+                      showHeaderPrompt: false,
                       onDrawingStateChanged: (drawing) {
                         setSheetState(() {
                           isDrawing = drawing;
@@ -335,23 +363,7 @@ class _AlphabetStudioTabWidgetState
                     : const BouncingScrollPhysics(),
                 child: Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          data.char,
-                          style: const TextStyle(
-                              fontSize: 80, fontWeight: FontWeight.bold),
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.volume_up,
-                              size: 40, color: Colors.blue),
-                          onPressed: () {
-                            ref.read(ttsServiceProvider).speak(data.char);
-                          },
-                        ),
-                      ],
-                    ),
+                    _buildSheetHeader(context, sheetContext, data.char),
                     const SizedBox(height: 16),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -399,6 +411,8 @@ class _AlphabetStudioTabWidgetState
                         explanation: data.explanation,
                         freq: 0,
                       ),
+                      showSkipButton: false,
+                      showHeaderPrompt: false,
                       onDrawingStateChanged: (drawing) {
                         setSheetState(() {
                           isDrawing = drawing;

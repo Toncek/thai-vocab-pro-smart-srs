@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,8 +78,46 @@ void main() {
     });
 
     test(
-        'WorldSceneryPainter renders distinct palettes for light and dark modes',
+        'WorldSceneryPainter renders distinct palettes for light and dark modes across all 8 biomes',
         () {
+      const expectedBiomes = {
+        'river_city',
+        'learning_house',
+        'chiang_mai_home',
+        'city_rhythm',
+        'southbound_detour',
+        'coastal_nature',
+        'life_on_move',
+        'thai_atlas',
+      };
+      expect(WorldSceneryPainter.supportedBiomeIds, equals(expectedBiomes));
+
+      final lightPalettes = <String>{};
+      final darkPalettes = <String>{};
+
+      for (final biomeId in WorldSceneryPainter.supportedBiomeIds) {
+        final lightColors =
+            WorldSceneryPainter.paletteForBiome(biomeId, isDark: false);
+        final darkColors =
+            WorldSceneryPainter.paletteForBiome(biomeId, isDark: true);
+
+        expect(lightColors.length, greaterThanOrEqualTo(2));
+        expect(darkColors.length, greaterThanOrEqualTo(2));
+        expect(lightColors, isNot(equals(darkColors)),
+            reason: 'Biome $biomeId light and dark palettes must differ');
+
+        final lightKey = lightColors.map((c) => c.toARGB32()).join(',');
+        final darkKey = darkColors.map((c) => c.toARGB32()).join(',');
+
+        expect(lightPalettes.add(lightKey), isTrue,
+            reason: 'Biome $biomeId light palette must be distinct');
+        expect(darkPalettes.add(darkKey), isTrue,
+            reason: 'Biome $biomeId dark palette must be distinct');
+      }
+
+      expect(lightPalettes.length, equals(8));
+      expect(darkPalettes.length, equals(8));
+
       final painterLight = WorldSceneryPainter(
           chapterId: 1, biomeId: 'river_city', isDark: false);
       final painterDark = WorldSceneryPainter(
@@ -86,6 +126,126 @@ void main() {
       expect(painterLight.isDark, isFalse);
       expect(painterDark.isDark, isTrue);
       expect(painterLight.shouldRepaint(painterDark), isTrue);
+    });
+
+    test(
+        'All 8 biomes validate cleanly with zero missing assets and renderMode procedural',
+        () {
+      final biomes = storyRepo.biomes;
+      expect(biomes.length, equals(8));
+      expect(WorldSceneryPainter.supportedBiomeIds.length, equals(8));
+
+      for (final biome in biomes) {
+        expect(biome.renderMode, equals('procedural'));
+        expect(biome.backgroundAsset, isEmpty);
+        expect(WorldSceneryPainter.supportedBiomeIds.contains(biome.id), isTrue,
+            reason: 'Biome ${biome.id} should be in supportedBiomeIds');
+        expect(
+            WorldSceneryPainter.supportedBiomeIds.contains(biome.paletteToken),
+            isTrue,
+            reason:
+                'Biome paletteToken ${biome.paletteToken} should be supported');
+      }
+
+      final validationErrors = storyRepo.validate();
+      expect(validationErrors, isEmpty,
+          reason: 'Biomes in assets/story_curriculum.json must validate cleanly');
+
+      for (final act in storyRepo.acts) {
+        final biome = storyRepo.getBiomeById(act.biomeId);
+        expect(biome, isNotNull,
+            reason: 'Act ${act.id} must resolve to a valid biome');
+        expect(
+            WorldSceneryPainter.supportedBiomeIds.contains(biome!.paletteToken),
+            isTrue);
+      }
+    });
+
+    test(
+        'StoryContentRepository.validate() catches unknown procedural biome IDs and dangling assets',
+        () async {
+      final baseJson = File('assets/story_curriculum.json').readAsStringSync();
+      final baseMap = jsonDecode(baseJson) as Map<String, dynamic>;
+
+      // 1. Unknown procedural biome ID / palette token
+      final badBiomeMap = Map<String, dynamic>.from(baseMap);
+      badBiomeMap['biomes'] = [
+        ...baseMap['biomes'],
+        {
+          'id': 'cyber_space',
+          'paletteToken': 'cyber_space',
+          'renderMode': 'procedural',
+          'backgroundAsset': '',
+        }
+      ];
+      final repoBadBiome = StoryContentRepository();
+      await repoBadBiome.load(jsonString: jsonEncode(badBiomeMap));
+      final errorsBadBiome = repoBadBiome.validate();
+      expect(
+          errorsBadBiome.any((e) =>
+              e.contains('cyber_space') &&
+              (e.contains('paletteToken') || e.contains('biome ID'))),
+          isTrue,
+          reason: 'Should reject unknown procedural biome');
+
+      // 2. Dangling unbundled background asset
+      final danglingMap = Map<String, dynamic>.from(baseMap);
+      danglingMap['biomes'] = [
+        {
+          'id': 'river_city',
+          'paletteToken': 'river_city',
+          'renderMode': 'procedural',
+          'backgroundAsset': 'assets/story/biomes/river_city.webp',
+        }
+      ];
+      final repoDangling = StoryContentRepository();
+      await repoDangling.load(jsonString: jsonEncode(danglingMap));
+      final errorsDangling = repoDangling.validate();
+      expect(
+          errorsDangling.any((e) => e.contains('unbundled background asset')),
+          isTrue,
+          reason: 'Should reject unbundled assets/story/biomes/ asset path');
+
+      // 3. Act referencing missing biome
+      final missingBiomeMap = Map<String, dynamic>.from(baseMap);
+      final actsList = List<Map<String, dynamic>>.from((baseMap['acts'] as List)
+          .map((a) => Map<String, dynamic>.from(a as Map)));
+      actsList[0]['biomeId'] = 'ghost_biome';
+      missingBiomeMap['acts'] = actsList;
+      final repoMissing = StoryContentRepository();
+      await repoMissing.load(jsonString: jsonEncode(missingBiomeMap));
+      final errorsMissing = repoMissing.validate();
+      expect(
+          errorsMissing
+              .any((e) => e.contains('references missing biome ghost_biome')),
+          isTrue,
+          reason: 'Should reject act referencing non-existent biome');
+    });
+
+    test(
+        'WorldSceneryPainter paints on Canvas without errors across biomes and fallback chapters',
+        () {
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder);
+      const size = Size(320, 180);
+
+      for (final biomeId in WorldSceneryPainter.supportedBiomeIds) {
+        final painterLight =
+            WorldSceneryPainter(chapterId: 1, biomeId: biomeId, isDark: false);
+        painterLight.paint(canvas, size);
+
+        final painterDark =
+            WorldSceneryPainter(chapterId: 1, biomeId: biomeId, isDark: true);
+        painterDark.paint(canvas, size);
+      }
+
+      // Test fallback resolution across Acts I..VIII
+      for (int act = 1; act <= 8; act++) {
+        final chapterId = (act - 1) * 10 + 1;
+        final fallbackPainter =
+            WorldSceneryPainter(chapterId: chapterId, biomeId: null);
+        fallbackPainter.paint(canvas, size);
+      }
     });
   });
 
@@ -186,6 +346,68 @@ void main() {
 
       // Floating action button for resume journey
       expect(find.text('Pokračovať v ceste'), findsOneWidget);
+    });
+
+    testWidgets(
+        'AdventureMapTabWidget renders cleanly across Acts I-VIII with procedural biomes',
+        (tester) async {
+      // Representative chapters covering all 8 acts (Acts I-VIII)
+      final repChapterIds = [1, 11, 21, 31, 41, 51, 61, 71];
+      final mockChapters = repChapterIds
+          .map(
+            (id) => ChapterWithStats(
+              chapter: Chapter(id: id, name: 'Kapitola $id', orderIndex: id - 1),
+              newCount: 0,
+              learningCount: 0,
+              learnedCount: 0,
+              dueCount: 0,
+              totalCount: 5,
+            ),
+          )
+          .toList();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            storyContentRepositoryProvider.overrideWithValue(storyRepo),
+            storyServiceProvider.overrideWithValue(storyService),
+            homeChaptersProvider
+                .overrideWith((ref) => Stream.value(mockChapters)),
+            languageProvider.overrideWith(() => TestLanguageNotifier('sk')),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const Scaffold(body: AdventureMapTabWidget()),
+          ),
+        ),
+      );
+
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('Akt 1'), findsOneWidget);
+
+      final foundActs = <String>{'Akt 1'};
+      for (int step = 0; step < 12; step++) {
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
+        await tester.pump(const Duration(milliseconds: 300));
+
+        for (int actNum = 2; actNum <= 8; actNum++) {
+          final actText = 'Akt $actNum';
+          if (find.text(actText).evaluate().isNotEmpty) {
+            foundActs.add(actText);
+          }
+        }
+      }
+
+      // Verify all Acts 1..8 were rendered cleanly
+      for (int actNum = 1; actNum <= 8; actNum++) {
+        expect(foundActs.contains('Akt $actNum'), isTrue,
+            reason: 'Akt $actNum should have been rendered during scroll');
+      }
+
+      expect(tester.takeException(), isNull);
     });
   });
 }

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thajcina/services/pronunciation_assessment_service.dart';
-import 'package:thajcina/widgets/tone_rule_matrix_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_matrix_widget.dart';
 
 void main() {
   late PronunciationAssessmentService service;

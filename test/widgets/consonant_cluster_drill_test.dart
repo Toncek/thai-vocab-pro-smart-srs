@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/widgets/consonant_cluster_drill_widget.dart';
+import 'package:thajcina/ui/widgets/drills/consonant_cluster_drill_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
 void main() {

@@ -113,9 +113,7 @@ void main() {
     expect(find.text('ก ไก่ (ko kai)'), findsOneWidget);
 
     // Dismiss bottom sheet
-    await tester.ensureVisible(find.text('Preskočiť'));
-    await tester.tap(find.text('Preskočiť'));
-    await tester.pump(const Duration(milliseconds: 700));
+    await tester.tap(find.byKey(const Key('alphabet_sheet_close_button')));
     await tester.pumpAndSettle();
 
     // Tap second tab
@@ -467,5 +465,114 @@ void main() {
 
     // Verify localized safe error message is displayed
     expect(find.text('Nepodarilo sa načítať osnovy abecedy.'), findsOneWidget);
+  });
+
+  testWidgets(
+      'AlphabetStudioTabWidget tracing modal consolidates actions and fits 360x640 with scroll lock',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // open 'ก' sheet
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    // assert Key('alphabet_sheet_close_button'), Zmazať, Skontrolovať are present
+    // and 'Obkresľovanie znakov' and 'Preskočiť' are absent with tester.takeException() == null
+    expect(
+        find.byKey(const Key('alphabet_sheet_close_button')), findsOneWidget);
+    expect(find.text('Zmazať'), findsOneWidget);
+    expect(find.text('Skontrolovať'), findsOneWidget);
+    expect(find.text('Obkresľovanie znakov'), findsNothing);
+    expect(find.text('Preskočiť'), findsNothing);
+
+    // scroll Key('tracing_canvas') into view
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    await tester.ensureVisible(canvasFinder);
+    await tester.pumpAndSettle();
+
+    // drag vertically on it and verify sheet Scrollable offset does not change while NeverScrollableScrollPhysics is active
+    final sheetScrollable = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(Scrollable),
+    );
+    final scrollOffsetBefore =
+        tester.state<ScrollableState>(sheetScrollable).position.pixels;
+
+    final gesture = await tester.startGesture(tester.getCenter(canvasFinder));
+    await tester.pump();
+
+    final singleChildScrollView = tester.widget<SingleChildScrollView>(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(SingleChildScrollView),
+      ),
+    );
+    expect(singleChildScrollView.physics, isA<NeverScrollableScrollPhysics>());
+
+    await gesture.moveBy(const Offset(0, -50));
+    await tester.pump();
+
+    final scrollOffsetDuring =
+        tester.state<ScrollableState>(sheetScrollable).position.pixels;
+    expect(scrollOffsetDuring, equals(scrollOffsetBefore));
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final scrollOffsetAfter =
+        tester.state<ScrollableState>(sheetScrollable).position.pixels;
+    expect(scrollOffsetAfter, equals(scrollOffsetBefore));
+
+    // tap close button to dismiss without recording writingPracticeCalls
+    final closeButtonFinder =
+        find.byKey(const Key('alphabet_sheet_close_button'));
+    await tester.ensureVisible(closeButtonFinder);
+    await tester.pumpAndSettle();
+    await tester.tap(closeButtonFinder);
+    await tester.pumpAndSettle();
+
+    expect(mockRepo.writingPracticeCalls, isEmpty);
+    expect(tester.takeException(), isNull);
+
+    // switch to 'Samohlásky (32)', open 'ะ', assert same modal polish and zero overflow, and close cleanly
+    await tester.tap(find.text('Samohlásky (32)'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('ะ'));
+    await tester.pumpAndSettle();
+
+    expect(
+        find.byKey(const Key('alphabet_sheet_close_button')), findsOneWidget);
+    expect(find.text('Zmazať'), findsOneWidget);
+    expect(find.text('Skontrolovať'), findsOneWidget);
+    expect(find.text('Obkresľovanie znakov'), findsNothing);
+    expect(find.text('Preskočiť'), findsNothing);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const Key('alphabet_sheet_close_button')));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(mockRepo.writingPracticeCalls, isEmpty);
   });
 }

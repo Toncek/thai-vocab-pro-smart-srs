@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
-import 'package:thajcina/widgets/traiyang_consonant_card.dart';
+import 'package:thajcina/ui/widgets/drills/traiyang_consonant_card.dart';
 
 void main() {
   Widget buildTestWidget(ScriptConsonant consonant) {

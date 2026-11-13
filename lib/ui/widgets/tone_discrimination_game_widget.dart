@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../ui/theme/app_theme.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class TonePairQuestion {
   final String id;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/widgets/syllable_builder_widget.dart';
+import 'package:thajcina/ui/widgets/drills/syllable_builder_widget.dart';
 
 void main() {
   group('SyllableBuilderWidget Tests', () {

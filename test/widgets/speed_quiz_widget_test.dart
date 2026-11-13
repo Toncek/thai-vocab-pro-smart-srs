@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
-import 'package:thajcina/widgets/speed_quiz_widget.dart';
+import 'package:thajcina/ui/widgets/drills/speed_quiz_widget.dart';
 
 void main() {
   setUp(() {

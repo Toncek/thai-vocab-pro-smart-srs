@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
-import 'package:thajcina/widgets/tone_rule_matrix_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_matrix_widget.dart';
 
 class ToneRuleCalculatorInteractiveWidget extends StatefulWidget {
   final Function(String toneName, String ruleRationale)? onToneCalculated;

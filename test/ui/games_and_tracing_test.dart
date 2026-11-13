@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/data/models/thai_stroke_guide.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
@@ -345,10 +347,14 @@ void main() {
     expect(CharacterTracingWidget.getGuideInstructions('ธ', 'sk'),
         contains('zobáčik'));
 
-    // Bottom-left loop: ง, ว, etc.
+    // Top-right loop: ง
     expect(CharacterTracingWidget.getGuideInstructions('ง', 'sk'),
-        contains('vľavo dole'));
+        contains('vpravo hore'));
+
+    // Bottom-left loop: ว, จ, etc.
     expect(CharacterTracingWidget.getGuideInstructions('ว', 'sk'),
+        contains('vľavo dole'));
+    expect(CharacterTracingWidget.getGuideInstructions('จ', 'sk'),
         contains('vľavo dole'));
 
     // Top-inner loop: ด, ต, etc.
@@ -851,6 +857,85 @@ void main() {
     expect(find.text('ko kai'), findsNothing);
 
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  test(
+      'ThaiStrokeGuides provides curated paths for all 44 consonants, multi-stroke chars, and dependent marks',
+      () {
+    const all44Consonants = [
+      'ก', 'ข', 'ฃ', 'ค', 'ฅ', 'ฆ', 'ง', 'จ', 'ฉ', 'ช', 'ซ', 'ฌ', 'ญ', 'ฎ',
+      'ฏ', 'ฐ', 'ฑ', 'ฒ', 'ณ', 'ด', 'ต', 'ถ', 'ท', 'ธ', 'น', 'บ', 'ป', 'ผ',
+      'ฝ', 'พ', 'ฟ', 'ภ', 'ม', 'ย', 'ร', 'ล', 'ว', 'ศ', 'ษ', 'ส', 'ห', 'ฬ',
+      'อ', 'ฮ',
+    ];
+
+    for (final ch in all44Consonants) {
+      expect(ThaiStrokeGuides.guides.containsKey(ch), isTrue,
+          reason: 'Missing curated stroke guide for consonant $ch');
+      final waypoints = ThaiStrokeGuides.resolveWaypoints(ch);
+      expect(waypoints, isNotEmpty);
+      expect(waypoints.first.length, greaterThanOrEqualTo(2));
+      expect(ThaiStrokeGuides.resolveStartPoint(ch), waypoints.first.first);
+    }
+
+    // Multi-stroke characters have >= 2 distinct strokes
+    for (final multi in ['ญ', 'ฐ', 'ษ', 'ะ', 'แ', 'ำ']) {
+      expect(ThaiStrokeGuides.forChar(multi).strokes.length,
+          greaterThanOrEqualTo(2),
+          reason: 'Expected multi-stroke path for $multi');
+    }
+
+    // Distinct curated start points (ก bottom-left vs ง top-right vs ิ above)
+    final koStart = CharacterTracingWidget.calculateStartPoint('ก');
+    final ngoStart = CharacterTracingWidget.calculateStartPoint('ง');
+    final saraIStart = CharacterTracingWidget.calculateStartPoint('ิ');
+    expect(koStart.dy, greaterThan(ngoStart.dy));
+    expect(ngoStart.dx, greaterThan(koStart.dx));
+    expect(saraIStart.dy, lessThan(koStart.dy));
+    expect(CharacterTracingWidget.isDependentVowel('ิ'), isTrue);
+    expect(CharacterTracingWidget.isDependentVowel('ก'), isFalse);
+  });
+
+  testWidgets(
+      'CharacterTracingWidget compact modal mode hides header prompt and Skip button',
+      (tester) async {
+    final mockRepo = MockVocabRepo();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                consonant: ScriptConsonant(
+                  char: 'ก',
+                  name: 'ก ไก่ (ko kai)',
+                  meaning: 'sliepka',
+                  consonantClass: 'mid',
+                  initial: 'k',
+                  finalSound: 'k',
+                  hint: '',
+                  explanation: '',
+                  freq: 100,
+                ),
+                showSkipButton: false,
+                showHeaderPrompt: false,
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Obkresľovanie znakov'), findsNothing);
+    expect(find.text('Preskočiť'), findsNothing);
+    expect(find.text('Zmazať'), findsOneWidget);
+    expect(find.text('Skontrolovať'), findsOneWidget);
   });
 }
 

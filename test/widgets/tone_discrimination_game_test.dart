@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/widgets/tone_discrimination_game_widget.dart';
+import 'package:thajcina/ui/widgets/tone_discrimination_game_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
 void main() {

@@ -141,11 +141,13 @@ class StoryBiome {
   final String id;
   final String paletteToken;
   final String backgroundAsset;
+  final String renderMode;
 
   const StoryBiome({
     required this.id,
     required this.paletteToken,
-    required this.backgroundAsset,
+    this.backgroundAsset = '',
+    this.renderMode = 'procedural',
   });
 
   factory StoryBiome.fromJson(Map<String, dynamic> json) {
@@ -153,6 +155,7 @@ class StoryBiome {
       id: json['id'] as String,
       paletteToken: json['paletteToken'] as String? ?? '',
       backgroundAsset: json['backgroundAsset'] as String? ?? '',
+      renderMode: json['renderMode'] as String? ?? 'procedural',
     );
   }
 }

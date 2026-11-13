@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/story_models.dart';
+import '../../ui/widgets/world_scenery_painter.dart';
 
 final storyContentRepositoryProvider = Provider<StoryContentRepository>((ref) {
   final repo = StoryContentRepository();
@@ -154,13 +155,35 @@ class StoryContentRepository {
     }
 
     for (final act in curr.acts) {
-      if (!_biomesById.containsKey(act.biomeId)) {
+      final biome = _biomesById[act.biomeId];
+      if (biome == null) {
         errors.add('Act ${act.id} references missing biome ${act.biomeId}');
+      } else if (biome.renderMode == 'procedural' &&
+          !WorldSceneryPainter.supportedBiomeIds.contains(biome.paletteToken)) {
+        errors.add(
+            'Act ${act.id} biome ${act.biomeId} references unsupported paletteToken ${biome.paletteToken}');
       }
       for (final npcId in act.npcIds) {
         if (!_npcsById.containsKey(npcId)) {
           errors.add('Act ${act.id} references missing NPC $npcId');
         }
+      }
+    }
+
+    for (final biome in curr.biomes) {
+      if (biome.renderMode == 'procedural') {
+        if (!WorldSceneryPainter.supportedBiomeIds.contains(biome.paletteToken)) {
+          errors.add(
+              'Procedural biome ${biome.id} references unsupported paletteToken "${biome.paletteToken}"');
+        }
+        if (!WorldSceneryPainter.supportedBiomeIds.contains(biome.id)) {
+          errors.add(
+              'Procedural biome ${biome.id} has unsupported biome ID "${biome.id}"');
+        }
+      }
+      if (biome.backgroundAsset.contains('assets/story/biomes/')) {
+        errors.add(
+            'Biome ${biome.id} references unbundled background asset "${biome.backgroundAsset}"');
       }
     }
 

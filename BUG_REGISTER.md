@@ -15,7 +15,7 @@
 
 ---
 
-## 1. Active & Needs-Verification Bugs (`10` Remaining)
+## 1. Active & Needs-Verification Bugs (`7` Remaining)
 
 ### Defect Status Summary (`33` Total Tracked)
 
@@ -23,10 +23,10 @@
 |---|---|---|---|
 | **P0** | 2 (`1 OPEN`, `1 INVESTIGATE`) | 1 | 3 |
 | **P1** | 1 (`1 OPEN`) | 7 | 8 |
-| **P2** | 6 (`3 OPEN`, `3 PARTIAL`) | 4 | 10 |
+| **P2** | 3 (`2 OPEN`, `1 PARTIAL`) | 7 | 10 |
 | **P3** | 1 (`1 INVESTIGATE`) | 1 | 2 |
 | **Baseline Closed (`BUG-024..033`)** | 0 | 10 | 10 |
-| **Total** | **10** | **23** | **33** |
+| **Total** | **7** | **26** | **33** |
 
 ### Active / Needs-Verification Defect Table
 
@@ -37,10 +37,7 @@
 | **BUG-011** | P1 | `OPEN` | 33 Private-Use Area glyphs (`U+F706`, etc.) & upstream phonetic warning edge cases remain | Audit A `BUG-014`, Audit B `BUG-014` | `TASK-017` |
 | **BUG-015** | P2 | `OPEN` | Chapter 23 contains only 2 vocabulary words, weakening 4-node batching & distractors | Audit A `BUG-012` | `TASK-016` |
 | **BUG-016** | P2 | `OPEN` | Seven chapters share identical generic sentence sets | Audit A `BUG-013` | `TASK-016` |
-| **BUG-017** | P2 | `OPEN` | Biome background image paths referenced by story data do not exist on disk | Audit A `BUG-015` | `TASK-018` |
-| **BUG-019** | P2 | `PARTIAL` | `FlashcardWidget` unified into `lib/ui/widgets/flashcard_widget.dart`; legacy `lib/widgets/` tree consolidation remains | Audit A `BUG-019`, Audit B `BUG-011` | `TASK-019` |
-| **BUG-020** | P2 | `PARTIAL` | `CharacterTracingWidget` still uses heuristic start points instead of curated per-glyph paths | Audit B `BUG-009` | `TASK-001` |
-| **BUG-021** | P2 | `PARTIAL` | Tracing modal button density & remaining service unit wrappers (core services & `SmartStudyViewModel` unit tests added) | Audit B `BUG-015` | `TASK-001`, `TASK-022` |
+| **BUG-021** | P2 | `PARTIAL` | Remaining hardware/network service unit wrappers (`SoundEffectsService`, `GoogleAuthService`; core services, `SmartStudyViewModel`, and tracing modal consolidation done) | Audit B `BUG-015` | `TASK-022` |
 | **BUG-022** | P3 | `INVESTIGATE` | Confirm release APK builds suppress `DEBUG` ribbon | Audit A `BUG-020` | `TASK-027` |
 
 > *Note on Product Feature Gaps from Audit A:* Legacy Audit A `BUG-022` (no illustrated vocabulary reference) and `BUG-023` (speaking/pronunciation practice hidden from primary UX) are tracked as exploratory product roadmap tasks (`TASK-025`, `TASK-026`) rather than code defects.
@@ -69,21 +66,9 @@
 - **Evidence:** Seven chapter JSONs share identical generic sentences (per Audit A content audit).
 - **Task:** `TASK-016`.
 
-#### BUG-017 — Missing Biome Background Assets (`P2`, `OPEN`)
-- **Evidence:** Story biome image paths referenced in story metadata do not exist on disk in `assets/`.
-- **Task:** `TASK-018`.
-
-#### BUG-019 — Duplicate FlashcardWidget Unified & Parallel lib/widgets/ Tree Consolidation (`P2`, `PARTIAL`)
-- **Evidence:** Duplicate `FlashcardWidget` removed from `lib/ui/screens/study_screen.dart` and unified into canonical `lib/ui/widgets/flashcard_widget.dart` (`TASK-019`). Dormant `PaywallScreen` route and billing buttons removed from `lib/ui/screens/about_screen.dart:867-893` (`TASK-020` done). Status is `PARTIAL` because parallel `lib/widgets/` consolidation (`TASK-019`) remains open.
-- **Task:** `TASK-019` (`TASK-020` closed).
-
-#### BUG-020 — CharacterTracingWidget Heuristic Stroke Guides (`P2`, `PARTIAL`)
-- **Evidence:** Tracing canvas features scroll lock, `อ` carrier, and skip gating, but heuristic start points lack curated per-character waypoint arrays.
-- **Task:** `TASK-001`.
-
-#### BUG-021 — Tracing Modal Button Density & Service/ViewModel Unit Test Coverage (`P2`, `PARTIAL`)
-- **Evidence:** Core services (`AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`) verified in `test/services/core_services_unit_test.dart` (`TASK-022`) and `SmartStudyViewModel` verified in `test/view_models/smart_study_view_model_test.dart` (`TASK-023`). Status is `PARTIAL` because tracing modal button density (`TASK-001`) and hardware/network service wrappers (`SoundEffectsService`, `GoogleAuthService` in `TASK-022`) remain.
-- **Task:** `TASK-001`, `TASK-022`.
+#### BUG-021 — Remaining Service Unit Test Coverage (`P2`, `PARTIAL`)
+- **Evidence:** Core services (`AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`) verified in `test/services/core_services_unit_test.dart` (`TASK-022`), `SmartStudyViewModel` verified in `test/view_models/smart_study_view_model_test.dart` (`TASK-023`), and Alphabet Studio tracing modal actions consolidated (`TASK-001` done). Status is `PARTIAL` because hardware/network service wrappers (`SoundEffectsService`, `GoogleAuthService` in `TASK-022`) remain.
+- **Task:** `TASK-022` (`TASK-001` closed).
 
 #### BUG-022 — Release APK DEBUG Ribbon Verification (`P3`, `INVESTIGATE`)
 - **Evidence:** Confirm release APK builds suppress `DEBUG` ribbon on physical device.
@@ -108,7 +93,10 @@ These findings have been verified fixed directly in source code (`2026-11-13`) a
 | **BUG-012** | Audit A `BUG-009` | Adventure Map locked-node feedback uses global `ScaffoldMessenger.showSnackBar` | `lib/ui/screens/tabs/adventure_map_tab.dart` replaced global snackbars with scoped dismissible `_lockedNodeBannerMessage` banner; verified in `test/widget_test.dart` |
 | **BUG-013** | Audit A `BUG-010` | `ToneStudioScreen` `TabBar` lacks `isScrollable: true` and clips on narrow screens | `lib/ui/screens/tone_studio_screen.dart` sets `isScrollable: true` and `tabAlignment: TabAlignment.start`; verified in `test/ui/tone_studio_localization_test.dart` |
 | **BUG-014** | Audit A `BUG-011`, Audit B `BUG-010` | Remaining hardcoded strings across Map, Tone Studio, Dialogue, About & Alphabet Studio | Migrated all remaining hardcoded Slovak strings in `lib/ui/screens/tabs/alphabet_studio_tab.dart` (chips, examples, sheets) and `lib/utils/language_helper.dart` to `AppTexts` (`sk`/`cz`/`en`); verified in `test/ui/alphabet_studio_tab_test.dart` and `test/ui/tone_studio_localization_test.dart` |
+| **BUG-017** | Audit A `BUG-015` | Story biome metadata references missing backdrop image paths | `assets/story_curriculum.json` biomes specify `renderMode: "procedural"` with empty `backgroundAsset`, validated against `WorldSceneryPainter.supportedBiomeIds` in `lib/data/repositories/story_content_repository.dart`; verified in `test/adventure_map_acts_test.dart` |
 | **BUG-018** | Audit A `BUG-016` | Raw exception strings (`Error: $err` / `err.toString()`) shown in lesson & study error UI | `lib/ui/screens/game_lesson_screen.dart` and `lib/ui/screens/smart_study_screen.dart` render localized `AppTexts.lessonLoadError` / `studyLoadError` with Retry/Back controls; verified in `test/ui/lesson_recovery_theme_test.dart` |
+| **BUG-019** | Audit A `BUG-019`, Audit B `BUG-011` | Duplicate `FlashcardWidget` & parallel `lib/widgets/` tree | Unified `FlashcardWidget` in `lib/ui/widgets/flashcard_widget.dart`, consolidated all remaining `lib/widgets/` files into `lib/ui/widgets/` and `lib/ui/widgets/drills/`, removed `lib/widgets/`, and removed dormant `PaywallScreen` hooks (`TASK-019`, `TASK-020`) |
+| **BUG-020** | Audit B `BUG-009` | `CharacterTracingWidget` heuristic start points & missing per-glyph stroke paths | `lib/data/models/thai_stroke_guide.dart` (`ThaiStrokeGuides`) provides curated waypoint paths for all 44 consonants, vowels, diacritics, and tone marks; `lib/ui/widgets/games/character_tracing_widget.dart` renders numbered starts, dashed paths, arrows, and Alphabet Studio modal consolidates header/actions (`lib/ui/screens/tabs/alphabet_studio_tab.dart`); verified in `test/ui/games_and_tracing_test.dart` & `test/ui/alphabet_studio_tab_test.dart` |
 | **BUG-023** | Audit A `BUG-021` | `MatchPairsGame` leaves excessive unused vertical space on taller screens | `lib/ui/widgets/games/match_pairs_game.dart` centers content via `LayoutBuilder` + `ConstrainedBox(minHeight)` + `SingleChildScrollView` without overflow at `360x640`; verified in `test/ui/games_and_tracing_test.dart` |
 | **BUG-024** | Audit A `BUG-001` | Legacy sentence reconciliation skipped at startup | `lib/main.dart:77-90` (`legacy_sentences_reconciled_v6` + `reconcileLegacySentences()`) |
 | **BUG-025** | Audit A `BUG-002` | Opening reference sheets granted reading mastery | `_markMastered()` removed in `alphabet_studio_tab.dart`; `_ReadingRecallQuiz` added |

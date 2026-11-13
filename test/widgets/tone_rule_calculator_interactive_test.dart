@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/widgets/tone_rule_calculator_interactive_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_calculator_interactive_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
 void main() {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:thajcina/widgets/tone_practice_card.dart';
+import 'package:thajcina/ui/widgets/drills/tone_practice_card.dart';
 
 void main() {
   testWidgets('TonePracticeCard renders minimal pairs and handles callbacks',

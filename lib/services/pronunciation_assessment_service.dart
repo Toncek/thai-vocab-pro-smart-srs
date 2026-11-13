@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:thajcina/widgets/tone_rule_matrix_widget.dart';
+import 'package:thajcina/ui/widgets/tone_rule_matrix_widget.dart';
 
 class AssessmentResult {
   final double score; // 0-100%

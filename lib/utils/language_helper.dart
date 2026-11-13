@@ -1420,6 +1420,46 @@ class AppTexts {
         th: 'เริ่มต้นจากด้านล่างซ้ายที่จุด 1 ลากขึ้น ทำจะงอยปาก แล้วโค้งลงมา',
       );
 
+  static String strokeGuideBottomLeftLoopInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni slučkou vľavo dole v bode 1 a ťahaj plynulým ťahom v smere šípky.',
+        cz: 'Začni smyčkou vlevo dole v bodě 1 a táhni plynulým tahem ve směru šipky.',
+        en: 'Start with a loop at the bottom left at point 1 and draw a smooth stroke in the direction of the arrow.',
+        th: 'เริ่มต้นด้วยวงกลมที่ด้านล่างซ้ายที่จุด 1 แล้วลากเส้นตามทิศทางของลูกศร',
+      );
+
+  static String strokeGuideTopInnerLoopInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni vnútornou slučkou v bode 1 a ťahaj plynulým ťahom v smere šípky.',
+        cz: 'Začni vnitřní smyčkou v bodě 1 a táhni plynulým tahem ve směru šipky.',
+        en: 'Start with an inner loop at point 1 and draw a smooth stroke in the direction of the arrow.',
+        th: 'เริ่มต้นด้วยวงกลมด้านในที่จุด 1 แล้วลากเส้นตามทิศทางของลูกศร',
+      );
+
+  static String strokeGuideTopRightLoopInstructions(String lang) => _select(
+        lang,
+        sk: 'Začni slučkou vpravo hore v bode 1 a ťahaj plynulým ťahom v smere šípky.',
+        cz: 'Začni smyčkou vpravo nahoře v bodě 1 a táhni plynulým tahem ve směru šipky.',
+        en: 'Start with a top-right loop at point 1 and draw a smooth stroke in the direction of the arrow.',
+        th: 'เริ่มต้นด้วยวงกลมที่ด้านบนขวาที่จุด 1 แล้วลากเส้นตามทิศทางของลูกศร',
+      );
+
+  static String strokeGuideRetryHint(String lang) => _select(
+        lang,
+        sk: 'Skús to znova. Začni v bode 1 a obkresli celý znak.',
+        cz: 'Zkus to znovu. Začni v bodě 1 a obkresli celý znak.',
+        en: 'Try again. Start at point 1 and trace the entire character.',
+        th: 'ลองอีกครั้ง เริ่มต้นที่จุด 1 และลากเส้นตามตัวอักษรทั้งหมด',
+      );
+
+  static String characterTracingTitle(String lang) => _select(
+        lang,
+        sk: 'Obkresľovanie znakov',
+        cz: 'Obkreslování znaků',
+        en: 'Character Tracing',
+        th: 'คัดลายมือตัวอักษร',
+      );
+
   static String clearCanvasButton(String lang) => _select(
         lang,
         sk: 'Zmazať',
