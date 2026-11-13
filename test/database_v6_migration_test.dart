@@ -1,8 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/native.dart';
-import 'package:drift/drift.dart' hide isNull;
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:sqlite3/sqlite3.dart' as ffi;
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/repositories/vocab_repository.dart';
 
 void main() {
   group('AppDatabase v6 additive migration tests (T03)', () {
@@ -270,6 +271,202 @@ void main() {
       final insertedJournal = await db.select(db.storyJournalEntries).get();
       expect(insertedJournal.length, 1);
       expect(insertedJournal.first.artifactId, 'arrival_greeting_card');
+    });
+
+    test(
+        'Realistic v5 migration fixture test: migration + reconciliation preserves progress and is idempotent',
+        () async {
+      // 1. Create SQLite database at v5 schema with realistic legacy data
+      final rawDb = ffi.sqlite3.openInMemory();
+      addTearDown(rawDb.dispose);
+
+      rawDb.execute('''
+        PRAGMA user_version = 5;
+
+        CREATE TABLE chapters (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          order_index INTEGER NOT NULL
+        );
+
+        CREATE TABLE words (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          chapter_id INTEGER NOT NULL REFERENCES chapters (id),
+          cz TEXT NOT NULL,
+          sk TEXT NOT NULL,
+          th TEXT NOT NULL,
+          czph TEXT NOT NULL,
+          skph TEXT NOT NULL,
+          syllables_json TEXT,
+          en TEXT NOT NULL DEFAULT ''
+        );
+
+        CREATE TABLE card_progress (
+          word_id INTEGER NOT NULL PRIMARY KEY REFERENCES words (id),
+          ease_factor REAL NOT NULL,
+          interval INTEGER NOT NULL,
+          repetitions INTEGER NOT NULL,
+          next_review_date INTEGER NOT NULL,
+          is_hidden INTEGER NOT NULL DEFAULT 0,
+          last_rating INTEGER,
+          is_synced INTEGER NOT NULL DEFAULT 0
+        );
+
+        CREATE TABLE script_progress (
+          char_id TEXT NOT NULL PRIMARY KEY,
+          reading_ease_factor REAL NOT NULL DEFAULT 2.5,
+          reading_interval INTEGER NOT NULL DEFAULT 0,
+          reading_repetitions INTEGER NOT NULL DEFAULT 0,
+          reading_next_review_date INTEGER NOT NULL,
+          writing_ease_factor REAL NOT NULL DEFAULT 2.5,
+          writing_interval INTEGER NOT NULL DEFAULT 0,
+          writing_repetitions INTEGER NOT NULL DEFAULT 0,
+          writing_next_review_date INTEGER NOT NULL
+        );
+      ''');
+
+      // Populate realistic v5 state:
+      // - Word 1001: Genuine vocabulary word with card progress
+      // - Word 1002: Legacy sentence mis-modeled as a word with card progress
+      // - Word 1003: Custom/unmatched vocabulary word with card progress
+      // - Script progress: Character 'ก'
+      final reviewDateSec =
+          DateTime.utc(2026, 11, 12, 10, 0, 0).millisecondsSinceEpoch ~/ 1000;
+
+      rawDb.execute('''
+        INSERT INTO chapters (id, name, order_index) VALUES (1, 'Pozdravy', 0);
+
+        INSERT INTO words (id, chapter_id, cz, sk, th, czph, skph, en, syllables_json)
+        VALUES (1001, 1, 'dobrý den', 'dobrý deň', 'สวัสดี', 'sawat dii', 'sawat dii', 'hello', NULL);
+
+        INSERT INTO words (id, chapter_id, cz, sk, th, czph, skph, en, syllables_json)
+        VALUES (1002, 1, 'dobrý den (muži)', 'dobrý deň (muži)', 'สวัสดีครับ', 'sawat dii khrap', 'sawat dii khrap', 'hello (male)', NULL);
+
+        INSERT INTO words (id, chapter_id, cz, sk, th, czph, skph, en, syllables_json)
+        VALUES (1003, 1, 'vlastní slovo', 'vlastné slovo', 'คำศัพท์', 'kham sap', 'kham sap', 'custom word', NULL);
+
+        INSERT INTO card_progress (word_id, ease_factor, interval, repetitions, next_review_date, is_hidden, last_rating, is_synced)
+        VALUES (1001, 2.6, 6, 2, $reviewDateSec, 0, 4, 1);
+
+        INSERT INTO card_progress (word_id, ease_factor, interval, repetitions, next_review_date, is_hidden, last_rating, is_synced)
+        VALUES (1002, 2.3, 4, 3, $reviewDateSec, 0, 3, 1);
+
+        INSERT INTO card_progress (word_id, ease_factor, interval, repetitions, next_review_date, is_hidden, last_rating, is_synced)
+        VALUES (1003, 2.5, 1, 1, $reviewDateSec, 0, 4, 0);
+
+        INSERT INTO script_progress (char_id, reading_next_review_date, writing_next_review_date)
+        VALUES ('ก', $reviewDateSec, $reviewDateSec);
+      ''');
+
+      // 2. Open via AppDatabase to trigger v5 -> v6 migration
+      final driftConnection = NativeDatabase.opened(rawDb);
+      final db = AppDatabase.forTesting(DatabaseConnection(driftConnection));
+      addTearDown(db.close);
+      final repo = VocabRepository(db);
+
+      // Verify schema migration to v6
+      final versionResult =
+          await db.customSelect('PRAGMA user_version').getSingle();
+      expect(versionResult.read<int>('user_version'), 6);
+
+      // Verify v5 card progress columns migrated with defaults
+      final initialWord1001Progress = await (db.select(db.cardProgress)
+            ..where((p) => p.wordId.equals(1001)))
+          .getSingle();
+      expect(initialWord1001Progress.lapseCount, 0);
+      expect(initialWord1001Progress.lastReviewedAt, isNull);
+
+      // 3. Upsert canonical chapter content with sentence definition
+      const chapterJson = '''
+      {
+        "chapter_id": 1,
+        "title_sk": "Pozdravy",
+        "words": [
+          { "id": 1001, "th": "สวัสดี", "cz": "dobrý den", "sk": "dobrý deň", "czph": "sawat dii", "skph": "sawat dii" }
+        ],
+        "sentences": [
+          {
+            "id": "s_1_0",
+            "th": "สวัสดีครับ",
+            "cz": "dobrý den (muži)",
+            "sk": "dobrý deň (muži)",
+            "czph": "sawat dii khrap",
+            "skph": "sawat dii khrap"
+          }
+        ]
+      }
+      ''';
+      await repo.upsertChapterFromJson(chapterJson);
+
+      final sentences = await db.select(db.sentences).get();
+      expect(sentences.length, 1);
+      final canonicalSentence = sentences.first;
+      expect(canonicalSentence.contentKey, 's_1_0');
+      expect(canonicalSentence.th, 'สวัสดีครับ');
+
+      // 4. Run reconciliation
+      final report = await repo.reconcileLegacySentences();
+      expect(report.reconciledCount, 1,
+          reason: 'Legacy pseudo-word 1002 must be reconciled to sentence');
+
+      // 5. Verify reconciliation outcomes
+      // A. Legacy pseudo-word row 1002 removed from Words
+      final wordsAfterReconcile = await db.select(db.words).get();
+      final remainingWordIds = wordsAfterReconcile.map((w) => w.id).toSet();
+      expect(remainingWordIds.contains(1002), isFalse,
+          reason: 'Legacy pseudo-word row 1002 must be removed from Words');
+
+      // B. Genuine word 1001 and custom word 1003 are preserved
+      expect(remainingWordIds.contains(1001), isTrue);
+      expect(remainingWordIds.contains(1003), isTrue);
+
+      // C. Genuine word progress preserved
+      final word1001Progress = (await repo.getProgressForWords([1001]))[1001];
+      expect(word1001Progress?.easeFactor, 2.6);
+      expect(word1001Progress?.interval, 6);
+      expect(word1001Progress?.repetitions, 2);
+
+      final word1003Progress = (await repo.getProgressForWords([1003]))[1003];
+      expect(word1003Progress?.easeFactor, 2.5);
+      expect(word1003Progress?.interval, 1);
+
+      // D. Old CardProgress for 1002 is deleted
+      final legacyCp = await (db.select(db.cardProgress)
+            ..where((p) => p.wordId.equals(1002)))
+          .getSingleOrNull();
+      expect(legacyCp, isNull,
+          reason: 'CardProgress for reconciled word 1002 must be deleted');
+
+      // E. SentenceProgress created for canonical sentence with legacy progress
+      final spMap =
+          await repo.getProgressForSentences([canonicalSentence.id]);
+      final sp = spMap[canonicalSentence.id];
+      expect(sp, isNotNull);
+      expect(sp!.easeFactor, 2.3);
+      expect(sp.interval, 4);
+      expect(sp.repetitions, 3);
+      expect(sp.lastRating, 3);
+
+      // F. Script progress preserved
+      final scriptProgress = await db.select(db.scriptProgress).get();
+      expect(scriptProgress.length, 1);
+      expect(scriptProgress.first.charId, 'ก');
+
+      // 6. Idempotency check: Rerunning reconciliation must not change anything
+      final rerunReport = await repo.reconcileLegacySentences();
+      expect(rerunReport.reconciledCount, 0,
+          reason: 'Subsequent reconciliation run must be a no-op');
+
+      final wordsAfterRerun = await db.select(db.words).get();
+      expect(wordsAfterRerun.length, wordsAfterReconcile.length);
+
+      final sentencesAfterRerun = await db.select(db.sentences).get();
+      expect(sentencesAfterRerun.length, sentences.length);
+
+      final spAfterRerun =
+          await repo.getProgressForSentences([canonicalSentence.id]);
+      expect(spAfterRerun[canonicalSentence.id]?.easeFactor, 2.3);
+      expect(spAfterRerun[canonicalSentence.id]?.interval, 4);
     });
   });
 }

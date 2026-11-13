@@ -25,23 +25,7 @@ class CharacterTracingWidget extends ConsumerStatefulWidget {
     this.onDrawingStateChanged,
   });
 
-  @override
-  ConsumerState<CharacterTracingWidget> createState() =>
-      _CharacterTracingWidgetState();
-}
-
-class _CharacterTracingWidgetState
-    extends ConsumerState<CharacterTracingWidget> {
-  bool _isSuccess = false;
-  final List<Offset?> _points = [];
-  int _currentCharIndex = 0;
-
-  String get targetString => widget.word?.th ?? widget.consonant?.char ?? '';
-  String get phoneticString => widget.word != null
-      ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
-      : (widget.consonant?.initial ?? '');
-
-  bool _isDependentVowel(String char) {
+  static bool isDependentVowel(String char) {
     if (char.isEmpty) return false;
     const dependent = {'ั', 'ิ', 'ี', 'ึ', 'ื', 'ุ', 'ู', 'ฺ', '็', '์', 'ํ'};
     return dependent.contains(char) ||
@@ -50,10 +34,253 @@ class _CharacterTracingWidgetState
             char.runes.first <= 0x0E39);
   }
 
+  static Offset calculateStartPoint(String targetChar,
+      [Size size = const Size(300, 300)]) {
+    final bool isDep = isDependentVowel(targetChar);
+    final String glyphToRender = isDep ? 'อ$targetChar' : targetChar;
+
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: glyphToRender,
+        style: TextStyle(
+          fontSize: isDep ? 160 : 200,
+          color: Colors.grey.withValues(alpha: 0.25),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    );
+    textPainter.layout();
+
+    final textOffset = Offset(
+      (size.width - textPainter.width) / 2,
+      (size.height - textPainter.height) / 2,
+    );
+
+    final bottomLeftLoop = {'ง', 'จ', 'ฉ', 'ว', 'อ', 'ฮ'};
+    final topInnerLoop = {'ค', 'ฅ', 'ฆ', 'ด', 'ต', 'ท', 'น'};
+    final loopless = {'ก', 'ธ'};
+
+    if (isDep) {
+      if (['ุ', 'ู', 'ฺ'].contains(targetChar)) {
+        return Offset(
+            size.width / 2 - 10, textOffset.dy + textPainter.height - 40);
+      } else {
+        return Offset(size.width / 2 + 10, textOffset.dy + 25);
+      }
+    } else if (loopless.contains(targetChar)) {
+      return Offset(
+          textOffset.dx + 40, textOffset.dy + textPainter.height - 35);
+    } else if (bottomLeftLoop.contains(targetChar)) {
+      return Offset(
+          textOffset.dx + 65, textOffset.dy + textPainter.height - 50);
+    } else if (topInnerLoop.contains(targetChar)) {
+      return Offset(textOffset.dx + 70, textOffset.dy + 65);
+    } else {
+      // top-left loop default
+      return Offset(textOffset.dx + 45, textOffset.dy + 50);
+    }
+  }
+
+  static String getGuideInstructions(String char, String lang) {
+    final bottomLeftLoop = {'ง', 'จ', 'ฉ', 'ว', 'อ', 'ฮ'};
+    final topInnerLoop = {'ค', 'ฅ', 'ฆ', 'ด', 'ต', 'ท', 'น'};
+    final loopless = {'ก', 'ธ'};
+
+    if (isDependentVowel(char)) {
+      return AppTexts.strokeGuideVowelInstructions(lang);
+    }
+    if (loopless.contains(char)) {
+      return AppTexts.strokeGuideKoKaiInstructions(lang);
+    }
+    if (bottomLeftLoop.contains(char)) {
+      return lang == 'sk'
+          ? 'Začni slučkou vľavo dole v bode 1 a ťahaj plynulým ťahom v smere šípky.'
+          : 'Začni smyčkou vlevo dole v bodě 1 a táhni plynulým tahem ve směru šipky.';
+    }
+    if (topInnerLoop.contains(char)) {
+      return lang == 'sk'
+          ? 'Začni vnútornou slučkou v bode 1 a ťahaj plynulým ťahom v smere šípky.'
+          : 'Začni vnitřní smyčkou v bodě 1 a táhni plynulým tahem ve směru šipky.';
+    }
+    return AppTexts.strokeGuideInstructions(lang);
+  }
+
+  @override
+  ConsumerState<CharacterTracingWidget> createState() =>
+      _CharacterTracingWidgetState();
+}
+
+class StrokeAssessment {
+  final bool isValid;
+  final int strokeCount;
+  final double startDistance;
+  final double boundingWidth;
+  final double boundingHeight;
+
+  const StrokeAssessment({
+    required this.isValid,
+    this.strokeCount = 0,
+    this.startDistance = double.infinity,
+    this.boundingWidth = 0.0,
+    this.boundingHeight = 0.0,
+  });
+
+  static StrokeAssessment evaluate({
+    required List<Offset?> points,
+    Offset? expectedStart,
+    String? targetChar,
+    Size size = const Size(300, 300),
+  }) {
+    final nonNullPoints = points.whereType<Offset>().toList();
+    if (nonNullPoints.isEmpty) {
+      return const StrokeAssessment(
+        isValid: false,
+        strokeCount: 0,
+        startDistance: double.infinity,
+        boundingWidth: 0,
+        boundingHeight: 0,
+      );
+    }
+
+    final targetOffset = expectedStart ??
+        (targetChar != null
+            ? CharacterTracingWidget.calculateStartPoint(targetChar, size)
+            : Offset.zero);
+
+    final firstPoint = nonNullPoints.first;
+    final startDistance = (firstPoint - targetOffset).distance;
+
+    double minX = firstPoint.dx;
+    double maxX = firstPoint.dx;
+    double minY = firstPoint.dy;
+    double maxY = firstPoint.dy;
+
+    for (final p in nonNullPoints) {
+      if (p.dx < minX) minX = p.dx;
+      if (p.dx > maxX) maxX = p.dx;
+      if (p.dy < minY) minY = p.dy;
+      if (p.dy > maxY) maxY = p.dy;
+    }
+
+    final boundingWidth = maxX - minX;
+    final boundingHeight = maxY - minY;
+    final strokeCount = nonNullPoints.length;
+
+    final bool hasEnoughStrokes = strokeCount >= 6;
+    final bool isStartNear = startDistance <= 65.0;
+    final bool hasCoverage = boundingWidth >= 25.0 && boundingHeight >= 30.0;
+
+    final isValid = hasEnoughStrokes && isStartNear && hasCoverage;
+
+    return StrokeAssessment(
+      isValid: isValid,
+      strokeCount: strokeCount,
+      startDistance: startDistance,
+      boundingWidth: boundingWidth,
+      boundingHeight: boundingHeight,
+    );
+  }
+}
+
+class _CharacterTracingWidgetState
+    extends ConsumerState<CharacterTracingWidget> {
+  bool _isSuccess = false;
+  bool _hasError = false;
+  final List<Offset?> _points = [];
+  int _currentCharIndex = 0;
+
+  String get targetString => widget.word?.th ?? widget.consonant?.char ?? '';
+  String get phoneticString => widget.word != null
+      ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
+      : (widget.consonant?.initial ?? '');
+
   String _getGuideInstructions(String char, String lang) {
-    return lang == 'sk'
-        ? 'Začni malým krúžkom (slučkou) v bode 1 a ťahaj plynulým ťahom v smere šípky.'
-        : 'Začni malým kroužkem (smyčkou) v bodě 1 a táhni plynulým tahem ve směru šipky.';
+    return CharacterTracingWidget.getGuideInstructions(char, lang);
+  }
+
+  void _onPanStart(DragStartDetails details) {
+    final localPos = Offset(
+      details.localPosition.dx.clamp(0.0, 300.0),
+      details.localPosition.dy.clamp(0.0, 300.0),
+    );
+    setState(() {
+      _hasError = false;
+      _points.add(localPos);
+    });
+  }
+
+  void _onPanUpdate(DragUpdateDetails details) {
+    final localPos = Offset(
+      details.localPosition.dx.clamp(0.0, 300.0),
+      details.localPosition.dy.clamp(0.0, 300.0),
+    );
+    setState(() {
+      _points.add(localPos);
+    });
+  }
+
+  void _onPanEnd(DragEndDetails details) {
+    setState(() {
+      _points.add(null);
+    });
+  }
+
+  void _clearCanvas() {
+    setState(() {
+      _points.clear();
+      _hasError = false;
+    });
+  }
+
+  void _skip() {
+    widget.onAnswer(false);
+  }
+
+  void _checkDrawing() {
+    final currentChar =
+        targetString.isNotEmpty && _currentCharIndex < targetString.length
+            ? targetString[_currentCharIndex]
+            : targetString;
+
+    final assessment = StrokeAssessment.evaluate(
+      points: _points,
+      targetChar: currentChar,
+      size: const Size(300, 300),
+    );
+
+    if (!assessment.isValid) {
+      setState(() {
+        _hasError = true;
+      });
+      return;
+    }
+
+    setState(() {
+      _hasError = false;
+    });
+
+    if (currentChar.isNotEmpty) {
+      ref.read(vocabRepositoryProvider).recordScriptWritingPractice(
+            currentChar,
+            isCorrect: true,
+          );
+    }
+
+    if (targetString.isNotEmpty &&
+        _currentCharIndex < targetString.length - 1) {
+      setState(() {
+        _currentCharIndex++;
+        _points.clear();
+      });
+    } else {
+      setState(() => _isSuccess = true);
+      if (targetString.isNotEmpty) {
+        ref.read(ttsServiceProvider).speak(targetString);
+      }
+      Future.delayed(const Duration(milliseconds: 600), () {
+        widget.onAnswer(true);
+      });
+    }
   }
 
   @override
@@ -68,7 +295,9 @@ class _CharacterTracingWidgetState
         ? AppTexts.drawWordCharPrompt(lang, targetString)
         : AppTexts.drawCharPrompt(
             lang,
-            _isDependentVowel(targetString) ? 'อ$targetString' : targetString,
+            CharacterTracingWidget.isDependentVowel(targetString)
+                ? 'อ$targetString'
+                : targetString,
           );
 
     return Column(
@@ -194,30 +423,11 @@ class _CharacterTracingWidgetState
                 widget.onDrawingStateChanged?.call(false);
               },
               child: GestureDetector(
+                key: const Key('tracing_canvas'),
                 behavior: HitTestBehavior.opaque,
-                onPanStart: (details) {
-                  final localPos = Offset(
-                    details.localPosition.dx.clamp(0.0, 300.0),
-                    details.localPosition.dy.clamp(0.0, 300.0),
-                  );
-                  setState(() {
-                    _points.add(localPos);
-                  });
-                },
-                onPanUpdate: (details) {
-                  final localPos = Offset(
-                    details.localPosition.dx.clamp(0.0, 300.0),
-                    details.localPosition.dy.clamp(0.0, 300.0),
-                  );
-                  setState(() {
-                    _points.add(localPos);
-                  });
-                },
-                onPanEnd: (details) {
-                  setState(() {
-                    _points.add(null);
-                  });
-                },
+                onPanStart: _onPanStart,
+                onPanUpdate: _onPanUpdate,
+                onPanEnd: _onPanEnd,
                 child: CustomPaint(
                   painter: _TracingPainter(_points, currentChar),
                   size: const Size(300, 300),
@@ -227,69 +437,76 @@ class _CharacterTracingWidgetState
           ),
         ),
         const SizedBox(height: 24),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  _points.clear();
-                });
-              },
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size(120, 48),
-                backgroundColor: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.grey.shade700
-                    : Colors.grey.shade200,
-                foregroundColor: Theme.of(context).brightness == Brightness.dark
-                    ? Colors.white
-                    : Colors.black,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton(
+                onPressed: _clearCanvas,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(90, 48),
+                  backgroundColor:
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey.shade700
+                          : Colors.grey.shade200,
+                  foregroundColor:
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Colors.white
+                          : Colors.black,
+                ),
+                child: Text(AppTexts.clearCanvasButton(lang)),
               ),
-              child: Text(AppTexts.clearCanvasButton(lang)),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                if (targetString.isNotEmpty &&
-                    _currentCharIndex < targetString.length - 1) {
-                  setState(() {
-                    _currentCharIndex++;
-                    _points.clear();
-                  });
-                } else {
-                  setState(() => _isSuccess = true);
-                  if (targetString.isNotEmpty) {
-                    ref.read(ttsServiceProvider).speak(targetString);
-                    final char = widget.consonant?.char ??
-                        (targetString.isNotEmpty ? targetString[0] : '');
-                    if (char.isNotEmpty) {
-                      ref
-                          .read(vocabRepositoryProvider)
-                          .recordScriptWritingPractice(
-                            char,
-                            isCorrect: true,
-                          );
-                    }
-                  }
-                  Future.delayed(const Duration(milliseconds: 600), () {
-                    widget.onAnswer(true);
-                  });
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size(140, 48),
-                backgroundColor: _points.where((p) => p != null).length > 10
-                    ? Colors.green
-                    : Colors.blue,
-                foregroundColor: Colors.white,
+              ElevatedButton(
+                onPressed: _skip,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(90, 48),
+                  backgroundColor:
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey.shade700
+                          : Colors.grey.shade200,
+                  foregroundColor:
+                      Theme.of(context).brightness == Brightness.dark
+                          ? Colors.white
+                          : Colors.black,
+                ),
+                child: Text(AppTexts.skipButton(lang)),
               ),
-              child: Text(
-                _currentCharIndex < targetString.length - 1
-                    ? AppTexts.nextCharButton(lang)
-                    : AppTexts.continueButton(lang),
+              ElevatedButton(
+                onPressed: _checkDrawing,
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(100, 48),
+                  backgroundColor: Colors.green,
+                  foregroundColor: Colors.white,
+                ),
+                child: Text(AppTexts.checkButton(lang)),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
+        if (_hasError) ...[
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.error_outline, color: Colors.orange, size: 20),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  lang == 'sk'
+                      ? 'Skús to znova. Začni v bode 1 a obkresli celý znak.'
+                      : 'Zkus to znovu. Začni v bodě 1 a obkresli celý znak.',
+                  style: const TextStyle(
+                    color: Colors.orange,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ],
         if (_isSuccess) ...[
           const SizedBox(height: 16),
           const Icon(Icons.check_circle, color: Colors.green, size: 48),
@@ -306,18 +523,9 @@ class _TracingPainter extends CustomPainter {
 
   _TracingPainter(this.points, this.targetChar);
 
-  bool _isDepVowel(String c) {
-    if (c.isEmpty) return false;
-    const dependent = {'ั', 'ิ', 'ี', 'ึ', 'ื', 'ุ', 'ู', 'ฺ', '็', '์', 'ํ'};
-    return dependent.contains(c) ||
-        (c.runes.isNotEmpty &&
-            c.runes.first >= 0x0E31 &&
-            c.runes.first <= 0x0E39);
-  }
-
   @override
   void paint(Canvas canvas, Size size) {
-    final bool isDep = _isDepVowel(targetChar);
+    final bool isDep = CharacterTracingWidget.isDependentVowel(targetChar);
     final String glyphToRender = isDep ? 'อ$targetChar' : targetChar;
 
     final textPainter = TextPainter(
@@ -339,31 +547,11 @@ class _TracingPainter extends CustomPainter {
     textPainter.paint(canvas, textOffset);
 
     // Indicator positioning
-    Offset startOffset;
+    final startOffset = CharacterTracingWidget.calculateStartPoint(targetChar, size);
 
     final bottomLeftLoop = {'ง', 'จ', 'ฉ', 'ว', 'อ', 'ฮ'};
     final topInnerLoop = {'ค', 'ฅ', 'ฆ', 'ด', 'ต', 'ท', 'น'};
     final loopless = {'ก', 'ธ'};
-
-    if (isDep) {
-      if (['ุ', 'ู', 'ฺ'].contains(targetChar)) {
-        startOffset = Offset(
-            size.width / 2 - 10, textOffset.dy + textPainter.height - 40);
-      } else {
-        startOffset = Offset(size.width / 2 + 10, textOffset.dy + 25);
-      }
-    } else if (loopless.contains(targetChar)) {
-      startOffset =
-          Offset(textOffset.dx + 40, textOffset.dy + textPainter.height - 35);
-    } else if (bottomLeftLoop.contains(targetChar)) {
-      startOffset =
-          Offset(textOffset.dx + 65, textOffset.dy + textPainter.height - 50);
-    } else if (topInnerLoop.contains(targetChar)) {
-      startOffset = Offset(textOffset.dx + 70, textOffset.dy + 65);
-    } else {
-      // top-left loop default
-      startOffset = Offset(textOffset.dx + 45, textOffset.dy + 50);
-    }
 
     final startPaint = Paint()
       ..color = Colors.red

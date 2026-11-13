@@ -203,3 +203,4 @@ The backlog tasks are cleanly decoupled and should be executed in exact sequenti
 - No application source code, JSON data, or dependencies were altered in T01.
 - All defects and architectural nuances noted in `LLM_TASKS_BACKLOG.md` were confirmed against the live codebase.
 - **Task T02 is safe to begin.**
+- *Note:* The historical v5 combined word/sentence schema was superseded by Drift schema v6 and AUD-001 legacy sentence reconciliation.

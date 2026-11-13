@@ -202,8 +202,8 @@ void main() {
         ));
 
     // 5. Run reconciliation
-    final count = await repo.reconcileLegacySentences();
-    expect(count, 1,
+    final report = await repo.reconcileLegacySentences();
+    expect(report.reconciledCount, 1,
         reason: 'Exactly one legacy sentence row should be reconciled');
 
     // 6. Assert legacy row 1002 was removed from Words and its CardProgress was migrated
@@ -231,8 +231,8 @@ void main() {
     expect(sp501?.lapseCount, 1);
 
     // 7. Running reconciliation again is idempotent (0 further reconciliations)
-    final rerunCount = await repo.reconcileLegacySentences();
-    expect(rerunCount, 0);
+    final rerunReport = await repo.reconcileLegacySentences();
+    expect(rerunReport.reconciledCount, 0);
   });
 
   test('updateCardProgress updates existing correctly', () async {

@@ -10,7 +10,6 @@ import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/script_mastery_service.dart';
 import 'package:thajcina/ui/screens/tone_studio_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:math';
 
 class AlphabetStudioTabWidget extends ConsumerStatefulWidget {
@@ -37,10 +36,8 @@ class _AlphabetStudioTabWidgetState
   Future<void> _loadMastery() async {
     final repo = ref.read(vocabRepositoryProvider);
     final scriptProgress = await repo.getAllScriptProgress();
-    final prefs = await SharedPreferences.getInstance();
-    final legacyList = prefs.getStringList('mastered_characters') ?? [];
 
-    final mastered = <String>{...legacyList};
+    final mastered = <String>{};
     for (final entry in scriptProgress.entries) {
       if (ScriptMasteryService.isCharacterMastered(entry.value)) {
         mastered.add(entry.key);
@@ -55,33 +52,101 @@ class _AlphabetStudioTabWidgetState
     }
   }
 
-  Future<void> _markMastered(String char) async {
-    final repo = ref.read(vocabRepositoryProvider);
-    await repo.recordScriptReadingPractice(char, isCorrect: true);
-    final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList('mastered_characters') ?? [];
-    if (!list.contains(char)) {
-      list.add(char);
-      await prefs.setStringList('mastered_characters', list);
-    }
-    await _loadMastery();
-  }
-
   @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
   }
 
+  List<String> _buildConsonantQuizOptions(ScriptConsonant current) {
+    final correct = current.initial.isNotEmpty ? current.initial : current.name;
+    final curriculum = ref.read(scriptModulesProvider).value;
+    final pool = <String>{};
+    if (curriculum != null) {
+      for (final c in curriculum.consonants) {
+        final val = c.initial.isNotEmpty ? c.initial : c.name;
+        if (val.isNotEmpty && val != correct) {
+          pool.add(val);
+        }
+      }
+    }
+    const fallback = [
+      'k',
+      'kh',
+      'ng',
+      'ch',
+      's',
+      'd',
+      't',
+      'th',
+      'n',
+      'b',
+      'p',
+      'ph',
+      'm',
+      'y',
+      'r',
+      'l',
+      'w',
+      'h',
+    ];
+    for (final f in fallback) {
+      if (f != correct) {
+        pool.add(f);
+      }
+    }
+    final distractors = pool.take(3).toList();
+    final list = [correct, ...distractors]..sort();
+    return list;
+  }
+
+  List<String> _buildVowelQuizOptions(ScriptVowel current) {
+    final correct = current.transcription.isNotEmpty
+        ? current.transcription
+        : current.name;
+    final curriculum = ref.read(scriptModulesProvider).value;
+    final pool = <String>{};
+    if (curriculum != null) {
+      for (final v in curriculum.vowels) {
+        final val = v.transcription.isNotEmpty ? v.transcription : v.name;
+        if (val.isNotEmpty && val != correct) {
+          pool.add(val);
+        }
+      }
+    }
+    const fallback = [
+      'a',
+      'i',
+      'u',
+      'e',
+      'o',
+      'ae',
+      'oe',
+      'ia',
+      'ua',
+      'am',
+      'ai',
+    ];
+    for (final f in fallback) {
+      if (f != correct) {
+        pool.add(f);
+      }
+    }
+    final distractors = pool.take(3).toList();
+    final list = [correct, ...distractors]..sort();
+    return list;
+  }
+
   void _showConsonantBottomSheet(ScriptConsonant data) async {
     ref.read(ttsServiceProvider).speak(data.char);
-    _markMastered(data.char);
 
     final exampleWords =
         await ref.read(vocabRepositoryProvider).searchWords(data.char);
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
+    final quizOptions = _buildConsonantQuizOptions(data);
+    final quizCorrect = data.initial.isNotEmpty ? data.initial : data.name;
 
     showModalBottomSheet(
       context: context,
@@ -204,6 +269,17 @@ class _AlphabetStudioTabWidgetState
                           )),
                     ],
                     const SizedBox(height: 16),
+                    _ReadingRecallQuiz(
+                      key: Key('recall_quiz_${data.char}'),
+                      char: data.char,
+                      prompt: lang == 'sk'
+                          ? 'Aký zvuk má tento znak?'
+                          : 'Jaký zvuk má tento znak?',
+                      correctAnswer: quizCorrect,
+                      options: quizOptions,
+                      onAnswered: _loadMastery,
+                    ),
+                    const SizedBox(height: 16),
                     CharacterTracingWidget(
                       consonant: data,
                       onDrawingStateChanged: (drawing) {
@@ -227,7 +303,6 @@ class _AlphabetStudioTabWidgetState
 
   void _showVowelBottomSheet(ScriptVowel data) async {
     ref.read(ttsServiceProvider).speak(data.char);
-    _markMastered(data.char);
 
     final exampleWords = await ref
         .read(vocabRepositoryProvider)
@@ -235,6 +310,9 @@ class _AlphabetStudioTabWidgetState
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
+    final quizOptions = _buildVowelQuizOptions(data);
+    final quizCorrect =
+        data.transcription.isNotEmpty ? data.transcription : data.name;
 
     showModalBottomSheet(
       context: context,
@@ -301,6 +379,17 @@ class _AlphabetStudioTabWidgetState
                             '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
                           )),
                     ],
+                    const SizedBox(height: 16),
+                    _ReadingRecallQuiz(
+                      key: Key('recall_quiz_${data.char}'),
+                      char: data.char,
+                      prompt: lang == 'sk'
+                          ? 'Vyber správnu výslovnosť:'
+                          : 'Vyberte správnou výslovnost:',
+                      correctAnswer: quizCorrect,
+                      options: quizOptions,
+                      onAnswered: _loadMastery,
+                    ),
                     const SizedBox(height: 16),
                     CharacterTracingWidget(
                       consonant: ScriptConsonant(
@@ -602,6 +691,171 @@ class _InfoChip extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ReadingRecallQuiz extends ConsumerStatefulWidget {
+  final String char;
+  final String prompt;
+  final String correctAnswer;
+  final List<String> options;
+  final VoidCallback? onAnswered;
+
+  const _ReadingRecallQuiz({
+    super.key,
+    required this.char,
+    required this.prompt,
+    required this.correctAnswer,
+    required this.options,
+    this.onAnswered,
+  });
+
+  @override
+  ConsumerState<_ReadingRecallQuiz> createState() => _ReadingRecallQuizState();
+}
+
+class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
+  String? _selectedOption;
+  bool? _isCorrect;
+
+  Future<void> _handleSelect(String option) async {
+    if (_selectedOption != null) return;
+    final isCorrect = option == widget.correctAnswer;
+    setState(() {
+      _selectedOption = option;
+      _isCorrect = isCorrect;
+    });
+
+    final repo = ref.read(vocabRepositoryProvider);
+    await repo.recordScriptReadingPractice(widget.char, isCorrect: isCorrect);
+    widget.onAnswered?.call();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
+    return Container(
+      key: const Key('readingRecallQuiz'),
+      margin: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: context.themeSurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: _selectedOption == null
+              ? Colors.grey.withValues(alpha: 0.3)
+              : (_isCorrect == true ? Colors.green : Colors.red),
+          width: 1.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.quiz_outlined,
+                size: 20,
+                color: context.themePrimary,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                lang == 'sk' ? 'Kvíz čítania' : 'Kvíz čtení',
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            widget.prompt,
+            style: TextStyle(
+              fontSize: 14,
+              color: context.themeTextSecondary,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: widget.options.map((option) {
+              final isSelected = _selectedOption == option;
+              final isAnswerCorrect = option == widget.correctAnswer;
+              Color? btnColor;
+              Color textColor = context.themeTextPrimary;
+
+              if (_selectedOption != null) {
+                if (isAnswerCorrect) {
+                  btnColor = Colors.green.withValues(alpha: 0.2);
+                  textColor = Colors.green.shade800;
+                } else if (isSelected) {
+                  btnColor = Colors.red.withValues(alpha: 0.2);
+                  textColor = Colors.red.shade800;
+                }
+              }
+
+              return OutlinedButton(
+                key: Key('recall_option_$option'),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: btnColor,
+                  disabledBackgroundColor: btnColor,
+                  foregroundColor: textColor,
+                  disabledForegroundColor: textColor,
+                  side: BorderSide(
+                    color: _selectedOption != null && isAnswerCorrect
+                        ? Colors.green
+                        : (_selectedOption != null && isSelected
+                            ? Colors.red
+                            : Colors.grey.shade400),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
+                ),
+                onPressed: () => _handleSelect(option),
+                child: Text(
+                  option,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: textColor,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+          if (_selectedOption != null) ...[
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  _isCorrect == true ? Icons.check_circle : Icons.cancel,
+                  color: _isCorrect == true ? Colors.green : Colors.red,
+                  size: 20,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  _isCorrect == true
+                      ? (lang == 'sk' ? 'Správne!' : 'Správně!')
+                      : (lang == 'sk'
+                          ? 'Nesprávne. Správne: ${widget.correctAnswer}'
+                          : 'Nesprávně. Správně: ${widget.correctAnswer}'),
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: _isCorrect == true ? Colors.green : Colors.red,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

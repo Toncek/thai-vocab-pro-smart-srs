@@ -1,0 +1,242 @@
+# Design System — Thajčina / Thai Vocab Pro
+
+**Status:** Audit baseline and implementation guidance, not a new visual redesign  
+**Source:** `lib/ui/theme/app_theme.dart`, observed app widgets, and the supplied usage video  
+**Rule:** Reuse semantic tokens. Do not add one-off hex colors to feature widgets.
+
+---
+
+## 1. Design principles
+
+1. Keep the recognizable slate/navy + teal identity.
+2. Make Thai script the visual focus inside learning content.
+3. Keep UI hierarchy calm and legible; avoid multiple competing primary actions.
+4. Use semantic tokens for light/dark consistency.
+5. Make progress, correctness, locks, and errors understandable without relying only on color.
+6. Prioritize clarity and touch usability over decorative density.
+7. Keep core learning offline and usable with missing optional visual assets.
+
+---
+
+## 2. Current palette observed in source
+
+The following values are already defined in `lib/ui/theme/app_theme.dart`. Treat these as the current palette to preserve while repairing semantic usage.
+
+### 2.1 Core colors
+
+| Token | Current value | Intended use |
+|---|---|---|
+| `color.brand.primary` | `#00897B` | Teal brand / primary action |
+| `color.light.background` | `#F8FAFC` | Light scaffold background |
+| `color.light.surface` | `#FFFFFF` | Light cards/surfaces |
+| `color.light.text.primary` | `#1E293B` | Main light-theme text |
+| `color.light.text.secondary` | `#64748B` | Secondary light-theme text |
+| `color.dark.background` | `#0F172A` | Dark scaffold background |
+| `color.dark.surface` | `#1E293B` | Dark cards/surfaces |
+| `color.dark.text.primary` | `#F8FAFC` | Main dark-theme text |
+| `color.dark.text.secondary` | `#94A3B8` | Secondary dark-theme text |
+
+### 2.2 Status colors
+
+| Meaning | Light | Dark |
+|---|---|---|
+| Due / review | `#F97316` | `#FB923C` |
+| New cards | `#3B82F6` | `#60A5FA` |
+| Learned / success | `#10B981` | `#34D399` |
+| Hidden / subdued | `#94A3B8` | `#64748B` |
+
+These values are currently exposed through `AppStatusColors` as a `ThemeExtension`. Continue to use `context.statusColors` rather than recreating them in screens.
+
+### 2.3 Semantic token mapping
+
+Map existing constants to stable semantic roles:
+
+| Semantic token | Maps to | Rule |
+|---|---|---|
+| `color.action.primary` | `AppTheme.primary` | Main CTA, selected navigation |
+| `color.canvas` | theme background | Screen canvas |
+| `color.surface.default` | theme surface | Cards, panels, controls |
+| `color.text.primary` | theme primary text / `onSurface` | Main content |
+| `color.text.secondary` | theme secondary text / `onSurfaceVariant` | Secondary content |
+| `color.state.due` | `statusColors.reviewDue` | Due/review state |
+| `color.state.new` | `statusColors.newCards` | New vocabulary |
+| `color.state.learned` | `statusColors.learned` | Learned/success |
+| `color.state.hidden` | `statusColors.hidden` | Hidden/de-emphasized |
+| `color.state.error` | Material error role | Error state |
+| `color.state.warning` | Material warning token to be added if needed | Warning state |
+| `color.border.subtle` | Theme-derived outline with controlled opacity | Card/input separators |
+| `color.focus` | Accessible focus indicator derived from primary | Keyboard/accessibility focus |
+
+Do not invent a new permanent color for every individual screen.
+
+---
+
+## 3. Contrast requirements
+
+- Normal text: minimum WCAG contrast 4.5:1.
+- Large text (at least 18 pt regular or 14 pt bold): minimum 3:1.
+- Essential icons, selected borders, and control boundaries: minimum 3:1 against adjacent colors.
+- Disabled text may be visually subdued but must remain identifiable; do not use disabled styling for an action that remains available.
+- Status must include icon/text or shape, not color alone.
+- Test selected and unselected dropdown states, not only static body text.
+
+Current known risk: `AppTheme.darkTheme` overrides only `displayLarge`, `headlineMedium`, `titleLarge`, `bodyLarge`, and `bodyMedium`. Every other TextTheme role actually used by the app must receive correct dark semantic colors. The tone matrix dropdown and tone quiz prompt are priority consumers.
+
+---
+
+## 4. Typography
+
+### Families
+
+| Use | Family | Rules |
+|---|---|---|
+| General UI | Inter | Labels, navigation, headings, buttons, progress |
+| Thai script | Sarabun | Thai glyphs, example words, syllable display, sentence text |
+| Phonetic/transcription | Inter or Sarabun per existing component | Keep visually subordinate but legible |
+
+### Type scale recommendation
+
+This is the target scale for reusable theme styles; preserve existing component identity where it already meets the intent.
+
+| Role | Size | Weight | Use |
+|---|---:|---|---|
+| Display | 32 sp | Bold | One primary result or large screen hero |
+| Screen title | 24 sp | Bold/Semibold | Page and major section title |
+| Card title | 20 sp | Semibold | Vocabulary/scene heading |
+| Primary body | 16 sp | Regular | Instructions and essential explanatory text |
+| Secondary body | 14 sp | Regular | Hints and supporting information |
+| Caption | 12 sp minimum | Medium | Metadata only; never critical instruction |
+
+### Thai text
+
+- Keep sufficient line height (approximately 1.5–1.8 where the glyph/font requires it).
+- Do not clip tone marks or vowel marks above/below the base consonant.
+- Do not use a font fallback without checking Thai shaping.
+- Avoid scaling long Thai phrases down excessively to fit fixed cards; allow wrapping/scrolling.
+- Keep transcription visibly linked to its Thai source but lower in hierarchy.
+
+---
+
+## 5. Spacing and layout
+
+Use a 4 dp base scale:
+
+| Token | Value |
+|---|---:|
+| `space.1` | 4 dp |
+| `space.2` | 8 dp |
+| `space.3` | 12 dp |
+| `space.4` | 16 dp |
+| `space.5` | 20 dp |
+| `space.6` | 24 dp |
+| `space.8` | 32 dp |
+| `space.10` | 40 dp |
+
+Rules:
+- Main screen horizontal padding: 16–24 dp.
+- Cards: 16–24 dp internal padding, depending on density.
+- Section spacing: 16–24 dp.
+- Keep primary CTAs visually dominant but avoid stacking multiple full-width primary buttons.
+- Use flexible sizing; no critical content depends on a fixed 300 dp canvas without viewport constraints.
+- For short screens, allow scroll rather than shrinking essential text/touch targets.
+- Use `SafeArea` around content near status/navigation bars.
+- Reserve space for pinned bottom actions so they never cover content.
+
+---
+
+## 6. Component standards
+
+### Buttons
+
+- Primary: brand teal, high-contrast foreground, 48 dp minimum height; current theme uses 56 dp.
+- Secondary: outlined or tonal surface; must remain distinguishable in dark mode.
+- Destructive: Material error role; never styled like a normal primary action.
+- Disabled: use correct disabled colors and semantics; do not fake disabled state with low alpha if action still works.
+- Icon-only: provide tooltip and semantic label.
+- Keep Continue accessible in tracing, but use a separate Skip outcome that cannot award mastery.
+
+### Cards
+
+- Use theme surface, consistent radius and spacing.
+- Use elevation only to establish hierarchy; avoid shadows as the only separator in dark mode.
+- Word cards prioritize:
+  1. learner prompt/translation,
+  2. Thai script,
+  3. phonetic support,
+  4. audio and syllable detail.
+- Flashcards should have stable front/back bounds and no clipping during animation.
+
+### Inputs and dropdowns
+
+- Explicitly style selected value, menu item, hint, label, border, focus, and disabled state.
+- Do not rely on Material default text colors in dark mode.
+- Keep long localized labels wrapping or scrolling; do not clip.
+
+### Dialogs and bottom sheets
+
+- Give clear title, consequence, and action hierarchy.
+- Destructive actions separated from safe/cancel actions.
+- Use scrollable sheet body where content exceeds viewport.
+- Keep the primary action visible/sticky where the interaction requires frequent use.
+- Do not show unrelated SnackBars that persist after navigation.
+
+### Navigation
+
+- Bottom navigation remains the three core sections (Adventure, Alphabet, Flashcards) unless approved otherwise.
+- Keep active/unselected states readable and distinguishable.
+- Tone Studio tab labels must fit on compact portrait screens.
+
+### Feedback states
+
+| State | Visual | Additional cue |
+|---|---|---|
+| Correct | Learned/success color | Check icon + success text |
+| Incorrect | Error/due color | Error icon + correction |
+| Due | Due color | “Review” label / count |
+| New | New color | “New” label |
+| Locked | Muted surface/border | Lock icon + prerequisite explanation |
+| Loading | Progress indicator | Optional concise status text |
+| Empty | Neutral illustration/icon | Explain why empty and next action |
+| Error | Error color | Safe explanation + Retry/Exit |
+
+Avoid displaying a long-lived bottom message over an unrelated route.
+
+---
+
+## 7. Icons and illustration
+
+- Prefer the existing Material icon system for UI controls.
+- Keep a consistent stroke/weight style for custom icons.
+- Emoji may be used sparingly for the app's friendly tone, but not as the only representation of a critical control/state.
+- Character/word illustrations should be authored or licensed for this project.
+- Any optional vocabulary illustration must:
+  - have an offline local asset,
+  - have source/licensing metadata,
+  - have meaningful alt text,
+  - have an absent-image fallback,
+  - respect the approved APK asset budget.
+- Story biome references currently point to missing files. Until real assets are bundled, use the existing procedural scenery as an explicit fallback.
+
+---
+
+## 8. Accessibility
+
+- Minimum 48 × 48 dp tap target.
+- Color contrast per section 3.
+- Text scale support through 2.0× without hiding essential actions.
+- Screen-reader labels for sound, close, hide, replay, clear, and continue controls.
+- Focus indicator visible in keyboard navigation.
+- Reduce/disable nonessential motion if system requests reduced motion.
+- No essential status indicated only by color.
+- Handwriting must have a non-gesture review path explaining the expected stroke.
+
+---
+
+## 9. Implementation notes
+
+1. Start with a complete `TextTheme` for both themes.
+2. Keep the current theme extension for status colors.
+3. Introduce additional tokens only where several components share the meaning.
+4. Do not change every widget in one commit.
+5. Add light/dark widget tests and visual/golden coverage for the most-used workflows.
+6. Check the actual theme after Flutter SDK upgrades; framework default styles may change.

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/screens/tabs/alphabet_studio_tab.dart';
@@ -9,6 +10,10 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/data/models/script_element.dart';
 
 class MockVocabRepository implements VocabRepository {
+  final List<({String charId, bool isCorrect})> readingPracticeCalls = [];
+  final List<({String charId, bool isCorrect})> writingPracticeCalls = [];
+  Map<String, ScriptProgressData> progressMap = {};
+
   @override
   dynamic noSuchMethod(Invocation invocation) => null;
 
@@ -19,48 +24,56 @@ class MockVocabRepository implements VocabRepository {
 
   @override
   Future<Map<String, ScriptProgressData>> getAllScriptProgress() async {
-    return {};
+    return progressMap;
   }
 
   @override
   Future<void> recordScriptReadingPractice(String charId,
-      {required bool isCorrect, DateTime? now}) async {}
+      {required bool isCorrect, DateTime? now}) async {
+    readingPracticeCalls.add((charId: charId, isCorrect: isCorrect));
+  }
 
   @override
   Future<void> recordScriptWritingPractice(String charId,
-      {required bool isCorrect, DateTime? now}) async {}
+      {required bool isCorrect, DateTime? now}) async {
+    writingPracticeCalls.add((charId: charId, isCorrect: isCorrect));
+  }
 }
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  final mockCurriculum = ScriptCurriculum(
+    consonants: [
+      ScriptConsonant(
+        char: 'ก',
+        name: 'ก ไก่ (ko kai)',
+        meaning: '',
+        consonantClass: 'stredná',
+        initial: 'k',
+        finalSound: '-k',
+        hint: 'tvrdé k',
+        explanation: '',
+        freq: 1,
+      )
+    ],
+    vowels: [
+      ScriptVowel(
+        char: 'ะ',
+        name: 'Sára a',
+        type: 'vowel',
+        transcription: 'a',
+        explanation: 'krátke a',
+        freq: 1,
+      )
+    ],
+    scriptModules: [],
+  );
+
   testWidgets('AlphabetStudioTabWidget renders correctly with models',
       (WidgetTester tester) async {
-    final mockCurriculum = ScriptCurriculum(
-      consonants: [
-        ScriptConsonant(
-          char: 'ก',
-          name: 'ก ไก่ (ko kai)',
-          meaning: '',
-          consonantClass: 'stredná',
-          initial: 'k',
-          finalSound: '-k',
-          hint: 'tvrdé k',
-          explanation: '',
-          freq: 1,
-        )
-      ],
-      vowels: [
-        ScriptVowel(
-          char: 'ะ',
-          name: 'Sára a',
-          type: 'vowel',
-          transcription: 'a',
-          explanation: 'krátke a',
-          freq: 1,
-        )
-      ],
-      scriptModules: [],
-    );
-
     final mockRepo = MockVocabRepository();
 
     await tester.pumpWidget(
@@ -91,8 +104,8 @@ void main() {
     expect(find.text('ก ไก่ (ko kai)'), findsOneWidget);
 
     // Dismiss bottom sheet
-    await tester.ensureVisible(find.text('Pokračovať'));
-    await tester.tap(find.text('Pokračovať'));
+    await tester.ensureVisible(find.text('Preskočiť'));
+    await tester.tap(find.text('Preskočiť'));
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
 
@@ -102,5 +115,182 @@ void main() {
 
     // Check vowel is rendered
     expect(find.text('ะ'), findsOneWidget);
+  });
+
+  testWidgets('browsing consonants and vowels does not record reading practice',
+      (WidgetTester tester) async {
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap on consonant tile to open bottom sheet
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    // Verify consonant sheet is shown
+    expect(find.text('ก ไก่ (ko kai)'), findsOneWidget);
+
+    // Verify NO reading practice was recorded by opening/browsing
+    expect(mockRepo.readingPracticeCalls, isEmpty);
+
+    // Dismiss bottom sheet
+    Navigator.of(tester.element(find.text('ก ไก่ (ko kai)'))).pop();
+    await tester.pumpAndSettle();
+
+    // Switch to vowels tab
+    await tester.tap(find.text('Samohlásky (32)'));
+    await tester.pumpAndSettle();
+
+    // Tap on vowel tile to open bottom sheet
+    await tester.tap(find.text('ะ'));
+    await tester.pumpAndSettle();
+
+    // Verify vowel sheet is shown
+    expect(find.text('Výslovnosť'), findsOneWidget);
+
+    // Verify STILL no reading practice was recorded
+    expect(mockRepo.readingPracticeCalls, isEmpty);
+  });
+
+  testWidgets('legacy preference does not falsely mark characters mastered',
+      (WidgetTester tester) async {
+    // Populate legacy SharedPreferences with mastered_characters
+    SharedPreferences.setMockInitialValues({
+      'mastered_characters': ['ก', 'ะ'],
+    });
+
+    final mockRepo = MockVocabRepository();
+    // Progress map is empty, so ScriptMasteryService.isCharacterMastered is false
+    mockRepo.progressMap = {};
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Legacy preference must NOT cause check_circle to appear
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+
+    // Now supply genuine SM-2 mastery progress for 'ก'
+    mockRepo.progressMap = {
+      'ก': ScriptProgressData(
+        charId: 'ก',
+        readingRepetitions: 2,
+        readingInterval: 6,
+        readingEaseFactor: 2.5,
+        readingNextReviewDate: DateTime.now(),
+        writingRepetitions: 1,
+        writingInterval: 6,
+        writingEaseFactor: 2.5,
+        writingNextReviewDate: DateTime.now(),
+      ),
+    };
+
+    // Re-pump widget with fresh key to trigger initState and reload mastery
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(body: AlphabetStudioTabWidget(key: UniqueKey())),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Genuine SM-2 mastery MUST show check_circle
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
+  testWidgets('reading recall quiz records practice only upon explicit answer',
+      (WidgetTester tester) async {
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap on consonant tile
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    // Reading recall quiz is visible
+    expect(find.byKey(const Key('recall_quiz_ก')), findsOneWidget);
+    expect(mockRepo.readingPracticeCalls, isEmpty);
+
+    // Scroll to the quiz choice button if needed
+    final correctChoiceFinder = find.byKey(const Key('recall_option_k'));
+    await tester.ensureVisible(correctChoiceFinder);
+    await tester.pumpAndSettle();
+
+    // Explicitly tap the correct option ('k')
+    await tester.tap(correctChoiceFinder);
+    await tester.pumpAndSettle();
+
+    // Verify reading practice was recorded with isCorrect: true
+    expect(mockRepo.readingPracticeCalls.length, equals(1));
+    expect(mockRepo.readingPracticeCalls.first.charId, equals('ก'));
+    expect(mockRepo.readingPracticeCalls.first.isCorrect, isTrue);
+
+    // Close bottom sheet
+    Navigator.of(tester.element(find.byKey(const Key('recall_quiz_ก')))).pop();
+    await tester.pumpAndSettle();
+
+    // Switch to vowels tab
+    await tester.tap(find.text('Samohlásky (32)'));
+    await tester.pumpAndSettle();
+
+    // Tap vowel tile
+    await tester.tap(find.text('ะ'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('recall_quiz_ะ')), findsOneWidget);
+
+    // Tap an incorrect distractor (e.g. 'e')
+    final incorrectChoiceFinder = find.byKey(const Key('recall_option_e'));
+    await tester.ensureVisible(incorrectChoiceFinder);
+    await tester.pumpAndSettle();
+
+    await tester.tap(incorrectChoiceFinder);
+    await tester.pumpAndSettle();
+
+    // Verify practice was recorded with isCorrect: false
+    expect(mockRepo.readingPracticeCalls.length, equals(2));
+    expect(mockRepo.readingPracticeCalls.last.charId, equals('ะ'));
+    expect(mockRepo.readingPracticeCalls.last.isCorrect, isFalse);
   });
 }

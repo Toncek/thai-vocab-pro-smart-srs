@@ -26,12 +26,17 @@ void main() {
     en: '',
   );
 
-  testWidgets('CharacterTracingWidget renders directional arrow and continues',
+  testWidgets(
+      'CharacterTracingWidget - empty canvas + Skip calls onAnswer(false) and does not record writing practice',
       (tester) async {
-    bool answered = false;
+    final mockRepo = MockVocabRepo();
+    bool? answered;
 
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
           home: Scaffold(
@@ -53,14 +58,308 @@ void main() {
     expect(find.text('Nakresli znak pre slovo: ก'), findsOneWidget);
     expect(find.text('ko kai'), findsOneWidget);
 
-    // The continue / finish button should be present and active
-    final continueBtn = find.text('Pokračovať');
-    expect(continueBtn, findsOneWidget);
+    final skipBtn = find.text('Preskočiť');
+    expect(skipBtn, findsOneWidget);
 
-    await tester.tap(continueBtn);
-    await tester.pump(const Duration(seconds: 2));
+    await tester.tap(skipBtn);
+    await tester.pumpAndSettle();
+
+    expect(answered, isFalse);
+    expect(mockRepo.recordedPractices, isEmpty);
+  });
+
+  testWidgets(
+      'CharacterTracingWidget - drawing starting far from start point fails evaluation and does not record writing practice',
+      (tester) async {
+    final mockRepo = MockVocabRepo();
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: testWord,
+                onAnswer: (val) {
+                  answered = val;
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    final topLeft = tester.getTopLeft(canvasFinder);
+
+    // Far from start point: start at (5, 5)
+    final gesture = await tester.startGesture(topLeft + const Offset(5, 5));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(15, 15));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(20, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(25, 25));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(30, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(35, 35));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final checkBtn = find.text('Skontrolovať');
+    expect(checkBtn, findsOneWidget);
+
+    await tester.tap(checkBtn);
+    await tester.pump(const Duration(milliseconds: 700));
+
+    expect(answered, isNull);
+    expect(mockRepo.recordedPractices, isEmpty);
+  });
+
+  testWidgets(
+      'CharacterTracingWidget - valid drawing passing evaluation calls recordScriptWritingPractice with isCorrect: true and onAnswer(true)',
+      (tester) async {
+    final mockRepo = MockVocabRepo();
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: testWord,
+                onAnswer: (val) {
+                  answered = val;
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    final topLeft = tester.getTopLeft(canvasFinder);
+    final expectedStart =
+        CharacterTracingWidget.calculateStartPoint('ก', const Size(300, 300));
+
+    final gesture = await tester.startGesture(topLeft + expectedStart);
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(5, -15));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(10, -25));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(15, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(20, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(25, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(5, 35));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.up();
+    await tester.pumpAndSettle();
+
+    final checkBtn = find.text('Skontrolovať');
+    expect(checkBtn, findsOneWidget);
+
+    await tester.tap(checkBtn);
+    await tester.pump(const Duration(milliseconds: 700));
 
     expect(answered, isTrue);
+    expect(mockRepo.recordedPractices, contains('ก'));
+  });
+
+  testWidgets(
+      'CharacterTracingWidget - multi-character word records practice for currentChar',
+      (tester) async {
+    final multiCharWord = const Word(
+      id: 2,
+      chapterId: 1,
+      th: 'คำ',
+      cz: 'Slovo',
+      sk: 'Slovo',
+      czph: 'kham',
+      skph: 'kham',
+      en: '',
+    );
+    final mockRepo = MockVocabRepo();
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: multiCharWord,
+                onAnswer: (val) {
+                  answered = val;
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    final topLeft = tester.getTopLeft(canvasFinder);
+
+    // Char 1: 'ค'
+    final start1 =
+        CharacterTracingWidget.calculateStartPoint('ค', const Size(300, 300));
+    final g1 = await tester.startGesture(topLeft + start1);
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(15, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(20, -10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(10, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(5, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.up();
+    await tester.pumpAndSettle();
+
+    final checkBtn = find.text('Skontrolovať');
+    await tester.tap(checkBtn);
+    await tester.pumpAndSettle();
+
+    expect(mockRepo.recordedPractices, ['ค']);
+    expect(answered, isNull);
+
+    // Char 2: 'ำ'
+    final start2 =
+        CharacterTracingWidget.calculateStartPoint('ำ', const Size(300, 300));
+    final g2 = await tester.startGesture(topLeft + start2);
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(5, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(15, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(20, -10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(10, -15));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(10, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.up();
+    await tester.pumpAndSettle();
+
+    await tester.tap(checkBtn);
+    await tester.pump(const Duration(milliseconds: 700));
+
+    expect(mockRepo.recordedPractices, ['ค', 'ำ']);
+    expect(answered, isTrue);
+  });
+
+  test(
+      'StrokeAssessment validates stroke count (>=6), start offset proximity (<=65px), and bounding box (w>=25, h>=30)',
+      () {
+    const start = Offset(100, 100);
+
+    // Empty points
+    expect(StrokeAssessment.evaluate(points: [], expectedStart: start).isValid,
+        isFalse);
+
+    // Stroke count < 6
+    final fewPoints = [
+      const Offset(100, 100),
+      const Offset(110, 110),
+      const Offset(120, 120),
+    ];
+    final fewRes =
+        StrokeAssessment.evaluate(points: fewPoints, expectedStart: start);
+    expect(fewRes.isValid, isFalse);
+    expect(fewRes.strokeCount, 3);
+
+    // Start distance > 65px
+    final farPoints =
+        List.generate(10, (i) => Offset(200.0 + i * 5, 200.0 + i * 5));
+    final farRes =
+        StrokeAssessment.evaluate(points: farPoints, expectedStart: start);
+    expect(farRes.isValid, isFalse);
+    expect(farRes.startDistance, greaterThan(65.0));
+
+    // Bounding box too small
+    final smallPoints =
+        List.generate(8, (i) => Offset(100.0 + i * 1.0, 100.0 + i * 1.0));
+    final smallRes =
+        StrokeAssessment.evaluate(points: smallPoints, expectedStart: start);
+    expect(smallRes.isValid, isFalse);
+    expect(smallRes.boundingWidth, lessThan(25.0));
+
+    // Valid drawing
+    final validPoints = [
+      const Offset(102, 98),
+      const Offset(110, 90),
+      const Offset(120, 80),
+      const Offset(130, 95),
+      const Offset(135, 115),
+      const Offset(140, 140),
+    ];
+    final validRes =
+        StrokeAssessment.evaluate(points: validPoints, expectedStart: start);
+    expect(validRes.isValid, isTrue);
+    expect(validRes.strokeCount, 6);
+    expect(validRes.startDistance, lessThanOrEqualTo(65.0));
+    expect(validRes.boundingWidth, greaterThanOrEqualTo(25.0));
+    expect(validRes.boundingHeight, greaterThanOrEqualTo(30.0));
+  });
+
+  test('CharacterTracingWidget guide instructions handle each character category',
+      () {
+    // Loopless: ก, ธ
+    expect(CharacterTracingWidget.getGuideInstructions('ก', 'sk'),
+        contains('zobáčik'));
+    expect(CharacterTracingWidget.getGuideInstructions('ธ', 'sk'),
+        contains('zobáčik'));
+
+    // Bottom-left loop: ง, ว, etc.
+    expect(CharacterTracingWidget.getGuideInstructions('ง', 'sk'),
+        contains('vľavo dole'));
+    expect(CharacterTracingWidget.getGuideInstructions('ว', 'sk'),
+        contains('vľavo dole'));
+
+    // Top-inner loop: ด, ต, etc.
+    expect(CharacterTracingWidget.getGuideInstructions('ด', 'sk'),
+        contains('vnútornou slučkou'));
+    expect(CharacterTracingWidget.getGuideInstructions('ต', 'sk'),
+        contains('vnútornou slučkou'));
+
+    // Dependent vowels: ั, ิ, ี, etc.
+    expect(CharacterTracingWidget.getGuideInstructions('ิ', 'sk'),
+        contains('Začni v bode 1 a ťahaj plynulým ťahom'));
+    expect(CharacterTracingWidget.getGuideInstructions('ั', 'sk'),
+        contains('Začni v bode 1 a ťahaj plynulým ťahom'));
   });
 
   testWidgets('MatchPairsGame shows phonetics and matches pairs',
@@ -259,6 +558,14 @@ void main() {
 }
 
 class MockVocabRepo implements VocabRepository {
+  final List<String> recordedPractices = [];
+
+  @override
+  Future<void> recordScriptWritingPractice(String charId,
+      {required bool isCorrect, DateTime? now}) async {
+    recordedPractices.add(charId);
+  }
+
   @override
   Future<List<Word>> getWordsForChapter(int chapterId) async {
     return List.generate(

@@ -73,6 +73,19 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
         await prefs.setString('synced_content_version', kCurrentContentVersion);
       }
 
+      // Legacy sentence reconciliation for upgrades from schema v5 or older (AUD-001)
+      const migrationMarker = 'legacy_sentences_reconciled_v6';
+      if (prefs.getBool(migrationMarker) != true) {
+        final sentenceCount = await repo.getSentenceCount();
+        if (sentenceCount == 0) {
+          await repo.initializeFromAssets();
+          await prefs.setString('synced_content_version', kCurrentContentVersion);
+        }
+        final report = await repo.reconcileLegacySentences();
+        debugPrint('Legacy sentence reconciliation completed: $report');
+        await prefs.setBool(migrationMarker, true);
+      }
+
       // Initialize Story Curriculum
       await ref.read(storyContentRepositoryProvider).load();
 

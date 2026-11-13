@@ -36,6 +36,22 @@ bool isDueCard(CardProgressData p, DateTime now) =>
 
 const String kCurrentContentVersion = "2.0.0";
 
+class SentenceReconciliationReport {
+  final int reconciledCount;
+  final int preservedUnmatchedCount;
+  final List<String> ambiguousOrUnmatchedDetails;
+
+  const SentenceReconciliationReport({
+    required this.reconciledCount,
+    required this.preservedUnmatchedCount,
+    this.ambiguousOrUnmatchedDetails = const [],
+  });
+
+  @override
+  String toString() =>
+      'SentenceReconciliationReport(reconciled: $reconciledCount, preserved: $preservedUnmatchedCount, details: $ambiguousOrUnmatchedDetails)';
+}
+
 class VocabRepository {
   VocabRepository(this._db);
 
@@ -876,57 +892,125 @@ class VocabRepository {
     });
   }
 
+  /// Returns the total count of rows in the Sentences table.
+  Future<int> getSentenceCount() async {
+    final countExp = _db.sentences.id.count();
+    final query = _db.selectOnly(_db.sentences)..addColumns([countExp]);
+    final row = await query.getSingle();
+    return row.read(countExp) ?? 0;
+  }
+
   /// Reconciles legacy database state where sentences were mis-modeled as rows in [Words].
   /// Matches pseudo-words against the canonical [Sentences] table for each chapter.
   /// If a legacy row has [CardProgress], copies it into [SentenceProgress].
   /// Deletes the legacy [CardProgress] and [Words] row only after successful verification.
   /// Any row that cannot be confidently matched to a known sentence is preserved.
-  Future<int> reconcileLegacySentences() async {
+  Future<SentenceReconciliationReport> reconcileLegacySentences() async {
     var reconciledCount = 0;
+    var preservedUnmatchedCount = 0;
+    final details = <String>[];
+
     final chapters = await _db.select(_db.chapters).get();
 
     for (final chapter in chapters) {
       final sentences = await getSentencesForChapter(chapter.id);
       if (sentences.isEmpty) continue;
 
-      final sentenceByThai = {for (final s in sentences) s.th.trim(): s};
+      // Group sentences by Thai text
+      final sentencesByTh = <String, List<Sentence>>{};
+      for (final s in sentences) {
+        final key = s.th.trim();
+        sentencesByTh.putIfAbsent(key, () => []).add(s);
+      }
+
       final words = await getWordsForChapter(chapter.id);
 
       for (final w in words) {
-        final matchingSentence = sentenceByThai[w.th.trim()];
-        if (matchingSentence != null) {
-          // Matched a legacy sentence row in Words table
-          await _db.transaction(() async {
-            final cardProg = await (_db.select(_db.cardProgress)
-                  ..where((p) => p.wordId.equals(w.id)))
-                .getSingleOrNull();
-
-            if (cardProg != null) {
-              await _db.into(_db.sentenceProgress).insertOnConflictUpdate(
-                    SentenceProgressCompanion.insert(
-                      sentenceId: Value(matchingSentence.id),
-                      easeFactor: Value(cardProg.easeFactor),
-                      interval: Value(cardProg.interval),
-                      repetitions: Value(cardProg.repetitions),
-                      nextReviewDate: cardProg.nextReviewDate,
-                      lastRating: Value(cardProg.lastRating),
-                      lastReviewedAt: Value(cardProg.lastReviewedAt),
-                      lapseCount: Value(cardProg.lapseCount),
-                      isHidden: Value(cardProg.isHidden),
-                    ),
-                  );
-              await (_db.delete(_db.cardProgress)
-                    ..where((p) => p.wordId.equals(w.id)))
-                  .go();
-            }
-
-            await (_db.delete(_db.words)..where((tbl) => tbl.id.equals(w.id)))
-                .go();
-            reconciledCount++;
-          });
+        final thKey = w.th.trim();
+        final candidates = sentencesByTh[thKey];
+        if (candidates == null || candidates.isEmpty) {
+          // Normal vocabulary word, preserve without change.
+          continue;
         }
+
+        Sentence? matchingSentence;
+        if (candidates.length == 1) {
+          matchingSentence = candidates.first;
+        } else {
+          // Disambiguate by translations
+          final czMatch =
+              candidates.where((s) => s.cz.trim() == w.cz.trim()).toList();
+          final skMatch =
+              candidates.where((s) => s.sk.trim() == w.sk.trim()).toList();
+
+          if (czMatch.length == 1) {
+            matchingSentence = czMatch.first;
+          } else if (skMatch.length == 1) {
+            matchingSentence = skMatch.first;
+          } else {
+            preservedUnmatchedCount++;
+            details.add(
+              'Chapter ${chapter.id}: Word ${w.id} ("${w.th}") is ambiguous among ${candidates.length} sentences with IDs [${candidates.map((c) => c.id).join(', ')}]. Preserved in words table.',
+            );
+            continue;
+          }
+        }
+
+        // Matched a legacy sentence row in Words table
+        final targetSentence = matchingSentence;
+
+        await _db.transaction(() async {
+          final existingSp = await (_db.select(_db.sentenceProgress)
+                ..where((p) => p.sentenceId.equals(targetSentence.id)))
+              .getSingleOrNull();
+
+          final cardProg = await (_db.select(_db.cardProgress)
+                ..where((p) => p.wordId.equals(w.id)))
+              .getSingleOrNull();
+
+          if (existingSp == null && cardProg != null) {
+            await _db.into(_db.sentenceProgress).insert(
+                  SentenceProgressCompanion.insert(
+                    sentenceId: Value(targetSentence.id),
+                    easeFactor: Value(cardProg.easeFactor),
+                    interval: Value(cardProg.interval),
+                    repetitions: Value(cardProg.repetitions),
+                    nextReviewDate: cardProg.nextReviewDate,
+                    lastRating: Value(cardProg.lastRating),
+                    lastReviewedAt: Value(cardProg.lastReviewedAt),
+                    lapseCount: Value(cardProg.lapseCount),
+                    isHidden: Value(cardProg.isHidden),
+                  ),
+                );
+
+            // Read back / verify inserted record before deleting old progress
+            final verified = await (_db.select(_db.sentenceProgress)
+                  ..where((p) => p.sentenceId.equals(targetSentence.id)))
+                .getSingleOrNull();
+            if (verified == null) {
+              throw StateError(
+                'Failed to verify SentenceProgress insertion for sentence ${targetSentence.id}',
+              );
+            }
+          }
+
+          if (cardProg != null) {
+            await (_db.delete(_db.cardProgress)
+                  ..where((p) => p.wordId.equals(w.id)))
+                .go();
+          }
+
+          await (_db.delete(_db.words)..where((tbl) => tbl.id.equals(w.id)))
+              .go();
+          reconciledCount++;
+        });
       }
     }
-    return reconciledCount;
+
+    return SentenceReconciliationReport(
+      reconciledCount: reconciledCount,
+      preservedUnmatchedCount: preservedUnmatchedCount,
+      ambiguousOrUnmatchedDetails: details,
+    );
   }
 }
