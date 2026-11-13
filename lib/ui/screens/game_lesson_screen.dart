@@ -204,7 +204,49 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, st) => Center(child: Text('Error: $err')),
+        error: (err, st) {
+          final lang = ref.watch(languageProvider);
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                  const SizedBox(height: 16),
+                  Text(
+                    AppTexts.lessonLoadError(lang),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: context.themeTextPrimary),
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: Text(AppTexts.backButton(lang)),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            ref.read(gameLessonProvider.notifier).reset();
+                            ref
+                                .read(gameLessonProvider.notifier)
+                                .initialize(widget.chapterId, widget.nodeIndex);
+                          },
+                          child: Text(AppTexts.retryButton(lang)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -323,7 +365,30 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         nodeIndex: widget.nodeIndex,
       );
     } else {
-      content = const SizedBox.shrink();
+      final lang = ref.watch(languageProvider);
+      content = Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                AppTexts.unsupportedLessonStep(lang),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: context.themeTextPrimary,
+                ),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => onAnswer(true),
+                child: Text(AppTexts.continueButton(lang)),
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     if (_lastAnswerCorrect != null) {
@@ -335,11 +400,13 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: _lastAnswerCorrect!
-                  ? Colors.green.shade50
-                  : Colors.red.shade50,
+                  ? context.thaiColors.correctBg
+                  : context.thaiColors.wrongBg,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                  color: _lastAnswerCorrect! ? Colors.green : Colors.red,
+                  color: _lastAnswerCorrect!
+                      ? context.thaiColors.correctBorder
+                      : context.thaiColors.wrongBorder,
                   width: 2),
             ),
             child: Column(
@@ -350,7 +417,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                   children: [
                     Icon(
                         _lastAnswerCorrect! ? Icons.check_circle : Icons.cancel,
-                        color: _lastAnswerCorrect! ? Colors.green : Colors.red,
+                        color: _lastAnswerCorrect!
+                            ? context.thaiColors.correctFg
+                            : context.thaiColors.wrongFg,
                         size: 28),
                     const SizedBox(width: 12),
                     Expanded(
@@ -375,8 +444,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: _lastAnswerCorrect!
-                                ? Colors.green.shade800
-                                : Colors.red.shade800),
+                                ? context.thaiColors.correctFg
+                                : context.thaiColors.wrongFg),
                       ),
                     ),
                   ],

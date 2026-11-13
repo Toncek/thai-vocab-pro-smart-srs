@@ -91,29 +91,45 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         ),
         body: stateAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, st) => Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error_outline, size: 48, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(
-                    err.toString(),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: context.themeTextPrimary),
-                  ),
-                  const SizedBox(height: 24),
-                  ElevatedButton(
-                    onPressed: () =>
-                        viewModel.initializeQueue(widget.selectedChapterIds),
-                    child: const Text('Skúsiť znova'),
-                  ),
-                ],
+          error: (err, st) {
+            final lang = ref.watch(languageProvider);
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.error_outline, size: 48, color: Colors.red),
+                    const SizedBox(height: 16),
+                    Text(
+                      AppTexts.studyLoadError(lang),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: context.themeTextPrimary),
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: Text(AppTexts.backButton(lang)),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () => viewModel
+                                .initializeQueue(widget.selectedChapterIds),
+                            child: Text(AppTexts.retryButton(lang)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
           data: (state) {
             final queueService = state.queueService;
             if (queueService == null || (queueService.currentCard == null)) {

@@ -269,20 +269,51 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         }
 
         final sentences = await repo.getSentencesForChapter(chapterId);
-        for (final s in sentences) {
-          if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
-            try {
-              final List<dynamic> raw =
-                  json.decode(s.segmentsJson!) as List<dynamic>;
-              final segments = raw.map((e) => e.toString()).toList();
-              if (segments.isNotEmpty) {
-                queue.add(SentenceQuestion(
-                  sentence: s,
-                  segments: segments,
-                  type: GameType.sentenceBank,
-                ));
+        if (sentences.isNotEmpty) {
+          final sentenceIds = sentences.map((s) => s.id).toList();
+          final progressMap = await repo.getProgressForSentences(sentenceIds);
+          final now = DateTime.now();
+
+          final dueSentences = <Sentence>[];
+          final newSentences = <Sentence>[];
+          final fallbackSentences = <Sentence>[];
+
+          for (final s in sentences) {
+            final p = progressMap[s.id];
+            if (p?.isHidden == true) continue;
+
+            if (p != null && p.lastRating != null) {
+              if (!p.nextReviewDate.isAfter(now)) {
+                dueSentences.add(s);
+              } else {
+                fallbackSentences.add(s);
               }
-            } catch (_) {}
+            } else {
+              newSentences.add(s);
+            }
+          }
+
+          final sortedSentences = [
+            ...dueSentences,
+            ...newSentences,
+            ...fallbackSentences,
+          ];
+
+          for (final s in sortedSentences) {
+            if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
+              try {
+                final List<dynamic> raw =
+                    json.decode(s.segmentsJson!) as List<dynamic>;
+                final segments = raw.map((e) => e.toString()).toList();
+                if (segments.isNotEmpty) {
+                  queue.add(SentenceQuestion(
+                    sentence: s,
+                    segments: segments,
+                    type: GameType.sentenceBank,
+                  ));
+                }
+              } catch (_) {}
+            }
           }
         }
       } else {

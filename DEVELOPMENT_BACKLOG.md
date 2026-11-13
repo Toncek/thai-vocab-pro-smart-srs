@@ -54,7 +54,7 @@
 - Source: Audit A `AUD-003`, Audit B `TRC-002`, `BUG-020`, `BUG-021`.
 
 ### TASK-002: Structured Backup Restore Error Reporting in `CloudBackupService`
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: BUG
 - Scope: Replace silent `catch (_) {}` blocks in `lib/services/cloud_backup_service.dart` with structured restore diagnostics.
@@ -65,8 +65,8 @@
   - Preserve transaction atomicity and existing non-corrupt learner rows.
   - Surface localized warning summary when partial restores skip invalid items.
 - Acceptance criteria:
-  - [ ] Zero empty `catch (_) {}` blocks remain in `CloudBackupService`.
-  - [ ] Partial backup fixtures report exact skipped counts rather than failing silently.
+  - [x] Zero empty `catch (_) {}` blocks remain in `CloudBackupService`.
+  - [x] Partial backup fixtures report exact skipped counts rather than failing silently.
 - Dependencies: NONE
 - Verification: Add malformed/partial restore cases to `test/services/cloud_backup_service_test.dart` (`flutter test`).
 - Source: Audit A `AUD-015`, `BUG-008`.
@@ -92,7 +92,7 @@
 ## 2. Milestone M01 — Lesson Runtime Stability & Mini-Game Fluency
 
 ### TASK-004: Replace Blank `SizedBox.shrink()` Fallback & Raw Exception Strings in Lesson/Study UI
-- Status: TODO
+- Status: DONE
 - Priority: P0
 - Category: BUG
 - Scope: Eliminate silent blank states and raw exception leakage in `GameLessonScreen` and `SmartStudyScreen`.
@@ -102,8 +102,8 @@
   - Replace `SizedBox.shrink()` fallback in `GameLessonScreen` with a recoverable error/empty widget.
   - Log diagnostics internally while presenting localized `AppTexts` messages (`sk`/`cz`/`en`) instead of raw `$err` / `err.toString()`.
 - Acceptance criteria:
-  - [ ] No raw exception text appears in `GameLessonScreen` or `SmartStudyScreen`.
-  - [ ] Unmapped question states show recoverable Retry/Exit UI instead of a blank body.
+  - [x] No raw exception text appears in `GameLessonScreen` or `SmartStudyScreen`.
+  - [x] Unmapped question states show recoverable Retry/Exit UI instead of a blank body.
 - Dependencies: NONE
 - Verification: Widget tests simulating ViewModel error/empty state transitions (`flutter test`).
 - Source: Audit A `AUD-004`, `AUD-014`, `BUG-002`, `BUG-018`.
@@ -147,7 +147,7 @@
 ## 3. Milestone M02 — Story Content Authoring & State Centralization
 
 ### TASK-007: Centralize `storyService.completeNode()` in `GameLessonViewModel`
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: ARCHITECTURE
 - Scope: Remove direct persistence side-effects from `MultiTurnDialogueRunner` so node completion is owned atomically by `GameLessonViewModel`.
@@ -157,14 +157,14 @@
   - Remove `completeNode()` call from `MultiTurnDialogueRunner`.
   - Commit story node completion once in `GameLessonViewModel` alongside lesson completion state.
 - Acceptance criteria:
-  - [ ] Replaying or cancelling mid-lesson does not prematurely mark story completion.
-  - [ ] Existing `test/story_encounter_ui_test.dart` passes and verifies callback behavior.
+  - [x] Replaying or cancelling mid-lesson does not prematurely mark story completion.
+  - [x] Existing `test/story_encounter_ui_test.dart` passes and verifies callback behavior.
 - Dependencies: NONE
 - Verification: Unit/widget tests for `MultiTurnDialogueRunner` and `GameLessonViewModel`.
 - Source: Audit A `AUD-006`, `BUG-006`.
 
 ### TASK-008: Startup Story Load Error Surfacing & `validate()` Execution
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: BUG
 - Scope: Stop swallowing exceptions in `StoryContentRepository.load()` and run `validate()` at load time with recoverable diagnostics.
@@ -174,7 +174,7 @@
   - Expose typed load/validation state in `StoryContentRepository`.
   - Run `validate()` after JSON decode and surface structured errors in debug assertions / safe fallback UI.
 - Acceptance criteria:
-  - [ ] Corrupt story asset JSON produces deterministic validation errors rather than silent failure.
+  - [x] Corrupt story asset JSON produces deterministic validation errors rather than silent failure.
 - Dependencies: NONE
 - Verification: Unit tests in `test/story_domain_test.dart`.
 - Source: Audit A `AUD-005`, `BUG-007`.
@@ -203,7 +203,7 @@
 ## 4. Milestone M03 — Sentence SRS & OBEC Script Progression
 
 ### TASK-010: Schedule-Aware `SentenceProgress` Selection in `GameLessonViewModel`
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: FEATURE
 - Scope: Drive `SentenceQuestion` selection via `SentenceProgress` SRS intervals instead of static chapter slicing.
@@ -213,8 +213,8 @@
   - Query due and unlearned chapter sentences via `VocabRepository` / `SrsService`.
   - Record sentence review outcomes cleanly in `SentenceProgress`.
 - Acceptance criteria:
-  - [ ] Due sentences appear ahead of already-scheduled future sentences.
-  - [ ] Answering a `SentenceQuestion` updates `SentenceProgress` next-review timestamp.
+  - [x] Due sentences appear ahead of already-scheduled future sentences.
+  - [x] Answering a `SentenceQuestion` updates `SentenceProgress` next-review timestamp.
 - Dependencies: NONE
 - Verification: Unit tests for `GameLessonViewModel` & `VocabRepository` sentence SRS (`TASK-023`).
 - Source: Audit A `AUD-007`, `BUG-005`.
@@ -256,7 +256,7 @@
 ## 5. Milestone M04 — Visual System, Dark Mode Contrast & Localization
 
 ### TASK-013: Complete `AppTheme.darkTheme` TextTheme & WCAG Semantic Surface Tokens
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: UX
 - Scope: Populate all missing `TextTheme` slots in `AppTheme.darkTheme` and eliminate hardcoded colors (`#F57C00`, `Colors.white`, `Colors.black`, `Colors.green.shade50`) across game widgets and Adventure Map.
@@ -268,14 +268,14 @@
   - Add `ThemeExtension` tokens for Traiyang High/Mid/Low classes and Live/Dead badges replacing `#F57C00`.
   - Migrate hardcoded light/dark colors in `word_intro_card.dart:183`, `syllable_xray_widget.dart:60-97`, `multi_turn_dialogue_runner.dart:395-396`, `adventure_map_tab.dart:855-865`, and `syllable_lego_game.dart`.
 - Acceptance criteria:
-  - [ ] Zero hardcoded `0xFFF57C00`, `Colors.white`, `Colors.black` collisions in game/map surfaces.
-  - [ ] `ToneDiscriminationGameWidget`, `WordIntroCard`, `SyllableXrayWidget`, and `MultiTurnDialogueRunner` pass light and dark contrast inspection (`>= 4.5:1`).
+  - [x] Zero hardcoded `0xFFF57C00`, `Colors.white`, `Colors.black` collisions in game/map surfaces.
+  - [x] `ToneDiscriminationGameWidget`, `WordIntroCard`, `SyllableXrayWidget`, and `MultiTurnDialogueRunner` pass light and dark contrast inspection (`>= 4.5:1`).
 - Dependencies: NONE
 - Verification: Widget theme smoke tests in light & dark mode (`flutter analyze && flutter test`).
 - Source: Audit A `AUD-008`, Audit B `DES-001`, `DES-002`, `BUG-004`, `BUG-010`.
 
 ### TASK-014: Replace Global Map Lock `SnackBar`s with Scoped Inline Feedback
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: UX
 - Scope: Replace `ScaffoldMessenger.of(context).showSnackBar` in `AdventureMapTabWidget` with local scoped feedback.
@@ -284,13 +284,13 @@
 - Implementation requirements:
   - Remove global `ScaffoldMessenger` calls in `AdventureMapTabWidget` or clear/scope them via a local banner/dialog on the map screen.
 - Acceptance criteria:
-  - [ ] Tapping a locked node notifies the user cleanly without leaking onto Smart Study / Alphabet Studio / Settings tabs.
+  - [x] Tapping a locked node notifies the user cleanly without leaking onto Smart Study / Alphabet Studio / Settings tabs.
 - Dependencies: NONE
 - Verification: Widget test tapping locked node and switching tabs.
 - Source: Audit A `AUD-009`, `BUG-012`.
 
 ### TASK-015: Localize Hardcoded Slovak Copy (`AppTexts`) & Make `ToneStudioScreen` Tabs Scrollable
-- Status: TODO
+- Status: IN_PROGRESS (remaining AlphabetStudioTabWidget locale cleanup)
 - Priority: P2
 - Category: UX
 - Scope: Add `isScrollable: true` to `ToneStudioScreen` `TabBar` and migrate all remaining hardcoded Slovak strings to `AppTexts` (`sk`/`cz`/`en`).
@@ -300,8 +300,8 @@
   - Set `isScrollable: true` (and `tabAlignment: TabAlignment.start` if appropriate) on `ToneStudioScreen` `TabBar`.
   - Move all hardcoded Slovak UI literals into `AppTexts` (`lib/utils/language_helper.dart`) with proper Slovak, Czech, and English translations.
 - Acceptance criteria:
-  - [ ] Switching language between `sk`, `cz`, and `en` updates every label cleanly across Map, Alphabet Studio, Tone Studio, Dialogue Runner, and About screens.
-  - [ ] `ToneStudioScreen` renders at `360x640` with zero clipped text or overflow.
+  - [ ] Switching language between `sk`, `cz`, and `en` updates every label cleanly across Map, Alphabet Studio, Tone Studio, Dialogue Runner, and About screens (Map, Tone Studio, Dialogue, and About done; AlphabetStudioTabWidget pending).
+  - [x] `ToneStudioScreen` renders at `360x640` with zero clipped text or overflow.
 - Dependencies: NONE
 - Verification: Widget tests across `sk`/`cz`/`en` locales at `Size(360, 640)`.
 - Source: Audit A `AUD-010`, Audit B `DES-003` (localization remainder), `BUG-013`, `BUG-014`.
@@ -381,7 +381,7 @@
 - Source: Audit A `AUD-016`, Audit B `ARC-001`, `BUG-019`.
 
 ### TASK-020: Remove Dormant `PaywallScreen` & `BillingService` Navigation Hooks
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: ARCHITECTURE
 - Scope: Remove obsolete paywall navigation (`lib/ui/screens/about_screen.dart:876`) and decouple dead `PaywallScreen`/`BillingService` branches to reflect the 100% free contract.
@@ -390,13 +390,13 @@
 - Implementation requirements:
   - Remove `PaywallScreen` navigation block in `about_screen.dart` (`:867-893`) and evaluate removing unused `PaywallScreen`/`BillingService` files cleanly.
 - Acceptance criteria:
-  - [ ] Zero user-facing paywall buttons remain anywhere in the app.
+  - [x] Zero user-facing paywall buttons remain anywhere in the app.
 - Dependencies: NONE
 - Verification: `rg -n "PaywallScreen" lib/` returns empty or only archived references (removed cleanly); `flutter analyze && flutter test`.
 - Source: Audit B `ARC-002`, `BUG-019`.
 
 ### TASK-021: Isolate Animated Scenery & Mascot Painters in `RepaintBoundary`
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: PERFORMANCE
 - Scope: Wrap animated `WorldSceneryPainter` and `KamzikMascotWidget` canvas subtrees in `RepaintBoundary`.
@@ -405,7 +405,7 @@
 - Implementation requirements:
   - Add `RepaintBoundary` around `WorldSceneryPainter` (`adventure_map_tab.dart`) and `KamzikMascotWidget` custom paints while keeping `IgnorePointer` wrappers intact.
 - Acceptance criteria:
-  - [ ] Animated background layers remain wrapped in both `IgnorePointer` and `RepaintBoundary`.
+  - [x] Animated background layers remain wrapped in both `IgnorePointer` and `RepaintBoundary`.
 - Dependencies: NONE
 - Verification: Widget test + frame-timing smoke check.
 - Source: Audit B `PRF-002`.
@@ -430,7 +430,7 @@
 - Source: Audit B `TST-001`, `BUG-021`.
 
 ### TASK-023: Add Unit & State Tests for `GameLessonViewModel` & `SmartStudyViewModel`
-- Status: TODO
+- Status: IN_PROGRESS (GameLessonViewModel covered; SmartStudyViewModel pending)
 - Priority: P2
 - Category: TESTING
 - Scope: Test ViewModel state transitions, batching, sentence SRS integration, and failure recovery.
@@ -439,13 +439,13 @@
 - Implementation requirements:
   - Add `test/view_models/game_lesson_view_model_test.dart` and `smart_study_view_model_test.dart`.
 - Acceptance criteria:
-  - [ ] All state transitions (`loading`, `data`, `error`, `victory`) covered cleanly.
+  - [ ] All state transitions (`loading`, `data`, `error`, `victory`) covered cleanly (`GameLessonViewModel` transitions, sentence SRS, and recovery covered in `test/view_models/game_lesson_view_model_test.dart`; `SmartStudyViewModel` pending).
 - Dependencies: `TASK-004`, `TASK-007`, `TASK-010`
 - Verification: `flutter test`.
 - Source: Audit B `TST-002`.
 
 ### TASK-024: Add Small-Viewport (`360x640`), Contrast & Gesture Arena Regression Tests
-- Status: TODO
+- Status: IN_PROGRESS (360x640 lesson recovery & Tone Studio localization suites added)
 - Priority: P2
 - Category: TESTING
 - Scope: Automate responsive `Size(360, 640)` overflow checks, tracing scroll-lock tests, and theme completeness assertions.
@@ -455,7 +455,7 @@
   - Render key lesson, map, alphabet, and tone screens inside `MediaQuery(size: Size(360, 640))` in `test/ui/`.
   - Simulate vertical drag across `CharacterTracingWidget` inside a `SingleChildScrollView` confirming scroll offset stays `0.0`.
 - Acceptance criteria:
-  - [ ] Automated CI gate (`ci.yml`) runs and passes small-viewport + gesture regression checks.
+  - [ ] Automated CI gate (`ci.yml`) runs and passes small-viewport + gesture regression checks (`test/ui/lesson_recovery_theme_test.dart` and `test/ui/tone_studio_localization_test.dart` added; tracing gesture arena and sheet checks pending).
 - Dependencies: `TASK-004`, `TASK-013`, `TASK-015`
 - Verification: `flutter test`.
 - Source: Audit B `TST-003`, [TESTING_STRATEGY.md](TESTING_STRATEGY.md).

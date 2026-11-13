@@ -6,6 +6,7 @@ import 'package:thajcina/data/models/syllable_breakdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class SyllableXRayWidget extends ConsumerWidget {
   final Word word;
@@ -18,17 +19,18 @@ class SyllableXRayWidget extends ConsumerWidget {
     if (syllables.isEmpty) {
       return const SizedBox.shrink();
     }
+    final lang = ref.watch(languageProvider);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
-          'Rozklad slova',
+        Text(
+          AppTexts.syllableBreakdownTitle(lang),
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,
-            color: Colors.grey,
+            color: context.themeTextSecondary,
           ),
         ),
         const SizedBox(height: 12),
@@ -58,7 +60,7 @@ class SyllableXRayWidget extends ConsumerWidget {
     }
     final lang = ref.watch(languageProvider);
     final pillColor =
-        isLive ? const Color(0xFF2E8B57) : const Color(0xFFF57C00);
+        isLive ? context.thaiColors.liveSyllable : context.thaiColors.deadSyllable;
     final pillText =
         isLive ? AppTexts.liveSyllable(lang) : AppTexts.deadSyllable(lang);
     final pillTooltip = isLive
@@ -75,8 +77,8 @@ class SyllableXRayWidget extends ConsumerWidget {
         children: [
           RichText(
             text: TextSpan(
-              style: GoogleFonts.sarabun(fontSize: 22, height: 1.5),
-              children: _buildSyllableSpans(s),
+              style: GoogleFonts.sarabun(fontSize: 22, height: 1.7),
+              children: _buildSyllableSpans(context, s),
             ),
           ),
           Tooltip(
@@ -99,22 +101,22 @@ class SyllableXRayWidget extends ConsumerWidget {
           if (s.isImplicitVowel) ...[
             const SizedBox(height: 2),
             Text(s.vowelExplanation,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12,
-                    color: Colors.orange,
+                    color: context.thaiColors.implicitNote,
                     fontStyle: FontStyle.italic)),
           ],
           const SizedBox(height: 4),
           Text(
             s.transcribedSyllable,
-            style: const TextStyle(fontSize: 14, color: Colors.grey),
+            style: TextStyle(fontSize: 14, color: context.themeTextSecondary),
           ),
         ],
       ),
     );
   }
 
-  List<TextSpan> _buildSyllableSpans(SyllableBreakdown s) {
+  List<TextSpan> _buildSyllableSpans(BuildContext context, SyllableBreakdown s) {
     final spans = <TextSpan>[];
 
     final initialList = s.initialConsonantChar.split('');
@@ -125,13 +127,13 @@ class SyllableXRayWidget extends ConsumerWidget {
     for (var i = 0; i < s.rawSyllable.length; i++) {
       final char = s.rawSyllable[i];
 
-      Color color = Colors.grey;
+      Color color = context.themeTextSecondary;
 
       if (toneList.contains(char)) {
         color = Colors.purple;
         toneList.remove(char);
       } else if (vowelList.contains(char)) {
-        color = Colors.orange;
+        color = context.thaiColors.implicitNote;
         vowelList.remove(char);
       } else if (initialList.contains(char)) {
         color = Colors.blue;

@@ -898,6 +898,38 @@ class AppTexts {
         th: 'ลองอีกครั้ง',
       );
 
+  static String lessonLoadError(String lang) => _select(
+        lang,
+        sk: 'Nepodarilo sa načítať lekciu. Skúste to prosím znova.',
+        cz: 'Nepodařilo se načíst lekci. Zkuste to prosím znovu.',
+        en: 'Could not load lesson. Please try again.',
+        th: 'ไม่สามารถโหลดบทเรียนได้ กรุณาลองใหม่อีกครั้ง',
+      );
+
+  static String studyLoadError(String lang) => _select(
+        lang,
+        sk: 'Nepodarilo sa načítať študijnú reláciu. Skúste to prosím znova.',
+        cz: 'Nepodařilo se načíst studijní relaci. Zkuste to prosím znovu.',
+        en: 'Could not load study session. Please try again.',
+        th: 'ไม่สามารถโหลดเซสชันการเรียนได้ กรุณาลองใหม่อีกครั้ง',
+      );
+
+  static String unsupportedLessonStep(String lang) => _select(
+        lang,
+        sk: 'Tento krok lekcie momentálne nie je k dispozícii.',
+        cz: 'Tento krok lekce momentálně není k dispozici.',
+        en: 'This lesson step is currently unavailable.',
+        th: 'ขั้นตอนนี้ยังไม่พร้อมใช้งานในขณะนี้',
+      );
+
+  static String syllableBreakdownTitle(String lang) => _select(
+        lang,
+        sk: 'Rozklad slova',
+        cz: 'Rozklad slova',
+        en: 'Word Breakdown',
+        th: 'การแยกพยางค์',
+      );
+
   static String backButton(String lang) => _select(
         lang,
         sk: 'Späť',
@@ -1259,6 +1291,122 @@ class AppTexts {
         cz: 'Žádné otázky v této lekci.',
         en: 'No questions in this lesson.',
         th: 'ไม่มีคำถามในบทเรียนนี้',
+      );
+
+  // Tone Studio (TASK-015)
+  static String toneStudioTitle(String lang) => _select(
+        lang,
+        sk: 'Tóny a pravidlá',
+        cz: 'Tóny a pravidla',
+        en: 'Tones & Rules',
+        th: 'วรรณยุกต์และกฎ',
+      );
+
+  static String toneStudioTabCalculator(String lang) => _select(
+        lang,
+        sk: 'Kalkulačka',
+        cz: 'Kalkulačka',
+        en: 'Calculator',
+        th: 'เครื่องคิดเลข',
+      );
+
+  static String toneStudioTabMatrix(String lang) => _select(
+        lang,
+        sk: 'Matica pravidiel',
+        cz: 'Matice pravidel',
+        en: 'Rule Matrix',
+        th: 'ตารางกฎ',
+      );
+
+  static String toneStudioTabPractice(String lang) => _select(
+        lang,
+        sk: 'Cvičenie tónov',
+        cz: 'Cvičení tónů',
+        en: 'Tone Practice',
+        th: 'ฝึกวรรณยุกต์',
+      );
+
+  static String toneStudioScore(String lang, int score, int total) => _select(
+        lang,
+        sk: 'Výsledok: $score / $total správne!',
+        cz: 'Výsledek: $score / $total správně!',
+        en: 'Result: $score / $total correct!',
+        th: 'ผลลัพธ์: $score / $total ถูกต้อง!',
+      );
+
+  // Dialogue Runner (TASK-015)
+  static String dialogueContext(String lang) => _select(
+        lang,
+        sk: 'Kontext dialógu',
+        cz: 'Kontext dialogu',
+        en: 'Dialogue context',
+        th: 'บริบทบทสนทนา',
+      );
+
+  static String dialogueSelectAnswer(String lang) => _select(
+        lang,
+        sk: 'Vyberte vhodnú odpoveď:',
+        cz: 'Vyberte vhodnou odpověď:',
+        en: 'Select the appropriate answer:',
+        th: 'เลือกคำตอบที่เหมาะสม:',
+      );
+
+  // Map & Mascot (TASK-015, TASK-021)
+  static String mapJournalTooltip(String lang) => _select(
+        lang,
+        sk: 'Denník',
+        cz: 'Deník',
+        en: 'Journal',
+        th: 'สมุดบันทึก',
+      );
+
+  static String close(String lang) => _select(
+        lang,
+        sk: 'Zavrieť',
+        cz: 'Zavřít',
+        en: 'Close',
+        th: 'ปิด',
+      );
+
+  static String mapMascotGreeting(String lang) => _select(
+        lang,
+        sk: 'Kam skočíme dnes? Vyber si políčko!',
+        cz: 'Kam skočíme dnes? Vyber si políčko!',
+        en: 'Where should we jump today? Pick a spot!',
+        th: 'วันนี้เราจะไปไหนกันดี? เลือกช่องเลย!',
+      );
+
+  static String mapPracticeWordPrompt(String lang, String word) => _select(
+        lang,
+        sk: 'Máš slovo na precvičenie: $word',
+        cz: 'Máš slovo na procvičení: $word',
+        en: 'You have a word to practice: $word',
+        th: 'คุณมีคำศัพท์ให้ฝึกฝน: $word',
+      );
+
+  static String mapError(String lang, Object err) => _select(
+        lang,
+        sk: 'Chyba: $err',
+        cz: 'Chyba: $err',
+        en: 'Error: $err',
+        th: 'ข้อผิดพลาด: $err',
+      );
+
+  // About Screen Thai Voice Test (TASK-015)
+  static String testThaiVoice(String lang) => _select(
+        lang,
+        sk: 'Otestovať thajský hlas',
+        cz: 'Otestovat thajský hlas',
+        en: 'Test Thai voice',
+        th: 'ทดสอบเสียงภาษาไทย',
+      );
+
+  static String voiceTested(String lang) => _select(
+        lang,
+        sk: 'Hlas otestovaný!',
+        cz: 'Hlas otestován!',
+        en: 'Voice tested!',
+        th: 'ทดสอบเสียงเรียบร้อยแล้ว!',
       );
 
   static String localizeClass(String c, String lang) {

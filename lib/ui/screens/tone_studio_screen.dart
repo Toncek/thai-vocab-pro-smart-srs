@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/widgets/tone_discrimination_game_widget.dart';
 import 'package:thajcina/widgets/tone_rule_calculator_interactive_widget.dart';
 import 'package:thajcina/widgets/tone_rule_matrix_widget.dart';
@@ -66,15 +67,26 @@ class _ToneStudioScreenState extends ConsumerState<ToneStudioScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tóny a pravidlá'),
+        title: Text(AppTexts.toneStudioTitle(lang)),
         bottom: TabBar(
           controller: _tabController,
+          isScrollable: true,
+          tabAlignment: TabAlignment.start,
           labelColor: context.themePrimary,
           indicatorColor: context.themePrimary,
-          tabs: const [
-            Tab(icon: Icon(Icons.calculate_outlined), text: 'Kalkulačka'),
-            Tab(icon: Icon(Icons.grid_on_outlined), text: 'Matica pravidiel'),
-            Tab(icon: Icon(Icons.music_note_outlined), text: 'Cvičenie tónov'),
+          tabs: [
+            Tab(
+              icon: const Icon(Icons.calculate_outlined),
+              text: AppTexts.toneStudioTabCalculator(lang),
+            ),
+            Tab(
+              icon: const Icon(Icons.grid_on_outlined),
+              text: AppTexts.toneStudioTabMatrix(lang),
+            ),
+            Tab(
+              icon: const Icon(Icons.music_note_outlined),
+              text: AppTexts.toneStudioTabPractice(lang),
+            ),
           ],
         ),
       ),
@@ -98,7 +110,7 @@ class _ToneStudioScreenState extends ConsumerState<ToneStudioScreen>
               onGameComplete: (score, total) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Výsledok: $score / $total správne!'),
+                    content: Text(AppTexts.toneStudioScore(lang, score, total)),
                     backgroundColor: Colors.teal,
                   ),
                 );

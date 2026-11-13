@@ -108,10 +108,7 @@ class _MultiTurnDialogueRunnerState
     );
   }
 
-  void _onQuestionResolved() async {
-    await ref
-        .read(storyServiceProvider)
-        .completeNode(widget.chapterId, widget.nodeIndex);
+  void _onQuestionResolved() {
     widget.onAnswer(true);
   }
 
@@ -355,7 +352,7 @@ class _MultiTurnDialogueRunnerState
                   const Icon(Icons.forum_outlined,
                       size: 20, color: Colors.teal),
                   const SizedBox(width: 8),
-                  Text('Kontext dialógu',
+                  Text(AppTexts.dialogueContext(lang),
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.teal.shade800)),
@@ -368,7 +365,7 @@ class _MultiTurnDialogueRunnerState
               const Divider(height: 24),
             ],
             Text(
-              'Vyberte vhodnú odpoveď:',
+              AppTexts.dialogueSelectAnswer(lang),
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
@@ -392,13 +389,15 @@ class _MultiTurnDialogueRunnerState
                     decoration: BoxDecoration(
                       color: isSelected
                           ? (choice.isCorrect
-                              ? Colors.green.shade50
-                              : Colors.red.shade50)
+                              ? context.thaiColors.correctBg
+                              : context.thaiColors.wrongBg)
                           : context.themeSurface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected
-                            ? (choice.isCorrect ? Colors.green : Colors.red)
+                            ? (choice.isCorrect
+                                ? context.thaiColors.correctBorder
+                                : context.thaiColors.wrongBorder)
                             : Colors.grey.withValues(alpha: 0.3),
                         width: isSelected ? 2 : 1,
                       ),
@@ -430,8 +429,9 @@ class _MultiTurnDialogueRunnerState
                               choice.isCorrect
                                   ? Icons.check_circle
                                   : Icons.cancel,
-                              color:
-                                  choice.isCorrect ? Colors.green : Colors.red),
+                              color: choice.isCorrect
+                                  ? context.thaiColors.correctFg
+                                  : context.thaiColors.wrongFg),
                       ],
                     ),
                   ),
@@ -444,8 +444,8 @@ class _MultiTurnDialogueRunnerState
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: _isChoiceCorrect!
-                      ? Colors.green.shade50
-                      : Colors.red.shade50,
+                      ? context.thaiColors.correctBg
+                      : context.thaiColors.wrongBg,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -453,8 +453,8 @@ class _MultiTurnDialogueRunnerState
                   style: TextStyle(
                     fontSize: 14,
                     color: _isChoiceCorrect!
-                        ? Colors.green.shade900
-                        : Colors.red.shade900,
+                        ? context.thaiColors.correctFg
+                        : context.thaiColors.wrongFg,
                   ),
                 ),
               ),
@@ -464,7 +464,7 @@ class _MultiTurnDialogueRunnerState
                   onPressed: _onQuestionResolved,
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
-                    backgroundColor: Colors.green,
+                    backgroundColor: context.thaiColors.correctBorder,
                     foregroundColor: Colors.white,
                   ),
                   child: Text(AppTexts.continueButton(lang)),
@@ -474,7 +474,7 @@ class _MultiTurnDialogueRunnerState
                   onPressed: _retryQuestion,
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 48),
-                    foregroundColor: Colors.red,
+                    foregroundColor: context.thaiColors.wrongBorder,
                   ),
                   child: const Text('Skúsiť znova'),
                 ),

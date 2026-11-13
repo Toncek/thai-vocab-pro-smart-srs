@@ -32,6 +32,7 @@ class AdventureMapTabWidget extends ConsumerStatefulWidget {
 class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   final ScrollController _scrollController = ScrollController();
   final Map<String, GlobalKey> _nodeKeys = {};
+  String? _lockedNodeBannerMessage;
 
   @override
   void initState() {
@@ -146,9 +147,65 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
             label: Text(AppTexts.continueJourney(lang)),
             icon: const Icon(Icons.play_arrow),
           ),
-          body: CustomScrollView(
-            controller: _scrollController,
-            slivers: [
+          body: Column(
+            children: [
+              if (_lockedNodeBannerMessage != null)
+                SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    child: Dismissible(
+                      key: ValueKey(_lockedNodeBannerMessage),
+                      onDismissed: (_) {
+                        setState(() {
+                          _lockedNodeBannerMessage = null;
+                        });
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.shade50,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Colors.amber.shade400),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(Icons.lock_outline,
+                                color: Colors.amber.shade800, size: 20),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                _lockedNodeBannerMessage!,
+                                style: TextStyle(
+                                  color: Colors.amber.shade900,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.close, size: 18),
+                              color: Colors.amber.shade800,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(),
+                              tooltip: AppTexts.close(lang),
+                              onPressed: () {
+                                setState(() {
+                                  _lockedNodeBannerMessage = null;
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.only(top: 48, bottom: 8),
@@ -173,7 +230,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                             IconButton(
                               icon: const Icon(Icons.book_outlined,
                                   color: Colors.teal),
-                              tooltip: 'Denník',
+                              tooltip: AppTexts.mapJournalTooltip(lang),
                               onPressed: () => TravelJournalSheet.show(context),
                             ),
                             const SizedBox(width: 4),
@@ -212,9 +269,9 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         ),
                       ),
                       const SizedBox(height: 12),
-                      const KamzikMascotWidget(
+                      KamzikMascotWidget(
                         state: MascotState.idle,
-                        speechText: 'Kam skočíme dnes? Vyber si políčko!',
+                        speechText: AppTexts.mapMascotGreeting(lang),
                       ),
                       FutureBuilder<List<Word>>(
                         future: ref
@@ -256,7 +313,8 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                                             fontSize: 13),
                                       ),
                                       Text(
-                                        'Máš slovo na precvičenie: ${echoWord.th}',
+                                        AppTexts.mapPracticeWordPrompt(
+                                            lang, echoWord.th),
                                         style: const TextStyle(fontSize: 12),
                                       ),
                                     ],
@@ -317,6 +375,11 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                             activeNodeKey: firstUncompletedNodeKey,
                             nodeKeys: _nodeKeys,
                             biomeId: act.biomeId,
+                            onLockedNodeTap: (message) {
+                              setState(() {
+                                _lockedNodeBannerMessage = message;
+                              });
+                            },
                           );
                         },
                         childCount: actChapters.length,
@@ -335,6 +398,11 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         completedNodes: completedNodes,
                         activeNodeKey: firstUncompletedNodeKey,
                         nodeKeys: _nodeKeys,
+                        onLockedNodeTap: (message) {
+                          setState(() {
+                            _lockedNodeBannerMessage = message;
+                          });
+                        },
                       );
                     },
                     childCount: chapters.length,
@@ -343,10 +411,13 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
               const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           ),
-        );
+        ),
+      ],
+    ),
+  );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, st) => Center(child: Text('Chyba: $err')),
+      error: (err, st) => Center(child: Text(AppTexts.mapError(lang, err))),
     );
   }
 }
@@ -442,6 +513,7 @@ class _AdventureChapterNode extends StatelessWidget {
   final String? activeNodeKey;
   final Map<String, GlobalKey> nodeKeys;
   final String? biomeId;
+  final void Function(String message)? onLockedNodeTap;
 
   const _AdventureChapterNode({
     required this.item,
@@ -450,6 +522,7 @@ class _AdventureChapterNode extends StatelessWidget {
     required this.activeNodeKey,
     required this.nodeKeys,
     this.biomeId,
+    this.onLockedNodeTap,
   });
 
   void _onNodeTap(BuildContext context, int nodeIndex) async {
@@ -465,12 +538,7 @@ class _AdventureChapterNode extends StatelessWidget {
           : (lang == 'cz'
               ? 'Dokončete uzel $nodeIndex pro odemknutí tohoto cvičení.'
               : 'Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(msg),
-          duration: const Duration(seconds: 2),
-        ),
-      );
+      onLockedNodeTap?.call(msg);
       return;
     }
 
@@ -482,9 +550,7 @@ class _AdventureChapterNode extends StatelessWidget {
           : (lang == 'cz'
               ? 'Tato kapitola je uzamčena.'
               : 'Táto kapitola je uzamknutá.');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg)),
-      );
+      onLockedNodeTap?.call(msg);
       return;
     }
 
@@ -522,11 +588,13 @@ class _AdventureChapterNode extends StatelessWidget {
             Positioned.fill(
               child: IgnorePointer(
                 ignoring: true,
-                child: CustomPaint(
-                  painter: WorldSceneryPainter(
-                    chapterId: item.chapter.id,
-                    biomeId: biomeId,
-                    isDark: isDark,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: WorldSceneryPainter(
+                      chapterId: item.chapter.id,
+                      biomeId: biomeId,
+                      isDark: isDark,
+                    ),
                   ),
                 ),
               ),

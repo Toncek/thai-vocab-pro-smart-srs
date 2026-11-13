@@ -86,76 +86,78 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
 
   Widget _buildMascotImage() {
     final assetName = _getAssetForState();
-    return AnimatedBuilder(
-      animation: Listenable.merge(
-          [_idleController, _jumpController, _shakeController]),
-      builder: (context, child) {
-        double dy = 0;
-        double dx = 0;
-        double scaleY = 1.0 + (_idleController.value * 0.05);
-        double scaleX = 1.0;
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: Listenable.merge(
+            [_idleController, _jumpController, _shakeController]),
+        builder: (context, child) {
+          double dy = 0;
+          double dx = 0;
+          double scaleY = 1.0 + (_idleController.value * 0.05);
+          double scaleX = 1.0;
 
-        if (widget.state == MascotState.jumping) {
-          final jumpValue = sin(_jumpController.value * pi);
-          dy = -jumpValue * 40;
-          scaleY = 1.0 + (jumpValue * 0.1);
-          scaleX = 1.0 - (jumpValue * 0.1);
-        } else if (widget.state == MascotState.mistake) {
-          final shakeValue = sin(_shakeController.value * pi * 3);
-          dx = shakeValue * 10;
-        }
+          if (widget.state == MascotState.jumping) {
+            final jumpValue = sin(_jumpController.value * pi);
+            dy = -jumpValue * 40;
+            scaleY = 1.0 + (jumpValue * 0.1);
+            scaleX = 1.0 - (jumpValue * 0.1);
+          } else if (widget.state == MascotState.mistake) {
+            final shakeValue = sin(_shakeController.value * pi * 3);
+            dx = shakeValue * 10;
+          }
 
-        return Transform.translate(
-          offset: Offset(dx, dy),
-          child: Transform.scale(
-            scaleX: scaleX,
-            scaleY: scaleY,
-            alignment: Alignment.bottomCenter,
-            child: child,
-          ),
-        );
-      },
-      child: widget.showBadge
-          ? Container(
-              width: widget.size,
-              height: widget.size,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFFFEF3C7),
-                border: Border.all(
-                  color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+          return Transform.translate(
+            offset: Offset(dx, dy),
+            child: Transform.scale(
+              scaleX: scaleX,
+              scaleY: scaleY,
+              alignment: Alignment.bottomCenter,
+              child: child,
+            ),
+          );
+        },
+        child: widget.showBadge
+            ? Container(
+                width: widget.size,
+                height: widget.size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFFEF3C7),
+                  border: Border.all(
+                    color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
+                    width: 2,
                   ),
-                ],
-              ),
-              child: ClipOval(
-                child: Padding(
-                  padding: EdgeInsets.all(widget.size * 0.15),
-                  child: FittedBox(
-                    fit: BoxFit.contain,
-                    child: Image.asset(
-                      assetName,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const Icon(Icons.pets, size: 64, color: Colors.grey),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Padding(
+                    padding: EdgeInsets.all(widget.size * 0.15),
+                    child: FittedBox(
+                      fit: BoxFit.contain,
+                      child: Image.asset(
+                        assetName,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(Icons.pets, size: 64, color: Colors.grey),
+                      ),
                     ),
                   ),
                 ),
+              )
+            : Image.asset(
+                assetName,
+                height: widget.size,
+                width: widget.size,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.pets, size: 64, color: Colors.grey),
               ),
-            )
-          : Image.asset(
-              assetName,
-              height: widget.size,
-              width: widget.size,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) =>
-                  const Icon(Icons.pets, size: 64, color: Colors.grey),
-            ),
+      ),
     );
   }
 

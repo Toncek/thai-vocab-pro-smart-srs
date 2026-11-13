@@ -10,6 +10,7 @@ import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/script_mastery_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class WordIntroCard extends ConsumerStatefulWidget {
   final Word word;
@@ -98,9 +99,9 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                         widget.word.skph.isNotEmpty
                             ? widget.word.skph
                             : widget.word.czph,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 18,
-                            color: Colors.grey,
+                            color: context.themeTextSecondary,
                             fontStyle: FontStyle.italic),
                         textAlign: TextAlign.center,
                       ),
@@ -119,9 +120,9 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                                 widget.word.skph.isNotEmpty
                                     ? widget.word.skph
                                     : widget.word.czph,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 18,
-                                    color: Colors.grey,
+                                    color: context.themeTextSecondary,
                                     fontStyle: FontStyle.italic),
                                 textAlign: TextAlign.center,
                               ),
@@ -169,18 +170,18 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                             if (cons != null) {
                               final lang = ref.read(languageProvider);
                               final clsStr = cons.localizedClass(lang);
-                              Color clsColor = Colors.blue;
+                              Color clsColor = context.thaiColors.midClass;
                               final lower = clsStr.toLowerCase();
                               if (lower.contains('stredná') ||
                                   lower.contains('střední')) {
-                                clsColor = const Color(0xFF2E8B57);
+                                clsColor = context.thaiColors.midClass;
                               }
                               if (lower.contains('vysoká')) {
-                                clsColor = const Color(0xFF0288D1);
+                                clsColor = context.thaiColors.highClass;
                               }
                               if (lower.contains('nízka') ||
                                   lower.contains('nízká')) {
-                                clsColor = const Color(0xFFF57C00);
+                                clsColor = context.thaiColors.lowClass;
                               }
 
                               return Column(
@@ -211,25 +212,25 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 12, vertical: 6),
                                       decoration: BoxDecoration(
-                                        color: Colors.orange
+                                        color: context.thaiColors.lowClass
                                             .withValues(alpha: 0.15),
                                         borderRadius: BorderRadius.circular(16),
                                         border: Border.all(
-                                            color: Colors.orange
+                                            color: context.thaiColors.lowClass
                                                 .withValues(alpha: 0.5)),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(
+                                          Icon(
                                               Icons.warning_amber_rounded,
                                               size: 16,
-                                              color: Colors.orange),
+                                              color: context.thaiColors.lowClass),
                                           const SizedBox(width: 6),
                                           Text(
                                             AppTexts.lookAlikeAlert(lang),
-                                            style: const TextStyle(
-                                                color: Colors.orange,
+                                            style: TextStyle(
+                                                color: context.thaiColors.lowClass,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 12),
                                           ),

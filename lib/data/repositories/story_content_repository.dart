@@ -12,6 +12,8 @@ final storyContentRepositoryProvider = Provider<StoryContentRepository>((ref) {
 
 class StoryContentRepository {
   StoryCurriculum? _curriculum;
+  String? _loadError;
+  List<String> _validationErrors = const [];
 
   final Map<String, StoryAct> _actsById = {};
   final Map<int, StoryAct> _actsByChapterId = {};
@@ -26,6 +28,13 @@ class StoryContentRepository {
 
   StoryCurriculum? get curriculum => _curriculum;
   bool get isLoaded => _curriculum != null;
+  String? get loadError => _loadError;
+  List<String> get validationErrors => _validationErrors;
+  bool get hasErrors => _loadError != null || _validationErrors.isNotEmpty;
+  int get populatedSceneCount => scenes
+      .where((s) => s.openingLineIds.isNotEmpty || s.questionIds.isNotEmpty)
+      .length;
+  int get emptySceneCount => scenes.length - populatedSceneCount;
 
   List<StoryAct> get acts => _curriculum?.acts ?? [];
   List<StoryNpc> get npcs => _curriculum?.npcs ?? [];
@@ -33,6 +42,8 @@ class StoryContentRepository {
   List<StoryScene> get scenes => _curriculum?.scenes ?? [];
 
   Future<void> load({String? jsonString}) async {
+    _loadError = null;
+    _validationErrors = const [];
     try {
       final rawJson = jsonString ??
           await rootBundle.loadString('assets/story_curriculum.json');
@@ -41,11 +52,13 @@ class StoryContentRepository {
       final parsed = StoryCurriculum.fromJson(decoded);
       _populate(parsed);
     } catch (e, st) {
+      _loadError = 'Story content failed to load';
       debugPrint('StoryContentRepository load error: $e\n$st');
     }
   }
 
   void loadCurriculum(StoryCurriculum curriculum) {
+    _loadError = null;
     _populate(curriculum);
   }
 
@@ -96,6 +109,12 @@ class StoryContentRepository {
 
     for (final art in parsed.journalArtifacts) {
       _artifactsById[art.id] = art;
+    }
+
+    _validationErrors = List.unmodifiable(validate());
+    if (_validationErrors.isNotEmpty) {
+      debugPrint(
+          'StoryContentRepository validation issues: $_validationErrors');
     }
   }
 

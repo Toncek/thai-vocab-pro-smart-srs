@@ -11,7 +11,6 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/access_tier.dart';
 import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
-import 'package:thajcina/ui/screens/paywall_screen.dart';
 import 'dart:async';
 
 import 'package:thajcina/ui/theme/app_theme.dart';
@@ -316,7 +315,7 @@ class AboutScreen extends ConsumerWidget {
                         contentPadding: EdgeInsets.zero,
                       ),
                       ListTile(
-                        title: Text('Otestovať thajský hlas',
+                        title: Text(AppTexts.testThaiVoice(lang),
                             style:
                                 Theme.of(context).textTheme.bodyLarge?.copyWith(
                                       color: context.themeTextPrimary,
@@ -326,7 +325,7 @@ class AboutScreen extends ConsumerWidget {
                         onTap: () {
                           ref.read(ttsServiceProvider).speak('สวัสดีครับ');
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Hlas otestovaný!')),
+                            SnackBar(content: Text(AppTexts.voiceTested(lang))),
                           );
                         },
                         contentPadding: EdgeInsets.zero,
@@ -864,32 +863,6 @@ class _SubscriptionCardState extends State<_SubscriptionCard> {
                 ),
               ],
             ),
-            if (!widget.isPremium) ...[
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PaywallScreen(
-                          source: 'settings',
-                          requiredTier: widget.billing.tier == AccessTier.free
-                              ? AccessTier.core
-                              : AccessTier.premium,
-                        ),
-                      ),
-                    );
-                  },
-                  child: Text(widget.lang == 'en'
-                      ? 'View options'
-                      : (widget.lang == 'sk'
-                          ? 'Zobraziť možnosti'
-                          : 'Zobrazit možnosti')),
-                ),
-              ),
-            ],
           ],
         ),
       ),

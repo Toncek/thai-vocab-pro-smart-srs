@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
@@ -9,6 +10,22 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/cloud_backup_model.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/google_auth_service.dart';
+
+class BackupRestoreReport {
+  final int restoredCount;
+  final int skippedCount;
+  final List<String> warnings;
+
+  const BackupRestoreReport({
+    required this.restoredCount,
+    required this.skippedCount,
+    this.warnings = const [],
+  });
+
+  @override
+  String toString() =>
+      'BackupRestoreReport(restoredCount: $restoredCount, skippedCount: $skippedCount, warnings: $warnings)';
+}
 
 final cloudBackupServiceProvider = Provider<CloudBackupService>((ref) {
   return CloudBackupService(
@@ -119,7 +136,12 @@ class CloudBackupService {
 
   /// Restores progress from [model] with backwards-compatibility for schemaVersion 1
   /// and atomic FK-validated database transactions.
-  Future<void> restoreFromBackupModel(CloudBackupModel model) async {
+  Future<BackupRestoreReport> restoreFromBackupModel(
+      CloudBackupModel model) async {
+    int restoredCount = 0;
+    int skippedCount = 0;
+    final List<String> warnings = [];
+
     // 1. Restore database progress in an atomic transaction
     await _db.transaction(() async {
       final validWords =
@@ -147,8 +169,16 @@ class CloudBackupService {
           final data = CardProgressData.fromJson(cardJson);
           if (validWordIds.isEmpty || validWordIds.contains(data.wordId)) {
             await _db.into(_db.cardProgress).insertOnConflictUpdate(data);
+            restoredCount++;
+          } else {
+            skippedCount++;
+            warnings.add(
+                'Skipped cardProgress with invalid wordId: ${data.wordId}');
           }
-        } catch (_) {}
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore cardProgress record: $e');
+        }
       }
 
       for (var rawSentence in model.sentenceProgress) {
@@ -163,8 +193,16 @@ class CloudBackupService {
           if (validSentenceIds.isEmpty ||
               validSentenceIds.contains(data.sentenceId)) {
             await _db.into(_db.sentenceProgress).insertOnConflictUpdate(data);
+            restoredCount++;
+          } else {
+            skippedCount++;
+            warnings.add(
+                'Skipped sentenceProgress with invalid sentenceId: ${data.sentenceId}');
           }
-        } catch (_) {}
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore sentenceProgress record: $e');
+        }
       }
 
       for (var rawScript in model.scriptProgress) {
@@ -172,7 +210,11 @@ class CloudBackupService {
           final scriptJson = Map<String, dynamic>.from(rawScript);
           final data = ScriptProgressData.fromJson(scriptJson);
           await _db.into(_db.scriptProgress).insertOnConflictUpdate(data);
-        } catch (_) {}
+          restoredCount++;
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore scriptProgress record: $e');
+        }
       }
 
       for (var rawStory in model.storyProgress) {
@@ -187,8 +229,16 @@ class CloudBackupService {
           if (validChapterIds.isEmpty ||
               validChapterIds.contains(data.chapterId)) {
             await _db.into(_db.storyProgress).insertOnConflictUpdate(data);
+            restoredCount++;
+          } else {
+            skippedCount++;
+            warnings.add(
+                'Skipped storyProgress with invalid chapterId: ${data.chapterId}');
           }
-        } catch (_) {}
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore storyProgress record: $e');
+        }
       }
 
       for (var rawAffinity in model.npcAffinity) {
@@ -199,7 +249,11 @@ class CloudBackupService {
           affJson['updatedAt'] ??= DateTime.now().toIso8601String();
           final data = NpcAffinityData.fromJson(affJson);
           await _db.into(_db.npcAffinity).insertOnConflictUpdate(data);
-        } catch (_) {}
+          restoredCount++;
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore npcAffinity record: $e');
+        }
       }
 
       for (var rawJournal in model.storyJournalEntries) {
@@ -212,8 +266,16 @@ class CloudBackupService {
             await _db
                 .into(_db.storyJournalEntries)
                 .insertOnConflictUpdate(data);
+            restoredCount++;
+          } else {
+            skippedCount++;
+            warnings.add(
+                'Skipped storyJournalEntry with invalid chapterId: ${data.chapterId}');
           }
-        } catch (_) {}
+        } catch (e) {
+          skippedCount++;
+          warnings.add('Failed to restore storyJournalEntry record: $e');
+        }
       }
     });
 
@@ -279,7 +341,10 @@ class CloudBackupService {
         if (decoded is List) {
           parsedNodes = decoded.map((e) => e.toString()).toList();
         }
-      } catch (_) {}
+      } catch (e) {
+        skippedCount++;
+        warnings.add('Failed to parse completedNodes JSON: $e');
+      }
     }
     if (parsedNodes.isNotEmpty) {
       await prefs.setStringList(
@@ -288,6 +353,12 @@ class CloudBackupService {
 
     await prefs.setString(lastBackupKey, model.timestamp);
     _ref?.invalidate(appSettingsStateProvider);
+
+    return BackupRestoreReport(
+      restoredCount: restoredCount,
+      skippedCount: skippedCount,
+      warnings: warnings,
+    );
   }
 
   Future<void> backupToDrive() async {
@@ -321,7 +392,8 @@ class CloudBackupService {
         await driveApi.files.create(driveFile, uploadMedia: media);
       }
       restSucceeded = true;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Google Drive REST backup failed, falling back to channel: $e');
       restSucceeded = false;
     }
 
@@ -340,7 +412,7 @@ class CloudBackupService {
     await prefs.setString(lastBackupKey, model.timestamp);
   }
 
-  Future<void> restoreFromDrive() async {
+  Future<BackupRestoreReport> restoreFromDrive() async {
     final user = _authService.currentUser;
     if (user == null) {
       throw Exception('User is not signed in.');
@@ -365,7 +437,8 @@ class CloudBackupService {
         }
         fileContent = utf8.decode(bytes);
       }
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Google Drive REST restore failed, falling back to channel: $e');
       fileContent = null;
     }
 
@@ -381,6 +454,6 @@ class CloudBackupService {
     final jsonMap = jsonDecode(fileContent) as Map<String, dynamic>;
     final model = CloudBackupModel.fromJson(jsonMap);
 
-    await restoreFromBackupModel(model);
+    return await restoreFromBackupModel(model);
   }
 }

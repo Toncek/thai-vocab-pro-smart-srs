@@ -277,7 +277,9 @@ void main() {
         },
       );
 
-      await backupService.restoreFromBackupModel(v1Model);
+      final report = await backupService.restoreFromBackupModel(v1Model);
+      expect(report.restoredCount, equals(1));
+      expect(report.skippedCount, equals(0));
 
       // Verify DB progress updated
       final updatedProg = await (db.select(db.cardProgress)
@@ -293,6 +295,127 @@ void main() {
       expect(prefs.getBool(AppSettingsState.showPhoneticsKey), isTrue);
       expect(prefs.getStringList(AppSettingsState.completedNodesKey),
           equals(['chapter_1_node_0', 'chapter_1_node_1', 'chapter_1_node_2']));
+    });
+
+    test(
+        'restoreFromBackupModel handles malformed and invalid FK records accurately',
+        () async {
+      await db.into(db.sentences).insert(
+            const SentencesCompanion(
+              id: Value(501),
+              contentKey: Value('s_01_501'),
+              sourceId: Value('s_01_501'),
+              chapterId: Value(1),
+              th: Value('สวัสดีครับ'),
+              cz: Value('ahoj'),
+              sk: Value('ahoj'),
+            ),
+          );
+
+      final modelWithCorruptRecords = CloudBackupModel(
+        schemaVersion: 2,
+        timestamp: '2026-11-13T10:00:00.000Z',
+        cardProgress: [
+          // 1. Valid card (wordId 101 exists)
+          {
+            'wordId': 101,
+            'easeFactor': 2.5,
+            'interval': 5,
+            'repetitions': 3,
+            'nextReviewDate': DateTime.now().toIso8601String(),
+            'isHidden': false,
+            'lastRating': 3,
+          },
+          // 2. Malformed card
+          {
+            'wordId': 'not_an_int',
+            'easeFactor': 'invalid',
+          },
+          // 3. Orphaned / invalid FK card (wordId 9999 does not exist)
+          {
+            'wordId': 9999,
+            'easeFactor': 2.5,
+            'interval': 1,
+            'repetitions': 1,
+            'nextReviewDate': DateTime.now().toIso8601String(),
+          },
+        ],
+        sentenceProgress: [
+          // 4. Valid sentence (sentenceId 501 exists)
+          {
+            'sentenceId': 501,
+            'easeFactor': 2.5,
+            'interval': 2,
+            'repetitions': 1,
+            'nextReviewDate': DateTime.now().toIso8601String(),
+          },
+          // 5. Malformed sentence
+          {
+            'sentenceId': 'invalid',
+          },
+          // 6. Invalid FK sentence (sentenceId 9999 does not exist)
+          {
+            'sentenceId': 9999,
+            'easeFactor': 2.5,
+            'interval': 1,
+            'repetitions': 1,
+            'nextReviewDate': DateTime.now().toIso8601String(),
+          },
+        ],
+        scriptProgress: [
+          // 7. Malformed script progress
+          {
+            'charId': 12345,
+            'readingEaseFactor': 'not_a_double',
+          },
+        ],
+        storyProgress: [
+          // 8. Invalid FK story progress (chapterId 9999 does not exist)
+          {
+            'chapterId': 9999,
+            'nodeIndex': 0,
+            'status': 'completed',
+          },
+        ],
+        npcAffinity: [],
+        storyJournalEntries: [],
+        streak: {'streak_count': 7},
+        settings: {
+          // 9. Malformed completed_nodes JSON
+          AppSettingsState.completedNodesKey: '{invalid json',
+        },
+      );
+
+      final report =
+          await backupService.restoreFromBackupModel(modelWithCorruptRecords);
+
+      expect(report.restoredCount, equals(2));
+      expect(report.skippedCount, equals(7));
+      expect(report.warnings.length, equals(7));
+
+      // Preserved valid rows in DB
+      final card = await (db.select(db.cardProgress)
+            ..where((p) => p.wordId.equals(101)))
+          .getSingle();
+      expect(card.interval, equals(5));
+      expect(card.repetitions, equals(3));
+
+      final sentence = await (db.select(db.sentenceProgress)
+            ..where((p) => p.sentenceId.equals(501)))
+          .getSingle();
+      expect(sentence.interval, equals(2));
+      expect(sentence.repetitions, equals(1));
+
+      // Invalid rows never made it into DB
+      final cardOrphan = await (db.select(db.cardProgress)
+            ..where((p) => p.wordId.equals(9999)))
+          .getSingleOrNull();
+      expect(cardOrphan, isNull);
+
+      final sentenceOrphan = await (db.select(db.sentenceProgress)
+            ..where((p) => p.sentenceId.equals(9999)))
+          .getSingleOrNull();
+      expect(sentenceOrphan, isNull);
     });
   });
 

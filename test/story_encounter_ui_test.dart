@@ -146,6 +146,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
 
       expect(answered, isTrue);
+      // TASK-007 regression: Dialogue runner must not prematurely complete the node.
+      final progress = await storyService.getStoryProgress(1, 0);
+      expect(progress?.status, isNot('completed'));
     });
 
     testWidgets('Translation toggle hides and reveals translation text',

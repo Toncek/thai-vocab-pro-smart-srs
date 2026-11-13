@@ -15,31 +15,34 @@
 
 ---
 
-## 1. Active & Needs-Verification Bugs (`BUG-001`..`BUG-023`)
+## 1. Active & Needs-Verification Bugs (`13` Remaining)
+
+### Defect Status Summary (`33` Total Tracked)
+
+| Priority | Active (`OPEN` / `PARTIAL` / `INVESTIGATE`) | Closed (`FIXED`) | Total |
+|---|---|---|---|
+| **P0** | 2 (`1 OPEN`, `1 INVESTIGATE`) | 1 | 3 |
+| **P1** | 2 (`1 OPEN`, `1 PARTIAL`) | 6 | 8 |
+| **P2** | 7 (`4 OPEN`, `3 PARTIAL`) | 3 | 10 |
+| **P3** | 2 (`1 OPEN`, `1 INVESTIGATE`) | 0 | 2 |
+| **Baseline Closed (`BUG-024..033`)** | 0 | 10 | 10 |
+| **Total** | **13** | **20** | **33** |
+
+### Active / Needs-Verification Defect Table
 
 | ID | Pri | Status | Title | Origin ID(s) | Linked Task |
 |---|---|---|---|---|---|
 | **BUG-001** | P0 | `OPEN` | 319 of 320 story scenes in `assets/story_curriculum.json` lack narrative content | Audit A `BUG-004` | `TASK-009` |
-| **BUG-002** | P0 | `OPEN` | Lesson screen renders blank `SizedBox.shrink()` fallback on unmapped/null branch | Audit A `BUG-006` | `TASK-004` |
 | **BUG-003** | P0 | `INVESTIGATE` | Release APK parity for Adventure Map & Alphabet Studio tabs unverified on device | Audit B `BUG-004` | `TASK-027` |
-| **BUG-004** | P1 | `OPEN` | Incomplete `AppTheme.darkTheme` (`displayMedium` omitted) breaks tone-game readability | Audit A `BUG-005` | `TASK-013` |
-| **BUG-005** | P1 | `OPEN` | Sentence SRS (`SentenceProgress`) does not govern `SentenceQuestion` selection | Audit A `BUG-007` | `TASK-010` |
-| **BUG-006** | P1 | `OPEN` | `MultiTurnDialogueRunner` commits `storyService.completeNode()` directly | Audit A `BUG-008` | `TASK-007` |
-| **BUG-007** | P1 | `OPEN` | `StoryContentRepository.load()` swallows errors and startup skips `validate()` | Audit A `BUG-017` | `TASK-008` |
-| **BUG-008** | P1 | `OPEN` | `CloudBackupService` restore catches exceptions silently (`empty catch (_) {}`) | Audit A `BUG-018` | `TASK-002` |
 | **BUG-009** | P1 | `PARTIAL` | `SyllableLegoGame` steps only `syllables.first` (no `1/N` multi-syllable stepper) | Audit B `BUG-006` | `TASK-005` |
-| **BUG-010** | P1 | `OPEN` | Hardcoded `#F57C00` Low-Class amber (`2.70:1`) & light-only surface collisions (`Colors.white`, `green.shade50`) | Audit B `BUG-013` | `TASK-013` |
 | **BUG-011** | P1 | `OPEN` | 33 Private-Use Area glyphs (`U+F706`, etc.) & upstream phonetic warning edge cases remain | Audit A `BUG-014`, Audit B `BUG-014` | `TASK-017` |
-| **BUG-012** | P2 | `OPEN` | Adventure Map locked-node feedback uses global `ScaffoldMessenger.showSnackBar` | Audit A `BUG-009` | `TASK-014` |
-| **BUG-013** | P2 | `OPEN` | `ToneStudioScreen` `TabBar` lacks `isScrollable: true` and clips on narrow screens | Audit A `BUG-010` | `TASK-015` |
-| **BUG-014** | P2 | `OPEN` | Hardcoded Slovak copy bypasses `AppTexts` across Map, Tone Studio, Dialogue, About & Alphabet sheets | Audit A `BUG-011`, Audit B `BUG-010` | `TASK-015` |
+| **BUG-014** | P2 | `PARTIAL` | Remaining hardcoded strings in `AlphabetStudioTabWidget` (`Map`/`ToneStudio`/`Dialogue`/`About` migrated to `AppTexts`) | Audit A `BUG-011`, Audit B `BUG-010` | `TASK-015` |
 | **BUG-015** | P2 | `OPEN` | Chapter 23 contains only 2 vocabulary words, weakening 4-node batching & distractors | Audit A `BUG-012` | `TASK-016` |
 | **BUG-016** | P2 | `OPEN` | Seven chapters share identical generic sentence sets | Audit A `BUG-013` | `TASK-016` |
 | **BUG-017** | P2 | `OPEN` | Biome background image paths referenced by story data do not exist on disk | Audit A `BUG-015` | `TASK-018` |
-| **BUG-018** | P2 | `OPEN` | Raw exception strings (`Error: $err` / `err.toString()`) shown in lesson & study error UI | Audit A `BUG-016` | `TASK-004` |
-| **BUG-019** | P2 | `OPEN` | Duplicate `FlashcardWidget` import, parallel `lib/widgets/` tree & dormant `PaywallScreen` route | Audit A `BUG-019`, Audit B `BUG-011` | `TASK-019`, `TASK-020` |
+| **BUG-019** | P2 | `PARTIAL` | Duplicate `FlashcardWidget` import & parallel `lib/widgets/` tree (`PaywallScreen` route removed from `AboutScreen`) | Audit A `BUG-019`, Audit B `BUG-011` | `TASK-019`, `TASK-020` |
 | **BUG-020** | P2 | `PARTIAL` | `CharacterTracingWidget` still uses heuristic start points instead of curated per-glyph paths | Audit B `BUG-009` | `TASK-001` |
-| **BUG-021** | P2 | `OPEN` | Tracing modal button density & missing service/ViewModel unit tests | Audit B `BUG-015` | `TASK-001`, `TASK-022`, `TASK-023` |
+| **BUG-021** | P2 | `OPEN` | Tracing modal button density & missing service/`SmartStudyViewModel` unit tests | Audit B `BUG-015` | `TASK-001`, `TASK-022`, `TASK-023` |
 | **BUG-022** | P3 | `INVESTIGATE` | Confirm release APK builds suppress `DEBUG` ribbon | Audit A `BUG-020` | `TASK-027` |
 | **BUG-023** | P3 | `OPEN` | `MatchPairsGame` leaves excessive unused vertical space on taller screens | Audit A `BUG-021` | `TASK-006` |
 
@@ -53,68 +56,72 @@
 - **Evidence:** Python check on `assets/story_curriculum.json` confirms 320 scene shells exist, but only `ch01_node0_arrival_greeting` has dialogue (`2` lines, `1` question, `2` choices, `1` artifact).
 - **Task:** `TASK-009`.
 
-#### BUG-002 — Lesson Screen Renders Blank `SizedBox.shrink()` Fallback (`P0`, `OPEN`)
-- **Evidence:** `lib/ui/screens/game_lesson_screen.dart:326` returns `const SizedBox.shrink()` on fallback paths instead of a visible recoverable UI state.
-- **Task:** `TASK-004`.
-
 #### BUG-003 — Release APK Tab Parity Needs Device Verification (`P0`, `INVESTIGATE`)
 - **Evidence:** Source navigation renders Adventure Map and Alphabet Studio cleanly in unit/static checks; Audit B reported blank/missing tabs in an older release build. Cannot confirm/refute without running `flutter build apk --release` on device.
 - **Task:** `TASK-027`.
-
-#### BUG-004 — Incomplete `AppTheme.darkTheme` TextTheme (`P1`, `OPEN`)
-- **Evidence:** `lib/ui/theme/app_theme.dart:194-218` overrides only `displayLarge`, `headlineMedium`, `titleLarge`, `bodyLarge`, and `bodyMedium`. `lib/widgets/tone_discrimination_game_widget.dart:102` consumes `displayMedium`, causing dark-on-dark typography issues in Dark Mode.
-- **Task:** `TASK-013`.
-
-#### BUG-005 — Sentence Selection Ignores `SentenceProgress` SRS Schedule (`P1`, `OPEN`)
-- **Evidence:** `lib/ui/view_models/game_lesson_view_model.dart:271-287` queues `SentenceQuestion` items in node 2 directly from chapter sentences without querying `due`/`new`/`reviewable` SRS schedules.
-- **Task:** `TASK-010`.
-
-#### BUG-006 — `MultiTurnDialogueRunner` Commits `completeNode()` Directly (`P1`, `OPEN`)
-- **Evidence:** `lib/ui/widgets/games/multi_turn_dialogue_runner.dart:111-116` calls `storyServiceProvider.completeNode()` inside `_onQuestionResolved()`, splitting completion authority away from `GameLessonViewModel`.
-- **Task:** `TASK-007`.
-
-#### BUG-007 — Swallowed Errors & Missing `validate()` in `StoryContentRepository` (`P1`, `OPEN`)
-- **Evidence:** `lib/data/repositories/story_content_repository.dart:43-45` catches load errors quietly, and `lib/main.dart` does not execute `validate()` after loading.
-- **Task:** `TASK-008`.
-
-#### BUG-008 — Silent Catch Blocks in `CloudBackupService` (`P1`, `OPEN`)
-- **Evidence:** `lib/services/cloud_backup_service.dart` (`:151-216`, `:282`, `:324`, `:368`) contains empty `catch (_) {}` blocks that skip malformed restore records without warning counts.
-- **Task:** `TASK-002`.
 
 #### BUG-009 — `SyllableLegoGame` Missing Multi-Syllable `1/N` Stepper (`P1`, `PARTIAL`)
 - **Evidence:** Spatial Compass (`_buildSpatialCompass` at `:210`) and tap-to-undo (`:366-377`) are implemented in `lib/ui/widgets/games/syllable_lego_game.dart`, but the game still operates only on `_syllables.first` and uses raw `Colors.grey`/`Colors.blue`/`Colors.orange`.
 - **Task:** `TASK-005`.
 
-#### BUG-010 — Hardcoded Low-Class Amber & Light-Surface Collisions (`P1`, `OPEN`)
-- **Evidence:** `Color(0xFFF57C00)` in `word_intro_card.dart:183` & `syllable_xray_widget.dart:60-97`; `Colors.green.shade50`/`Colors.red.shade50` in `multi_turn_dialogue_runner.dart:395-396`; hardcoded `Colors.white`/`Colors.black54` on `adventure_map_tab.dart:855-865` & `word_intro_card` / `syllable_lego_game`.
-- **Task:** `TASK-013`.
-
 #### BUG-011 — 33 Private-Use Area Glyphs & Phonetic Edge Warnings (`P1`, `OPEN`)
 - **Evidence:** `docs/PUA_GLYPH_REPORT.json` records `33` PUA codepoints (including `U+F706` in `chapter_19.json`, `chapter_26.json`, `chapter_27.json`, `chapter_31.json`, `chapter_32.json`).
 - **Task:** `TASK-017`.
 
-#### BUG-012 .. BUG-023 Summary Traceability
-- **BUG-012 (`TASK-014`):** `adventure_map_tab.dart:468,485` calls `ScaffoldMessenger.of(context).showSnackBar`.
-- **BUG-013 (`TASK-015`):** `tone_studio_screen.dart:69-78` uses non-scrollable `TabBar`.
-- **BUG-014 (`TASK-015`):** Hardcoded Slovak strings in `adventure_map_tab.dart:176,217,259`, `multi_turn_dialogue_runner.dart:358,371`, `about_screen.dart:319,329`, `tone_studio_screen.dart`, and `alphabet_studio_tab.dart`.
-- **BUG-015 (`TASK-016`):** `assets/chapters/chapter_23.json` contains `2` words and `5` sentences.
-- **BUG-016 (`TASK-016`):** Seven chapter JSONs share identical generic sentences (per Audit A content audit).
-- **BUG-017 (`TASK-018`):** Story biome image paths have no corresponding bundled image files.
-- **BUG-018 (`TASK-004`):** `game_lesson_screen.dart:207` (`Text('Error: $err')`) and `smart_study_screen.dart:103` (`err.toString()`).
-- **BUG-019 (`TASK-019`, `TASK-020`):** `SmartStudyScreen` imports `study_screen.dart` (`FlashcardWidget` duplication with `lib/ui/widgets/flashcard_widget.dart`), `10` widgets remain in `lib/widgets/`, and `about_screen.dart:876` navigates to `PaywallScreen` despite 100% free `ChapterAccessService`.
-- **BUG-020 (`TASK-001`):** `CharacterTracingWidget` heuristic start points lack curated per-character waypoint arrays.
-- **BUG-021 (`TASK-001`, `TASK-022`, `TASK-023`):** Streamline tracing modal actions and add tests for untested services (`AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`) & ViewModels (`GameLessonViewModel`, `SmartStudyViewModel`).
-- **BUG-022 (`TASK-027`):** Verify no `DEBUG` ribbon appears in release APK builds.
-- **BUG-023 (`TASK-006`):** `MatchPairsGame` (`lib/ui/widgets/games/match_pairs_game.dart`) leaves unnecessary vertical whitespace on tall viewports.
+#### BUG-014 — Hardcoded Slovak Copy Across Map, Tone Studio, Dialogue, About & Alphabet Sheets (`P2`, `PARTIAL`)
+- **Evidence:** Hardcoded copy migrated to `AppTexts` in `lib/utils/language_helper.dart` across Adventure Map (`Denník`, `Kam skočíme dnes?`), Tone Studio (`Tónové štúdio`, tabs, score feedback), Dialogue Runner (`Kontext dialógu`, `Vyberte vhodnú odpoveď:`), and About Screen (`Otestovať thajský hlas`, `Hlas otestovaný!`). Status is `PARTIAL` because remaining copy in `AlphabetStudioTabWidget` still requires localization cleanup.
+- **Task:** `TASK-015`.
+
+#### BUG-015 — Chapter 23 Vocabulary Deficit (`P2`, `OPEN`)
+- **Evidence:** `assets/chapters/chapter_23.json` contains only 2 words and 5 sentences, weakening 4-node batching and dynamic distractor pools.
+- **Task:** `TASK-016`.
+
+#### BUG-016 — Generic Sentence Duplication Across 7 Chapters (`P2`, `OPEN`)
+- **Evidence:** Seven chapter JSONs share identical generic sentences (per Audit A content audit).
+- **Task:** `TASK-016`.
+
+#### BUG-017 — Missing Biome Background Assets (`P2`, `OPEN`)
+- **Evidence:** Story biome image paths referenced in story metadata do not exist on disk in `assets/`.
+- **Task:** `TASK-018`.
+
+#### BUG-019 — Duplicate FlashcardWidget Import, Parallel lib/widgets/ Tree & Dormant Paywall Code (`P2`, `PARTIAL`)
+- **Evidence:** Dormant `PaywallScreen` route and billing buttons removed from `lib/ui/screens/about_screen.dart:867-893` (`TASK-020` done). Status is `PARTIAL` because duplicate `FlashcardWidget` import (`lib/widgets/flashcard_widget.dart` vs `lib/ui/widgets/flashcard_widget.dart`) and parallel `lib/widgets/` consolidation (`TASK-019`) remain open.
+- **Task:** `TASK-019` (`TASK-020` closed).
+
+#### BUG-020 — CharacterTracingWidget Heuristic Stroke Guides (`P2`, `PARTIAL`)
+- **Evidence:** Tracing canvas features scroll lock, `อ` carrier, and skip gating, but heuristic start points lack curated per-character waypoint arrays.
+- **Task:** `TASK-001`.
+
+#### BUG-021 — Tracing Modal Button Density & Missing Service/ViewModel Unit Tests (`P2`, `OPEN`)
+- **Evidence:** Tracing modal button density requires consolidation; service unit tests (`AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`) and `SmartStudyViewModel` tests pending (`GameLessonViewModel` tests added in `test/view_models/game_lesson_view_model_test.dart`).
+- **Task:** `TASK-001`, `TASK-022`, `TASK-023`.
+
+#### BUG-022 — Release APK DEBUG Ribbon Verification (`P3`, `INVESTIGATE`)
+- **Evidence:** Confirm release APK builds suppress `DEBUG` ribbon on physical device.
+- **Task:** `TASK-027`.
+
+#### BUG-023 — MatchPairsGame Vertical Balance (`P3`, `OPEN`)
+- **Evidence:** `MatchPairsGame` leaves excessive unused vertical whitespace on taller phone viewports.
+- **Task:** `TASK-006`.
 
 ---
 
-## 2. Verified Fixed Bugs (`BUG-024`..`BUG-033` — Closed)
+## 2. Verified Fixed Bugs (Closed)
 
-These findings from earlier audits have been verified fixed directly in source code (`2026-11-13`) and should not be re-filed unless a regression occurs:
+These findings have been verified fixed directly in source code (`2026-11-13`) and should not be re-filed unless a regression occurs:
 
 | ID | Former ID(s) | Fixed Defect | Verified Code Evidence |
 |---|---|---|---|
+| **BUG-002** | Audit A `BUG-006` | Lesson screen renders blank `SizedBox.shrink()` fallback on unmapped/null branch | `lib/ui/screens/game_lesson_screen.dart:368-391` renders `AppTexts.unsupportedLessonStep` recoverable UI with continue button instead of blank `SizedBox.shrink()`; verified in `test/ui/lesson_recovery_theme_test.dart` |
+| **BUG-004** | Audit A `BUG-005` | Incomplete `AppTheme.darkTheme` (`displayMedium` omitted) breaks tone-game readability | `lib/ui/theme/app_theme.dart:319-360` uses `ThemeData.dark().textTheme` and defines `displayMedium`, `displaySmall`, `headlineMedium`, `titleMedium`, `bodySmall`, etc.; verified in `test/ui/lesson_recovery_theme_test.dart` |
+| **BUG-005** | Audit A `BUG-007` | Sentence SRS (`SentenceProgress`) does not govern `SentenceQuestion` selection | `lib/ui/view_models/game_lesson_view_model.dart` prioritizes due `SentenceProgress`, then new sentences, excluding hidden entries; verified in `test/view_models/game_lesson_view_model_test.dart` |
+| **BUG-006** | Audit A `BUG-008` | `MultiTurnDialogueRunner` commits `storyService.completeNode()` directly | `lib/ui/widgets/games/multi_turn_dialogue_runner.dart:111` delegates completion via `onAnswer(true)`; node completion committed atomically in `GameLessonViewModel.submitAnswer`; verified in `test/story_encounter_ui_test.dart` |
+| **BUG-007** | Audit A `BUG-017` | Swallowed errors & missing `validate()` in `StoryContentRepository` | `lib/data/repositories/story_content_repository.dart` tracks `loadError`/`validationErrors` and runs `validate()` in `_populate()`; verified in `test/story_domain_test.dart` |
+| **BUG-008** | Audit A `BUG-018` | Silent catch blocks in `CloudBackupService` | `lib/services/cloud_backup_service.dart` returns `BackupRestoreReport` tracking `restoredCount`, `skippedCount`, and `warnings` across restore loops; verified in `test/services/cloud_backup_service_test.dart` |
+| **BUG-010** | Audit B `BUG-013` | Hardcoded Low-Class amber (`2.70:1`) & light-surface collisions | `lib/ui/theme/app_theme.dart:47-195` adds `ThaiLinguisticColors` (`thaiLight`/`thaiDark` with WCAG-AA `#B45309`/`#FBBF24`, `correctBg`/`wrongBg`); migrated `word_intro_card.dart`, `syllable_xray_widget.dart`, `multi_turn_dialogue_runner.dart`, `game_lesson_screen.dart`; verified in `test/ui/lesson_recovery_theme_test.dart` |
+| **BUG-012** | Audit A `BUG-009` | Adventure Map locked-node feedback uses global `ScaffoldMessenger.showSnackBar` | `lib/ui/screens/tabs/adventure_map_tab.dart` replaced global snackbars with scoped dismissible `_lockedNodeBannerMessage` banner; verified in `test/widget_test.dart` |
+| **BUG-013** | Audit A `BUG-010` | `ToneStudioScreen` `TabBar` lacks `isScrollable: true` and clips on narrow screens | `lib/ui/screens/tone_studio_screen.dart` sets `isScrollable: true` and `tabAlignment: TabAlignment.start`; verified in `test/ui/tone_studio_localization_test.dart` |
+| **BUG-018** | Audit A `BUG-016` | Raw exception strings (`Error: $err` / `err.toString()`) shown in lesson & study error UI | `lib/ui/screens/game_lesson_screen.dart` and `lib/ui/screens/smart_study_screen.dart` render localized `AppTexts.lessonLoadError` / `studyLoadError` with Retry/Back controls; verified in `test/ui/lesson_recovery_theme_test.dart` |
 | **BUG-024** | Audit A `BUG-001` | Legacy sentence reconciliation skipped at startup | `lib/main.dart:77-90` (`legacy_sentences_reconciled_v6` + `reconcileLegacySentences()`) |
 | **BUG-025** | Audit A `BUG-002` | Opening reference sheets granted reading mastery | `_markMastered()` removed in `alphabet_studio_tab.dart`; `_ReadingRecallQuiz` added |
 | **BUG-026** | Audit A `BUG-003`, Audit B `BUG-001`, `BUG-009` | Tracing scroll interference, skip mastery leak, missing `อ` carrier | `Listener` + `NeverScrollableScrollPhysics()`, `enableDrag: false`, skip `onAnswer(false)`, `isDependentVowel` `อ` carrier, `StrokeAssessment.evaluate` in `character_tracing_widget.dart` |
