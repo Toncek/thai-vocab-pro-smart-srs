@@ -6,8 +6,8 @@ import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
-
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class SyllableLegoGame extends ConsumerStatefulWidget {
   final List<Word>? chapterWords;
@@ -15,18 +15,20 @@ class SyllableLegoGame extends ConsumerStatefulWidget {
   final SyllableBreakdown? explicitSyllable;
   final Function(bool) onAnswer;
 
-  const SyllableLegoGame(
-      {super.key,
-      this.word,
-      this.explicitSyllable,
-      this.chapterWords,
-      required this.onAnswer});
+  const SyllableLegoGame({
+    super.key,
+    this.word,
+    this.explicitSyllable,
+    this.chapterWords,
+    required this.onAnswer,
+  });
 
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
 }
 
 class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
+  int _currentSyllableIndex = 0;
   String? _highlightedSlot;
   bool _isShowingFeedback = false;
   bool _isJaekLookMode = false;
@@ -41,19 +43,17 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   List<String> _availablePieces = [];
   late SyllableBreakdown _targetSyllable;
 
-  @override
-  void initState() {
-    super.initState();
-    _setupGame();
-  }
-
-  void _setupGame() {
+  List<SyllableBreakdown> get _allSyllables {
     if (widget.explicitSyllable != null) {
-      _targetSyllable = widget.explicitSyllable!;
-    } else if (widget.word != null) {
-      final syllables = widget.word!.parsedSyllables;
-      if (syllables.isEmpty) {
-        _targetSyllable = SyllableBreakdown(
+      return [widget.explicitSyllable!];
+    }
+    if (widget.word != null) {
+      final parsed = widget.word!.parsedSyllables;
+      if (parsed.isNotEmpty) {
+        return parsed;
+      }
+      return [
+        SyllableBreakdown(
           rawSyllable: widget.word!.th,
           initialConsonant: widget.word!.th,
           vowelPattern: '',
@@ -62,20 +62,51 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           transcribedSyllable: widget.word!.skph.isNotEmpty
               ? widget.word!.skph
               : widget.word!.czph,
-        );
-      } else {
-        _targetSyllable = syllables.first;
-      }
-    } else {
-      _targetSyllable = SyllableBreakdown(
+        )
+      ];
+    }
+    return [
+      SyllableBreakdown(
         rawSyllable: '',
         initialConsonant: '',
         vowelPattern: '',
         finalConsonant: '',
         toneMark: '',
         transcribedSyllable: '',
-      );
+      )
+    ];
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _setupGame();
+  }
+
+  @override
+  void didUpdateWidget(covariant SyllableLegoGame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.word?.id != oldWidget.word?.id ||
+        widget.explicitSyllable != oldWidget.explicitSyllable) {
+      _currentSyllableIndex = 0;
+      _setupGame();
     }
+  }
+
+  void _setupGame() {
+    _slots['initial'] = null;
+    _slots['vowel'] = null;
+    _slots['final'] = null;
+    _slots['tone'] = null;
+    _highlightedSlot = null;
+    _isShowingFeedback = false;
+    _isJaekLookMode = false;
+
+    final syllables = _allSyllables;
+    if (_currentSyllableIndex >= syllables.length) {
+      _currentSyllableIndex = 0;
+    }
+    _targetSyllable = syllables[_currentSyllableIndex];
 
     _availablePieces = [];
     if (_targetSyllable.initialConsonantChar.isNotEmpty) {
@@ -91,8 +122,12 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
       _availablePieces.add(_targetSyllable.toneMark);
     }
 
-    _availablePieces.add('ด');
-    _availablePieces.add('เ');
+    if (!_availablePieces.contains('ด')) {
+      _availablePieces.add('ด');
+    }
+    if (!_availablePieces.contains('เ')) {
+      _availablePieces.add('เ');
+    }
 
     // Detect Jaek Look Mode (if multiple words share the same vowel+final+tone)
     if (widget.chapterWords != null && widget.chapterWords!.length > 1) {
@@ -139,8 +174,49 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     _availablePieces.shuffle();
   }
 
+  void _placePiece(String piece) {
+    setState(() {
+      if (_targetSyllable.initialConsonantChar == piece &&
+          _slots['initial'] == null) {
+        _slots['initial'] = piece;
+        _availablePieces.remove(piece);
+      } else if (_targetSyllable.vowelPatternChar == piece &&
+          _slots['vowel'] == null) {
+        _slots['vowel'] = piece;
+        _availablePieces.remove(piece);
+      } else if (_targetSyllable.finalConsonantChar == piece &&
+          _slots['final'] == null) {
+        _slots['final'] = piece;
+        _availablePieces.remove(piece);
+      } else if (_targetSyllable.toneMark == piece &&
+          _slots['tone'] == null) {
+        _slots['tone'] = piece;
+        _availablePieces.remove(piece);
+      } else {
+        // Place in first empty visible slot
+        for (final entry in _slots.entries) {
+          if (entry.value == null && _isSlotVisible(entry.key)) {
+            _slots[entry.key] = piece;
+            _availablePieces.remove(piece);
+            break;
+          }
+        }
+      }
+    });
+  }
+
+  bool _isSlotVisible(String type) {
+    if (type == 'initial') return true;
+    if (type == 'tone') return _targetSyllable.toneMark.isNotEmpty;
+    if (type == 'final') return _targetSyllable.finalConsonantChar.isNotEmpty;
+    if (type == 'vowel') return _targetSyllable.vowelPatternChar.isNotEmpty;
+    return false;
+  }
+
   void _checkAnswer() async {
+    if (_isShowingFeedback) return;
     setState(() => _isShowingFeedback = true);
+
     bool correct = true;
     if (_targetSyllable.initialConsonantChar.isNotEmpty &&
         _slots['initial'] != _targetSyllable.initialConsonantChar) {
@@ -160,6 +236,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
 
     if (!correct) {
+      if (mounted) setState(() => _isShowingFeedback = false);
       widget.onAnswer(false);
       return;
     }
@@ -182,57 +259,125 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
 
     await Future.delayed(const Duration(milliseconds: 800));
-    if (mounted) widget.onAnswer(true);
+    if (!mounted) return;
+
+    if (_currentSyllableIndex + 1 < _allSyllables.length) {
+      setState(() {
+        _currentSyllableIndex++;
+        _setupGame();
+      });
+    } else {
+      widget.onAnswer(true);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(AppTexts.syllableLegoTitle(ref.read(languageProvider)),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 8),
-        if (widget.word != null)
-          Text(
-              '${AppTexts.howToWrite(ref.read(languageProvider))} ${AppTexts.primaryText(ref.read(languageProvider), widget.word!.sk, widget.word!.cz, widget.word!.en)}?',
-              style: const TextStyle(fontSize: 18, color: Colors.grey)),
-        if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ??
-                true) &&
-            widget.word != null)
-          Text(
-              '(${widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph})',
-              style: const TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey,
-                  fontStyle: FontStyle.italic)),
-        const Spacer(),
-        _buildSpatialCompass(),
-        const Spacer(),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          alignment: WrapAlignment.center,
-          children: _availablePieces.map((piece) {
-            final isPlaced = _slots.containsValue(piece);
-            if (isPlaced) return const SizedBox(width: 60, height: 60);
+    final lang = ref.watch(languageProvider);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  constraints.maxHeight.isFinite ? constraints.maxHeight : 0,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  AppTexts.syllableLegoTitle(lang),
+                  style: const TextStyle(
+                      fontSize: 24, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                if (widget.word != null)
+                  Text(
+                    '${AppTexts.howToWrite(lang)} ${AppTexts.primaryText(lang, widget.word!.sk, widget.word!.cz, widget.word!.en)}?',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 18, color: context.themeTextSecondary),
+                  ),
+                if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ??
+                        true) &&
+                    widget.word != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '(${_targetSyllable.transcribedSyllable.isNotEmpty ? _targetSyllable.transcribedSyllable : (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)})',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: context.themeTextSecondary,
+                        fontStyle: FontStyle.italic),
+                  ),
+                ],
+                if (_allSyllables.length > 1) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    key: const Key('syllable_progress_badge'),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: context.themePrimary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: context.themePrimary.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Text(
+                      AppTexts.syllableProgress(
+                        lang,
+                        _currentSyllableIndex + 1,
+                        _allSyllables.length,
+                      ),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: context.themePrimary,
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                _buildSpatialCompass(),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
+                  alignment: WrapAlignment.center,
+                  children: _availablePieces.map((piece) {
+                    final isPlaced = _slots.containsValue(piece);
+                    if (isPlaced) return const SizedBox(width: 60, height: 60);
 
-            return Draggable<String>(
-              data: piece,
-              feedback: _buildPiece(piece, isDragging: true),
-              childWhenDragging: const SizedBox(width: 60, height: 60),
-              child: _buildPiece(piece),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 32),
-        if (!_isShowingFeedback)
-          ElevatedButton(
-            onPressed: _checkAnswer,
-            child: Text(AppTexts.checkButton(ref.read(languageProvider))),
+                    return Draggable<String>(
+                      data: piece,
+                      feedback: _buildPiece(piece, isDragging: true),
+                      childWhenDragging:
+                          const SizedBox(width: 60, height: 60),
+                      child: GestureDetector(
+                        key: Key('piece_$piece'),
+                        onTap: _isShowingFeedback
+                            ? null
+                            : () => _placePiece(piece),
+                        child: _buildPiece(piece),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 24),
+                if (!_isShowingFeedback)
+                  ElevatedButton(
+                    onPressed: _checkAnswer,
+                    child: Text(AppTexts.checkButton(lang)),
+                  ),
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
-        const SizedBox(height: 32),
-      ],
+        );
+      },
     );
   }
 
@@ -248,6 +393,12 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
             !hasLeft &&
             _targetSyllable.vowelPatternChar.isNotEmpty);
 
+    final initialColor = context.thaiColors.midClass;
+    final vowelColor = context.thaiColors.lowClass;
+    final finalColor = context.thaiColors.liveSyllable;
+    final toneColor = context.colorScheme.tertiary;
+    final lang = ref.watch(languageProvider);
+
     return Column(
       children: [
         if (hasTop)
@@ -256,14 +407,16 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
             children: [
               if (_targetSyllable.toneMark.isNotEmpty)
                 _buildSlot(
-                    'tone',
-                    AppTexts.syllableSlotTone(ref.read(languageProvider)),
-                    Colors.purple),
+                  'tone',
+                  AppTexts.syllableSlotTone(lang),
+                  toneColor,
+                ),
               if (hasTop && _targetSyllable.toneMark.isEmpty)
                 _buildSlot(
-                    'vowel',
-                    AppTexts.syllableSlotVowel(ref.read(languageProvider)),
-                    Colors.orange),
+                  'vowel',
+                  AppTexts.syllableSlotVowel(lang),
+                  vowelColor,
+                ),
             ],
           ),
         const SizedBox(height: 8),
@@ -272,15 +425,17 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           children: [
             if (hasLeft) ...[
               _buildSlot(
-                  'vowel',
-                  AppTexts.syllableSlotVowel(ref.read(languageProvider)),
-                  Colors.orange),
+                'vowel',
+                AppTexts.syllableSlotVowel(lang),
+                vowelColor,
+              ),
               const SizedBox(width: 8),
             ],
             _buildSlot(
-                'initial',
-                AppTexts.syllableSlotInitial(ref.read(languageProvider)),
-                Colors.blue),
+              'initial',
+              AppTexts.syllableSlotInitial(lang),
+              initialColor,
+            ),
             if (hasRight) ...[
               const SizedBox(width: 8),
               if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
@@ -289,9 +444,10 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                       !hasLeft &&
                       _targetSyllable.vowelPatternChar.isNotEmpty))
                 _buildSlot(
-                    'vowel',
-                    AppTexts.syllableSlotVowel(ref.read(languageProvider)),
-                    Colors.orange),
+                  'vowel',
+                  AppTexts.syllableSlotVowel(lang),
+                  vowelColor,
+                ),
               if (_targetSyllable.finalConsonantChar.isNotEmpty) ...[
                 if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
                     (!hasTop &&
@@ -300,9 +456,10 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                         _targetSyllable.vowelPatternChar.isNotEmpty))
                   const SizedBox(width: 8),
                 _buildSlot(
-                    'final',
-                    AppTexts.syllableSlotFinal(ref.read(languageProvider)),
-                    Colors.green),
+                  'final',
+                  AppTexts.syllableSlotFinal(lang),
+                  finalColor,
+                ),
               ]
             ],
           ],
@@ -310,9 +467,10 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         const SizedBox(height: 8),
         if (hasBottom)
           _buildSlot(
-              'vowel',
-              AppTexts.syllableSlotVowel(ref.read(languageProvider)),
-              Colors.orange),
+            'vowel',
+            AppTexts.syllableSlotVowel(lang),
+            vowelColor,
+          ),
       ],
     );
   }
@@ -331,7 +489,15 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
       isHighlighted = true;
     }
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final emptySlotBg = isDark
+        ? context.colorScheme.surfaceContainerHighest
+        : context.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5);
+    final borderColor =
+        isHighlighted ? context.thaiColors.wrongBorder : color;
+
     return DragTarget<String>(
+      key: Key('slot_$type'),
       onAcceptWithDetails: (details) {
         setState(() {
           if (_slots[type] != null) {
@@ -351,13 +517,13 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               decoration: BoxDecoration(
                 color: placedValue != null
                     ? color.withValues(alpha: 0.2)
-                    : Theme.of(context).brightness == Brightness.dark
-                        ? Colors.grey.shade800
-                        : Colors.grey.shade200,
+                    : emptySlotBg,
                 border: Border.all(
                     color: candidateData.isNotEmpty
                         ? color
-                        : Colors.grey.withValues(alpha: 0.3),
+                        : (placedValue != null
+                            ? borderColor
+                            : Theme.of(context).dividerColor),
                     width: 2),
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -381,13 +547,16 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                         child: Text(placedValue,
                             style: TextStyle(
                                 fontSize: 28,
-                                color: isHighlighted ? Colors.red : color,
+                                color: isHighlighted
+                                    ? context.thaiColors.wrongBorder
+                                    : color,
                                 fontWeight: FontWeight.bold)),
                       ),
                     )
                   : Text('?',
                       style: TextStyle(
-                          color: Colors.grey.withValues(alpha: 0.5),
+                          color: context.themeTextSecondary
+                              .withValues(alpha: 0.5),
                           fontSize: 24)),
             ),
             const SizedBox(height: 4),
@@ -407,12 +576,22 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
         color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         boxShadow: isDragging
-            ? [const BoxShadow(color: Colors.black26, blurRadius: 8)]
+            ? [
+                BoxShadow(
+                    color: Theme.of(context)
+                        .shadowColor
+                        .withValues(alpha: 0.26),
+                    blurRadius: 8)
+              ]
             : [
-                const BoxShadow(
-                    color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
+                BoxShadow(
+                    color: Theme.of(context)
+                        .shadowColor
+                        .withValues(alpha: 0.12),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2))
               ],
-        border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
+        border: Border.all(color: Theme.of(context).dividerColor),
       ),
       child: Text(text,
           style: TextStyle(

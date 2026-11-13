@@ -7,6 +7,7 @@ import 'package:thajcina/ui/widgets/study_workload_widget.dart';
 import 'package:thajcina/models/study_workload.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 void main() {
   testWidgets(
@@ -57,6 +58,114 @@ void main() {
     expect(flippedState, isTrue);
     expect(find.text('Back TH'), findsOneWidget);
     expect(find.text('Back CZPH'), findsOneWidget);
+  });
+
+  testWidgets(
+      'FlashcardWidget controlled mode respects isFlipped and triggers onTap',
+      (WidgetTester tester) async {
+    const word = Word(
+      id: 2,
+      chapterId: 1,
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      th: 'สวัสดี',
+      czph: 'savat dý',
+      skph: 'savat dý',
+      en: 'Hello',
+    );
+
+    bool isFlipped = false;
+    int tapCount = 0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) {
+                return FlashcardWidget(
+                  word: word,
+                  isFlipped: isFlipped,
+                  onTap: () {
+                    tapCount++;
+                    setState(() {
+                      isFlipped = !isFlipped;
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // Initially front
+    expect(find.text('Ahoj'), findsOneWidget);
+    expect(find.text('สวัสดี'), findsNothing);
+
+    // Tap to flip
+    await tester.tap(find.byType(FlashcardWidget));
+    await tester.pumpAndSettle();
+
+    expect(tapCount, 1);
+    expect(isFlipped, isTrue);
+    expect(find.text('สวัสดี'), findsOneWidget);
+    expect(find.text('savat dý'), findsOneWidget);
+
+    // Tap to unflip
+    await tester.tap(find.byType(FlashcardWidget));
+    await tester.pumpAndSettle();
+
+    expect(tapCount, 2);
+    expect(isFlipped, isFalse);
+    expect(find.text('Ahoj'), findsOneWidget);
+    expect(find.text('สวัสดี'), findsNothing);
+  });
+
+  testWidgets(
+      'FlashcardWidget stage >= 3 hides phonetics until hint button is tapped',
+      (WidgetTester tester) async {
+    const word = Word(
+      id: 3,
+      chapterId: 1,
+      cz: 'Voda',
+      sk: 'Voda',
+      th: 'น้ำ',
+      czph: 'nám',
+      skph: 'nám',
+      en: 'Water',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          home: Scaffold(
+            body: FlashcardWidget(
+              word: word,
+              stage: 3,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // Flip to back
+    await tester.tap(find.byType(FlashcardWidget));
+    await tester.pumpAndSettle();
+
+    // In stage 3, Thai is shown, but czph is hidden behind hint button
+    expect(find.text('น้ำ'), findsOneWidget);
+    expect(find.text('nám'), findsNothing);
+    final hintText = AppTexts.showHint('sk');
+    expect(find.text(hintText), findsOneWidget);
+
+    // Tap hint button
+    await tester.tap(find.text(hintText));
+    await tester.pumpAndSettle();
+
+    // Now czph is revealed
+    expect(find.text('nám'), findsOneWidget);
   });
 
   testWidgets('StudyWorkloadWidget renders correctly with data',

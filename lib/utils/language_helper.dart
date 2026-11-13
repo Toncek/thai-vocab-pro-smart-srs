@@ -120,6 +120,61 @@ class AppTexts {
         th: 'เวอร์ชัน',
       );
 
+  // Curriculum re-sync (TASK-003)
+  static String dataHeader(String lang) => _select(
+        lang,
+        sk: 'Dáta',
+        cz: 'Data',
+        en: 'Data',
+        th: 'ข้อมูล',
+      );
+
+  static String resyncCurriculumButton(String lang) => _select(
+        lang,
+        sk: 'Znova načítať osnovy z aplikácie',
+        cz: 'Znovu načíst osnovy z aplikace',
+        en: 'Re-sync curriculum from app',
+        th: 'ซิงค์หลักสูตรใหม่จากแอป',
+      );
+
+  static String resyncCurriculumLoading(String lang) => _select(
+        lang,
+        sk: 'Prebieha synchronizácia osnov...',
+        cz: 'Probíhá synchronizace osnov...',
+        en: 'Syncing curriculum...',
+        th: 'กำลังซิงค์หลักสูตร...',
+      );
+
+  static String resyncCurriculumSuccess(String lang) => _select(
+        lang,
+        sk: 'Osnovy boli úspešne synchronizované',
+        cz: 'Osnovy byly úspěšně synchronizovány',
+        en: 'Curriculum successfully re-synced',
+        th: 'ซิงค์หลักสูตรสำเร็จแล้ว',
+      );
+
+  static String resyncCurriculumError(String lang) => _select(
+        lang,
+        sk: 'Synchronizácia osnov zlyhala',
+        cz: 'Synchronizace osnov selhala',
+        en: 'Failed to re-sync curriculum',
+        th: 'การซิงค์หลักสูตรล้มเหลว',
+      );
+
+  static String resyncCurriculumReport(
+    String lang, {
+    required int chapters,
+    required int words,
+    required int sentences,
+  }) =>
+      _select(
+        lang,
+        sk: '$chapters kapitol, $words slov, $sentences viet',
+        cz: '$chapters kapitol, $words slov, $sentences vět',
+        en: '$chapters chapters, $words words, $sentences sentences',
+        th: '$chapters บท, $words คำ, $sentences ประโยค',
+      );
+
   // Feedback & Buttons
   static String correct(String lang) => _select(
         lang,
@@ -1154,6 +1209,134 @@ class AppTexts {
         cz: 'Tón',
         en: 'Tone',
         th: 'วรรณยุกต์',
+      );
+
+  static String syllableProgress(String lang, int current, int total) => _select(
+        lang,
+        sk: 'Slabika $current/$total',
+        cz: 'Slabika $current/$total',
+        en: 'Syllable $current/$total',
+        th: 'พยางค์ $current/$total',
+      );
+
+  static String tonesAndRules(String lang) => _select(
+        lang,
+        sk: 'Tóny & Pravidlá',
+        cz: 'Tóny & Pravidla',
+        en: 'Tones & Rules',
+        th: 'วรรณยุกต์และกฎ',
+      );
+
+  static String toneStudioAndRules(String lang) => _select(
+        lang,
+        sk: 'Tónové štúdio & Pravidlá',
+        cz: 'Tónové studio & Pravidla',
+        en: 'Tone Studio & Rules',
+        th: 'สตูดิโอเสียงวรรณยุกต์และกฎ',
+      );
+
+  static String pickRandomCharToPractice(String lang) => _select(
+        lang,
+        sk: 'Vyber si náhodný znak na precvičenie',
+        cz: 'Vyber si náhodný znak k procvičení',
+        en: 'Pick a random character to practice',
+        th: 'สุ่มเลือกตัวอักษรเพื่อฝึกฝน',
+      );
+
+  static String randomCharacter(String lang) => _select(
+        lang,
+        sk: 'Náhodný znak',
+        cz: 'Náhodný znak',
+        en: 'Random character',
+        th: 'สุ่มตัวอักษร',
+      );
+
+  static String readingQuiz(String lang) => _select(
+        lang,
+        sk: 'Kvíz čítania',
+        cz: 'Kvíz čtení',
+        en: 'Reading Quiz',
+        th: 'แบบทดสอบการอ่าน',
+      );
+
+  static String incorrectCorrectAnswer(String lang, String correct) => _select(
+        lang,
+        sk: 'Nesprávne. Správne: $correct',
+        cz: 'Nesprávně. Správně: $correct',
+        en: 'Incorrect. Correct: $correct',
+        th: 'ไม่ถูกต้อง คำตอบที่ถูกต้องคือ: $correct',
+      );
+
+  static String consonantClass(String lang) => _select(
+        lang,
+        sk: 'Trieda',
+        cz: 'Třída',
+        en: 'Class',
+        th: 'วรรค',
+      );
+
+  static String initialSound(String lang) => _select(
+        lang,
+        sk: 'Začiatok',
+        cz: 'Začátek',
+        en: 'Initial',
+        th: 'เสียงต้น',
+      );
+
+  static String finalSound(String lang) => _select(
+        lang,
+        sk: 'Koniec',
+        cz: 'Konec',
+        en: 'Final',
+        th: 'เสียงท้าย',
+      );
+
+  static String pronunciation(String lang) => _select(
+        lang,
+        sk: 'Výslovnosť',
+        cz: 'Výslovnost',
+        en: 'Pronunciation',
+        th: 'การออกเสียง',
+      );
+
+  static String explanation(String lang) => _select(
+        lang,
+        sk: 'Vysvetlenie',
+        cz: 'Vysvětlení',
+        en: 'Explanation',
+        th: 'คำอธิบาย',
+      );
+
+  static String examples(String lang) => _select(
+        lang,
+        sk: 'Príklady:',
+        cz: 'Příklady:',
+        en: 'Examples:',
+        th: 'ตัวอย่าง:',
+      );
+
+  static String whichSoundHasCharacter(String lang) => _select(
+        lang,
+        sk: 'Aký zvuk má tento znak?',
+        cz: 'Jaký zvuk má tento znak?',
+        en: 'What sound does this character make?',
+        th: 'ตัวอักษรนี้ออกเสียงอย่างไร?',
+      );
+
+  static String chooseCorrectPronunciation(String lang) => _select(
+        lang,
+        sk: 'Vyber správnu výslovnosť:',
+        cz: 'Vyberte správnou výslovnost:',
+        en: 'Choose the correct pronunciation:',
+        th: 'เลือกการออกเสียงที่ถูกต้อง:',
+      );
+
+  static String errorLoadingCurriculum(String lang) => _select(
+        lang,
+        sk: 'Nepodarilo sa načítať osnovy abecedy.',
+        cz: 'Nepodařilo se načíst osnovy abecedy.',
+        en: 'Failed to load alphabet curriculum.',
+        th: 'ไม่สามารถโหลดหลักสูตรตัวอักษรได้',
       );
 
   static String victoryGoodJob(String lang) => _select(

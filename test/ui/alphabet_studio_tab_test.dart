@@ -8,6 +8,15 @@ import 'package:thajcina/ui/screens/tabs/alphabet_studio_tab.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/services/language_provider.dart';
+
+class FakeLanguageNotifier extends LanguageNotifier {
+  final String _lang;
+  FakeLanguageNotifier(this._lang);
+
+  @override
+  String build() => _lang;
+}
 
 class MockVocabRepository implements VocabRepository {
   final List<({String charId, bool isCorrect})> readingPracticeCalls = [];
@@ -292,5 +301,171 @@ void main() {
     expect(mockRepo.readingPracticeCalls.length, equals(2));
     expect(mockRepo.readingPracticeCalls.last.charId, equals('ะ'));
     expect(mockRepo.readingPracticeCalls.last.isCorrect, isFalse);
+  });
+
+  testWidgets('AlphabetStudioTabWidget localization works for sk, cz, and en',
+      (WidgetTester tester) async {
+    final mockRepo = MockVocabRepository();
+
+    // 1. Test Slovak (sk)
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Spoluhlásky (44)'), findsOneWidget);
+    expect(find.text('Samohlásky (32)'), findsOneWidget);
+    expect(find.text('Učenie'), findsOneWidget);
+    expect(find.byTooltip('Tóny & Pravidlá'), findsOneWidget);
+
+    // Open consonant sheet
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Trieda'), findsOneWidget);
+    expect(find.text('Začiatok'), findsOneWidget);
+    expect(find.text('Koniec'), findsOneWidget);
+    expect(find.text('Aký zvuk má tento znak?'), findsOneWidget);
+    expect(find.text('Kvíz čítania'), findsOneWidget);
+
+    final optKSk = find.byKey(const Key('recall_option_k'));
+    await tester.ensureVisible(optKSk);
+    await tester.tap(optKSk);
+    await tester.pumpAndSettle();
+    expect(find.text('Správne!'), findsOneWidget);
+
+    Navigator.of(tester.element(find.text('Správne!'))).pop();
+    await tester.pumpAndSettle();
+
+    // 2. Test Czech (cz)
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('cz')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(body: AlphabetStudioTabWidget(key: UniqueKey())),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Souhlásky (44)'), findsOneWidget);
+    expect(find.text('Samohlásky (32)'), findsOneWidget);
+    expect(find.text('Učení'), findsOneWidget);
+    expect(find.byTooltip('Tóny & Pravidla'), findsOneWidget);
+
+    // Open consonant sheet
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Třída'), findsOneWidget);
+    expect(find.text('Začátek'), findsOneWidget);
+    expect(find.text('Konec'), findsOneWidget);
+    expect(find.text('Jaký zvuk má tento znak?'), findsOneWidget);
+    expect(find.text('Kvíz čtení'), findsOneWidget);
+
+    final optKCz = find.byKey(const Key('recall_option_k'));
+    await tester.ensureVisible(optKCz);
+    await tester.tap(optKCz);
+    await tester.pumpAndSettle();
+    expect(find.text('Správně!'), findsOneWidget);
+
+    Navigator.of(tester.element(find.text('Správně!'))).pop();
+    await tester.pumpAndSettle();
+
+    // 3. Test English (en)
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('en')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(body: AlphabetStudioTabWidget(key: UniqueKey())),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Consonants (44)'), findsOneWidget);
+    expect(find.text('Vowels (32)'), findsOneWidget);
+    expect(find.text('Learning'), findsOneWidget);
+    expect(find.byTooltip('Tones & Rules'), findsOneWidget);
+
+    // Open consonant sheet
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Class'), findsOneWidget);
+    expect(find.text('Initial'), findsOneWidget);
+    expect(find.text('Final'), findsOneWidget);
+    expect(find.text('What sound does this character make?'), findsOneWidget);
+    expect(find.text('Reading Quiz'), findsOneWidget);
+
+    final optKEn = find.byKey(const Key('recall_option_k'));
+    await tester.ensureVisible(optKEn);
+    await tester.tap(optKEn);
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+
+    Navigator.of(tester.element(find.text('Correct!'))).pop();
+    await tester.pumpAndSettle();
+
+    // Tap third tab (Learning) in English
+    await tester.tap(find.text('Learning'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pick a random character to practice'), findsOneWidget);
+    expect(find.text('Random character'), findsOneWidget);
+    expect(find.text('Tone Studio & Rules'), findsOneWidget);
+  });
+
+  testWidgets(
+      'AlphabetStudioTabWidget shows safe error state without exposing raw exception details',
+      (WidgetTester tester) async {
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) =>
+              throw Exception('CRITICAL_DATABASE_CRASH_SECRET_USER_PASSWORD')),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Verify raw exception string is NOT leaked
+    expect(find.textContaining('CRITICAL_DATABASE_CRASH'), findsNothing);
+    expect(find.textContaining('SECRET_USER_PASSWORD'), findsNothing);
+    expect(find.textContaining('Exception:'), findsNothing);
+
+    // Verify localized safe error message is displayed
+    expect(find.text('Nepodarilo sa načítať osnovy abecedy.'), findsOneWidget);
   });
 }

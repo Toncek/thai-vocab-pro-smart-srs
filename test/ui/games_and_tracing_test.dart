@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +6,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
+import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
 import 'package:thajcina/ui/widgets/games/word_intro_card.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
@@ -554,6 +556,301 @@ void main() {
     expect(find.byIcon(Icons.pets), findsOneWidget);
 
     await tester.pump(const Duration(milliseconds: 500));
+  });
+
+  testWidgets(
+      'SyllableLegoGame advances from 1/N to N/N and calls onAnswer only after final syllable',
+      (tester) async {
+    final multiSyllableWord = Word(
+      id: 99,
+      chapterId: 1,
+      th: 'กาดี',
+      cz: 'Vrána dobrá',
+      sk: 'Vrana dobrá',
+      czph: 'kaa dii',
+      skph: 'kaa dii',
+      en: 'Good crow',
+      syllablesJson: jsonEncode([
+        {
+          'raw_syllable': 'กา',
+          'initial_consonant': 'ก (ko kai)',
+          'vowel_pattern': 'า (sara aa)',
+          'final_consonant': '',
+          'tone_mark': '',
+          'transcribed_syllable': 'kaa',
+        },
+        {
+          'raw_syllable': 'ดี',
+          'initial_consonant': 'ด (do dek)',
+          'vowel_pattern': 'ี (sara ii)',
+          'final_consonant': '',
+          'tone_mark': '',
+          'transcribed_syllable': 'dii',
+        },
+      ]),
+    );
+
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SyllableLegoGame(
+              word: multiSyllableWord,
+              onAnswer: (val) {
+                answered = val;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Syllable 1 of 2 badge
+    expect(find.byKey(const Key('syllable_progress_badge')), findsOneWidget);
+    expect(find.text('Slabika 1/2'), findsOneWidget);
+
+    // Tap piece 'ก' and 'า' to place them
+    await tester.tap(find.byKey(const Key('piece_ก')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('piece_า')));
+    await tester.pumpAndSettle();
+
+    // Tap Check button
+    await tester.tap(find.text('Skontrolovať'));
+    await tester.pump();
+
+    // Sakot Kham animation
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
+
+    // onAnswer is not called yet after syllable 1
+    expect(answered, isNull);
+
+    // Syllable 2 of 2 badge is now visible!
+    expect(find.text('Slabika 2/2'), findsOneWidget);
+
+    // Place pieces for syllable 2: 'ด' and 'ี'
+    await tester.tap(find.byKey(const Key('piece_ด')).first);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('piece_ี')).first);
+    await tester.pumpAndSettle();
+
+    // Tap Check button for final syllable
+    await tester.tap(find.text('Skontrolovať'));
+    await tester.pump();
+
+    // Sakot Kham animation
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
+
+    // onAnswer is now called with true!
+    expect(answered, isTrue);
+  });
+
+  testWidgets(
+      'All 3 games (SyllableLego, MatchPairs, ListeningEars) are overflow-safe on Size(360, 640)',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final multiSyllableWord = Word(
+      id: 99,
+      chapterId: 1,
+      th: 'สวัสดี',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'sa-wat-dii',
+      skph: 'sa-wat-dii',
+      en: 'Hello',
+      syllablesJson: jsonEncode([
+        {
+          'raw_syllable': 'สะ',
+          'initial_consonant': 'ส',
+          'vowel_pattern': '-ะ',
+          'final_consonant': '',
+          'tone_mark': '',
+          'transcribed_syllable': 'sa',
+        },
+        {
+          'raw_syllable': 'วัส',
+          'initial_consonant': 'ว',
+          'vowel_pattern': '-ั',
+          'final_consonant': 'ส',
+          'tone_mark': '',
+          'transcribed_syllable': 'wat',
+        },
+      ]),
+    );
+
+    // 1. SyllableLegoGame on 360x640
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 640,
+              child: SyllableLegoGame(
+                word: multiSyllableWord,
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // 2. MatchPairsGame on 360x640
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 640,
+              child: MatchPairsGame(
+                word: multiSyllableWord,
+                chapterWords: [multiSyllableWord, testWord],
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // 3. ListeningEarsGame on 360x640
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SizedBox(
+              width: 360,
+              height: 640,
+              child: ListeningEarsGame(
+                word: multiSyllableWord,
+                chapterWords: [multiSyllableWord, testWord],
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'ListeningEarsGame reveals Thai + phonetic reinforcement cleanly after answer and supports TTS replay',
+      (tester) async {
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: ListeningEarsGame(
+              word: testWord,
+              chapterWords: [testWord],
+              onAnswer: (val) {
+                answered = val;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Initially Thai word and reveal container are hidden
+    expect(find.byKey(const Key('listening_ears_reveal')), findsNothing);
+
+    // Audio icons are visible for replay
+    expect(find.byIcon(Icons.volume_up), findsOneWidget);
+    expect(find.byIcon(Icons.pets), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.pets));
+    await tester.pump();
+
+    // Answer correctly by tapping choice
+    final choiceFinder = find.text('Ahoj');
+    expect(choiceFinder, findsOneWidget);
+    await tester.tap(choiceFinder);
+    await tester.pump();
+
+    // Post-answer reveal card appears showing Thai and phonetics reinforcement
+    expect(find.byKey(const Key('listening_ears_reveal')), findsOneWidget);
+    expect(find.text('ก'), findsOneWidget);
+    expect(find.text('ko kai'), findsOneWidget);
+
+    // Replay audio from reveal card
+    await tester.tap(find.descendant(
+      of: find.byKey(const Key('listening_ears_reveal')),
+      matching: find.byIcon(Icons.volume_up),
+    ));
+    await tester.pump();
+
+    // Wait for the onAnswer delayed callback
+    await tester.pump(const Duration(seconds: 1));
+    expect(answered, isTrue);
+  });
+
+  testWidgets(
+      'ListeningEarsGame respects showPhoneticsInGames false and hides phonetic in reveal',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'show_phonetics_in_games': false,
+    });
+
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: ListeningEarsGame(
+              word: testWord,
+              chapterWords: [testWord],
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Tap choice
+    await tester.tap(find.text('Ahoj'));
+    await tester.pump();
+
+    // Thai word is revealed, but phonetic is NOT shown because showPhoneticsInGames is false
+    expect(find.byKey(const Key('listening_ears_reveal')), findsOneWidget);
+    expect(find.text('ก'), findsOneWidget);
+    expect(find.text('ko kai'), findsNothing);
+
+    await tester.pump(const Duration(seconds: 1));
   });
 }
 

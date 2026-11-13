@@ -231,21 +231,21 @@ class _AlphabetStudioTabWidgetState
                       children: [
                         Expanded(
                           child: _InfoChip(
-                            label: lang == 'sk' ? 'Trieda' : 'Třída',
+                            label: AppTexts.consonantClass(lang),
                             value: data.localizedClass(lang),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _InfoChip(
-                            label: lang == 'sk' ? 'Začiatok' : 'Začátek',
+                            label: AppTexts.initialSound(lang),
                             value: data.initial,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _InfoChip(
-                            label: lang == 'sk' ? 'Koniec' : 'Konec',
+                            label: AppTexts.finalSound(lang),
                             value:
                                 data.finalSound.isEmpty ? '-' : data.finalSound,
                           ),
@@ -261,20 +261,18 @@ class _AlphabetStudioTabWidgetState
                     if (exampleWords.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Text(
-                        lang == 'sk' ? 'Príklady:' : 'Příklady:',
+                        AppTexts.examples(lang),
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       ...exampleWords.take(2).map((w) => Text(
-                            '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                            '${w.th} - ${AppTexts.primaryText(lang, w.sk, w.cz, w.en)}',
                           )),
                     ],
                     const SizedBox(height: 16),
                     _ReadingRecallQuiz(
                       key: Key('recall_quiz_${data.char}'),
                       char: data.char,
-                      prompt: lang == 'sk'
-                          ? 'Aký zvuk má tento znak?'
-                          : 'Jaký zvuk má tento znak?',
+                      prompt: AppTexts.whichSoundHasCharacter(lang),
                       correctAnswer: quizCorrect,
                       options: quizOptions,
                       onAnswered: _loadMastery,
@@ -359,12 +357,12 @@ class _AlphabetStudioTabWidgetState
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _InfoChip(
-                          label: lang == 'sk' ? 'Výslovnosť' : 'Výslovnost',
+                          label: AppTexts.pronunciation(lang),
                           value: data.transcription,
                         ),
                         const SizedBox(height: 12),
                         _InfoChip(
-                          label: lang == 'sk' ? 'Vysvetlenie' : 'Vysvětlení',
+                          label: AppTexts.explanation(lang),
                           value: data.localizedExplanation(lang),
                         ),
                       ],
@@ -372,20 +370,18 @@ class _AlphabetStudioTabWidgetState
                     if (exampleWords.isNotEmpty) ...[
                       const SizedBox(height: 16),
                       Text(
-                        lang == 'sk' ? 'Príklady:' : 'Příklady:',
+                        AppTexts.examples(lang),
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       ...exampleWords.take(2).map((w) => Text(
-                            '${w.th} - ${lang == 'sk' && w.sk.isNotEmpty ? w.sk : w.cz}',
+                            '${w.th} - ${AppTexts.primaryText(lang, w.sk, w.cz, w.en)}',
                           )),
                     ],
                     const SizedBox(height: 16),
                     _ReadingRecallQuiz(
                       key: Key('recall_quiz_${data.char}'),
                       char: data.char,
-                      prompt: lang == 'sk'
-                          ? 'Vyber správnu výslovnosť:'
-                          : 'Vyberte správnou výslovnost:',
+                      prompt: AppTexts.chooseCorrectPronunciation(lang),
                       correctAnswer: quizCorrect,
                       options: quizOptions,
                       onAnswered: _loadMastery,
@@ -432,7 +428,7 @@ class _AlphabetStudioTabWidgetState
         actions: [
           IconButton(
             icon: const Icon(Icons.music_note_outlined),
-            tooltip: 'Tóny & Pravidlá',
+            tooltip: AppTexts.tonesAndRules(ref.watch(languageProvider)),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const ToneStudioScreen()),
@@ -597,12 +593,12 @@ class _AlphabetStudioTabWidgetState
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text('Vyber si náhodný znak na precvičenie',
-                      style: TextStyle(fontSize: 16)),
+                  Text(AppTexts.pickRandomCharToPractice(ref.watch(languageProvider)),
+                      style: const TextStyle(fontSize: 16)),
                   const SizedBox(height: 32),
                   ElevatedButton.icon(
                     icon: const Icon(Icons.shuffle),
-                    label: const Text('Náhodný znak'),
+                    label: Text(AppTexts.randomCharacter(ref.watch(languageProvider))),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 24, vertical: 12),
@@ -619,7 +615,7 @@ class _AlphabetStudioTabWidgetState
                   const SizedBox(height: 20),
                   ElevatedButton.icon(
                     icon: const Icon(Icons.music_note),
-                    label: const Text('Tónové štúdio & Pravidlá'),
+                    label: Text(AppTexts.toneStudioAndRules(ref.watch(languageProvider))),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.purple,
                       foregroundColor: Colors.white,
@@ -641,20 +637,20 @@ class _AlphabetStudioTabWidgetState
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error loading curriculum: $e')),
+        error: (_, __) => Center(child: Text(AppTexts.errorLoadingCurriculum(ref.watch(languageProvider)))),
       ),
     );
   }
 
   Color _getClassColor(String c) {
     final lower = c.toLowerCase();
-    if (lower.contains('stredná') || lower.contains('střední')) {
+    if (lower.contains('stredná') || lower.contains('střední') || lower.contains('mid')) {
       return const Color(0xFF2E8B57);
     }
-    if (lower.contains('vysoká')) {
+    if (lower.contains('vysoká') || lower.contains('high')) {
       return const Color(0xFF0288D1);
     }
-    if (lower.contains('nízka') || lower.contains('nízká')) {
+    if (lower.contains('nízka') || lower.contains('nízká') || lower.contains('low')) {
       return const Color(0xFFF57C00);
     }
     return Colors.blue;
@@ -761,7 +757,7 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
               ),
               const SizedBox(width: 8),
               Text(
-                lang == 'sk' ? 'Kvíz čítania' : 'Kvíz čtení',
+                AppTexts.readingQuiz(lang),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
@@ -842,10 +838,9 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
                 const SizedBox(width: 8),
                 Text(
                   _isCorrect == true
-                      ? (lang == 'sk' ? 'Správne!' : 'Správně!')
-                      : (lang == 'sk'
-                          ? 'Nesprávne. Správne: ${widget.correctAnswer}'
-                          : 'Nesprávně. Správně: ${widget.correctAnswer}'),
+                      ? AppTexts.correct(lang)
+                      : AppTexts.incorrectCorrectAnswer(
+                          lang, widget.correctAnswer),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: _isCorrect == true ? Colors.green : Colors.red,

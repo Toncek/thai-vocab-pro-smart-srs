@@ -6,6 +6,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class MatchPairsGame extends ConsumerStatefulWidget {
   final Word word;
@@ -176,39 +177,54 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(AppTexts.matchPairsTitle(ref.read(languageProvider)),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 24),
-        Expanded(
-          child: SingleChildScrollView(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  constraints.maxHeight.isFinite ? constraints.maxHeight : 0,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Expanded(
-                  child: Wrap(
-                    runSpacing: 12,
-                    children: _thaiCards
-                        .map((th) => _buildCard(th, _selectedThai == th, true))
-                        .toList(),
-                  ),
+                Text(
+                  AppTexts.matchPairsTitle(ref.watch(languageProvider)),
+                  style: const TextStyle(
+                      fontSize: 24, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Wrap(
-                    runSpacing: 12,
-                    children: _localCards
-                        .map((loc) =>
-                            _buildCard(loc, _selectedLocal == loc, false))
-                        .toList(),
-                  ),
+                const SizedBox(height: 20),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Wrap(
+                        runSpacing: 12,
+                        children: _thaiCards
+                            .map((th) => _buildCard(th, _selectedThai == th, true))
+                            .toList(),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Wrap(
+                        runSpacing: 12,
+                        children: _localCards
+                            .map((loc) =>
+                                _buildCard(loc, _selectedLocal == loc, false))
+                            .toList(),
+                      ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 20),
               ],
             ),
           ),
-        ),
-      ],
+        );
+      },
     );
   }
 
@@ -237,17 +253,17 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
         : const Color(0xFF1E293B);
 
     if (isMatched) {
-      bgColor = const Color(0xFFDCFCE7);
-      borderColor = const Color(0xFF16A34A);
-      bottomBorderColor = const Color(0xFF15803D);
+      bgColor = context.thaiColors.correctBg;
+      borderColor = context.thaiColors.correctBorder;
+      bottomBorderColor = context.thaiColors.correctBorder;
     } else if (isMismatch) {
-      bgColor = const Color(0xFFFFE4E6);
-      borderColor = const Color(0xFFE11D48);
-      bottomBorderColor = const Color(0xFFBE123C);
+      bgColor = context.thaiColors.wrongBg;
+      borderColor = context.thaiColors.wrongBorder;
+      bottomBorderColor = context.thaiColors.wrongBorder;
     } else if (isSelected) {
-      bgColor = const Color(0xFFE0F2FE);
-      borderColor = const Color(0xFF0284C7);
-      bottomBorderColor = const Color(0xFF0369A1);
+      bgColor = context.themePrimary.withValues(alpha: 0.15);
+      borderColor = context.themePrimary;
+      bottomBorderColor = context.themePrimary;
     }
 
     Widget cardContent = ConstrainedBox(
@@ -284,11 +300,11 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                       height: isThai ? 1.4 : null,
                       fontWeight: FontWeight.bold,
                       color: isMatched
-                          ? const Color(0xFF16A34A)
+                          ? context.thaiColors.correctFg
                           : (isMismatch
-                              ? const Color(0xFFE11D48)
+                              ? context.thaiColors.wrongFg
                               : (isSelected
-                                  ? const Color(0xFF0284C7)
+                                  ? context.themePrimary
                                   : Theme.of(context)
                                       .textTheme
                                       .bodyLarge
@@ -299,8 +315,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                 ),
                 if (isMatched) ...[
                   const SizedBox(width: 6),
-                  const Icon(Icons.check_circle,
-                      size: 16, color: Color(0xFF16A34A)),
+                  Icon(Icons.check_circle,
+                      size: 16, color: context.thaiColors.correctFg),
                 ],
               ],
             ),
@@ -316,10 +332,10 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                 style: TextStyle(
                   fontSize: 12,
                   color: isMatched
-                      ? const Color(0xFF16A34A)
+                      ? context.thaiColors.correctFg
                       : (isMismatch
-                          ? const Color(0xFFE11D48)
-                          : const Color(0xFF0D9488)),
+                          ? context.thaiColors.wrongFg
+                          : context.themePrimary),
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -344,11 +360,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
     }
 
     return GestureDetector(
-      onTap: isMatched ||
-              (isThai && _selectedThai != null && _selectedThai != text) ||
-              (!isThai && _selectedLocal != null && _selectedLocal != text)
-          ? null
-          : () => isThai ? _onThaiSelected(text) : _onLocalSelected(text),
+      onTap: isMatched
+          ? (isThai ? () => ref.read(ttsServiceProvider).speak(text) : null)
+          : ((isThai && _selectedThai != null && _selectedThai != text) ||
+                  (!isThai && _selectedLocal != null && _selectedLocal != text)
+              ? null
+              : () => isThai ? _onThaiSelected(text) : _onLocalSelected(text)),
       child: cardContent,
     );
   }

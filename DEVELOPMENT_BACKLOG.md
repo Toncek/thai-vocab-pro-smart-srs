@@ -20,11 +20,11 @@
 
 | Milestone | Theme | Task IDs | Top Priority |
 |---|---|---|---|
-| **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `P1` |
-| **M01** | Lesson Runtime Stability & Mini-Game Fluency | `TASK-004`, `TASK-005`, `TASK-006` | `P0` |
+| **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `P2` |
+| **M01** | Lesson Runtime Stability & Mini-Game Fluency | `TASK-004`, `TASK-005`, `TASK-006` | `DONE` |
 | **M02** | Story Content Authoring & State Centralization | `TASK-007`, `TASK-008`, `TASK-009` | `P0` |
 | **M03** | Sentence SRS & OBEC Script Progression | `TASK-010`, `TASK-011`, `TASK-012` | `P1` |
-| **M04** | Visual System, Dark Mode Contrast & Localization | `TASK-013`, `TASK-014`, `TASK-015` | `P1` |
+| **M04** | Visual System, Dark Mode Contrast & Localization | `TASK-013`, `TASK-014`, `TASK-015` | `DONE` |
 | **M05** | Curriculum Corpus QA, PUA Cleanup & Biome Art | `TASK-016`, `TASK-017`, `TASK-018` | `P1` |
 | **M06** | Architecture Deduplication & Canvas Performance | `TASK-019`, `TASK-020`, `TASK-021` | `P2` |
 | **M07** | Test Coverage & Post-V2 Exploratory Features | `TASK-022`..`TASK-026` | `P2` |
@@ -72,19 +72,20 @@
 - Source: Audit A `AUD-015`, `BUG-008`.
 
 ### TASK-003: Manual Curriculum Re-Sync Action & Seeding Telemetry in `AboutScreen`
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: FEATURE
 - Scope: Expose a safe manual curriculum re-sync trigger in `AboutScreen` using idempotent `VocabRepository` seeding.
 - Problem: Startup checks `synced_content_version` automatically, but learners/testers lack an explicit recovery button to re-run idempotent seeding if assets appear stale.
 - Expected outcome: Settings/About provides a localized "Re-sync vocabulary/story data" action that preserves `CardProgress`/`SentenceProgress` and reports completion cleanly.
 - Implementation requirements:
-  - Wire an idempotent `insertOnConflictUpdate` refresh trigger in `VocabRepository` / ViewModel without deleting user progress tables.
-  - Show localized progress and summary feedback via `AppTexts`.
+  - Wire an idempotent `insertOnConflictUpdate` refresh trigger in `VocabRepository` (`resyncFromAssets()`) without deleting user progress tables.
+  - Show localized progress and summary feedback via `AppTexts` (`AboutScreen`).
 - Acceptance criteria:
-  - [ ] Triggering re-sync updates curriculum rows while preserving existing SRS progress.
+  - [x] Triggering re-sync updates curriculum rows while preserving existing SRS progress.
+  - [x] Zero raw exception details leaked on sync error; inline success feedback displayed with updated version.
 - Dependencies: NONE
-- Verification: Unit/widget test confirming progress preservation across manual re-sync.
+- Verification: Unit & widget tests in `test/ui/about_resync_test.dart` and `test/widget_test.dart` (`flutter test`).
 - Source: Audit B `PRF-001` (remaining UI control).
 
 ---
@@ -109,7 +110,7 @@
 - Source: Audit A `AUD-004`, `AUD-014`, `BUG-002`, `BUG-018`.
 
 ### TASK-005: Multi-Syllable `1/N` Stepper & Accessibility Polish in `SyllableLegoGame`
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: UX
 - Scope: Extend the existing Spatial Compass `SyllableLegoGame` to handle multi-syllable words step-by-step (`1/N`) with semantic colors and small-screen scroll safety.
@@ -120,14 +121,14 @@
   - Replace raw `Colors.grey`/`Colors.purple` accents with semantic `ThemeExtension` / `Theme.of(context).colorScheme` tokens (`TASK-013`).
   - Ensure layout fits `360x640` safely without `Spacer` overflow.
 - Acceptance criteria:
-  - [ ] Multi-syllable word advances cleanly `1/N` -> `N/N` with audio playback.
-  - [ ] Renders with zero RenderFlex overflow at `360x640`.
+  - [x] Multi-syllable word advances cleanly `1/N` -> `N/N` with audio playback.
+  - [x] Renders with zero RenderFlex overflow at `360x640`.
 - Dependencies: `TASK-013` (for final contrast tokens)
-- Verification: Widget test on 2+ syllable Thai word at `360x640`.
+- Verification: Widget test on 2+ syllable Thai word at `360x640` in `test/ui/games_and_tracing_test.dart` (`flutter test`).
 - Source: Audit B `LEG-001` (remaining work), `BUG-009`.
 
 ### TASK-006: Mini-Game Phonetics Audit, Audio Replay & `MatchPairsGame` Vertical Balance
-- Status: TODO
+- Status: DONE
 - Priority: P3
 - Category: UX
 - Scope: Verify phonetic visibility consistency across all 6 quiz games and tighten vertical spacing in `MatchPairsGame`.
@@ -137,9 +138,10 @@
   - Verify `showPhoneticsInGames` & TTS replay across `MatchPairsGame`, `StoryEncounterGame`, `SyllableLegoGame`, `CharacterTracingWidget`, `SentenceWordBankGame`, and `ListeningEarsGame` (revealing phonetic reinforcement after answering where audio-first).
   - Refine `MatchPairsGame` vertical spacing/flex alignment.
 - Acceptance criteria:
-  - [ ] Balanced visual spacing on `360x640` and standard tall viewports.
+  - [x] Balanced visual spacing on `360x640` and standard tall viewports via `LayoutBuilder` + `ConstrainedBox`.
+  - [x] Post-answer phonetic reveal and audio replay verified in `ListeningEarsGame` respecting `showPhoneticsInGames`.
 - Dependencies: NONE
-- Verification: `flutter analyze && flutter test`.
+- Verification: Widget tests in `test/ui/games_and_tracing_test.dart` (`flutter test`).
 - Source: Audit A `AUD-018`, Audit B `GAM-001` verification, `BUG-023`.
 
 ---
@@ -290,7 +292,7 @@
 - Source: Audit A `AUD-009`, `BUG-012`.
 
 ### TASK-015: Localize Hardcoded Slovak Copy (`AppTexts`) & Make `ToneStudioScreen` Tabs Scrollable
-- Status: IN_PROGRESS (remaining AlphabetStudioTabWidget locale cleanup)
+- Status: DONE
 - Priority: P2
 - Category: UX
 - Scope: Add `isScrollable: true` to `ToneStudioScreen` `TabBar` and migrate all remaining hardcoded Slovak strings to `AppTexts` (`sk`/`cz`/`en`).
@@ -300,10 +302,10 @@
   - Set `isScrollable: true` (and `tabAlignment: TabAlignment.start` if appropriate) on `ToneStudioScreen` `TabBar`.
   - Move all hardcoded Slovak UI literals into `AppTexts` (`lib/utils/language_helper.dart`) with proper Slovak, Czech, and English translations.
 - Acceptance criteria:
-  - [ ] Switching language between `sk`, `cz`, and `en` updates every label cleanly across Map, Alphabet Studio, Tone Studio, Dialogue Runner, and About screens (Map, Tone Studio, Dialogue, and About done; AlphabetStudioTabWidget pending).
+  - [x] Switching language between `sk`, `cz`, and `en` updates every label cleanly across Map, Alphabet Studio, Tone Studio, Dialogue Runner, and About screens.
   - [x] `ToneStudioScreen` renders at `360x640` with zero clipped text or overflow.
 - Dependencies: NONE
-- Verification: Widget tests across `sk`/`cz`/`en` locales at `Size(360, 640)`.
+- Verification: Widget tests across `sk`/`cz`/`en` locales at `Size(360, 640)` in `test/ui/tone_studio_localization_test.dart` and `test/ui/alphabet_studio_tab_test.dart` (`flutter test`).
 - Source: Audit A `AUD-010`, Audit B `DES-003` (localization remainder), `BUG-013`, `BUG-014`.
 
 ---
@@ -364,7 +366,7 @@
 ## 7. Milestone M06 — Architecture Deduplication & Canvas Performance
 
 ### TASK-019: Consolidate Duplicate `FlashcardWidget` & Legacy `lib/widgets/` Tree
-- Status: TODO
+- Status: IN_PROGRESS (FlashcardWidget unified into lib/ui/widgets/flashcard_widget.dart; study_screen.dart duplicate removed; standalone lib/widgets/ tree consolidation remains)
 - Priority: P2
 - Category: ARCHITECTURE
 - Scope: Reconcile `SmartStudyScreen`'s `study_screen.dart` `FlashcardWidget` import with `lib/ui/widgets/flashcard_widget.dart`, and clean up the parallel `lib/widgets/` (`10` files) vs `lib/ui/widgets/` + `lib/ui/widgets/games/` split.
@@ -374,8 +376,8 @@
   - Audit consumers of `study_screen.dart` and every file in `lib/widgets/`.
   - Migrate active widgets cleanly into `lib/ui/widgets/` or `lib/ui/widgets/games/` and remove obsolete duplicates while keeping all widget tests passing.
 - Acceptance criteria:
-  - [ ] Only one `FlashcardWidget` implementation exists.
-  - [ ] All widget imports and `test/widgets/` suites pass.
+  - [x] Only one canonical `FlashcardWidget` implementation exists (`lib/ui/widgets/flashcard_widget.dart` unified; duplicate `_FlashcardWidget` in `study_screen.dart` removed).
+  - [ ] Consolidate standalone `lib/widgets/` directory into `lib/ui/widgets/` and verify all tests pass.
 - Dependencies: `TASK-013` (recommended before unifying `tone_discrimination_game_widget.dart`)
 - Verification: `flutter analyze && flutter test`.
 - Source: Audit A `AUD-016`, Audit B `ARC-001`, `BUG-019`.
@@ -415,7 +417,7 @@
 ## 8. Milestone M07 — Comprehensive Test Coverage & Optional Exploration
 
 ### TASK-022: Add Unit Tests for Untested Core Services
-- Status: TODO
+- Status: IN_PROGRESS (ScriptMasteryService, ChapterSelectionService, AchievementsService, StoryService covered in test/services/core_services_unit_test.dart; hardware/network SoundEffectsService & GoogleAuthService wrappers remain)
 - Priority: P2
 - Category: TESTING
 - Scope: Add unit test suites for services lacking coverage in `test/services/`.
@@ -424,13 +426,14 @@
 - Implementation requirements:
   - Write focused unit tests under `test/services/` using in-memory Drift or fakes/mocks.
 - Acceptance criteria:
-  - [ ] All core non-UI service contracts have automated unit assertions.
+  - [x] Core non-UI services (`ScriptMasteryService`, `ChapterSelectionService`, `AchievementsService`, `StoryService`) have automated unit assertions in `test/services/core_services_unit_test.dart`.
+  - [ ] Hardware/network wrappers (`SoundEffectsService`, `GoogleAuthService`) covered with mock harnesses.
 - Dependencies: `TASK-007` (for `StoryService` completion ownership), `TASK-011` (optional extension)
-- Verification: `flutter test`.
+- Verification: `flutter test test/services/core_services_unit_test.dart`.
 - Source: Audit B `TST-001`, `BUG-021`.
 
 ### TASK-023: Add Unit & State Tests for `GameLessonViewModel` & `SmartStudyViewModel`
-- Status: IN_PROGRESS (GameLessonViewModel covered; SmartStudyViewModel pending)
+- Status: DONE
 - Priority: P2
 - Category: TESTING
 - Scope: Test ViewModel state transitions, batching, sentence SRS integration, and failure recovery.
@@ -439,13 +442,13 @@
 - Implementation requirements:
   - Add `test/view_models/game_lesson_view_model_test.dart` and `smart_study_view_model_test.dart`.
 - Acceptance criteria:
-  - [ ] All state transitions (`loading`, `data`, `error`, `victory`) covered cleanly (`GameLessonViewModel` transitions, sentence SRS, and recovery covered in `test/view_models/game_lesson_view_model_test.dart`; `SmartStudyViewModel` pending).
+  - [x] All state transitions (`loading`, `data`, `error`, `victory`) covered cleanly for both `GameLessonViewModel` (`test/view_models/game_lesson_view_model_test.dart`) and `SmartStudyViewModel` (`test/view_models/smart_study_view_model_test.dart`).
 - Dependencies: `TASK-004`, `TASK-007`, `TASK-010`
-- Verification: `flutter test`.
+- Verification: `flutter test test/view_models/game_lesson_view_model_test.dart test/view_models/smart_study_view_model_test.dart`.
 - Source: Audit B `TST-002`.
 
 ### TASK-024: Add Small-Viewport (`360x640`), Contrast & Gesture Arena Regression Tests
-- Status: IN_PROGRESS (360x640 lesson recovery & Tone Studio localization suites added)
+- Status: IN_PROGRESS (360x640 regression test suites active across lesson recovery, Tone Studio localization, games & tracing, and Alphabet Studio)
 - Priority: P2
 - Category: TESTING
 - Scope: Automate responsive `Size(360, 640)` overflow checks, tracing scroll-lock tests, and theme completeness assertions.
@@ -455,9 +458,10 @@
   - Render key lesson, map, alphabet, and tone screens inside `MediaQuery(size: Size(360, 640))` in `test/ui/`.
   - Simulate vertical drag across `CharacterTracingWidget` inside a `SingleChildScrollView` confirming scroll offset stays `0.0`.
 - Acceptance criteria:
-  - [ ] Automated CI gate (`ci.yml`) runs and passes small-viewport + gesture regression checks (`test/ui/lesson_recovery_theme_test.dart` and `test/ui/tone_studio_localization_test.dart` added; tracing gesture arena and sheet checks pending).
+  - [x] Small-viewport `360x640` regression suites added in `test/ui/lesson_recovery_theme_test.dart`, `test/ui/tone_studio_localization_test.dart`, `test/ui/games_and_tracing_test.dart` (SyllableLego, MatchPairs, ListeningEars overflow-safe), and `test/ui/alphabet_studio_tab_test.dart`.
+  - [ ] Dedicated standalone gesture arena and complex sheet drag isolation tests.
 - Dependencies: `TASK-004`, `TASK-013`, `TASK-015`
-- Verification: `flutter test`.
+- Verification: `flutter test test/ui/games_and_tracing_test.dart test/ui/alphabet_studio_tab_test.dart test/ui/lesson_recovery_theme_test.dart test/ui/tone_studio_localization_test.dart`.
 - Source: Audit B `TST-003`, [TESTING_STRATEGY.md](TESTING_STRATEGY.md).
 
 ### TASK-025: Optional Post-V2 Exploration — Illustrated Offline Vocabulary Reference

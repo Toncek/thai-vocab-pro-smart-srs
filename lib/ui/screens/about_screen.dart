@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:thajcina/data/repositories/story_content_repository.dart';
+import 'package:thajcina/models/study_workload.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/models/access_tier.dart';
@@ -15,16 +18,94 @@ import 'dart:async';
 
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
+import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/screens/notification_settings_screen.dart';
 import 'package:thajcina/ui/widgets/cloud_backup_section.dart';
 
-class AboutScreen extends ConsumerWidget {
+class AboutScreen extends ConsumerStatefulWidget {
   const AboutScreen({super.key});
 
-  Future<void> _importChapter(BuildContext context, WidgetRef ref) async {
+  @override
+  ConsumerState<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends ConsumerState<AboutScreen> {
+  bool _isResyncing = false;
+  String? _resyncStatusMessage;
+  bool? _resyncSuccess;
+
+  Future<void> _handleResync() async {
+    final lang = ref.read(languageProvider);
+    setState(() {
+      _isResyncing = true;
+      _resyncStatusMessage = null;
+      _resyncSuccess = null;
+    });
+
+    try {
+      final repo = ref.read(vocabRepositoryProvider);
+      final report = await repo.resyncFromAssets();
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('synced_content_version', kCurrentContentVersion);
+
+      // Reload story curriculum
+      await ref.read(storyContentRepositoryProvider).load();
+
+      // Invalidate relevant providers to force fresh UI data
+      ref.invalidate(storyContentRepositoryProvider);
+      ref.invalidate(homeChaptersProvider);
+      ref.invalidate(scriptModulesProvider);
+      ref.invalidate(selectedChaptersStatsProvider);
+      ref.invalidate(studyWorkloadProvider);
+
+      final detailText = AppTexts.resyncCurriculumReport(
+        lang,
+        chapters: report.chaptersCount,
+        words: report.wordsCount,
+        sentences: report.sentencesCount,
+      );
+      final successMsg =
+          '${AppTexts.resyncCurriculumSuccess(lang)} ($detailText)';
+
+      if (mounted) {
+        setState(() {
+          _isResyncing = false;
+          _resyncStatusMessage = successMsg;
+          _resyncSuccess = true;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(successMsg),
+            backgroundColor: Colors.green,
+          ),
+        );
+      }
+    } catch (e, st) {
+      debugPrint('Curriculum re-sync failed: $e\n$st');
+      final errorMsg = AppTexts.resyncCurriculumError(lang);
+      if (mounted) {
+        setState(() {
+          _isResyncing = false;
+          _resyncStatusMessage = errorMsg;
+          _resyncSuccess = false;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(errorMsg),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _importChapter(BuildContext context) async {
     // Request permission on older Androids, though file picker often works via intent anyway.
     if (Platform.isAndroid) {
       if (await Permission.storage.request().isDenied) {
@@ -89,7 +170,7 @@ class AboutScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeProvider);
     final lang = ref.watch(languageProvider);
 
@@ -200,7 +281,7 @@ class AboutScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Dáta' : 'Data',
+              AppTexts.dataHeader(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -209,7 +290,7 @@ class AboutScreen extends ConsumerWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () => _importChapter(context, ref),
+                onPressed: () => _importChapter(context),
                 icon: const Icon(Icons.folder_open),
                 label: Text(lang == 'sk'
                     ? 'Načítať kapitoly zo súboru'
@@ -219,6 +300,73 @@ class AboutScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                key: const ValueKey('resync_curriculum_button'),
+                onPressed: _isResyncing ? null : _handleResync,
+                icon: _isResyncing
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.sync),
+                label: Text(
+                  _isResyncing
+                      ? AppTexts.resyncCurriculumLoading(lang)
+                      : AppTexts.resyncCurriculumButton(lang),
+                ),
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
+              ),
+            ),
+            if (_resyncStatusMessage != null) ...[
+              const SizedBox(height: 12),
+              Container(
+                key: const ValueKey('resync_feedback_box'),
+                width: double.infinity,
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: (_resyncSuccess == true ? Colors.green : Colors.red)
+                      .withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: (_resyncSuccess == true ? Colors.green : Colors.red)
+                        .withValues(alpha: 0.4),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      _resyncSuccess == true
+                          ? Icons.check_circle_outline
+                          : Icons.error_outline,
+                      color: _resyncSuccess == true ? Colors.green : Colors.red,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _resyncStatusMessage!,
+                        style: TextStyle(
+                          color: _resyncSuccess == true
+                              ? (Theme.of(context).brightness == Brightness.dark
+                                  ? Colors.greenAccent
+                                  : Colors.green.shade800)
+                              : (Theme.of(context).brightness == Brightness.dark
+                                  ? Colors.redAccent
+                                  : Colors.red.shade800),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 32),
             Text(
               AppTexts.learningHeader(lang),

@@ -52,6 +52,28 @@ class SentenceReconciliationReport {
       'SentenceReconciliationReport(reconciled: $reconciledCount, preserved: $preservedUnmatchedCount, details: $ambiguousOrUnmatchedDetails)';
 }
 
+class CurriculumSyncReport {
+  final int chaptersCount;
+  final int wordsCount;
+  final int sentencesCount;
+  final int scriptCount;
+  final int preservedCardProgressCount;
+  final int preservedSentenceProgressCount;
+
+  const CurriculumSyncReport({
+    required this.chaptersCount,
+    required this.wordsCount,
+    required this.sentencesCount,
+    required this.scriptCount,
+    this.preservedCardProgressCount = 0,
+    this.preservedSentenceProgressCount = 0,
+  });
+
+  @override
+  String toString() =>
+      'CurriculumSyncReport(chapters: $chaptersCount, words: $wordsCount, sentences: $sentencesCount, scripts: $scriptCount, cardProgress: $preservedCardProgressCount, sentenceProgress: $preservedSentenceProgressCount)';
+}
+
 class VocabRepository {
   VocabRepository(this._db);
 
@@ -114,7 +136,8 @@ class VocabRepository {
       }
       if (companions.isNotEmpty) {
         await _db.batch((batch) {
-          batch.insertAllOnConflictUpdate(_db.scriptProgress, companions);
+          batch.insertAll(_db.scriptProgress, companions,
+              mode: InsertMode.insertOrIgnore);
         });
       }
     });
@@ -1011,6 +1034,46 @@ class VocabRepository {
       reconciledCount: reconciledCount,
       preservedUnmatchedCount: preservedUnmatchedCount,
       ambiguousOrUnmatchedDetails: details,
+    );
+  }
+
+  /// Manually re-syncs all curriculum chapters and script elements from bundled assets.
+  /// Preserves user SRS progress on words ([CardProgress]), sentences ([SentenceProgress]),
+  /// and script elements ([ScriptProgress]).
+  /// Returns a [CurriculumSyncReport] with the counts of synchronized entities and preserved progress.
+  Future<CurriculumSyncReport> resyncFromAssets() async {
+    _scriptCurriculum = null;
+    await initializeFromAssets();
+
+    final chaptersCountExp = _db.chapters.id.count();
+    final chaptersRow = await (_db.selectOnly(_db.chapters)..addColumns([chaptersCountExp])).getSingle();
+    final chaptersCount = chaptersRow.read(chaptersCountExp) ?? 0;
+
+    final wordsCountExp = _db.words.id.count();
+    final wordsRow = await (_db.selectOnly(_db.words)..addColumns([wordsCountExp])).getSingle();
+    final wordsCount = wordsRow.read(wordsCountExp) ?? 0;
+
+    final sentencesCount = await getSentenceCount();
+
+    final scriptCountExp = _db.scriptProgress.charId.count();
+    final scriptRow = await (_db.selectOnly(_db.scriptProgress)..addColumns([scriptCountExp])).getSingle();
+    final scriptCount = scriptRow.read(scriptCountExp) ?? 0;
+
+    final cardProgExp = _db.cardProgress.wordId.count();
+    final cardProgRow = await (_db.selectOnly(_db.cardProgress)..addColumns([cardProgExp])).getSingle();
+    final cardProgCount = cardProgRow.read(cardProgExp) ?? 0;
+
+    final sentenceProgExp = _db.sentenceProgress.sentenceId.count();
+    final sentenceProgRow = await (_db.selectOnly(_db.sentenceProgress)..addColumns([sentenceProgExp])).getSingle();
+    final sentenceProgCount = sentenceProgRow.read(sentenceProgExp) ?? 0;
+
+    return CurriculumSyncReport(
+      chaptersCount: chaptersCount,
+      wordsCount: wordsCount,
+      sentencesCount: sentencesCount,
+      scriptCount: scriptCount,
+      preservedCardProgressCount: cardProgCount,
+      preservedSentenceProgressCount: sentenceProgCount,
     );
   }
 }

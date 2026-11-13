@@ -5,7 +5,7 @@ import 'package:thajcina/ui/view_models/smart_study_view_model.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/streak_service.dart';
-import 'package:thajcina/ui/screens/study_screen.dart' show FlashcardWidget;
+import 'package:thajcina/ui/widgets/flashcard_widget.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'summary_screen.dart';
 
