@@ -23,6 +23,61 @@ class SyllableLegoGame extends ConsumerStatefulWidget {
     required this.onAnswer,
   });
 
+  static String assembleSyllableFromSlots({
+    String? initial,
+    String? vowel,
+    String? tone,
+    String? finalConsonant,
+    SyllableBreakdown? targetSyllable,
+  }) {
+    final init = (initial ?? '').trim();
+    final rawVowel = (vowel ?? '')
+        .replaceAll('-', '')
+        .replaceAll('\u0E4D\u0E32', '\u0E33')
+        .trim();
+    final toneMark = (tone ?? '').trim();
+    final fin = (finalConsonant ?? '').trim();
+
+    if (init.isEmpty && rawVowel.isEmpty && toneMark.isEmpty && fin.isEmpty) {
+      return '';
+    }
+
+    if (targetSyllable != null && targetSyllable.rawSyllable.isNotEmpty) {
+      final targetCleanVowel = targetSyllable.vowelPatternChar
+          .replaceAll('-', '')
+          .replaceAll('\u0E4D\u0E32', '\u0E33')
+          .trim();
+      if (init == targetSyllable.initialConsonantChar.trim() &&
+          rawVowel == targetCleanVowel &&
+          toneMark == targetSyllable.toneMark.trim() &&
+          fin == targetSyllable.finalConsonantChar.trim()) {
+        return targetSyllable.rawSyllable;
+      }
+    }
+
+    if (init.isEmpty && rawVowel.isEmpty && toneMark.isEmpty && fin.isNotEmpty) {
+      return fin;
+    }
+
+    final baseInitial = init.isNotEmpty ? init : 'อ';
+    String leading = '';
+    String combining = '';
+    String trailing = '';
+
+    for (final r in rawVowel.runes) {
+      final ch = String.fromCharCode(r);
+      if ('เแโใไ'.contains(ch) && combining.isEmpty && trailing.isEmpty) {
+        leading += ch;
+      } else if ('\u0E31\u0E34\u0E35\u0E36\u0E37\u0E38\u0E39\u0E3A\u0E47\u0E4D'.contains(ch)) {
+        combining += ch;
+      } else {
+        trailing += ch;
+      }
+    }
+
+    return '$leading$baseInitial$combining$toneMark$trailing$fin';
+  }
+
   @override
   ConsumerState<SyllableLegoGame> createState() => _SyllableLegoGameState();
 }
@@ -276,6 +331,22 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
   }
 
+  String get _currentAssembledSyllable =>
+      SyllableLegoGame.assembleSyllableFromSlots(
+        initial: _slots['initial'],
+        vowel: _slots['vowel'],
+        tone: _slots['tone'],
+        finalConsonant: _slots['final'],
+        targetSyllable: _targetSyllable,
+      );
+
+  void _speakCurrentSlots() {
+    final syllable = _currentAssembledSyllable;
+    if (syllable.isNotEmpty) {
+      ref.read(ttsServiceProvider).speak(syllable);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
@@ -373,9 +444,40 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                 ),
                 const SizedBox(height: 24),
                 if (!_isShowingFeedback)
-                  ElevatedButton(
-                    onPressed: _checkAnswer,
-                    child: Text(AppTexts.checkButton(lang)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          key: const Key('read_current_syllable_button'),
+                          onPressed: _currentAssembledSyllable.isEmpty
+                              ? null
+                              : _speakCurrentSlots,
+                          icon: const Icon(Icons.volume_up_rounded, size: 20),
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(AppTexts.readSyllableButton(lang)),
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 52),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: _checkAnswer,
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: const Size(0, 52),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                          ),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(AppTexts.checkButton(lang)),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 const SizedBox(height: 16),
               ],

@@ -44,6 +44,16 @@ class _FailingTtsService extends TtsService {
   Future<bool> speak(String text, {double rate = 1.0}) async => false;
 }
 
+class _RecordingTtsService extends TtsService {
+  final List<String> spoken = [];
+
+  @override
+  Future<bool> speak(String text, {double rate = 1.0}) async {
+    spoken.add(text);
+    return true;
+  }
+}
+
 class _TracingLessonViewModel extends GameLessonViewModel {
   final Word word;
   _TracingLessonViewModel(this.word);
@@ -1144,6 +1154,133 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tracingAnswered, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'SyllableLegoGame assembler and Prečítaj button speak wrong/partial syllable without submitting',
+      (tester) async {
+    // 1. SyllableLegoGame.assembleSyllableFromSlots cases
+    expect(
+      SyllableLegoGame.assembleSyllableFromSlots(
+        initial: 'ก',
+        vowel: 'ี',
+        tone: '่',
+        finalConsonant: '',
+      ),
+      equals('กี่'),
+    );
+    expect(
+      SyllableLegoGame.assembleSyllableFromSlots(
+        initial: 'ก',
+        vowel: 'ไ',
+        tone: '่',
+        finalConsonant: '',
+      ),
+      equals('ไก่'),
+    );
+    expect(
+      SyllableLegoGame.assembleSyllableFromSlots(
+        initial: '',
+        vowel: 'ี',
+        tone: '่',
+        finalConsonant: '',
+      ),
+      equals('อี่'),
+    );
+    expect(
+      SyllableLegoGame.assembleSyllableFromSlots(
+        initial: 'ก',
+        vowel: 'เ-ีย',
+        tone: '้',
+        finalConsonant: 'น',
+      ),
+      equals('เกี้ยน'),
+    );
+    expect(
+      SyllableLegoGame.assembleSyllableFromSlots(),
+      equals(''),
+    );
+
+    // 2. In SyllableLegoGame at Size(360, 640)
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final recordingTts = _RecordingTtsService();
+    bool? answered;
+
+    const testWord = Word(
+      id: 200,
+      chapterId: 1,
+      th: 'กา',
+      cz: 'Vrána',
+      sk: 'Vrana',
+      czph: 'kaa',
+      skph: 'kaa',
+      en: 'Crow',
+      syllablesJson:
+          '[{"raw_syllable":"กา","initial_consonant":"ก (ko kai)","vowel_pattern":"า (sara aa)","final_consonant":"","tone_mark":"","transcribed_syllable":"kaa"}]',
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+          ttsServiceProvider.overrideWithValue(recordingTts),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SyllableLegoGame(
+              word: testWord,
+              onAnswer: (val) {
+                answered = val;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final readButtonFinder =
+        find.byKey(const Key('read_current_syllable_button'));
+    expect(readButtonFinder, findsOneWidget);
+    expect(find.text('Prečítaj'), findsOneWidget);
+
+    // Disabled when empty
+    var readBtn = tester.widget<OutlinedButton>(readButtonFinder);
+    expect(readBtn.onPressed, isNull);
+
+    // Partial combination: place initial 'ก'
+    await tester.tap(find.byKey(const Key('piece_ก')));
+    await tester.pumpAndSettle();
+
+    // Becomes enabled
+    readBtn = tester.widget<OutlinedButton>(readButtonFinder);
+    expect(readBtn.onPressed, isNotNull);
+
+    // Tapping "Prečítaj" calls TtsService.speak with partial syllable without submitting or calling onAnswer
+    await tester.tap(find.text('Prečítaj'));
+    await tester.pump();
+    expect(recordingTts.spoken, equals(['ก']));
+    expect(answered, isNull);
+
+    // Place wrong combination: place piece 'ด' into empty vowel slot
+    await tester.tap(find.byKey(const Key('piece_ด')));
+    await tester.pumpAndSettle();
+
+    readBtn = tester.widget<OutlinedButton>(readButtonFinder);
+    expect(readBtn.onPressed, isNotNull);
+
+    // Tapping "Prečítaj" calls TtsService.speak with exact wrong syllable without submitting or calling onAnswer
+    await tester.tap(find.text('Prečítaj'));
+    await tester.pump();
+    expect(recordingTts.spoken.last, equals('กด'));
+    expect(answered, isNull);
     expect(tester.takeException(), isNull);
   });
 }

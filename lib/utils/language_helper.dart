@@ -216,6 +216,14 @@ class AppTexts {
         th: 'ตรวจสอบ',
       );
 
+  static String readSyllableButton(String lang) => _select(
+        lang,
+        sk: 'Prečítaj',
+        cz: 'Přečti',
+        en: 'Read',
+        th: 'อ่าน',
+      );
+
   static String greatJob(String lang) => _select(
         lang,
         sk: 'Skvelá práca!',
