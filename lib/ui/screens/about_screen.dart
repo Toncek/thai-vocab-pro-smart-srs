@@ -505,6 +505,33 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                         },
                         contentPadding: EdgeInsets.zero,
                       ),
+                      SwitchListTile(
+                        key: const ValueKey('writing_games_switch'),
+                        title: Text(
+                          AppTexts.writingGamesLabel(lang),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: context.themeTextPrimary,
+                                  ),
+                        ),
+                        subtitle: Text(
+                          AppTexts.writingGamesSubtitle(lang),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: context.themeTextSecondary,
+                                  ),
+                        ),
+                        secondary: Icon(Icons.edit_outlined,
+                            color: context.themePrimary),
+                        value: settings.writingGamesEnabled,
+                        activeTrackColor: context.themePrimary,
+                        onChanged: (bool value) {
+                          ref
+                              .read(appSettingsStateProvider.notifier)
+                              .setWritingGamesEnabled(value);
+                        },
+                        contentPadding: EdgeInsets.zero,
+                      ),
                       ListTile(
                         title: Text(AppTexts.testThaiVoice(lang),
                             style:
@@ -531,7 +558,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Upozornenia' : 'Upozornění',
+              AppTexts.notificationsHeader(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -549,7 +576,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   );
                 },
                 icon: const Icon(Icons.notifications_active),
-                label: Text(AppTexts.soundEffectsToggle(lang)),
+                label: Text(AppTexts.notificationSettingsButton(lang)),
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

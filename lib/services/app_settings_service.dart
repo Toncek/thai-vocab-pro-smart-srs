@@ -10,6 +10,7 @@ class AppSettings {
   final bool reverseCardDirection;
   final bool soundEffectsEnabled;
   final bool hapticsEnabled;
+  final bool writingGamesEnabled;
 
   final List<String> completedAdventureNodes;
 
@@ -20,6 +21,7 @@ class AppSettings {
     required this.completedAdventureNodes,
     this.soundEffectsEnabled = true,
     this.hapticsEnabled = true,
+    this.writingGamesEnabled = true,
   });
 
   AppSettings copyWith({
@@ -29,6 +31,7 @@ class AppSettings {
     List<String>? completedAdventureNodes,
     bool? soundEffectsEnabled,
     bool? hapticsEnabled,
+    bool? writingGamesEnabled,
   }) {
     return AppSettings(
       autoPlayThaiOnReveal: autoPlayThaiOnReveal ?? this.autoPlayThaiOnReveal,
@@ -38,6 +41,7 @@ class AppSettings {
           completedAdventureNodes ?? this.completedAdventureNodes,
       soundEffectsEnabled: soundEffectsEnabled ?? this.soundEffectsEnabled,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      writingGamesEnabled: writingGamesEnabled ?? this.writingGamesEnabled,
     );
   }
 }
@@ -50,6 +54,7 @@ class AppSettingsState extends _$AppSettingsState {
   static const String completedNodesKey = 'completed_adventure_nodes';
   static const String soundEffectsKey = 'sound_effects_enabled';
   static const String hapticsKey = 'haptics_enabled';
+  static const String writingGamesKey = 'writing_games_enabled';
 
   @override
   FutureOr<AppSettings> build() async {
@@ -60,6 +65,7 @@ class AppSettingsState extends _$AppSettingsState {
     final completedNodes = prefs.getStringList(completedNodesKey) ?? [];
     final soundEffects = prefs.getBool(soundEffectsKey) ?? true;
     final haptics = prefs.getBool(hapticsKey) ?? true;
+    final writingGames = prefs.getBool(writingGamesKey) ?? true;
     return AppSettings(
       autoPlayThaiOnReveal: autoPlay,
       reverseCardDirection: reverseCardDir,
@@ -67,6 +73,7 @@ class AppSettingsState extends _$AppSettingsState {
       completedAdventureNodes: completedNodes,
       soundEffectsEnabled: soundEffects,
       hapticsEnabled: haptics,
+      writingGamesEnabled: writingGames,
     );
   }
 
@@ -112,6 +119,15 @@ class AppSettingsState extends _$AppSettingsState {
     final currentState = state.value;
     if (currentState != null) {
       state = AsyncData(currentState.copyWith(hapticsEnabled: value));
+    }
+  }
+
+  Future<void> setWritingGamesEnabled(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(writingGamesKey, value);
+    final currentState = state.value;
+    if (currentState != null) {
+      state = AsyncData(currentState.copyWith(writingGamesEnabled: value));
     }
   }
 

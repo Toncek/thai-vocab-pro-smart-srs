@@ -206,7 +206,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   }
 
   bool _isSlotVisible(String type) {
-    if (type == 'initial') return true;
+    if (type == 'initial') return _targetSyllable.initialConsonantChar.isNotEmpty;
     if (type == 'tone') return _targetSyllable.toneMark.isNotEmpty;
     if (type == 'final') return _targetSyllable.finalConsonantChar.isNotEmpty;
     if (type == 'vowel') {
@@ -220,8 +220,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     setState(() => _isShowingFeedback = true);
 
     bool correct = true;
-    if (_targetSyllable.initialConsonantChar.isNotEmpty &&
-        _slots['initial'] != _targetSyllable.initialConsonantChar) {
+    final initialCorrect = !_isSlotVisible('initial') ||
+        _slots['initial'] == _targetSyllable.initialConsonantChar;
+    if (!initialCorrect) {
       correct = false;
     }
     if (_targetSyllable.vowelPatternChar.isNotEmpty &&
@@ -244,8 +245,10 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     }
 
     // Sakot Kham animation
-    if (mounted) setState(() => _highlightedSlot = 'initial');
-    await Future.delayed(const Duration(milliseconds: 600));
+    if (_isSlotVisible('initial')) {
+      if (mounted) setState(() => _highlightedSlot = 'initial');
+      await Future.delayed(const Duration(milliseconds: 600));
+    }
 
     if (mounted) setState(() => _highlightedSlot = 'vowel_final');
     await Future.delayed(const Duration(milliseconds: 600));
@@ -446,11 +449,12 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               ),
               const SizedBox(width: 8),
             ],
-            _buildSlot(
-              'initial',
-              AppTexts.syllableSlotInitial(lang),
-              initialColor,
-            ),
+            if (_isSlotVisible('initial'))
+              _buildSlot(
+                'initial',
+                AppTexts.syllableSlotInitial(lang),
+                initialColor,
+              ),
             if (hasRightVowel) ...[
               const SizedBox(width: 8),
               _buildSlot(

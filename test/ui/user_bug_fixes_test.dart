@@ -10,8 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/chapter_with_stats.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/tts_service.dart';
@@ -856,6 +858,292 @@ void main() {
     await submitAndAnimate(false);
 
     expect(answered, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'Toggling writing_games_switch in AboutScreen updates GameLessonViewModel node 2 tracing generation',
+      (tester) async {
+    await db.into(db.chapters).insert(
+      const ChaptersCompanion(
+        id: Value(1),
+        name: Value('Pozdravy'),
+        orderIndex: Value(1),
+      ),
+    );
+    await db.into(db.words).insert(
+      WordsCompanion.insert(
+        id: const Value(1),
+        chapterId: 1,
+        th: 'สวัสดี',
+        cz: 'Ahoj',
+        sk: 'Ahoj',
+        czph: 'sawatdii',
+        skph: 'sawatdii',
+      ),
+    );
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    // Initial state: writingGamesEnabled is true, so nodeIndex: 2 generates GameType.tracing
+    await container.read(gameLessonProvider.notifier).initialize(1, 2);
+    var lessonState = container.read(gameLessonProvider).value!;
+    expect(
+      lessonState.queue.where((q) => q.type == GameType.tracing).isNotEmpty,
+      isTrue,
+    );
+
+    // Pump AboutScreen with UncontrolledProviderScope
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AboutScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final switchFinder = find.byKey(const ValueKey('writing_games_switch'));
+    await tester.ensureVisible(switchFinder);
+    expect(switchFinder, findsOneWidget);
+
+    // Toggle writing games switch off
+    await tester.tap(switchFinder);
+    await tester.pumpAndSettle();
+
+    expect(
+      container.read(appSettingsStateProvider).value?.writingGamesEnabled,
+      isFalse,
+    );
+
+    // Re-initialize node 2 and verify zero GameType.tracing
+    await container.read(gameLessonProvider.notifier).initialize(1, 2);
+    lessonState = container.read(gameLessonProvider).value!;
+    expect(
+      lessonState.queue.where((q) => q.type == GameType.tracing),
+      isEmpty,
+    );
+
+    // Toggle back on
+    await tester.tap(switchFinder);
+    await tester.pumpAndSettle();
+    expect(
+      container.read(appSettingsStateProvider).value?.writingGamesEnabled,
+      isTrue,
+    );
+
+    await container.read(gameLessonProvider.notifier).initialize(1, 2);
+    lessonState = container.read(gameLessonProvider).value!;
+    expect(
+      lessonState.queue.where((q) => q.type == GameType.tracing).isNotEmpty,
+      isTrue,
+    );
+  });
+
+  testWidgets(
+      'WordExtension.parsedSyllables normalizes w_1_2, w_13_4, w_13_7 and solves w_1_2 in SyllableLegoGame',
+      (tester) async {
+    final ch1Json = jsonDecode(
+            File('assets/chapters/chapter_01.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final wordsCh1 = ch1Json['words'] as List<dynamic>;
+    final rawW1_2 =
+        wordsCh1.firstWhere((w) => w['id'] == 'w_1_2') as Map<String, dynamic>;
+
+    final word1_2 = Word(
+      id: 1002,
+      chapterId: 1,
+      th: rawW1_2['th'] as String,
+      cz: rawW1_2['cz'] as String,
+      sk: rawW1_2['sk'] as String,
+      czph: rawW1_2['czph'] as String,
+      skph: (rawW1_2['skph'] ?? rawW1_2['czph']) as String,
+      en: rawW1_2['en'] as String? ?? '',
+      syllablesJson: jsonEncode(rawW1_2['syllables']),
+    );
+
+    // w_1_2 merges ค่ and ะ into a single syllable ค่ะ
+    final syllables1_2 = word1_2.parsedSyllables;
+    expect(syllables1_2.length, equals(1));
+    expect(syllables1_2.first.rawSyllable, equals('ค่ะ'));
+    expect(syllables1_2.first.initialConsonantChar, equals('ค'));
+    expect(syllables1_2.first.vowelPatternChar, equals('ะ'));
+    expect(syllables1_2.first.toneMark, equals('่'));
+
+    final ch13Json = jsonDecode(
+            File('assets/chapters/chapter_13.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final wordsCh13 = ch13Json['words'] as List<dynamic>;
+
+    // w_13_4 drops /
+    final rawW13_4 =
+        wordsCh13.firstWhere((w) => w['id'] == 'w_13_4') as Map<String, dynamic>;
+    final word13_4 = Word(
+      id: 1304,
+      chapterId: 13,
+      th: rawW13_4['th'] as String,
+      cz: rawW13_4['cz'] as String,
+      sk: rawW13_4['sk'] as String,
+      czph: rawW13_4['czph'] as String,
+      skph: (rawW13_4['skph'] ?? rawW13_4['czph']) as String,
+      en: rawW13_4['en'] as String? ?? '',
+      syllablesJson: jsonEncode(rawW13_4['syllables']),
+    );
+    final syllables13_4 = word13_4.parsedSyllables;
+    expect(syllables13_4.length, equals(2));
+    expect(syllables13_4.map((s) => s.rawSyllable).toList(),
+        equals(['ชอบ', 'รัก']));
+
+    // w_13_7 drops ( and )
+    final rawW13_7 =
+        wordsCh13.firstWhere((w) => w['id'] == 'w_13_7') as Map<String, dynamic>;
+    final word13_7 = Word(
+      id: 1307,
+      chapterId: 13,
+      th: rawW13_7['th'] as String,
+      cz: rawW13_7['cz'] as String,
+      sk: rawW13_7['sk'] as String,
+      czph: rawW13_7['czph'] as String,
+      skph: (rawW13_7['skph'] ?? rawW13_7['czph']) as String,
+      en: rawW13_7['en'] as String? ?? '',
+      syllablesJson: jsonEncode(rawW13_7['syllables']),
+    );
+    final syllables13_7 = word13_7.parsedSyllables;
+    expect(syllables13_7.length, equals(2));
+    expect(syllables13_7.map((s) => s.rawSyllable).toList(),
+        equals(['ทํา', 'งาน']));
+
+    // Solve w_1_2 in SyllableLegoGame
+    bool? answered;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+          ttsServiceProvider.overrideWithValue(_FailingTtsService()),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SyllableLegoGame(
+              word: word1_2,
+              onAnswer: (val) {
+                answered = val;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('piece_ค')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('piece_ะ')));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('piece_่')));
+    await tester.pump();
+
+    final checkBtn = find.text('Skontrolovať');
+    await tester.ensureVisible(checkBtn);
+    await tester.tap(checkBtn);
+    await tester.pump();
+
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
+
+    expect(answered, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'CharacterTracingWidget with ชอบ / รัก traces only the 6 Thai characters (ชอบรัก)',
+      (tester) async {
+    const word = Word(
+      id: 1304,
+      chapterId: 13,
+      th: 'ชอบ / รัก',
+      cz: 'mít rád, líbit se',
+      sk: 'mať rád, páčiť sa',
+      czph: 'čób, rak',
+      skph: 'čób, rak',
+      en: 'like, like',
+    );
+
+    bool? tracingAnswered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+          ttsServiceProvider.overrideWithValue(_FailingTtsService()),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: word,
+                onAnswer: (val) => tracingAnswered = val,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppTexts.drawWordCharPrompt('sk', 'ชอบ / รัก')),
+        findsOneWidget);
+
+    const expectedChars = ['ช', 'อ', 'บ', 'ร', 'ั', 'ก'];
+
+    for (final char in expectedChars) {
+      final canvasFinder = find.byKey(const Key('tracing_canvas'));
+      final canvasRect = tester.getRect(canvasFinder);
+      final start =
+          CharacterTracingWidget.calculateStartPoint(char, canvasRect.size);
+
+      final gesture = await tester.startGesture(canvasRect.topLeft + start);
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.moveBy(const Offset(5, -15));
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.moveBy(const Offset(10, -20));
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.moveBy(const Offset(15, -15));
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.moveBy(const Offset(15, 10));
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.moveBy(const Offset(10, 25));
+      await tester.pump(const Duration(milliseconds: 16));
+      await gesture.up();
+      await tester.pump(const Duration(milliseconds: 200));
+
+      final checkBtn = find.text(AppTexts.checkButton('sk'));
+      await tester.ensureVisible(checkBtn);
+      await tester.tap(checkBtn);
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pumpAndSettle();
+
+    expect(tracingAnswered, isTrue);
     expect(tester.takeException(), isNull);
   });
 }

@@ -104,6 +104,22 @@ class AppTexts {
         th: 'การสั่นเมื่อตอบสนอง',
       );
 
+  static String notificationsHeader(String lang) => _select(
+        lang,
+        sk: 'Upozornenia',
+        cz: 'Upozornění',
+        en: 'Notifications',
+        th: 'การแจ้งเตือน',
+      );
+
+  static String notificationSettingsButton(String lang) => _select(
+        lang,
+        sk: 'Nastavenia upozornení',
+        cz: 'Nastavení upozornění',
+        en: 'Notification Settings',
+        th: 'การตั้งค่าการแจ้งเตือน',
+      );
+
   static String aboutApp(String lang) => _select(
         lang,
         sk: 'O aplikácii',
@@ -238,6 +254,14 @@ class AppTexts {
         cz: 'Psaní\n& Stavba vět',
         en: 'Writing\n& Sentences',
         th: 'การเขียน\n& โครงสร้างประโยค',
+      );
+
+  static String node3NoWriting(String lang) => _select(
+        lang,
+        sk: 'Párovanie\n& Stavba viet',
+        cz: 'Párování\n& Stavba vět',
+        en: 'Matching\n& Sentences',
+        th: 'จับคู่\n& โครงสร้างประโยค',
       );
 
   static String node4(String lang) => _select(
@@ -854,6 +878,22 @@ class AppTexts {
         cz: 'Nejdřív vidíš thajské slovo, potom překlad',
         en: 'First you see the Thai word, then the translation',
         th: 'คุณจะเห็นคำภาษาไทยก่อน จากนั้นจึงเห็นคำแปล',
+      );
+
+  static String writingGamesLabel(String lang) => _select(
+        lang,
+        sk: 'Precvičovanie písania',
+        cz: 'Procvičování psaní',
+        en: 'Writing exercises',
+        th: 'แบบฝึกหัดการเขียน',
+      );
+
+  static String writingGamesSubtitle(String lang) => _select(
+        lang,
+        sk: 'Kreslenie a obkresľovanie thajských znakov v lekciách',
+        cz: 'Kreslení a obkreslování thajských znaků v lekcích',
+        en: 'Tracing and drawing Thai characters in lessons',
+        th: 'การลากเส้นและวาดตัวอักษรไทยในบทเรียน',
       );
 
   static String learningHeader(String lang) => _select(

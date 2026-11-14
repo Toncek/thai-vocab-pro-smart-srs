@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
@@ -40,7 +41,9 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
   }
 
   void _nextStep() {
-    if (_isTracing) {
+    final writingGamesEnabled =
+        ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
+    if (_isTracing && writingGamesEnabled) {
       setState(() {
         _isTracing = false;
       });
@@ -48,7 +51,7 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
       if (_currentIndex < _consonants.length - 1) {
         setState(() {
           _currentIndex++;
-          _isTracing = true;
+          _isTracing = writingGamesEnabled;
         });
       } else {
         Navigator.of(context).pop();
@@ -58,6 +61,10 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final writingGamesEnabled =
+        ref.watch(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
+    final showTracing = _isTracing && writingGamesEnabled;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Písmo a čítanie'),
@@ -75,7 +82,7 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (_isTracing)
+                      if (showTracing)
                         CharacterTracingWidget(
                           key: ValueKey('trace_$_currentIndex'),
                           consonant: _consonants[_currentIndex],

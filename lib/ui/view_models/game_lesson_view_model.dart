@@ -170,6 +170,35 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     return partitions;
   }
 
+  Set<int> _addMatchPairsQuestions(
+    List<LessonQuestion> queue,
+    List<Word> batchWords,
+    bool isFallbackReview,
+  ) {
+    final Set<String> seenTh = {};
+    final Set<String> seenTr = {};
+    final Set<int> addedWordIds = {};
+    int matchPairsCount = 0;
+    for (final word in batchWords) {
+      if (matchPairsCount >= 3) break;
+      final tr = word.sk.isNotEmpty ? word.sk : word.cz;
+      if (word.th.length <= 18 &&
+          !seenTh.contains(word.th) &&
+          !seenTr.contains(tr)) {
+        seenTh.add(word.th);
+        seenTr.add(tr);
+        queue.add(WordQuestion(
+          word: word,
+          type: GameType.matchPairs,
+          isReview: isFallbackReview,
+        ));
+        addedWordIds.add(word.id);
+        matchPairsCount++;
+      }
+    }
+    return addedWordIds;
+  }
+
   void reset() {
     state = const AsyncValue.loading();
   }
@@ -227,26 +256,17 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
             word: word, type: GameType.intro, isReview: isFallbackReview));
       }
 
+      bool writingGamesEnabled = true;
+      try {
+        final settings = ref.read(appSettingsStateProvider).value ??
+            await ref.read(appSettingsStateProvider.future);
+        writingGamesEnabled = settings?.writingGamesEnabled ?? true;
+      } catch (_) {
+        writingGamesEnabled = true;
+      }
+
       if (safeNode == 0) {
-        final Set<String> seenTh = {};
-        final Set<String> seenTr = {};
-        int matchPairsCount = 0;
-        for (final word in batchWords) {
-          if (matchPairsCount >= 3) break;
-          final tr = word.sk.isNotEmpty ? word.sk : word.cz;
-          if (word.th.length <= 18 &&
-              !seenTh.contains(word.th) &&
-              !seenTr.contains(tr)) {
-            seenTh.add(word.th);
-            seenTr.add(tr);
-            queue.add(WordQuestion(
-              word: word,
-              type: GameType.matchPairs,
-              isReview: isFallbackReview,
-            ));
-            matchPairsCount++;
-          }
-        }
+        _addMatchPairsQuestions(queue, batchWords, isFallbackReview);
         for (final word in batchWords) {
           queue.add(WordQuestion(
             word: word,
@@ -263,12 +283,27 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
           ));
         }
       } else if (safeNode == 2) {
-        for (final word in batchWords) {
-          queue.add(WordQuestion(
-            word: word,
-            type: GameType.tracing,
-            isReview: isFallbackReview,
-          ));
+        if (writingGamesEnabled) {
+          for (final word in batchWords) {
+            queue.add(WordQuestion(
+              word: word,
+              type: GameType.tracing,
+              isReview: isFallbackReview,
+            ));
+          }
+        } else {
+          final matchedWordIds = words.length >= 2
+              ? _addMatchPairsQuestions(queue, batchWords, isFallbackReview)
+              : <int>{};
+          for (final word in batchWords) {
+            if (!matchedWordIds.contains(word.id)) {
+              queue.add(WordQuestion(
+                word: word,
+                type: GameType.story,
+                isReview: isFallbackReview,
+              ));
+            }
+          }
         }
 
         final sentences = await repo.getSentencesForChapter(chapterId);

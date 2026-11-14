@@ -9,6 +9,7 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/script_mastery_service.dart';
+import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/screens/tone_studio_screen.dart';
 import 'dart:math';
 
@@ -36,10 +37,15 @@ class _AlphabetStudioTabWidgetState
   Future<void> _loadMastery() async {
     final repo = ref.read(vocabRepositoryProvider);
     final scriptProgress = await repo.getAllScriptProgress();
+    final writingGamesEnabled =
+        ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
 
     final mastered = <String>{};
     for (final entry in scriptProgress.entries) {
-      if (ScriptMasteryService.isCharacterMastered(entry.value)) {
+      if (ScriptMasteryService.isCharacterMastered(
+        entry.value,
+        requireWriting: writingGamesEnabled,
+      )) {
         mastered.add(entry.key);
       }
     }
@@ -188,6 +194,8 @@ class _AlphabetStudioTabWidgetState
     final lang = ref.read(languageProvider);
     final quizOptions = _buildConsonantQuizOptions(data);
     final quizCorrect = data.initial.isNotEmpty ? data.initial : data.name;
+    final writingGamesEnabled =
+        ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
 
     showModalBottomSheet(
       context: context,
@@ -303,20 +311,22 @@ class _AlphabetStudioTabWidgetState
                       options: quizOptions,
                       onAnswered: _loadMastery,
                     ),
-                    const SizedBox(height: 16),
-                    CharacterTracingWidget(
-                      consonant: data,
-                      showSkipButton: false,
-                      showHeaderPrompt: false,
-                      onDrawingStateChanged: (drawing) {
-                        setSheetState(() {
-                          isDrawing = drawing;
-                        });
-                      },
-                      onAnswer: (_) {
-                        Navigator.of(sheetContext).pop();
-                      },
-                    ),
+                    if (writingGamesEnabled) ...[
+                      const SizedBox(height: 16),
+                      CharacterTracingWidget(
+                        consonant: data,
+                        showSkipButton: false,
+                        showHeaderPrompt: false,
+                        onDrawingStateChanged: (drawing) {
+                          setSheetState(() {
+                            isDrawing = drawing;
+                          });
+                        },
+                        onAnswer: (_) {
+                          Navigator.of(sheetContext).pop();
+                        },
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -339,6 +349,8 @@ class _AlphabetStudioTabWidgetState
     final quizOptions = _buildVowelQuizOptions(data);
     final quizCorrect =
         data.transcription.isNotEmpty ? data.transcription : data.name;
+    final writingGamesEnabled =
+        ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
 
     showModalBottomSheet(
       context: context,
@@ -398,30 +410,32 @@ class _AlphabetStudioTabWidgetState
                       options: quizOptions,
                       onAnswered: _loadMastery,
                     ),
-                    const SizedBox(height: 16),
-                    CharacterTracingWidget(
-                      consonant: ScriptConsonant(
-                        char: data.char.replaceAll('-', '').trim(),
-                        name: data.name,
-                        meaning: '',
-                        consonantClass: '',
-                        initial: data.transcription,
-                        finalSound: '',
-                        hint: '',
-                        explanation: data.explanation,
-                        freq: 0,
+                    if (writingGamesEnabled) ...[
+                      const SizedBox(height: 16),
+                      CharacterTracingWidget(
+                        consonant: ScriptConsonant(
+                          char: data.char.replaceAll('-', '').trim(),
+                          name: data.name,
+                          meaning: '',
+                          consonantClass: '',
+                          initial: data.transcription,
+                          finalSound: '',
+                          hint: '',
+                          explanation: data.explanation,
+                          freq: 0,
+                        ),
+                        showSkipButton: false,
+                        showHeaderPrompt: false,
+                        onDrawingStateChanged: (drawing) {
+                          setSheetState(() {
+                            isDrawing = drawing;
+                          });
+                        },
+                        onAnswer: (_) {
+                          Navigator.of(sheetContext).pop();
+                        },
                       ),
-                      showSkipButton: false,
-                      showHeaderPrompt: false,
-                      onDrawingStateChanged: (drawing) {
-                        setSheetState(() {
-                          isDrawing = drawing;
-                        });
-                      },
-                      onAnswer: (_) {
-                        Navigator.of(sheetContext).pop();
-                      },
-                    ),
+                    ],
                   ],
                 ),
               ),
@@ -434,6 +448,15 @@ class _AlphabetStudioTabWidgetState
 
   @override
   Widget build(BuildContext context) {
+    ref.listen<bool?>(
+      appSettingsStateProvider.select((s) => s.value?.writingGamesEnabled),
+      (prev, next) {
+        if (prev != next) {
+          _loadMastery();
+        }
+      },
+    );
+
     final curriculumAsync = ref.watch(scriptModulesProvider);
 
     return Scaffold(

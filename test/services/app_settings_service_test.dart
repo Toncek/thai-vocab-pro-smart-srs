@@ -22,6 +22,23 @@ void main() {
       expect(settings.autoPlayThaiOnReveal, true);
       expect(settings.soundEffectsEnabled, true);
       expect(settings.hapticsEnabled, true);
+      expect(settings.writingGamesEnabled, true);
+    });
+
+    test('writingGamesEnabled defaults to true', () async {
+      final settings = await container.read(appSettingsStateProvider.future);
+      expect(settings.writingGamesEnabled, true);
+    });
+
+    test('setWritingGamesEnabled should update state and SharedPreferences',
+        () async {
+      await container
+          .read(appSettingsStateProvider.notifier)
+          .setWritingGamesEnabled(false);
+      final settings = await container.read(appSettingsStateProvider.future);
+      expect(settings.writingGamesEnabled, false);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('writing_games_enabled'), false);
     });
 
     test('setSoundEffectsEnabled should update state and SharedPreferences',

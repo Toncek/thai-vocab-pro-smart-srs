@@ -148,7 +148,24 @@ class _CharacterTracingWidgetState
   int _currentCharIndex = 0;
   double _currentCanvasDimension = 300.0;
 
-  String get targetString => widget.word?.th ?? widget.consonant?.char ?? '';
+  String get displayWordString {
+    final raw = widget.word?.th ?? widget.consonant?.char ?? '';
+    return raw.replaceAll(RegExp(r'[\uF700-\uF71F]'), '');
+  }
+
+  String get targetString {
+    if (widget.word != null) {
+      final matches = RegExp(r'[\u0E01-\u0E3A\u0E40-\u0E45\u0E47-\u0E4E]')
+          .allMatches(widget.word!.th)
+          .map((m) => m.group(0)!)
+          .join();
+      if (matches.isNotEmpty) {
+        return matches;
+      }
+      return displayWordString.trim();
+    }
+    return widget.consonant?.char ?? '';
+  }
   String get phoneticString => widget.word != null
       ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
       : (widget.consonant?.initial ?? '');
@@ -233,8 +250,10 @@ class _CharacterTracingWidgetState
       });
     } else {
       setState(() => _isSuccess = true);
-      if (targetString.isNotEmpty) {
-        ref.read(ttsServiceProvider).speak(targetString);
+      final ttsText =
+          displayWordString.isNotEmpty ? displayWordString : targetString;
+      if (ttsText.isNotEmpty) {
+        ref.read(ttsServiceProvider).speak(ttsText);
       }
       Future.delayed(const Duration(milliseconds: 600), () {
         if (!mounted) return;
@@ -252,7 +271,7 @@ class _CharacterTracingWidgetState
             : targetString;
 
     final displayPrompt = widget.word != null
-        ? AppTexts.drawWordCharPrompt(lang, targetString)
+        ? AppTexts.drawWordCharPrompt(lang, displayWordString)
         : AppTexts.drawCharPrompt(
             lang,
             CharacterTracingWidget.isDependentVowel(targetString)
@@ -331,8 +350,11 @@ class _CharacterTracingWidgetState
                   IconButton(
                     icon: const Icon(Icons.volume_up, color: Colors.blue),
                     onPressed: () {
-                      if (targetString.isNotEmpty) {
-                        ref.read(ttsServiceProvider).speak(targetString);
+                      final ttsText = displayWordString.isNotEmpty
+                          ? displayWordString
+                          : targetString;
+                      if (ttsText.isNotEmpty) {
+                        ref.read(ttsServiceProvider).speak(ttsText);
                       }
                     },
                   ),

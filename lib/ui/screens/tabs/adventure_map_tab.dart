@@ -708,6 +708,8 @@ class _AdventureChapterNode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final writingGamesEnabled =
+        ref.watch(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -858,8 +860,12 @@ class _AdventureChapterNode extends StatelessWidget {
                             const SizedBox(height: 20),
                             buildStone(
                                 2,
-                                Icons.edit_rounded,
-                                AppTexts.node3(lang),
+                                writingGamesEnabled
+                                    ? Icons.edit_rounded
+                                    : Icons.quiz_rounded,
+                                writingGamesEnabled
+                                    ? AppTexts.node3(lang)
+                                    : AppTexts.node3NoWriting(lang),
                                 Colors.orange.shade400,
                                 40),
                             const SizedBox(height: 20),

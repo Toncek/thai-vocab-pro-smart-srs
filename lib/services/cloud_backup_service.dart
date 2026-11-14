@@ -108,6 +108,8 @@ class CloudBackupService {
     final soundEffects =
         prefs.getBool(AppSettingsState.soundEffectsKey) ?? true;
     final haptics = prefs.getBool(AppSettingsState.hapticsKey) ?? true;
+    final writingGames =
+        prefs.getBool(AppSettingsState.writingGamesKey) ?? true;
     final completedNodes =
         prefs.getStringList(AppSettingsState.completedNodesKey) ?? [];
 
@@ -117,6 +119,7 @@ class CloudBackupService {
       AppSettingsState.reverseCardDirectionKey: reverseCard,
       AppSettingsState.soundEffectsKey: soundEffects,
       AppSettingsState.hapticsKey: haptics,
+      AppSettingsState.writingGamesKey: writingGames,
       AppSettingsState.completedNodesKey: completedNodes,
     };
 
@@ -327,6 +330,12 @@ class CloudBackupService {
         model.settings['haptics_enabled'];
     if (haptics is bool) {
       await prefs.setBool(AppSettingsState.hapticsKey, haptics);
+    }
+
+    final writingGames = model.settings[AppSettingsState.writingGamesKey] ??
+        model.settings['writing_games_enabled'];
+    if (writingGames is bool) {
+      await prefs.setBool(AppSettingsState.writingGamesKey, writingGames);
     }
 
     // Completed nodes: list or legacy JSON string

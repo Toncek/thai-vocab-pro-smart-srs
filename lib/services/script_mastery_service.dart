@@ -21,16 +21,19 @@ final scriptMasteryServiceProvider = Provider<ScriptMasteryService>((ref) {
   return ScriptMasteryService(
     repo: repo,
     showPhoneticsOverride: settings?.showPhoneticsInGames ?? true,
+    writingGamesEnabled: settings?.writingGamesEnabled ?? true,
   );
 });
 
 class ScriptMasteryService {
   final VocabRepository repo;
   final bool showPhoneticsOverride;
+  final bool writingGamesEnabled;
 
   ScriptMasteryService({
     required this.repo,
     this.showPhoneticsOverride = true,
+    this.writingGamesEnabled = true,
   });
 
   /// Evaluates phonetic support level for a word asynchronously from database.
@@ -71,7 +74,7 @@ class ScriptMasteryService {
     int masteredCount = 0;
     for (final char in chars) {
       final prog = progressMap[char];
-      if (isCharacterMastered(prog)) {
+      if (isCharacterMastered(prog, requireWriting: writingGamesEnabled)) {
         masteredCount++;
       }
     }
@@ -87,10 +90,16 @@ class ScriptMasteryService {
   }
 
   /// Returns true if the learner has demonstrated both reading and writing mastery.
-  static bool isCharacterMastered(ScriptProgressData? prog) {
+  static bool isCharacterMastered(
+    ScriptProgressData? prog, {
+    bool requireWriting = true,
+  }) {
     if (prog == null) return false;
     final readingMastered =
         prog.readingRepetitions >= 2 || prog.readingInterval >= 3;
+    if (!requireWriting) {
+      return readingMastered;
+    }
     final writingMastered =
         prog.writingRepetitions >= 1 || prog.writingInterval >= 1;
     return readingMastered && writingMastered;
