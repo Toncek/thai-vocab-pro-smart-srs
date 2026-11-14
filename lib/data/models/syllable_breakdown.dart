@@ -117,7 +117,7 @@ class SyllableBreakdown {
 
   String _extractChar(String s) {
     if (s.isEmpty) return '';
-    if (s.startsWith("(implicit vowel)") || s.startsWith("(implicit 'o')")) {
+    if (s.startsWith("(implicit")) {
       return '';
     }
     final match = RegExp(r'^([^\s(]+)').firstMatch(s);

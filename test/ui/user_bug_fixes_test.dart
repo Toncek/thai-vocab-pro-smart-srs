@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -24,6 +25,7 @@ import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
 import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
+import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/ui/widgets/memory_echo_sheet.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -696,5 +698,164 @@ void main() {
       expect(rect.right, lessThanOrEqualTo(360.0));
       expect(rect.bottom, lessThanOrEqualTo(640.0));
     }
+  });
+
+  testWidgets(
+      'SyllableLegoGame loads w_1_9 (ยินดีที่ได้รู้จัก) at 360x640, stacks tone->vowel->initial on ที่, and completes all 6 syllables',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final file = File('assets/chapters/chapter_01.json');
+    final chapterJson =
+        jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    final wordsList = chapterJson['words'] as List<dynamic>;
+    final rawWord =
+        wordsList.firstWhere((w) => w['id'] == 'w_1_9') as Map<String, dynamic>;
+
+    final word = Word(
+      id: 1009,
+      chapterId: 1,
+      th: rawWord['th'] as String,
+      cz: rawWord['cz'] as String,
+      sk: rawWord['sk'] as String,
+      czph: rawWord['czph'] as String,
+      skph: (rawWord['skph'] ?? rawWord['czph']) as String,
+      en: rawWord['en'] as String? ?? '',
+      syllablesJson: jsonEncode(rawWord['syllables']),
+    );
+
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+          ttsServiceProvider.overrideWithValue(_FailingTtsService()),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SyllableLegoGame(
+              word: word,
+              onAnswer: (val) {
+                answered = val;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Future<void> placePiece(String char) async {
+      final finder = find.byKey(Key('piece_$char'));
+      await tester.ensureVisible(finder);
+      await tester.tap(finder);
+      await tester.pump();
+    }
+
+    Future<void> submitAndAnimate(bool hasTone) async {
+      final checkBtn = find.text('Skontrolovať');
+      await tester.ensureVisible(checkBtn);
+      await tester.tap(checkBtn);
+      await tester.pump();
+
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.pump(const Duration(milliseconds: 700));
+      if (hasTone) {
+        await tester.pump(const Duration(milliseconds: 700));
+      }
+      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pumpAndSettle();
+    }
+
+    // Syllable 1: ยิน
+    expect(find.text('Slabika 1/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsNothing);
+
+    await placePiece('ย');
+    await placePiece('ิ');
+    await placePiece('น');
+    await submitAndAnimate(false);
+    expect(answered, isNull);
+
+    // Syllable 2: ดี
+    expect(find.text('Slabika 2/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsNothing);
+    expect(find.byKey(const Key('slot_tone')), findsNothing);
+
+    await placePiece('ด');
+    await placePiece('ี');
+    await submitAndAnimate(false);
+    expect(answered, isNull);
+
+    // Syllable 3: ที่
+    expect(find.text('Slabika 3/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsNothing);
+
+    final toneRect = tester.getRect(find.byKey(const Key('slot_tone')));
+    final vowelRect = tester.getRect(find.byKey(const Key('slot_vowel')));
+    final initialRect = tester.getRect(find.byKey(const Key('slot_initial')));
+    expect(toneRect.top, lessThan(vowelRect.top));
+    expect(vowelRect.top, lessThan(initialRect.top));
+
+    await placePiece('ท');
+    await placePiece('ี');
+    await placePiece('่');
+    await submitAndAnimate(true);
+    expect(answered, isNull);
+
+    // Syllable 4: ได้
+    expect(find.text('Slabika 4/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsNothing);
+
+    await placePiece('ด');
+    await placePiece('ไ');
+    await placePiece('้');
+    await submitAndAnimate(true);
+    expect(answered, isNull);
+
+    // Syllable 5: รู้
+    expect(find.text('Slabika 5/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsNothing);
+
+    await placePiece('ร');
+    await placePiece('ู');
+    await placePiece('้');
+    await submitAndAnimate(true);
+    expect(answered, isNull);
+
+    // Syllable 6: จัก
+    expect(find.text('Slabika 6/6'), findsOneWidget);
+    expect(find.byKey(const Key('slot_initial')), findsOneWidget);
+    expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
+    expect(find.byKey(const Key('slot_final')), findsOneWidget);
+    expect(find.byKey(const Key('slot_tone')), findsNothing);
+
+    await placePiece('จ');
+    await placePiece('ั');
+    await placePiece('ก');
+    await submitAndAnimate(false);
+
+    expect(answered, isTrue);
+    expect(tester.takeException(), isNull);
   });
 }

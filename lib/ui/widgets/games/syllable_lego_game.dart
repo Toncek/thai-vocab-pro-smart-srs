@@ -209,7 +209,9 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     if (type == 'initial') return true;
     if (type == 'tone') return _targetSyllable.toneMark.isNotEmpty;
     if (type == 'final') return _targetSyllable.finalConsonantChar.isNotEmpty;
-    if (type == 'vowel') return _targetSyllable.vowelPatternChar.isNotEmpty;
+    if (type == 'vowel') {
+      return _targetSyllable.vowelPatternChar.replaceAll('-', '').isNotEmpty;
+    }
     return false;
   }
 
@@ -382,16 +384,18 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
   }
 
   Widget _buildSpatialCompass() {
-    final hasTop = _targetSyllable.toneMark.isNotEmpty ||
-        'ิีึืั'.contains(_targetSyllable.vowelPatternChar);
-    final hasBottom = 'ุู'.contains(_targetSyllable.vowelPatternChar);
-    final hasLeft = 'เแไใโ'.contains(_targetSyllable.vowelPatternChar);
-    final hasRight = _targetSyllable.finalConsonantChar.isNotEmpty ||
-        'าะ'.contains(_targetSyllable.vowelPatternChar) ||
-        (!hasTop &&
-            !hasBottom &&
-            !hasLeft &&
-            _targetSyllable.vowelPatternChar.isNotEmpty);
+    final cleanVowel = _targetSyllable.vowelPatternChar.replaceAll('-', '');
+    final hasVowel = cleanVowel.isNotEmpty;
+    final hasTone = _targetSyllable.toneMark.isNotEmpty;
+    final hasLeft = hasVowel && 'เแไใโ'.contains(cleanVowel[0]);
+    final hasTopVowel = hasVowel && !hasLeft && 'ิีึืั็ํ'.contains(cleanVowel);
+    final hasBottom = hasVowel && !hasLeft && 'ุู'.contains(cleanVowel);
+    final hasRightVowel = hasVowel && !hasLeft && !hasTopVowel && !hasBottom;
+    final hasFinal = _targetSyllable.finalConsonantChar.isNotEmpty;
+
+    final leftSpacerWidth = hasLeft ? 68.0 : 0.0;
+    final rightSpacerWidth =
+        (hasRightVowel ? 68.0 : 0.0) + (hasFinal ? 68.0 : 0.0);
 
     final initialColor = context.thaiColors.midClass;
     final vowelColor = context.thaiColors.lowClass;
@@ -401,25 +405,36 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
 
     return Column(
       children: [
-        if (hasTop)
+        if (hasTone) ...[
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (_targetSyllable.toneMark.isNotEmpty)
-                _buildSlot(
-                  'tone',
-                  AppTexts.syllableSlotTone(lang),
-                  toneColor,
-                ),
-              if (hasTop && _targetSyllable.toneMark.isEmpty)
-                _buildSlot(
-                  'vowel',
-                  AppTexts.syllableSlotVowel(lang),
-                  vowelColor,
-                ),
+              if (leftSpacerWidth > 0) SizedBox(width: leftSpacerWidth),
+              _buildSlot(
+                'tone',
+                AppTexts.syllableSlotTone(lang),
+                toneColor,
+              ),
+              if (rightSpacerWidth > 0) SizedBox(width: rightSpacerWidth),
             ],
           ),
-        const SizedBox(height: 8),
+          const SizedBox(height: 8),
+        ],
+        if (hasTopVowel) ...[
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (leftSpacerWidth > 0) SizedBox(width: leftSpacerWidth),
+              _buildSlot(
+                'vowel',
+                AppTexts.syllableSlotVowel(lang),
+                vowelColor,
+              ),
+              if (rightSpacerWidth > 0) SizedBox(width: rightSpacerWidth),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -436,41 +451,39 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
               AppTexts.syllableSlotInitial(lang),
               initialColor,
             ),
-            if (hasRight) ...[
+            if (hasRightVowel) ...[
               const SizedBox(width: 8),
-              if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
-                  (!hasTop &&
-                      !hasBottom &&
-                      !hasLeft &&
-                      _targetSyllable.vowelPatternChar.isNotEmpty))
-                _buildSlot(
-                  'vowel',
-                  AppTexts.syllableSlotVowel(lang),
-                  vowelColor,
-                ),
-              if (_targetSyllable.finalConsonantChar.isNotEmpty) ...[
-                if ('าะ'.contains(_targetSyllable.vowelPatternChar) ||
-                    (!hasTop &&
-                        !hasBottom &&
-                        !hasLeft &&
-                        _targetSyllable.vowelPatternChar.isNotEmpty))
-                  const SizedBox(width: 8),
-                _buildSlot(
-                  'final',
-                  AppTexts.syllableSlotFinal(lang),
-                  finalColor,
-                ),
-              ]
+              _buildSlot(
+                'vowel',
+                AppTexts.syllableSlotVowel(lang),
+                vowelColor,
+              ),
+            ],
+            if (hasFinal) ...[
+              const SizedBox(width: 8),
+              _buildSlot(
+                'final',
+                AppTexts.syllableSlotFinal(lang),
+                finalColor,
+              ),
             ],
           ],
         ),
-        const SizedBox(height: 8),
-        if (hasBottom)
-          _buildSlot(
-            'vowel',
-            AppTexts.syllableSlotVowel(lang),
-            vowelColor,
+        if (hasBottom) ...[
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (leftSpacerWidth > 0) SizedBox(width: leftSpacerWidth),
+              _buildSlot(
+                'vowel',
+                AppTexts.syllableSlotVowel(lang),
+                vowelColor,
+              ),
+              if (rightSpacerWidth > 0) SizedBox(width: rightSpacerWidth),
+            ],
           ),
+        ],
       ],
     );
   }
