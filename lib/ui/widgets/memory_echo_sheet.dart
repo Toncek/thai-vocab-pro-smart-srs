@@ -130,15 +130,18 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 const Icon(Icons.history_edu_rounded,
                     color: Colors.purple, size: 24),
                 const SizedBox(width: 8),
-                Text(
-                  'Spomienková ozvena',
-                  style: GoogleFonts.sarabun(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.purple,
+                Expanded(
+                  child: Text(
+                    'Spomienková ozvena',
+                    style: GoogleFonts.sarabun(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.purple,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 8),
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -255,8 +258,10 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 style: TextStyle(fontSize: 13, color: Colors.grey),
               ),
               const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   _ratingButton(0, 'Znovu', Colors.red),
                   _ratingButton(2, 'Ťažké', Colors.orange),
@@ -281,6 +286,7 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
         side: BorderSide(color: color.withValues(alpha: 0.5)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        minimumSize: const Size(0, 44),
       ),
       child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
     );

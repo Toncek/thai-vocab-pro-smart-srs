@@ -9,6 +9,7 @@ import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
+import 'package:thajcina/data/repositories/story_content_repository.dart';
 
 import 'package:thajcina/ui/widgets/games/story_encounter_game.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
@@ -36,11 +37,13 @@ class GameLessonScreen extends ConsumerStatefulWidget {
 
 class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   bool _isTracingDrawing = false;
+  final Set<String> _completedStorySceneKeys = {};
 
   @override
   void initState() {
     super.initState();
     Future.microtask(() {
+      _completedStorySceneKeys.clear();
       ref.read(gameLessonProvider.notifier).reset();
       ref
           .read(gameLessonProvider.notifier)
@@ -168,8 +171,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                _StreakCounter(streak: state.streak),
+                if (state.streak > 0) ...[
+                  const SizedBox(width: 4),
+                  _StreakCounter(streak: state.streak),
+                ],
               ],
             );
           },
@@ -258,6 +263,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
+                            _completedStorySceneKeys.clear();
                             ref.read(gameLessonProvider.notifier).reset();
                             ref
                                 .read(gameLessonProvider.notifier)
@@ -309,6 +315,16 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         _isTracingDrawing = false;
         _lastAnswerCorrect = null;
       });
+      if (wasCorrect && question.type == GameType.story) {
+        final scene = ref
+            .read(storyContentRepositoryProvider)
+            .getSceneForNode(widget.chapterId, widget.nodeIndex);
+        if (scene != null &&
+            (scene.openingLineIds.isNotEmpty || scene.questionIds.isNotEmpty)) {
+          _completedStorySceneKeys
+              .add('${widget.chapterId}_${widget.nodeIndex}');
+        }
+      }
       ref.read(gameLessonProvider.notifier).submitAnswer(wasCorrect);
       if (!wasCorrect && question.word != null) {
         WordBottomSheet.show(context, ref, question.word!);
@@ -352,6 +368,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             onAnswer: onAnswer,
             chapterId: widget.chapterId,
             nodeIndex: widget.nodeIndex,
+            allowSceneDialogue: !_completedStorySceneKeys
+                .contains('${widget.chapterId}_${widget.nodeIndex}'),
           );
           break;
         case GameType.tracing:
@@ -411,6 +429,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         onAnswer: onAnswer,
         chapterId: widget.chapterId,
         nodeIndex: widget.nodeIndex,
+        allowSceneDialogue: !_completedStorySceneKeys
+            .contains('${widget.chapterId}_${widget.nodeIndex}'),
       );
     } else {
       final lang = ref.watch(languageProvider);
@@ -569,25 +589,20 @@ class _StreakCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     if (streak == 0) return const SizedBox.shrink();
 
-    return AnimatedScale(
-      scale: 1.1,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.elasticOut,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.local_fire_department, color: Colors.orange),
-          const SizedBox(width: 4),
-          Text(
-            '$streak',
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.orange,
-            ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.local_fire_department, color: Colors.orange, size: 18),
+        const SizedBox(width: 2),
+        Text(
+          '$streak',
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: Colors.orange,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -18,6 +18,7 @@ class StoryEncounterGame extends ConsumerStatefulWidget {
   final int? chapterId;
   final int? nodeIndex;
   final StoryScene? scene;
+  final bool allowSceneDialogue;
 
   const StoryEncounterGame({
     super.key,
@@ -27,6 +28,7 @@ class StoryEncounterGame extends ConsumerStatefulWidget {
     this.chapterId,
     this.nodeIndex,
     this.scene,
+    this.allowSceneDialogue = true,
   });
 
   @override
@@ -119,7 +121,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
     final effectiveScene = widget.scene ??
         (nId != null ? contentRepo.getSceneForNode(cId, nId) : null);
 
-    if (effectiveScene != null &&
+    if (widget.allowSceneDialogue &&
+        effectiveScene != null &&
         (effectiveScene.openingLineIds.isNotEmpty ||
             effectiveScene.questionIds.isNotEmpty)) {
       return MultiTurnDialogueRunner(
@@ -143,9 +146,16 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
             ? widget.word.en
             : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final minHeight =
+            constraints.maxHeight.isFinite ? constraints.maxHeight : 0.0;
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: minHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
         Container(
           width: 120,
           height: 120,
@@ -210,12 +220,14 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                       onPressed: _playSlowAudio,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      widget.word.th,
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).textTheme.bodyLarge?.color,
+                    Flexible(
+                      child: Text(
+                        widget.word.th,
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).textTheme.bodyLarge?.color,
+                        ),
                       ),
                     ),
                   ],
@@ -257,8 +269,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
             ),
           ),
         ),
-        const Spacer(),
-        Wrap(
+          Wrap(
           spacing: 12,
           runSpacing: 12,
           alignment: WrapAlignment.center,
@@ -379,7 +390,11 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
           }).toList(),
         ),
         const SizedBox(height: 40),
-      ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

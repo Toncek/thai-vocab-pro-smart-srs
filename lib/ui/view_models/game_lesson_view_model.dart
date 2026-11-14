@@ -230,7 +230,9 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
       if (safeNode == 0) {
         final Set<String> seenTh = {};
         final Set<String> seenTr = {};
+        int matchPairsCount = 0;
         for (final word in batchWords) {
+          if (matchPairsCount >= 3) break;
           final tr = word.sk.isNotEmpty ? word.sk : word.cz;
           if (word.th.length <= 18 &&
               !seenTh.contains(word.th) &&
@@ -242,6 +244,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
               type: GameType.matchPairs,
               isReview: isFallbackReview,
             ));
+            matchPairsCount++;
           }
         }
         for (final word in batchWords) {

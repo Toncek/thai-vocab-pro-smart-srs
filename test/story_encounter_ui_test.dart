@@ -10,6 +10,7 @@ import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
 import 'package:thajcina/ui/widgets/games/story_encounter_game.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 
 class TestLanguageNotifier extends LanguageNotifier {
   final String _initial;
@@ -51,6 +52,7 @@ void main() {
             .overrideWith(() => TestLanguageNotifier(initialLanguage)),
       ],
       child: MaterialApp(
+        theme: AppTheme.lightTheme,
         home: Scaffold(body: child),
       ),
     );

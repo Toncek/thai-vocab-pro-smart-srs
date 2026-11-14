@@ -215,12 +215,14 @@ class _MultiTurnDialogueRunnerState
             children: [
               Icon(Icons.map_outlined, size: 16, color: context.themePrimary),
               const SizedBox(width: 6),
-              Text(
-                act?.title.forLocale(lang) ?? 'Kamzík\'s Thai Odyssey',
-                style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: context.themePrimary),
+              Expanded(
+                child: Text(
+                  act?.title.forLocale(lang) ?? 'Kamzík\'s Thai Odyssey',
+                  style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: context.themePrimary),
+                ),
               ),
             ],
           ),
@@ -324,31 +326,38 @@ class _MultiTurnDialogueRunnerState
                   style: const TextStyle(fontSize: 15, color: Colors.grey)),
             ],
             const SizedBox(height: 20),
-            Row(
-              children: [
-                TextButton.icon(
-                  onPressed: () =>
-                      setState(() => _showTranslation = !_showTranslation),
-                  icon: Icon(
-                      _showTranslation
-                          ? Icons.visibility_off
-                          : Icons.visibility,
-                      size: 16),
-                  label: Text(
-                      _showTranslation ? 'Skryť preklad' : 'Ukázať preklad'),
-                ),
-                const Spacer(),
-                ElevatedButton(
-                  onPressed: _advanceTurn,
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 12),
-                    backgroundColor: Colors.teal,
-                    foregroundColor: Colors.white,
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () =>
+                        setState(() => _showTranslation = !_showTranslation),
+                    icon: Icon(
+                        _showTranslation
+                            ? Icons.visibility_off
+                            : Icons.visibility,
+                        size: 16),
+                    label: Text(
+                        _showTranslation ? 'Skryť preklad' : 'Ukázať preklad'),
                   ),
-                  child: Text(AppTexts.continueButton(lang)),
-                ),
-              ],
+                  ElevatedButton(
+                    onPressed: _advanceTurn,
+                    style: ElevatedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12),
+                      backgroundColor: Colors.teal,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(0, 48),
+                    ),
+                    child: Text(AppTexts.continueButton(lang)),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -382,10 +391,14 @@ class _MultiTurnDialogueRunnerState
                   const Icon(Icons.forum_outlined,
                       size: 20, color: Colors.teal),
                   const SizedBox(width: 8),
-                  Text(AppTexts.dialogueContext(lang),
+                  Expanded(
+                    child: Text(
+                      AppTexts.dialogueContext(lang),
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Colors.teal.shade800)),
+                          color: Colors.teal.shade800),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 6),

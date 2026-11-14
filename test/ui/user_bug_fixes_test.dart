@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/screens/about_screen.dart';
 import 'package:thajcina/ui/screens/game_lesson_screen.dart';
@@ -21,6 +23,8 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
+import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
+import 'package:thajcina/ui/widgets/memory_echo_sheet.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
 class _TestLanguageNotifier extends LanguageNotifier {
@@ -371,5 +375,326 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byType(GameLessonScreen), findsOneWidget);
+  });
+
+  test('20-word chapter nodeIndex: 0 queues at most 3 GameType.matchPairs rounds', () async {
+    await db.into(db.chapters).insert(
+      const ChaptersCompanion(
+        id: Value(20),
+        name: Value('Chapter 20'),
+        orderIndex: Value(20),
+      ),
+    );
+
+    for (int i = 1; i <= 20; i++) {
+      await db.into(db.words).insert(
+        WordsCompanion.insert(
+          id: Value(100 + i),
+          chapterId: 20,
+          th: 'คำ$i',
+          cz: 'Slovo $i',
+          sk: 'Slovo $i',
+          czph: 'kham $i',
+          skph: 'kham $i',
+        ),
+      );
+    }
+
+    final container = ProviderContainer(
+      overrides: [
+        appDatabaseProvider.overrideWithValue(db),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(gameLessonProvider.notifier).initialize(20, 0);
+    final state = container.read(gameLessonProvider).value!;
+    final matchPairsQuestions =
+        state.queue.where((q) => q.type == GameType.matchPairs).toList();
+    expect(matchPairsQuestions.length, lessThanOrEqualTo(3));
+    expect(matchPairsQuestions.length, equals(3));
+  });
+
+  testWidgets(
+      'GameLessonScreen(chapterId: 1, nodeIndex: 0) under AppTheme.darkTheme at 360x640 advances from MatchPairsGame to StoryEncounterGame/MultiTurnDialogueRunner with zero exceptions and falls back for subsequent story steps',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final storyRepo = StoryContentRepository();
+    final jsonString = File('assets/story_curriculum.json').readAsStringSync();
+    await storyRepo.load(jsonString: jsonString);
+    final storyService = StoryService(db, storyRepo);
+
+    await db.into(db.chapters).insert(
+      const ChaptersCompanion(
+        id: Value(1),
+        name: Value('Pozdravy'),
+        orderIndex: Value(1),
+      ),
+    );
+
+    const testWords = [
+      Word(
+        id: 1,
+        chapterId: 1,
+        th: 'สวัสดี',
+        cz: 'Ahoj',
+        sk: 'Ahoj',
+        czph: 'sawatdii',
+        skph: 'sawatdii',
+        en: 'Hello',
+      ),
+      Word(
+        id: 2,
+        chapterId: 1,
+        th: 'ยินดีต้อนรับสู่เมืองไทย',
+        cz: 'Vítejte v Thajsku',
+        sk: 'Vitajte v Thajsku',
+        czph: 'yindii',
+        skph: 'yindii',
+        en: 'Welcome to Thailand',
+      ),
+      Word(
+        id: 3,
+        chapterId: 1,
+        th: 'ขอบคุณ',
+        cz: 'Děkuji',
+        sk: 'Ďakujem',
+        czph: 'khopkhun',
+        skph: 'khopkhun',
+        en: 'Thank you',
+      ),
+      Word(
+        id: 4,
+        chapterId: 1,
+        th: 'สบายดีไหม',
+        cz: 'Jak se máš',
+        sk: 'Ako sa máš',
+        czph: 'sabaaidii mai',
+        skph: 'sabaaidii mai',
+        en: 'How are you',
+      ),
+      Word(
+        id: 5,
+        chapterId: 1,
+        th: 'ไม่เป็นไร',
+        cz: 'Nevadí',
+        sk: 'Nevadí',
+        czph: 'mai pen rai',
+        skph: 'mai pen rai',
+        en: 'No problem',
+      ),
+      Word(
+        id: 6,
+        chapterId: 1,
+        th: 'ลาก่อน',
+        cz: 'Nashledanou',
+        sk: 'Dovidenia',
+        czph: 'laa kon',
+        skph: 'laa kon',
+        en: 'Goodbye',
+      ),
+      Word(
+        id: 7,
+        chapterId: 1,
+        th: 'ใช่',
+        cz: 'Ano',
+        sk: 'Áno',
+        czph: 'chai',
+        skph: 'chai',
+        en: 'Yes',
+      ),
+      Word(
+        id: 8,
+        chapterId: 1,
+        th: 'ไม่ใช่',
+        cz: 'Ne',
+        sk: 'Nie',
+        czph: 'mai chai',
+        skph: 'mai chai',
+        en: 'No',
+      ),
+    ];
+
+    for (final w in testWords) {
+      await db.into(db.words).insert(
+        WordsCompanion.insert(
+          id: Value(w.id),
+          chapterId: w.chapterId,
+          th: w.th,
+          cz: w.cz,
+          sk: w.sk,
+          czph: w.czph,
+          skph: w.skph,
+          en: Value(w.en),
+        ),
+      );
+      await db.into(db.cardProgress).insert(
+        CardProgressCompanion.insert(
+          wordId: Value(w.id),
+          lastRating: const Value(3),
+          interval: 1,
+          easeFactor: 2.5,
+          repetitions: 1,
+          nextReviewDate: DateTime.now(),
+          lapseCount: const Value(0),
+        ),
+      );
+    }
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          storyContentRepositoryProvider.overrideWithValue(storyRepo),
+          storyServiceProvider.overrideWithValue(storyService),
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: const GameLessonScreen(chapterId: 1, nodeIndex: 0),
+        ),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    expect(find.byType(MatchPairsGame), findsOneWidget);
+
+    for (final w in testWords) {
+      final thaiFinder = find.text(w.th);
+      final skFinder = find.text(w.sk);
+      if (thaiFinder.evaluate().isNotEmpty && skFinder.evaluate().isNotEmpty) {
+        await tester.tap(thaiFinder);
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.tap(skFinder);
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(tester.takeException(), isNull);
+
+    final lessonContinueBtn =
+        find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk'));
+    expect(lessonContinueBtn, findsOneWidget);
+    await tester.tap(lessonContinueBtn);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    expect(find.byType(MultiTurnDialogueRunner), findsOneWidget);
+    expect(find.text('สวัสดีครับ'), findsOneWidget);
+    final runnerContinue =
+        find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk'));
+    expect(runnerContinue, findsOneWidget);
+
+    await tester.tap(runnerContinue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+    expect(find.text('สวัสดีค่ะ ยินดีต้อนรับสู่เมืองไทยค่ะ'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text('ขอบคุณครับ'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    final resolvedContinueFinder =
+        find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk'));
+    await tester.ensureVisible(resolvedContinueFinder);
+    await tester.tap(resolvedContinueFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    final lessonBannerContinue =
+        find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk')).last;
+    await tester.ensureVisible(lessonBannerContinue);
+    await tester.tap(lessonBannerContinue);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.takeException(), isNull);
+
+    expect(find.byType(MultiTurnDialogueRunner), findsNothing);
+    expect(find.text('สวัสดีครับ'), findsNothing);
+    expect(find.text('ยินดีต้อนรับสู่เมืองไทย'), findsOneWidget);
+  });
+
+  testWidgets(
+      'MemoryEchoSheet renders rating buttons cleanly under AppTheme.darkTheme at 360x640',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const testWord = Word(
+      id: 1,
+      chapterId: 1,
+      th: 'สวัสดี',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'sawatdii',
+      skph: 'sawatdii',
+      en: 'Hello',
+    );
+
+    final progress = CardProgressData(
+      wordId: 1,
+      easeFactor: 2.5,
+      interval: 1,
+      repetitions: 1,
+      nextReviewDate: DateTime.now(),
+      isHidden: false,
+      isSynced: true,
+      lapseCount: 0,
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          languageProvider.overrideWith(() => _TestLanguageNotifier('sk')),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: Scaffold(
+            body: MemoryEchoSheet(
+              word: testWord,
+              progress: progress,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    final revealBtn = find.text('Odhaliť význam');
+    expect(revealBtn, findsOneWidget);
+    await tester.tap(revealBtn);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    for (final label in ['Znovu', 'Ťažké', 'Dobre', 'Ľahké']) {
+      final btnFinder = find.widgetWithText(ElevatedButton, label);
+      expect(btnFinder, findsOneWidget);
+      final rect = tester.getRect(btnFinder);
+      expect(rect.left, greaterThanOrEqualTo(0.0));
+      expect(rect.right, lessThanOrEqualTo(360.0));
+      expect(rect.bottom, lessThanOrEqualTo(640.0));
+    }
   });
 }
