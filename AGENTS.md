@@ -33,7 +33,7 @@
 
 ## 2. Git Safety & Anti-Data-Loss Protocol
 
-1. **Commit Policy (Authoritative):** Commit **only when the user explicitly requests or authorizes it**. Stage only task-related files. (Supersedes any older rule requiring automatic per-task commits.)
+1. **Commit & Push Policy (Authoritative):** Always commit (staging only task-related files while preserving unrelated user changes) and push to the active remote branch when you finish work, after required verification (`flutter analyze` and relevant `flutter test` checks) passes—unless the user explicitly instructs otherwise.
 2. **Forbidden Destructive Commands:** **NEVER** run `git reset --hard`, `git stash`, `git checkout -- .`, `git restore .`, or `git clean -fd`. Fix errors surgically in place and inspect changes with `git diff HEAD`.
 3. **No Temporary Patch Scripts:** Edit files directly with file-editing tools. If any temporary script (`patch_*.dart`, helper scripts) is ever created, delete it before running `flutter analyze` and never commit it.
 4. **Phase Verification:** Run `flutter analyze` (expect `0` issues) and relevant `flutter test` targets after each implementation phase. Report exact commands run and exact counts observed.
