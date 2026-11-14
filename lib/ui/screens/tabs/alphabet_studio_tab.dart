@@ -401,7 +401,7 @@ class _AlphabetStudioTabWidgetState
                     const SizedBox(height: 16),
                     CharacterTracingWidget(
                       consonant: ScriptConsonant(
-                        char: data.char,
+                        char: data.char.replaceAll('-', '').trim(),
                         name: data.name,
                         meaning: '',
                         consonantClass: '',
@@ -451,15 +451,35 @@ class _AlphabetStudioTabWidgetState
         ],
         bottom: TabBar(
           controller: _tabController,
+          labelPadding: const EdgeInsets.symmetric(horizontal: 4),
           labelColor: context.themePrimary,
           unselectedLabelColor: Colors.grey,
           indicatorColor: context.themePrimary,
           tabs: [
             Tab(
-                text:
-                    AppTexts.consonantsCount(ref.watch(languageProvider), 44)),
-            Tab(text: AppTexts.vowelsCount(ref.watch(languageProvider), 32)),
-            Tab(text: AppTexts.learningHeader(ref.watch(languageProvider))),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppTexts.consonantsCount(ref.watch(languageProvider), 44),
+                ),
+              ),
+            ),
+            Tab(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppTexts.vowelsCount(ref.watch(languageProvider), 32),
+                ),
+              ),
+            ),
+            Tab(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppTexts.learningHeader(ref.watch(languageProvider)),
+                ),
+              ),
+            ),
           ],
         ),
       ),

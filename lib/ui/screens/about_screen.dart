@@ -177,13 +177,25 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back',
+          onPressed: () {
+            final route = ModalRoute.of(context);
+            if (route != null) {
+              Navigator.of(context).removeRoute(route);
+            } else {
+              Navigator.of(context).pop();
+            }
+          },
+        ),
         title: Text(AppTexts.settings(lang)),
         backgroundColor: context.themeBackground,
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -215,22 +227,38 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<String>(
+                style: SegmentedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
                 segments: const [
                   ButtonSegment(
                     value: 'sk',
-                    label: Text('Slovenčina'),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Slovenčina'),
+                    ),
                   ),
                   ButtonSegment(
                     value: 'cs',
-                    label: Text('Čeština'),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Čeština'),
+                    ),
                   ),
                   ButtonSegment(
                     value: 'en',
-                    label: Text('English'),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('English'),
+                    ),
                   ),
                   ButtonSegment(
                     value: 'th',
-                    label: Text('ไทย'),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('ไทย'),
+                    ),
                   ),
                 ],
                 selected: {lang},
@@ -254,21 +282,34 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
+                style: SegmentedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
                 segments: [
                   ButtonSegment(
                     value: ThemeMode.system,
-                    icon: const Icon(Icons.brightness_auto),
-                    label: Text(AppTexts.themeSystem(lang)),
+                    icon: const Icon(Icons.brightness_auto, size: 18),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(AppTexts.themeSystem(lang)),
+                    ),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
-                    icon: const Icon(Icons.light_mode),
-                    label: Text(AppTexts.themeLight(lang)),
+                    icon: const Icon(Icons.light_mode, size: 18),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(AppTexts.themeLight(lang)),
+                    ),
                   ),
                   ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: const Icon(Icons.dark_mode),
-                    label: Text(AppTexts.themeDark(lang)),
+                    icon: const Icon(Icons.dark_mode, size: 18),
+                    label: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(AppTexts.themeDark(lang)),
+                    ),
                   ),
                 ],
                 selected: {themeMode},
@@ -296,7 +337,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     ? 'Načítať kapitoly zo súboru'
                     : 'Načíst kapitoly ze souboru'),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 ),
               ),
             ),
@@ -319,7 +361,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                       : AppTexts.resyncCurriculumButton(lang),
                 ),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 ),
               ),
             ),
@@ -508,7 +551,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 icon: const Icon(Icons.notifications_active),
                 label: Text(AppTexts.soundEffectsToggle(lang)),
                 style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 ),
               ),
             ),
@@ -560,7 +604,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     ? 'Zobraziť úvodnú inštruktáž'
                     : 'Zobrazit úvodní instruktáž'),
                 style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   side: BorderSide(color: context.themePrimary),
                   foregroundColor: context.themePrimary,
                 ),
@@ -851,12 +896,15 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
             Icon(Icons.email_outlined,
                 color: context.themeTextSecondary, size: 20),
             const SizedBox(width: 8),
-            Text(
-              'anton.skapik@gmail.com',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: context.themePrimary,
-                    fontWeight: FontWeight.w600,
-                  ),
+            Expanded(
+              child: Text(
+                'anton.skapik@gmail.com',
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: context.themePrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),

@@ -243,14 +243,14 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
   Widget _buildCard(String text, bool isSelected, bool isThai) {
     final isMatched = _matchedPairs.contains(text);
     final isMismatch = isThai ? _mismatchThai == text : _mismatchLocal == text;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final surfaceColor = Theme.of(context).colorScheme.surface;
 
-    Color bgColor = Theme.of(context).colorScheme.surface;
-    Color borderColor = Theme.of(context).brightness == Brightness.light
-        ? const Color(0xFFCBD5E1)
-        : const Color(0xFF334155);
-    Color bottomBorderColor = Theme.of(context).brightness == Brightness.light
-        ? const Color(0xFF94A3B8)
-        : const Color(0xFF1E293B);
+    Color bgColor = surfaceColor;
+    Color borderColor =
+        isDark ? const Color(0xFF334155) : const Color(0xFFCBD5E1);
+    Color bottomBorderColor =
+        isDark ? const Color(0xFF1E293B) : const Color(0xFF94A3B8);
 
     if (isMatched) {
       bgColor = context.thaiColors.correctBg;
@@ -261,10 +261,20 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
       borderColor = context.thaiColors.wrongBorder;
       bottomBorderColor = context.thaiColors.wrongBorder;
     } else if (isSelected) {
-      bgColor = context.themePrimary.withValues(alpha: 0.15);
-      borderColor = context.themePrimary;
-      bottomBorderColor = context.themePrimary;
+      // Blend with opaque surface so the bottom BoxShadow never bleeds through.
+      bgColor = Color.alphaBlend(
+        context.themePrimary.withValues(alpha: isDark ? 0.30 : 0.14),
+        surfaceColor,
+      );
+      borderColor = isDark ? const Color(0xFF5EEAD4) : context.themePrimary;
+      bottomBorderColor =
+          isDark ? const Color(0xFF0F766E) : context.themePrimary;
     }
+
+    final Color selectedFg =
+        isDark ? const Color(0xFFF0FDFA) : const Color(0xFF0F766E);
+    final Color selectedPhoneticFg =
+        isDark ? const Color(0xFF99F6E4) : const Color(0xFF115E59);
 
     Widget cardContent = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 72),
@@ -274,12 +284,13 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: borderColor, width: 1.5),
+          border: Border.all(
+            color: borderColor,
+            width: isSelected ? 2.0 : 1.5,
+          ),
           boxShadow: [
             BoxShadow(
-              color: isMatched || isMismatch || isSelected
-                  ? borderColor
-                  : bottomBorderColor,
+              color: (isMatched || isMismatch) ? borderColor : bottomBorderColor,
               offset: const Offset(0, 2.5),
               blurRadius: 0,
             ),
@@ -304,11 +315,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                           : (isMismatch
                               ? context.thaiColors.wrongFg
                               : (isSelected
-                                  ? context.themePrimary
-                                  : Theme.of(context)
-                                      .textTheme
-                                      .bodyLarge
-                                      ?.color)),
+                                  ? selectedFg
+                                  : (Theme.of(context)
+                                          .textTheme
+                                          .bodyLarge
+                                          ?.color ??
+                                      context.themeTextPrimary))),
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -335,7 +347,11 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                       ? context.thaiColors.correctFg
                       : (isMismatch
                           ? context.thaiColors.wrongFg
-                          : context.themePrimary),
+                          : (isSelected
+                              ? selectedPhoneticFg
+                              : (isDark
+                                  ? const Color(0xFF5EEAD4)
+                                  : context.themePrimary))),
                 ),
                 textAlign: TextAlign.center,
               ),

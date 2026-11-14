@@ -91,9 +91,9 @@ class TtsService {
     }
   }
 
-  Future<void> speak(String text, {double rate = 1.0}) async {
+  Future<dynamic> speak(String text, {double rate = 1.0}) async {
     final trimmed = text.trim();
-    if (trimmed.isEmpty) return;
+    if (trimmed.isEmpty) return false;
 
     if (!_isInitialized) {
       await initTts();
@@ -103,9 +103,11 @@ class TtsService {
       await _flutterTts.stop();
       // 0.4 is the baseline normal rate for th-TH in flutter_tts
       await _flutterTts.setSpeechRate(0.4 * rate);
-      await _flutterTts.speak(trimmed);
+      final dynamic res = await _flutterTts.speak(trimmed);
+      return res == 1 || res == true;
     } catch (e, st) {
       debugPrint('Error playing TTS: $e\n$st');
+      return false;
     }
   }
 

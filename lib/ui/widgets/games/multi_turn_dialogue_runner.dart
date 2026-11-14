@@ -164,7 +164,37 @@ class _MultiTurnDialogueRunnerState
           else if (_showingQuestion && question != null)
             _buildQuestionCard(question, repo, lang, showPhonetics)
           else
-            const Center(child: Text('...')),
+            Card(
+              elevation: 2,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.check_circle_outline,
+                        size: 48, color: Colors.teal),
+                    const SizedBox(height: 12),
+                    Text(
+                      AppTexts.continueButton(lang),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: _onQuestionResolved,
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 48),
+                        backgroundColor: Colors.teal,
+                        foregroundColor: Colors.white,
+                      ),
+                      child: Text(AppTexts.continueButton(lang)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );

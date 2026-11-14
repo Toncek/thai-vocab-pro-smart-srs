@@ -28,6 +28,8 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
   bool _audioPlayed = false;
   bool _isAnswered = false;
   bool _isCorrect = false;
+  bool _showHint = false;
+  bool _ttsUnavailable = false;
   String? _selectedChoice;
   late List<String> _choices;
   Timer? _autoPlayTimer;
@@ -55,6 +57,8 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
       _audioPlayed = false;
       _isAnswered = false;
       _isCorrect = false;
+      _showHint = false;
+      _ttsUnavailable = false;
       _selectedChoice = null;
       _setupChoices();
     }
@@ -62,14 +66,18 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
 
   void _setupChoices() {
     final lang = ref.read(languageProvider);
-    final correct =
-        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
-            ? widget.word.en
-            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+    var correct = AppTexts.primaryText(
+        lang, widget.word.sk, widget.word.cz, widget.word.en);
+    if (correct.isEmpty) {
+      correct = widget.word.th;
+    }
 
     final distractors = widget.chapterWords
         .where((w) => w.id != widget.word.id)
-        .map((w) => AppTexts.primaryText(lang, w.sk, w.cz, w.en))
+        .map((w) {
+          final t = AppTexts.primaryText(lang, w.sk, w.cz, w.en);
+          return t.isNotEmpty ? t : w.th;
+        })
         .where((s) => s.isNotEmpty && s != correct)
         .toSet()
         .toList();
@@ -84,10 +92,17 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
     _choices.shuffle();
   }
 
-  void _playAudio({double rate = 1.0}) {
+  void _playAudio({double rate = 1.0}) async {
     if (widget.word.th.isNotEmpty) {
-      ref.read(ttsServiceProvider).speak(widget.word.th, rate: rate);
       _audioPlayed = true;
+      final ok = await ref
+          .read(ttsServiceProvider)
+          .speak(widget.word.th, rate: rate);
+      if (ok == false && mounted) {
+        setState(() {
+          _ttsUnavailable = true;
+        });
+      }
     }
   }
 
@@ -121,10 +136,11 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
       _audioPlayed = true;
     }
 
-    final correctAns =
-        (lang == 'en' && widget.word.en.isNotEmpty)
-            ? widget.word.en
-            : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
+    var correctAns = AppTexts.primaryText(
+        lang, widget.word.sk, widget.word.cz, widget.word.en);
+    if (correctAns.isEmpty) {
+      correctAns = widget.word.th;
+    }
 
     final showPhonetics =
         ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
@@ -161,20 +177,137 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    IconButton(
-                      iconSize: 72,
-                      icon: Icon(Icons.volume_up, color: context.themePrimary),
-                      onPressed: () => _playAudio(rate: 1.0),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          iconSize: 72,
+                          icon: Icon(Icons.volume_up, color: context.themePrimary),
+                          onPressed: () => _playAudio(rate: 1.0),
+                        ),
+                        Text(
+                          lang == 'cz'
+                              ? 'Normální'
+                              : (lang == 'en' ? 'Normal' : 'Normálne'),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.themeTextSecondary,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(width: 24),
-                    IconButton(
-                      iconSize: 52,
-                      icon: Icon(Icons.pets,
-                          color: context.thaiColors.liveSyllable),
-                      onPressed: () => _playAudio(rate: 0.6),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          iconSize: 52,
+                          icon: Icon(Icons.pets,
+                              color: context.thaiColors.liveSyllable),
+                          onPressed: () => _playAudio(rate: 0.6),
+                        ),
+                        Text(
+                          lang == 'cz'
+                              ? 'Pomalu'
+                              : (lang == 'en' ? 'Slow' : 'Pomaly'),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.themeTextSecondary,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
+                if (!_isAnswered) ...[
+                  const SizedBox(height: 12),
+                  if (_ttsUnavailable) ...[
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.amber.shade400),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.info_outline,
+                              size: 18, color: Colors.amber),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              lang == 'cz'
+                                  ? 'Zvuk není k dispozici – použijte nápovědu:'
+                                  : (lang == 'en'
+                                      ? 'Audio unavailable – hint:'
+                                      : 'Zvuk nie je dostupný – zobrazená nápoveda:'),
+                              style: const TextStyle(
+                                  fontSize: 13, fontWeight: FontWeight.w500),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  TextButton.icon(
+                    key: const Key('listening_ears_hint_toggle'),
+                    onPressed: () {
+                      setState(() {
+                        _showHint = !_showHint;
+                      });
+                    },
+                    icon: const Icon(Icons.lightbulb_outline, size: 20),
+                    label: Text(
+                      _showHint
+                          ? (lang == 'cz'
+                              ? 'Skrýt nápovědu'
+                              : (lang == 'en'
+                                  ? 'Hide hint'
+                                  : 'Skryť nápovedu'))
+                          : AppTexts.showHint(lang),
+                    ),
+                  ),
+                  if (_showHint || _ttsUnavailable) ...[
+                    const SizedBox(height: 8),
+                    Container(
+                      key: const Key('listening_ears_hint_content'),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                            color: Colors.grey.withValues(alpha: 0.3)),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            widget.word.th,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          if (showPhonetics && phonetic.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              phonetic,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontStyle: FontStyle.italic,
+                                color: context.themeTextSecondary,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
                 if (_isAnswered) ...[
                   const SizedBox(height: 16),
                   Container(
@@ -270,11 +403,17 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                       }
                     }
 
-                    return SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.4,
-                      height: 60,
+                    final buttonWidth =
+                        MediaQuery.of(context).size.width * 0.4;
+                    return ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: buttonWidth,
+                        maxWidth: buttonWidth,
+                        minHeight: 56,
+                      ),
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(0, 56),
                           backgroundColor: bgColor,
                           foregroundColor: textColor,
                           elevation: 2,

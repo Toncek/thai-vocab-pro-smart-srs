@@ -212,6 +212,11 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                     ),
                   ),
                   label: Text(AppTexts.signInGoogle(lang)),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(0, 48),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
+                  ),
                 ),
               ),
             )
@@ -270,6 +275,11 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () => _handleBackup(lang),
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: const Size(0, 48),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 10),
+                          ),
                           child: Text(
                             AppTexts.backupToDrive(lang),
                             textAlign: TextAlign.center,
@@ -281,7 +291,10 @@ class _CloudBackupSectionState extends ConsumerState<CloudBackupSection> {
                         child: OutlinedButton(
                           onPressed: () => _handleRestore(lang),
                           style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 48),
                             foregroundColor: Colors.red,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 10),
                           ),
                           child: Text(
                             AppTexts.restoreFromDrive(lang),

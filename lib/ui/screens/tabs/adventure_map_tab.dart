@@ -207,146 +207,169 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                   controller: _scrollController,
                   slivers: [
               SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 48, bottom: 8),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Row(
-                          children: [
-                            const Text(
-                              '🇹🇭 Thajčina',
-                              style: TextStyle(
-                                  fontSize: 24, fontWeight: FontWeight.bold),
-                            ),
-                            const Spacer(),
-                            IconButton(
-                              icon: const Icon(Icons.people_alt_rounded,
-                                  color: Colors.teal),
-                              tooltip: 'Postavy',
-                              onPressed: () => NpcRapportSheet.show(context),
-                            ),
-                            IconButton(
-                              icon: const Icon(Icons.book_outlined,
-                                  color: Colors.teal),
-                              tooltip: AppTexts.mapJournalTooltip(lang),
-                              onPressed: () => TravelJournalSheet.show(context),
-                            ),
-                            const SizedBox(width: 4),
-                            const Icon(Icons.emoji_events,
-                                color: Colors.amber, size: 20),
-                            const SizedBox(width: 2),
-                            Text(
-                              '${completedNodes.length}',
-                              style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.amber),
-                            ),
-                            const SizedBox(width: 6),
-                            const Icon(Icons.local_fire_department,
-                                color: Colors.orange, size: 20),
-                            const SizedBox(width: 2),
-                            Text(
-                              '$streak',
-                              style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.orange),
-                            ),
-                            const SizedBox(width: 8),
-                            IconButton(
-                              icon: const Icon(Icons.settings,
-                                  color: Colors.grey),
-                              onPressed: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (_) => const AboutScreen()),
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 8, bottom: 4),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  '🇹🇭 Thajčina',
+                                  style: const TextStyle(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 4),
+                              IconButton(
+                                icon: const Icon(Icons.people_alt_rounded,
+                                    color: Colors.teal, size: 20),
+                                tooltip: 'Postavy',
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(
+                                    minWidth: 32, minHeight: 32),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () => NpcRapportSheet.show(context),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.book_outlined,
+                                    color: Colors.teal, size: 20),
+                                tooltip: AppTexts.mapJournalTooltip(lang),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(
+                                    minWidth: 32, minHeight: 32),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () =>
+                                    TravelJournalSheet.show(context),
+                              ),
+                              const SizedBox(width: 2),
+                              const Icon(Icons.emoji_events,
+                                  color: Colors.amber, size: 18),
+                              const SizedBox(width: 1),
+                              Text(
+                                '${completedNodes.length}',
+                                style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amber),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.local_fire_department,
+                                  color: Colors.orange, size: 18),
+                              const SizedBox(width: 1),
+                              Text(
+                                '$streak',
+                                style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.orange),
+                              ),
+                              const SizedBox(width: 4),
+                              IconButton(
+                                icon: const Icon(Icons.settings,
+                                    color: Colors.grey, size: 20),
+                                padding: EdgeInsets.zero,
+                                constraints: const BoxConstraints(
+                                    minWidth: 32, minHeight: 32),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => const AboutScreen()),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      KamzikMascotWidget(
-                        state: MascotState.idle,
-                        speechText: AppTexts.mapMascotGreeting(lang),
-                      ),
-                      FutureBuilder<List<Word>>(
-                        future: ref
-                            .read(vocabRepositoryProvider)
-                            .getMemoryEchoWords(
-                              accessibleChapterIds:
-                                  chapters.map((c) => c.chapter.id).toList(),
-                              lapseThreshold: 4,
-                              limit: 1,
-                            ),
-                        builder: (context, snapshot) {
-                          final echoWords = snapshot.data ?? [];
-                          if (echoWords.isEmpty) return const SizedBox.shrink();
-                          final echoWord = echoWords.first;
-                          return Container(
-                            margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.purple.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                  color: Colors.purple.withValues(alpha: 0.3)),
-                            ),
-                            child: Row(
-                              children: [
-                                const Icon(Icons.history_edu,
-                                    color: Colors.purple),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      const Text(
-                                        'Spomienková ozvena',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.purple,
-                                            fontSize: 13),
-                                      ),
-                                      Text(
-                                        AppTexts.mapPracticeWordPrompt(
-                                            lang, echoWord.th),
-                                        style: const TextStyle(fontSize: 12),
-                                      ),
-                                    ],
+                        const SizedBox(height: 6),
+                        KamzikMascotWidget(
+                          state: MascotState.idle,
+                          size: 64,
+                          speechText: AppTexts.mapMascotGreeting(lang),
+                        ),
+                        FutureBuilder<List<Word>>(
+                          future: ref
+                              .read(vocabRepositoryProvider)
+                              .getMemoryEchoWords(
+                                accessibleChapterIds:
+                                    chapters.map((c) => c.chapter.id).toList(),
+                                lapseThreshold: 4,
+                                limit: 1,
+                              ),
+                          builder: (context, snapshot) {
+                            final echoWords = snapshot.data ?? [];
+                            if (echoWords.isEmpty) return const SizedBox.shrink();
+                            final echoWord = echoWords.first;
+                            return Container(
+                              margin: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: Colors.purple.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                    color: Colors.purple.withValues(alpha: 0.3)),
+                              ),
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.history_edu,
+                                      color: Colors.purple),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'Spomienková ozvena',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.purple,
+                                              fontSize: 13),
+                                        ),
+                                        Text(
+                                          AppTexts.mapPracticeWordPrompt(
+                                              lang, echoWord.th),
+                                          style: const TextStyle(fontSize: 12),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                ElevatedButton(
-                                  onPressed: () async {
-                                    final progMap = await ref
-                                        .read(vocabRepositoryProvider)
-                                        .getProgressForWords([echoWord.id]);
-                                    final prog = progMap[echoWord.id];
-                                    if (prog != null && context.mounted) {
-                                      await MemoryEchoSheet.show(context,
-                                          word: echoWord, progress: prog);
-                                      ref.invalidate(homeChaptersProvider);
-                                    }
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.purple,
-                                    foregroundColor: Colors.white,
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 8),
+                                  ElevatedButton(
+                                    onPressed: () async {
+                                      final progMap = await ref
+                                          .read(vocabRepositoryProvider)
+                                          .getProgressForWords([echoWord.id]);
+                                      final prog = progMap[echoWord.id];
+                                      if (prog != null && context.mounted) {
+                                        await MemoryEchoSheet.show(context,
+                                            word: echoWord, progress: prog);
+                                        ref.invalidate(homeChaptersProvider);
+                                      }
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.purple,
+                                      foregroundColor: Colors.white,
+                                      minimumSize: const Size(0, 36),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 8),
+                                    ),
+                                    child: const Text('Oživiť',
+                                        style: TextStyle(fontSize: 12)),
                                   ),
-                                  child: const Text('Oživiť',
-                                      style: TextStyle(fontSize: 12)),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-                    ],
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -362,6 +385,45 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         lang: lang,
                         completedNodes: completedNodes,
                         actChapters: actChapters,
+                        onStartAct: () async {
+                          int? targetChapterId;
+                          int? targetNodeIndex;
+                          String? targetNodeKey;
+
+                          for (final chapter in actChapters) {
+                            for (int i = 0; i < 4; i++) {
+                              final key =
+                                  'chapter_${chapter.chapter.id}_node_$i';
+                              if (!completedNodes.contains(key)) {
+                                targetChapterId = chapter.chapter.id;
+                                targetNodeIndex = i;
+                                targetNodeKey = key;
+                                break;
+                              }
+                            }
+                            if (targetChapterId != null) break;
+                          }
+
+                          final finalChapterId =
+                              targetChapterId ?? actChapters.first.chapter.id;
+                          final finalNodeIndex = targetNodeIndex ?? 0;
+
+                          if (targetNodeKey != null) {
+                            _scrollToActiveNode(targetNodeKey);
+                          }
+
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => GameLessonScreen(
+                                chapterId: finalChapterId,
+                                nodeIndex: finalNodeIndex,
+                              ),
+                            ),
+                          );
+                          ref.invalidate(homeChaptersProvider);
+                          ref.invalidate(streakProvider);
+                        },
                       ),
                     ),
                     SliverList(
@@ -427,12 +489,14 @@ class _ActRegionBanner extends StatelessWidget {
   final String lang;
   final List<String> completedNodes;
   final List<ChapterWithStats> actChapters;
+  final VoidCallback? onStartAct;
 
   const _ActRegionBanner({
     required this.act,
     required this.lang,
     required this.completedNodes,
     required this.actChapters,
+    this.onStartAct,
   });
 
   @override
@@ -447,9 +511,46 @@ class _ActRegionBanner extends StatelessWidget {
       }
     }
 
+    final hasProgress = actCompletedNodes > 0 && actCompletedNodes < totalNodes;
+    final String buttonLabel;
+    if (hasProgress) {
+      switch (lang) {
+        case 'th':
+          buttonLabel = 'ต่อ';
+          break;
+        case 'cs':
+        case 'cz':
+          buttonLabel = 'Pokračovat';
+          break;
+        case 'en':
+          buttonLabel = 'Continue';
+          break;
+        case 'sk':
+        default:
+          buttonLabel = 'Pokračovať';
+          break;
+      }
+    } else {
+      switch (lang) {
+        case 'th':
+          buttonLabel = 'เริ่ม';
+          break;
+        case 'cs':
+        case 'cz':
+          buttonLabel = 'Začít';
+          break;
+        case 'en':
+          buttonLabel = 'Start';
+          break;
+        case 'sk':
+        default:
+          buttonLabel = 'Začať';
+          break;
+      }
+    }
+
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       decoration: BoxDecoration(
         color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
@@ -459,48 +560,85 @@ class _ActRegionBanner extends StatelessWidget {
           BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.teal.shade50,
-                  borderRadius: BorderRadius.circular(8),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onStartAct,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.teal.shade50,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        'Akt ${act.order}',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            color: Colors.teal.shade800),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        act.title.forLocale(lang),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 16),
+                      ),
+                    ),
+                    Text(
+                      '$actCompletedNodes / $totalNodes',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Colors.teal),
+                    ),
+                  ],
                 ),
-                child: Text(
-                  'Akt ${act.order}',
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                      color: Colors.teal.shade800),
+                const SizedBox(height: 6),
+                Text(
+                  act.summary.forLocale(lang),
+                  style: TextStyle(fontSize: 13, color: context.themeTextSecondary),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  act.title.forLocale(lang),
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-              ),
-              Text(
-                '$actCompletedNodes / $totalNodes',
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: Colors.teal),
-              ),
-            ],
+                if (onStartAct != null) ...[
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: ElevatedButton.icon(
+                      key: Key('act_start_${act.id}'),
+                      onPressed: onStartAct,
+                      icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                      label: Text(
+                        buttonLabel,
+                        style: const TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 13),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.teal,
+                        foregroundColor: Colors.white,
+                        minimumSize: const Size(0, 36),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 8),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            act.summary.forLocale(lang),
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -573,7 +711,7 @@ class _AdventureChapterNode extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: context.themeSurface,
         borderRadius: BorderRadius.circular(16),
@@ -600,7 +738,7 @@ class _AdventureChapterNode extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 10.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -662,7 +800,7 @@ class _AdventureChapterNode extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 12),
                   Builder(builder: (context) {
                     bool isCompleted(int nodeIndex) {
                       return completedNodes.contains(
@@ -732,7 +870,7 @@ class _AdventureChapterNode extends StatelessWidget {
                       ),
                     );
                   }),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 8),
                 ],
               ),
             ),

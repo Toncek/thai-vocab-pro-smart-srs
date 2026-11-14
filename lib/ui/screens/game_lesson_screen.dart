@@ -35,6 +35,8 @@ class GameLessonScreen extends ConsumerStatefulWidget {
 }
 
 class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
+  bool _isTracingDrawing = false;
+
   @override
   void initState() {
     super.initState();
@@ -55,12 +57,15 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       appBar: AppBar(
         backgroundColor: context.themeBackground,
         elevation: 0,
+        titleSpacing: 8,
         leading: IconButton(
           icon: const Icon(Icons.close, color: Colors.grey),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
           IconButton(
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
             icon: Icon(
               ref.watch(appSettingsStateProvider).value?.soundEffectsEnabled ??
                       true
@@ -92,8 +97,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 12),
               decoration: BoxDecoration(
                 color: (ref
                             .watch(appSettingsStateProvider)
@@ -119,7 +124,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                       ? const Color(0xFF0F766E)
                       : Colors.grey,
                   fontWeight: FontWeight.bold,
-                  fontSize: 12,
+                  fontSize: 11,
                 ),
               ),
             ),
@@ -130,8 +135,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(right: 4.0),
                 child: SizedBox(
-                  width: 36,
-                  height: 36,
+                  width: 32,
+                  height: 32,
                   child: KamzikMascotWidget(
                     state: state.streak > 2
                         ? MascotState.celebration
@@ -156,14 +161,14 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     borderRadius: BorderRadius.circular(8),
                     child: LinearProgressIndicator(
                       value: progress,
-                      minHeight: 12,
+                      minHeight: 10,
                       backgroundColor: Colors.grey.shade200,
                       valueColor:
                           AlwaysStoppedAnimation<Color>(Colors.green.shade400),
                     ),
                   ),
                 ),
-                const SizedBox(width: 16),
+                const SizedBox(width: 8),
                 _StreakCounter(streak: state.streak),
               ],
             );
@@ -188,9 +193,30 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           }
 
           if (state.queue.isEmpty) {
+            final lang = ref.watch(languageProvider);
             return Center(
-                child: Text(
-                    AppTexts.noQuestionsInLesson(ref.watch(languageProvider))));
+              child: Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      AppTexts.noQuestionsInLesson(lang),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: context.themeTextPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(AppTexts.backButton(lang)),
+                    ),
+                  ],
+                ),
+              ),
+            );
           }
 
           final question = state.queue[state.currentIndex];
@@ -256,6 +282,13 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   Widget _buildGameWidget(
       GameQuestion question, List<Word> chapterWords, int currentIndex) {
     void onAnswer(bool correct) {
+      if (_isTracingDrawing) {
+        setState(() {
+          _isTracingDrawing = false;
+        });
+      } else {
+        _isTracingDrawing = false;
+      }
       if (question.type == GameType.intro) {
         ref.read(gameLessonProvider.notifier).submitAnswer(true);
         return;
@@ -273,6 +306,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
     void proceed() {
       final wasCorrect = _lastAnswerCorrect ?? true;
       setState(() {
+        _isTracingDrawing = false;
         _lastAnswerCorrect = null;
       });
       ref.read(gameLessonProvider.notifier).submitAnswer(wasCorrect);
@@ -283,6 +317,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
 
     void retry() {
       setState(() {
+        _isTracingDrawing = false;
         _lastAnswerCorrect = null;
       });
     }
@@ -320,11 +355,24 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           );
           break;
         case GameType.tracing:
-          content = CharacterTracingWidget(
+          content = SingleChildScrollView(
+            physics: _isTracingDrawing
+                ? const NeverScrollableScrollPhysics()
+                : const AlwaysScrollableScrollPhysics(),
+            child: CharacterTracingWidget(
               key: key,
               word: question.word,
               chapterWords: chapterWords,
-              onAnswer: onAnswer);
+              onDrawingStateChanged: (drawing) {
+                if (_isTracingDrawing != drawing) {
+                  setState(() {
+                    _isTracingDrawing = drawing;
+                  });
+                }
+              },
+              onAnswer: onAnswer,
+            ),
+          );
           break;
         case GameType.lego:
           content = SyllableLegoGame(

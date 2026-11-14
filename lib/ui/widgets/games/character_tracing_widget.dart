@@ -122,7 +122,11 @@ class StrokeAssessment {
 
     final bool hasEnoughStrokes = strokeCount >= 6;
     final bool isStartNear = startDistance <= 65.0;
-    final bool hasCoverage = boundingWidth >= 25.0 && boundingHeight >= 30.0;
+    final bool isDependent =
+        targetChar != null && ThaiStrokeGuides.isDependentMark(targetChar);
+    final bool hasCoverage = isDependent
+        ? (max(boundingWidth, boundingHeight) >= 24.0)
+        : (boundingWidth >= 25.0 && boundingHeight >= 30.0);
 
     final isValid = hasEnoughStrokes && isStartNear && hasCoverage;
 
@@ -258,10 +262,28 @@ class _CharacterTracingWidgetState
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final double maxAvailable =
+        final double maxAvailableWidth =
             constraints.maxWidth.isFinite ? constraints.maxWidth : 300.0;
-        final double canvasDimension =
-            maxAvailable < 300.0 ? maxAvailable : 300.0;
+        double canvasDimension =
+            maxAvailableWidth < 300.0 ? maxAvailableWidth : 300.0;
+        final Size screenSize = MediaQuery.sizeOf(context);
+        if (constraints.maxHeight.isFinite) {
+          final double chromeReserve =
+              widget.showHeaderPrompt ? 265.0 : 185.0;
+          final double maxByHeight =
+              (constraints.maxHeight - chromeReserve).clamp(160.0, 300.0);
+          if (maxByHeight < canvasDimension) {
+            canvasDimension = maxByHeight;
+          }
+        } else if (screenSize.width < 400.0 &&
+            screenSize.height <= 680.0 &&
+            widget.showHeaderPrompt) {
+          final double maxByScreen =
+              (screenSize.height - 415.0).clamp(180.0, 230.0);
+          if (maxByScreen < canvasDimension) {
+            canvasDimension = maxByScreen;
+          }
+        }
         _currentCanvasDimension = canvasDimension;
 
         return Column(
@@ -373,7 +395,7 @@ class _CharacterTracingWidgetState
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             Center(
               child: Container(
                 width: canvasDimension,
@@ -411,17 +433,19 @@ class _CharacterTracingWidgetState
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 12),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
                   Expanded(
+                    flex: widget.showSkipButton ? 3 : 1,
                     child: ElevatedButton(
                       onPressed: _clearCanvas,
                       style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 8, vertical: 10),
                         backgroundColor:
                             Theme.of(context).brightness == Brightness.dark
                                 ? Colors.grey.shade700
@@ -431,21 +455,25 @@ class _CharacterTracingWidgetState
                                 ? Colors.white
                                 : Colors.black,
                       ),
-                      child: Text(
-                        AppTexts.clearCanvasButton(lang),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          AppTexts.clearCanvasButton(lang),
+                          maxLines: 1,
+                        ),
                       ),
                     ),
                   ),
                   if (widget.showSkipButton) ...[
                     const SizedBox(width: 8),
                     Expanded(
+                      flex: 3,
                       child: ElevatedButton(
                         onPressed: _skip,
                         style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(0, 48),
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 12),
+                              horizontal: 8, vertical: 10),
                           backgroundColor:
                               Theme.of(context).brightness == Brightness.dark
                                   ? Colors.grey.shade700
@@ -455,28 +483,34 @@ class _CharacterTracingWidgetState
                                   ? Colors.white
                                   : Colors.black,
                         ),
-                        child: Text(
-                          AppTexts.skipButton(lang),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            AppTexts.skipButton(lang),
+                            maxLines: 1,
+                          ),
                         ),
                       ),
                     ),
                   ],
                   const SizedBox(width: 8),
                   Expanded(
+                    flex: widget.showSkipButton ? 4 : 1,
                     child: ElevatedButton(
-                      onPressed: _checkDrawing,
+                      onPressed: _isSuccess ? null : _checkDrawing,
                       style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(0, 48),
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 12),
+                            horizontal: 10, vertical: 10),
                         backgroundColor: Colors.green,
                         foregroundColor: Colors.white,
                       ),
-                      child: Text(
-                        AppTexts.checkButton(lang),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          AppTexts.checkButton(lang),
+                          maxLines: 1,
+                        ),
                       ),
                     ),
                   ),
