@@ -71,7 +71,7 @@ void main() {
       await db.close();
     });
 
-    test('Node 2 orders sentences: due first, new second, future/active fallback third, hidden excluded', () async {
+    test('Node 3 orders sentences: due first, new second, future/active fallback third, hidden excluded', () async {
       final now = DateTime.now();
 
       // Seed 4 sentences in chapter 1:
@@ -151,7 +151,7 @@ void main() {
           ));
 
       final vm = container.read(gameLessonProvider.notifier);
-      await vm.initialize(1, 2);
+      await vm.initialize(1, 3);
 
       final state = container.read(gameLessonProvider).value!;
       final sentenceQuestions =
@@ -213,6 +213,64 @@ void main() {
               ?.completedAdventureNodes ??
           [];
       expect(completedNodes.contains('chapter_1_node_2'), isTrue);
+    });
+
+    test('Node 2 generates situational DialogueQuestion and answering updates SentenceProgress',
+        () async {
+      await db.into(db.sentences).insert(SentencesCompanion.insert(
+            id: const Value(101),
+            contentKey: 's_01_101',
+            chapterId: 1,
+            sourceId: 's_01_101',
+            th: 'คุณชื่ออะไร',
+            cz: 'Jak se jmenuješ',
+            sk: 'Ako sa voláš',
+            segmentsJson: const Value('["คุณ", "ชื่อ", "อะไร"]'),
+          ));
+      await db.into(db.sentences).insert(SentencesCompanion.insert(
+            id: const Value(102),
+            contentKey: 's_01_102',
+            chapterId: 1,
+            sourceId: 's_01_102',
+            th: 'ผมชื่อสมชาย',
+            cz: 'Jmenuji se Somchai',
+            sk: 'Volám sa Somchai',
+            segmentsJson: const Value('["ผม", "ชื่อ", "สมชาย"]'),
+          ));
+
+      final vm = container.read(gameLessonProvider.notifier);
+      await vm.initialize(1, 2);
+
+      final state = container.read(gameLessonProvider).value!;
+      final dialogueQuestions =
+          state.queue.whereType<DialogueQuestion>().toList();
+      expect(dialogueQuestions.isNotEmpty, isTrue);
+
+      final firstDialogue = dialogueQuestions.first;
+      expect(firstDialogue.dialogueBundle, isNotNull);
+      expect(firstDialogue.dialogueBundle!.lines.isNotEmpty, isTrue);
+      expect(firstDialogue.dialogueBundle!.sourceSentenceId, equals(101));
+
+      // practicedWords should include DialogueQuestion.focusWord
+      expect(state.practicedWords.isNotEmpty, isTrue);
+
+      // Fast-forward to the dialogue question
+      final dIndex = state.queue.indexOf(firstDialogue);
+      for (int i = 0; i < dIndex; i++) {
+        vm.submitAnswer(true);
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
+
+      // Submit answer for DialogueQuestion with sourceSentenceId
+      vm.submitAnswer(true);
+      await Future.delayed(const Duration(milliseconds: 50));
+
+      final sentenceProgRows = await (db.select(db.sentenceProgress)
+            ..where((p) => p.sentenceId.equals(101)))
+          .get();
+      expect(sentenceProgRows.length, equals(1));
+      expect(sentenceProgRows.first.repetitions, equals(1));
+      expect(sentenceProgRows.first.lastRating, equals(3));
     });
   });
 

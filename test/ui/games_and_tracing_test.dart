@@ -696,11 +696,11 @@ void main() {
     final state0 = container.read(gameLessonProvider).value!;
 
     expect(state0.queue.isNotEmpty, true);
-    // 3 Intro, 3 MatchPairs, 3 Story
-    expect(state0.queue.length, 9);
+    // 3 Intro, 1 MatchPairs, 3 Story
+    expect(state0.queue.length, 7);
     expect(state0.queue[0].type, GameType.intro);
     expect(state0.queue[3].type, GameType.matchPairs);
-    expect(state0.queue[6].type, GameType.story);
+    expect(state0.queue[4].type, GameType.story);
 
     // --- NODE 1: Syllables ---
     final viewModel1 = container.read(gameLessonProvider.notifier);
@@ -712,26 +712,25 @@ void main() {
     expect(state1.queue[0].type, GameType.intro);
     expect(state1.queue[3].type, GameType.lego);
 
-    // --- NODE 2: Tracing ---
+    // --- NODE 2: Story & Dialogue ---
     final viewModel2 = container.read(gameLessonProvider.notifier);
     await viewModel2.initialize(1, 2);
     final state2 = container.read(gameLessonProvider).value!;
 
-    // 3 Intro, 3 Tracing
-    expect(state2.queue.length, 6);
+    // 3 Intro, DialogueQuestion
+    expect(state2.queue.whereType<DialogueQuestion>().isNotEmpty, true);
     expect(state2.queue[0].type, GameType.intro);
-    expect(state2.queue[3].type, GameType.tracing);
+    expect(state2.queue.last, isA<DialogueQuestion>());
 
-    // --- NODE 3: Listening & Dialogue ---
+    // --- NODE 3: Listening ---
     final viewModel3 = container.read(gameLessonProvider.notifier);
     await viewModel3.initialize(1, 3);
     final state3 = container.read(gameLessonProvider).value!;
 
-    // 3 Intro, 3 Listening, 3 Dialogue
-    expect(state3.queue.length, 9);
+    // 3 Intro, 3 Listening
+    expect(state3.queue.length, 6);
     expect(state3.queue[0].type, GameType.intro);
     expect(state3.queue[3].type, GameType.listening);
-    expect(state3.queue[6].type, GameType.story);
   });
 
   testWidgets('WordIntroCard renders slow audio button with rate 0.6',

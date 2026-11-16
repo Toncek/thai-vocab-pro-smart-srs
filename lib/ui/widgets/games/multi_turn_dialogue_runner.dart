@@ -16,6 +16,7 @@ class MultiTurnDialogueRunner extends ConsumerStatefulWidget {
   final int chapterId;
   final int nodeIndex;
   final Function(bool) onAnswer;
+  final SituationalDialogueBundle? inlineBundle;
 
   const MultiTurnDialogueRunner({
     super.key,
@@ -23,6 +24,7 @@ class MultiTurnDialogueRunner extends ConsumerStatefulWidget {
     required this.chapterId,
     required this.nodeIndex,
     required this.onAnswer,
+    this.inlineBundle,
   });
 
   @override
@@ -100,12 +102,50 @@ class _MultiTurnDialogueRunnerState
       _isChoiceCorrect = choice.isCorrect;
     });
 
+    final String? explicitNpcId = widget.scene.npcIds.isNotEmpty
+        ? widget.scene.npcIds.first
+        : widget.inlineBundle?.lines
+            .where((l) => l.speakerId != 'kamzik')
+            .map((l) => l.speakerId)
+            .firstOrNull;
+
     final service = ref.read(storyServiceProvider);
     await service.resolveChoice(
       chapterId: widget.chapterId,
       nodeIndex: widget.nodeIndex,
       choiceId: choice.id,
+      explicitChoice: choice,
+      explicitNpcId: explicitNpcId,
     );
+  }
+
+  StoryDialogueLine? _getDialogueLine(String id, StoryContentRepository repo) {
+    return widget.inlineBundle?.lookupLine(id) ?? repo.getDialogueLineById(id);
+  }
+
+  StoryChoice? _getChoice(String id, StoryContentRepository repo) {
+    return widget.inlineBundle?.lookupChoice(id) ?? repo.getChoiceById(id);
+  }
+
+  StoryQuestion? _getQuestion(StoryContentRepository repo) {
+    if (widget.inlineBundle?.question != null) {
+      return widget.inlineBundle!.question;
+    }
+    final questionId = widget.scene.questionIds.isNotEmpty
+        ? widget.scene.questionIds.first
+        : null;
+    return questionId != null ? repo.getQuestionById(questionId) : null;
+  }
+
+  List<StoryChoice> _getChoices(
+      StoryQuestion question, StoryContentRepository repo) {
+    if (widget.inlineBundle != null && widget.inlineBundle!.choices.isNotEmpty) {
+      return widget.inlineBundle!.choices;
+    }
+    return question.choiceIds
+        .map((id) => _getChoice(id, repo))
+        .whereType<StoryChoice>()
+        .toList();
   }
 
   void _onQuestionResolved() {
@@ -123,7 +163,9 @@ class _MultiTurnDialogueRunnerState
   Widget build(BuildContext context) {
     final repo = ref.watch(storyContentRepositoryProvider);
     final lang = ref.watch(languageProvider);
-    final act = repo.getActById(widget.scene.actId);
+    final act = widget.inlineBundle != null
+        ? repo.getActById(widget.inlineBundle!.scene.actId)
+        : repo.getActById(widget.scene.actId);
     final showPhonetics =
         ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
     final autoPlay =
@@ -135,7 +177,7 @@ class _MultiTurnDialogueRunnerState
             ? lineIds[_currentStepIndex]
             : null;
     final currentLine =
-        currentLineId != null ? repo.getDialogueLineById(currentLineId) : null;
+        currentLineId != null ? _getDialogueLine(currentLineId, repo) : null;
 
     if (currentLine != null &&
         autoPlay &&
@@ -147,11 +189,7 @@ class _MultiTurnDialogueRunnerState
       });
     }
 
-    final questionId = widget.scene.questionIds.isNotEmpty
-        ? widget.scene.questionIds.first
-        : null;
-    final question =
-        questionId != null ? repo.getQuestionById(questionId) : null;
+    final question = _getQuestion(repo);
 
     return SingleChildScrollView(
       child: Column(
@@ -159,6 +197,7 @@ class _MultiTurnDialogueRunnerState
         children: [
           _buildHeader(act, lang),
           const SizedBox(height: 12),
+          _buildConversationThread(repo, lang, showPhonetics),
           if (!_showingQuestion && currentLine != null)
             _buildDialogueCard(currentLine, repo, lang, showPhonetics)
           else if (_showingQuestion && question != null)
@@ -235,6 +274,172 @@ class _MultiTurnDialogueRunnerState
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildConversationThread(
+    StoryContentRepository repo,
+    String lang,
+    bool showPhonetics,
+  ) {
+    final lineIds = widget.scene.openingLineIds;
+    final priorCount = _showingQuestion
+        ? lineIds.length
+        : (_currentStepIndex < lineIds.length
+            ? _currentStepIndex
+            : lineIds.length);
+    if (priorCount <= 0) return const SizedBox.shrink();
+
+    final List<Widget> bubbles = [];
+    for (int i = 0; i < priorCount; i++) {
+      final lineId = lineIds[i];
+      final line = _getDialogueLine(lineId, repo);
+      if (line == null) continue;
+
+      final isKamzik = line.speakerId == 'kamzik';
+      final npc = !isKamzik ? repo.getNpcById(line.speakerId) : null;
+      final speakerName = isKamzik
+          ? 'Kamzík'
+          : (npc?.displayName.forLocale(lang) ?? line.speakerId);
+      final phonetic =
+          (lang == 'sk' || lang == 'skph') ? line.skph : line.czph;
+      final translation =
+          lang == 'sk' ? line.sk : (lang == 'en' ? line.en : line.cz);
+
+      bubbles.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12.0),
+          child: Row(
+            mainAxisAlignment:
+                isKamzik ? MainAxisAlignment.end : MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (!isKamzik) ...[
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: Colors.teal.shade100,
+                  child: Text(
+                    npc?.nameTh.isNotEmpty == true
+                        ? npc!.nameTh.characters.first
+                        : (speakerName.isNotEmpty ? speakerName[0] : '?'),
+                    style: GoogleFonts.sarabun(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.teal.shade900,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+              ],
+              Flexible(
+                child: InkWell(
+                  onTap: () => _playLineAudio(line),
+                  borderRadius: BorderRadius.only(
+                    topLeft: const Radius.circular(16),
+                    topRight: const Radius.circular(16),
+                    bottomLeft: Radius.circular(isKamzik ? 16 : 4),
+                    bottomRight: Radius.circular(isKamzik ? 4 : 16),
+                  ),
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 280),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: isKamzik
+                          ? Colors.blue.shade50
+                          : Colors.teal.shade50,
+                      border: Border.all(
+                        color: isKamzik
+                            ? Colors.blue.shade200
+                            : Colors.teal.shade200,
+                      ),
+                      borderRadius: BorderRadius.only(
+                        topLeft: const Radius.circular(16),
+                        topRight: const Radius.circular(16),
+                        bottomLeft: Radius.circular(isKamzik ? 16 : 4),
+                        bottomRight: Radius.circular(isKamzik ? 4 : 16),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: isKamzik
+                          ? CrossAxisAlignment.end
+                          : CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              speakerName,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: isKamzik
+                                    ? Colors.blue.shade900
+                                    : Colors.teal.shade900,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Icon(
+                              Icons.volume_up,
+                              size: 14,
+                              color: isKamzik
+                                  ? Colors.blue.shade700
+                                  : Colors.teal.shade700,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          line.thai,
+                          style: GoogleFonts.sarabun(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        if (showPhonetics && phonetic.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            phonetic,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.teal.shade800,
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                        ],
+                        if (_showTranslation && translation.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(
+                            translation,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (isKamzik) ...[
+                const SizedBox(width: 8),
+                const SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: KamzikMascotWidget(state: MascotState.idle),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: bubbles,
     );
   }
 
@@ -371,11 +576,8 @@ class _MultiTurnDialogueRunnerState
     String lang,
     bool showPhonetics,
   ) {
-    final promptLine = repo.getDialogueLineById(question.promptLineId);
-    final choices = question.choiceIds
-        .map((id) => repo.getChoiceById(id))
-        .whereType<StoryChoice>()
-        .toList();
+    final promptLine = _getDialogueLine(question.promptLineId, repo);
+    final choices = _getChoices(question, repo);
 
     return Card(
       elevation: 2,

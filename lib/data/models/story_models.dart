@@ -457,3 +457,34 @@ class StoryCurriculum {
     );
   }
 }
+
+class SituationalDialogueBundle {
+  final StoryScene scene;
+  final List<StoryDialogueLine> lines;
+  final StoryQuestion? question;
+  final List<StoryChoice> choices;
+  final int? sourceSentenceId;
+
+  const SituationalDialogueBundle({
+    required this.scene,
+    required this.lines,
+    this.question,
+    this.choices = const [],
+    this.sourceSentenceId,
+  });
+
+  StoryDialogueLine? lookupLine(String id) {
+    for (final line in lines) {
+      if (line.id == id) return line;
+    }
+    return null;
+  }
+
+  StoryChoice? lookupChoice(String id) {
+    for (final choice in choices) {
+      if (choice.id == id) return choice;
+    }
+    return null;
+  }
+}
+

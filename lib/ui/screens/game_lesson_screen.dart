@@ -12,6 +12,7 @@ import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 
 import 'package:thajcina/ui/widgets/games/story_encounter_game.dart';
+import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
@@ -284,6 +285,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   }
 
   bool? _lastAnswerCorrect;
+  int _retryEpoch = 0;
 
   Widget _buildGameWidget(
       GameQuestion question, List<Word> chapterWords, int currentIndex) {
@@ -309,9 +311,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       }
     }
 
-    void proceed() {
+    void proceed({bool showHelpSheet = false}) {
       final wasCorrect = _lastAnswerCorrect ?? true;
       setState(() {
+        _retryEpoch = 0;
         _isTracingDrawing = false;
         _lastAnswerCorrect = null;
       });
@@ -326,13 +329,14 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         }
       }
       ref.read(gameLessonProvider.notifier).submitAnswer(wasCorrect);
-      if (!wasCorrect && question.word != null) {
+      if (!wasCorrect && showHelpSheet && question.word != null) {
         WordBottomSheet.show(context, ref, question.word!);
       }
     }
 
     void retry() {
       setState(() {
+        _retryEpoch++;
         _isTracingDrawing = false;
         _lastAnswerCorrect = null;
       });
@@ -342,8 +346,11 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         ? 'w_${question.word.id}'
         : (question is SentenceQuestion
             ? 's_${question.sentence.id}'
-            : 'q_$currentIndex');
-    final key = ValueKey('step_${currentIndex}_${keyId}_${question.type.name}');
+            : (question is DialogueQuestion
+                ? 'd_${question.sceneId}_${question.questionId}'
+                : 'q_$currentIndex'));
+    final key = ValueKey(
+        'step_${currentIndex}_${keyId}_${question.type.name}_epoch_$_retryEpoch');
 
     Widget content;
     if (question is SentenceQuestion) {
@@ -421,17 +428,67 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
               onAnswer: onAnswer);
           break;
       }
-    } else if (question is DialogueQuestion && question.focusWord != null) {
-      content = StoryEncounterGame(
-        key: key,
-        word: question.focusWord!,
-        chapterWords: chapterWords,
-        onAnswer: onAnswer,
-        chapterId: widget.chapterId,
-        nodeIndex: widget.nodeIndex,
-        allowSceneDialogue: !_completedStorySceneKeys
-            .contains('${widget.chapterId}_${widget.nodeIndex}'),
-      );
+    } else if (question is DialogueQuestion) {
+      if (question.dialogueBundle != null) {
+        final bundle = question.dialogueBundle!;
+        content = MultiTurnDialogueRunner(
+          key: key,
+          scene: bundle.scene,
+          inlineBundle: bundle,
+          chapterId: widget.chapterId,
+          nodeIndex: widget.nodeIndex,
+          onAnswer: onAnswer,
+        );
+      } else if (question.focusWord != null) {
+        content = StoryEncounterGame(
+          key: key,
+          word: question.focusWord!,
+          chapterWords: chapterWords,
+          onAnswer: onAnswer,
+          chapterId: widget.chapterId,
+          nodeIndex: widget.nodeIndex,
+          allowSceneDialogue: !_completedStorySceneKeys
+              .contains('${widget.chapterId}_${widget.nodeIndex}'),
+        );
+      } else {
+        final repo = ref.read(storyContentRepositoryProvider);
+        final scene = repo.getSceneById(question.sceneId) ??
+            repo.getSceneForNode(widget.chapterId, widget.nodeIndex);
+        if (scene != null) {
+          content = MultiTurnDialogueRunner(
+            key: key,
+            scene: scene,
+            chapterId: widget.chapterId,
+            nodeIndex: widget.nodeIndex,
+            onAnswer: onAnswer,
+          );
+        } else {
+          final lang = ref.watch(languageProvider);
+          content = Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    AppTexts.unsupportedLessonStep(lang),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: context.themeTextPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton(
+                    onPressed: () => onAnswer(true),
+                    child: Text(AppTexts.continueButton(lang)),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+      }
     } else {
       final lang = ref.watch(languageProvider);
       content = Center(
@@ -459,123 +516,250 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       );
     }
 
-    if (_lastAnswerCorrect != null) {
-      return Column(
+    final lang = ref.watch(languageProvider);
+    final isCorrect = _lastAnswerCorrect == true;
+    final isWrong = _lastAnswerCorrect == false;
+
+    final Color? frameBorderColor = isCorrect
+        ? context.thaiColors.correctBorder
+        : (isWrong ? context.thaiColors.wrongBorder : null);
+
+    final Color? frameBgColor = isCorrect
+        ? context.thaiColors.correctBg.withValues(alpha: 0.25)
+        : (isWrong ? context.thaiColors.wrongBg.withValues(alpha: 0.25) : null);
+
+    return AnimatedContainer(
+      key: const Key('lesson_feedback_frame'),
+      duration: const Duration(milliseconds: 250),
+      curve: Curves.easeInOut,
+      padding: EdgeInsets.all(_lastAnswerCorrect != null ? 8.0 : 0.0),
+      decoration: BoxDecoration(
+        color: frameBgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: frameBorderColor ?? Colors.transparent,
+          width: frameBorderColor != null ? 3.0 : 0.0,
+        ),
+      ),
+      child: Column(
         children: [
-          Expanded(child: IgnorePointer(child: content)),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: _lastAnswerCorrect!
-                  ? context.thaiColors.correctBg
-                  : context.thaiColors.wrongBg,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                  color: _lastAnswerCorrect!
+          Expanded(
+            child: IgnorePointer(
+              ignoring: _lastAnswerCorrect != null,
+              child: content,
+            ),
+          ),
+          if (_lastAnswerCorrect != null) ...[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: isCorrect
+                    ? context.thaiColors.correctBg
+                    : context.thaiColors.wrongBg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: isCorrect
                       ? context.thaiColors.correctBorder
                       : context.thaiColors.wrongBorder,
-                  width: 2),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                        _lastAnswerCorrect! ? Icons.check_circle : Icons.cancel,
-                        color: _lastAnswerCorrect!
-                            ? context.thaiColors.correctFg
-                            : context.thaiColors.wrongFg,
-                        size: 28),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _lastAnswerCorrect!
-                            ? AppTexts.correct(ref.watch(languageProvider))
-                            : (question is WordQuestion
-                                ? AppTexts.wrongAnswerWithDetail(
-                                    ref.watch(languageProvider),
-                                    question.word.sk.isNotEmpty
-                                        ? question.word.sk
-                                        : question.word.cz)
-                                : (question is SentenceQuestion
-                                    ? AppTexts.wrongAnswerWithDetail(
-                                        ref.watch(languageProvider),
-                                        question.sentence.sk.isNotEmpty
-                                            ? question.sentence.sk
-                                            : question.sentence.cz)
-                                    : AppTexts.wrong(
-                                        ref.watch(languageProvider)))),
-                        style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: _lastAnswerCorrect!
-                                ? context.thaiColors.correctFg
-                                : context.thaiColors.wrongFg),
-                      ),
-                    ),
-                  ],
+                  width: 1.5,
                 ),
-                const SizedBox(height: 16),
-                if (_lastAnswerCorrect!)
-                  ElevatedButton(
-                    onPressed: proceed,
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size(double.infinity, 50),
-                      backgroundColor: Colors.green,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: Text(
-                        AppTexts.continueButton(ref.watch(languageProvider)),
-                        style: const TextStyle(fontSize: 18)),
-                  )
-                else
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   Row(
                     children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: retry,
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 50),
-                            side: const BorderSide(color: Colors.red, width: 2),
-                            foregroundColor: Colors.red,
-                          ),
-                          child: Text(
-                              AppTexts.retryButton(ref.watch(languageProvider)),
-                              style: const TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
-                        ),
+                      Icon(
+                        isCorrect ? Icons.check_circle : Icons.cancel,
+                        color: isCorrect
+                            ? context.thaiColors.correctFg
+                            : context.thaiColors.wrongFg,
+                        size: 24,
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 8),
                       Expanded(
-                        child: ElevatedButton(
-                          onPressed: proceed,
-                          style: ElevatedButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 50),
-                            backgroundColor: Colors.red,
-                            foregroundColor: Colors.white,
+                        child: Text(
+                          isCorrect
+                              ? AppTexts.correct(lang)
+                              : (question is WordQuestion
+                                  ? AppTexts.wrongAnswerWithDetail(
+                                      lang,
+                                      question.word.sk.isNotEmpty
+                                          ? question.word.sk
+                                          : question.word.cz)
+                                  : (question is SentenceQuestion
+                                      ? AppTexts.wrongAnswerWithDetail(
+                                          lang,
+                                          question.sentence.sk.isNotEmpty
+                                              ? question.sentence.sk
+                                              : question.sentence.cz)
+                                      : AppTexts.wrong(lang))),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: isCorrect
+                                ? context.thaiColors.correctFg
+                                : context.thaiColors.wrongFg,
                           ),
-                          child: Text(
-                              AppTexts.continueButton(
-                                  ref.watch(languageProvider)),
-                              style: const TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
                   ),
-              ],
+                  const SizedBox(height: 8),
+                  if (isCorrect)
+                    ElevatedButton(
+                      onPressed: () => proceed(showHelpSheet: false),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(double.infinity, 44),
+                        backgroundColor: Colors.green,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              AppTexts.continueButton(lang),
+                              style: const TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(Icons.arrow_forward, size: 18),
+                          ],
+                        ),
+                      ),
+                    )
+                  else
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: retry,
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 44),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 8),
+                              side: BorderSide(
+                                  color: context.thaiColors.wrongBorder,
+                                  width: 2),
+                              foregroundColor: context.thaiColors.wrongBorder,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.refresh, size: 16),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    AppTexts.retryButton(lang),
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () {
+                              if (question.word != null) {
+                                WordBottomSheet.show(
+                                    context, ref, question.word!);
+                              } else {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      question is SentenceQuestion
+                                          ? (question.sentence.sk.isNotEmpty
+                                              ? question.sentence.sk
+                                              : (question.sentence.cz.isNotEmpty
+                                                  ? question.sentence.cz
+                                                  : question.sentence.en))
+                                          : AppTexts.dialogueSelectAnswer(lang),
+                                    ),
+                                    duration: const Duration(seconds: 4),
+                                  ),
+                                );
+                              }
+                            },
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 44),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 8),
+                              side: const BorderSide(
+                                  color: Colors.orange, width: 2),
+                              foregroundColor: Colors.orange.shade800,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.help_outline, size: 16),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    AppTexts.helpButton(lang),
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () => proceed(showHelpSheet: false),
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: const Size(0, 44),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 8),
+                              backgroundColor: context.thaiColors.wrongBorder,
+                              foregroundColor: Colors.white,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    AppTexts.nextButton(lang),
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  const Icon(Icons.arrow_forward, size: 16),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                ],
+              ),
             ),
-          ),
+          ],
         ],
-      );
-    }
-
-    return IgnorePointer(
-      ignoring: _lastAnswerCorrect != null,
-      child: content,
+      ),
     );
   }
 }

@@ -106,8 +106,9 @@ class StoryService {
     required int nodeIndex,
     required String choiceId,
     String? explicitNpcId,
+    StoryChoice? explicitChoice,
   }) async {
-    final choice = _contentRepo.getChoiceById(choiceId);
+    final choice = explicitChoice ?? _contentRepo.getChoiceById(choiceId);
     final isCorrect = choice?.isCorrect ?? false;
     final affinityDelta = choice?.affinityDelta ?? 0;
 
@@ -138,6 +139,11 @@ class StoryService {
         final scene = _contentRepo.getSceneForNode(chapterId, nodeIndex);
         if (scene != null && scene.npcIds.isNotEmpty) {
           targetNpcId = scene.npcIds.first;
+        } else {
+          final act = _contentRepo.getActForChapter(chapterId);
+          if (act != null && act.npcIds.isNotEmpty) {
+            targetNpcId = act.npcIds.first;
+          }
         }
       }
       if (targetNpcId != null && targetNpcId.isNotEmpty) {

@@ -160,10 +160,10 @@ void main() {
       expect(sentences.first.th, equals('สวัสดีครับ'));
     });
 
-    test('Node 2 includes SentenceQuestion from reviewed Sentences table',
+    test('Node 3 includes SentenceQuestion from reviewed Sentences table',
         () async {
       final vm = container.read(gameLessonProvider.notifier);
-      await vm.initialize(1, 2);
+      await vm.initialize(1, 3);
 
       final state = container.read(gameLessonProvider).value!;
       expect(state.queue.isNotEmpty, isTrue);
@@ -179,7 +179,7 @@ void main() {
         'Sentence answer updates SentenceProgress and never writes CardProgress',
         () async {
       final vm = container.read(gameLessonProvider.notifier);
-      await vm.initialize(1, 2);
+      await vm.initialize(1, 3);
 
       final state = container.read(gameLessonProvider).value!;
       // Find index of sentence question
@@ -238,6 +238,29 @@ void main() {
       // Verify SharedPreferences legacy compatibility
       final settings = await container.read(appSettingsStateProvider.future);
       expect(settings.completedAdventureNodes, contains('chapter_1_node_0'));
+    });
+
+    test('1x MatchPairs: Node 0 queues exactly 1 MatchPairs question per batch',
+        () async {
+      for (int i = 5; i <= 14; i++) {
+        await db.into(db.words).insert(WordsCompanion.insert(
+              id: Value(i),
+              chapterId: 1,
+              th: 'คำ$i',
+              cz: 'Slovo $i',
+              sk: 'Slovo $i',
+              czph: 'kham $i',
+              skph: 'kham $i',
+            ));
+      }
+
+      final vm = container.read(gameLessonProvider.notifier);
+      await vm.initialize(1, 0);
+
+      final state = container.read(gameLessonProvider).value!;
+      final matchPairsQuestions =
+          state.queue.where((q) => q.type == GameType.matchPairs).toList();
+      expect(matchPairsQuestions.length, equals(1));
     });
   });
 

@@ -38,11 +38,13 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
   void initState() {
     super.initState();
     Future.microtask(() async {
+      if (!mounted) return;
       final storyRepo = ref.read(storyContentRepositoryProvider);
       if (!storyRepo.isLoaded) {
         await storyRepo.load();
         if (mounted) setState(() {});
       }
+      if (!mounted) return;
       ref.read(storyServiceProvider).migrateLegacyCompletedNodes();
     });
   }
@@ -708,8 +710,6 @@ class _AdventureChapterNode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
-    final writingGamesEnabled =
-        ref.watch(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -860,12 +860,8 @@ class _AdventureChapterNode extends StatelessWidget {
                             const SizedBox(height: 20),
                             buildStone(
                                 2,
-                                writingGamesEnabled
-                                    ? Icons.edit_rounded
-                                    : Icons.quiz_rounded,
-                                writingGamesEnabled
-                                    ? AppTexts.node3(lang)
-                                    : AppTexts.node3NoWriting(lang),
+                                Icons.forum_rounded,
+                                AppTexts.node3(lang),
                                 Colors.orange.shade400,
                                 40),
                             const SizedBox(height: 20),

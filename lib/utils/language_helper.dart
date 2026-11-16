@@ -258,10 +258,10 @@ class AppTexts {
 
   static String node3(String lang) => _select(
         lang,
-        sk: 'Písanie\n& Stavba viet',
-        cz: 'Psaní\n& Stavba vět',
-        en: 'Writing\n& Sentences',
-        th: 'การเขียน\n& โครงสร้างประโยค',
+        sk: 'Príbeh\n& Dialóg',
+        cz: 'Příběh\n& Dialog',
+        en: 'Story\n& Dialogue',
+        th: 'เรื่องราว\n& บทสนทนา',
       );
 
   static String node3NoWriting(String lang) => _select(
@@ -999,6 +999,14 @@ class AppTexts {
         cz: 'Zopakovat',
         en: 'Retry',
         th: 'ลองอีกครั้ง',
+      );
+
+  static String helpButton(String lang) => _select(
+        lang,
+        sk: 'Pomoc',
+        cz: 'Nápověda',
+        en: 'Help',
+        th: 'ช่วยเหลือ',
       );
 
   static String lessonLoadError(String lang) => _select(
@@ -1897,5 +1905,46 @@ class AppTexts {
         cz: 'Klepni pro fonetiku',
         en: 'Tap to peek phonetics',
         th: 'แตะเพื่อดูคำอ่าน',
+      );
+
+  // Situational Dialogue (Adventure Node 2 Story & Dialogue)
+  static String situationalObjective(String lang, [String? topic]) => _select(
+        lang,
+        sk: topic != null && topic.isNotEmpty
+            ? 'Využi v dialógu: $topic'
+            : 'Dokonči dialóg a odpovedz v správnom kontexte.',
+        cz: topic != null && topic.isNotEmpty
+            ? 'Využij v dialogu: $topic'
+            : 'Dokonči dialog a odpověz ve správném kontextu.',
+        en: topic != null && topic.isNotEmpty
+            ? 'Use in dialogue: $topic'
+            : 'Complete the dialogue and reply in the proper context.',
+        th: topic != null && topic.isNotEmpty
+            ? 'ใช้ในบทสนทนา: $topic'
+            : 'ฝึกบทสนทนาและเลือกคำตอบที่ถูกต้องตามบริบท',
+      );
+
+  static String situationalReplyPrompt(String lang) => _select(
+        lang,
+        sk: 'Ako odpovieš v tejto situácii?',
+        cz: 'Jak odpovíš v této situaci?',
+        en: 'How will you reply in this situation?',
+        th: 'คุณจะตอบอย่างไรในสถานการณ์นี้?',
+      );
+
+  static String situationalExplanation(String lang, [String? detail]) => _select(
+        lang,
+        sk: detail != null && detail.isNotEmpty
+            ? 'Správna odpoveď je "$detail", ktorá prirodzene nadväzuje na dialóg.'
+            : 'Táto odpoveď najlepšie zodpovedá kontextu a zdvorilosti situácie.',
+        cz: detail != null && detail.isNotEmpty
+            ? 'Správná odpověď je "$detail", která přirozeně navazuje na dialog.'
+            : 'Tato odpověď nejlépe odpovídá kontextu a zdvořilosti situace.',
+        en: detail != null && detail.isNotEmpty
+            ? 'The correct answer is "$detail", fitting naturally into the dialogue.'
+            : 'This reply best matches the context and politeness register of the situation.',
+        th: detail != null && detail.isNotEmpty
+            ? 'คำตอบที่ถูกต้องคือ "$detail" ซึ่งสอดคล้องกับบทสนทนาที่สุด'
+            : 'คำตอบนี้เหมาะสมกับบริบทและความสุภาพของสถานการณ์ที่สุด',
       );
 }

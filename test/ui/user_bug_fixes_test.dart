@@ -14,6 +14,7 @@ import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/script_mastery_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/tts_service.dart';
@@ -425,8 +426,7 @@ void main() {
     final state = container.read(gameLessonProvider).value!;
     final matchPairsQuestions =
         state.queue.where((q) => q.type == GameType.matchPairs).toList();
-    expect(matchPairsQuestions.length, lessThanOrEqualTo(3));
-    expect(matchPairsQuestions.length, equals(3));
+    expect(matchPairsQuestions.length, equals(1));
   });
 
   testWidgets(
@@ -614,12 +614,17 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('สวัสดีค่ะ ยินดีต้อนรับสู่เมืองไทยค่ะ'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk')));
+    final runnerContinue2 =
+        find.widgetWithText(ElevatedButton, AppTexts.continueButton('sk'));
+    await tester.ensureVisible(runnerContinue2);
+    await tester.tap(runnerContinue2);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(tester.takeException(), isNull);
 
-    await tester.tap(find.text('ขอบคุณครับ'));
+    final choiceFinder = find.text('ขอบคุณครับ');
+    await tester.ensureVisible(choiceFinder);
+    await tester.tap(choiceFinder);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(tester.takeException(), isNull);
@@ -872,27 +877,8 @@ void main() {
   });
 
   testWidgets(
-      'Toggling writing_games_switch in AboutScreen updates GameLessonViewModel node 2 tracing generation',
+      'Toggling writing_games_switch in AboutScreen updates settings and ScriptMasteryService',
       (tester) async {
-    await db.into(db.chapters).insert(
-      const ChaptersCompanion(
-        id: Value(1),
-        name: Value('Pozdravy'),
-        orderIndex: Value(1),
-      ),
-    );
-    await db.into(db.words).insert(
-      WordsCompanion.insert(
-        id: const Value(1),
-        chapterId: 1,
-        th: 'สวัสดี',
-        cz: 'Ahoj',
-        sk: 'Ahoj',
-        czph: 'sawatdii',
-        skph: 'sawatdii',
-      ),
-    );
-
     final container = ProviderContainer(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
@@ -900,11 +886,13 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    // Initial state: writingGamesEnabled is true, so nodeIndex: 2 generates GameType.tracing
-    await container.read(gameLessonProvider.notifier).initialize(1, 2);
-    var lessonState = container.read(gameLessonProvider).value!;
+    await container.read(appSettingsStateProvider.future);
     expect(
-      lessonState.queue.where((q) => q.type == GameType.tracing).isNotEmpty,
+      container.read(appSettingsStateProvider).value?.writingGamesEnabled,
+      isTrue,
+    );
+    expect(
+      container.read(scriptMasteryServiceProvider).writingGamesEnabled,
       isTrue,
     );
 
@@ -932,13 +920,9 @@ void main() {
       container.read(appSettingsStateProvider).value?.writingGamesEnabled,
       isFalse,
     );
-
-    // Re-initialize node 2 and verify zero GameType.tracing
-    await container.read(gameLessonProvider.notifier).initialize(1, 2);
-    lessonState = container.read(gameLessonProvider).value!;
     expect(
-      lessonState.queue.where((q) => q.type == GameType.tracing),
-      isEmpty,
+      container.read(scriptMasteryServiceProvider).writingGamesEnabled,
+      isFalse,
     );
 
     // Toggle back on
@@ -948,11 +932,8 @@ void main() {
       container.read(appSettingsStateProvider).value?.writingGamesEnabled,
       isTrue,
     );
-
-    await container.read(gameLessonProvider.notifier).initialize(1, 2);
-    lessonState = container.read(gameLessonProvider).value!;
     expect(
-      lessonState.queue.where((q) => q.type == GameType.tracing).isNotEmpty,
+      container.read(scriptMasteryServiceProvider).writingGamesEnabled,
       isTrue,
     );
   });
