@@ -69,6 +69,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final chaptersAsync = ref.watch(homeChaptersProvider);
     final streakAsync = ref.watch(streakProvider);
     final streak = streakAsync.value ?? 0;
@@ -169,20 +170,30 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
                         decoration: BoxDecoration(
-                          color: Colors.amber.shade50,
+                          color: isDark
+                              ? Colors.amber.shade900.withValues(alpha: 0.35)
+                              : Colors.amber.shade50,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.amber.shade400),
+                          border: Border.all(
+                              color: isDark
+                                  ? Colors.amber.shade700
+                                  : Colors.amber.shade400),
                         ),
                         child: Row(
                           children: [
                             Icon(Icons.lock_outline,
-                                color: Colors.amber.shade800, size: 20),
+                                color: isDark
+                                    ? Colors.amber.shade300
+                                    : Colors.amber.shade800,
+                                size: 20),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
                                 _lockedNodeBannerMessage!,
                                 style: TextStyle(
-                                  color: Colors.amber.shade900,
+                                  color: isDark
+                                      ? Colors.amber.shade100
+                                      : Colors.amber.shade900,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -190,7 +201,9 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                             ),
                             IconButton(
                               icon: const Icon(Icons.close, size: 18),
-                              color: Colors.amber.shade800,
+                              color: isDark
+                                  ? Colors.amber.shade300
+                                  : Colors.amber.shade800,
                               padding: EdgeInsets.zero,
                               constraints: const BoxConstraints(),
                               tooltip: AppTexts.close(lang),
@@ -503,6 +516,7 @@ class _ActRegionBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     int actCompletedNodes = 0;
     final totalNodes = actChapters.length * 4;
     for (final c in actChapters) {
@@ -578,7 +592,9 @@ class _ActRegionBanner extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: Colors.teal.shade50,
+                        color: isDark
+                            ? context.themePrimary.withValues(alpha: 0.2)
+                            : Colors.teal.shade50,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -586,7 +602,9 @@ class _ActRegionBanner extends StatelessWidget {
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
-                            color: Colors.teal.shade800),
+                            color: isDark
+                                ? context.themePrimary
+                                : Colors.teal.shade800),
                       ),
                     ),
                     const SizedBox(width: 8),

@@ -282,6 +282,7 @@ class _MultiTurnDialogueRunnerState
     String lang,
     bool showPhonetics,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final lineIds = widget.scene.openingLineIds;
     final priorCount = _showingQuestion
         ? lineIds.length
@@ -315,17 +316,24 @@ class _MultiTurnDialogueRunnerState
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               if (!isKamzik) ...[
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: Colors.teal.shade100,
-                  child: Text(
-                    npc?.nameTh.isNotEmpty == true
-                        ? npc!.nameTh.characters.first
-                        : (speakerName.isNotEmpty ? speakerName[0] : '?'),
-                    style: GoogleFonts.sarabun(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.teal.shade900,
+                SizedBox(
+                  width: 36,
+                  height: 36,
+                  child: CircleAvatar(
+                    backgroundColor: isDark
+                        ? context.themePrimary.withValues(alpha: 0.25)
+                        : Colors.teal.shade100,
+                    child: Text(
+                      npc?.nameTh.isNotEmpty == true
+                          ? npc!.nameTh.characters.first
+                          : (speakerName.isNotEmpty ? speakerName[0] : '?'),
+                      style: GoogleFonts.sarabun(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: isDark
+                            ? context.themePrimary
+                            : Colors.teal.shade900,
+                      ),
                     ),
                   ),
                 ),
@@ -346,12 +354,20 @@ class _MultiTurnDialogueRunnerState
                         horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
                       color: isKamzik
-                          ? Colors.blue.shade50
-                          : Colors.teal.shade50,
+                          ? (isDark
+                              ? Colors.blue.shade900.withValues(alpha: 0.3)
+                              : Colors.blue.shade50)
+                          : (isDark
+                              ? context.themePrimary.withValues(alpha: 0.2)
+                              : Colors.teal.shade50),
                       border: Border.all(
                         color: isKamzik
-                            ? Colors.blue.shade200
-                            : Colors.teal.shade200,
+                            ? (isDark
+                                ? Colors.blue.shade700
+                                : Colors.blue.shade200)
+                            : (isDark
+                                ? context.themePrimary.withValues(alpha: 0.5)
+                                : Colors.teal.shade200),
                       ),
                       borderRadius: BorderRadius.only(
                         topLeft: const Radius.circular(16),
@@ -374,8 +390,12 @@ class _MultiTurnDialogueRunnerState
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                                 color: isKamzik
-                                    ? Colors.blue.shade900
-                                    : Colors.teal.shade900,
+                                    ? (isDark
+                                        ? Colors.blue.shade300
+                                        : Colors.blue.shade900)
+                                    : (isDark
+                                        ? context.themePrimary
+                                        : Colors.teal.shade900),
                               ),
                             ),
                             const SizedBox(width: 6),
@@ -383,8 +403,12 @@ class _MultiTurnDialogueRunnerState
                               Icons.volume_up,
                               size: 14,
                               color: isKamzik
-                                  ? Colors.blue.shade700
-                                  : Colors.teal.shade700,
+                                  ? (isDark
+                                      ? Colors.blue.shade300
+                                      : Colors.blue.shade700)
+                                  : (isDark
+                                      ? context.themePrimary
+                                      : Colors.teal.shade700),
                             ),
                           ],
                         ),
@@ -394,7 +418,7 @@ class _MultiTurnDialogueRunnerState
                           style: GoogleFonts.sarabun(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: Colors.black87,
+                            color: context.themeTextPrimary,
                           ),
                         ),
                         if (showPhonetics && phonetic.isNotEmpty) ...[
@@ -403,7 +427,7 @@ class _MultiTurnDialogueRunnerState
                             phonetic,
                             style: TextStyle(
                               fontSize: 11,
-                              color: Colors.teal.shade800,
+                              color: context.themePrimary,
                               fontStyle: FontStyle.italic,
                             ),
                           ),
@@ -414,7 +438,7 @@ class _MultiTurnDialogueRunnerState
                             translation,
                             style: TextStyle(
                               fontSize: 12,
-                              color: Colors.grey.shade700,
+                              color: context.themeTextSecondary,
                             ),
                           ),
                         ],
@@ -426,9 +450,9 @@ class _MultiTurnDialogueRunnerState
               if (isKamzik) ...[
                 const SizedBox(width: 8),
                 const SizedBox(
-                  width: 32,
-                  height: 32,
-                  child: KamzikMascotWidget(state: MascotState.idle),
+                  width: 36,
+                  height: 36,
+                  child: KamzikMascotWidget(size: 36, state: MascotState.idle),
                 ),
               ],
             ],
@@ -449,6 +473,7 @@ class _MultiTurnDialogueRunnerState
     String lang,
     bool showPhonetics,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isKamzik = line.speakerId == 'kamzik';
     final npc = !isKamzik ? repo.getNpcById(line.speakerId) : null;
     final speakerName = isKamzik
@@ -470,18 +495,25 @@ class _MultiTurnDialogueRunnerState
             Row(
               children: [
                 SizedBox(
-                  width: 48,
-                  height: 48,
+                  width: 44,
+                  height: 44,
                   child: isKamzik
-                      ? const KamzikMascotWidget(state: MascotState.idle)
+                      ? const KamzikMascotWidget(
+                          size: 44, state: MascotState.idle)
                       : CircleAvatar(
-                          backgroundColor: Colors.teal.shade100,
+                          backgroundColor: isDark
+                              ? context.themePrimary.withValues(alpha: 0.25)
+                              : Colors.teal.shade100,
                           child: Text(
                             npc?.nameTh.isNotEmpty == true
                                 ? npc!.nameTh.characters.first
                                 : '?',
                             style: GoogleFonts.sarabun(
-                                fontSize: 20, fontWeight: FontWeight.bold),
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: isDark
+                                    ? context.themePrimary
+                                    : Colors.teal.shade900),
                           ),
                         ),
                 ),
@@ -496,12 +528,13 @@ class _MultiTurnDialogueRunnerState
                       if (npc != null && npc.nameTh.isNotEmpty)
                         Text(npc.nameTh,
                             style: GoogleFonts.sarabun(
-                                fontSize: 12, color: Colors.grey.shade600)),
+                                fontSize: 12,
+                                color: context.themeTextSecondary)),
                     ],
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.volume_up, color: Colors.teal),
+                  icon: Icon(Icons.volume_up, color: context.themePrimary),
                   onPressed: () => _playLineAudio(line),
                 ),
                 IconButton(
@@ -515,20 +548,24 @@ class _MultiTurnDialogueRunnerState
             Text(
               line.thai,
               style: GoogleFonts.sarabun(
-                  fontSize: 22, fontWeight: FontWeight.w600, height: 1.5),
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                  color: context.themeTextPrimary),
             ),
             if (showPhonetics && phonetic.isNotEmpty) ...[
               const SizedBox(height: 4),
               Text(phonetic,
                   style: TextStyle(
                       fontSize: 13,
-                      color: Colors.teal.shade700,
+                      color: context.themePrimary,
                       fontStyle: FontStyle.italic)),
             ],
             if (_showTranslation && translation.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(translation,
-                  style: const TextStyle(fontSize: 15, color: Colors.grey)),
+                  style: TextStyle(
+                      fontSize: 15, color: context.themeTextSecondary)),
             ],
             const SizedBox(height: 20),
             SizedBox(
@@ -576,6 +613,7 @@ class _MultiTurnDialogueRunnerState
     String lang,
     bool showPhonetics,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final promptLine = _getDialogueLine(question.promptLineId, repo);
     final choices = _getChoices(question, repo);
 
@@ -590,15 +628,17 @@ class _MultiTurnDialogueRunnerState
             if (promptLine != null) ...[
               Row(
                 children: [
-                  const Icon(Icons.forum_outlined,
-                      size: 20, color: Colors.teal),
+                  Icon(Icons.forum_outlined,
+                      size: 20, color: context.themePrimary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       AppTexts.dialogueContext(lang),
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: Colors.teal.shade800),
+                          color: isDark
+                              ? context.themePrimary
+                              : Colors.teal.shade800),
                     ),
                   ),
                 ],
@@ -606,7 +646,9 @@ class _MultiTurnDialogueRunnerState
               const SizedBox(height: 6),
               Text(promptLine.thai,
                   style: GoogleFonts.sarabun(
-                      fontSize: 18, fontWeight: FontWeight.w500)),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: context.themeTextPrimary)),
               const Divider(height: 24),
             ],
             Text(
@@ -656,16 +698,18 @@ class _MultiTurnDialogueRunnerState
                               Text(choice.thai,
                                   style: GoogleFonts.sarabun(
                                       fontSize: 18,
-                                      fontWeight: FontWeight.bold)),
+                                      fontWeight: FontWeight.bold,
+                                      color: context.themeTextPrimary)),
                               if (showPhonetics && phonetic.isNotEmpty)
                                 Text(phonetic,
                                     style: TextStyle(
                                         fontSize: 12,
-                                        color: Colors.teal.shade700)),
+                                        color: context.themePrimary)),
                               if (translation.isNotEmpty)
                                 Text(translation,
-                                    style: const TextStyle(
-                                        fontSize: 13, color: Colors.grey)),
+                                    style: TextStyle(
+                                        fontSize: 13,
+                                        color: context.themeTextSecondary)),
                             ],
                           ),
                         ),

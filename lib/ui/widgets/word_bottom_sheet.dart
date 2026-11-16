@@ -62,7 +62,7 @@ class WordBottomSheet {
                     ),
                   ],
                   const SizedBox(height: 32),
-                  const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                  Divider(height: 1, color: Theme.of(context).dividerColor),
                   const SizedBox(height: 32),
                   Center(
                     child: Text(

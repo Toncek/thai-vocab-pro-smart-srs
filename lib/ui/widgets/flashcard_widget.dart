@@ -207,15 +207,15 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                           padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 8),
                           decoration: BoxDecoration(
-                            color: Colors.blue.withValues(alpha: 0.1),
+                            color: context.themePrimary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                                color: Colors.blue.withValues(alpha: 0.3)),
+                                color: context.themePrimary.withValues(alpha: 0.3)),
                           ),
                           child: Text(
                             AppTexts.showHint(ref.watch(languageProvider)),
-                            style: const TextStyle(
-                                color: Colors.blue,
+                            style: TextStyle(
+                                color: context.themePrimary,
                                 fontWeight: FontWeight.bold),
                           ),
                         ),
@@ -417,15 +417,15 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 8),
                         decoration: BoxDecoration(
-                          color: Colors.blue.withValues(alpha: 0.1),
+                          color: context.themePrimary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                              color: Colors.blue.withValues(alpha: 0.3)),
+                              color: context.themePrimary.withValues(alpha: 0.3)),
                         ),
                         child: Text(
                           AppTexts.showHint(ref.watch(languageProvider)),
-                          style: const TextStyle(
-                              color: Colors.blue, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                              color: context.themePrimary, fontWeight: FontWeight.bold),
                         ),
                       ),
                     )

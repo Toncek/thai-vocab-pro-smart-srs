@@ -86,6 +86,13 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
 
   Widget _buildMascotImage() {
     final assetName = _getAssetForState();
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final mascotColor =
+        isDark ? const Color(0xFF5EEAD4) : context.themePrimary;
+    final badgeBorderColor = isDark
+        ? context.themePrimary.withValues(alpha: 0.4)
+        : const Color(0xFFF59E0B).withValues(alpha: 0.4);
+
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: Listenable.merge(
@@ -111,51 +118,69 @@ class _KamzikMascotWidgetState extends State<KamzikMascotWidget>
             child: Transform.scale(
               scaleX: scaleX,
               scaleY: scaleY,
-              alignment: Alignment.bottomCenter,
+              alignment: Alignment.center,
               child: child,
             ),
           );
         },
         child: widget.showBadge
-            ? Container(
-                width: widget.size,
-                height: widget.size,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: const Color(0xFFFEF3C7),
-                  border: Border.all(
-                    color: const Color(0xFFF59E0B).withValues(alpha: 0.4),
-                    width: 2,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.1),
-                      blurRadius: 4,
-                      offset: const Offset(0, 2),
+            ? LayoutBuilder(
+                builder: (context, constraints) {
+                  final double effectiveSize = (constraints.hasBoundedWidth &&
+                          constraints.hasBoundedHeight)
+                      ? min(
+                          widget.size,
+                          min(constraints.maxWidth, constraints.maxHeight),
+                        )
+                      : widget.size;
+                  return Container(
+                    width: effectiveSize,
+                    height: effectiveSize,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: isDark
+                          ? context.themePrimary.withValues(alpha: 0.16)
+                          : const Color(0xFFFEF3C7),
+                      border: Border.all(
+                        color: badgeBorderColor,
+                        width: 2,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.1),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                child: ClipOval(
-                  child: Padding(
-                    padding: EdgeInsets.all(widget.size * 0.15),
-                    child: FittedBox(
-                      fit: BoxFit.contain,
-                      child: Image.asset(
-                        assetName,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Icon(Icons.pets, size: 64, color: Colors.grey),
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(effectiveSize * 0.18),
+                        child: Image.asset(
+                          assetName,
+                          color: mascotColor,
+                          fit: BoxFit.contain,
+                          alignment: Alignment.center,
+                          errorBuilder: (context, error, stackTrace) => Icon(
+                            Icons.pets,
+                            size: effectiveSize * 0.6,
+                            color: mascotColor,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ),
+                  );
+                },
               )
             : Image.asset(
                 assetName,
                 height: widget.size,
                 width: widget.size,
+                color: mascotColor,
                 fit: BoxFit.contain,
+                alignment: Alignment.center,
                 errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.pets, size: 64, color: Colors.grey),
+                    Icon(Icons.pets, size: 64, color: mascotColor),
               ),
       ),
     );

@@ -55,6 +55,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
   @override
   Widget build(BuildContext context) {
     final stateAsync = ref.watch(gameLessonProvider);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: context.themeBackground,
@@ -63,7 +64,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         elevation: 0,
         titleSpacing: 8,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.grey),
+          icon: Icon(Icons.close, color: context.themeTextSecondary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
@@ -75,7 +76,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                       true
                   ? Icons.volume_up_rounded
                   : Icons.volume_off_rounded,
-              color: Colors.grey,
+              color: context.themeTextSecondary,
             ),
             onPressed: () {
               final current = ref
@@ -109,7 +110,9 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                             .value
                             ?.showPhoneticsInGames ??
                         true)
-                    ? const Color(0xFFCCFBF1)
+                    ? (isDark
+                        ? context.themePrimary.withValues(alpha: 0.2)
+                        : const Color(0xFFCCFBF1))
                     : Colors.transparent,
                 border: Border.all(
                   color: const Color(0xFF0D9488),
@@ -125,8 +128,10 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                               .value
                               ?.showPhoneticsInGames ??
                           true)
-                      ? const Color(0xFF0F766E)
-                      : Colors.grey,
+                      ? (isDark
+                          ? context.themePrimary
+                          : const Color(0xFF0F766E))
+                      : context.themeTextSecondary,
                   fontWeight: FontWeight.bold,
                   fontSize: 11,
                 ),
@@ -142,6 +147,7 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                   width: 32,
                   height: 32,
                   child: KamzikMascotWidget(
+                    size: 32,
                     state: state.streak > 2
                         ? MascotState.celebration
                         : MascotState.idle,
@@ -166,7 +172,8 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 10,
-                      backgroundColor: Colors.grey.shade200,
+                      backgroundColor:
+                          isDark ? Colors.white12 : Colors.grey.shade200,
                       valueColor:
                           AlwaysStoppedAnimation<Color>(Colors.green.shade400),
                     ),

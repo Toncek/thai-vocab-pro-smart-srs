@@ -10,6 +10,7 @@ import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
 class CharacterTracingWidget extends ConsumerStatefulWidget {
@@ -279,6 +280,7 @@ class _CharacterTracingWidgetState
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final lang = ref.watch(languageProvider);
     final currentChar =
         targetString.isNotEmpty && _currentCharIndex < targetString.length
@@ -338,9 +340,9 @@ class _CharacterTracingWidgetState
                       children: [
                         Text(
                           displayPrompt,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 18,
-                              color: Colors.grey,
+                              color: context.themeTextSecondary,
                               fontWeight: FontWeight.w500),
                           textAlign: TextAlign.center,
                         ),
@@ -352,9 +354,9 @@ class _CharacterTracingWidgetState
                           const SizedBox(height: 4),
                           Text(
                             phoneticString,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 16,
-                                color: Colors.grey,
+                                color: context.themeTextSecondary,
                                 fontStyle: FontStyle.italic),
                           ),
                         ],
@@ -487,7 +489,8 @@ class _CharacterTracingWidgetState
                     onPanUpdate: _onPanUpdate,
                     onPanEnd: _onPanEnd,
                     child: CustomPaint(
-                      painter: _TracingPainter(_points, currentChar),
+                      painter:
+                          _TracingPainter(_points, currentChar, isDark: isDark),
                       size: Size(canvasDimension, canvasDimension),
                     ),
                   ),
@@ -618,8 +621,9 @@ class _CharacterTracingWidgetState
 class _TracingPainter extends CustomPainter {
   final List<Offset?> points;
   final String targetChar;
+  final bool isDark;
 
-  _TracingPainter(this.points, this.targetChar);
+  _TracingPainter(this.points, this.targetChar, {this.isDark = false});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -631,7 +635,9 @@ class _TracingPainter extends CustomPainter {
         text: glyphToRender,
         style: TextStyle(
           fontSize: isDep ? 160 : 200,
-          color: Colors.grey.withValues(alpha: 0.25),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.24)
+              : Colors.grey.withValues(alpha: 0.25),
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -765,6 +771,8 @@ class _TracingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TracingPainter oldDelegate) {
-    return oldDelegate.points != points || oldDelegate.targetChar != targetChar;
+    return oldDelegate.points != points ||
+        oldDelegate.targetChar != targetChar ||
+        oldDelegate.isDark != isDark;
   }
 }

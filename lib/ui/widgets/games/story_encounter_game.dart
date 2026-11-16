@@ -9,6 +9,7 @@ import 'package:thajcina/services/tts_service.dart';
 import 'dart:math';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/phonetic_reveal_text.dart';
 import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
@@ -156,37 +157,14 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-        Container(
-          width: 120,
-          height: 120,
-          decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.light
-                ? Colors.blue.shade50
-                : Colors.blue.shade900.withValues(alpha: 0.3),
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.blue.shade300, width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.1),
-                blurRadius: 8,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: ClipOval(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: KamzikMascotWidget(
-                  state: _isAnswered
-                      ? (_isCorrect
-                          ? MascotState.celebration
-                          : MascotState.mistake)
-                      : MascotState.idle,
-                ),
-              ),
-            ),
+        Center(
+          child: KamzikMascotWidget(
+            size: 96,
+            state: _isAnswered
+                ? (_isCorrect
+                    ? MascotState.celebration
+                    : MascotState.mistake)
+                : MascotState.idle,
           ),
         ),
         const SizedBox(height: 20),
@@ -198,7 +176,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
               color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                  color: Colors.grey.withValues(alpha: 0.3), width: 2),
+                  color: context.themeTextSecondary.withValues(alpha: 0.3), width: 2),
               boxShadow: const [
                 BoxShadow(
                     color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))
@@ -240,9 +218,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                   stage: ScriptCurriculumService.stageForChapter(
                       widget.word.chapterId),
                   allowPeekWhenDisabled: false,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 18,
-                      color: Colors.grey,
+                      color: context.themeTextSecondary,
                       fontStyle: FontStyle.italic),
                   textAlign: TextAlign.center,
                 ),
@@ -269,13 +247,13 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                     : const Color(0xFF1E293B);
 
             if (isMatched) {
-              bgColor = const Color(0xFFDCFCE7);
-              borderColor = const Color(0xFF16A34A);
-              bottomBorderColor = const Color(0xFF15803D);
+              bgColor = context.thaiColors.correctBg;
+              borderColor = context.thaiColors.correctBorder;
+              bottomBorderColor = context.thaiColors.correctBorder;
             } else if (isMismatch) {
-              bgColor = const Color(0xFFFFE4E6);
-              borderColor = const Color(0xFFE11D48);
-              bottomBorderColor = const Color(0xFFBE123C);
+              bgColor = context.thaiColors.wrongBg;
+              borderColor = context.thaiColors.wrongBorder;
+              bottomBorderColor = context.thaiColors.wrongBorder;
             }
 
             Widget cardContent = ConstrainedBox(
@@ -310,9 +288,9 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: isMatched
-                              ? const Color(0xFF16A34A)
+                              ? context.thaiColors.correctFg
                               : (isMismatch
-                                  ? const Color(0xFFE11D48)
+                                  ? context.thaiColors.wrongFg
                                   : Theme.of(context)
                                       .textTheme
                                       .bodyLarge
@@ -322,8 +300,8 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                     ),
                     if (isMatched) ...[
                       const SizedBox(width: 6),
-                      const Icon(Icons.check_circle,
-                          size: 16, color: Color(0xFF16A34A)),
+                      Icon(Icons.check_circle,
+                          size: 16, color: context.thaiColors.correctFg),
                     ],
                   ],
                 ),

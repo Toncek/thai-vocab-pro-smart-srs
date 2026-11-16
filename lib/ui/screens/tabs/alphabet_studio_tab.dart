@@ -209,6 +209,7 @@ class _AlphabetStudioTabWidgetState
         bool isDrawing = false;
         return StatefulBuilder(
           builder: (context, setSheetState) {
+            final isDark = Theme.of(context).brightness == Brightness.dark;
             return Container(
               height: MediaQuery.of(context).size.height * 0.85,
               decoration: BoxDecoration(
@@ -323,22 +324,34 @@ class _AlphabetStudioTabWidgetState
                             Container(
                               padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.15),
+                                color: isDark
+                                    ? Colors.amber.shade900
+                                        .withValues(alpha: 0.35)
+                                    : Colors.amber.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
-                                    color: Colors.amber.withValues(alpha: 0.5)),
+                                    color: isDark
+                                        ? Colors.amber.shade700
+                                        : Colors.amber.withValues(alpha: 0.5)),
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.lock_outline,
-                                      size: 16, color: Colors.amber),
+                                  Icon(Icons.lock_outline,
+                                      size: 16,
+                                      color: isDark
+                                          ? Colors.amber.shade300
+                                          : Colors.amber.shade900),
                                   const SizedBox(width: 6),
                                   Expanded(
                                     child: Text(
                                       AppTexts.stageLockedNotice(
                                           lang, data.obecStage),
-                                      style: const TextStyle(
-                                          fontSize: 12, color: Colors.amber),
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          color: isDark
+                                              ? Colors.amber.shade300
+                                              : Colors.amber.shade900),
                                     ),
                                   ),
                                 ],
@@ -724,6 +737,13 @@ class _AlphabetStudioTabWidgetState
                         final cons = displayedConsonants[index];
                         final isMastered =
                             _masteredCharacters.contains(cons.char);
+                        final clsColor =
+                            _getClassColor(context, cons.consonantClass);
+                        final clsTextColor =
+                            ThemeData.estimateBrightnessForColor(clsColor) ==
+                                    Brightness.light
+                                ? Colors.black87
+                                : Colors.white;
                         return InkWell(
                           onTap: () =>
                               _showConsonantBottomSheet(cons, unlockedStage),
@@ -732,7 +752,8 @@ class _AlphabetStudioTabWidgetState
                             decoration: BoxDecoration(
                               color: context.themeSurface,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.grey.shade300),
+                              border: Border.all(
+                                  color: Colors.grey.withValues(alpha: 0.28)),
                               boxShadow: const [
                                 BoxShadow(
                                     color: Colors.black12,
@@ -796,16 +817,15 @@ class _AlphabetStudioTabWidgetState
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 4, vertical: 2),
                                         decoration: BoxDecoration(
-                                          color: _getClassColor(
-                                              context, cons.consonantClass),
+                                          color: clsColor,
                                           borderRadius:
                                               BorderRadius.circular(4),
                                         ),
                                         child: Text(
                                           cons.consonantClass,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 10,
-                                              color: Colors.white),
+                                              color: clsTextColor),
                                         ),
                                       ),
                                     ],
@@ -860,7 +880,8 @@ class _AlphabetStudioTabWidgetState
                             decoration: BoxDecoration(
                               color: context.themeSurface,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.grey.shade300),
+                              border: Border.all(
+                                  color: Colors.grey.withValues(alpha: 0.28)),
                               boxShadow: const [
                                 BoxShadow(
                                     color: Colors.black12,
@@ -1371,7 +1392,9 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
         border: Border.all(
           color: _selectedOption == null
               ? Colors.grey.withValues(alpha: 0.3)
-              : (_isCorrect == true ? Colors.green : Colors.red),
+              : (_isCorrect == true
+                  ? context.thaiColors.correctBorder
+                  : context.thaiColors.wrongBorder),
           width: 1.5,
         ),
       ),
@@ -1416,11 +1439,11 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
 
               if (_selectedOption != null) {
                 if (isAnswerCorrect) {
-                  btnColor = Colors.green.withValues(alpha: 0.2);
-                  textColor = Colors.green.shade800;
+                  btnColor = context.thaiColors.correctBg;
+                  textColor = context.thaiColors.correctFg;
                 } else if (isSelected) {
-                  btnColor = Colors.red.withValues(alpha: 0.2);
-                  textColor = Colors.red.shade800;
+                  btnColor = context.thaiColors.wrongBg;
+                  textColor = context.thaiColors.wrongFg;
                 }
               }
 
@@ -1433,9 +1456,9 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
                   disabledForegroundColor: textColor,
                   side: BorderSide(
                     color: _selectedOption != null && isAnswerCorrect
-                        ? Colors.green
+                        ? context.thaiColors.correctBorder
                         : (_selectedOption != null && isSelected
-                            ? Colors.red
+                            ? context.thaiColors.wrongBorder
                             : Colors.grey.shade400),
                   ),
                   padding: const EdgeInsets.symmetric(
@@ -1462,7 +1485,9 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
               children: [
                 Icon(
                   _isCorrect == true ? Icons.check_circle : Icons.cancel,
-                  color: _isCorrect == true ? Colors.green : Colors.red,
+                  color: _isCorrect == true
+                      ? context.thaiColors.correctFg
+                      : context.thaiColors.wrongFg,
                   size: 20,
                 ),
                 const SizedBox(width: 8),
@@ -1473,7 +1498,9 @@ class _ReadingRecallQuizState extends ConsumerState<_ReadingRecallQuiz> {
                           lang, widget.correctAnswer),
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: _isCorrect == true ? Colors.green : Colors.red,
+                    color: _isCorrect == true
+                        ? context.thaiColors.correctFg
+                        : context.thaiColors.wrongFg,
                   ),
                 ),
               ],
