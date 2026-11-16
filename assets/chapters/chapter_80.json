@@ -96,7 +96,7 @@
     },
     {
       "id": "w_80_3",
-      "th": "ทําบุญ",
+      "th": "ทำบุญ",
       "cz": "milodar (církvi)",
       "sk": "milodar (cirkev)",
       "en": "Milodar (Church)",
@@ -104,7 +104,7 @@
       "skph": "tham bun",
       "syllables": [
         {
-          "raw_syllable": "ทํา",
+          "raw_syllable": "ทำ",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -358,9 +358,9 @@
         },
         {
           "raw_syllable": "โปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "โ (ó)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pón"
         },
@@ -530,9 +530,9 @@
       "syllables": [
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         },
@@ -584,9 +584,9 @@
         },
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         },
@@ -649,9 +649,9 @@
       "syllables": [
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         },

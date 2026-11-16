@@ -43,9 +43,9 @@
       "syllables": [
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },
@@ -86,8 +86,8 @@
       "syllables": [
         {
           "raw_syllable": "กลอน",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "klón"
@@ -282,7 +282,7 @@
     },
     {
       "id": "w_29_9",
-      "th": "ตะขอแขวนเ อ",
+      "th": "ตะขอแขวนเสื้อ",
       "cz": "věšák",
       "sk": "vesták",
       "en": "Hanger",
@@ -315,27 +315,19 @@
         },
         {
           "raw_syllable": "แขวน",
-          "initial_consonant": "ข (kh)",
-          "vowel_pattern": "แว (éua)",
+          "initial_consonant": "ขว (khw)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khéuan"
         },
         {
-          "raw_syllable": "เ",
-          "initial_consonant": "",
-          "vowel_pattern": "เ",
+          "raw_syllable": "เสื้อ",
+          "initial_consonant": "ส (s)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "é"
-        },
-        {
-          "raw_syllable": "อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "tone_mark": "้",
+          "transcribed_syllable": "süa"
         }
       ]
     },
@@ -582,8 +574,8 @@
       "syllables": [
         {
           "raw_syllable": "พรม",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "พร (phr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "phrm"
@@ -617,8 +609,8 @@
       "syllables": [
         {
           "raw_syllable": "พรม",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "พร (phr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "phrm"

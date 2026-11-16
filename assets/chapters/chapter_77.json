@@ -147,7 +147,7 @@
     },
     {
       "id": "w_77_4",
-      "th": "เทือกเขาแอลปส",
+      "th": "เทือกเขาแอลป์ส",
       "cz": "Alpy",
       "sk": "Alpy",
       "en": "Alps",
@@ -187,9 +187,9 @@
           "transcribed_syllable": "pa"
         },
         {
-          "raw_syllable": "",
+          "raw_syllable": "์",
           "initial_consonant": "",
-          "vowel_pattern": "",
+          "vowel_pattern": "์",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?"
@@ -525,7 +525,7 @@
     },
     {
       "id": "w_77_10",
-      "th": "แม่นํ้า",
+      "th": "แม่น้ำ",
       "cz": "řeka",
       "sk": "řeka",
       "en": "River",
@@ -533,26 +533,26 @@
       "skph": "mé nám",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     },
     {
       "id": "w_77_11",
-      "th": "แม่นํ้ามิสซิสซิปปฺ๊",
+      "th": "แม่น้ำมิสซิสซิปปี๊",
       "cz": "Mississippi",
       "sk": "Mississippi",
       "en": "Mississippi",
@@ -560,20 +560,20 @@
       "skph": "ménám míssíssíppí",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "มิส",
@@ -619,7 +619,7 @@
     },
     {
       "id": "w_77_12",
-      "th": "แม่นํ้าอะเมซอน",
+      "th": "แม่น้ำอะเมซอน",
       "cz": "Amazonka",
       "sk": "Amazonka",
       "en": "Amazon",
@@ -627,20 +627,20 @@
       "skph": "ménám ameson",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "อ",
@@ -678,7 +678,7 @@
     },
     {
       "id": "w_77_13",
-      "th": "แม่นํ้าดานูบ",
+      "th": "แม่น้ำดานูบ",
       "cz": "Dunaj",
       "sk": "Dunaj",
       "en": "Danube",
@@ -686,20 +686,20 @@
       "skph": "ménám dánúp",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ดา",
@@ -729,7 +729,7 @@
     },
     {
       "id": "w_77_14",
-      "th": "แม่นํ้าไนล์",
+      "th": "แม่น้ำไนล์",
       "cz": "Nil",
       "sk": "Níl",
       "en": "Nile",
@@ -737,20 +737,20 @@
       "skph": "ménám náj",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ไนล์",
@@ -764,7 +764,7 @@
     },
     {
       "id": "w_77_15",
-      "th": "แม่นํ้าไนเจอร์",
+      "th": "แม่น้ำไนเจอร์",
       "cz": "Niger",
       "sk": "Niger",
       "en": "Niger",
@@ -772,20 +772,20 @@
       "skph": "ménám najdžé",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ไน",
@@ -815,7 +815,7 @@
     },
     {
       "id": "w_77_16",
-      "th": "แม่นํ้าคองโก",
+      "th": "แม่น้ำคองโก",
       "cz": "Kongo",
       "sk": "Kongo",
       "en": "Congo",
@@ -823,20 +823,20 @@
       "skph": "ménám khongkó",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "คอง",
@@ -858,7 +858,7 @@
     },
     {
       "id": "w_77_17",
-      "th": "แม่นํ้าสินธุ",
+      "th": "แม่น้ำสินธุ",
       "cz": "Indus",
       "sk": "Indus",
       "en": "Indus",
@@ -866,20 +866,20 @@
       "skph": "ménám sinthu",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "สิน",
@@ -901,7 +901,7 @@
     },
     {
       "id": "w_77_18",
-      "th": "แม่นํ้าคงคา",
+      "th": "แม่น้ำคงคา",
       "cz": "Ganga",
       "sk": "Ganga",
       "en": "Gang",
@@ -909,20 +909,20 @@
       "skph": "ménám khongkhá",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "คง",
@@ -944,7 +944,7 @@
     },
     {
       "id": "w_77_19",
-      "th": "แม่นํ้าโขง",
+      "th": "แม่น้ำโขง",
       "cz": "Mekong",
       "sk": "Mekong",
       "en": "Mekong",
@@ -952,20 +952,20 @@
       "skph": "ménám khóng",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "โขง",

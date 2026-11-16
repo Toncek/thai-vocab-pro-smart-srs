@@ -40,9 +40,9 @@
         },
         {
           "raw_syllable": "คร",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
@@ -150,20 +150,20 @@
       "skph": "séngsaváng",
       "syllables": [
         {
-          "raw_syllable": "แสง",
+          "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "แ (é)",
-          "final_consonant": "ง (ng)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "séng"
+          "transcribed_syllable": "sa"
         },
         {
-          "raw_syllable": "สว่าง",
-          "initial_consonant": "ส (s)",
-          "vowel_pattern": "วา (uaá)",
+          "raw_syllable": "ว่าง",
+          "initial_consonant": "ว (v)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "suaáng"
+          "transcribed_syllable": "wáng"
         }
       ]
     },
@@ -294,7 +294,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -337,9 +337,9 @@
         },
         {
           "raw_syllable": "ตร",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ton"
         },
@@ -407,7 +407,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -417,7 +417,7 @@
     },
     {
       "id": "w_47_14",
-      "th": "ผู้กํากับ",
+      "th": "ผู้กำกับ",
       "cz": "režisér",
       "sk": "režisér",
       "en": "director",
@@ -433,7 +433,7 @@
           "transcribed_syllable": "phú"
         },
         {
-          "raw_syllable": "กํา",
+          "raw_syllable": "กำ",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -461,8 +461,8 @@
       "syllables": [
         {
           "raw_syllable": "เครือ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khérü"
@@ -485,7 +485,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -520,7 +520,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -539,7 +539,7 @@
       "syllables": [
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",

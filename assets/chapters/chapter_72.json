@@ -42,7 +42,7 @@
     },
     {
       "id": "w_72_1",
-      "th": "ปายทะเบียนรถ",
+      "th": "ป้ายทะเบียนรถ",
       "cz": "poznávací značka",
       "sk": "poznávacia značka",
       "en": "registration number",
@@ -110,7 +110,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -207,7 +207,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -234,9 +234,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -250,15 +250,15 @@
         },
         {
           "raw_syllable": "โปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "โร (ór)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "โ (ó)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pórng"
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -414,8 +414,8 @@
         },
         {
           "raw_syllable": "เบรค",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "เร (ér)",
+          "initial_consonant": "บร (br)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "ค (k)",
           "tone_mark": "",
           "transcribed_syllable": "bérk"
@@ -476,7 +476,7 @@
         },
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -486,7 +486,7 @@
     },
     {
       "id": "w_72_13",
-      "th": "ถงั นํ้ามัน",
+      "th": "ถัง น้ำมัน",
       "cz": "nádrž palivová",
       "sk": "palivová nádrž",
       "en": "Fuel tank",
@@ -510,7 +510,7 @@
           "transcribed_syllable": "ga"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -701,7 +701,7 @@
     },
     {
       "id": "w_72_18",
-      "th": "รถคูเป",
+      "th": "รถคูเป้",
       "cz": "auto kupé",
       "sk": "kupé auto",
       "en": "Car coupe",

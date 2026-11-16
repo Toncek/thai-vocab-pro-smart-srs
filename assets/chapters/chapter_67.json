@@ -368,7 +368,7 @@
         },
         {
           "raw_syllable": "อยู่",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "อย (j)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -457,7 +457,7 @@
         },
         {
           "raw_syllable": "เหลือ",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "เือ (úa)",
           "final_consonant": "",
           "tone_mark": "",
@@ -594,8 +594,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -653,9 +653,9 @@
         },
         {
           "raw_syllable": "เคร",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "เ (é)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khén"
         },

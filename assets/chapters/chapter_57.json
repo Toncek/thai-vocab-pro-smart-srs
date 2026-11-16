@@ -363,7 +363,7 @@
         },
         {
           "raw_syllable": "หวัด",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -371,7 +371,7 @@
         },
         {
           "raw_syllable": "ใหญ่",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -492,8 +492,8 @@
       "syllables": [
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khuaám"
@@ -534,7 +534,7 @@
     },
     {
       "id": "w_57_13",
-      "th": "ความดันโลหิตตํ่า",
+      "th": "ความดันโลหิตต่ำ",
       "cz": "nízký krevní tlak",
       "sk": "nízky krvný tlak",
       "en": "low blood pressure",
@@ -543,8 +543,8 @@
       "syllables": [
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khuaám"
@@ -574,7 +574,7 @@
           "transcribed_syllable": "hit"
         },
         {
-          "raw_syllable": "ตํ่า",
+          "raw_syllable": "ต่ำ",
           "initial_consonant": "ต (t)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -645,7 +645,7 @@
         },
         {
           "raw_syllable": "หวาน",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",

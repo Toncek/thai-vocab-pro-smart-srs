@@ -110,7 +110,7 @@
       "syllables": [
         {
           "raw_syllable": "เหนื่อย",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "เือ (úa)",
           "final_consonant": "ย (j)",
           "tone_mark": "่",
@@ -130,15 +130,15 @@
         {
           "raw_syllable": "อ่อน",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "aon"
         },
         {
           "raw_syllable": "เพลีย",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "เลีย (élíj)",
+          "initial_consonant": "พล (phl)",
+          "vowel_pattern": "เีย (ía)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phélíj"
@@ -156,7 +156,7 @@
       "syllables": [
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -237,7 +237,7 @@
       "syllables": [
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -273,7 +273,7 @@
         {
           "raw_syllable": "อื้อ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "ื (ú)",
+          "vowel_pattern": "ือ (ü)",
           "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "aú"
@@ -291,8 +291,8 @@
       "syllables": [
         {
           "raw_syllable": "คลื่น",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลื (lú)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ื (lú)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "khlún"
@@ -379,7 +379,7 @@
     },
     {
       "id": "w_58_12",
-      "th": "หมดสต ิ",
+      "th": "หมดสติ",
       "cz": "ztratit vědomí",
       "sk": "stratiť vedomie",
       "en": "pass out",
@@ -388,27 +388,27 @@
       "syllables": [
         {
           "raw_syllable": "หมด",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "mot"
         },
         {
-          "raw_syllable": "สต",
+          "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ต (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "sot"
-        },
-        {
-          "raw_syllable": "ิ",
-          "initial_consonant": "",
-          "vowel_pattern": "ิ",
+          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "i"
+          "transcribed_syllable": "sa"
+        },
+        {
+          "raw_syllable": "ติ",
+          "initial_consonant": "ต (t)",
+          "vowel_pattern": "ิ (i)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ti"
         }
       ]
     },
@@ -506,7 +506,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -514,9 +514,9 @@
         },
         {
           "raw_syllable": "อก",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "initial_consonant": "อ ()",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "aka"
         }
@@ -622,7 +622,7 @@
       "syllables": [
         {
           "raw_syllable": "หนาว",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ว (u)",
           "tone_mark": "",

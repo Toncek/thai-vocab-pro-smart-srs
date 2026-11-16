@@ -86,8 +86,8 @@
         },
         {
           "raw_syllable": "กร้อ",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "kró"
@@ -616,7 +616,7 @@
     },
     {
       "id": "w_37_19",
-      "th": "ว่ยมํ้า",
+      "th": "ว่ายน้ำ",
       "cz": "plavání, plavat",
       "sk": "plávanie, plávať",
       "en": "swimming, swimming",
@@ -624,20 +624,20 @@
       "skph": "váj nám",
       "syllables": [
         {
-          "raw_syllable": "ว่ย",
+          "raw_syllable": "ว่าย",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "่",
           "transcribed_syllable": "voj"
         },
         {
-          "raw_syllable": "มํ้า",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "mam"
+          "transcribed_syllable": "nám"
         }
       ]
     }

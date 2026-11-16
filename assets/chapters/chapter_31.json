@@ -24,8 +24,8 @@
         },
         {
           "raw_syllable": "ครัว",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รัว (rúa)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ัว (rúa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
@@ -70,9 +70,9 @@
         },
         {
           "raw_syllable": "อบ",
-          "initial_consonant": "บ (b)",
+          "initial_consonant": "อ ()",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "abo"
         }
@@ -123,20 +123,20 @@
           "transcribed_syllable": "thang"
         },
         {
-          "raw_syllable": "ขย",
+          "raw_syllable": "ข",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ย (j)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "khoj"
+          "transcribed_syllable": "kha"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
+          "raw_syllable": "ยะ",
+          "initial_consonant": "ย (j)",
           "vowel_pattern": "ะ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "ya"
         }
       ]
     },
@@ -169,7 +169,7 @@
     },
     {
       "id": "w_31_6",
-      "th": "กาต้มนํ้า",
+      "th": "กาต้มน้ำ",
       "cz": "konvice",
       "sk": "konvice",
       "en": "kettle",
@@ -193,7 +193,7 @@
           "transcribed_syllable": "tom"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -213,9 +213,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -272,9 +272,9 @@
         },
         {
           "raw_syllable": "โคร",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "โ (ó)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khón"
         },
@@ -299,8 +299,8 @@
       "syllables": [
         {
           "raw_syllable": "ครก",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "khrk"
@@ -328,7 +328,7 @@
     },
     {
       "id": "w_31_11",
-      "th": "หม้อหุงข้าวไฟฟา",
+      "th": "หม้อหุงข้าวไฟฟ้า",
       "cz": "el. hrnec na rýži",
       "sk": "el. hrniec na ryžu",
       "en": "rice pot",
@@ -337,7 +337,7 @@
       "syllables": [
         {
           "raw_syllable": "หม้อ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -398,7 +398,7 @@
     },
     {
       "id": "w_31_13",
-      "th": "นํ้าส้มสายช ู",
+      "th": "น้ำส้มสายช ู",
       "cz": "ocet",
       "sk": "ocot",
       "en": "vinegar",
@@ -406,7 +406,7 @@
       "skph": "nám som sájčú",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -449,7 +449,7 @@
     },
     {
       "id": "w_31_14",
-      "th": "มํ้าปลา",
+      "th": "น้ำปลา",
       "cz": "rybí omáčka",
       "sk": "rybí omáčka",
       "en": "fish sauce",
@@ -457,18 +457,18 @@
       "skph": "nám plá",
       "syllables": [
         {
-          "raw_syllable": "มํ้า",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "mam"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ปลา",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปล (pl)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }
@@ -476,7 +476,7 @@
     },
     {
       "id": "w_31_15",
-      "th": "ซีอวิ๊ ญี่ปุ็น",
+      "th": "ซีอิ๊วญี่ปุ่น",
       "cz": "sojová omáčka",
       "sk": "sójová omáčka",
       "en": "Soya sauce",
@@ -492,20 +492,12 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "อ",
+          "raw_syllable": "อิ๊ว",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
-        },
-        {
-          "raw_syllable": "วิ๊",
-          "initial_consonant": "ว (v)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "",
+          "final_consonant": "ว (u)",
           "tone_mark": "๊",
-          "transcribed_syllable": "vi"
+          "transcribed_syllable": "íu"
         },
         {
           "raw_syllable": "ญี่",
@@ -516,19 +508,11 @@
           "transcribed_syllable": "jí"
         },
         {
-          "raw_syllable": "ปุ",
+          "raw_syllable": "ปุ่น",
           "initial_consonant": "ป (p)",
           "vowel_pattern": "ุ (u)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pu"
-        },
-        {
-          "raw_syllable": "็น",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "็ ()",
-          "final_consonant": "",
-          "tone_mark": "",
+          "final_consonant": "น (n)",
+          "tone_mark": "่",
           "transcribed_syllable": "n"
         }
       ]

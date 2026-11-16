@@ -43,9 +43,9 @@
       "syllables": [
         {
           "raw_syllable": "ครู",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "ู (ú)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khún"
         }
@@ -177,7 +177,7 @@
     },
     {
       "id": "w_65_6",
-      "th": "กระดานดํา",
+      "th": "กระดานดำ",
       "cz": "tabule (školní, černá)",
       "sk": "tabuľa (školská, čierna)",
       "en": "Boards (school, black)",
@@ -186,9 +186,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -209,7 +209,7 @@
           "transcribed_syllable": "dán"
         },
         {
-          "raw_syllable": "ดํา",
+          "raw_syllable": "ดำ",
           "initial_consonant": "ด (d)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -256,8 +256,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"
@@ -272,9 +272,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -323,9 +323,9 @@
         },
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },
@@ -385,7 +385,7 @@
       "syllables": [
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -403,7 +403,7 @@
     },
     {
       "id": "w_65_12",
-      "th": "ตํารา /เรียน/",
+      "th": "ตำรา /เรียน/",
       "cz": "učebnice",
       "sk": "učebnica",
       "en": "textbooks",
@@ -411,7 +411,7 @@
       "skph": "tamrá (rýjan)",
       "syllables": [
         {
-          "raw_syllable": "ตํา",
+          "raw_syllable": "ตำ",
           "initial_consonant": "ต (t)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -479,7 +479,7 @@
         },
         {
           "raw_syllable": "หมึก",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ึ (u)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -548,7 +548,7 @@
     },
     {
       "id": "w_65_15",
-      "th": "นํ้าหมึก",
+      "th": "น้ำหมึก",
       "cz": "inkoust",
       "sk": "inkoust",
       "en": "ink",
@@ -556,7 +556,7 @@
       "skph": "nám múk",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -565,7 +565,7 @@
         },
         {
           "raw_syllable": "หมึก",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ึ (u)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -689,9 +689,9 @@
         },
         {
           "raw_syllable": "บรร",
-          "initial_consonant": "บ (b)",
+          "initial_consonant": "บร (br)",
           "vowel_pattern": "ร (r)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "brn"
         },

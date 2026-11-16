@@ -89,7 +89,7 @@
       "syllables": [
         {
           "raw_syllable": "หมอน",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -108,15 +108,15 @@
       "syllables": [
         {
           "raw_syllable": "ปลอก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "plók"
         },
         {
           "raw_syllable": "หมอน",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -240,8 +240,8 @@
         },
         {
           "raw_syllable": "คลุม",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลุ (lu)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ุ (lu)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khlum"
@@ -334,8 +334,8 @@
         },
         {
           "raw_syllable": "ปลุก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ลุ (lu)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "ุ (lu)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "pluk"
@@ -395,7 +395,7 @@
     },
     {
       "id": "w_32_12",
-      "th": "ตู้เสึ้อผ้า",
+      "th": "ตู้เสื้อผ้า",
       "cz": "skříň na šaty, šatník",
       "sk": "skriňa na šaty, šatník",
       "en": "wardrobe, wardrobe",
@@ -411,20 +411,12 @@
           "transcribed_syllable": "tú"
         },
         {
-          "raw_syllable": "เส",
+          "raw_syllable": "เสื้อ",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sé"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "süa"
         },
         {
           "raw_syllable": "ผ้า",
@@ -492,7 +484,7 @@
     },
     {
       "id": "w_32_15",
-      "th": "โต๊ะเครื่องแปง",
+      "th": "โต๊ะเครื่องแป้ง",
       "cz": "toaletní stolek",
       "sk": "toaletný stolík",
       "en": "Toiletries",
@@ -517,8 +509,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -535,7 +527,7 @@
     },
     {
       "id": "w_32_16",
-      "th": "เก้าอี้โต๊ะเครื่องแปง",
+      "th": "เก้าอี้โต๊ะเครื่องแป้ง",
       "cz": "stolička",
       "sk": "stolička",
       "en": "stool",
@@ -576,8 +568,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -603,9 +595,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -638,8 +630,8 @@
       "syllables": [
         {
           "raw_syllable": "กล่อง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
@@ -673,8 +665,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"

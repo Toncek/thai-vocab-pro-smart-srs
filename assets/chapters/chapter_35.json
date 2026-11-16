@@ -23,20 +23,20 @@
           "transcribed_syllable": "phá"
         },
         {
-          "raw_syllable": "ชน",
+          "raw_syllable": "ช",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "čon"
+          "transcribed_syllable": "ča"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
+          "raw_syllable": "นะ",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ะ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "na"
         }
       ]
     },
@@ -51,17 +51,17 @@
       "syllables": [
         {
           "raw_syllable": "กล่อง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -102,9 +102,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -145,9 +145,9 @@
         },
         {
           "raw_syllable": "พลา",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พล (phl)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phán"
         },
@@ -180,8 +180,8 @@
       "syllables": [
         {
           "raw_syllable": "ขวด",
-          "initial_consonant": "ข (kh)",
-          "vowel_pattern": "ว (ua)",
+          "initial_consonant": "ขว (khw)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "khuat"
@@ -190,7 +190,7 @@
     },
     {
       "id": "w_35_5",
-      "th": "กระปอง",
+      "th": "กระป๋อง",
       "cz": "plechovka",
       "sk": "plechovka",
       "en": "can",
@@ -199,9 +199,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -250,9 +250,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -276,7 +276,7 @@
     },
     {
       "id": "w_35_7",
-      "th": "กระติกนํ้าร้อน",
+      "th": "กระติกน้ำร้อน",
       "cz": "termoska",
       "sk": "termoska",
       "en": "thermos",
@@ -285,9 +285,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -300,28 +300,20 @@
           "transcribed_syllable": "a"
         },
         {
-          "raw_syllable": "ติ",
+          "raw_syllable": "ติก",
           "initial_consonant": "ต (t)",
           "vowel_pattern": "ิ (y)",
-          "final_consonant": "",
+          "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "ty"
+          "transcribed_syllable": "tik"
         },
         {
-          "raw_syllable": "กน",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "kon"
-        },
-        {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ร้อน",
@@ -363,9 +355,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -421,26 +413,26 @@
           "transcribed_syllable": "thang"
         },
         {
-          "raw_syllable": "ขย",
+          "raw_syllable": "ข",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ย (j)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "khoj"
+          "transcribed_syllable": "kha"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
+          "raw_syllable": "ยะ",
+          "initial_consonant": "ย (j)",
           "vowel_pattern": "ะ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "ya"
         }
       ]
     },
     {
       "id": "w_35_11",
-      "th": "ถังนํ้า",
+      "th": "ถังน้ำ",
       "cz": "vědro, kbelík",
       "sk": "vedro, kýbel",
       "en": "bucket, bucket",
@@ -456,7 +448,7 @@
           "transcribed_syllable": "thang"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -492,9 +484,9 @@
         },
         {
           "raw_syllable": "กร้า",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "kán"
         }
@@ -511,8 +503,8 @@
       "syllables": [
         {
           "raw_syllable": "กล่อง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
@@ -599,7 +591,7 @@
     },
     {
       "id": "w_35_16",
-      "th": "กระเปาเดินทาง",
+      "th": "กระเป๋าเดินทาง",
       "cz": "kufr",
       "sk": "kufor",
       "en": "suitcase",
@@ -608,9 +600,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -650,7 +642,7 @@
     },
     {
       "id": "w_35_17",
-      "th": "กระเปาสตางค์",
+      "th": "กระเป๋าสตางค์",
       "cz": "peněženka",
       "sk": "peňaženka",
       "en": "Wallet",
@@ -659,9 +651,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -709,7 +701,7 @@
     },
     {
       "id": "w_35_18",
-      "th": "กระเปาเสึ้อ",
+      "th": "กระเป๋าเสื้อ",
       "cz": "kapsa (u košile)",
       "sk": "kapsa (pri košeli)",
       "en": "pocket (by shirt)",
@@ -718,9 +710,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -741,20 +733,12 @@
           "transcribed_syllable": "pao"
         },
         {
-          "raw_syllable": "เส",
+          "raw_syllable": "เสื้อ",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sé"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "süa"
         }
       ]
     },

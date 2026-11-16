@@ -118,7 +118,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -215,9 +215,9 @@
       "syllables": [
         {
           "raw_syllable": "แตร",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tén"
         }
@@ -234,9 +234,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -293,9 +293,9 @@
         },
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },
@@ -344,9 +344,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -395,9 +395,9 @@
         },
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },
@@ -491,7 +491,7 @@
     },
     {
       "id": "w_71_12",
-      "th": "ที่ปดั นํ้ฝน",
+      "th": "ที่ปัดน้ำฝน",
       "cz": "stěrač",
       "sk": "stierač",
       "en": "wiper",
@@ -551,9 +551,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -575,7 +575,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -637,9 +637,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -669,7 +669,7 @@
         },
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -704,8 +704,8 @@
         },
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khuaám"
@@ -722,7 +722,7 @@
     },
     {
       "id": "w_71_17",
-      "th": "เข็มวัดระดับนํ้ามัน",
+      "th": "เข็มวัดระดับน้ำมัน",
       "cz": "palivoměr",
       "sk": "palivomer",
       "en": "Fuel meter",
@@ -770,7 +770,7 @@
           "transcribed_syllable": "dap"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -822,8 +822,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -848,7 +848,7 @@
     },
     {
       "id": "w_71_19",
-      "th": "ที่ปูดเปูดไฟเลี้ยว",
+      "th": "ที่เปิดปิดไฟเลี้ยว",
       "cz": "přepínač směr. světel",
       "sk": "prepínač smer. svetiel",
       "en": "direction switch. Lights",
@@ -880,10 +880,10 @@
           "transcribed_syllable": "pé"
         },
         {
-          "raw_syllable": "ูด",
-          "initial_consonant": "ด (d)",
-          "vowel_pattern": "ู (ú)",
-          "final_consonant": "",
+          "raw_syllable": "ปิด",
+          "initial_consonant": "ป (p)",
+          "vowel_pattern": "ิ (i)",
+          "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "dú"
         },

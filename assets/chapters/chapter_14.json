@@ -45,7 +45,7 @@
     },
     {
       "id": "w_14_2",
-      "th": "อาบนํ้า",
+      "th": "อาบน้ำ",
       "cz": "sprchovat se",
       "sk": "sprchovat se",
       "en": "shower",
@@ -53,28 +53,20 @@
       "skph": "áp nám",
       "syllables": [
         {
-          "raw_syllable": "อา",
+          "raw_syllable": "อาบ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "á"
+          "transcribed_syllable": "áp"
         },
         {
-          "raw_syllable": "บน",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "bon"
-        },
-        {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     },
@@ -89,7 +81,7 @@
       "syllables": [
         {
           "raw_syllable": "หวี",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
@@ -211,8 +203,8 @@
       "syllables": [
         {
           "raw_syllable": "กวาด",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "กว (kw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "kuaát"
@@ -259,7 +251,7 @@
     },
     {
       "id": "w_14_12",
-      "th": "เปูด",
+      "th": "พูด",
       "cz": "otevřít",
       "sk": "otvoriť",
       "en": "open",
@@ -267,20 +259,12 @@
       "skph": "pét",
       "syllables": [
         {
-          "raw_syllable": "เป",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pé"
-        },
-        {
-          "raw_syllable": "ูด",
-          "initial_consonant": "ด (d)",
+          "raw_syllable": "พูด",
+          "initial_consonant": "พ (ph)",
           "vowel_pattern": "ู (ú)",
-          "final_consonant": "",
+          "final_consonant": "ด (t)",
           "tone_mark": "",
-          "transcribed_syllable": "dú"
+          "transcribed_syllable": "phút"
         }
       ]
     },
@@ -314,8 +298,8 @@
       "syllables": [
         {
           "raw_syllable": "ผลัก",
-          "initial_consonant": "ผ (ph)",
-          "vowel_pattern": "ลั (la)",
+          "initial_consonant": "ผล (phl)",
+          "vowel_pattern": "ั (la)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "phlak"

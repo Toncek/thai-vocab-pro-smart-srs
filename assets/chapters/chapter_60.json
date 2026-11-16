@@ -118,8 +118,8 @@
         },
         {
           "raw_syllable": "คล้อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "้",
           "transcribed_syllable": "khlóng"
@@ -136,7 +136,7 @@
     },
     {
       "id": "w_60_3",
-      "th": "ไม้คํ้ายัน",
+      "th": "ไม้ค้ำยัน",
       "cz": "berle",
       "sk": "berle",
       "en": "crutches",
@@ -152,7 +152,7 @@
           "transcribed_syllable": "maj"
         },
         {
-          "raw_syllable": "คํ้า",
+          "raw_syllable": "ค้ำ",
           "initial_consonant": "ค (kh)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -234,7 +234,7 @@
         },
         {
           "raw_syllable": "หวัด",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -261,7 +261,7 @@
         },
         {
           "raw_syllable": "หยอด",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "หย (j)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "ด (t)",
           "tone_mark": "",

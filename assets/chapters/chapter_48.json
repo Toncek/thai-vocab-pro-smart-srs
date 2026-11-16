@@ -247,7 +247,7 @@
     },
     {
       "id": "w_48_8",
-      "th": "เสาไฟฟา",
+      "th": "เสาไฟฟ้า",
       "cz": "sloup elektrický",
       "sk": "sloup elektrický",
       "en": "Electric pillar",
@@ -699,7 +699,7 @@
         },
         {
           "raw_syllable": "หมาย",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
@@ -709,7 +709,7 @@
     },
     {
       "id": "w_48_18",
-      "th": "อาคารสํานักงาน",
+      "th": "อาคารสำนักงาน",
       "cz": "úřad (budova)",
       "sk": "úrad (budova)",
       "en": "Office (building)",
@@ -725,28 +725,20 @@
           "transcribed_syllable": "á"
         },
         {
-          "raw_syllable": "คา",
+          "raw_syllable": "คาร",
           "initial_consonant": "ค (kh)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "ร (n)",
           "tone_mark": "",
-          "transcribed_syllable": "khá"
+          "transcribed_syllable": "khán"
         },
         {
-          "raw_syllable": "รส",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ส (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "rot"
-        },
-        {
-          "raw_syllable": "ํา",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "สำ",
+          "initial_consonant": "ส (s)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "sam"
         },
         {
           "raw_syllable": "นัก",

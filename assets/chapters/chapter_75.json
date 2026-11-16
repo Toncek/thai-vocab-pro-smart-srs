@@ -40,9 +40,9 @@
         },
         {
           "raw_syllable": "ตร์",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "์",
           "transcribed_syllable": "ton"
         }
@@ -137,8 +137,8 @@
         },
         {
           "raw_syllable": "กลม",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ล (l)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "klm"
@@ -156,9 +156,9 @@
       "syllables": [
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },
@@ -218,7 +218,7 @@
         },
         {
           "raw_syllable": "หลวง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -237,8 +237,8 @@
       "syllables": [
         {
           "raw_syllable": "กรุง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รุ (ru)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "ุ (ru)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "krung"
@@ -302,7 +302,7 @@
       "syllables": [
         {
           "raw_syllable": "หมู่",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -337,7 +337,7 @@
         },
         {
           "raw_syllable": "หวัด",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -347,7 +347,7 @@
     },
     {
       "id": "w_75_12",
-      "th": "อําเภอ",
+      "th": "อำเภอ",
       "cz": "okres",
       "sk": "okres",
       "en": "county",
@@ -355,7 +355,7 @@
       "skph": "amphé",
       "syllables": [
         {
-          "raw_syllable": "อํา",
+          "raw_syllable": "อำ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -483,7 +483,7 @@
         },
         {
           "raw_syllable": "หลวง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -528,7 +528,7 @@
     },
     {
       "id": "w_75_19",
-      "th": "แม่นํ้า",
+      "th": "แม่น้ำ",
       "cz": "řeka",
       "sk": "rieka",
       "en": "River",
@@ -536,20 +536,20 @@
       "skph": "mé nám",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     }

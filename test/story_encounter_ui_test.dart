@@ -46,8 +46,10 @@ void main() {
   Widget buildTestWidget({
     required Widget child,
     String initialLanguage = 'sk',
+    Key? key,
   }) {
     return ProviderScope(
+      key: key ?? ValueKey('scope_$initialLanguage'),
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         storyContentRepositoryProvider.overrideWithValue(storyRepo),
@@ -303,18 +305,20 @@ void main() {
 
       // Advance through remaining lines to Question
       for (int i = 1; i < bundle.lines.length; i++) {
-        await tester.tap(find.widgetWithText(ElevatedButton, 'Pokračovať'));
+        final continueBtn = find.widgetWithText(ElevatedButton, 'Pokračovať');
+        await tester.ensureVisible(continueBtn);
+        await tester.tap(continueBtn);
         await tester.pump(const Duration(milliseconds: 500));
       }
 
       // Question card displays question and choices from bundle
       expect(find.text('Vyberte vhodnú odpoveď:'), findsOneWidget);
-      final firstChoice = bundle.choices.first;
-      expect(find.text(firstChoice.thai), findsOneWidget);
+      final correctChoice = bundle.choices.firstWhere((c) => c.isCorrect);
+      expect(find.text(correctChoice.thai), findsOneWidget);
 
-      // Select first choice
-      await tester.ensureVisible(find.text(firstChoice.thai));
-      await tester.tap(find.text(firstChoice.thai));
+      // Select correct choice
+      await tester.ensureVisible(find.text(correctChoice.thai));
+      await tester.tap(find.text(correctChoice.thai));
       await tester.pump(const Duration(milliseconds: 500));
 
       final finalContinue = find.widgetWithText(ElevatedButton, 'Pokračovať');
@@ -322,6 +326,351 @@ void main() {
       await tester.tap(finalContinue);
       await tester.pump(const Duration(milliseconds: 500));
       expect(answered, isTrue);
+    });
+
+    test(
+        'zero repeated lines across turns/choices in Chapter 4 (10 sentences)',
+        () async {
+      final vocabRepo = VocabRepository(db);
+      await vocabRepo.upsertChapterFromJson(
+        File('assets/chapters/chapter_04.json').readAsStringSync(),
+      );
+      final sentences = await vocabRepo.getSentencesForChapter(4);
+      final words = await vocabRepo.getWordsForChapter(4);
+
+      expect(sentences.length, equals(10));
+      final bundles = SituationalDialogueBuilder.buildForChapter(
+        4,
+        'Rodina a priatelia',
+        storyRepo,
+        sentences,
+        words,
+      );
+
+      expect(bundles.length, greaterThanOrEqualTo(2));
+      for (final bundle in bundles) {
+        final turnThais = bundle.lines.map((l) => l.thai).toList();
+        final choiceThais = bundle.choices.map((c) => c.thai).toList();
+
+        // Zero duplicate lines among turns in this scene
+        expect(turnThais.toSet().length, equals(turnThais.length),
+            reason: 'Turn lines in scene ${bundle.scene.id} must be unique');
+
+        // Zero duplicate choices in this scene
+        expect(choiceThais.toSet().length, equals(choiceThais.length),
+            reason: 'Choices in scene ${bundle.scene.id} must be unique');
+
+        // Choices must not repeat any turn lines
+        for (final choice in choiceThais) {
+          expect(turnThais.contains(choice), isFalse,
+              reason: 'Choice "$choice" in scene ${bundle.scene.id} must not duplicate a turn line');
+        }
+      }
+    });
+
+    test(
+        'Chapters 11+ fallback has zero repeated lines and uses Niran fallback NPC',
+        () async {
+      final vocabRepo = VocabRepository(db);
+      await vocabRepo.upsertChapterFromJson(
+        File('assets/chapters/chapter_11.json').readAsStringSync(),
+      );
+      final sentences = await vocabRepo.getSentencesForChapter(11);
+      final words = await vocabRepo.getWordsForChapter(11);
+
+      final bundles = SituationalDialogueBuilder.buildForChapter(
+        11,
+        'Práca a povolania',
+        storyRepo,
+        sentences,
+        words,
+      );
+
+      expect(bundles.isNotEmpty, isTrue);
+      expect(bundles.first.scene.npcIds, contains('niran'));
+
+      for (final bundle in bundles) {
+        final turnThais = bundle.lines.map((l) => l.thai).toList();
+        final choiceThais = bundle.choices.map((c) => c.thai).toList();
+
+        expect(turnThais.toSet().length, equals(turnThais.length),
+            reason: 'Turn lines in scene ${bundle.scene.id} must be unique');
+        expect(choiceThais.toSet().length, equals(choiceThais.length),
+            reason: 'Choices in scene ${bundle.scene.id} must be unique');
+
+        for (final choice in choiceThais) {
+          expect(turnThais.contains(choice), isFalse,
+              reason: 'Choice "$choice" in scene ${bundle.scene.id} must not duplicate a turn line');
+        }
+      }
+    });
+
+    testWidgets(
+        'advancing cleanly from Scene 1 to Scene 2 starting at Turn 0 with isolated turn state',
+        (tester) async {
+      final sentences = [
+        const Sentence(
+          id: 1,
+          contentKey: 's_04_01',
+          chapterId: 4,
+          sourceId: 's_04_01',
+          sortIndex: 0,
+          th: 'นี่คือครอบครัวของฉัน',
+          cz: 'Tohle je moje rodina',
+          sk: 'Toto je moja rodina',
+          en: 'This is my family',
+          czph: 'nîi khɯɯ khrɔ̂ɔp-khrua khɔ̌ɔŋ chǎn',
+          skph: 'nîi khɯɯ khrɔ̂ɔp-khrua khɔ̌ɔŋ chǎn',
+          difficulty: 1,
+          reviewable: true,
+        ),
+        const Sentence(
+          id: 2,
+          contentKey: 's_04_02',
+          chapterId: 4,
+          sourceId: 's_04_02',
+          sortIndex: 1,
+          th: 'คุณมีพี่น้องไหมครับ',
+          cz: 'Máš sourozence?',
+          sk: 'Máš súrodencov?',
+          en: 'Do you have siblings?',
+          czph: 'khun mii phîi-nɔ́ɔŋ mǎi khráp',
+          skph: 'khun mii phîi-nɔ́ɔŋ mǎi khráp',
+          difficulty: 1,
+          reviewable: true,
+        ),
+      ];
+      final words = [
+        const Word(
+          id: 1,
+          chapterId: 4,
+          th: 'ครอบครัว',
+          cz: 'Rodina',
+          sk: 'Rodina',
+          en: 'Family',
+          czph: 'khrɔ̂ɔp-khrua',
+          skph: 'khrɔ̂ɔp-khrua',
+        ),
+      ];
+
+      final bundles = SituationalDialogueBuilder.buildForChapter(
+        4,
+        'Rodina',
+        storyRepo,
+        sentences,
+        words,
+      );
+      expect(bundles.length, greaterThanOrEqualTo(2));
+      final bundle1 = bundles[0];
+      final bundle2 = bundles[1];
+
+      await storyService.startOrResumeNode(4, 2);
+
+      int currentSceneIndex = 0;
+      await tester.pumpWidget(
+        StatefulBuilder(
+          builder: (context, setState) {
+            final activeBundle = currentSceneIndex == 0 ? bundle1 : bundle2;
+            return buildTestWidget(
+              child: MultiTurnDialogueRunner(
+                key: ValueKey('scene_$currentSceneIndex'),
+                scene: activeBundle.scene,
+                inlineBundle: activeBundle,
+                chapterId: 4,
+                nodeIndex: 2,
+                onAnswer: (_) {
+                  setState(() {
+                    currentSceneIndex++;
+                  });
+                },
+              ),
+            );
+          },
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Scene 1 begins at Turn 0
+      expect(find.text(bundle1.lines[0].thai), findsOneWidget);
+
+      // Advance through Scene 1 lines to Question card
+      for (int i = 0; i < bundle1.lines.length; i++) {
+        final continueBtn = find.widgetWithText(ElevatedButton, 'Pokračovať');
+        await tester.ensureVisible(continueBtn);
+        await tester.tap(continueBtn);
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+
+      // Check DB turn index was tracked during Scene 1
+      final midProg = await storyService.getStoryProgress(4, 2);
+      expect(midProg?.dialogueTurnIndex, greaterThan(0));
+
+      // Solve Scene 1's question
+      final correctChoice1 = bundle1.choices.firstWhere((c) => c.isCorrect);
+      await tester.ensureVisible(find.text(correctChoice1.thai));
+      await tester.tap(find.text(correctChoice1.thai));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Tap continue on question resolution -> triggers _onQuestionResolved
+      final continueScene1 = find.widgetWithText(ElevatedButton, 'Pokračovať');
+      await tester.ensureVisible(continueScene1);
+      await tester.tap(continueScene1);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Verified: dialogueTurnIndex was reset to 0 in _onQuestionResolved
+      final resetProg = await storyService.getStoryProgress(4, 2);
+      expect(resetProg?.dialogueTurnIndex, equals(0));
+
+      // Scene 2 is now mounted and starts cleanly at Turn 0 (shows bundle2.lines[0].thai)
+      expect(find.text(bundle2.lines[0].thai), findsOneWidget);
+      // And Scene 2 must NOT immediately show its question card
+      expect(find.text('Vyberte vhodnú odpoveď:'), findsNothing);
+    });
+
+    testWidgets(
+        'suppresses re-printing promptLine.thai in question card when already rendered in conversation thread',
+        (tester) async {
+      const testSentence = Sentence(
+        id: 1,
+        contentKey: 's_01_01',
+        chapterId: 1,
+        sourceId: 's_01_01',
+        sortIndex: 0,
+        th: 'สวัสดีครับ',
+        cz: 'Dobrý den',
+        sk: 'Dobrý deň',
+        en: 'Hello',
+        czph: 'sawatdii khrap',
+        skph: 'sawatdii khrap',
+        difficulty: 1,
+        reviewable: true,
+      );
+      const testWord = Word(
+        id: 1,
+        chapterId: 1,
+        th: 'ขอบคุณ',
+        cz: 'Děkuji',
+        sk: 'Ďakujem',
+        en: 'Thank you',
+        czph: 'khopkhun',
+        skph: 'khopkhun',
+      );
+      final bundles = SituationalDialogueBuilder.buildForChapter(
+        1,
+        'Pozdravy',
+        storyRepo,
+        const [testSentence],
+        const [testWord],
+      );
+      final bundle = bundles.first;
+      final promptLineId = bundle.question!.promptLineId;
+      final promptLine = bundle.lookupLine(promptLineId)!;
+
+      await tester.pumpWidget(
+        buildTestWidget(
+          child: MultiTurnDialogueRunner(
+            scene: bundle.scene,
+            inlineBundle: bundle,
+            chapterId: 1,
+            nodeIndex: 2,
+            onAnswer: (_) {},
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Advance to question
+      for (int i = 0; i < bundle.lines.length; i++) {
+        final continueBtn = find.widgetWithText(ElevatedButton, 'Pokračovať');
+        await tester.ensureVisible(continueBtn);
+        await tester.tap(continueBtn);
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+
+      // promptLine.thai is rendered in the conversation bubble above, but NOT re-printed in the card.
+      // Therefore, exactly one instance exists in the widget tree.
+      expect(find.text(promptLine.thai), findsOneWidget);
+      expect(find.text(AppTexts.dialogueContext('sk')), findsOneWidget);
+    });
+
+    testWidgets(
+        'localizes translation toggle and try-again button for cz and en while preserving sk',
+        (tester) async {
+      final scene = storyRepo.getSceneForNode(1, 0)!;
+
+      // Test Czech
+      await tester.pumpWidget(
+        buildTestWidget(
+          initialLanguage: 'cz',
+          child: MultiTurnDialogueRunner(
+            scene: scene,
+            chapterId: 1,
+            nodeIndex: 0,
+            onAnswer: (_) {},
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('Skrýt překlad'), findsOneWidget);
+      await tester.tap(find.text('Skrýt překlad'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Ukázat překlad'), findsOneWidget);
+
+      // Advance to question in cz
+      final continueBtnCz1 =
+          find.widgetWithText(ElevatedButton, AppTexts.continueButton('cz'));
+      await tester.ensureVisible(continueBtnCz1);
+      await tester.tap(continueBtnCz1);
+      await tester.pump(const Duration(milliseconds: 500));
+      final continueBtnCz2 =
+          find.widgetWithText(ElevatedButton, AppTexts.continueButton('cz'));
+      await tester.ensureVisible(continueBtnCz2);
+      await tester.tap(continueBtnCz2);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Select wrong choice
+      await tester.ensureVisible(find.text('ลาก่อนครับ'));
+      await tester.tap(find.text('ลาก่อนครับ'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Zkusit znovu'), findsOneWidget);
+
+      // Test English
+      await tester.pumpWidget(
+        buildTestWidget(
+          initialLanguage: 'en',
+          child: MultiTurnDialogueRunner(
+            scene: scene,
+            chapterId: 1,
+            nodeIndex: 0,
+            onAnswer: (_) {},
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('Hide translation'), findsOneWidget);
+      await tester.tap(find.text('Hide translation'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Show translation'), findsOneWidget);
+
+      // Advance to question in en
+      final continueBtnEn1 =
+          find.widgetWithText(ElevatedButton, AppTexts.continueButton('en'));
+      await tester.ensureVisible(continueBtnEn1);
+      await tester.tap(continueBtnEn1);
+      await tester.pump(const Duration(milliseconds: 500));
+      final continueBtnEn2 =
+          find.widgetWithText(ElevatedButton, AppTexts.continueButton('en'));
+      await tester.ensureVisible(continueBtnEn2);
+      await tester.tap(continueBtnEn2);
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Select wrong choice
+      await tester.ensureVisible(find.text('ลาก่อนครับ'));
+      await tester.tap(find.text('ลาก่อนครับ'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Try again'), findsOneWidget);
     });
   });
 

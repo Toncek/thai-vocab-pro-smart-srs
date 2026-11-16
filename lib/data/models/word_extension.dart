@@ -37,13 +37,22 @@ extension WordExtension on Word {
             dependentMarkRegex.hasMatch(cur.rawSyllable) &&
             normalized.isNotEmpty) {
           final prev = normalized.removeLast();
+          final String mergedVowel;
+          if (!prev.isImplicitVowel &&
+              prev.vowelPatternChar.isNotEmpty &&
+              cur.vowelPatternChar.isNotEmpty &&
+              !prev.vowelPatternChar.contains(cur.vowelPatternChar)) {
+            mergedVowel = '${prev.vowelPatternChar}${cur.vowelPatternChar}';
+          } else {
+            mergedVowel = cur.vowelPattern.isNotEmpty
+                ? cur.vowelPattern
+                : prev.vowelPattern;
+          }
           normalized.add(
             SyllableBreakdown(
               rawSyllable: prev.rawSyllable + cur.rawSyllable,
               initialConsonant: prev.initialConsonant,
-              vowelPattern: cur.vowelPattern.isNotEmpty
-                  ? cur.vowelPattern
-                  : prev.vowelPattern,
+              vowelPattern: mergedVowel,
               finalConsonant: prev.finalConsonant.isNotEmpty
                   ? prev.finalConsonant
                   : cur.finalConsonant,

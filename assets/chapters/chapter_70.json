@@ -215,7 +215,7 @@
     },
     {
       "id": "w_70_8",
-      "th": "กิโสเมตร",
+      "th": "กิโลเมตร",
       "cz": "kilometr",
       "sk": "kilometer",
       "en": "km",
@@ -250,7 +250,7 @@
     },
     {
       "id": "w_70_9",
-      "th": "ตรางเมตร",
+      "th": "ตารางเมตร",
       "cz": "metr čtvereční",
       "sk": "meter štvorcový",
       "en": "square metre",
@@ -259,9 +259,9 @@
       "syllables": [
         {
           "raw_syllable": "ตรา",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tán"
         },
@@ -304,7 +304,7 @@
     },
     {
       "id": "w_70_11",
-      "th": "มํ้าหนัก",
+      "th": "น้ำหนัก",
       "cz": "váha, hmotnost",
       "sk": "váha, hmotnosť",
       "en": "weight, weight",
@@ -312,16 +312,16 @@
       "skph": "nám nak",
       "syllables": [
         {
-          "raw_syllable": "มํ้า",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "mam"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "หนัก",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -356,8 +356,8 @@
         },
         {
           "raw_syllable": "กรัม",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รั (ra)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "ั (ra)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "kram"
@@ -375,8 +375,8 @@
       "syllables": [
         {
           "raw_syllable": "กรัม",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รั (ra)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "ั (ra)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "kram"
@@ -431,7 +431,7 @@
     },
     {
       "id": "w_70_16",
-      "th": "ชั่งมํ้าหนัก",
+      "th": "ชั่งน้ำหนัก",
       "cz": "vážit (na váze)",
       "sk": "vážiť (na váhe)",
       "en": "weight",
@@ -447,16 +447,16 @@
           "transcribed_syllable": "čang"
         },
         {
-          "raw_syllable": "มํ้า",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "mam"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "หนัก",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -475,8 +475,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -502,9 +502,9 @@
       "syllables": [
         {
           "raw_syllable": "ปริ",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pin"
         },

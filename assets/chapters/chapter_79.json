@@ -24,7 +24,7 @@
         },
         {
           "raw_syllable": "หยุด",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "หย (j)",
           "vowel_pattern": "ุ (u)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -34,7 +34,7 @@
     },
     {
       "id": "w_79_1",
-      "th": "วันขึ้นปฺใหม่",
+      "th": "วันขึ้นปีใหม่",
       "cz": "Nový rok",
       "sk": "Nový rok",
       "en": "New Year",
@@ -67,7 +67,7 @@
         },
         {
           "raw_syllable": "ใหม่",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -172,16 +172,16 @@
         },
         {
           "raw_syllable": "ครอบ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khróp"
         },
         {
           "raw_syllable": "ครัว",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รัว (rúa)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ัว (rúa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
@@ -266,9 +266,9 @@
         },
         {
           "raw_syllable": "คล",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คล (khl)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
@@ -368,9 +368,9 @@
         },
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         },
@@ -537,9 +537,9 @@
         },
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         },
@@ -561,7 +561,7 @@
         },
         {
           "raw_syllable": "อยู่",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "อย (j)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -657,7 +657,7 @@
     },
     {
       "id": "w_79_14",
-      "th": "วันสิ้นปฺ",
+      "th": "วันสิ้นปี",
       "cz": "konec roku (silvestr)",
       "sk": "konec roku (silvestr)",
       "en": "end of year (New Year's Eve)",

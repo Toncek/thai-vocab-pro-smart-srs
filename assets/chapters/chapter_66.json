@@ -24,9 +24,9 @@
         },
         {
           "raw_syllable": "ไปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pajn"
         },
@@ -59,9 +59,9 @@
       "syllables": [
         {
           "raw_syllable": "ไปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pajn"
         },
@@ -110,7 +110,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -134,9 +134,9 @@
         },
         {
           "raw_syllable": "ไปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pajn"
         },
@@ -185,9 +185,9 @@
         },
         {
           "raw_syllable": "ไปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pajn"
         },
@@ -295,7 +295,7 @@
         },
         {
           "raw_syllable": "หมาย",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
@@ -322,7 +322,7 @@
         },
         {
           "raw_syllable": "หมาย",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
@@ -376,9 +376,9 @@
       "syllables": [
         {
           "raw_syllable": "ไปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pajn"
         },
@@ -427,9 +427,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -467,7 +467,7 @@
         },
         {
           "raw_syllable": "หมาย",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
@@ -477,7 +477,7 @@
     },
     {
       "id": "w_66_10",
-      "th": "แสตมป",
+      "th": "แสตมป์",
       "cz": "známka (poštovní)",
       "sk": "známka (poštová)",
       "en": "stamp (postal)",
@@ -509,9 +509,9 @@
           "transcribed_syllable": "pa"
         },
         {
-          "raw_syllable": "",
+          "raw_syllable": "์",
           "initial_consonant": "",
-          "vowel_pattern": "",
+          "vowel_pattern": "์",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "?"
@@ -572,7 +572,7 @@
         },
         {
           "raw_syllable": "อยู่",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "อย (j)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -736,17 +736,17 @@
       "syllables": [
         {
           "raw_syllable": "กล่อง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },

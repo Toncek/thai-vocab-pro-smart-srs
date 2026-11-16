@@ -75,9 +75,9 @@
         },
         {
           "raw_syllable": "ผลิ",
-          "initial_consonant": "ผ (ph)",
+          "initial_consonant": "ผล (phl)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phin"
         }
@@ -231,7 +231,7 @@
         },
         {
           "raw_syllable": "หนาว",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ว (u)",
           "tone_mark": "",
@@ -295,7 +295,7 @@
     },
     {
       "id": "w_39_8",
-      "th": "ท้องฟาแจ่มใส",
+      "th": "ท้องฟ้าแจ่มใส",
       "cz": "jasno",
       "sk": "jasno",
       "en": "clear",
@@ -408,7 +408,7 @@
     },
     {
       "id": "w_39_11",
-      "th": "ฟาร้อง",
+      "th": "ฟ้าร้อง",
       "cz": "hrom, hromobití",
       "sk": "hromy",
       "en": "Thunder, thunder",
@@ -435,7 +435,7 @@
     },
     {
       "id": "w_39_12",
-      "th": "ฟาผ่า",
+      "th": "ฟ้าผ่า",
       "cz": "blesk",
       "sk": "blesk",
       "en": "Flash",
@@ -462,7 +462,7 @@
     },
     {
       "id": "w_39_13",
-      "th": "พาย ุ",
+      "th": "พายุ",
       "cz": "bouře",
       "sk": "búrka",
       "en": "Storm",
@@ -470,20 +470,20 @@
       "skph": "pháju",
       "syllables": [
         {
-          "raw_syllable": "พาย",
+          "raw_syllable": "พา",
           "initial_consonant": "พ (ph)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ย (j)",
-          "tone_mark": "",
-          "transcribed_syllable": "pháj"
-        },
-        {
-          "raw_syllable": "ุ",
-          "initial_consonant": "",
-          "vowel_pattern": "ุ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "phá"
+        },
+        {
+          "raw_syllable": "ยุ",
+          "initial_consonant": "ย (j)",
+          "vowel_pattern": "ุ (u)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ju"
         }
       ]
     },
@@ -568,8 +568,8 @@
       "syllables": [
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khuaám"
@@ -610,7 +610,7 @@
     },
     {
       "id": "w_39_17",
-      "th": "ความกดอากาศตํ่า",
+      "th": "ความกดอากาศต่ำ",
       "cz": "nízký tlak, tlaková níže",
       "sk": "nízky tlak",
       "en": "low pressure, pressure below",
@@ -619,11 +619,11 @@
       "syllables": [
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "khuaám"
+          "transcribed_syllable": "khwám"
         },
         {
           "raw_syllable": "กด",
@@ -642,28 +642,20 @@
           "transcribed_syllable": "á"
         },
         {
-          "raw_syllable": "กา",
+          "raw_syllable": "กาศ",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "ศ (t)",
           "tone_mark": "",
-          "transcribed_syllable": "ká"
+          "transcribed_syllable": "kát"
         },
         {
-          "raw_syllable": "ศต",
-          "initial_consonant": "ศ (s)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ต (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "sot"
-        },
-        {
-          "raw_syllable": "ํ่า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "ต่ำ",
+          "initial_consonant": "ต (t)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "tam"
         }
       ]
     },
@@ -678,8 +670,8 @@
       "syllables": [
         {
           "raw_syllable": "ความ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khuaám"

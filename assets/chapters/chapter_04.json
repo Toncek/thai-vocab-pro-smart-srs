@@ -16,16 +16,16 @@
       "syllables": [
         {
           "raw_syllable": "ครอบ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khróp"
         },
         {
           "raw_syllable": "ครัว",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รัว (rúa)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ัว (rúa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khrúa"

@@ -123,7 +123,7 @@
     },
     {
       "id": "w_28_4",
-      "th": "ห้องนํ้",
+      "th": "ห้องน้ำ",
       "cz": "toaleta, záchod",
       "sk": "toaleta, záchod",
       "en": "Toilet, toilet",
@@ -202,8 +202,8 @@
         },
         {
           "raw_syllable": "ครัว",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รัว (rúa)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ัว (rúa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
@@ -299,7 +299,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -406,7 +406,7 @@
     },
     {
       "id": "w_28_13",
-      "th": "ห้องอาบนํ้า",
+      "th": "ห้องอาบน้ำ",
       "cz": "koupelna",
       "sk": "kúpeľňa",
       "en": "bathroom",
@@ -422,28 +422,20 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "อา",
+          "raw_syllable": "อาบ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "á"
+          "transcribed_syllable": "áp"
         },
         {
-          "raw_syllable": "บน",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "bon"
-        },
-        {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     },

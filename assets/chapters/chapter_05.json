@@ -165,7 +165,7 @@
       "syllables": [
         {
           "raw_syllable": "หวาน",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -203,11 +203,11 @@
       "syllables": [
         {
           "raw_syllable": "เปรี้ยว",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เรีย (éríj)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "เีย (ía)",
           "final_consonant": "ว (u)",
           "tone_mark": "้",
-          "transcribed_syllable": "péríju"
+          "transcribed_syllable": "príau"
         }
       ]
     },
@@ -222,7 +222,7 @@
       "syllables": [
         {
           "raw_syllable": "หมู",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "",
@@ -260,9 +260,9 @@
       "syllables": [
         {
           "raw_syllable": "ปลา",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปล (pl)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }

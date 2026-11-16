@@ -236,7 +236,7 @@
         },
         {
           "raw_syllable": "หญง",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -246,7 +246,7 @@
     },
     {
       "id": "w_44_5",
-      "th": "ผ้ากันเป฿๊อน",
+      "th": "ผ้ากันเปื้อน",
       "cz": "zástěra",
       "sk": "zástera",
       "en": "apron",
@@ -270,28 +270,12 @@
           "transcribed_syllable": "kan"
         },
         {
-          "raw_syllable": "เป",
+          "raw_syllable": "เปื้อน",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pé"
-        },
-        {
-          "raw_syllable": "฿",
-          "initial_consonant": "",
-          "vowel_pattern": "฿",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "?"
-        },
-        {
-          "raw_syllable": "๊อน",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "๊",
-          "transcribed_syllable": "ana"
+          "vowel_pattern": "เือ (üa)",
+          "final_consonant": "น (n)",
+          "tone_mark": "้",
+          "transcribed_syllable": "püan"
         }
       ]
     },
@@ -584,7 +568,7 @@
         },
         {
           "raw_syllable": "หรี่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -673,7 +657,7 @@
         },
         {
           "raw_syllable": "หรี่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",

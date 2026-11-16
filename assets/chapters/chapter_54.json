@@ -58,7 +58,7 @@
     },
     {
       "id": "w_54_1",
-      "th": "มือ, เ ทา",
+      "th": "มือ, เท้า",
       "cz": "ruka, chodidlo",
       "sk": "ruka, chodidlo",
       "en": "hand, foot",
@@ -82,20 +82,12 @@
           "transcribed_syllable": ","
         },
         {
-          "raw_syllable": "เ",
-          "initial_consonant": "",
-          "vowel_pattern": "เ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "é"
-        },
-        {
-          "raw_syllable": "ทา",
+          "raw_syllable": "เท้า",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "า (á)",
+          "vowel_pattern": "เา (ao)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "thá"
+          "tone_mark": "้",
+          "transcribed_syllable": "thao"
         }
       ]
     },
@@ -163,7 +155,7 @@
     },
     {
       "id": "w_54_4",
-      "th": "นิ้วโปง",
+      "th": "นิ้วโป้ง",
       "cz": "palec",
       "sk": "palec",
       "en": "thumb",
@@ -234,8 +226,8 @@
         },
         {
           "raw_syllable": "กลาง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลา (lá)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "า (lá)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "kláng"
@@ -477,7 +469,7 @@
       "syllables": [
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",

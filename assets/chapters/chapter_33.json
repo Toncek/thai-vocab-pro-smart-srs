@@ -7,7 +7,7 @@
   "words": [
     {
       "id": "w_33_0",
-      "th": "ห้องนํ้า",
+      "th": "ห้องน้ำ",
       "cz": "koupelna",
       "sk": "kúpeľňa",
       "en": "bathroom",
@@ -23,7 +23,7 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -34,7 +34,7 @@
     },
     {
       "id": "w_33_1",
-      "th": "อ่างอาบนํ้า",
+      "th": "อ่างอาบน้ำ",
       "cz": "vana",
       "sk": "vaňa",
       "en": "bath",
@@ -50,34 +50,26 @@
           "transcribed_syllable": "áng"
         },
         {
-          "raw_syllable": "อา",
+          "raw_syllable": "อาบ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "á"
+          "transcribed_syllable": "áp"
         },
         {
-          "raw_syllable": "บน",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "bon"
-        },
-        {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     },
     {
       "id": "w_33_2",
-      "th": "ก๊อกปรับทางนํ้า",
+      "th": "ก๊อกปรับทางน้ำ",
       "cz": "kohoutek (vodovodní)",
       "sk": "kohoutek (vodovodní)",
       "en": "tap (tap)",
@@ -94,8 +86,8 @@
         },
         {
           "raw_syllable": "ปรับ",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "รั (ra)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "ั (ra)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "prap"
@@ -109,7 +101,7 @@
           "transcribed_syllable": "tháng"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -139,7 +131,7 @@
     },
     {
       "id": "w_33_4",
-      "th": "ท่อนํ้าทิ้ง",
+      "th": "ท่อน้ำทิ้ง",
       "cz": "odpad (např. u vany)",
       "sk": "odpad (napr. pri vani)",
       "en": "waste (e.g. in the case of a bath)",
@@ -147,20 +139,20 @@
       "skph": "thó nám thyg",
       "syllables": [
         {
-          "raw_syllable": "ท่อน",
+          "raw_syllable": "ท่อ",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "อ (ó)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "thón"
+          "transcribed_syllable": "thó"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         },
         {
           "raw_syllable": "ทิ้ง",
@@ -201,7 +193,7 @@
     },
     {
       "id": "w_33_6",
-      "th": "สปู็",
+      "th": "สบู่",
       "cz": "mýdlo",
       "sk": "mydlo",
       "en": "soap",
@@ -217,26 +209,18 @@
           "transcribed_syllable": "sa"
         },
         {
-          "raw_syllable": "ปู",
-          "initial_consonant": "ป (p)",
+          "raw_syllable": "บู่",
+          "initial_consonant": "บ (b)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pú"
-        },
-        {
-          "raw_syllable": "็",
-          "initial_consonant": "",
-          "vowel_pattern": "็",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "?"
+          "tone_mark": "่",
+          "transcribed_syllable": "bú"
         }
       ]
     },
     {
       "id": "w_33_7",
-      "th": "ฟองนํ้า",
+      "th": "ฟองน้ำ",
       "cz": "houba (mycí)",
       "sk": "hubka (čistiaca)",
       "en": "Fungi",
@@ -252,7 +236,7 @@
           "transcribed_syllable": "fóng"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -272,8 +256,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"
@@ -350,7 +334,7 @@
         },
         {
           "raw_syllable": "หล",
-          "initial_consonant": "ห (h)",
+          "initial_consonant": "ห (ห)",
           "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ล (n)",
           "tone_mark": "",
@@ -377,8 +361,8 @@
       "syllables": [
         {
           "raw_syllable": "ครีม",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รี (rí)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ี (rí)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khrím"
@@ -430,7 +414,7 @@
     },
     {
       "id": "w_33_13",
-      "th": "ม่านห้องนํ้า",
+      "th": "ม่านห้องน้ำ",
       "cz": "závěs okolo sprchy",
       "sk": "záves okolo sprchy",
       "en": "curtain around the shower",
@@ -454,7 +438,7 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -509,9 +493,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -544,8 +528,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"
@@ -568,7 +552,7 @@
         },
         {
           "raw_syllable": "หนวด",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -622,8 +606,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"

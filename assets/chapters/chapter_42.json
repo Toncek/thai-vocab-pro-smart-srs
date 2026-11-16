@@ -34,7 +34,7 @@
     },
     {
       "id": "w_42_1",
-      "th": "แอปเปู๊ล",
+      "th": "แอปเปิ้ล",
       "cz": "jablko",
       "sk": "jablko",
       "en": "Apples",
@@ -66,11 +66,11 @@
           "transcribed_syllable": "pé"
         },
         {
-          "raw_syllable": "ู๊ล",
-          "initial_consonant": "ล (l)",
-          "vowel_pattern": "ู (ú)",
-          "final_consonant": "",
-          "tone_mark": "๊",
+          "raw_syllable": "เปิ้ล",
+          "initial_consonant": "ป (p)",
+          "vowel_pattern": "เิ (ö)",
+          "final_consonant": "ล (n)",
+          "tone_mark": "้",
           "transcribed_syllable": "lú"
         }
       ]
@@ -240,8 +240,8 @@
       "syllables": [
         {
           "raw_syllable": "กล้วย",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลว (lua)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "ว (lua)",
           "final_consonant": "ย (j)",
           "tone_mark": "้",
           "transcribed_syllable": "kluaj"
@@ -407,9 +407,9 @@
         },
         {
           "raw_syllable": "ปริ",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pin"
         },
@@ -442,8 +442,8 @@
       "syllables": [
         {
           "raw_syllable": "พลับ",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ลั (la)",
+          "initial_consonant": "พล (phl)",
+          "vowel_pattern": "ั (la)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "phlap"

@@ -60,7 +60,7 @@
         {
           "raw_syllable": "ออก",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "aok"
@@ -175,8 +175,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -202,8 +202,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -305,7 +305,7 @@
         {
           "raw_syllable": "ออก",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "aok"
@@ -454,7 +454,7 @@
     },
     {
       "id": "w_51_13",
-      "th": "กราวนดํโฮสเตส",
+      "th": "กราวนด์โฮสเตส",
       "cz": "letuška",
       "sk": "letuška",
       "en": "stewardess",
@@ -463,8 +463,8 @@
       "syllables": [
         {
           "raw_syllable": "กราว",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รา (rá)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "า (rá)",
           "final_consonant": "ว (u)",
           "tone_mark": "",
           "transcribed_syllable": "kráu"
@@ -505,7 +505,7 @@
     },
     {
       "id": "w_51_14",
-      "th": "แอรํโฮสเตส",
+      "th": "แอร์โฮสเตส",
       "cz": "stevardka",
       "sk": "stevardka",
       "en": "Steward",
@@ -619,8 +619,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -670,8 +670,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"

@@ -24,9 +24,9 @@
         },
         {
           "raw_syllable": "ขร",
-          "initial_consonant": "ข (kh)",
+          "initial_consonant": "ขร (khr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khon"
         },
@@ -167,8 +167,8 @@
         },
         {
           "raw_syllable": "ควาย",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "คว (khw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
           "tone_mark": "",
           "transcribed_syllable": "khuaáj"
@@ -442,7 +442,7 @@
         },
         {
           "raw_syllable": "หญิง",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "ิ (i)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -528,9 +528,9 @@
         },
         {
           "raw_syllable": "ปร",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปร (pr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pon"
         },

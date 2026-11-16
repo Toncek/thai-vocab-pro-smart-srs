@@ -16,8 +16,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -42,7 +42,7 @@
     },
     {
       "id": "w_41_1",
-      "th": "เครื่องแต่งญี่ปุ็น",
+      "th": "เครื่องแต่งญี่ปุ่น",
       "cz": "kostým (japonský trad.)",
       "sk": "kostým (japonský trad.)",
       "en": "costume (Japanese trad.)",
@@ -51,8 +51,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -74,19 +74,11 @@
           "transcribed_syllable": "jí"
         },
         {
-          "raw_syllable": "ปุ",
+          "raw_syllable": "ปุ่น",
           "initial_consonant": "ป (p)",
           "vowel_pattern": "ุ (u)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pu"
-        },
-        {
-          "raw_syllable": "็น",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "็ ()",
-          "final_consonant": "",
-          "tone_mark": "",
+          "final_consonant": "น (n)",
+          "tone_mark": "่",
           "transcribed_syllable": "n"
         }
       ]
@@ -110,8 +102,8 @@
         },
         {
           "raw_syllable": "คลุม",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลุ (lu)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ุ (lu)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khlum"
@@ -486,7 +478,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -521,8 +513,8 @@
         },
         {
           "raw_syllable": "คลุม",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลุ (lu)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ุ (lu)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khlum"

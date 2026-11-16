@@ -50,6 +50,7 @@ class _MultiTurnDialogueRunnerState
   }
 
   void _initTurnState() {
+    if (widget.inlineBundle != null) return;
     final service = ref.read(storyServiceProvider);
     service.getStoryProgress(widget.chapterId, widget.nodeIndex).then((prog) {
       if (!mounted) return;
@@ -149,6 +150,11 @@ class _MultiTurnDialogueRunnerState
   }
 
   void _onQuestionResolved() {
+    ref.read(storyServiceProvider).advanceDialogueTurn(
+          widget.chapterId,
+          widget.nodeIndex,
+          0,
+        );
     widget.onAnswer(true);
   }
 
@@ -584,8 +590,9 @@ class _MultiTurnDialogueRunnerState
                             ? Icons.visibility_off
                             : Icons.visibility,
                         size: 16),
-                    label: Text(
-                        _showTranslation ? 'Skryť preklad' : 'Ukázať preklad'),
+                    label: Text(_showTranslation
+                        ? _hideTranslationText(lang)
+                        : _showTranslationText(lang)),
                   ),
                   ElevatedButton(
                     onPressed: _advanceTurn,
@@ -616,6 +623,8 @@ class _MultiTurnDialogueRunnerState
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final promptLine = _getDialogueLine(question.promptLineId, repo);
     final choices = _getChoices(question, repo);
+    final suppressPromptThai = widget.scene.openingLineIds.isNotEmpty &&
+        widget.scene.openingLineIds.last == question.promptLineId;
 
     return Card(
       elevation: 2,
@@ -643,12 +652,14 @@ class _MultiTurnDialogueRunnerState
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
-              Text(promptLine.thai,
-                  style: GoogleFonts.sarabun(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                      color: context.themeTextPrimary)),
+              if (!suppressPromptThai) ...[
+                const SizedBox(height: 6),
+                Text(promptLine.thai,
+                    style: GoogleFonts.sarabun(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                        color: context.themeTextPrimary)),
+              ],
               const Divider(height: 24),
             ],
             Text(
@@ -765,7 +776,7 @@ class _MultiTurnDialogueRunnerState
                     minimumSize: const Size(double.infinity, 48),
                     foregroundColor: context.thaiColors.wrongBorder,
                   ),
-                  child: const Text('Skúsiť znova'),
+                  child: Text(AppTexts.tryAgain(lang)),
                 ),
             ],
           ],
@@ -774,3 +785,38 @@ class _MultiTurnDialogueRunnerState
     );
   }
 }
+
+String _hideTranslationText(String lang) {
+  switch (lang) {
+    case 'cz':
+    case 'cs':
+    case 'czph':
+      return 'Skrýt překlad';
+    case 'en':
+      return 'Hide translation';
+    case 'th':
+      return 'ซ่อนคำแปล';
+    case 'sk':
+    case 'skph':
+    default:
+      return 'Skryť preklad';
+  }
+}
+
+String _showTranslationText(String lang) {
+  switch (lang) {
+    case 'cz':
+    case 'cs':
+    case 'czph':
+      return 'Ukázat překlad';
+    case 'en':
+      return 'Show translation';
+    case 'th':
+      return 'แสดงคำแปล';
+    case 'sk':
+    case 'skph':
+    default:
+      return 'Ukázať preklad';
+  }
+}
+

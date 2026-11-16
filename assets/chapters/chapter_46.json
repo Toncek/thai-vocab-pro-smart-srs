@@ -199,9 +199,9 @@
         },
         {
           "raw_syllable": "กร้า",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "kán"
         }
@@ -334,8 +334,8 @@
         },
         {
           "raw_syllable": "กรอบ",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "króp"
@@ -407,8 +407,8 @@
         },
         {
           "raw_syllable": "กรอก",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "krók"
@@ -482,7 +482,7 @@
     },
     {
       "id": "w_46_17",
-      "th": "นํ้าผลไม้",
+      "th": "น้ำผลไม้",
       "cz": "džus",
       "sk": "džús",
       "en": "juice",
@@ -490,7 +490,7 @@
       "skph": "nám phonlamáj",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -553,8 +553,8 @@
         },
         {
           "raw_syllable": "กรีม",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รี (rí)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "ี (rí)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "krím"

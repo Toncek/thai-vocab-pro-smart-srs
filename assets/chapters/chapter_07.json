@@ -116,8 +116,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -200,9 +200,9 @@
       "syllables": [
         {
           "raw_syllable": "ขวา",
-          "initial_consonant": "ข (kh)",
+          "initial_consonant": "ขว (khw)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ว (u)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
@@ -219,8 +219,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรง",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "trng"
@@ -246,9 +246,9 @@
       "syllables": [
         {
           "raw_syllable": "ใกล้",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กล (kl)",
           "vowel_pattern": "ใ (aj)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "kajn"
         }
@@ -265,9 +265,9 @@
       "syllables": [
         {
           "raw_syllable": "ไกล",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กล (kl)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kajn"
         }
@@ -292,7 +292,7 @@
         },
         {
           "raw_syllable": "ไหน",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ไ (aj)",
           "final_consonant": "",
           "tone_mark": "",

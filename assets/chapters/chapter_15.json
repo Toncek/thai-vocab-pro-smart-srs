@@ -51,7 +51,7 @@
       "syllables": [
         {
           "raw_syllable": "ใหญ่",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -146,7 +146,7 @@
       "syllables": [
         {
           "raw_syllable": "หนาว",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ว (u)",
           "tone_mark": "",
@@ -317,7 +317,7 @@
       "syllables": [
         {
           "raw_syllable": "ใหม่",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -392,12 +392,20 @@
       "skph": "saváng",
       "syllables": [
         {
-          "raw_syllable": "สว่าง",
+          "raw_syllable": "ส",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "วา (uaá)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "sa"
+        },
+        {
+          "raw_syllable": "ว่าง",
+          "initial_consonant": "ว (v)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "suaáng"
+          "transcribed_syllable": "wáng"
         }
       ]
     }

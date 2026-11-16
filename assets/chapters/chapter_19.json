@@ -70,7 +70,7 @@
         },
         {
           "raw_syllable": "เหลือง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "เือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -239,7 +239,7 @@
     },
     {
       "id": "w_19_8",
-      "th": "สีนํ้า",
+      "th": "สีน้ำ",
       "cz": "modrý, světle",
       "sk": "modrý, svetlý",
       "en": "Blue, light",
@@ -255,7 +255,7 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -266,7 +266,7 @@
     },
     {
       "id": "w_19_9",
-      "th": "สีฟา",
+      "th": "สีฟ้า",
       "cz": "modrý",
       "sk": "modrý",
       "en": "blue",
@@ -293,7 +293,7 @@
     },
     {
       "id": "w_19_10",
-      "th": "สีนํ้าเงิน",
+      "th": "สีน้ำเงิน",
       "cz": "modrý, tmavě",
       "sk": "modrý, tmavý",
       "en": "blue, dark",
@@ -309,7 +309,7 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -355,7 +355,7 @@
     },
     {
       "id": "w_19_12",
-      "th": "สีนํ้าตาล",
+      "th": "สีน้ำตาล",
       "cz": "hnědý",
       "sk": "hnedý",
       "en": "Brown",
@@ -371,7 +371,7 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -417,7 +417,7 @@
     },
     {
       "id": "w_19_14",
-      "th": "สีดํา",
+      "th": "สีดำ",
       "cz": "černý",
       "sk": "čierny",
       "en": "black",
@@ -433,20 +433,12 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "ด",
+          "raw_syllable": "ดำ",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "da"
-        },
-        {
-          "raw_syllable": "ํา",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "dam"
         }
       ]
     },
@@ -516,7 +508,7 @@
         {
           "raw_syllable": "อ่อน",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "aon"
@@ -543,7 +535,7 @@
         {
           "raw_syllable": "อ่อน",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "aon"

@@ -43,7 +43,7 @@
       "syllables": [
         {
           "raw_syllable": "หนึ่ง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ึ (u)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
@@ -395,7 +395,7 @@
         },
         {
           "raw_syllable": "ไหร่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ไ (aj)",
           "final_consonant": "",
           "tone_mark": "่",

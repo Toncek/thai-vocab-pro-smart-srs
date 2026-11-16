@@ -165,7 +165,7 @@
         },
         {
           "raw_syllable": "ไหร่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ไ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -265,9 +265,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -438,7 +438,7 @@
       "syllables": [
         {
           "raw_syllable": "อยาก",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "อย (j)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ก (k)",
           "tone_mark": "",

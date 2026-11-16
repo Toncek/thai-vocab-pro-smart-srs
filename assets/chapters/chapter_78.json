@@ -24,7 +24,7 @@
         },
         {
           "raw_syllable": "หวัด",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -34,7 +34,7 @@
     },
     {
       "id": "w_78_1",
-      "th": "อํานาจเจริญ",
+      "th": "อำนาจเจริญ",
       "cz": "Amnat Charoen",
       "sk": "Amnat Charoen",
       "en": "Amnat Charoen",
@@ -42,7 +42,7 @@
       "skph": "amnát džarén",
       "syllables": [
         {
-          "raw_syllable": "อํา",
+          "raw_syllable": "อำ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -129,7 +129,7 @@
       "syllables": [
         {
           "raw_syllable": "อยุ",
-          "initial_consonant": "ย (j)",
+          "initial_consonant": "อย (j)",
           "vowel_pattern": "ุ (u)",
           "final_consonant": "",
           "tone_mark": "",
@@ -164,8 +164,8 @@
       "syllables": [
         {
           "raw_syllable": "กรุง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รุ (ru)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "ุ (ru)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "krung"
@@ -398,7 +398,7 @@
         },
         {
           "raw_syllable": "ใหม",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "",
@@ -487,9 +487,9 @@
         },
         {
           "raw_syllable": "พร",
-          "initial_consonant": "พ (ph)",
+          "initial_consonant": "พร (phr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phon"
         }
@@ -532,7 +532,7 @@
     },
     {
       "id": "w_78_15",
-      "th": "กาํ แพงเพชร",
+      "th": "กำแพงเพชร",
       "cz": "Kamphaeng Phet",
       "sk": "Kamphaeng Phet",
       "en": "Kamphaeng Phet",
@@ -540,20 +540,12 @@
       "skph": "kamphéng phét",
       "syllables": [
         {
-          "raw_syllable": "กา",
+          "raw_syllable": "กำ",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "า (á)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "ká"
-        },
-        {
-          "raw_syllable": "ํ",
-          "initial_consonant": "",
-          "vowel_pattern": "ํ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "am"
+          "transcribed_syllable": "kam"
         },
         {
           "raw_syllable": "แพง",
@@ -566,10 +558,10 @@
         {
           "raw_syllable": "เพชร",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "เช (éč)",
-          "final_consonant": "ร (n)",
+          "vowel_pattern": "เ (é)",
+          "final_consonant": "ชร (t)",
           "tone_mark": "",
-          "transcribed_syllable": "phéčn"
+          "transcribed_syllable": "phet"
         }
       ]
     },
@@ -645,7 +637,7 @@
     },
     {
       "id": "w_78_18",
-      "th": "กระบ ี่",
+      "th": "กระบี่",
       "cz": "Krabi",
       "sk": "Krabi",
       "en": "Crabs",
@@ -654,9 +646,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -669,26 +661,18 @@
           "transcribed_syllable": "a"
         },
         {
-          "raw_syllable": "บ",
+          "raw_syllable": "บี่",
           "initial_consonant": "บ (b)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "bo"
-        },
-        {
-          "raw_syllable": "ี่",
-          "initial_consonant": "",
-          "vowel_pattern": "ี",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "í"
+          "transcribed_syllable": "bí"
         }
       ]
     },
     {
       "id": "w_78_19",
-      "th": "ลําปาง",
+      "th": "ลำปาง",
       "cz": "Lampang",
       "sk": "Lampang",
       "en": "Lampang",
@@ -696,7 +680,7 @@
       "skph": "lampáng",
       "syllables": [
         {
-          "raw_syllable": "ลํา",
+          "raw_syllable": "ลำ",
           "initial_consonant": "ล (l)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",

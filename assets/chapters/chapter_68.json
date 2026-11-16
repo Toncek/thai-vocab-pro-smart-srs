@@ -7,7 +7,7 @@
   "words": [
     {
       "id": "w_68_0",
-      "th": "ที่ทํางาน",
+      "th": "ที่ทำงาน",
       "cz": "kancelář, úřad",
       "sk": "kancelária, úrad",
       "en": "Office, Office",
@@ -23,7 +23,7 @@
           "transcribed_syllable": "thí"
         },
         {
-          "raw_syllable": "ทํา",
+          "raw_syllable": "ทำ",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -271,7 +271,7 @@
     },
     {
       "id": "w_68_8",
-      "th": "แฟม",
+      "th": "แฟ้ม",
       "cz": "složka",
       "sk": "složka",
       "en": "Folder",
@@ -290,7 +290,7 @@
     },
     {
       "id": "w_68_9",
-      "th": "แฟมกล่อง",
+      "th": "แฟ้มกล่อง",
       "cz": "pořadač, šanon",
       "sk": "poradca, šanon",
       "en": "binder, binder",
@@ -307,8 +307,8 @@
         },
         {
           "raw_syllable": "กล่อง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
@@ -361,8 +361,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -490,9 +490,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -584,8 +584,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -697,7 +697,7 @@
       "syllables": [
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",

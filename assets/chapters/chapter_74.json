@@ -150,9 +150,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -193,8 +193,8 @@
         },
         {
           "raw_syllable": "เบรค",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "เร (ér)",
+          "initial_consonant": "บร (br)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "ค (k)",
           "tone_mark": "",
           "transcribed_syllable": "bérk"
@@ -212,9 +212,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -244,7 +244,7 @@
         },
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -298,7 +298,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -360,9 +360,9 @@
         },
         {
           "raw_syllable": "บร",
-          "initial_consonant": "บ (b)",
+          "initial_consonant": "บร (br)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "bon"
         },
@@ -616,15 +616,15 @@
         },
         {
           "raw_syllable": "โคลน",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "โล (ól)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "โ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khóln"
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -678,8 +678,8 @@
       "syllables": [
         {
           "raw_syllable": "เบรก",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "เร (ér)",
+          "initial_consonant": "บร (br)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "bérk"
@@ -713,15 +713,15 @@
         },
         {
           "raw_syllable": "โคลน",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "โล (ól)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "โ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khóln"
         },
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",

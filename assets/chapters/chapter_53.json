@@ -75,7 +75,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -267,17 +267,17 @@
         },
         {
           "raw_syllable": "กรร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "ร (r)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "krn"
         },
         {
           "raw_syllable": "ไกร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "ไ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kajn"
         }
@@ -294,7 +294,7 @@
       "syllables": [
         {
           "raw_syllable": "หนวด",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -313,9 +313,9 @@
       "syllables": [
         {
           "raw_syllable": "เครา",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "เา (ao)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khaon"
         }
@@ -332,7 +332,7 @@
       "syllables": [
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -451,8 +451,8 @@
       "syllables": [
         {
           "raw_syllable": "เปลือก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เลือ (élü)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "pélük"

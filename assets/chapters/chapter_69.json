@@ -99,8 +99,8 @@
         },
         {
           "raw_syllable": "กลาง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลา (lá)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "า (lá)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "kláng"
@@ -115,7 +115,7 @@
         },
         {
           "raw_syllable": "หวัด",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -125,7 +125,7 @@
     },
     {
       "id": "w_69_2",
-      "th": "สํานักงานเขต",
+      "th": "สำนักงานเขต",
       "cz": "okrskový úřad",
       "sk": "okrskový úřad",
       "en": "District Office",
@@ -133,7 +133,7 @@
       "skph": "samnák ngán khét",
       "syllables": [
         {
-          "raw_syllable": "สํา",
+          "raw_syllable": "สำ",
           "initial_consonant": "ส (s)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -168,7 +168,7 @@
     },
     {
       "id": "w_69_3",
-      "th": "ที่ว่าการอําเภอ",
+      "th": "ที่ว่าการอำเภอ",
       "cz": "městský (okres.) úřad",
       "sk": "mestský (okresný) úrad",
       "en": "Urban (county) office",
@@ -192,28 +192,20 @@
           "transcribed_syllable": "vá"
         },
         {
-          "raw_syllable": "กา",
+          "raw_syllable": "การ",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "ร (n)",
           "tone_mark": "",
-          "transcribed_syllable": "ká"
+          "transcribed_syllable": "kán"
         },
         {
-          "raw_syllable": "รอ",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "อ (ó)",
+          "raw_syllable": "อำ",
+          "initial_consonant": "อ ()",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "ró"
-        },
-        {
-          "raw_syllable": "ํา",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "am"
         },
         {
           "raw_syllable": "เภอ",
@@ -322,7 +314,7 @@
       "syllables": [
         {
           "raw_syllable": "หมอ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
@@ -416,8 +408,8 @@
         },
         {
           "raw_syllable": "ตรวจ",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "รว (rua)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "ว (rua)",
           "final_consonant": "จ (t)",
           "tone_mark": "",
           "transcribed_syllable": "truat"
@@ -522,7 +514,7 @@
         {
           "raw_syllable": "ออก",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "aok"
@@ -588,8 +580,8 @@
         },
         {
           "raw_syllable": "ตรวจ",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "รว (rua)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "ว (rua)",
           "final_consonant": "จ (t)",
           "tone_mark": "",
           "transcribed_syllable": "truat"
@@ -704,8 +696,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรวจ",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "รว (rua)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "ว (rua)",
           "final_consonant": "จ (t)",
           "tone_mark": "",
           "transcribed_syllable": "truat"
@@ -731,8 +723,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรวจ",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "รว (rua)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "ว (rua)",
           "final_consonant": "จ (t)",
           "tone_mark": "",
           "transcribed_syllable": "truat"
@@ -773,7 +765,7 @@
     },
     {
       "id": "w_69_18",
-      "th": "สถานีตํารวจ",
+      "th": "สถานีตำรวจ",
       "cz": "policejní stanice",
       "sk": "policajná stanica",
       "en": "Police stations",
@@ -805,7 +797,7 @@
           "transcribed_syllable": "ný"
         },
         {
-          "raw_syllable": "ตํา",
+          "raw_syllable": "ตำ",
           "initial_consonant": "ต (t)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -824,7 +816,7 @@
     },
     {
       "id": "w_69_19",
-      "th": "ปอมตํารวจ",
+      "th": "ป้อมตำรวจ",
       "cz": "policejní hlásič",
       "sk": "policajný hlásič",
       "en": "Police announcer",
@@ -832,28 +824,20 @@
       "skph": "póm tamruat",
       "syllables": [
         {
-          "raw_syllable": "ป้อ",
+          "raw_syllable": "ป้อม",
           "initial_consonant": "ป (p)",
           "vowel_pattern": "อ (ó)",
-          "final_consonant": "",
+          "final_consonant": "ม (m)",
           "tone_mark": "้",
-          "transcribed_syllable": "pó"
+          "transcribed_syllable": "póm"
         },
         {
-          "raw_syllable": "มต",
-          "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ต (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "mot"
-        },
-        {
-          "raw_syllable": "ํา",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "ตำ",
+          "initial_consonant": "ต (t)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "tam"
         },
         {
           "raw_syllable": "รวจ",

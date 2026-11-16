@@ -166,7 +166,7 @@
     },
     {
       "id": "w_20_5",
-      "th": "ตีหนฃ่ง",
+      "th": "ตีหนึ่ง",
       "cz": "jedna hodina",
       "sk": "jedna hodina",
       "en": "One hour",
@@ -182,20 +182,12 @@
           "transcribed_syllable": "tý"
         },
         {
-          "raw_syllable": "หน",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "hon"
-        },
-        {
-          "raw_syllable": "ฃ่ง",
-          "initial_consonant": "ฃ (kh)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "raw_syllable": "หนึ่ง",
+          "initial_consonant": "หน (n)",
+          "vowel_pattern": "ึ (u)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "khong"
+          "transcribed_syllable": "nung"
         }
       ]
     },

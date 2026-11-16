@@ -337,7 +337,16 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
           ));
         } else {
           final sortedSentences = await _getSortedSentences(chapterId);
-          final chapterName = 'Chapter $chapterId';
+          String chapterName = 'Chapter $chapterId';
+          try {
+            final db = ref.read(appDatabaseProvider);
+            final chapter = await (db.select(db.chapters)
+                  ..where((c) => c.id.equals(chapterId)))
+                .getSingleOrNull();
+            if (chapter != null && chapter.name.trim().isNotEmpty) {
+              chapterName = chapter.name.trim();
+            }
+          } catch (_) {}
           final bundles = SituationalDialogueBuilder.buildForChapter(
             chapterId,
             chapterName,

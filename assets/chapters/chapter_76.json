@@ -51,7 +51,7 @@
         },
         {
           "raw_syllable": "เหนือ",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "เือ (úa)",
           "final_consonant": "",
           "tone_mark": "",
@@ -231,7 +231,7 @@
         },
         {
           "raw_syllable": "หนือ",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ือ (ü)",
           "final_consonant": "",
           "tone_mark": "",
@@ -471,7 +471,7 @@
         {
           "raw_syllable": "ออ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "aa"
@@ -955,9 +955,9 @@
         },
         {
           "raw_syllable": "อร",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "initial_consonant": "อ ()",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ร (n)",
           "tone_mark": "",
           "transcribed_syllable": "ara"
         },
@@ -989,7 +989,7 @@
     },
     {
       "id": "w_76_18",
-      "th": "ทะเลดํา",
+      "th": "ทะเลดำ",
       "cz": "Černé moře",
       "sk": "Čierne more",
       "en": "Black Sea",
@@ -1021,7 +1021,7 @@
           "transcribed_syllable": "lé"
         },
         {
-          "raw_syllable": "ดํา",
+          "raw_syllable": "ดำ",
           "initial_consonant": "ด (d)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -1032,7 +1032,7 @@
     },
     {
       "id": "w_76_19",
-      "th": "ทะเลศาบแคสเปฺ๊ยน",
+      "th": "ทะเลศาบแคสเปี๊ยน",
       "cz": "Kaspické moře",
       "sk": "Kaspijské more",
       "en": "Caspian Sea",

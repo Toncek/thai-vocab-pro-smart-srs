@@ -7,7 +7,7 @@
   "words": [
     {
       "id": "w_34_0",
-      "th": "ชําระล้าง",
+      "th": "ชำระล้าง",
       "cz": "úklid, praní",
       "sk": "upratovanie, pranie",
       "en": "cleaning, washing",
@@ -15,7 +15,7 @@
       "skph": "čam ra láng",
       "syllables": [
         {
-          "raw_syllable": "ชํา",
+          "raw_syllable": "ชำ",
           "initial_consonant": "ช (č)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -94,8 +94,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -129,17 +129,17 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
         },
         {
           "raw_syllable": "อบ",
-          "initial_consonant": "บ (b)",
+          "initial_consonant": "อ ()",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "abo"
         },
@@ -155,7 +155,7 @@
     },
     {
       "id": "w_34_4",
-      "th": "ถังนํ้า",
+      "th": "ถังน้ำ",
       "cz": "vědro, kbelík",
       "sk": "vedro, kýbeľ",
       "en": "bucket, bucket",
@@ -171,7 +171,7 @@
           "transcribed_syllable": "thang"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -199,8 +199,8 @@
         },
         {
           "raw_syllable": "กวาด",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "วา (uaá)",
+          "initial_consonant": "กว (kw)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "kuaát"
@@ -315,8 +315,8 @@
       "syllables": [
         {
           "raw_syllable": "แปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "แร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pérng"
@@ -377,7 +377,7 @@
         },
         {
           "raw_syllable": "หนีบ",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ี (ý)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
@@ -404,8 +404,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -492,7 +492,7 @@
     },
     {
       "id": "w_34_15",
-      "th": "นํ้ายาฟอกขาว",
+      "th": "น้ำยาฟอกขาว",
       "cz": "bělicí prostředek",
       "sk": "bieliaci prostriedok",
       "en": "bleaching agent",
@@ -500,7 +500,7 @@
       "skph": "nám já fók kháu",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -552,8 +552,8 @@
         },
         {
           "raw_syllable": "เปรย์",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เร (ér)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "ย (j)",
           "tone_mark": "์",
           "transcribed_syllable": "pérj"
@@ -568,8 +568,8 @@
         },
         {
           "raw_syllable": "กลีบ",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลี (lí)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "ี (lí)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "klíp"
@@ -578,7 +578,7 @@
     },
     {
       "id": "w_34_17",
-      "th": "นํ้ายาซักแห้ง",
+      "th": "น้ำยาซักแห้ง",
       "cz": "suchý čistič (chem.)",
       "sk": "suchý čistič (chem.)",
       "en": "Dry cleaner (chem.)",
@@ -586,7 +586,7 @@
       "skph": "nám já sak héng",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -621,7 +621,7 @@
     },
     {
       "id": "w_34_18",
-      "th": "นํ้ายาเช็ดกระจก",
+      "th": "น้ำยาเช็ดกระจก",
       "cz": "čistič oken (chem.)",
       "sk": "čistič okien (chem.)",
       "en": "window cleaner (chem.)",
@@ -629,7 +629,7 @@
       "skph": "nám já čet kradžok",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -654,9 +654,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -680,7 +680,7 @@
     },
     {
       "id": "w_34_19",
-      "th": "นํ้ายาปรับผ้านุ่ม",
+      "th": "น้ำยาปรับผ้านุ่ม",
       "cz": "změkčovadlo (chem.)",
       "sk": "zmierňovač (chem.)",
       "en": "plasticiser (chem.)",
@@ -688,7 +688,7 @@
       "skph": "nam já prap phá num",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -705,8 +705,8 @@
         },
         {
           "raw_syllable": "ปรับ",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "รั (ra)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "ั (ra)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "prap"

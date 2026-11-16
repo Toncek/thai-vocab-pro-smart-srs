@@ -24,8 +24,8 @@
         },
         {
           "raw_syllable": "คลับ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลั (la)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ั (la)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khlap"
@@ -207,7 +207,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -249,7 +249,7 @@
     },
     {
       "id": "w_45_6",
-      "th": "นํ้าอัดลม",
+      "th": "น้ำอัดลม",
       "cz": "soft drink",
       "sk": "nealkoholický nápoj",
       "en": "soft drink",
@@ -257,7 +257,7 @@
       "skph": "nám atlom",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -284,7 +284,7 @@
     },
     {
       "id": "w_45_7",
-      "th": "นํ้าผลไม้",
+      "th": "น้ำผลไม้",
       "cz": "džus (ovocný)",
       "sk": "džus (ovocný)",
       "en": "juice (fruit)",
@@ -292,7 +292,7 @@
       "skph": "nám phonlamáj",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -319,7 +319,7 @@
     },
     {
       "id": "w_45_8",
-      "th": "นํ้าโซดา",
+      "th": "น้ำโซดา",
       "cz": "soda",
       "sk": "sóda",
       "en": "soda",
@@ -327,7 +327,7 @@
       "skph": "nam sódá",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -363,7 +363,7 @@
       "syllables": [
         {
           "raw_syllable": "เหล้า",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "เา (ao)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -398,7 +398,7 @@
       "syllables": [
         {
           "raw_syllable": "หลอด",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -408,7 +408,7 @@
     },
     {
       "id": "w_45_11",
-      "th": "นํ้าแข็ง",
+      "th": "น้ำแข็ง",
       "cz": "led",
       "sk": "ľad",
       "en": "Ice",
@@ -416,7 +416,7 @@
       "skph": "nám kheng",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -435,7 +435,7 @@
     },
     {
       "id": "w_45_12",
-      "th": "สเต็คเนึ้อ",
+      "th": "สเต็คเนื้อ",
       "cz": "biftek",
       "sk": "biftek",
       "en": "Beetroot",
@@ -459,20 +459,12 @@
           "transcribed_syllable": "tek"
         },
         {
-          "raw_syllable": "เน",
+          "raw_syllable": "เนื้อ",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "né"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "nüa"
         }
       ]
     },
@@ -580,7 +572,7 @@
     },
     {
       "id": "w_45_15",
-      "th": "สตูเนึ้อ",
+      "th": "สตูเนื้อ",
       "cz": "biftek dušený",
       "sk": "biftek dusený",
       "en": "Barley",
@@ -604,20 +596,12 @@
           "transcribed_syllable": "tú"
         },
         {
-          "raw_syllable": "เน",
+          "raw_syllable": "เนื้อ",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "né"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "nüa"
         }
       ]
     },
@@ -718,7 +702,7 @@
         },
         {
           "raw_syllable": "หรี่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -728,7 +712,7 @@
     },
     {
       "id": "w_45_19",
-      "th": "หอยนางรนชุบแปงทอด",
+      "th": "หอยนางรมชุบแป้งทอด",
       "cz": "smažené ústřice",
       "sk": "smažené ústřice",
       "en": "Fried oysters",

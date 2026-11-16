@@ -69,7 +69,7 @@
     },
     {
       "id": "w_49_2",
-      "th": "นํ้าตก",
+      "th": "น้ำตก",
       "cz": "vodopád",
       "sk": "vodopád",
       "en": "waterfall",
@@ -77,20 +77,20 @@
       "skph": "nám tok",
       "syllables": [
         {
-          "raw_syllable": "นํ้าต",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
-          "final_consonant": "ต (t)",
+          "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "namt"
+          "transcribed_syllable": "nám"
         },
         {
-          "raw_syllable": "ก",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "raw_syllable": "ตก",
+          "initial_consonant": "ต (t)",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "ka"
+          "transcribed_syllable": "tok"
         }
       ]
     },
@@ -150,7 +150,7 @@
     },
     {
       "id": "w_49_5",
-      "th": "แม่นํ้า",
+      "th": "แม่น้ำ",
       "cz": "řeka",
       "sk": "rieka",
       "en": "River",
@@ -158,20 +158,20 @@
       "skph": "mé nám",
       "syllables": [
         {
-          "raw_syllable": "แม่น",
+          "raw_syllable": "แม่",
           "initial_consonant": "ม (m)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "น (n)",
+          "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "mén"
+          "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "ํ้า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "น้ำ",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "nám"
         }
       ]
     },
@@ -320,7 +320,7 @@
     },
     {
       "id": "w_49_11",
-      "th": "โรงไฟฟา",
+      "th": "โรงไฟฟ้า",
       "cz": "elektrárna",
       "sk": "elektráreň",
       "en": "Power plant",
@@ -488,8 +488,8 @@
       "syllables": [
         {
           "raw_syllable": "เปลือก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เลือ (élü)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "pélük"
@@ -515,8 +515,8 @@
       "syllables": [
         {
           "raw_syllable": "คลื่น",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลื (lú)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ื (lú)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "khlún"
@@ -525,7 +525,7 @@
     },
     {
       "id": "w_49_18",
-      "th": "นํ้าทะเล",
+      "th": "น้ำทะเล",
       "cz": "mořská voda",
       "sk": "morská voda",
       "en": "sea water",
@@ -533,7 +533,7 @@
       "skph": "nám thalé",
       "syllables": [
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -568,7 +568,7 @@
     },
     {
       "id": "w_49_19",
-      "th": "หน้ผา",
+      "th": "หน้าผา",
       "cz": "útes, skalní stěna",
       "sk": "útes, skalná stena",
       "en": "cliff, rock wall",
@@ -576,10 +576,10 @@
       "skph": "ná phá",
       "syllables": [
         {
-          "raw_syllable": "หน้",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "น (n)",
+          "raw_syllable": "หน้า",
+          "initial_consonant": "หน (n)",
+          "vowel_pattern": "า (á)",
+          "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "hon"
         },

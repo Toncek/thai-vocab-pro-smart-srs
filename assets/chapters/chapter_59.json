@@ -91,8 +91,8 @@
         },
         {
           "raw_syllable": "ตรวจ",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "รว (rua)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "ว (rua)",
           "final_consonant": "จ (t)",
           "tone_mark": "",
           "transcribed_syllable": "truat"
@@ -212,7 +212,7 @@
       "syllables": [
         {
           "raw_syllable": "หมอ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
@@ -271,9 +271,9 @@
         },
         {
           "raw_syllable": "แผล",
-          "initial_consonant": "ผ (ph)",
+          "initial_consonant": "ผล (phl)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
@@ -298,9 +298,9 @@
         },
         {
           "raw_syllable": "แผล",
-          "initial_consonant": "ผ (ph)",
+          "initial_consonant": "ผล (phl)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
@@ -446,9 +446,9 @@
         },
         {
           "raw_syllable": "แผล",
-          "initial_consonant": "ผ (ph)",
+          "initial_consonant": "ผล (phl)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
@@ -489,9 +489,9 @@
         },
         {
           "raw_syllable": "อต",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "initial_consonant": "อ ()",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ต (t)",
           "tone_mark": "",
           "transcribed_syllable": "ata"
         }
@@ -508,8 +508,8 @@
       "syllables": [
         {
           "raw_syllable": "พลาส",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ลา (lá)",
+          "initial_consonant": "พล (phl)",
+          "vowel_pattern": "า (lá)",
           "final_consonant": "ส (t)",
           "tone_mark": "",
           "transcribed_syllable": "phlát"
@@ -540,9 +540,9 @@
         },
         {
           "raw_syllable": "แผล",
-          "initial_consonant": "ผ (ph)",
+          "initial_consonant": "ผล (phl)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
@@ -550,7 +550,7 @@
     },
     {
       "id": "w_59_13",
-      "th": "ก้อนสําลี",
+      "th": "ก้อนสำลี",
       "cz": "vata (mul)",
       "sk": "vata (mul)",
       "en": "Wadding (mul)",
@@ -566,7 +566,7 @@
           "transcribed_syllable": "kón"
         },
         {
-          "raw_syllable": "สํา",
+          "raw_syllable": "สำ",
           "initial_consonant": "ส (s)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -613,7 +613,7 @@
       "syllables": [
         {
           "raw_syllable": "หมอ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
@@ -688,7 +688,7 @@
         },
         {
           "raw_syllable": "หมอ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
@@ -706,7 +706,7 @@
     },
     {
       "id": "w_59_17",
-      "th": "เก้าอี้ทําฟัน",
+      "th": "เก้าอี้ทำฟัน",
       "cz": "zubařské křeslo",
       "sk": "zubárske kreslo",
       "en": "dental chair",
@@ -730,7 +730,7 @@
           "transcribed_syllable": "í"
         },
         {
-          "raw_syllable": "ทํา",
+          "raw_syllable": "ทำ",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -758,8 +758,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -782,8 +782,8 @@
         },
         {
           "raw_syllable": "กรอ",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kró"

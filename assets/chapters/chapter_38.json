@@ -16,8 +16,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -32,9 +32,9 @@
         },
         {
           "raw_syllable": "ตรี",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "ี (ý)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "týn"
         }
@@ -105,8 +105,8 @@
       "syllables": [
         {
           "raw_syllable": "กลอง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "klóng"
@@ -363,7 +363,7 @@
     },
     {
       "id": "w_38_12",
-      "th": "เปฺยโน",
+      "th": "เปียโน",
       "cz": "klavír, piano",
       "sk": "klavír, piano",
       "en": "piano, piano",
@@ -548,7 +548,7 @@
         {
           "raw_syllable": "ออ",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "aa"
@@ -573,7 +573,7 @@
     },
     {
       "id": "w_38_18",
-      "th": "หีบเพลงเป็า",
+      "th": "หีบเพลงเป่า",
       "cz": "harmonika (foukací)",
       "sk": "harmonika (fúkaná)",
       "en": "harmonica (blowing)",
@@ -590,27 +590,19 @@
         },
         {
           "raw_syllable": "เพลง",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "เล (él)",
+          "initial_consonant": "พล (phl)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "phélng"
+          "transcribed_syllable": "phléng"
         },
         {
-          "raw_syllable": "เป",
+          "raw_syllable": "เป่า",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "เ (é)",
+          "vowel_pattern": "เา (ao)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pé"
-        },
-        {
-          "raw_syllable": "็า",
-          "initial_consonant": "",
-          "vowel_pattern": "็า",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "?á"
+          "tone_mark": "่",
+          "transcribed_syllable": "pao"
         }
       ]
     },
@@ -625,8 +617,8 @@
       "syllables": [
         {
           "raw_syllable": "กลอง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "klóng"

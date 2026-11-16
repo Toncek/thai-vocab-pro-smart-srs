@@ -62,7 +62,7 @@
       "syllables": [
         {
           "raw_syllable": "หลวม",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
@@ -119,11 +119,11 @@
       "syllables": [
         {
           "raw_syllable": "เปรี้ยว",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เรีย (éríj)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "เีย (ía)",
           "final_consonant": "ว (u)",
           "tone_mark": "้",
-          "transcribed_syllable": "péríju"
+          "transcribed_syllable": "príau"
         }
       ]
     },
@@ -138,7 +138,7 @@
       "syllables": [
         {
           "raw_syllable": "หวาน",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -222,9 +222,9 @@
         },
         {
           "raw_syllable": "กลี",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กล (kl)",
           "vowel_pattern": "ี (í)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kín"
         },
@@ -276,8 +276,8 @@
         },
         {
           "raw_syllable": "ปรก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "prk"
@@ -419,8 +419,8 @@
       "syllables": [
         {
           "raw_syllable": "เกลียด",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "เลีย (élíj)",
+          "initial_consonant": "กล (kl)",
+          "vowel_pattern": "เีย (ía)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "kélíjt"

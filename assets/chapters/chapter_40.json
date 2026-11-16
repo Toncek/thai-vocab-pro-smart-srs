@@ -86,9 +86,9 @@
         },
         {
           "raw_syllable": "ตรี",
-          "initial_consonant": "ต (t)",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "ี (ý)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "týn"
         }
@@ -113,8 +113,8 @@
         },
         {
           "raw_syllable": "คลุม",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลุ (lu)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "ุ (lu)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "khlum"
@@ -191,9 +191,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -207,8 +207,8 @@
         },
         {
           "raw_syllable": "โปรง",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "โร (ór)",
+          "initial_consonant": "ปร (pr)",
+          "vowel_pattern": "โ (ó)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "pórng"
@@ -576,7 +576,7 @@
       "syllables": [
         {
           "raw_syllable": "หมวก",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -595,7 +595,7 @@
       "syllables": [
         {
           "raw_syllable": "หมวก",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -613,7 +613,7 @@
     },
     {
       "id": "w_40_18",
-      "th": "หมวกปฺก",
+      "th": "หมวกปีก",
       "cz": "klobouk",
       "sk": "klobúk",
       "en": "hat",
@@ -622,7 +622,7 @@
       "syllables": [
         {
           "raw_syllable": "หมวก",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",

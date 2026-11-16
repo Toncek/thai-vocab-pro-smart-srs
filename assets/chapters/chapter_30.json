@@ -132,8 +132,8 @@
       "syllables": [
         {
           "raw_syllable": "พรม",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "พร (phr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "phrm"
@@ -159,7 +159,7 @@
         },
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -299,7 +299,7 @@
       "syllables": [
         {
           "raw_syllable": "หมอน",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -396,7 +396,7 @@
       "syllables": [
         {
           "raw_syllable": "หนัง",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -471,7 +471,7 @@
         },
         {
           "raw_syllable": "หรี่",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -614,8 +614,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"

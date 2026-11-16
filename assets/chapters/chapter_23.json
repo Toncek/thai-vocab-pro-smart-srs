@@ -24,9 +24,9 @@
         },
         {
           "raw_syllable": "ขร",
-          "initial_consonant": "ข (kh)",
+          "initial_consonant": "ขร (khr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khon"
         },
@@ -50,20 +50,12 @@
       "skph": "sa ra",
       "syllables": [
         {
-          "raw_syllable": "สร",
-          "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "son"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
+          "raw_syllable": "สระ",
+          "initial_consonant": "สร (s)",
           "vowel_pattern": "ะ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "sa"
         }
       ]
     }

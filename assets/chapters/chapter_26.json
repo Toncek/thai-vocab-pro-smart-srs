@@ -16,16 +16,16 @@
       "syllables": [
         {
           "raw_syllable": "ครอบ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khróp"
         },
         {
           "raw_syllable": "ครัว",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รัว (rúa)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ัว (rúa)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
@@ -34,7 +34,7 @@
     },
     {
       "id": "w_26_1",
-      "th": "ปู็",
+      "th": "ปู่",
       "cz": "dědeček (z otcovy strany)",
       "sk": "dedko (z otcovej strany)",
       "en": "Grandpa (father's side)",
@@ -42,20 +42,12 @@
       "skph": "pú",
       "syllables": [
         {
-          "raw_syllable": "ปู",
+          "raw_syllable": "ปู่",
           "initial_consonant": "ป (p)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "pú"
-        },
-        {
-          "raw_syllable": "็",
-          "initial_consonant": "",
-          "vowel_pattern": "็",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "?"
         }
       ]
     },
@@ -137,7 +129,7 @@
     },
     {
       "id": "w_26_6",
-      "th": "ปา",
+      "th": "ป้า",
       "cz": "teta (starší sestra rodičů)",
       "sk": "teta (staršia sestra rodičov)",
       "en": "aunt (older sister of parents)",
@@ -446,7 +438,7 @@
       "syllables": [
         {
           "raw_syllable": "หลาน",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -465,7 +457,7 @@
       "syllables": [
         {
           "raw_syllable": "หลาน",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",

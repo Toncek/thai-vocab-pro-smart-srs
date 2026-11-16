@@ -70,7 +70,7 @@
         },
         {
           "raw_syllable": "หนอน",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -97,8 +97,8 @@
       "syllables": [
         {
           "raw_syllable": "ปลอก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ลอ (ló)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "อ (ló)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "plók"
@@ -229,7 +229,7 @@
         },
         {
           "raw_syllable": "หรีด",
-          "initial_consonant": "ร (r)",
+          "initial_consonant": "หร (r)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
@@ -282,7 +282,7 @@
     },
     {
       "id": "w_62_9",
-      "th": "ตั๊กแตนตําข้าว",
+      "th": "ตั๊กแตนตำข้าว",
       "cz": "mantis (zoo)",
       "sk": "mantis (zoo)",
       "en": "mantis (zoo)",
@@ -306,7 +306,7 @@
           "transcribed_syllable": "tén"
         },
         {
-          "raw_syllable": "ตํา",
+          "raw_syllable": "ตำ",
           "initial_consonant": "ต (t)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -488,8 +488,8 @@
       "syllables": [
         {
           "raw_syllable": "ปลวก",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ลว (lua)",
+          "initial_consonant": "ปล (pl)",
+          "vowel_pattern": "ว (lua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "pluak"

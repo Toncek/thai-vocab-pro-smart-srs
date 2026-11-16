@@ -352,8 +352,8 @@
         },
         {
           "raw_syllable": "กรก",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "krk"

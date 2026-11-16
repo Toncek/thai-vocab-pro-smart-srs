@@ -51,8 +51,8 @@
       "syllables": [
         {
           "raw_syllable": "ครับ",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "รั (ra)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "ั (ra)",
           "final_consonant": "บ (p)",
           "tone_mark": "",
           "transcribed_syllable": "khrap"
@@ -237,7 +237,7 @@
         },
         {
           "raw_syllable": "ไหม",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ไ (aj)",
           "final_consonant": "",
           "tone_mark": "",
@@ -412,7 +412,7 @@
         },
         {
           "raw_syllable": "ใหม่",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",

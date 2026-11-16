@@ -132,7 +132,7 @@
         },
         {
           "raw_syllable": "เหลือง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "เือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -438,7 +438,7 @@
         {
           "raw_syllable": "อ่อน",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
           "transcribed_syllable": "aon"

@@ -24,9 +24,9 @@
         },
         {
           "raw_syllable": "ขร",
-          "initial_consonant": "ข (kh)",
+          "initial_consonant": "ขร (khr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khon"
         },
@@ -70,9 +70,9 @@
       "syllables": [
         {
           "raw_syllable": "ใกล้",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กล (kl)",
           "vowel_pattern": "ใ (aj)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "kajn"
         }
@@ -89,9 +89,9 @@
       "syllables": [
         {
           "raw_syllable": "ใคร",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "ใ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "khajn"
         }
@@ -108,9 +108,9 @@
       "syllables": [
         {
           "raw_syllable": "ใคร่",
-          "initial_consonant": "ค (kh)",
+          "initial_consonant": "คร (khr)",
           "vowel_pattern": "ใ (aj)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "่",
           "transcribed_syllable": "khajn"
         }
@@ -409,7 +409,7 @@
       "syllables": [
         {
           "raw_syllable": "ใหญ่",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",

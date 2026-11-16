@@ -61,7 +61,7 @@
     },
     {
       "id": "w_43_2",
-      "th": "กะหลํ่าปลี",
+      "th": "กะหล่ำปลี",
       "cz": "zelí",
       "sk": "zelí",
       "en": "cabbage",
@@ -85,34 +85,26 @@
           "transcribed_syllable": "a"
         },
         {
-          "raw_syllable": "หล",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ล (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "hon"
-        },
-        {
-          "raw_syllable": "ํ่า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "หล่ำ",
+          "initial_consonant": "หล (l)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "lam"
         },
         {
           "raw_syllable": "ปลี",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปล (pl)",
           "vowel_pattern": "ี (í)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pín"
+          "transcribed_syllable": "plí"
         }
       ]
     },
     {
       "id": "w_43_3",
-      "th": "ดอกกะหลํ่า",
+      "th": "ดอกกะหล่ำ",
       "cz": "květák",
       "sk": "kveták",
       "en": "cauliflower",
@@ -144,20 +136,12 @@
           "transcribed_syllable": "a"
         },
         {
-          "raw_syllable": "หล",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ล (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "hon"
-        },
-        {
-          "raw_syllable": "ํ่า",
-          "initial_consonant": "",
-          "vowel_pattern": "ํา",
+          "raw_syllable": "หล่ำ",
+          "initial_consonant": "หล (l)",
+          "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "amá"
+          "transcribed_syllable": "lam"
         }
       ]
     },
@@ -207,17 +191,17 @@
       "syllables": [
         {
           "raw_syllable": "บร",
-          "initial_consonant": "บ (b)",
+          "initial_consonant": "บร (br)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "bon"
         },
         {
           "raw_syllable": "อค",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "initial_consonant": "อ ()",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ค (k)",
           "tone_mark": "",
           "transcribed_syllable": "akha"
         },
@@ -441,7 +425,7 @@
         },
         {
           "raw_syllable": "หวาน",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "า (á)",
           "final_consonant": "น (n)",
           "tone_mark": "",
@@ -538,7 +522,7 @@
       "syllables": [
         {
           "raw_syllable": "หวั",
-          "initial_consonant": "ว (v)",
+          "initial_consonant": "หว (v)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "",
           "tone_mark": "",
@@ -589,7 +573,7 @@
         },
         {
           "raw_syllable": "ใหญ่",
-          "initial_consonant": "ญ (j)",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -635,7 +619,7 @@
       "syllables": [
         {
           "raw_syllable": "หน่อ",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "่",
@@ -686,9 +670,9 @@
         },
         {
           "raw_syllable": "กวา",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กว (kw)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ว (u)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "káu"
         }

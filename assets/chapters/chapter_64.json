@@ -164,7 +164,7 @@
     },
     {
       "id": "w_64_7",
-      "th": "ช่างตัดเสึ้อ",
+      "th": "ช่างตัดเสื้อ",
       "cz": "krejčí, švadlena",
       "sk": "krejčí, švadlena",
       "en": "tailor, seamstress",
@@ -188,20 +188,12 @@
           "transcribed_syllable": "tat"
         },
         {
-          "raw_syllable": "เส",
+          "raw_syllable": "เสื้อ",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sé"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "süa"
         }
       ]
     },
@@ -275,9 +267,9 @@
         },
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         }
@@ -347,7 +339,7 @@
     },
     {
       "id": "w_64_12",
-      "th": "คมขายเนึ้อ",
+      "th": "คนขายเนื้อ",
       "cz": "řezník",
       "sk": "rezník",
       "en": "butcher",
@@ -371,26 +363,18 @@
           "transcribed_syllable": "kháj"
         },
         {
-          "raw_syllable": "เน",
+          "raw_syllable": "เนื้อ",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "né"
-        },
-        {
-          "raw_syllable": "ึ้อ",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "เือ (üa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "u"
+          "transcribed_syllable": "nüa"
         }
       ]
     },
     {
       "id": "w_64_13",
-      "th": "คมขายผัก",
+      "th": "คนขายผัก",
       "cz": "prodavač zeleniny",
       "sk": "prodavač zeleniny",
       "en": "vegetable seller",
@@ -425,7 +409,7 @@
     },
     {
       "id": "w_64_14",
-      "th": "คมขายผลไม้",
+      "th": "คนขายผลไม้",
       "cz": "prodavač ovoce",
       "sk": "predavač ovocia",
       "en": "fruit seller",
@@ -468,7 +452,7 @@
     },
     {
       "id": "w_64_15",
-      "th": "คมขายดอกไม้",
+      "th": "คนขายดอกไม้",
       "cz": "květinář",
       "sk": "kvetinár",
       "en": "florist",
@@ -511,7 +495,7 @@
     },
     {
       "id": "w_64_16",
-      "th": "คมขายขนมปัง",
+      "th": "คนขายขนมปัง",
       "cz": "pekař, prodavač pečiva",
       "sk": "pekár, predavač pečiva",
       "en": "baker, pastry salesman",
@@ -554,7 +538,7 @@
     },
     {
       "id": "w_64_17",
-      "th": "คมขายปลา",
+      "th": "คนขายปลา",
       "cz": "prodavač ryb",
       "sk": "predavač rýb",
       "en": "Fish seller",
@@ -579,9 +563,9 @@
         },
         {
           "raw_syllable": "ปลา",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปล (pl)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }

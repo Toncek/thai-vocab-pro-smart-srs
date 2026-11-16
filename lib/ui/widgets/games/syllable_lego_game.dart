@@ -76,6 +76,9 @@ class SyllableLegoGame extends ConsumerStatefulWidget {
       }
     }
 
+    if (toneMark == '์' || toneMark.contains('์')) {
+      return '$leading$baseInitial$combining$trailing$fin$toneMark';
+    }
     return '$leading$baseInitial$combining$toneMark$trailing$fin';
   }
 
@@ -178,11 +181,14 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
       _availablePieces.add(_targetSyllable.toneMark);
     }
 
-    if (!_availablePieces.contains('ด')) {
-      _availablePieces.add('ด');
-    }
-    if (!_availablePieces.contains('เ')) {
-      _availablePieces.add('เ');
+    const potentialDistractors = ['ด', 'เ', 'น', 'า'];
+    int distractorsAdded = 0;
+    for (final distractor in potentialDistractors) {
+      if (distractorsAdded >= 2) break;
+      if (!_availablePieces.contains(distractor)) {
+        _availablePieces.add(distractor);
+        distractorsAdded++;
+      }
     }
 
     // Detect Jaek Look Mode (if multiple words share the same vowel+final+tone)
@@ -281,7 +287,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
     if (!initialCorrect) {
       correct = false;
     }
-    if (_targetSyllable.vowelPatternChar.isNotEmpty &&
+    if (_isSlotVisible('vowel') &&
         _slots['vowel'] != _targetSyllable.vowelPatternChar) {
       correct = false;
     }
@@ -422,28 +428,36 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                 const SizedBox(height: 16),
                 _buildSpatialCompass(),
                 const SizedBox(height: 16),
-                Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  alignment: WrapAlignment.center,
-                  children: _availablePieces.map((piece) {
-                    final isPlaced = _slots.containsValue(piece);
-                    if (isPlaced) return const SizedBox(width: 60, height: 60);
+                Builder(
+                  builder: (context) {
+                    final pieceOccurrences = <String, int>{};
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      alignment: WrapAlignment.center,
+                      children: _availablePieces.map((piece) {
+                        final count = pieceOccurrences[piece] ?? 0;
+                        pieceOccurrences[piece] = count + 1;
+                        final pieceKey = count == 0
+                            ? Key('piece_$piece')
+                            : Key('piece_${piece}_dup_$count');
 
-                    return Draggable<String>(
-                      data: piece,
-                      feedback: _buildPiece(piece, isDragging: true),
-                      childWhenDragging:
-                          const SizedBox(width: 60, height: 60),
-                      child: GestureDetector(
-                        key: Key('piece_$piece'),
-                        onTap: _isShowingFeedback
-                            ? null
-                            : () => _placePiece(piece),
-                        child: _buildPiece(piece),
-                      ),
+                        return Draggable<String>(
+                          data: piece,
+                          feedback: _buildPiece(piece, isDragging: true),
+                          childWhenDragging:
+                              const SizedBox(width: 60, height: 60),
+                          child: GestureDetector(
+                            key: pieceKey,
+                            onTap: _isShowingFeedback
+                                ? null
+                                : () => _placePiece(piece),
+                            child: _buildPiece(piece),
+                          ),
+                        );
+                      }).toList(),
                     );
-                  }).toList(),
+                  },
                 ),
                 const SizedBox(height: 24),
                 if (!_isShowingFeedback)

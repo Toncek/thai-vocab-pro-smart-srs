@@ -16,9 +16,9 @@
       "syllables": [
         {
           "raw_syllable": "กริ",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kin"
         },
@@ -183,7 +183,7 @@
         },
         {
           "raw_syllable": "หน้า",
-          "initial_consonant": "น (n)",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -210,7 +210,7 @@
         },
         {
           "raw_syllable": "หลัง",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
@@ -291,9 +291,9 @@
         },
         {
           "raw_syllable": "ขวา",
-          "initial_consonant": "ข (kh)",
+          "initial_consonant": "ขว (khw)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ว (u)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
@@ -337,8 +337,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรง",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "trng"
@@ -464,8 +464,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรง",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "trng"
@@ -510,8 +510,8 @@
       "syllables": [
         {
           "raw_syllable": "ตรง",
-          "initial_consonant": "ต (t)",
-          "vowel_pattern": "ร (r)",
+          "initial_consonant": "ตร (tr)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "trng"
@@ -528,7 +528,7 @@
     },
     {
       "id": "w_18_19",
-      "th": "ดา้ นหม้า",
+      "th": "ด้า นหม้า",
       "cz": "před",
       "sk": "pred",
       "en": "before",
@@ -536,7 +536,7 @@
       "skph": "dán ná",
       "syllables": [
         {
-          "raw_syllable": "ดา้",
+          "raw_syllable": "ด้า",
           "initial_consonant": "ด (d)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",

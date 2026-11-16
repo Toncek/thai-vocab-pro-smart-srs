@@ -51,8 +51,8 @@
       "syllables": [
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
@@ -94,7 +94,7 @@
       "syllables": [
         {
           "raw_syllable": "หม้อ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "้",
@@ -102,8 +102,8 @@
         },
         {
           "raw_syllable": "กรอง",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "รอ (ró)",
+          "initial_consonant": "กร (kr)",
+          "vowel_pattern": "อ (ró)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
           "transcribed_syllable": "króng"
@@ -330,7 +330,7 @@
     },
     {
       "id": "w_73_9",
-      "th": "หม้อนํ้า",
+      "th": "หม้อน้ำ",
       "cz": "chladič (auta)",
       "sk": "chladič (autá)",
       "en": "radiator (cars)",
@@ -339,14 +339,14 @@
       "syllables": [
         {
           "raw_syllable": "หม้อ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "mó"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -357,7 +357,7 @@
     },
     {
       "id": "w_73_10",
-      "th": "ฝาหม้อนํ้า",
+      "th": "ฝาหม้อน้ำ",
       "cz": "víčko chladiče",
       "sk": "kryt chladiča",
       "en": "radiator cap",
@@ -374,14 +374,14 @@
         },
         {
           "raw_syllable": "หม้อ",
-          "initial_consonant": "ม (m)",
+          "initial_consonant": "หม (m)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "mó"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -392,7 +392,7 @@
     },
     {
       "id": "w_73_11",
-      "th": "สายวัดนํ้ามันเครื่อง",
+      "th": "สายวัดน้ำมันเครื่อง",
       "cz": "měrka oleje",
       "sk": "merka oleja",
       "en": "oil gauge",
@@ -416,7 +416,7 @@
           "transcribed_syllable": "vat"
         },
         {
-          "raw_syllable": "นํ้า",
+          "raw_syllable": "น้ำ",
           "initial_consonant": "น (n)",
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
@@ -433,8 +433,8 @@
         },
         {
           "raw_syllable": "เครื่อง",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "เรือ (érü)",
+          "initial_consonant": "คร (khr)",
+          "vowel_pattern": "เ-ือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"

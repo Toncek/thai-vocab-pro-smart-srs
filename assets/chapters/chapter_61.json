@@ -67,8 +67,8 @@
         },
         {
           "raw_syllable": "คลาน",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ลา (lá)",
+          "initial_consonant": "คล (khl)",
+          "vowel_pattern": "า (lá)",
           "final_consonant": "น (n)",
           "tone_mark": "",
           "transcribed_syllable": "khlán"
@@ -85,20 +85,20 @@
       "skph": "džarakhé",
       "syllables": [
         {
-          "raw_syllable": "จร",
+          "raw_syllable": "จ",
           "initial_consonant": "จ (dž)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "džon"
+          "transcribed_syllable": "dža"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
+          "raw_syllable": "ระ",
+          "initial_consonant": "ร (r)",
           "vowel_pattern": "ะ",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "ra"
         },
         {
           "raw_syllable": "เข้",
@@ -191,9 +191,9 @@
       "syllables": [
         {
           "raw_syllable": "กร",
-          "initial_consonant": "ก (k)",
+          "initial_consonant": "กร (kr)",
           "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "kon"
         },
@@ -226,15 +226,15 @@
       "syllables": [
         {
           "raw_syllable": "ปลา",
-          "initial_consonant": "ป (p)",
+          "initial_consonant": "ปล (pl)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ล (n)",
+          "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "pán"
         },
         {
           "raw_syllable": "ไหล",
-          "initial_consonant": "ล (l)",
+          "initial_consonant": "หล (l)",
           "vowel_pattern": "ไ (aj)",
           "final_consonant": "",
           "tone_mark": "",
@@ -342,8 +342,8 @@
         },
         {
           "raw_syllable": "กวด",
-          "initial_consonant": "ก (k)",
-          "vowel_pattern": "ว (ua)",
+          "initial_consonant": "กว (kw)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
           "transcribed_syllable": "kuat"
@@ -416,7 +416,7 @@
         {
           "raw_syllable": "อ๊อด",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "ด (t)",
           "tone_mark": "๊",
           "transcribed_syllable": "aot"

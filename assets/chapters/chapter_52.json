@@ -300,7 +300,7 @@
         {
           "raw_syllable": "ออก",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "อ (ó)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
           "transcribed_syllable": "aok"
