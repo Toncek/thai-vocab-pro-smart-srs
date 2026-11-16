@@ -16,7 +16,9 @@
       "anchorEmoji": "🐔",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Chicken"
     },
     {
       "char": "ข",
@@ -34,7 +36,9 @@
       "anchorEmoji": "🥚",
       "lookAlikeGroup": "group3",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Egg"
     },
     {
       "char": "ฃ",
@@ -49,10 +53,12 @@
       "anchorWordTh": "ขวด",
       "anchorMeaningSk": "Fľaša",
       "anchorMeaningCs": "Láhev",
-      "anchorEmoji": "ขวด",
+      "anchorEmoji": "🍾",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 4,
+      "anchorMeaningEn": "Bottle"
     },
     {
       "char": "ค",
@@ -70,7 +76,9 @@
       "anchorEmoji": "🐃",
       "lookAlikeGroup": "group2",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Water buffalo"
     },
     {
       "char": "ฅ",
@@ -88,7 +96,9 @@
       "anchorEmoji": "🧑",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Person"
     },
     {
       "char": "ฆ",
@@ -106,7 +116,9 @@
       "anchorEmoji": "🔔",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Bell"
     },
     {
       "char": "ง",
@@ -124,7 +136,9 @@
       "anchorEmoji": "🐍",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Snake"
     },
     {
       "char": "จ",
@@ -142,7 +156,9 @@
       "anchorEmoji": "🍽️",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Plate"
     },
     {
       "char": "ฉ",
@@ -160,7 +176,9 @@
       "anchorEmoji": "🎵",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 3,
+      "anchorMeaningEn": "Cymbals"
     },
     {
       "char": "ช",
@@ -178,7 +196,9 @@
       "anchorEmoji": "🐘",
       "lookAlikeGroup": "group3",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Elephant"
     },
     {
       "char": "ซ",
@@ -196,7 +216,9 @@
       "anchorEmoji": "⛓️",
       "lookAlikeGroup": "group3",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Chain"
     },
     {
       "char": "ฌ",
@@ -214,7 +236,9 @@
       "anchorEmoji": "🌳",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Tree"
     },
     {
       "char": "ญ",
@@ -232,7 +256,9 @@
       "anchorEmoji": "👩",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 3,
+      "anchorMeaningEn": "Woman"
     },
     {
       "char": "ฎ",
@@ -250,7 +276,9 @@
       "anchorEmoji": "👑",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 4,
+      "anchorMeaningEn": "Headdress"
     },
     {
       "char": "ฏ",
@@ -268,7 +296,9 @@
       "anchorEmoji": "🔱",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 4,
+      "anchorMeaningEn": "Goad / Spear"
     },
     {
       "char": "ฐ",
@@ -286,7 +316,9 @@
       "anchorEmoji": "🪑",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 4,
+      "anchorMeaningEn": "Pedestal"
     },
     {
       "char": "ฑ",
@@ -304,7 +336,9 @@
       "anchorEmoji": "💃",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Montho (dancer)"
     },
     {
       "char": "ฒ",
@@ -322,7 +356,9 @@
       "anchorEmoji": "👴",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Elder"
     },
     {
       "char": "ณ",
@@ -340,7 +376,9 @@
       "anchorEmoji": "🪒",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 3,
+      "anchorMeaningEn": "Novice monk"
     },
     {
       "char": "ด",
@@ -358,7 +396,9 @@
       "anchorEmoji": "👦",
       "lookAlikeGroup": "group2",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Child"
     },
     {
       "char": "ต",
@@ -376,7 +416,9 @@
       "anchorEmoji": "🐢",
       "lookAlikeGroup": "group2",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Turtle"
     },
     {
       "char": "ถ",
@@ -394,7 +436,9 @@
       "anchorEmoji": "🛍️",
       "lookAlikeGroup": "group5",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Bag"
     },
     {
       "char": "ท",
@@ -412,7 +456,9 @@
       "anchorEmoji": "🪖",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Soldier"
     },
     {
       "char": "ธ",
@@ -430,7 +476,9 @@
       "anchorEmoji": "🚩",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 3,
+      "anchorMeaningEn": "Flag"
     },
     {
       "char": "น",
@@ -448,7 +496,9 @@
       "anchorEmoji": "🐭",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Mouse"
     },
     {
       "char": "บ",
@@ -466,7 +516,9 @@
       "anchorEmoji": "🍃",
       "lookAlikeGroup": "group1",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Leaf"
     },
     {
       "char": "ป",
@@ -484,7 +536,9 @@
       "anchorEmoji": "🐟",
       "lookAlikeGroup": "group1",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Fish"
     },
     {
       "char": "ผ",
@@ -502,7 +556,9 @@
       "anchorEmoji": "🐝",
       "lookAlikeGroup": "group4",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Bee"
     },
     {
       "char": "ฝ",
@@ -520,7 +576,9 @@
       "anchorEmoji": "🥫",
       "lookAlikeGroup": "group4",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Lid"
     },
     {
       "char": "พ",
@@ -535,10 +593,12 @@
       "anchorWordTh": "พาน",
       "anchorMeaningSk": "Podnos",
       "anchorMeaningCs": "Podnos",
-      "anchorEmoji": "พาน",
+      "anchorEmoji": "🪷",
       "lookAlikeGroup": "group4",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Ceremonial tray"
     },
     {
       "char": "ฟ",
@@ -556,7 +616,9 @@
       "anchorEmoji": "🦷",
       "lookAlikeGroup": "group4",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Tooth"
     },
     {
       "char": "ภ",
@@ -574,7 +636,9 @@
       "anchorEmoji": "⛵",
       "lookAlikeGroup": "group5",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 2,
+      "anchorMeaningEn": "Sailboat"
     },
     {
       "char": "ม",
@@ -592,7 +656,9 @@
       "anchorEmoji": "🐴",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Horse"
     },
     {
       "char": "ย",
@@ -610,7 +676,9 @@
       "anchorEmoji": "👹",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Giant"
     },
     {
       "char": "ร",
@@ -628,7 +696,9 @@
       "anchorEmoji": "🛶",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Boat"
     },
     {
       "char": "ล",
@@ -646,7 +716,9 @@
       "anchorEmoji": "🐒",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Monkey"
     },
     {
       "char": "ว",
@@ -664,7 +736,9 @@
       "anchorEmoji": "💍",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 1,
+      "anchorMeaningEn": "Ring"
     },
     {
       "char": "ศ",
@@ -682,7 +756,9 @@
       "anchorEmoji": "⛺",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 3,
+      "anchorMeaningEn": "Pavilion"
     },
     {
       "char": "ษ",
@@ -700,7 +776,9 @@
       "anchorEmoji": "🧘",
       "lookAlikeGroup": "group1",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 3,
+      "anchorMeaningEn": "Hermit"
     },
     {
       "char": "ส",
@@ -718,7 +796,9 @@
       "anchorEmoji": "🐯",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Tiger"
     },
     {
       "char": "ห",
@@ -736,7 +816,9 @@
       "anchorEmoji": "🧰",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Pǐi fàak thǔng khâaw-sǎan hâi chǎn – Duch mi necháva vrece ryže",
-      "toneClass": "high"
+      "toneClass": "high",
+      "obecStage": 2,
+      "anchorMeaningEn": "Chest / Trunk"
     },
     {
       "char": "ฬ",
@@ -754,7 +836,9 @@
       "anchorEmoji": "🪁",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 4,
+      "anchorMeaningEn": "Kite"
     },
     {
       "char": "ฮ",
@@ -772,7 +856,9 @@
       "anchorEmoji": "🦉",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Nguu yài noon yùu na wát mo-lii-lôok – Veľký had spí v chráme",
-      "toneClass": "low"
+      "toneClass": "low",
+      "obecStage": 3,
+      "anchorMeaningEn": "Owl"
     },
     {
       "char": "อ",
@@ -790,7 +876,9 @@
       "anchorEmoji": "🛁",
       "lookAlikeGroup": "",
       "traiyangMnemonicHint": "Gai jik dek taai bon paak oong – Kura ďobe dieťa na okraji džbánu",
-      "toneClass": "mid"
+      "toneClass": "mid",
+      "obecStage": 1,
+      "anchorMeaningEn": "Basin"
     }
   ],
   "vowels": [
@@ -801,7 +889,8 @@
       "length": "short",
       "transcription": "a",
       "explanation": "Krátké A na konci",
-      "freq": 145
+      "freq": 145,
+      "obecStage": 1
     },
     {
       "char": "ั",
@@ -810,7 +899,8 @@
       "length": "short",
       "transcription": "a",
       "explanation": "Krátké A uprostřed slabiky",
-      "freq": 364
+      "freq": 364,
+      "obecStage": 2
     },
     {
       "char": "า",
@@ -819,7 +909,8 @@
       "length": "long",
       "transcription": "á",
       "explanation": "Dlouhé Á",
-      "freq": 912
+      "freq": 912,
+      "obecStage": 1
     },
     {
       "char": "ิ",
@@ -828,7 +919,8 @@
       "length": "short",
       "transcription": "i",
       "explanation": "Krátké I",
-      "freq": 210
+      "freq": 210,
+      "obecStage": 1
     },
     {
       "char": "ี",
@@ -837,7 +929,8 @@
       "length": "long",
       "transcription": "í",
       "explanation": "Dlouhé Í",
-      "freq": 296
+      "freq": 296,
+      "obecStage": 1
     },
     {
       "char": "ึ",
@@ -846,7 +939,8 @@
       "length": "short",
       "transcription": "u",
       "explanation": "Krátké U",
-      "freq": 21
+      "freq": 21,
+      "obecStage": 2
     },
     {
       "char": "ื",
@@ -855,7 +949,8 @@
       "length": "long",
       "transcription": "ú",
       "explanation": "Dlouhé Ú",
-      "freq": 125
+      "freq": 125,
+      "obecStage": 2
     },
     {
       "char": "ุ",
@@ -864,7 +959,8 @@
       "length": "short",
       "transcription": "u",
       "explanation": "Krátké U",
-      "freq": 100
+      "freq": 100,
+      "obecStage": 1
     },
     {
       "char": "ู",
@@ -873,7 +969,8 @@
       "length": "long",
       "transcription": "ú",
       "explanation": "Dlouhé Ú",
-      "freq": 153
+      "freq": 153,
+      "obecStage": 1
     },
     {
       "char": "เะ",
@@ -882,7 +979,8 @@
       "length": "short",
       "transcription": "e",
       "explanation": "Krátké E",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 2
     },
     {
       "char": "เ",
@@ -891,7 +989,8 @@
       "length": "long",
       "transcription": "é",
       "explanation": "Dlouhé É",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 1
     },
     {
       "char": "แะ",
@@ -900,7 +999,8 @@
       "length": "short",
       "transcription": "e",
       "explanation": "Krátké E",
-      "freq": 167
+      "freq": 167,
+      "obecStage": 2
     },
     {
       "char": "แ",
@@ -909,7 +1009,8 @@
       "length": "long",
       "transcription": "é",
       "explanation": "Dlouhé É",
-      "freq": 167
+      "freq": 167,
+      "obecStage": 1
     },
     {
       "char": "โะ",
@@ -918,7 +1019,8 @@
       "length": "short",
       "transcription": "o",
       "explanation": "Krátké O",
-      "freq": 125
+      "freq": 125,
+      "obecStage": 2
     },
     {
       "char": "โ",
@@ -927,7 +1029,8 @@
       "length": "long",
       "transcription": "ó",
       "explanation": "Dlouhé Ó",
-      "freq": 125
+      "freq": 125,
+      "obecStage": 1
     },
     {
       "char": "เาะ",
@@ -936,7 +1039,8 @@
       "length": "short",
       "transcription": "o",
       "explanation": "Krátké O",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 2
     },
     {
       "char": "อ",
@@ -945,7 +1049,8 @@
       "length": "long",
       "transcription": "ó",
       "explanation": "Dlouhé Ó",
-      "freq": 529
+      "freq": 529,
+      "obecStage": 2
     },
     {
       "char": "ำ",
@@ -954,7 +1059,8 @@
       "length": "short",
       "transcription": "am",
       "explanation": "AM",
-      "freq": 4
+      "freq": 4,
+      "obecStage": 1
     },
     {
       "char": "ํ",
@@ -963,7 +1069,8 @@
       "length": "short",
       "transcription": "am",
       "explanation": "AM (část)",
-      "freq": 83
+      "freq": 83,
+      "obecStage": 4
     },
     {
       "char": "ไ",
@@ -972,7 +1079,8 @@
       "length": "short",
       "transcription": "aj",
       "explanation": "AJ",
-      "freq": 119
+      "freq": 119,
+      "obecStage": 1
     },
     {
       "char": "ใ",
@@ -981,7 +1089,8 @@
       "length": "short",
       "transcription": "aj",
       "explanation": "AJ",
-      "freq": 52
+      "freq": 52,
+      "obecStage": 1
     },
     {
       "char": "เา",
@@ -990,7 +1099,8 @@
       "length": "short",
       "transcription": "ao",
       "explanation": "AO",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "เียะ",
@@ -999,7 +1109,8 @@
       "length": "short",
       "transcription": "ija",
       "explanation": "Krátké IJA",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "เีย",
@@ -1008,7 +1119,8 @@
       "length": "long",
       "transcription": "ia",
       "explanation": "Dlouhé IA",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "เือะ",
@@ -1017,7 +1129,8 @@
       "length": "short",
       "transcription": "uja",
       "explanation": "Krátké UJA",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "เือ",
@@ -1026,7 +1139,8 @@
       "length": "long",
       "transcription": "úa",
       "explanation": "Dlouhé ÚA",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "ือ",
@@ -1035,7 +1149,8 @@
       "length": "long",
       "transcription": "ü",
       "explanation": "Ü",
-      "freq": 125
+      "freq": 125,
+      "obecStage": 3
     },
     {
       "char": "ัวะ",
@@ -1044,7 +1159,8 @@
       "length": "short",
       "transcription": "ua",
       "explanation": "Krátké UA",
-      "freq": 364
+      "freq": 364,
+      "obecStage": 3
     },
     {
       "char": "ัว",
@@ -1053,7 +1169,8 @@
       "length": "long",
       "transcription": "úa",
       "explanation": "Dlouhé ÚA",
-      "freq": 364
+      "freq": 364,
+      "obecStage": 3
     },
     {
       "char": "ว",
@@ -1062,7 +1179,8 @@
       "length": "long",
       "transcription": "ua",
       "explanation": "UA (skryté)",
-      "freq": 296
+      "freq": 296,
+      "obecStage": 2
     },
     {
       "char": "เิ",
@@ -1071,7 +1189,8 @@
       "length": "long",
       "transcription": "ö",
       "explanation": "Ö",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 3
     },
     {
       "char": "เอา",
@@ -1080,7 +1199,8 @@
       "length": "short",
       "transcription": "ao",
       "explanation": "AO",
-      "freq": 460
+      "freq": 460,
+      "obecStage": 4
     }
   ],
   "script_modules": [

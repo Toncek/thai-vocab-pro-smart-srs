@@ -15,30 +15,28 @@
 
 ---
 
-## 1. Active & Needs-Verification Bugs (`7` Remaining)
+## 1. Active Bugs (`5` Remaining)
 
 ### Defect Status Summary (`33` Total Tracked)
 
-| Priority | Active (`OPEN` / `PARTIAL` / `INVESTIGATE`) | Closed (`FIXED`) | Total |
+| Priority | Active (`OPEN` / `PARTIAL`) | Closed (`FIXED`) | Total |
 |---|---|---|---|
-| **P0** | 2 (`1 OPEN`, `1 INVESTIGATE`) | 1 | 3 |
+| **P0** | 1 (`1 OPEN`) | 2 | 3 |
 | **P1** | 1 (`1 OPEN`) | 7 | 8 |
 | **P2** | 3 (`2 OPEN`, `1 PARTIAL`) | 7 | 10 |
-| **P3** | 1 (`1 INVESTIGATE`) | 1 | 2 |
+| **P3** | 0 | 2 | 2 |
 | **Baseline Closed (`BUG-024..033`)** | 0 | 10 | 10 |
-| **Total** | **7** | **26** | **33** |
+| **Total** | **5** | **28** | **33** |
 
-### Active / Needs-Verification Defect Table
+### Active Defect Table
 
 | ID | Pri | Status | Title | Origin ID(s) | Linked Task |
 |---|---|---|---|---|---|
 | **BUG-001** | P0 | `OPEN` | 319 of 320 story scenes in `assets/story_curriculum.json` lack narrative content | Audit A `BUG-004` | `TASK-009` |
-| **BUG-003** | P0 | `INVESTIGATE` | Release APK parity for Adventure Map & Alphabet Studio tabs unverified on device | Audit B `BUG-004` | `TASK-027` |
 | **BUG-011** | P1 | `OPEN` | 33 Private-Use Area glyphs (`U+F706`, etc.) & upstream phonetic warning edge cases remain | Audit A `BUG-014`, Audit B `BUG-014` | `TASK-017` |
 | **BUG-015** | P2 | `OPEN` | Chapter 23 contains only 2 vocabulary words, weakening 4-node batching & distractors | Audit A `BUG-012` | `TASK-016` |
 | **BUG-016** | P2 | `OPEN` | Seven chapters share identical generic sentence sets | Audit A `BUG-013` | `TASK-016` |
 | **BUG-021** | P2 | `PARTIAL` | Remaining hardware/network service unit wrappers (`SoundEffectsService`, `GoogleAuthService`; core services, `SmartStudyViewModel`, and tracing modal consolidation done) | Audit B `BUG-015` | `TASK-022` |
-| **BUG-022** | P3 | `INVESTIGATE` | Confirm release APK builds suppress `DEBUG` ribbon | Audit A `BUG-020` | `TASK-027` |
 
 > *Note on Product Feature Gaps from Audit A:* Legacy Audit A `BUG-022` (no illustrated vocabulary reference) and `BUG-023` (speaking/pronunciation practice hidden from primary UX) are tracked as exploratory product roadmap tasks (`TASK-025`, `TASK-026`) rather than code defects.
 
@@ -49,10 +47,6 @@
 #### BUG-001 — 319 of 320 Story Scenes Lack Narrative Content (`P0`, `OPEN`)
 - **Evidence:** Python check on `assets/story_curriculum.json` confirms 320 scene shells exist, but only `ch01_node0_arrival_greeting` has dialogue (`2` lines, `1` question, `2` choices, `1` artifact).
 - **Task:** `TASK-009`.
-
-#### BUG-003 — Release APK Tab Parity Needs Device Verification (`P0`, `INVESTIGATE`)
-- **Evidence:** Source navigation renders Adventure Map and Alphabet Studio cleanly in unit/static checks; Audit B reported blank/missing tabs in an older release build. Cannot confirm/refute without running `flutter build apk --release` on device.
-- **Task:** `TASK-027`.
 
 #### BUG-011 — 33 Private-Use Area Glyphs & Phonetic Edge Warnings (`P1`, `OPEN`)
 - **Evidence:** `docs/PUA_GLYPH_REPORT.json` records `33` PUA codepoints (including `U+F706` in `chapter_19.json`, `chapter_26.json`, `chapter_27.json`, `chapter_31.json`, `chapter_32.json`).
@@ -70,19 +64,16 @@
 - **Evidence:** Core services (`AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`) verified in `test/services/core_services_unit_test.dart` (`TASK-022`), `SmartStudyViewModel` verified in `test/view_models/smart_study_view_model_test.dart` (`TASK-023`), and Alphabet Studio tracing modal actions consolidated (`TASK-001` done). Status is `PARTIAL` because hardware/network service wrappers (`SoundEffectsService`, `GoogleAuthService` in `TASK-022`) remain.
 - **Task:** `TASK-022` (`TASK-001` closed).
 
-#### BUG-022 — Release APK DEBUG Ribbon Verification (`P3`, `INVESTIGATE`)
-- **Evidence:** Confirm release APK builds suppress `DEBUG` ribbon on physical device.
-- **Task:** `TASK-027`.
-
 ---
 
 ## 2. Verified Fixed Bugs (Closed)
 
-These findings have been verified fixed directly in source code (`2026-11-13`) and should not be re-filed unless a regression occurs:
+These findings have been verified fixed directly in source code (`2026-11-13`) and on-device via ADB (`SM-S901B`), and should not be re-filed unless a regression occurs:
 
 | ID | Former ID(s) | Fixed Defect | Verified Code Evidence |
 |---|---|---|---|
 | **BUG-002** | Audit A `BUG-006` | Lesson screen renders blank `SizedBox.shrink()` fallback on unmapped/null branch | `lib/ui/screens/game_lesson_screen.dart:368-391` renders `AppTexts.unsupportedLessonStep` recoverable UI with continue button instead of blank `SizedBox.shrink()`; verified in `test/ui/lesson_recovery_theme_test.dart` |
+| **BUG-003** | Audit B `BUG-004` | Release APK parity for Adventure Map & Alphabet Studio tabs unverified on device | Verified on physical device Samsung Galaxy S22 (`SM-S901B` at `192.168.1.102:36779`) via ADB using `flutter build apk --release`; verified non-debuggable `flags`, clean rendering across all tabs, and zero logcat exceptions (`TASK-027`) |
 | **BUG-004** | Audit A `BUG-005` | Incomplete `AppTheme.darkTheme` (`displayMedium` omitted) breaks tone-game readability | `lib/ui/theme/app_theme.dart:319-360` uses `ThemeData.dark().textTheme` and defines `displayMedium`, `displaySmall`, `headlineMedium`, `titleMedium`, `bodySmall`, etc.; verified in `test/ui/lesson_recovery_theme_test.dart` |
 | **BUG-005** | Audit A `BUG-007` | Sentence SRS (`SentenceProgress`) does not govern `SentenceQuestion` selection | `lib/ui/view_models/game_lesson_view_model.dart` prioritizes due `SentenceProgress`, then new sentences, excluding hidden entries; verified in `test/view_models/game_lesson_view_model_test.dart` |
 | **BUG-006** | Audit A `BUG-008` | `MultiTurnDialogueRunner` commits `storyService.completeNode()` directly | `lib/ui/widgets/games/multi_turn_dialogue_runner.dart:111` delegates completion via `onAnswer(true)`; node completion committed atomically in `GameLessonViewModel.submitAnswer`; verified in `test/story_encounter_ui_test.dart` |
@@ -97,6 +88,7 @@ These findings have been verified fixed directly in source code (`2026-11-13`) a
 | **BUG-018** | Audit A `BUG-016` | Raw exception strings (`Error: $err` / `err.toString()`) shown in lesson & study error UI | `lib/ui/screens/game_lesson_screen.dart` and `lib/ui/screens/smart_study_screen.dart` render localized `AppTexts.lessonLoadError` / `studyLoadError` with Retry/Back controls; verified in `test/ui/lesson_recovery_theme_test.dart` |
 | **BUG-019** | Audit A `BUG-019`, Audit B `BUG-011` | Duplicate `FlashcardWidget` & parallel `lib/widgets/` tree | Unified `FlashcardWidget` in `lib/ui/widgets/flashcard_widget.dart`, consolidated all remaining `lib/widgets/` files into `lib/ui/widgets/` and `lib/ui/widgets/drills/`, removed `lib/widgets/`, and removed dormant `PaywallScreen` hooks (`TASK-019`, `TASK-020`) |
 | **BUG-020** | Audit B `BUG-009` | `CharacterTracingWidget` heuristic start points & missing per-glyph stroke paths | `lib/data/models/thai_stroke_guide.dart` (`ThaiStrokeGuides`) provides curated waypoint paths for all 44 consonants, vowels, diacritics, and tone marks; `lib/ui/widgets/games/character_tracing_widget.dart` renders numbered starts, dashed paths, arrows, and Alphabet Studio modal consolidates header/actions (`lib/ui/screens/tabs/alphabet_studio_tab.dart`); verified in `test/ui/games_and_tracing_test.dart` & `test/ui/alphabet_studio_tab_test.dart` |
+| **BUG-022** | Audit A `BUG-020` | Confirm release APK builds suppress `DEBUG` ribbon | Verified on physical device Samsung Galaxy S22 (`SM-S901B` at `192.168.1.102:36779`) via ADB using `flutter build apk --release`; verified non-debuggable `flags`, zero `DEBUG` banner on screen, zero logcat exceptions (`TASK-027`) |
 | **BUG-023** | Audit A `BUG-021` | `MatchPairsGame` leaves excessive unused vertical space on taller screens | `lib/ui/widgets/games/match_pairs_game.dart` centers content via `LayoutBuilder` + `ConstrainedBox(minHeight)` + `SingleChildScrollView` without overflow at `360x640`; verified in `test/ui/games_and_tracing_test.dart` |
 | **BUG-024** | Audit A `BUG-001` | Legacy sentence reconciliation skipped at startup | `lib/main.dart:77-90` (`legacy_sentences_reconciled_v6` + `reconcileLegacySentences()`) |
 | **BUG-025** | Audit A `BUG-002` | Opening reference sheets granted reading mastery | `_markMastered()` removed in `alphabet_studio_tab.dart`; `_ReadingRecallQuiz` added |

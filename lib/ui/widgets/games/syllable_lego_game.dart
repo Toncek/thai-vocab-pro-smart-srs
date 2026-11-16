@@ -5,9 +5,10 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/widgets/phonetic_reveal_text.dart';
 
 class SyllableLegoGame extends ConsumerStatefulWidget {
   final List<Word>? chapterWords;
@@ -376,17 +377,19 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                     style: TextStyle(
                         fontSize: 18, color: context.themeTextSecondary),
                   ),
-                if ((ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ??
-                        true) &&
-                    widget.word != null) ...[
+                if (widget.word != null) ...[
                   const SizedBox(height: 4),
-                  Text(
-                    '(${_targetSyllable.transcribedSyllable.isNotEmpty ? _targetSyllable.transcribedSyllable : (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)})',
-                    textAlign: TextAlign.center,
+                  PhoneticRevealText(
+                    text:
+                        '(${_targetSyllable.transcribedSyllable.isNotEmpty ? _targetSyllable.transcribedSyllable : (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)})',
+                    stage: ScriptCurriculumService.stageForChapter(
+                        widget.word!.chapterId),
+                    allowPeekWhenDisabled: false,
                     style: TextStyle(
                         fontSize: 16,
                         color: context.themeTextSecondary,
                         fontStyle: FontStyle.italic),
+                    textAlign: TextAlign.center,
                   ),
                 ],
                 if (_allSyllables.length > 1) ...[

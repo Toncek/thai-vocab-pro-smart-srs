@@ -9,6 +9,7 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/match_pairs_game.dart';
 import 'package:thajcina/ui/widgets/games/listening_ears_game.dart';
+import 'package:thajcina/ui/widgets/games/story_encounter_game.dart';
 import 'package:thajcina/ui/widgets/games/word_intro_card.dart';
 import 'package:thajcina/ui/widgets/victory_summary_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
@@ -936,6 +937,226 @@ void main() {
     expect(find.text('Preskočiť'), findsNothing);
     expect(find.text('Zmazať'), findsOneWidget);
     expect(find.text('Skontrolovať'), findsOneWidget);
+  });
+
+  testWidgets(
+      'WordIntroCard Stage 1 shows phonetics immediately vs Stage 3 tap-to-peek reveal',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    const stage1Word = Word(
+      id: 1,
+      chapterId: 1,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+    const stage3Word = Word(
+      id: 2,
+      chapterId: 16,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+
+    // Stage 1 (chapterId: 1)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: WordIntroCard(
+              word: stage1Word,
+              onContinue: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
+
+    // Stage 3 (chapterId: 16)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: WordIntroCard(
+              word: stage3Word,
+              onContinue: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsOneWidget);
+    expect(find.text('ko kai'), findsNothing);
+
+    // Tap to peek
+    await tester.tap(find.byKey(const Key('phonetic_peek_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
+  });
+
+  testWidgets(
+      'StoryEncounterGame Stage 1 shows phonetics immediately vs Stage 3 tap-to-peek reveal',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    const stage1Word = Word(
+      id: 1,
+      chapterId: 1,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+    const stage3Word = Word(
+      id: 2,
+      chapterId: 16,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+
+    // Stage 1 (chapterId: 1)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: StoryEncounterGame(
+              word: stage1Word,
+              chapterWords: const [stage1Word],
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
+
+    // Stage 3 (chapterId: 16)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: StoryEncounterGame(
+              word: stage3Word,
+              chapterWords: const [stage3Word],
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsOneWidget);
+    expect(find.text('ko kai'), findsNothing);
+
+    // Tap to peek
+    await tester.tap(find.byKey(const Key('phonetic_peek_button')));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
+  });
+
+  testWidgets(
+      'MatchPairsGame Stage 1 shows phonetics immediately vs Stage 3 tap-to-peek reveal',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    const stage1Word = Word(
+      id: 1,
+      chapterId: 1,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+    const stage3Word = Word(
+      id: 2,
+      chapterId: 16,
+      th: 'ก',
+      cz: 'Ahoj',
+      sk: 'Ahoj',
+      czph: 'ko kai',
+      skph: 'ko kai',
+      en: '',
+    );
+
+    // Stage 1 (chapterId: 1)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: MatchPairsGame(
+              word: stage1Word,
+              chapterWords: const [stage1Word],
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
+
+    // Stage 3 (chapterId: 16)
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: MatchPairsGame(
+              word: stage3Word,
+              chapterWords: const [stage3Word],
+              onAnswer: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsOneWidget);
+    expect(find.text('ko kai'), findsNothing);
+
+    // Tap to peek
+    await tester.tap(find.byKey(const Key('phonetic_peek_button')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+    expect(find.text('ko kai'), findsOneWidget);
   });
 }
 

@@ -8,7 +8,9 @@ import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'dart:math';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
+import 'package:thajcina/ui/widgets/phonetic_reveal_text.dart';
 import 'package:thajcina/ui/widgets/games/multi_turn_dialogue_runner.dart';
 
 class StoryEncounterGame extends ConsumerStatefulWidget {
@@ -39,7 +41,6 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
     with SingleTickerProviderStateMixin {
   bool _audioPlayed = false;
   List<String> _choices = [];
-  bool _showHint = false;
 
   bool _isAnswered = false;
   bool _isCorrect = false;
@@ -61,7 +62,6 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
     super.didUpdateWidget(oldWidget);
     if (widget.word.id != oldWidget.word.id) {
       _audioPlayed = false;
-      _showHint = false;
       _isAnswered = false;
       _isCorrect = false;
       _selectedChoice = null;
@@ -232,39 +232,20 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                     ),
                   ],
                 ),
-                if (ref
-                        .watch(appSettingsStateProvider)
-                        .value
-                        ?.showPhoneticsInGames ??
-                    true) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.word.skph.isNotEmpty
-                        ? widget.word.skph
-                        : widget.word.czph,
-                    style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.grey,
-                        fontStyle: FontStyle.italic),
-                  ),
-                ] else if (_showHint || widget.word.chapterId <= 15) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    widget.word.skph.isNotEmpty
-                        ? widget.word.skph
-                        : widget.word.czph,
-                    style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.grey,
-                        fontStyle: FontStyle.italic),
-                  ),
-                ] else ...[
-                  TextButton(
-                    onPressed: () => setState(() => _showHint = true),
-                    child:
-                        Text(AppTexts.showHintGame(ref.read(languageProvider))),
-                  ),
-                ]
+                const SizedBox(height: 8),
+                PhoneticRevealText(
+                  text: widget.word.skph.isNotEmpty
+                      ? widget.word.skph
+                      : widget.word.czph,
+                  stage: ScriptCurriculumService.stageForChapter(
+                      widget.word.chapterId),
+                  allowPeekWhenDisabled: false,
+                  style: const TextStyle(
+                      fontSize: 18,
+                      color: Colors.grey,
+                      fontStyle: FontStyle.italic),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),

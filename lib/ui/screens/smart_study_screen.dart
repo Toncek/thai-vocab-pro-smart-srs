@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
 import 'package:thajcina/ui/view_models/smart_study_view_model.dart';
 import 'package:thajcina/utils/language_helper.dart';
@@ -164,6 +165,8 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                     word: currentWord,
                                     isFlipped: state.isFlipped,
                                     onTap: () => viewModel.flipCard(),
+                                    stage: ScriptCurriculumService.stageForChapter(
+                                        currentWord.chapterId),
                                   ),
                                   if (currentItem.type ==
                                           QueueItemType.newCard &&

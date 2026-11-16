@@ -471,11 +471,64 @@ class ScriptCurriculumService {
     },
   ];
 
-  int getUnlockedStageForChapter(int chapterId, Set<String> completedNodes) {
+  static const Map<String, int> consonantObecStages = {
+    'ก': 1, 'จ': 1, 'ด': 1, 'ต': 1, 'บ': 1, 'ป': 1, 'อ': 1,
+    'ง': 1, 'น': 1, 'ม': 1, 'ย': 1, 'ร': 1, 'ล': 1, 'ว': 1,
+    'ข': 2, 'ค': 2, 'ช': 2, 'ซ': 2, 'ถ': 2, 'ท': 2,
+    'พ': 2, 'ฟ': 2, 'ผ': 2, 'ฝ': 2, 'ภ': 2, 'ส': 2, 'ห': 2,
+    'ฉ': 3, 'ธ': 3, 'ศ': 3, 'ษ': 3, 'ฮ': 3, 'ณ': 3, 'ญ': 3,
+    'ฃ': 4, 'ฅ': 4, 'ฆ': 4, 'ฌ': 4, 'ฎ': 4, 'ฏ': 4,
+    'ฐ': 4, 'ฑ': 4, 'ฒ': 4, 'ฬ': 4,
+  };
+
+  static const Map<String, int> vowelObecStages = {
+    'ะ': 1, 'า': 1, 'ิ': 1, 'ี': 1, 'ุ': 1, 'ู': 1,
+    'เ': 1, 'แ': 1, 'โ': 1, 'ไ': 1, 'ใ': 1, 'ำ': 1,
+    '-ะ': 1, '-า': 1, '-ิ': 1, '-ี': 1, '-ุ': 1, '-ู': 1,
+    'เ-': 1, 'แ-': 1, 'โ-': 1, 'ไ-': 1, 'ใ-': 1,
+    'ั': 2, 'เะ': 2, 'แะ': 2, 'โะ': 2, 'เาะ': 2, 'อ': 2, 'ึ': 2, 'ื': 2, 'ว': 2,
+    'เ-ะ': 2, 'แ-ะ': 2, 'โ-ะ': 2, 'เ-าะ': 2, '-อ': 2, '-ึ': 2, '-ือ': 2,
+    'เา': 3, 'เียะ': 3, 'เีย': 3, 'เือะ': 3, 'เือ': 3, 'ือ': 3, 'ัวะ': 3, 'ัว': 3, 'เิ': 3,
+    'เ-า': 3, 'เอียะ': 3, 'เอีย': 3, 'เอือะ': 3, 'เอือ': 3, 'อัวะ': 3, 'อัว': 3, 'เ-อะ': 3, 'เ-อ': 3,
+    'ํ': 4, 'เอา': 4, 'ฤ': 4, 'ฤๅ': 4, 'ฦ': 4, 'ฦๅ': 4,
+  };
+
+  /// Canonical OBEC stage (1..4) for a chapter ID.
+  static int stageForChapter(int chapterId) {
     if (chapterId <= 5) return 1; // Stage 1 (Core Mid-Class Anchors)
     if (chapterId <= 15) return 2; // Stage 2 (Acoustic Contrast & Look-Alike)
     if (chapterId <= 30) return 3; // Stage 3 (Spatial Synthesis & Jaek Look)
     return 4; // Stage 4 (Contextual Fluency & Exceptions)
+  }
+
+  /// Canonical OBEC stage (1..4) for a Thai consonant or vowel character.
+  static int stageForElement(String char, {ScriptCurriculum? curriculum}) {
+    if (curriculum != null) {
+      for (final c in curriculum.consonants) {
+        if (c.char == char) return c.obecStage;
+      }
+      for (final v in curriculum.vowels) {
+        if (v.char == char) return v.obecStage;
+      }
+    }
+    return consonantObecStages[char] ?? vowelObecStages[char] ?? 1;
+  }
+
+  int getUnlockedStageForChapter(int chapterId, Set<String> completedNodes) {
+    return stageForChapter(chapterId);
+  }
+
+  bool isStageUnlocked(int elementStage, int unlockedStage) {
+    return elementStage <= unlockedStage;
+  }
+
+  List<ScriptConsonant> getConfusableConsonants(
+    String targetChar,
+    List<ScriptConsonant> allConsonants,
+  ) {
+    final peers = getConfusablePairsForPractice([targetChar]).toSet();
+    if (peers.isEmpty) return const [];
+    return allConsonants.where((c) => peers.contains(c.char)).toList();
   }
 
   List<String> getConfusablePairsForPractice(List<String> targetChars) {
@@ -511,8 +564,9 @@ class ScriptCurriculumService {
   static ScriptCurriculum getFallbackCurriculum() {
     final service = ScriptCurriculumService();
     final consList = service.consonants.map((c) {
+      final ch = c['char'] ?? '';
       return ScriptConsonant(
-        char: c['char'] ?? '',
+        char: ch,
         name: c['name'] ?? '',
         meaning: '',
         consonantClass: c['class'] ?? 'stredná',
@@ -521,18 +575,21 @@ class ScriptCurriculumService {
         hint: c['tip'] ?? '',
         explanation: c['tip'] ?? '',
         freq: 100,
+        obecStage: consonantObecStages[ch] ?? 1,
       );
     }).toList();
 
     final vowList = service.vowels.map((v) {
+      final ch = v['char'] ?? '';
       return ScriptVowel(
-        char: v['char'] ?? '',
+        char: ch,
         name: v['char'] ?? '',
         type: v['length'] ?? '',
         transcription: v['phonetic'] ?? '',
         explanation:
             '${v['length'] ?? ''} samohláska, pozícia: ${v['position'] ?? ''}',
         freq: 100,
+        obecStage: vowelObecStages[ch] ?? 1,
       );
     }).toList();
 

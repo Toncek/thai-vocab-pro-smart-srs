@@ -5,6 +5,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
@@ -33,6 +34,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   late List<String> _targetWords;
   late List<String> _availableWords;
   final List<String> _selectedWords = [];
+  bool _phoneticRevealed = false;
 
   String get _thaiText => widget.sentence?.th ?? widget.word?.th ?? '';
 
@@ -40,6 +42,17 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   void initState() {
     super.initState();
     _setupGame();
+  }
+
+  @override
+  void didUpdateWidget(covariant SentenceWordBankGame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.word?.id != oldWidget.word?.id ||
+        widget.sentence?.id != oldWidget.sentence?.id) {
+      _phoneticRevealed = false;
+      _selectedWords.clear();
+      _setupGame();
+    }
   }
 
   String _getPhonetic(String thaiSegment) {
@@ -136,6 +149,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
 
     final showPhonetics =
         ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
+    final stage = ScriptCurriculumService.stageForChapter(
+        widget.word?.chapterId ?? widget.sentence?.chapterId ?? 1);
 
     return Column(
       children: [
@@ -191,6 +206,14 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
           ),
         ),
         const Spacer(),
+        if (showPhonetics && stage >= 3 && !_phoneticRevealed) ...[
+          ActionChip(
+            key: const Key('phonetic_peek_button'),
+            label: Text(AppTexts.tapToPeekHint(lang)),
+            onPressed: () => setState(() => _phoneticRevealed = true),
+          ),
+          const SizedBox(height: 12),
+        ],
         Container(
           width: double.infinity,
           constraints: const BoxConstraints(minHeight: 80),
@@ -220,7 +243,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(seg, style: const TextStyle(fontSize: 18)),
-                          if (showPhonetics)
+                          if (showPhonetics && (stage < 3 || _phoneticRevealed))
                             Text(_getPhonetic(seg),
                                 style: const TextStyle(
                                     fontSize: 10, color: Colors.grey)),
@@ -247,7 +270,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(seg, style: const TextStyle(fontSize: 18)),
-                  if (showPhonetics)
+                  if (showPhonetics && (stage < 3 || _phoneticRevealed))
                     Text(_getPhonetic(seg),
                         style:
                             const TextStyle(fontSize: 10, color: Colors.grey)),

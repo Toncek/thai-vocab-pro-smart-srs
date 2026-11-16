@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 
@@ -35,6 +36,12 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
   String? _mismatchThai;
   String? _mismatchLocal;
   late AnimationController _shakeController;
+  bool _phoneticRevealed = false;
+
+  int get _stage =>
+      ScriptCurriculumService.stageForChapter(widget.word.chapterId);
+  bool get _showPhonetics =>
+      ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
 
   @override
   void initState() {
@@ -55,6 +62,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
       _selectedLocal = null;
       _mismatchThai = null;
       _mismatchLocal = null;
+      _phoneticRevealed = false;
       _setupGame();
     }
   }
@@ -195,7 +203,18 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                       fontSize: 24, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 20),
+                if (_showPhonetics && _stage >= 3 && !_phoneticRevealed) ...[
+                  const SizedBox(height: 12),
+                  ActionChip(
+                    key: const Key('phonetic_peek_button'),
+                    label: Text(AppTexts.tapToPeekHint(
+                        ref.watch(languageProvider))),
+                    onPressed: () => setState(() => _phoneticRevealed = true),
+                  ),
+                  const SizedBox(height: 8),
+                ] else ...[
+                  const SizedBox(height: 20),
+                ],
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -333,11 +352,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
               ],
             ),
             if (isThai &&
-                (ref
-                        .watch(appSettingsStateProvider)
-                        .value
-                        ?.showPhoneticsInGames ??
-                    true)) ...[
+                _showPhonetics &&
+                (_stage < 3 || _phoneticRevealed)) ...[
               const SizedBox(height: 4),
               Text(
                 _getPhonetic(text),

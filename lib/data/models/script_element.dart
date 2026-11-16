@@ -12,9 +12,11 @@ class ScriptConsonant {
   final String anchorWordTh;
   final String anchorMeaningSk;
   final String anchorMeaningCs;
+  final String anchorMeaningEn;
   final String anchorEmoji;
   final String lookAlikeGroup;
   final String traiyangMnemonicHint;
+  final int obecStage;
 
   ScriptConsonant({
     required this.char,
@@ -30,9 +32,11 @@ class ScriptConsonant {
     this.anchorWordTh = '',
     this.anchorMeaningSk = '',
     this.anchorMeaningCs = '',
+    this.anchorMeaningEn = '',
     this.anchorEmoji = '',
     this.lookAlikeGroup = '',
     this.traiyangMnemonicHint = '',
+    this.obecStage = 1,
   });
 
   factory ScriptConsonant.fromJson(Map<String, dynamic> json) {
@@ -50,10 +54,30 @@ class ScriptConsonant {
       anchorWordTh: json['anchorWordTh'] as String? ?? '',
       anchorMeaningSk: json['anchorMeaningSk'] as String? ?? '',
       anchorMeaningCs: json['anchorMeaningCs'] as String? ?? '',
+      anchorMeaningEn: json['anchorMeaningEn'] as String? ?? '',
       anchorEmoji: json['anchorEmoji'] as String? ?? '',
       lookAlikeGroup: json['lookAlikeGroup'] as String? ?? '',
       traiyangMnemonicHint: json['traiyangMnemonicHint'] as String? ?? '',
+      obecStage: ((json['obecStage'] as num?)?.toInt() ?? 1).clamp(1, 4),
     );
+  }
+
+  /// Localized Gor Gai anchor meaning across Slovak, Czech, and English.
+  String localizedAnchorMeaning(String lang) {
+    final normalized = lang.toLowerCase();
+    if (normalized == 'en') {
+      if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
+    } else if (normalized == 'cs' ||
+        normalized == 'cz' ||
+        normalized == 'czph') {
+      if (anchorMeaningCs.isNotEmpty) return anchorMeaningCs;
+    } else if (anchorMeaningSk.isNotEmpty) {
+      return anchorMeaningSk;
+    }
+    if (anchorMeaningCs.isNotEmpty) return anchorMeaningCs;
+    if (anchorMeaningSk.isNotEmpty) return anchorMeaningSk;
+    if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
+    return meaning;
   }
 
   String localizedClass(String lang) {
@@ -119,6 +143,11 @@ class ScriptVowel {
   final String transcription;
   final String explanation;
   final int freq;
+  final int obecStage;
+  final String anchorWordTh;
+  final String anchorMeaningSk;
+  final String anchorMeaningCs;
+  final String anchorMeaningEn;
 
   ScriptVowel({
     required this.char,
@@ -127,6 +156,11 @@ class ScriptVowel {
     required this.transcription,
     required this.explanation,
     required this.freq,
+    this.obecStage = 1,
+    this.anchorWordTh = '',
+    this.anchorMeaningSk = '',
+    this.anchorMeaningCs = '',
+    this.anchorMeaningEn = '',
   });
 
   factory ScriptVowel.fromJson(Map<String, dynamic> json) {
@@ -137,7 +171,30 @@ class ScriptVowel {
       transcription: json['transcription'] as String? ?? '',
       explanation: json['explanation'] as String? ?? '',
       freq: (json['freq'] as num?)?.toInt() ?? 0,
+      obecStage: ((json['obecStage'] as num?)?.toInt() ?? 1).clamp(1, 4),
+      anchorWordTh: json['anchorWordTh'] as String? ?? '',
+      anchorMeaningSk: json['anchorMeaningSk'] as String? ?? '',
+      anchorMeaningCs: json['anchorMeaningCs'] as String? ?? '',
+      anchorMeaningEn: json['anchorMeaningEn'] as String? ?? '',
     );
+  }
+
+  /// Localized vowel anchor gloss across Slovak, Czech, and English.
+  String localizedAnchorMeaning(String lang) {
+    final normalized = lang.toLowerCase();
+    if (normalized == 'en') {
+      if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
+    } else if (normalized == 'cs' ||
+        normalized == 'cz' ||
+        normalized == 'czph') {
+      if (anchorMeaningCs.isNotEmpty) return anchorMeaningCs;
+    } else if (anchorMeaningSk.isNotEmpty) {
+      return anchorMeaningSk;
+    }
+    if (anchorMeaningCs.isNotEmpty) return anchorMeaningCs;
+    if (anchorMeaningSk.isNotEmpty) return anchorMeaningSk;
+    if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
+    return transcription;
   }
 
   String localizedExplanation(String lang) {

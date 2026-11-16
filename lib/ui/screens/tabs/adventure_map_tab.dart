@@ -147,7 +147,9 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
             label: Text(AppTexts.continueJourney(lang)),
             icon: const Icon(Icons.play_arrow),
           ),
-          body: Column(
+          body: SafeArea(
+            bottom: false,
+            child: Column(
             children: [
               if (_lockedNodeBannerMessage != null)
                 SafeArea(
@@ -207,25 +209,23 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                   controller: _scrollController,
                   slivers: [
               SliverToBoxAdapter(
-                child: SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 4),
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                          child: Row(
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  '🇹🇭 Thajčina',
-                                  style: const TextStyle(
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.bold),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 4),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                        child: Row(
+                          children: [
+                            const Flexible(
+                              child: Text(
+                                '🇹🇭 Thajčina',
+                                style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold),
+                                overflow: TextOverflow.ellipsis,
                               ),
+                            ),
                               const SizedBox(width: 4),
                               IconButton(
                                 icon: const Icon(Icons.people_alt_rounded,
@@ -372,7 +372,6 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                     ),
                   ),
                 ),
-              ),
               if (acts.isNotEmpty)
                 ...acts.expand((act) {
                   final actChapters = chaptersByAct[act.id] ?? [];
@@ -476,6 +475,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
         ),
       ],
     ),
+  ),
   );
       },
       loading: () => const Center(child: CircularProgressIndicator()),

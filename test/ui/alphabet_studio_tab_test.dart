@@ -9,6 +9,9 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/ui/screens/tone_studio_screen.dart';
+import 'package:thajcina/ui/widgets/tone_rule_calculator_interactive_widget.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class FakeLanguageNotifier extends LanguageNotifier {
   final String _lang;
@@ -574,5 +577,243 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(mockRepo.writingPracticeCalls, isEmpty);
+  });
+
+  testWidgets(
+      'OBEC stage filter chips, Gor Gai anchor card, and stage lock notices with Stage 1 unlocked',
+      (WidgetTester tester) async {
+    final multiStageCurriculum = ScriptCurriculum(
+      consonants: [
+        ScriptConsonant(
+          char: 'ก',
+          name: 'ก ไก่ (ko kai)',
+          meaning: 'sliepka',
+          consonantClass: 'mid',
+          initial: 'k',
+          finalSound: 'k',
+          hint: '',
+          explanation: '',
+          freq: 100,
+          anchorWordTh: 'ไก่',
+          anchorMeaningSk: 'Kura',
+          anchorMeaningCs: 'Kuře',
+          anchorMeaningEn: 'Chicken',
+          anchorEmoji: '🐔',
+          obecStage: 1,
+        ),
+        ScriptConsonant(
+          char: 'ฉ',
+          name: 'ฉ ฉิ่ง (cho ching)',
+          meaning: 'činely',
+          consonantClass: 'high',
+          initial: 'ch',
+          finalSound: '-',
+          hint: '',
+          explanation: '',
+          freq: 20,
+          anchorWordTh: 'ฉิ่ง',
+          anchorMeaningSk: 'Činely',
+          anchorMeaningCs: 'Činely',
+          anchorMeaningEn: 'Cymbals',
+          anchorEmoji: '🥁',
+          obecStage: 3,
+        ),
+      ],
+      vowels: [
+        ScriptVowel(
+          char: 'ะ',
+          name: 'Sára a',
+          type: 'vowel',
+          transcription: 'a',
+          explanation: 'krátke a',
+          freq: 1,
+          obecStage: 1,
+        ),
+        ScriptVowel(
+          char: 'เา',
+          name: 'Sára ao',
+          type: 'vowel',
+          transcription: 'ao',
+          explanation: 'krátke ao',
+          freq: 10,
+          obecStage: 3,
+        ),
+      ],
+      scriptModules: [],
+    );
+
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) => multiStageCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Verify stage filter chips S1..S4 and "Všetko"
+    expect(find.byKey(const Key('consonant_stage_filter_all')), findsOneWidget);
+    expect(find.byKey(const Key('consonant_stage_filter_1')), findsOneWidget);
+    expect(find.byKey(const Key('consonant_stage_filter_2')), findsOneWidget);
+    expect(find.byKey(const Key('consonant_stage_filter_3')), findsOneWidget);
+    expect(find.byKey(const Key('consonant_stage_filter_4')), findsOneWidget);
+
+    // Unlocked up to stage label
+    expect(find.text(AppTexts.unlockedUpToStage('sk', 1)), findsOneWidget);
+
+    // Verify lock icon on stage chips where stage > unlockedStage (S2, S3, S4), and no lock on S1
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('consonant_stage_filter_1')),
+        matching: find.byIcon(Icons.lock_outline),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('consonant_stage_filter_2')),
+        matching: find.byIcon(Icons.lock_outline),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('consonant_stage_filter_3')),
+        matching: find.byIcon(Icons.lock_outline),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('consonant_stage_filter_4')),
+        matching: find.byIcon(Icons.lock_outline),
+      ),
+      findsOneWidget,
+    );
+
+    // Filter S1 -> only 'ก'
+    await tester.tap(find.byKey(const Key('consonant_stage_filter_1')));
+    await tester.pumpAndSettle();
+    expect(find.text('ก'), findsOneWidget);
+    expect(find.text('ฉ'), findsNothing);
+
+    // Filter S3 -> only 'ฉ'
+    await tester.tap(find.byKey(const Key('consonant_stage_filter_3')));
+    await tester.pumpAndSettle();
+    expect(find.text('ก'), findsNothing);
+    expect(find.text('ฉ'), findsOneWidget);
+
+    // Open sheet for 'ฉ' (Stage 3): locked notice MUST be displayed
+    await tester.tap(find.text('ฉ'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('gor_gai_anchor_card_ฉ')), findsOneWidget);
+    expect(find.text(AppTexts.stageLockedNotice('sk', 3)), findsOneWidget);
+
+    // Close sheet
+    await tester.tap(find.byKey(const Key('alphabet_sheet_close_button')));
+    await tester.pumpAndSettle();
+
+    // Reset filter to All
+    await tester.tap(find.byKey(const Key('consonant_stage_filter_all')));
+    await tester.pumpAndSettle();
+
+    // Open sheet for 'ก' (Stage 1): locked notice MUST NOT be displayed
+    await tester.tap(find.text('ก'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('gor_gai_anchor_card_ก')), findsOneWidget);
+    expect(find.text(AppTexts.stageLockedNotice('sk', 1)), findsNothing);
+    expect(find.text(AppTexts.stageLockedNotice('sk', 3)), findsNothing);
+
+    // Close sheet
+    await tester.tap(find.byKey(const Key('alphabet_sheet_close_button')));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets(
+      'inline Tone Studio 4th tab switches via AppBar music icon',
+      (WidgetTester tester) async {
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Tap AppBar music icon
+    final musicIconFinder = find.byIcon(Icons.music_note_outlined);
+    expect(musicIconFinder, findsOneWidget);
+    await tester.tap(musicIconFinder);
+    await tester.pumpAndSettle();
+
+    // Verify switched to 4th tab (Tone Studio)
+    expect(find.byType(ToneStudioTabs), findsOneWidget);
+    expect(find.byType(ToneRuleCalculatorInteractiveWidget), findsOneWidget);
+  });
+
+  testWidgets(
+      'zero RenderFlex overflow across all 4 tabs at Size(360, 640)',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final mockRepo = MockVocabRepository();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          languageProvider.overrideWith(() => FakeLanguageNotifier('sk')),
+          scriptModulesProvider.overrideWith((ref) => mockCurriculum),
+          vocabRepositoryProvider.overrideWith((ref) => mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: AlphabetStudioTabWidget()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull, reason: 'Tab 0 (Consonants) overflow check');
+
+    // Tab 1: Vowels
+    final vowelsTab = find.text(AppTexts.vowelsCount('sk', 32));
+    await tester.ensureVisible(vowelsTab);
+    await tester.tap(vowelsTab);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull, reason: 'Tab 1 (Vowels) overflow check');
+
+    // Tab 2: Learning & Look-Alike Practice
+    final learningTab = find.text(AppTexts.learningHeader('sk'));
+    await tester.ensureVisible(learningTab);
+    await tester.tap(learningTab);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull, reason: 'Tab 2 (Learning) overflow check');
+
+    // Tab 3: Tone Studio via music icon
+    final musicIcon = find.byIcon(Icons.music_note_outlined);
+    await tester.tap(musicIcon);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull, reason: 'Tab 3 (Tone Studio) overflow check');
   });
 }

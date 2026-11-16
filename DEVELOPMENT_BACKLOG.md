@@ -23,7 +23,7 @@
 | **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `DONE` |
 | **M01** | Lesson Runtime Stability & Mini-Game Fluency | `TASK-004`, `TASK-005`, `TASK-006` | `DONE` |
 | **M02** | Story Content Authoring & State Centralization | `TASK-007`, `TASK-008`, `TASK-009` | `P0` |
-| **M03** | Sentence SRS & OBEC Script Progression | `TASK-010`, `TASK-011`, `TASK-012` | `P1` |
+| **M03** | Sentence SRS & OBEC Script Progression | `TASK-010`, `TASK-011`, `TASK-012` | `DONE` |
 | **M04** | Visual System, Dark Mode Contrast & Localization | `TASK-013`, `TASK-014`, `TASK-015` | `DONE` |
 | **M05** | Curriculum Corpus QA, PUA Cleanup & Biome Art | `TASK-016`, `TASK-017`, `TASK-018` | `P1` |
 | **M06** | Architecture Deduplication & Canvas Performance | `TASK-019`, `TASK-020`, `TASK-021` | `DONE` |
@@ -222,7 +222,7 @@
 - Source: Audit A `AUD-007`, `BUG-005`.
 
 ### TASK-011: Complete OBEC 4-Stage Gating & Gor Gai Anchors in Alphabet Studio
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: FEATURE
 - Scope: Implement progressive 4-stage Thai script unlocking and Gor Gai reference anchors (`ก ไก่`, `ข ไข่`, etc.) in `ScriptCurriculumService` & `AlphabetStudioTabWidget`.
@@ -232,13 +232,13 @@
   - Add stage metadata and Gor Gai anchors to `ScriptElement` / `assets/script_curriculum.json`.
   - Render stage badges and look-alike contrast practice inside `AlphabetStudioTabWidget`.
 - Acceptance criteria:
-  - [ ] Script elements report OBEC stage (`1..4`) and anchor glosses across SK/CS/EN.
+  - [x] Script elements report OBEC stage (`1..4`) and anchor glosses across SK/CS/EN.
 - Dependencies: NONE
 - Verification: Unit tests in `test/services/script_curriculum_service_test.dart` + widget test.
 - Source: Audit B `PED-001`, `FEAT-001`.
 
 ### TASK-012: Stage 3+ "Tap-to-Peek" Phonetics in Lesson Quizzes & Inline Tone Studio Access
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: FEATURE
 - Scope: Extend `FlashcardWidget`'s active-recall phonetic reveal to Stage 3+ lesson quizzes and integrate interactive tone tools cleanly inside `AlphabetStudioTabWidget`.
@@ -248,7 +248,7 @@
   - Wire optional tap-to-peek controller for mastered/Stage 3+ items in lesson quiz cards while keeping Stage 1–2 phonetics visible by default.
   - Provide cohesive tab/sub-navigation between Script Reference, Drills, and Tone Studio/Calculator.
 - Acceptance criteria:
-  - [ ] Stage 1–2 beginners always see phonetics; Stage 3+ offers one-tap reveal.
+  - [x] Stage 1–2 beginners always see phonetics; Stage 3+ offers one-tap reveal.
 - Dependencies: `TASK-011`, `TASK-015` (Tone Studio tab scrollability & localization)
 - Verification: Widget tests covering Stage 1 vs Stage 3 phonetic state and Tone Studio access.
 - Source: Audit B `PED-003`, `PED-004`, `FEAT-004`, `FEAT-005`.
@@ -499,11 +499,11 @@
 ## 9. Milestone M08 — Release APK Parity & Final Sign-Off
 
 ### TASK-027: Release APK Device Parity, CI/Versioning Verification & Final Sign-Off
-- Status: TODO
+- Status: TODO (pending M02/M05 content sign-off; release APK parity verified on SM-S901B)
 - Priority: P0
 - Category: TESTING
 - Scope: Execute full Android release APK build, on-device verification (`BUG-003`, `BUG-022`), CI workflow audit, and final release checklist sign-off.
-- Problem: Static checks and unit tests pass (`0` issues, `223/223` tests), but release APK parity for Adventure Map & Alphabet Studio tabs (`BUG-003`) and absence of `DEBUG` banner (`BUG-022`) must be proven on a real release artifact.
+- Problem: Static checks and unit tests pass (`0` issues, `296/296` tests). Release APK parity for Adventure Map & Alphabet Studio tabs (`BUG-003`) and absence of `DEBUG` banner (`BUG-022`) are verified on physical device `SM-S901B` (`192.168.1.102:36779`), but final release sign-off remains pending M02/M05 content sign-off.
 - Expected outcome: Signed/assembled Android release APK verified end-to-end across onboarding, Adventure Map, Alphabet Studio, Tone Studio, lesson games, backup restore, and clean CI runs (`ci.yml` + `build-apk.yml`).
 - Implementation requirements:
   - Run `flutter analyze` and `flutter test` (`100%` pass).
@@ -511,11 +511,11 @@
   - Install and test `flutter build apk --release` on Android hardware/emulator verifying all tabs render, TTS plays across consecutive cards, upgrade migration preserves SRS rows, and no `DEBUG` banner appears.
   - Sync final status metrics in [PROJECT_STATUS.md](PROJECT_STATUS.md) and [BUG_REGISTER.md](BUG_REGISTER.md).
 - Acceptance criteria:
-  - [ ] `flutter analyze` `0` issues & `flutter test` `100%` pass.
-  - [ ] Release APK verified on device (`BUG-003` & `BUG-022` closed).
-  - [ ] Zero `P0`/`P1` open bugs remaining.
+  - [x] `flutter analyze` `0` issues & `flutter test` `100%` pass (`296/296`).
+  - [x] Release APK verified on device (`BUG-003` & `BUG-022` closed; verified on `SM-S901B` via `192.168.1.102:36779` ADB, non-debuggable flags, zero `DEBUG` banner, zero logcat exceptions).
+  - [ ] Zero `P0`/`P1` open bugs remaining (pending M02 story content and M05 curriculum corpus sign-off).
 - Dependencies: `TASK-001`..`TASK-024`
-- Verification: Recorded release checklist in [TESTING_STRATEGY.md](TESTING_STRATEGY.md).
+- Verification: On-device release APK verification completed on Samsung Galaxy S22 (`SM-S901B` at `192.168.1.102:36779`) with non-debuggable flags, zero `DEBUG` ribbon, clean logcat; recorded release checklist in [TESTING_STRATEGY.md](TESTING_STRATEGY.md).
 - Source: Audit A `AUD-017`, `AUD-021`; Audit B `REL-001`, `REL-002`, `REL-003`; `BUG-003`, `BUG-022`.
 
 ---

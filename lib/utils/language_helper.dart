@@ -1787,4 +1787,115 @@ class AppTexts {
     }
     return cleaned;
   }
+
+  // OBEC 4-Stage Gating & Gor Gai Anchors (TASK-011)
+  static String obecStageBadge(String lang, int stage) => _select(
+        lang,
+        sk: 'Štádium $stage',
+        cz: 'Stupeň $stage',
+        en: 'Stage $stage',
+        th: 'ขั้นที่ $stage',
+      );
+
+  static String obecStageTitle(String lang, int stage) {
+    switch (stage.clamp(1, 4)) {
+      case 1:
+        return _select(
+          lang,
+          sk: '1. Základné kotvy (Stredná trieda)',
+          cz: '1. Základní kotvy (Střední třída)',
+          en: '1. Core Mid-Class Anchors',
+          th: '1. อักษรกลางและสระพื้นฐาน',
+        );
+      case 2:
+        return _select(
+          lang,
+          sk: '2. Akustické kontrasty & podobné znaky',
+          cz: '2. Akustické kontrasty a podobné znaky',
+          en: '2. Acoustic Contrasts & Look-Alikes',
+          th: '2. เสียงคู่ตรงข้ามและอักษรคล้าย',
+        );
+      case 3:
+        return _select(
+          lang,
+          sk: '3. Priestorová syntéza & zložky',
+          cz: '3. Prostorová syntéza a složky',
+          en: '3. Spatial Synthesis & Clusters',
+          th: '3. สระประสมและตัวอักษรเสริม',
+        );
+      case 4:
+      default:
+        return _select(
+          lang,
+          sk: '4. Kontextová plynulosť & výnimky',
+          cz: '4. Kontextová plynulost a výjimky',
+          en: '4. Contextual Fluency & Rare Rules',
+          th: '4. อักษรพิเศษและข้อยกเว้น',
+        );
+    }
+  }
+
+  static String allStagesLabel(String lang) => _select(
+        lang,
+        sk: 'Všetky',
+        cz: 'Vše',
+        en: 'All',
+        th: 'ทั้งหมด',
+      );
+
+  static String unlockedUpToStage(String lang, int stage) => _select(
+        lang,
+        sk: 'Odomknuté po štádium $stage/4',
+        cz: 'Odemčeno po stupeň $stage/4',
+        en: 'Unlocked up to Stage $stage/4',
+        th: 'ปลดล็อกถึงขั้นที่ $stage/4',
+      );
+
+  static String stageLockedNotice(String lang, int requiredStage) => _select(
+        lang,
+        sk: 'OBEC štádium $requiredStage – odomkne sa ďalšími kapitolami (môžeš si však pozrieť prehľad).',
+        cz: 'OBEC stupeň $requiredStage – odemkne se dalšími kapitolami (můžeš si však prohlédnout přehled).',
+        en: 'OBEC Stage $requiredStage – unlocks in later chapters (reference preview still available).',
+        th: 'ขั้นที่ $requiredStage – ปลดล็อกในบทเรียนถัดไป',
+      );
+
+  static String gorGaiAnchorLabel(String lang) => _select(
+        lang,
+        sk: 'Kotva Gor Gai',
+        cz: 'Kotva Gor Gai',
+        en: 'Gor Gai Anchor',
+        th: 'คำประจำตัวอักษร',
+      );
+
+  static String lookAlikeContrastTitle(String lang) => _select(
+        lang,
+        sk: 'Rozlíš podobné znaky',
+        cz: 'Rozliš podobné znaky',
+        en: 'Contrast Look-Alike Pairs',
+        th: 'ฝึกแยกอักษรที่คล้ายกัน',
+      );
+
+  static String lookAlikeContrastSubtitle(String lang) => _select(
+        lang,
+        sk: 'Vyber správny znak podľa zvuku alebo kotvy',
+        cz: 'Vyber správný znak podle zvuku nebo kotvy',
+        en: 'Pick the matching character by sound or anchor',
+        th: 'เลือกตัวอักษรที่ตรงกับเสียงหรือคำประจำตัว',
+      );
+
+  static String toneStudioTabLabel(String lang) => _select(
+        lang,
+        sk: 'Tóny',
+        cz: 'Tóny',
+        en: 'Tones',
+        th: 'วรรณยุกต์',
+      );
+
+  static String tapToPeekHint(String lang) => _select(
+        lang,
+        sk: 'Ťukni pre fonetiku',
+        cz: 'Klepni pro fonetiku',
+        en: 'Tap to peek phonetics',
+        th: 'แตะเพื่อดูคำอ่าน',
+      );
 }

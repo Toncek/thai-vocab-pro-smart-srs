@@ -4,9 +4,11 @@ import 'package:thajcina/services/language_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
-import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
+import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/widgets/phonetic_reveal_text.dart';
 
 class ListeningEarsGame extends ConsumerStatefulWidget {
   final Word word;
@@ -142,8 +144,6 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
       correctAns = widget.word.th;
     }
 
-    final showPhonetics =
-        ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
     final phonetic = widget.word.skph.isNotEmpty
         ? widget.word.skph
         : widget.word.czph;
@@ -292,10 +292,13 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          if (showPhonetics && phonetic.isNotEmpty) ...[
+                          if (phonetic.isNotEmpty) ...[
                             const SizedBox(height: 4),
-                            Text(
-                              phonetic,
+                            PhoneticRevealText(
+                              text: phonetic,
+                              stage: ScriptCurriculumService.stageForChapter(
+                                  widget.word.chapterId),
+                              allowPeekWhenDisabled: false,
                               style: TextStyle(
                                 fontSize: 14,
                                 fontStyle: FontStyle.italic,
@@ -356,19 +359,21 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                             ),
                           ],
                         ),
-                        if (showPhonetics && phonetic.isNotEmpty) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            phonetic,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontStyle: FontStyle.italic,
-                              color: _isCorrect
-                                  ? context.thaiColors.correctFg
-                                  : context.thaiColors.wrongFg,
-                            ),
+                        const SizedBox(height: 4),
+                        PhoneticRevealText(
+                          text: phonetic,
+                          stage: ScriptCurriculumService.stageForChapter(
+                              widget.word.chapterId),
+                          allowPeekWhenDisabled: false,
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontStyle: FontStyle.italic,
+                            color: _isCorrect
+                                ? context.thaiColors.correctFg
+                                : context.thaiColors.wrongFg,
                           ),
-                        ],
+                          textAlign: TextAlign.center,
+                        ),
                       ],
                     ),
                   ),

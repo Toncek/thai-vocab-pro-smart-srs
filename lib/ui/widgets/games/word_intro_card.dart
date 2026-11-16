@@ -9,8 +9,9 @@ import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
-import 'package:thajcina/services/script_mastery_service.dart';
+import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/ui/widgets/phonetic_reveal_text.dart';
 
 class WordIntroCard extends ConsumerStatefulWidget {
   final Word word;
@@ -25,21 +26,18 @@ class WordIntroCard extends ConsumerStatefulWidget {
 
 class _WordIntroCardState extends ConsumerState<WordIntroCard> {
   bool _audioPlayed = false;
-  bool _manuallyRevealed = false;
 
   @override
   void didUpdateWidget(covariant WordIntroCard oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.word.id != widget.word.id) {
       _audioPlayed = false;
-      _manuallyRevealed = false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(appSettingsStateProvider).value;
-    final showPhonetics = settings?.showPhoneticsInGames ?? true;
     final autoPlay = settings?.autoPlayThaiOnReveal ?? true;
 
     if (!_audioPlayed && autoPlay) {
@@ -93,62 +91,21 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                           height: 1.3),
                       textAlign: TextAlign.center,
                     ),
-                    if (showPhonetics || _manuallyRevealed) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        widget.word.skph.isNotEmpty
-                            ? widget.word.skph
-                            : widget.word.czph,
-                        style: TextStyle(
-                            fontSize: 18,
-                            color: context.themeTextSecondary,
-                            fontStyle: FontStyle.italic),
-                        textAlign: TextAlign.center,
+                    const SizedBox(height: 6),
+                    PhoneticRevealText(
+                      text: widget.word.skph.isNotEmpty
+                          ? widget.word.skph
+                          : widget.word.czph,
+                      stage: ScriptCurriculumService.stageForChapter(
+                          widget.word.chapterId),
+                      allowPeekWhenDisabled: false,
+                      style: TextStyle(
+                        fontSize: 18,
+                        color: context.themeTextSecondary,
+                        fontStyle: FontStyle.italic,
                       ),
-                    ] else ...[
-                      FutureBuilder<PhoneticSupportLevel>(
-                        future: ref
-                            .read(scriptMasteryServiceProvider)
-                            .getSupportLevelForWord(widget.word),
-                        builder: (context, snapshot) {
-                          final level =
-                              snapshot.data ?? PhoneticSupportLevel.full;
-                          if (level == PhoneticSupportLevel.full) {
-                            return Padding(
-                              padding: const EdgeInsets.only(top: 6),
-                              child: Text(
-                                widget.word.skph.isNotEmpty
-                                    ? widget.word.skph
-                                    : widget.word.czph,
-                                style: TextStyle(
-                                    fontSize: 18,
-                                    color: context.themeTextSecondary,
-                                    fontStyle: FontStyle.italic),
-                                textAlign: TextAlign.center,
-                              ),
-                            );
-                          } else if (level == PhoneticSupportLevel.reduced) {
-                            return TextButton(
-                              onPressed: () =>
-                                  setState(() => _manuallyRevealed = true),
-                              child: const Text('Zobraziť fonetiku',
-                                  style: TextStyle(fontSize: 12)),
-                            );
-                          } else {
-                            return TextButton.icon(
-                              onPressed: () =>
-                                  setState(() => _manuallyRevealed = true),
-                              icon: const Icon(Icons.check_circle_outline,
-                                  size: 14, color: Colors.green),
-                              label: const Text(
-                                  'Znaky ovládaš • Zobraziť fonetiku',
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.green)),
-                            );
-                          }
-                        },
-                      ),
-                    ],
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 10),
                     Text(
                       AppTexts.primaryText(ref.read(languageProvider),

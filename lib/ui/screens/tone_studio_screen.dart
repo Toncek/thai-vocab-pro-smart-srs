@@ -8,16 +8,43 @@ import 'package:thajcina/ui/widgets/tone_rule_calculator_interactive_widget.dart
 import 'package:thajcina/ui/widgets/tone_rule_matrix_widget.dart';
 
 /// Screen providing comprehensive, optional tone practice and rule references.
-class ToneStudioScreen extends ConsumerStatefulWidget {
+class ToneStudioScreen extends ConsumerWidget {
   const ToneStudioScreen({super.key});
 
   @override
-  ConsumerState<ToneStudioScreen> createState() => _ToneStudioScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(AppTexts.toneStudioTitle(lang)),
+      ),
+      body: const ToneStudioTabs(showSubTabBar: true),
+    );
+  }
 }
 
-class _ToneStudioScreenState extends ConsumerState<ToneStudioScreen>
+/// Reusable tabs for Tone Studio, usable as a standalone screen body or embedded tab.
+class ToneStudioTabs extends ConsumerStatefulWidget {
+  final bool showSubTabBar;
+  final TabController? tabController;
+
+  const ToneStudioTabs({
+    super.key,
+    this.showSubTabBar = true,
+    this.tabController,
+  });
+
+  @override
+  ConsumerState<ToneStudioTabs> createState() => _ToneStudioTabsState();
+}
+
+class _ToneStudioTabsState extends ConsumerState<ToneStudioTabs>
     with SingleTickerProviderStateMixin {
-  late TabController _tabController;
+  TabController? _internalController;
+
+  TabController get _effectiveController =>
+      widget.tabController ?? _internalController!;
 
   static const List<TonePairQuestion> _sampleTonePairs = [
     TonePairQuestion(
@@ -52,24 +79,73 @@ class _ToneStudioScreenState extends ConsumerState<ToneStudioScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    if (widget.tabController == null) {
+      _internalController = TabController(length: 3, vsync: this);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant ToneStudioTabs oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.tabController != oldWidget.tabController) {
+      if (widget.tabController == null && _internalController == null) {
+        _internalController = TabController(length: 3, vsync: this);
+      } else if (widget.tabController != null && _internalController != null) {
+        _internalController!.dispose();
+        _internalController = null;
+      }
+    }
   }
 
   @override
   void dispose() {
-    _tabController.dispose();
+    _internalController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
+    final controller = _effectiveController;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppTexts.toneStudioTitle(lang)),
-        bottom: TabBar(
-          controller: _tabController,
+    final tabBarView = TabBarView(
+      controller: controller,
+      children: [
+        SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ToneRuleCalculatorInteractiveWidget(
+            onToneCalculated: (tone, rationale) {},
+          ),
+        ),
+        SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ToneRuleMatrixWidget(language: lang),
+        ),
+        SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: ToneDiscriminationGameWidget(
+            questions: _sampleTonePairs,
+            onGameComplete: (score, total) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(AppTexts.toneStudioScore(lang, score, total)),
+                  backgroundColor: Colors.teal,
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+
+    if (!widget.showSubTabBar) {
+      return tabBarView;
+    }
+
+    return Column(
+      children: [
+        TabBar(
+          controller: controller,
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           labelColor: context.themePrimary,
@@ -89,36 +165,8 @@ class _ToneStudioScreenState extends ConsumerState<ToneStudioScreen>
             ),
           ],
         ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: ToneRuleCalculatorInteractiveWidget(
-              onToneCalculated: (tone, rationale) {},
-            ),
-          ),
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: ToneRuleMatrixWidget(language: lang),
-          ),
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: ToneDiscriminationGameWidget(
-              questions: _sampleTonePairs,
-              onGameComplete: (score, total) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(AppTexts.toneStudioScore(lang, score, total)),
-                    backgroundColor: Colors.teal,
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+        Expanded(child: tabBarView),
+      ],
     );
   }
 }
