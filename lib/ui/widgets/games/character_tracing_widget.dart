@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/models/thai_stroke_guide.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/data/models/script_element.dart';
@@ -42,6 +43,10 @@ class CharacterTracingWidget extends ConsumerStatefulWidget {
 
   static String getGuideInstructions(String char, String lang) {
     final guide = ThaiStrokeGuides.forChar(char);
+    final practical = guide.practicalGuide(lang);
+    if (practical != null && practical.trim().isNotEmpty) {
+      return practical;
+    }
     switch (guide.category) {
       case StrokeGuideCategory.looplessBeak:
         return AppTexts.strokeGuideKoKaiInstructions(lang);
@@ -155,16 +160,26 @@ class _CharacterTracingWidgetState
 
   String get targetString {
     if (widget.word != null) {
-      final matches = RegExp(r'[\u0E01-\u0E3A\u0E40-\u0E45\u0E47-\u0E4E]')
-          .allMatches(widget.word!.th)
-          .map((m) => m.group(0)!)
-          .join();
-      if (matches.isNotEmpty) {
-        return matches;
+      final ordered = ThaiStrokeGuides.orderTracingCharacters(
+        widget.word!.th,
+        syllables: widget.word!.parsedSyllables,
+      );
+      if (ordered.isNotEmpty) {
+        return ordered;
       }
       return displayWordString.trim();
     }
-    return widget.consonant?.char ?? '';
+    if (widget.consonant != null) {
+      final char = widget.consonant!.char;
+      if (char.length > 1) {
+        final ordered = ThaiStrokeGuides.orderTracingCharacters(char);
+        if (ordered.isNotEmpty) {
+          return ordered;
+        }
+      }
+      return char;
+    }
+    return '';
   }
   String get phoneticString => widget.word != null
       ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
@@ -288,7 +303,7 @@ class _CharacterTracingWidgetState
         final Size screenSize = MediaQuery.sizeOf(context);
         if (constraints.maxHeight.isFinite) {
           final double chromeReserve =
-              widget.showHeaderPrompt ? 265.0 : 185.0;
+              widget.showHeaderPrompt ? 285.0 : 185.0;
           final double maxByHeight =
               (constraints.maxHeight - chromeReserve).clamp(160.0, 300.0);
           if (maxByHeight < canvasDimension) {
@@ -298,7 +313,7 @@ class _CharacterTracingWidgetState
             screenSize.height <= 680.0 &&
             widget.showHeaderPrompt) {
           final double maxByScreen =
-              (screenSize.height - 415.0).clamp(180.0, 230.0);
+              (screenSize.height - 445.0).clamp(160.0, 230.0);
           if (maxByScreen < canvasDimension) {
             canvasDimension = maxByScreen;
           }
@@ -399,6 +414,30 @@ class _CharacterTracingWidgetState
                           ),
                         ),
                       ),
+                      if (targetString.length > 1) ...[
+                        const SizedBox(width: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withValues(alpha: 0.15),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Text(
+                            '${_currentCharIndex + 1}/${targetString.length}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 4),
@@ -628,37 +667,22 @@ class _TracingPainter extends CustomPainter {
       }
     }
 
-    // 2. Draw directional arrows and numbered start circles for each stroke
+    // 2. Draw directional arrows along all stroke segments and endpoints
+    final arrowMarkers = ThaiStrokeGuides.computeArrowMarkers(strokes);
+    for (final marker in arrowMarkers) {
+      _drawRotatedArrow(
+        canvas,
+        marker.position,
+        marker.angle,
+        Colors.red.shade700,
+        size: marker.size,
+      );
+    }
+
+    // 3. Draw numbered start circles for each stroke (1, 2, ...)
     for (int strokeIndex = 0; strokeIndex < strokes.length; strokeIndex++) {
       final stroke = strokes[strokeIndex];
       if (stroke.isEmpty) continue;
-
-      // Draw rotated directional arrow along first segment
-      if (stroke.length >= 2) {
-        final p0 = stroke[0];
-        final p1 = stroke[1];
-        final delta = p1 - p0;
-        final dist = delta.distance;
-        if (dist > 0.001) {
-          final angle = atan2(delta.dy, delta.dx);
-          final arrowOffset = p0 + (delta / dist) * min(22.0, dist * 0.55);
-          _drawRotatedArrow(canvas, arrowOffset, angle, Colors.red.shade700);
-        }
-
-        // Additional directional arrow on long intermediate segments
-        for (int s = 1; s < stroke.length - 1; s++) {
-          final sp0 = stroke[s];
-          final sp1 = stroke[s + 1];
-          final sDelta = sp1 - sp0;
-          final sDist = sDelta.distance;
-          if (sDist >= 55.0) {
-            final sAngle = atan2(sDelta.dy, sDelta.dx);
-            final sPos = sp0 + (sDelta / sDist) * (sDist * 0.5);
-            _drawRotatedArrow(
-                canvas, sPos, sAngle, Colors.red.shade700, size: 7.5);
-          }
-        }
-      }
 
       // Draw numbered start circle (1, 2, ...)
       final startOffset = stroke.first;
@@ -685,7 +709,7 @@ class _TracingPainter extends CustomPainter {
       );
     }
 
-    // 3. Draw user's tracing line
+    // 4. Draw user's tracing line
     final userPaint = Paint()
       ..color = Colors.blue
       ..strokeCap = StrokeCap.round

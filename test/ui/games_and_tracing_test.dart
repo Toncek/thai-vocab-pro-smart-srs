@@ -371,6 +371,200 @@ void main() {
         contains('Začni v bode 1 a ťahaj plynulým ťahom'));
   });
 
+  test('all 44 Thai consonants have non-empty practical guides in sk, cz, and en', () {
+    const consonants = [
+      'ก', 'ข', 'ฃ', 'ค', 'ฅ', 'ฆ', 'ง', 'จ', 'ฉ', 'ช',
+      'ซ', 'ฌ', 'ญ', 'ฎ', 'ฏ', 'ฐ', 'ฑ', 'ฒ', 'ณ', 'ด',
+      'ต', 'ถ', 'ท', 'ธ', 'น', 'บ', 'ป', 'ผ', 'ฝ', 'พ',
+      'ฟ', 'ภ', 'ม', 'ย', 'ร', 'ล', 'ว', 'ศ', 'ษ', 'ส',
+      'ห', 'ฬ', 'อ', 'ฮ',
+    ];
+    expect(consonants.length, 44);
+
+    for (final char in consonants) {
+      final guide = ThaiStrokeGuides.forChar(char);
+      expect(guide.practicalGuideEn, isNotNull, reason: '$char missing practicalGuideEn');
+      expect(guide.practicalGuideEn!.trim(), isNotEmpty, reason: '$char practicalGuideEn is empty');
+      expect(guide.practicalGuideSk, isNotNull, reason: '$char missing practicalGuideSk');
+      expect(guide.practicalGuideSk!.trim(), isNotEmpty, reason: '$char practicalGuideSk is empty');
+      expect(guide.practicalGuideCz, isNotNull, reason: '$char missing practicalGuideCz');
+      expect(guide.practicalGuideCz!.trim(), isNotEmpty, reason: '$char practicalGuideCz is empty');
+
+      expect(guide.practicalGuide('en'), isNotEmpty);
+      expect(guide.practicalGuide('sk'), isNotEmpty);
+      expect(guide.practicalGuide('cz'), isNotEmpty);
+      expect(guide.practicalGuide('cs'), isNotEmpty);
+
+      expect(CharacterTracingWidget.getGuideInstructions(char, 'en'),
+          contains(guide.practicalGuideEn!));
+      expect(CharacterTracingWidget.getGuideInstructions(char, 'sk'),
+          contains(guide.practicalGuideSk!));
+      expect(CharacterTracingWidget.getGuideInstructions(char, 'cz'),
+          contains(guide.practicalGuideCz!));
+    }
+  });
+
+  test(
+      'computeArrowMarkers produces >= 2 directional arrows for multi-segment consonants without colliding with start points',
+      () {
+    const multiSegmentConsonants = ['ก', 'ข', 'ง', 'ฆ', 'ร'];
+
+    for (final char in multiSegmentConsonants) {
+      final strokes = ThaiStrokeGuides.resolveWaypoints(char);
+      final arrows = ThaiStrokeGuides.computeArrowMarkers(strokes);
+
+      expect(arrows.length, greaterThanOrEqualTo(2),
+          reason: 'Expected >= 2 arrows for $char, got ${arrows.length}');
+
+      final startPoints = strokes.where((s) => s.isNotEmpty).map((s) => s.first);
+      for (final arrow in arrows) {
+        for (final start in startPoints) {
+          final dist = (arrow.position - start).distance;
+          expect(dist, greaterThanOrEqualTo(12.0),
+              reason:
+                  'Arrow marker at ${arrow.position} collides with start circle at $start (dist: $dist) for $char');
+        }
+      }
+    }
+  });
+
+  group('ThaiStrokeGuides.orderTracingCharacters', () {
+    test('reorders pre-posed vowel after consonant for simple syllable (เก -> กเ)', () {
+      expect(ThaiStrokeGuides.orderTracingCharacters('เก'), 'กเ');
+    });
+
+    test('reorders pre-posed vowel after consonant for ไป (ไป -> ปไ)', () {
+      expect(ThaiStrokeGuides.orderTracingCharacters('ไป'), 'ปไ');
+    });
+
+    test('reorders pre-posed vowel after consonant with tone mark (แม่ -> มแ่)', () {
+      expect(ThaiStrokeGuides.orderTracingCharacters('แม่'), 'มแ่');
+    });
+
+    test('reorders pre-posed vowel after consonant cluster when syllables provided (ไกล -> กลไ)', () {
+      final syllables = [
+        SyllableBreakdown(
+          rawSyllable: 'ไกล',
+          initialConsonant: 'กล (kl)',
+          vowelPattern: 'ไ- (ai)',
+          finalConsonant: '',
+          toneMark: '',
+          transcribedSyllable: 'klai',
+        ),
+      ];
+      expect(
+        ThaiStrokeGuides.orderTracingCharacters('ไกล', syllables: syllables),
+        'กลไ',
+      );
+    });
+
+    test('leaves non pre-posed syllables unchanged (คำ -> คำ)', () {
+      expect(ThaiStrokeGuides.orderTracingCharacters('คำ'), 'คำ');
+    });
+
+    test('leaves multi-syllable word without pre-posed vowels unchanged (สวัสดี -> สวัสดี)', () {
+      expect(ThaiStrokeGuides.orderTracingCharacters('สวัสดี'), 'สวัสดี');
+    });
+  });
+
+  testWidgets(
+      'CharacterTracingWidget with word ไป traces and records ป before ไ',
+      (tester) async {
+    final paiWord = const Word(
+      id: 3,
+      chapterId: 1,
+      th: 'ไป',
+      cz: 'Jít',
+      sk: 'Ísť',
+      czph: 'pai',
+      skph: 'pai',
+      en: '',
+    );
+    final mockRepo = MockVocabRepo();
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CharacterTracingWidget(
+                word: paiWord,
+                onAnswer: (val) {
+                  answered = val;
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    // Verify progress badge is displayed for multi-character word
+    expect(find.text('1/2'), findsOneWidget);
+
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    final topLeft = tester.getTopLeft(canvasFinder);
+
+    // Char 1: 'ป' (consonant-first order)
+    final start1 =
+        CharacterTracingWidget.calculateStartPoint('ป', const Size(300, 300));
+    final g1 = await tester.startGesture(topLeft + start1);
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(15, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(20, -10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(10, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.moveBy(const Offset(5, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g1.up();
+    await tester.pumpAndSettle();
+
+    final checkBtn = find.text('Skontrolovať');
+    await tester.tap(checkBtn);
+    await tester.pumpAndSettle();
+
+    // Verify 'ป' is recorded first
+    expect(mockRepo.recordedPractices, ['ป']);
+    expect(answered, isNull);
+    expect(find.text('2/2'), findsOneWidget);
+
+    // Char 2: 'ไ' (pre-posed vowel traced second)
+    final start2 =
+        CharacterTracingWidget.calculateStartPoint('ไ', const Size(300, 300));
+    final g2 = await tester.startGesture(topLeft + start2);
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(5, 10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(15, 20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(20, -10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(10, -15));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.moveBy(const Offset(10, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    await g2.up();
+    await tester.pumpAndSettle();
+
+    await tester.tap(checkBtn);
+    await tester.pump(const Duration(milliseconds: 700));
+
+    // Verify 'ป' is recorded before 'ไ'
+    expect(mockRepo.recordedPractices, ['ป', 'ไ']);
+    expect(answered, isTrue);
+  });
+
   testWidgets('MatchPairsGame shows phonetics and matches pairs',
       (tester) async {
     bool completed = false;
