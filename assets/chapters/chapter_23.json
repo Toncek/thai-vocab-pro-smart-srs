@@ -68,7 +68,14 @@
       "sk": "Samohláska 'a' sa píše takto.",
       "en": "The vowel 'a' is written like this.",
       "czph": "sa ra á khýjan bép ný khrap",
-      "skph": "sa ra á khýjan bép ný khrap"
+      "skph": "sa ra á khýjan bép ný khrap",
+      "segments": [
+        "สระ",
+        "อา",
+        "เขียน",
+        "แบบนี้",
+        "ครับ"
+      ]
     },
     {
       "id": "s_23_1",
@@ -77,7 +84,15 @@
       "sk": "Samohláska 'i' sa píše nad spoluhlásku.",
       "en": "The vowel 'i' is written above the consonant.",
       "czph": "sa ra í jú bon phajančana kha",
-      "skph": "sa ra í jú bon phajančana kha"
+      "skph": "sa ra í jú bon phajančana kha",
+      "segments": [
+        "สระ",
+        "อี",
+        "อยู่",
+        "บน",
+        "พยัญชนะ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_23_2",
@@ -86,7 +101,14 @@
       "sk": "Čo je to za samohlásku?",
       "en": "Who is this vowel?",
       "czph": "ný khú sa ra a raj khrap",
-      "skph": "ný khú sa ra a raj khrap"
+      "skph": "ný khú sa ra a raj khrap",
+      "segments": [
+        "นี่",
+        "คือ",
+        "สระ",
+        "อะไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_23_3",
@@ -95,7 +117,15 @@
       "sk": "V thajčine je veľa samohlások.",
       "en": "There are many vowels in Thai.",
       "czph": "sa ra naj phásá thaj mí láj túa",
-      "skph": "sa ra naj phásá thaj mí láj túa"
+      "skph": "sa ra naj phásá thaj mí láj túa",
+      "segments": [
+        "สระ",
+        "ใน",
+        "ภาษาไทย",
+        "มี",
+        "หลาย",
+        "ตัว"
+      ]
     },
     {
       "id": "s_23_4",
@@ -104,7 +134,16 @@
       "sk": "Už si pamätám všetky samohlásky.",
       "en": "I remember all the vowels.",
       "czph": "čan džam sa ra daj mot léu kha",
-      "skph": "čan džam sa ra daj mot léu kha"
+      "skph": "čan džam sa ra daj mot léu kha",
+      "segments": [
+        "ฉัน",
+        "จำ",
+        "สระ",
+        "ได้",
+        "หมด",
+        "แล้ว",
+        "ค่ะ"
+      ]
     }
   ]
 }

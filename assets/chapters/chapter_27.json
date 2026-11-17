@@ -610,7 +610,16 @@
       "sk": "Môj dom má červenú strechu.",
       "en": "My house has a red roof.",
       "czph": "bán khóng čan mí lang khá sí déng kha",
-      "skph": "bán khóng čan mí lang khá sí déng kha"
+      "skph": "bán khóng čan mí lang khá sí déng kha",
+      "segments": [
+        "บ้าน",
+        "ของ",
+        "ฉัน",
+        "มี",
+        "หลังคา",
+        "สีแดง",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_27_1",
@@ -619,7 +628,15 @@
       "sk": "Musíme dom znovu vymaľovať.",
       "en": "We need to repaint the house.",
       "czph": "rao tóng thá sí bán maj khrap",
-      "skph": "rao tóng thá sí bán maj khrap"
+      "skph": "rao tóng thá sí bán maj khrap",
+      "segments": [
+        "เรา",
+        "ต้อง",
+        "ทาสี",
+        "บ้าน",
+        "ใหม่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_27_2",
@@ -628,7 +645,14 @@
       "sk": "Okno v tejto izbe je veľmi veľké.",
       "en": "The window in this room is very large.",
       "czph": "nátáng hóng ný jaj mák",
-      "skph": "nátáng hóng ný jaj mák"
+      "skph": "nátáng hóng ný jaj mák",
+      "segments": [
+        "หน้าต่าง",
+        "ห้อง",
+        "นี้",
+        "ใหญ่",
+        "มาก"
+      ]
     },
     {
       "id": "s_27_3",
@@ -637,7 +661,14 @@
       "sk": "Dvere do domu sú zamknuté.",
       "en": "The door to the house is locked.",
       "czph": "pratú bán lok jú kha",
-      "skph": "pratú bán lok jú kha"
+      "skph": "pratú bán lok jú kha",
+      "segments": [
+        "ประตู",
+        "บ้าน",
+        "ล็อค",
+        "อยู่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_27_4",
@@ -646,7 +677,14 @@
       "sk": "Záhrada pred domom je krásna.",
       "en": "The garden in front of the house is beautiful.",
       "czph": "suan ná bán suaj džang khrap",
-      "skph": "suan ná bán suaj džang khrap"
+      "skph": "suan ná bán suaj džang khrap",
+      "segments": [
+        "สวน",
+        "หน้าบ้าน",
+        "สวย",
+        "จัง",
+        "ครับ"
+      ]
     }
   ]
 }

@@ -834,7 +834,15 @@
       "sk": "Lekár chce zmerať krvný tlak.",
       "en": "The doctor wants to take blood pressure.",
       "czph": "khun mó khó vat khvám dan nój khrap",
-      "skph": "khun mó khó vat khvám dan nój khrap"
+      "skph": "khun mó khó vat khvám dan nój khrap",
+      "segments": [
+        "คุณหมอ",
+        "ขอ",
+        "วัด",
+        "ความดัน",
+        "หน่อย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_59_1",
@@ -843,7 +851,13 @@
       "sk": "Otvorte doširoka ústa.",
       "en": "Open wide.",
       "czph": "á pák kváng kváng na kha",
-      "skph": "á pák kváng kváng na kha"
+      "skph": "á pák kváng kváng na kha",
+      "segments": [
+        "อ้า",
+        "ปาก",
+        "กว้างๆ",
+        "นะคะ"
+      ]
     },
     {
       "id": "s_59_2",
@@ -852,7 +866,14 @@
       "sk": "Sestrička vám dá injekciu.",
       "en": "The nurse will give you an injection.",
       "czph": "phajábán dža čít já haj khrap",
-      "skph": "phajábán dža čít já haj khrap"
+      "skph": "phajábán dža čít já haj khrap",
+      "segments": [
+        "พยาบาล",
+        "จะ",
+        "ฉีดยา",
+        "ให้",
+        "ครับ"
+      ]
     },
     {
       "id": "s_59_3",
@@ -861,7 +882,14 @@
       "sk": "Počkajte vonku na výsledky krvných testov.",
       "en": "Wait outside for the blood test results.",
       "czph": "ró phon truat lúat kháng nók kha",
-      "skph": "ró phon truat lúat kháng nók kha"
+      "skph": "ró phon truat lúat kháng nók kha",
+      "segments": [
+        "รอ",
+        "ผล",
+        "ตรวจเลือด",
+        "ข้างนอก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_59_4",
@@ -870,7 +898,13 @@
       "sk": "Zhlboka sa nadýchnite.",
       "en": "Take a deep breath.",
       "czph": "háj džaj khau luk luk khrap",
-      "skph": "háj džaj khau luk luk khrap"
+      "skph": "háj džaj khau luk luk khrap",
+      "segments": [
+        "หายใจเข้า",
+        "ลึก",
+        "ๆ",
+        "ครับ"
+      ]
     }
   ]
 }

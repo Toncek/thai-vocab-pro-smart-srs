@@ -442,7 +442,11 @@
       "sk": "Som hladný.",
       "en": "I'm hungry.",
       "czph": "čan hyu kháu",
-      "skph": "čan hyu kháu"
+      "skph": "čan hyu kháu",
+      "segments": [
+        "ฉัน",
+        "หิวข้าว"
+      ]
     },
     {
       "id": "s_5_1",
@@ -451,7 +455,12 @@
       "sk": "Jedlo je veľmi chutné.",
       "en": "The food is very tasty.",
       "czph": "áhán arój mák",
-      "skph": "áhán arój mák"
+      "skph": "áhán arój mák",
+      "segments": [
+        "อาหาร",
+        "อร่อย",
+        "มาก"
+      ]
     },
     {
       "id": "s_5_2",
@@ -460,7 +469,13 @@
       "sk": "Nejem pikantné.",
       "en": "I don't eat hot.",
       "czph": "phom maj kyn phet",
-      "skph": "phom maj kyn phet"
+      "skph": "phom maj kyn phet",
+      "segments": [
+        "ผม",
+        "ไม่",
+        "กิน",
+        "เผ็ด"
+      ]
     },
     {
       "id": "s_5_3",
@@ -469,7 +484,12 @@
       "sk": "Prosím vodu.",
       "en": "Water, please.",
       "czph": "khó nám khrap",
-      "skph": "khó nám khrap"
+      "skph": "khó nám khrap",
+      "segments": [
+        "ขอ",
+        "น้ำ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_5_4",
@@ -478,7 +498,12 @@
       "sk": "Mám rada ovocie.",
       "en": "I like fruit.",
       "czph": "čan čóp phonlamáj",
-      "skph": "čan čóp phonlamáj"
+      "skph": "čan čóp phonlamáj",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "ผลไม้"
+      ]
     },
     {
       "id": "s_5_5",
@@ -487,7 +512,11 @@
       "sk": "Horúca káva.",
       "en": "Hot coffee.",
       "czph": "káfé rón",
-      "skph": "káfé rón"
+      "skph": "káfé rón",
+      "segments": [
+        "กาแฟ",
+        "ร้อน"
+      ]
     },
     {
       "id": "s_5_6",
@@ -496,7 +525,12 @@
       "sk": "Jesť ryžu s kuracím.",
       "en": "Eat rice with chicken.",
       "czph": "kyn kháu kap kaj",
-      "skph": "kyn kháu kap kaj"
+      "skph": "kyn kháu kap kaj",
+      "segments": [
+        "กินข้าว",
+        "กับ",
+        "ไก่"
+      ]
     },
     {
       "id": "s_5_7",
@@ -505,7 +539,12 @@
       "sk": "Je ryba dobrá?",
       "en": "Is the fish good?",
       "czph": "plá arój maj",
-      "skph": "plá arój maj"
+      "skph": "plá arój maj",
+      "segments": [
+        "ปลา",
+        "อร่อย",
+        "ไหม"
+      ]
     },
     {
       "id": "s_5_8",
@@ -514,7 +553,12 @@
       "sk": "Som plný.",
       "en": "I'm full.",
       "czph": "phom im léu",
-      "skph": "phom im léu"
+      "skph": "phom im léu",
+      "segments": [
+        "ผม",
+        "อิ่ม",
+        "แล้ว"
+      ]
     },
     {
       "id": "s_5_9",
@@ -523,7 +567,11 @@
       "sk": "Ísť do reštaurácie.",
       "en": "Go to the restaurant.",
       "czph": "paj rán áhán",
-      "skph": "paj rán áhán"
+      "skph": "paj rán áhán",
+      "segments": [
+        "ไป",
+        "ร้านอาหาร"
+      ]
     }
   ]
 }

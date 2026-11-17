@@ -858,7 +858,16 @@
       "sk": "Chcem poslať balík do zahraničia.",
       "en": "I want to send a package abroad.",
       "czph": "čan ják song phatdu paj táng prathét kha",
-      "skph": "čan ják song phatdu paj táng prathét kha"
+      "skph": "čan ják song phatdu paj táng prathét kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "ส่ง",
+        "พัสดุ",
+        "ไป",
+        "ต่างประเทศ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_66_1",
@@ -867,7 +876,15 @@
       "sk": "Pri ktorej priehradke môžem kúpiť známky?",
       "en": "Which bulkhead can I buy stamps at?",
       "czph": "sú satém daj thý čóng naj khrap",
-      "skph": "sú satém daj thý čóng naj khrap"
+      "skph": "sú satém daj thý čóng naj khrap",
+      "segments": [
+        "ซื้อ",
+        "แสตมป์",
+        "ได้ที่",
+        "ช่อง",
+        "ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_66_2",
@@ -876,7 +893,14 @@
       "sk": "Tento list je poslaný doporučene.",
       "en": "This letter is sent as recommended.",
       "czph": "džotmáj čabap ný song long thabijan",
-      "skph": "džotmáj čabap ný song long thabijan"
+      "skph": "džotmáj čabap ný song long thabijan",
+      "segments": [
+        "จดหมาย",
+        "ฉบับ",
+        "นี้",
+        "ส่ง",
+        "ลงทะเบียน"
+      ]
     },
     {
       "id": "s_66_3",
@@ -885,7 +909,13 @@
       "sk": "Koľko stojí poštovné?",
       "en": "How much is the postage?",
       "czph": "khá song thau raj khrap",
-      "skph": "khá song thau raj khrap"
+      "skph": "khá song thau raj khrap",
+      "segments": [
+        "ค่า",
+        "ส่ง",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_66_4",
@@ -894,7 +924,15 @@
       "sk": "Poštár práve doručil balíček.",
       "en": "The mailman just delivered the package.",
       "czph": "burut prajsaný má song khóng léu kha",
-      "skph": "burut prajsaný má song khóng léu kha"
+      "skph": "burut prajsaný má song khóng léu kha",
+      "segments": [
+        "บุรุษไปรษณีย์",
+        "มา",
+        "ส่ง",
+        "ของ",
+        "แล้ว",
+        "ค่ะ"
+      ]
     }
   ]
 }

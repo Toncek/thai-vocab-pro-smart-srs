@@ -1058,7 +1058,15 @@
       "sk": "Cestoval do Európy.",
       "en": "He traveled to Europe.",
       "czph": "khau khoéj déntháng paj thvíp juróp khrap",
-      "skph": "khau khoéj déntháng paj thvíp juróp khrap"
+      "skph": "khau khoéj déntháng paj thvíp juróp khrap",
+      "segments": [
+        "เขา",
+        "เคย",
+        "เดินทาง",
+        "ไป",
+        "ทวีปยุโรป",
+        "ครับ"
+      ]
     },
     {
       "id": "s_76_1",
@@ -1067,7 +1075,16 @@
       "sk": "Tichý oceán je najväčší na svete.",
       "en": "The Pacific Ocean is the largest in the world.",
       "czph": "mahásamút pésifik jaj thý sut naj lók kha",
-      "skph": "mahásamút pésifik jaj thý sut naj lók kha"
+      "skph": "mahásamút pésifik jaj thý sut naj lók kha",
+      "segments": [
+        "มหาสมุทร",
+        "แปซิฟิก",
+        "ใหญ่",
+        "ที่สุด",
+        "ใน",
+        "โลก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_76_2",
@@ -1076,7 +1093,13 @@
       "sk": "Thajský záliv má veľa rýb.",
       "en": "The Gulf of Thailand has plenty of fish.",
       "czph": "áu thaj mí plá mák máj",
-      "skph": "áu thaj mí plá mák máj"
+      "skph": "áu thaj mí plá mák máj",
+      "segments": [
+        "อ่าวไทย",
+        "มี",
+        "ปลา",
+        "มากมาย"
+      ]
     },
     {
       "id": "s_76_3",
@@ -1085,7 +1108,14 @@
       "sk": "Chceme ísť na výlet do Afriky.",
       "en": "We want to go on a trip to Africa.",
       "czph": "rao ják paj thýjau éfryká khrap",
-      "skph": "rao ják paj thýjau éfryká khrap"
+      "skph": "rao ják paj thýjau éfryká khrap",
+      "segments": [
+        "เรา",
+        "อยาก",
+        "ไปเที่ยว",
+        "แอฟริกา",
+        "ครับ"
+      ]
     },
     {
       "id": "s_76_4",
@@ -1094,7 +1124,14 @@
       "sk": "Južná Amerika má krásnu prírodu.",
       "en": "South America has beautiful nature.",
       "czph": "thvíp améryká táj mí thammačát suaj ngám kha",
-      "skph": "thvíp améryká táj mí thammačát suaj ngám kha"
+      "skph": "thvíp améryká táj mí thammačát suaj ngám kha",
+      "segments": [
+        "ทวีปอเมริกาใต้",
+        "มี",
+        "ธรรมชาติ",
+        "สวยงาม",
+        "ค่ะ"
+      ]
     }
   ]
 }

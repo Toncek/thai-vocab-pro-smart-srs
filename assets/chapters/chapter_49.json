@@ -594,7 +594,16 @@
       "sk": "Chcem ísť na dovolenku k moru na Phuket.",
       "en": "I want to go to Phuket for a holiday.",
       "czph": "čan ják paj thýjau thalé thý phúket kha",
-      "skph": "čan ják paj thýjau thalé thý phúket kha"
+      "skph": "čan ják paj thýjau thalé thý phúket kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "ไปเที่ยว",
+        "ทะเล",
+        "ที่",
+        "ภูเก็ต",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_49_1",
@@ -603,7 +612,15 @@
       "sk": "Budeme cestovať lietadlom.",
       "en": "We're going on a plane.",
       "czph": "rao dža déntháng dój khrúang bin khrap",
-      "skph": "rao dža déntháng dój khrúang bin khrap"
+      "skph": "rao dža déntháng dój khrúang bin khrap",
+      "segments": [
+        "เรา",
+        "จะ",
+        "เดินทาง",
+        "โดย",
+        "เครื่องบิน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_49_2",
@@ -612,7 +629,14 @@
       "sk": "Máte cestovný pas?",
       "en": "Do you have a passport?",
       "czph": "khun mí páspórt maj kha",
-      "skph": "khun mí páspórt maj kha"
+      "skph": "khun mí páspórt maj kha",
+      "segments": [
+        "คุณ",
+        "มี",
+        "พาสปอร์ต",
+        "ไหม",
+        "คะ"
+      ]
     },
     {
       "id": "s_49_3",
@@ -621,7 +645,14 @@
       "sk": "Cesta bola veľmi zábavná.",
       "en": "The road was very fun.",
       "czph": "kán déntháng sanuk mák khrap",
-      "skph": "kán déntháng sanuk mák khrap"
+      "skph": "kán déntháng sanuk mák khrap",
+      "segments": [
+        "การ",
+        "เดินทาง",
+        "สนุก",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_49_4",
@@ -630,7 +661,14 @@
       "sk": "Stratila som batožinu.",
       "en": "I lost my luggage.",
       "czph": "čan tham krapau déntháng háj kha",
-      "skph": "čan tham krapau déntháng háj kha"
+      "skph": "čan tham krapau déntháng háj kha",
+      "segments": [
+        "ฉัน",
+        "ทำ",
+        "กระเป๋าเดินทาง",
+        "หาย",
+        "ค่ะ"
+      ]
     }
   ]
 }

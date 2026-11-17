@@ -274,10 +274,10 @@ class AppTexts {
 
   static String node4(String lang) => _select(
         lang,
-        sk: 'Posluch\n& Opakovanie',
-        cz: 'Poslech\n& Opakování',
-        en: 'Listening\n& Review',
-        th: 'การฟัง\n& การทบทวน',
+        sk: 'Posluch\n& Stavba viet',
+        cz: 'Poslech\n& Stavba vět',
+        en: 'Listening\n& Sentences',
+        th: 'การฟัง\n& การเรียงประโยค',
       );
 
   static String newWordsNode(String lang) => _select(

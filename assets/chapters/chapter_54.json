@@ -626,7 +626,15 @@
       "sk": "Bolí ma pravá ruka.",
       "en": "My right hand hurts.",
       "czph": "čan džep khén kháng khvá kha",
-      "skph": "čan džep khén kháng khvá kha"
+      "skph": "čan džep khén kháng khvá kha",
+      "segments": [
+        "ฉัน",
+        "เจ็บ",
+        "แขน",
+        "ข้าง",
+        "ขวา",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_54_1",
@@ -635,7 +643,16 @@
       "sk": "Kopal do lopty, až ho bolela noha.",
       "en": "He kicked the ball till his leg hurt.",
       "czph": "khau te futbón džon džep khá khrap",
-      "skph": "khau te futbón džon džep khá khrap"
+      "skph": "khau te futbón džon džep khá khrap",
+      "segments": [
+        "เขา",
+        "เตะ",
+        "ฟุตบอล",
+        "จน",
+        "เจ็บ",
+        "ขา",
+        "ครับ"
+      ]
     },
     {
       "id": "s_54_2",
@@ -644,7 +661,13 @@
       "sk": "Srdce mi bije veľmi silno.",
       "en": "My heart is beating very hard.",
       "czph": "húa džaj ten réng mák",
-      "skph": "húa džaj ten réng mák"
+      "skph": "húa džaj ten réng mák",
+      "segments": [
+        "หัว",
+        "ใจเต้น",
+        "แรง",
+        "มาก"
+      ]
     },
     {
       "id": "s_54_3",
@@ -653,7 +676,14 @@
       "sk": "Prosím, umyte si ruky.",
       "en": "Please wash your hands.",
       "czph": "kruná láng mú haj sa át kha",
-      "skph": "kruná láng mú haj sa át kha"
+      "skph": "kruná láng mú haj sa át kha",
+      "segments": [
+        "กรุณา",
+        "ล้างมือ",
+        "ให้",
+        "สะอาด",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_54_4",
@@ -662,7 +692,14 @@
       "sk": "Mám zranenie na prste.",
       "en": "I have a finger injury.",
       "czph": "njú mú khóng čan pen phlé khrap",
-      "skph": "njú mú khóng čan pen phlé khrap"
+      "skph": "njú mú khóng čan pen phlé khrap",
+      "segments": [
+        "นิ้วมือ",
+        "ของ",
+        "ฉัน",
+        "เป็นแผล",
+        "ครับ"
+      ]
     }
   ]
 }

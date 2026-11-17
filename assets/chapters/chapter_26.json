@@ -482,7 +482,16 @@
       "sk": "Moja rodina má štyroch členov.",
       "en": "My family has four members.",
       "czph": "khrób khrúa khóng čan mí sí khon kha",
-      "skph": "khrób khrúa khóng čan mí sí khon kha"
+      "skph": "khrób khrúa khóng čan mí sí khon kha",
+      "segments": [
+        "ครอบครัว",
+        "ของ",
+        "ฉัน",
+        "มี",
+        "สี่",
+        "คน",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_26_1",
@@ -491,7 +500,15 @@
       "sk": "Jeho otec je lekár.",
       "en": "His father is a doctor.",
       "czph": "phó khóng khau pen mó khrap",
-      "skph": "phó khóng khau pen mó khrap"
+      "skph": "phó khóng khau pen mó khrap",
+      "segments": [
+        "พ่อ",
+        "ของ",
+        "เขา",
+        "เป็น",
+        "หมอ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_26_2",
@@ -500,7 +517,15 @@
       "sk": "Koľko máte súrodencov?",
       "en": "How many siblings do you have?",
       "czph": "khun mí phý nóng ký khon kha",
-      "skph": "khun mí phý nóng ký khon kha"
+      "skph": "khun mí phý nóng ký khon kha",
+      "segments": [
+        "คุณ",
+        "มี",
+        "พี่น้อง",
+        "กี่",
+        "คน",
+        "คะ"
+      ]
     },
     {
       "id": "s_26_3",
@@ -509,7 +534,14 @@
       "sk": "Matka varí v kuchyni.",
       "en": "Mother's cooking in the kitchen.",
       "czph": "mé kam lang tham áhán naj khrúa",
-      "skph": "mé kam lang tham áhán naj khrúa"
+      "skph": "mé kam lang tham áhán naj khrúa",
+      "segments": [
+        "แม่",
+        "กำลัง",
+        "ทำอาหาร",
+        "ใน",
+        "ครัว"
+      ]
     },
     {
       "id": "s_26_4",
@@ -518,7 +550,15 @@
       "sk": "Môj starší brat študuje na univerzite.",
       "en": "My older brother is a college student.",
       "czph": "phý čáj khóng čan rýjan jú mahá vit thajálaj",
-      "skph": "phý čáj khóng čan rýjan jú mahá vit thajálaj"
+      "skph": "phý čáj khóng čan rýjan jú mahá vit thajálaj",
+      "segments": [
+        "พี่ชาย",
+        "ของ",
+        "ฉัน",
+        "เรียน",
+        "อยู่",
+        "มหาวิทยาลัย"
+      ]
     }
   ]
 }

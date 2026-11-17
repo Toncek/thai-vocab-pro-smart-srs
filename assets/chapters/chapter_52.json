@@ -448,7 +448,13 @@
       "sk": "Trajekt dorazil.",
       "en": "The ferry has arrived.",
       "czph": "rúa khám fák má thúng léu khrap",
-      "skph": "rúa khám fák má thúng léu khrap"
+      "skph": "rúa khám fák má thúng léu khrap",
+      "segments": [
+        "เรือข้ามฟาก",
+        "มาถึง",
+        "แล้ว",
+        "ครับ"
+      ]
     },
     {
       "id": "s_52_1",
@@ -457,7 +463,13 @@
       "sk": "Kde sa nachádza prístav?",
       "en": "Where is the port?",
       "czph": "thá rúa jú thý naj kha",
-      "skph": "thá rúa jú thý naj kha"
+      "skph": "thá rúa jú thý naj kha",
+      "segments": [
+        "ท่าเรือ",
+        "อยู่",
+        "ที่ไหน",
+        "คะ"
+      ]
     },
     {
       "id": "s_52_2",
@@ -466,7 +478,14 @@
       "sk": "Koľko stojí lodný lístok?",
       "en": "How much is a boat ticket?",
       "czph": "tua rúa rákhá thau raj khrap",
-      "skph": "tua rúa rákhá thau raj khrap"
+      "skph": "tua rúa rákhá thau raj khrap",
+      "segments": [
+        "ตั๋ว",
+        "เรือ",
+        "ราคา",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_52_3",
@@ -475,7 +494,15 @@
       "sk": "V prístave fúka veľmi silný vietor.",
       "en": "There's a very strong wind in the harbor.",
       "czph": "lom phat réng mák thý thá rúa",
-      "skph": "lom phat réng mák thý thá rúa"
+      "skph": "lom phat réng mák thý thá rúa",
+      "segments": [
+        "ลม",
+        "พัด",
+        "แรง",
+        "มาก",
+        "ที่",
+        "ท่าเรือ"
+      ]
     },
     {
       "id": "s_52_4",
@@ -484,7 +511,13 @@
       "sk": "Bojím sa, že budem mať morskú chorobu.",
       "en": "I'm afraid I'll get seasick.",
       "czph": "čan klua mau rúa kha",
-      "skph": "čan klua mau rúa kha"
+      "skph": "čan klua mau rúa kha",
+      "segments": [
+        "ฉัน",
+        "กลัว",
+        "เมาเรือ",
+        "ค่ะ"
+      ]
     }
   ]
 }

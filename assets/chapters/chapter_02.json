@@ -458,7 +458,12 @@
       "sk": "Jeden, dva, tri.",
       "en": "One, two, three.",
       "czph": "nung sóng sám",
-      "skph": "nung sóng sám"
+      "skph": "nung sóng sám",
+      "segments": [
+        "หนึ่ง",
+        "สอง",
+        "สาม"
+      ]
     },
     {
       "id": "s_2_1",
@@ -467,7 +472,12 @@
       "sk": "Koľko máte rokov?",
       "en": "How old are you?",
       "czph": "á ju thau raj khrap",
-      "skph": "á ju thau raj khrap"
+      "skph": "á ju thau raj khrap",
+      "segments": [
+        "อายุ",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_2_2",
@@ -476,7 +486,13 @@
       "sk": "Mám dvadsať rokov.",
       "en": "I'm 20 years old.",
       "czph": "phom á ju jí sip pí",
-      "skph": "phom á ju jí sip pí"
+      "skph": "phom á ju jí sip pí",
+      "segments": [
+        "ผม",
+        "อายุ",
+        "ยี่สิบ",
+        "ปี"
+      ]
     },
     {
       "id": "s_2_3",
@@ -485,7 +501,11 @@
       "sk": "Je ich päť.",
       "en": "There's five of them.",
       "czph": "mí há",
-      "skph": "mí há"
+      "skph": "mí há",
+      "segments": [
+        "มี",
+        "ห้า"
+      ]
     },
     {
       "id": "s_2_4",
@@ -494,7 +514,11 @@
       "sk": "Je ich dvanásť.",
       "en": "There's 12 of them.",
       "czph": "mí sip sóng",
-      "skph": "mí sip sóng"
+      "skph": "mí sip sóng",
+      "segments": [
+        "มี",
+        "สิบสอง"
+      ]
     },
     {
       "id": "s_2_5",
@@ -503,7 +527,14 @@
       "sk": "Má osemnásť rokov.",
       "en": "He's 18 years old.",
       "czph": "khau á ju sip paét pí",
-      "skph": "khau á ju sip paét pí"
+      "skph": "khau á ju sip paét pí",
+      "segments": [
+        "เขา",
+        "อายุ",
+        "สิบ",
+        "แปด",
+        "ปี"
+      ]
     },
     {
       "id": "s_2_6",
@@ -512,7 +543,11 @@
       "sk": "Koľko toho je?",
       "en": "How much is that?",
       "czph": "mí thau raj",
-      "skph": "mí thau raj"
+      "skph": "mí thau raj",
+      "segments": [
+        "มี",
+        "เท่าไหร่"
+      ]
     },
     {
       "id": "s_2_7",
@@ -521,7 +556,12 @@
       "sk": "Mám tri.",
       "en": "I got three.",
       "czph": "phom mí sám",
-      "skph": "phom mí sám"
+      "skph": "phom mí sám",
+      "segments": [
+        "ผม",
+        "มี",
+        "สาม"
+      ]
     },
     {
       "id": "s_2_8",
@@ -530,7 +570,12 @@
       "sk": "Máte desať.",
       "en": "You have ten.",
       "czph": "khun mí sip",
-      "skph": "khun mí sip"
+      "skph": "khun mí sip",
+      "segments": [
+        "คุณ",
+        "มี",
+        "สิบ"
+      ]
     },
     {
       "id": "s_2_9",
@@ -539,7 +584,13 @@
       "sk": "Má deväť rokov.",
       "en": "He's nine years old.",
       "czph": "khau á ju kau pí",
-      "skph": "khau á ju kau pí"
+      "skph": "khau á ju kau pí",
+      "segments": [
+        "เขา",
+        "อายุ",
+        "เก้า",
+        "ปี"
+      ]
     }
   ]
 }

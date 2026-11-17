@@ -642,7 +642,15 @@
       "sk": "Čo znamená toto slovo?",
       "en": "What does this word mean?",
       "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap"
+      "skph": "kham ný plé vá a raj khrap",
+      "segments": [
+        "คำ",
+        "นี้",
+        "แปล",
+        "ว่า",
+        "อะไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_20_1",
@@ -651,7 +659,14 @@
       "sk": "Učím sa po thajsky.",
       "en": "I'm learning Thai.",
       "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha"
+      "skph": "čan kam lang rýjan phásá thaj kha",
+      "segments": [
+        "ฉัน",
+        "กำลัง",
+        "เรียน",
+        "ภาษาไทย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_20_2",
@@ -660,7 +675,13 @@
       "sk": "Thajská výslovnosť je trochu ťažká.",
       "en": "Thai pronunciation is a little heavy.",
       "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój"
+      "skph": "phásá thaj ók síjang ják nyt nój",
+      "segments": [
+        "ภาษาไทย",
+        "ออกเสียง",
+        "ยาก",
+        "นิดหน่อย"
+      ]
     },
     {
       "id": "s_20_3",
@@ -669,7 +690,13 @@
       "sk": "Už rozumiem.",
       "en": "I understand.",
       "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap"
+      "skph": "čan khau džaj léu khrap",
+      "segments": [
+        "ฉัน",
+        "เข้าใจ",
+        "แล้ว",
+        "ครับ"
+      ]
     },
     {
       "id": "s_20_4",
@@ -678,7 +705,14 @@
       "sk": "Ďakujem, že ma učíte.",
       "en": "Thank you for teaching me.",
       "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha"
+      "skph": "khóp khun thý són čan kha",
+      "segments": [
+        "ขอบคุณ",
+        "ที่",
+        "สอน",
+        "ฉัน",
+        "ค่ะ"
+      ]
     }
   ]
 }

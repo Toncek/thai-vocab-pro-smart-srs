@@ -642,7 +642,15 @@
       "sk": "On je inžinier, ktorý stavia mosty.",
       "en": "He's an engineer who builds bridges.",
       "czph": "khau pen vitsavakón sáng saphán khrap",
-      "skph": "khau pen vitsavakón sáng saphán khrap"
+      "skph": "khau pen vitsavakón sáng saphán khrap",
+      "segments": [
+        "เขา",
+        "เป็น",
+        "วิศวกร",
+        "สร้าง",
+        "สะพาน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_64_1",
@@ -651,7 +659,17 @@
       "sk": "Chcem byť lekárkou, aby som liečila pacientov.",
       "en": "I want to be a doctor to treat patients.",
       "czph": "čan ják pen mó phúa raksá khon khaj kha",
-      "skph": "čan ják pen mó phúa raksá khon khaj kha"
+      "skph": "čan ják pen mó phúa raksá khon khaj kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "เป็น",
+        "หมอ",
+        "เพื่อ",
+        "รักษา",
+        "คนไข้",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_64_2",
@@ -660,7 +678,14 @@
       "sk": "Zdravotná sestra sa dobre stará o pacientov.",
       "en": "The nurse takes good care of the patients.",
       "czph": "phajábán dúlé phú puaj jáng dý",
-      "skph": "phajábán dúlé phú puaj jáng dý"
+      "skph": "phajábán dúlé phú puaj jáng dý",
+      "segments": [
+        "พยาบาล",
+        "ดูแล",
+        "ผู้ป่วย",
+        "อย่าง",
+        "ดี"
+      ]
     },
     {
       "id": "s_64_3",
@@ -669,7 +694,13 @@
       "sk": "Polícia chytá zločincov.",
       "en": "The police are catching criminals.",
       "czph": "tamruat džap džón phú ráj khrap",
-      "skph": "tamruat džap džón phú ráj khrap"
+      "skph": "tamruat džap džón phú ráj khrap",
+      "segments": [
+        "ตำรวจ",
+        "จับ",
+        "โจรผู้ร้าย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_64_4",
@@ -678,7 +709,14 @@
       "sk": "Učiteľ učí deti.",
       "en": "Teacher teaches kids.",
       "czph": "khrú són nangsú dek dek kha",
-      "skph": "khrú són nangsú dek dek kha"
+      "skph": "khrú són nangsú dek dek kha",
+      "segments": [
+        "ครู",
+        "สอนหนังสือ",
+        "เด็ก",
+        "ๆ",
+        "ค่ะ"
+      ]
     }
   ]
 }

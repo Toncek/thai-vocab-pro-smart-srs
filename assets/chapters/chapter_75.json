@@ -562,7 +562,15 @@
       "sk": "Thajsko sa nachádza v Ázii.",
       "en": "Thailand is located in Asia.",
       "czph": "prathét thaj jú naj thvíp éčíja khrap",
-      "skph": "prathét thaj jú naj thvíp éčíja khrap"
+      "skph": "prathét thaj jú naj thvíp éčíja khrap",
+      "segments": [
+        "ประเทศ",
+        "ไทย",
+        "อยู่",
+        "ใน",
+        "ทวีปเอเชีย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_75_1",
@@ -571,7 +579,14 @@
       "sk": "Mapa ukazuje cestu k hore.",
       "en": "The map shows the way to the mountain.",
       "czph": "phén thý bók tháng paj phúkhao kha",
-      "skph": "phén thý bók tháng paj phúkhao kha"
+      "skph": "phén thý bók tháng paj phúkhao kha",
+      "segments": [
+        "แผนที่",
+        "บอกทาง",
+        "ไป",
+        "ภูเขา",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_75_2",
@@ -580,7 +595,14 @@
       "sk": "Táto rieka je veľmi dlhá.",
       "en": "This river is very long.",
       "czph": "mé nám sáj ný jáu mák",
-      "skph": "mé nám sáj ný jáu mák"
+      "skph": "mé nám sáj ný jáu mák",
+      "segments": [
+        "แม่น้ำ",
+        "สาย",
+        "นี้",
+        "ยาว",
+        "มาก"
+      ]
     },
     {
       "id": "s_75_3",
@@ -589,7 +611,15 @@
       "sk": "More je v lete veľmi krásne.",
       "en": "The sea is very beautiful in summer.",
       "czph": "thalé suaj ngám mák naj rudú rón khrap",
-      "skph": "thalé suaj ngám mák naj rudú rón khrap"
+      "skph": "thalé suaj ngám mák naj rudú rón khrap",
+      "segments": [
+        "ทะเล",
+        "สวยงาม",
+        "มาก",
+        "ใน",
+        "ฤดูร้อน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_75_4",
@@ -598,7 +628,16 @@
       "sk": "Na tomto ostrove je veľa turistov.",
       "en": "There are many tourists on this island.",
       "czph": "ko ný mí nak thóng thýjau jéa mák kha",
-      "skph": "ko ný mí nak thóng thýjau jéa mák kha"
+      "skph": "ko ný mí nak thóng thýjau jéa mák kha",
+      "segments": [
+        "เกาะ",
+        "นี้",
+        "มี",
+        "นักท่องเที่ยว",
+        "เยอะ",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

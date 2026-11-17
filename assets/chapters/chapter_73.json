@@ -450,7 +450,12 @@
       "sk": "Motor má problém.",
       "en": "The engine has a problem.",
       "czph": "khrúang jon mí panhá khrap",
-      "skph": "khrúang jon mí panhá khrap"
+      "skph": "khrúang jon mí panhá khrap",
+      "segments": [
+        "เครื่องยนต์",
+        "มีปัญหา",
+        "ครับ"
+      ]
     },
     {
       "id": "s_73_1",
@@ -459,7 +464,14 @@
       "sk": "Je nutné vymeniť motorový olej.",
       "en": "The engine oil must be replaced.",
       "czph": "tóng plijan nám man khrúang léu kha",
-      "skph": "tóng plyjan nám man khrúang léu kha"
+      "skph": "tóng plyjan nám man khrúang léu kha",
+      "segments": [
+        "ต้อง",
+        "เปลี่ยน",
+        "น้ำมันเครื่อง",
+        "แล้ว",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_73_2",
@@ -468,7 +480,12 @@
       "sk": "Chladič auta tečie.",
       "en": "Car cooler's leaking.",
       "czph": "mó nám rot jon rua",
-      "skph": "mó nám rot jon rua"
+      "skph": "mó nám rot jon rua",
+      "segments": [
+        "หม้อน้ำ",
+        "รถยนต์",
+        "รั่ว"
+      ]
     },
     {
       "id": "s_73_3",
@@ -477,7 +494,14 @@
       "sk": "Auto nechce naštartovať.",
       "en": "The car won't start.",
       "czph": "satát rot maj tyt khrap",
-      "skph": "satát rot maj tyt khrap"
+      "skph": "satát rot maj tyt khrap",
+      "segments": [
+        "สตาร์ท",
+        "รถ",
+        "ไม่",
+        "ติด",
+        "ครับ"
+      ]
     },
     {
       "id": "s_73_4",
@@ -486,7 +510,14 @@
       "sk": "Batéria v aute je vybitá.",
       "en": "The battery in the car is dead.",
       "czph": "béttérý rot mot faj kha",
-      "skph": "béttérý rot mot faj kha"
+      "skph": "béttérý rot mot faj kha",
+      "segments": [
+        "แบตเตอรี่",
+        "รถ",
+        "หมด",
+        "ไฟ",
+        "ค่ะ"
+      ]
     }
   ]
 }

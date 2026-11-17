@@ -730,7 +730,16 @@
       "sk": "Každý deň jazdím do školy na bicykli.",
       "en": "I ride my bike to school every day.",
       "czph": "čan khý džakraján paj róng rýjan thuk van kha",
-      "skph": "čan khý džakraján paj róng rýjan thuk van kha"
+      "skph": "čan khý džakraján paj róng rýjan thuk van kha",
+      "segments": [
+        "ฉัน",
+        "ขี่",
+        "จักรยาน",
+        "ไป",
+        "โรงเรียน",
+        "ทุกวัน",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_74_1",
@@ -739,7 +748,16 @@
       "sk": "Pri jazde na motorke musíte nosiť prilbu.",
       "en": "When riding a motorcycle, you have to wear a helmet.",
       "czph": "tóng saj múak kan nok velá khý mótósaj khrap",
-      "skph": "tóng saj múak kan nok velá khý mótósaj khrap"
+      "skph": "tóng saj múak kan nok velá khý mótósaj khrap",
+      "segments": [
+        "ต้อง",
+        "ใส่",
+        "หมวกกันน็อก",
+        "เวลา",
+        "ขี่",
+        "มอเตอร์ไซค์",
+        "ครับ"
+      ]
     },
     {
       "id": "s_74_2",
@@ -748,7 +766,12 @@
       "sk": "Pneumatika na bicykli je deravá.",
       "en": "The tire on the bike is flat.",
       "czph": "jáng rot džak kraján rua",
-      "skph": "jáng rot džak kraján rua"
+      "skph": "jáng rot džak kraján rua",
+      "segments": [
+        "ยาง",
+        "รถจักรยาน",
+        "รั่ว"
+      ]
     },
     {
       "id": "s_74_3",
@@ -757,7 +780,16 @@
       "sk": "Táto motorka jazdí veľmi rýchlo.",
       "en": "This bike drives very fast.",
       "czph": "rot mótésaj khan ný ving reu mák khrap",
-      "skph": "rot mótésaj khan ný ving reu mák khrap"
+      "skph": "rot mótésaj khan ný ving reu mák khrap",
+      "segments": [
+        "รถมอเตอร์ไซค์",
+        "คัน",
+        "นี้",
+        "วิ่ง",
+        "เร็ว",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_74_4",
@@ -766,7 +798,15 @@
       "sk": "Koľko stojí prenájom bicykla na deň?",
       "en": "How much is a bicycle rental per day?",
       "czph": "khá čau džakraján van la thau raj kha",
-      "skph": "khá čau džakraján van la thau raj kha"
+      "skph": "khá čau džakraján van la thau raj kha",
+      "segments": [
+        "ค่าเช่า",
+        "จักรยาน",
+        "วัน",
+        "ละ",
+        "เท่าไหร่",
+        "คะ"
+      ]
     }
   ]
 }

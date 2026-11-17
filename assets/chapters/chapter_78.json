@@ -698,7 +698,15 @@
       "sk": "Chiang Mai je krásne mesto.",
       "en": "Chiang Mai is a beautiful city.",
       "czph": "čiang maj pen múang thý suaj ngám khrap",
-      "skph": "čiang maj pen múang thý suaj ngám khrap"
+      "skph": "čiang maj pen múang thý suaj ngám khrap",
+      "segments": [
+        "เชียงใหม่",
+        "เป็น",
+        "เมือง",
+        "ที่",
+        "สวยงาม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_78_1",
@@ -707,7 +715,15 @@
       "sk": "Narodila som sa v provincii Khon Kaen.",
       "en": "I was born in Khon Kaen Province.",
       "czph": "čan két thý džang vat khón kén kha",
-      "skph": "čan két thý džang vat khón kén kha"
+      "skph": "čan két thý džang vat khón kén kha",
+      "segments": [
+        "ฉัน",
+        "เกิด",
+        "ที่",
+        "จังหวัด",
+        "ขอนแก่น",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_78_2",
@@ -716,7 +732,14 @@
       "sk": "Zajtra ideme na výlet na Phuket.",
       "en": "We're going on a trip to Phuket tomorrow.",
       "czph": "rao dža paj thýjau phúket phrung ný",
-      "skph": "rao dža paj thýjau phúket phrung ný"
+      "skph": "rao dža paj thýjau phúket phrung ný",
+      "segments": [
+        "เรา",
+        "จะ",
+        "ไปเที่ยว",
+        "ภูเก็ต",
+        "พรุ่งนี้"
+      ]
     },
     {
       "id": "s_78_3",
@@ -725,7 +748,16 @@
       "sk": "Cesta autom do Chonburi trvá niekoľko hodín.",
       "en": "Driving to Chonburi takes several hours.",
       "czph": "khap rot paj čon burý čaj velá láj čúa móng khrap",
-      "skph": "khap rot paj čon burý čaj velá láj čúa móng khrap"
+      "skph": "khap rot paj čon burý čaj velá láj čúa móng khrap",
+      "segments": [
+        "ขับรถ",
+        "ไป",
+        "ชลบุรี",
+        "ใช้เวลา",
+        "หลาย",
+        "ชั่วโมง",
+        "ครับ"
+      ]
     },
     {
       "id": "s_78_4",
@@ -734,7 +766,15 @@
       "sk": "Morské plody v Rayongu sú veľmi chutné.",
       "en": "Seafood in Rayong is very tasty.",
       "czph": "áhán thalé thý rajong arój mák kha",
-      "skph": "áhán thalé thý rajong arój mák kha"
+      "skph": "áhán thalé thý rajong arój mák kha",
+      "segments": [
+        "อาหารทะเล",
+        "ที่",
+        "ระยอง",
+        "อร่อย",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

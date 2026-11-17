@@ -794,7 +794,13 @@
       "sk": "Kosť v ruke je zlomená.",
       "en": "The bone in the arm is broken.",
       "czph": "kradúk khén hak khrap",
-      "skph": "kradúk khén hak khrap"
+      "skph": "kradúk khén hak khrap",
+      "segments": [
+        "กระดูก",
+        "แขน",
+        "หัก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_55_1",
@@ -803,7 +809,14 @@
       "sk": "Doktor urobí röntgen chrbtice.",
       "en": "The doctor will do an X-ray of the spine.",
       "czph": "khun mó dža ékotré kradúk sanlang kha",
-      "skph": "khun mó dža ékotré kradúk sanlang kha"
+      "skph": "khun mó dža ékotré kradúk sanlang kha",
+      "segments": [
+        "คุณหมอ",
+        "จะ",
+        "เอกซเรย์",
+        "กระดูกสันหลัง",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_55_2",
@@ -812,7 +825,15 @@
       "sk": "Pitie mlieka pomáha posilňovať kosti.",
       "en": "Drinking milk helps strengthen the bones.",
       "czph": "dúm nom čuaj haj kradúk khéng réng",
-      "skph": "dúm nom čuaj haj kradúk khéng réng"
+      "skph": "dúm nom čuaj haj kradúk khéng réng",
+      "segments": [
+        "ดื่ม",
+        "นม",
+        "ช่วย",
+        "ให้",
+        "กระดูก",
+        "แข็งแรง"
+      ]
     },
     {
       "id": "s_55_3",
@@ -821,7 +842,16 @@
       "sk": "Lebka chráni mozog.",
       "en": "The skull protects the brain.",
       "czph": "kralók sísa póng kan samóng khrap",
-      "skph": "kralók sísa póng kan samóng khrap"
+      "skph": "kralók sísa póng kan samóng khrap",
+      "segments": [
+        "กระ",
+        "โห",
+        "ลก",
+        "ศีรษะ",
+        "ป้องกัน",
+        "สมอง",
+        "ครับ"
+      ]
     },
     {
       "id": "s_55_4",
@@ -830,7 +860,15 @@
       "sk": "Veľmi ma bolí kolenný kĺb.",
       "en": "My knee joint is killing me.",
       "czph": "čan puat khó khau mák kha",
-      "skph": "čan puat khó khau mák kha"
+      "skph": "čan puat khó khau mák kha",
+      "segments": [
+        "ฉัน",
+        "ปวด",
+        "ข้อ",
+        "เข่า",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

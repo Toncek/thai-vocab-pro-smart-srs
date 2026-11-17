@@ -634,7 +634,17 @@
       "sk": "Na aký film sa pôjdeme pozrieť?",
       "en": "What movie are we going to watch?",
       "czph": "rao dža paj dú nang rúang a raj dý khrap",
-      "skph": "rao dža paj dú nang rúang a raj dý khrap"
+      "skph": "rao dža paj dú nang rúang a raj dý khrap",
+      "segments": [
+        "เรา",
+        "จะ",
+        "ไปดู",
+        "หนัง",
+        "เรื่อง",
+        "อะไร",
+        "ดี",
+        "ครับ"
+      ]
     },
     {
       "id": "s_47_1",
@@ -643,7 +653,13 @@
       "sk": "Koľko stojí lístok do kina?",
       "en": "How much is a movie ticket?",
       "czph": "tua nang rákhá thau raj kha",
-      "skph": "tua nang rákhá thau raj kha"
+      "skph": "tua nang rákhá thau raj kha",
+      "segments": [
+        "ตั๋วหนัง",
+        "ราคา",
+        "เท่าไหร่",
+        "คะ"
+      ]
     },
     {
       "id": "s_47_2",
@@ -652,7 +668,13 @@
       "sk": "Kde sa nachádza divadlo?",
       "en": "Where is the theatre?",
       "czph": "róng lakhón jú thý naj khrap",
-      "skph": "róng lakhón jú thý naj khrap"
+      "skph": "róng lakhón jú thý naj khrap",
+      "segments": [
+        "โรงละคร",
+        "อยู่",
+        "ที่ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_47_3",
@@ -661,7 +683,14 @@
       "sk": "Predstavenie bolo veľmi zábavné.",
       "en": "The show was very entertaining.",
       "czph": "kán sadéng sanuk mák loéj kha",
-      "skph": "kán sadéng sanuk mák loéj kha"
+      "skph": "kán sadéng sanuk mák loéj kha",
+      "segments": [
+        "การแสดง",
+        "สนุก",
+        "มาก",
+        "เลย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_47_4",
@@ -670,7 +699,16 @@
       "sk": "Rada jem pukance pri sledovaní filmu.",
       "en": "I like to eat popcorn while watching a movie.",
       "czph": "čan čóp kyn póp khón velá dú nang",
-      "skph": "čan čóp kyn póp khón velá dú nang"
+      "skph": "čan čóp kyn póp khón velá dú nang",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "กิน",
+        "ป๊อปคอร์น",
+        "เวลา",
+        "ดู",
+        "หนัง"
+      ]
     }
   ]
 }

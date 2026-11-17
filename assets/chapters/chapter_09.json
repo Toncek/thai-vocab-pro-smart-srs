@@ -482,7 +482,12 @@
       "sk": "Koľko to stojí?",
       "en": "How much is it?",
       "czph": "rákhá thau raj khrap",
-      "skph": "rákhá thau raj khrap"
+      "skph": "rákhá thau raj khrap",
+      "segments": [
+        "ราคา",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_9_1",
@@ -491,7 +496,11 @@
       "sk": "Veľmi drahé.",
       "en": "Very expensive.",
       "czph": "phéng mák",
-      "skph": "phéng mák"
+      "skph": "phéng mák",
+      "segments": [
+        "แพง",
+        "มาก"
+      ]
     },
     {
       "id": "s_9_2",
@@ -500,7 +509,12 @@
       "sk": "Môžete dať zľavu?",
       "en": "Can you give me a discount?",
       "czph": "lot rákhá daj maj",
-      "skph": "lot rákhá daj maj"
+      "skph": "lot rákhá daj maj",
+      "segments": [
+        "ลดราคา",
+        "ได้",
+        "ไหม"
+      ]
     },
     {
       "id": "s_9_3",
@@ -509,7 +523,11 @@
       "sk": "Toto je lacné.",
       "en": "This is cheap.",
       "czph": "an ný thúk",
-      "skph": "an ný thúk"
+      "skph": "an ný thúk",
+      "segments": [
+        "อันนี้",
+        "ถูก"
+      ]
     },
     {
       "id": "s_9_4",
@@ -518,7 +536,12 @@
       "sk": "Chcem tašku.",
       "en": "I want a bag.",
       "czph": "čan ják daj krapau",
-      "skph": "čan ják daj krapau"
+      "skph": "čan ják daj krapau",
+      "segments": [
+        "ฉัน",
+        "อยากได้",
+        "กระเป๋า"
+      ]
     },
     {
       "id": "s_9_5",
@@ -527,7 +550,13 @@
       "sk": "Kupovať oblečenie na trhu.",
       "en": "Buy clothes on the market.",
       "czph": "sú súa phá thý talát",
-      "skph": "sú súa phá thý talát"
+      "skph": "sú súa phá thý talát",
+      "segments": [
+        "ซื้อ",
+        "เสื้อผ้า",
+        "ที่",
+        "ตลาด"
+      ]
     },
     {
       "id": "s_9_6",
@@ -536,7 +565,11 @@
       "sk": "Krásne topánky.",
       "en": "Beautiful shoes.",
       "czph": "róng thau suaj",
-      "skph": "róng thau suaj"
+      "skph": "róng thau suaj",
+      "segments": [
+        "รองเท้า",
+        "สวย"
+      ]
     },
     {
       "id": "s_9_7",
@@ -545,7 +578,12 @@
       "sk": "Kde môžem zaplatiť?",
       "en": "Where can I pay?",
       "czph": "džáj ngén thý naj",
-      "skph": "džáj ngén thý naj"
+      "skph": "džáj ngén thý naj",
+      "segments": [
+        "จ่าย",
+        "เงิน",
+        "ที่ไหน"
+      ]
     },
     {
       "id": "s_9_8",
@@ -554,7 +592,12 @@
       "sk": "Mám sto bahtov.",
       "en": "I got 100 baht.",
       "czph": "mí ngén rój bát",
-      "skph": "mí ngén rój bát"
+      "skph": "mí ngén rój bát",
+      "segments": [
+        "มีเงิน",
+        "ร้อย",
+        "บาท"
+      ]
     },
     {
       "id": "s_9_9",
@@ -563,7 +606,11 @@
       "sk": "Predáva sa to dobre?",
       "en": "Does it sell well?",
       "czph": "kháj dý maj",
-      "skph": "kháj dý maj"
+      "skph": "kháj dý maj",
+      "segments": [
+        "ขายดี",
+        "ไหม"
+      ]
     }
   ]
 }

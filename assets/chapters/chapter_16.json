@@ -474,7 +474,15 @@
       "sk": "Ten muž je veľmi vysoký.",
       "en": "The man is very tall.",
       "czph": "phú čáj khon nan súng mák khrap",
-      "skph": "phú čáj khon nan súng mák khrap"
+      "skph": "phú čáj khon nan súng mák khrap",
+      "segments": [
+        "ผู้ชาย",
+        "คน",
+        "นั้น",
+        "สูง",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_16_1",
@@ -483,7 +491,13 @@
       "sk": "Táto krabica je veľmi ťažká.",
       "en": "This box is very heavy.",
       "czph": "klóng ný nak mák",
-      "skph": "klóng ný nak mák"
+      "skph": "klóng ný nak mák",
+      "segments": [
+        "กล่อง",
+        "นี้",
+        "หนัก",
+        "มาก"
+      ]
     },
     {
       "id": "s_16_2",
@@ -492,7 +506,14 @@
       "sk": "Táto izba je pekne svetlá.",
       "en": "This room is pretty bright.",
       "czph": "hóng ný saváng dý kha",
-      "skph": "hóng ný saváng dý kha"
+      "skph": "hóng ný saváng dý kha",
+      "segments": [
+        "ห้อง",
+        "นี้",
+        "สว่าง",
+        "ดี",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_16_3",
@@ -501,7 +522,14 @@
       "sk": "To je veľmi dôležitá vec.",
       "en": "That's a very important thing.",
       "czph": "nan pen rúang samkhan mák khrap",
-      "skph": "nan pen rúang samkhan mák khrap"
+      "skph": "nan pen rúang samkhan mák khrap",
+      "segments": [
+        "นั่น",
+        "เป็น",
+        "เรื่องสำคัญ",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_16_4",
@@ -510,7 +538,14 @@
       "sk": "Táto ulica je taká úzka.",
       "en": "This street is so narrow.",
       "czph": "thanon sén ný khép džang",
-      "skph": "thanon sén ný khép džang"
+      "skph": "thanon sén ný khép džang",
+      "segments": [
+        "ถนน",
+        "เส้น",
+        "นี้",
+        "แคบ",
+        "จัง"
+      ]
     }
   ]
 }

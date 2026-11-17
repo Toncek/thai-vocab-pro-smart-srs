@@ -152,92 +152,137 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
     final stage = ScriptCurriculumService.stageForChapter(
         widget.word?.chapterId ?? widget.sentence?.chapterId ?? 1);
 
-    return Column(
-      children: [
-        Text(AppTexts.arrangeWordsSentence(lang),
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.blue.withValues(alpha: 0.1)
-                : Colors.blue.shade50,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.blue.withValues(alpha: 0.3)),
-          ),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.person, size: 40, color: Colors.blue),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      localText,
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Theme.of(context).textTheme.bodyLarge?.color,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight:
+                  constraints.hasBoundedHeight ? constraints.maxHeight : 0.0,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(AppTexts.arrangeWordsSentence(lang),
+                    style: const TextStyle(
+                        fontSize: 24, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.blue.withValues(alpha: 0.1)
+                        : Colors.blue.shade50,
+                    borderRadius: BorderRadius.circular(16),
+                    border:
+                        Border.all(color: Colors.blue.withValues(alpha: 0.3)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.person,
+                              size: 40, color: Colors.blue),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Text(
+                              localText,
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.color,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.volume_up,
+                                color: Colors.blue),
+                            onPressed: () =>
+                                ref.read(ttsServiceProvider).speak(_thaiText),
+                          ),
+                          const SizedBox(width: 16),
+                          IconButton(
+                            icon: const Icon(Icons.pest_control_rodent,
+                                color: Colors.green),
+                            onPressed: () => ref
+                                .read(ttsServiceProvider)
+                                .speak(_thaiText, rate: 0.5),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
+                ),
+                const SizedBox(height: 16),
+                if (showPhonetics && stage >= 3 && !_phoneticRevealed) ...[
+                  ActionChip(
+                    key: const Key('phonetic_peek_button'),
+                    label: Text(AppTexts.tapToPeekHint(lang)),
+                    onPressed: () => setState(() => _phoneticRevealed = true),
+                  ),
+                  const SizedBox(height: 12),
                 ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.volume_up, color: Colors.blue),
-                    onPressed: () =>
-                        ref.read(ttsServiceProvider).speak(_thaiText),
+                Container(
+                  width: double.infinity,
+                  constraints: const BoxConstraints(minHeight: 80),
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.grey.shade800
+                        : Colors.grey.shade50,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                        color: Colors.grey.withValues(alpha: 0.3), width: 2),
                   ),
-                  const SizedBox(width: 16),
-                  IconButton(
-                    icon: const Icon(Icons.pest_control_rodent,
-                        color: Colors.green),
-                    onPressed: () => ref
-                        .read(ttsServiceProvider)
-                        .speak(_thaiText, rate: 0.5),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const Spacer(),
-        if (showPhonetics && stage >= 3 && !_phoneticRevealed) ...[
-          ActionChip(
-            key: const Key('phonetic_peek_button'),
-            label: Text(AppTexts.tapToPeekHint(lang)),
-            onPressed: () => setState(() => _phoneticRevealed = true),
-          ),
-          const SizedBox(height: 12),
-        ],
-        Container(
-          width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 80),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Theme.of(context).brightness == Brightness.dark
-                ? Colors.grey.shade800
-                : Colors.grey.shade50,
-            borderRadius: BorderRadius.circular(12),
-            border:
-                Border.all(color: Colors.grey.withValues(alpha: 0.3), width: 2),
-          ),
-          child: _selectedWords.isEmpty
-              ? const Center(
-                  child: Text('_ _ _',
-                      style: TextStyle(
-                          fontSize: 24,
-                          color: Colors.grey,
-                          fontWeight: FontWeight.bold)))
-              : Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  child: _selectedWords.isEmpty
+                      ? const Center(
+                          child: Text('_ _ _',
+                              style: TextStyle(
+                                  fontSize: 24,
+                                  color: Colors.grey,
+                                  fontWeight: FontWeight.bold)))
+                      : Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.center,
+                          children: _selectedWords.map((seg) {
+                            return ActionChip(
+                              label: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(seg,
+                                      style: const TextStyle(fontSize: 18)),
+                                  if (showPhonetics &&
+                                      (stage < 3 || _phoneticRevealed))
+                                    Text(_getPhonetic(seg),
+                                        style: const TextStyle(
+                                            fontSize: 10, color: Colors.grey)),
+                                ],
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  _selectedWords.remove(seg);
+                                  _availableWords.add(seg);
+                                });
+                              },
+                            );
+                          }).toList(),
+                        ),
+                ),
+                const SizedBox(height: 32),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 12,
                   alignment: WrapAlignment.center,
-                  children: _selectedWords.map((seg) {
+                  children: _availableWords.map((seg) {
                     return ActionChip(
                       label: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -249,57 +294,35 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                                     fontSize: 10, color: Colors.grey)),
                         ],
                       ),
+                      backgroundColor: Theme.of(context).colorScheme.surface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        side: BorderSide(
+                            color: Colors.grey.withValues(alpha: 0.3)),
+                      ),
                       onPressed: () {
                         setState(() {
-                          _selectedWords.remove(seg);
-                          _availableWords.add(seg);
+                          _availableWords.remove(seg);
+                          _selectedWords.add(seg);
                         });
                       },
                     );
                   }).toList(),
                 ),
-        ),
-        const SizedBox(height: 32),
-        Wrap(
-          spacing: 12,
-          runSpacing: 12,
-          alignment: WrapAlignment.center,
-          children: _availableWords.map((seg) {
-            return ActionChip(
-              label: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(seg, style: const TextStyle(fontSize: 18)),
-                  if (showPhonetics && (stage < 3 || _phoneticRevealed))
-                    Text(_getPhonetic(seg),
-                        style:
-                            const TextStyle(fontSize: 10, color: Colors.grey)),
-                ],
-              ),
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(color: Colors.grey.withValues(alpha: 0.3)),
-              ),
-              onPressed: () {
-                setState(() {
-                  _availableWords.remove(seg);
-                  _selectedWords.add(seg);
-                });
-              },
-            );
-          }).toList(),
-        ),
-        const Spacer(),
-        ElevatedButton(
-          onPressed: _selectedWords.isNotEmpty ? _checkAnswer : null,
-          style: ElevatedButton.styleFrom(
-            minimumSize: const Size(double.infinity, 50),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: _selectedWords.isNotEmpty ? _checkAnswer : null,
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                  child: Text(AppTexts.checkButton(lang)),
+                ),
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
-          child: Text(AppTexts.checkButton(lang)),
-        ),
-        const SizedBox(height: 16),
-      ],
+        );
+      },
     );
   }
 }

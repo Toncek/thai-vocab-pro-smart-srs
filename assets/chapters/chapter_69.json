@@ -858,7 +858,15 @@
       "sk": "Prišla som si vybaviť nový občiansky preukaz.",
       "en": "I'm here to get a new ID.",
       "czph": "čan má tham bat pračáčon maj kha",
-      "skph": "čan má tham bat pračáčon maj kha"
+      "skph": "čan má tham bat pračáčon maj kha",
+      "segments": [
+        "ฉัน",
+        "มา",
+        "ทำ",
+        "บัตรประชาชน",
+        "ใหม่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_69_1",
@@ -867,7 +875,15 @@
       "sk": "Prosím, vyplňte tento formulár.",
       "en": "Please fill in this form.",
       "czph": "kruná krók bép fóm ný dúaj khrap",
-      "skph": "kruná krók bép fóm ný dúaj khrap"
+      "skph": "kruná krók bép fóm ný dúaj khrap",
+      "segments": [
+        "กรุณา",
+        "กรอก",
+        "แบบฟอร์ม",
+        "นี้",
+        "ด้วย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_69_2",
@@ -876,7 +892,14 @@
       "sk": "Potrebujem kópiu potvrdenia o bydlisku?",
       "en": "Do I need a copy of the residence certificate?",
       "czph": "tóng čaj samnáu thabíjan bán maj kha",
-      "skph": "tóng čaj samnáu thabíjan bán maj kha"
+      "skph": "tóng čaj samnáu thabíjan bán maj kha",
+      "segments": [
+        "ต้อง",
+        "ใช้",
+        "สำเนาทะเบียนบ้าน",
+        "ไหม",
+        "คะ"
+      ]
     },
     {
       "id": "s_69_3",
@@ -885,7 +908,16 @@
       "sk": "Počkajte na dokumenty pri priehradke číslo tri.",
       "en": "Wait for the documents at counter three.",
       "czph": "ró rap ekasán thý čóng thý sám khrap",
-      "skph": "ró rap ekasán thý čóng thý sám khrap"
+      "skph": "ró rap ekasán thý čóng thý sám khrap",
+      "segments": [
+        "รอ",
+        "รับ",
+        "เอกสาร",
+        "ที่",
+        "ช่อง",
+        "ที่สาม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_69_4",
@@ -894,7 +926,13 @@
       "sk": "Zaplaťte poplatok tu.",
       "en": "Pay the fee here.",
       "czph": "džáj khá thón rom nýjam trong ný kha",
-      "skph": "džáj khá thón rom nýjam trong ný kha"
+      "skph": "džáj khá thón rom nýjam trong ný kha",
+      "segments": [
+        "จ่าย",
+        "ค่าธรรมเนียม",
+        "ตรงนี้",
+        "ค่ะ"
+      ]
     }
   ]
 }

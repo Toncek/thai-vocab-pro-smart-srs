@@ -754,7 +754,16 @@
       "sk": "Potrebujem jednu kartónovú krabicu.",
       "en": "I need one cardboard box.",
       "czph": "čan ják daj klóng kradát nung baj kha",
-      "skph": "čan ják daj klóng kradát nung baj kha"
+      "skph": "čan ják daj klóng kradát nung baj kha",
+      "segments": [
+        "ฉัน",
+        "อยากได้",
+        "กล่อง",
+        "กระดาษ",
+        "หนึ่ง",
+        "ใบ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_35_1",
@@ -763,7 +772,14 @@
       "sk": "Plastové tašky sú užitočné, ale ničia životné prostredie.",
       "en": "Plastic bags are useful, but they destroy the environment.",
       "czph": "thung phlástyk mí prajót té tham láj sing vét lóm",
-      "skph": "thung phlástyk mí prajót té tham láj sing vét lóm"
+      "skph": "thung phlástyk mí prajót té tham láj sing vét lóm",
+      "segments": [
+        "ถุงพลาสติก",
+        "มีประโยชน์",
+        "แต่",
+        "ทำลาย",
+        "สิ่งแวดล้อม"
+      ]
     },
     {
       "id": "s_35_2",
@@ -772,7 +788,15 @@
       "sk": "Daj sklenené fľaše do košíka.",
       "en": "Put glass bottles in the basket.",
       "czph": "saj khúat kaéu naj takrá khrap",
-      "skph": "saj khúat kaéu naj takrá khrap"
+      "skph": "saj khúat kaéu naj takrá khrap",
+      "segments": [
+        "ใส่",
+        "ขวด",
+        "แก้ว",
+        "ใน",
+        "ตะกร้า",
+        "ครับ"
+      ]
     },
     {
       "id": "s_35_3",
@@ -781,7 +805,13 @@
       "sk": "Obálky sú na stole.",
       "en": "The envelopes are on the table.",
       "czph": "sóng džotmáj jú bon to",
-      "skph": "sóng džotmáj jú bon to"
+      "skph": "sóng džotmáj jú bon to",
+      "segments": [
+        "ซองจดหมาย",
+        "อยู่",
+        "บน",
+        "โต๊ะ"
+      ]
     },
     {
       "id": "s_35_4",
@@ -790,7 +820,17 @@
       "sk": "Na nákupy používam plátennú tašku.",
       "en": "I use a cloth bag for shopping.",
       "czph": "čan čaj thung phá paj sú khóng kha",
-      "skph": "čan čaj thung phá paj sú khóng kha"
+      "skph": "čan čaj thung phá paj sú khóng kha",
+      "segments": [
+        "ฉัน",
+        "ใช้",
+        "ถุง",
+        "ผ้า",
+        "ไป",
+        "ซื้อ",
+        "ของ",
+        "ค่ะ"
+      ]
     }
   ]
 }

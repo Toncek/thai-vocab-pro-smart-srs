@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/story_models.dart';
+import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
@@ -244,6 +245,80 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     ];
   }
 
+  /// Decodes precomputed sentence segments, falling back to greedy longest-match
+  /// tokenization with [chapterWords] and whitespace splitting.
+  List<String> _resolveSentenceSegments(
+    Sentence s,
+    List<Word> chapterWords,
+  ) {
+    if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
+      try {
+        final List<dynamic> raw = json.decode(s.segmentsJson!) as List<dynamic>;
+        final segments = raw
+            .map((e) => e is Map<String, dynamic> && e['text'] != null
+                ? e['text'].toString()
+                : e.toString())
+            .where((seg) => seg.trim().isNotEmpty)
+            .toList();
+        if (segments.isNotEmpty) {
+          return segments;
+        }
+      } catch (_) {}
+    }
+
+    final trimmed = s.th.trim();
+    if (trimmed.isEmpty) return const [];
+
+    final knownTokens = <String>{};
+    for (final word in chapterWords) {
+      final w = word.th.trim();
+      if (w.isEmpty) continue;
+      knownTokens.add(w);
+      for (final part in w.split(RegExp(r'\s+'))) {
+        if (part.isNotEmpty) {
+          knownTokens.add(part);
+        }
+      }
+    }
+    final sortedTokens = knownTokens.toList()
+      ..sort((a, b) => b.length.compareTo(a.length));
+
+    final segments = <String>[];
+    final chunks =
+        trimmed.split(RegExp(r'\s+')).where((c) => c.isNotEmpty).toList();
+
+    for (final chunk in chunks) {
+      int index = 0;
+      final unmatched = StringBuffer();
+      while (index < chunk.length) {
+        String? matched;
+        for (final token in sortedTokens) {
+          if (token.length <= chunk.length - index &&
+              chunk.startsWith(token, index)) {
+            matched = token;
+            break;
+          }
+        }
+        if (matched != null) {
+          if (unmatched.isNotEmpty) {
+            segments.add(unmatched.toString());
+            unmatched.clear();
+          }
+          segments.add(matched);
+          index += matched.length;
+        } else {
+          unmatched.write(chunk[index]);
+          index++;
+        }
+      }
+      if (unmatched.isNotEmpty) {
+        segments.add(unmatched.toString());
+      }
+    }
+
+    return segments;
+  }
+
   Future<void> initialize(int chapterId, int nodeIndex) async {
     this.chapterId = chapterId;
     this.nodeIndex = nodeIndex;
@@ -391,20 +466,25 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
         }
 
         final sortedSentences = await _getSortedSentences(chapterId);
-        for (final s in sortedSentences) {
-          if (s.segmentsJson != null && s.segmentsJson!.isNotEmpty) {
-            try {
-              final List<dynamic> raw =
-                  json.decode(s.segmentsJson!) as List<dynamic>;
-              final segments = raw.map((e) => e.toString()).toList();
-              if (segments.isNotEmpty) {
-                queue.add(SentenceQuestion(
-                  sentence: s,
-                  segments: segments,
-                  type: GameType.sentenceBank,
-                ));
-              }
-            } catch (_) {}
+        if (sortedSentences.isNotEmpty) {
+          for (final s in sortedSentences) {
+            final segments = _resolveSentenceSegments(s, words);
+            if (segments.isNotEmpty) {
+              queue.add(SentenceQuestion(
+                sentence: s,
+                segments: segments,
+                type: GameType.sentenceBank,
+              ));
+            }
+          }
+        } else {
+          for (final word in batchWords.where(
+              (w) => w.parsedSyllables.length >= 2 || w.th.contains(' '))) {
+            queue.add(WordQuestion(
+              word: word,
+              type: GameType.sentenceBank,
+              isReview: isFallbackReview,
+            ));
           }
         }
       }

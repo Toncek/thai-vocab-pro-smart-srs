@@ -650,7 +650,14 @@
       "sk": "Kde je kúpeľňa?",
       "en": "Where's the bathroom?",
       "czph": "hóng nám jú tháng naj khrap",
-      "skph": "hóng nám jú tháng naj khrap"
+      "skph": "hóng nám jú tháng naj khrap",
+      "segments": [
+        "ห้องน้ำ",
+        "อยู่",
+        "ทาง",
+        "ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_33_1",
@@ -659,7 +666,14 @@
       "sk": "Idem sa osprchovať.",
       "en": "I'm going to take a shower.",
       "czph": "čan kamlangdža paj áp nám kha",
-      "skph": "čan kamlangdža paj áp nám kha"
+      "skph": "čan kamlangdža paj áp nám kha",
+      "segments": [
+        "ฉัน",
+        "กำลังจะ",
+        "ไป",
+        "อาบน้ำ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_33_2",
@@ -668,7 +682,14 @@
       "sk": "Mydlo je v skrinke.",
       "en": "Soap's in the locker.",
       "czph": "sabú jú naj tú khrap",
-      "skph": "sabú jú naj tú khrap"
+      "skph": "sabú jú naj tú khrap",
+      "segments": [
+        "สบู่",
+        "อยู่",
+        "ใน",
+        "ตู้",
+        "ครับ"
+      ]
     },
     {
       "id": "s_33_3",
@@ -677,7 +698,14 @@
       "sk": "Môžem si požičať uterák?",
       "en": "Can I borrow a towel?",
       "czph": "khó júm phá čet tua nój daj maj",
-      "skph": "khó júm phá čet tua nój daj maj"
+      "skph": "khó júm phá čet tua nój daj maj",
+      "segments": [
+        "ขอยืม",
+        "ผ้าเช็ดตัว",
+        "หน่อย",
+        "ได้",
+        "ไหม"
+      ]
     },
     {
       "id": "s_33_4",
@@ -686,7 +714,13 @@
       "sk": "Zubná pasta došla.",
       "en": "We're out of toothpaste.",
       "czph": "já sí fan mot léu kha",
-      "skph": "já sí fan mot léu kha"
+      "skph": "já sí fan mot léu kha",
+      "segments": [
+        "ยาสีฟัน",
+        "หมด",
+        "แล้ว",
+        "ค่ะ"
+      ]
     }
   ]
 }

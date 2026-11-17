@@ -682,7 +682,15 @@
       "sk": "Moja posteľ je veľmi široká.",
       "en": "My bed is very wide.",
       "czph": "týjang nón khóng čan kváng mák kha",
-      "skph": "týjang nón khóng čan kváng mák kha"
+      "skph": "týjang nón khóng čan kváng mák kha",
+      "segments": [
+        "เตียงนอน",
+        "ของ",
+        "ฉัน",
+        "กว้าง",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_32_1",
@@ -691,7 +699,15 @@
       "sk": "Chcel by som nový vankúš.",
       "en": "I'd like a new pillow.",
       "czph": "čan ják daj món baj maj khrap",
-      "skph": "čan ják daj món baj maj khrap"
+      "skph": "čan ják daj món baj maj khrap",
+      "segments": [
+        "ฉัน",
+        "อยากได้",
+        "หมอน",
+        "ใบ",
+        "ใหม่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_32_2",
@@ -700,7 +716,13 @@
       "sk": "Táto deka je veľmi teplá.",
       "en": "This blanket is very warm.",
       "czph": "phá hom ný un mák",
-      "skph": "phá hom ný un mák"
+      "skph": "phá hom ný un mák",
+      "segments": [
+        "ผ้าห่ม",
+        "นี้",
+        "อุ่น",
+        "มาก"
+      ]
     },
     {
       "id": "s_32_3",
@@ -709,7 +731,14 @@
       "sk": "Pred spaním zhasni lampu.",
       "en": "Turn off the lamp before bedtime.",
       "czph": "pit khóm faj kón nón na kha",
-      "skph": "pit khóm faj kón nón na kha"
+      "skph": "pit khóm faj kón nón na kha",
+      "segments": [
+        "ปิด",
+        "โคมไฟ",
+        "ก่อน",
+        "นอน",
+        "นะคะ"
+      ]
     },
     {
       "id": "s_32_4",
@@ -718,7 +747,15 @@
       "sk": "Budík zvoní o šiestej ráno.",
       "en": "The alarm's at 6: 00 in the morning.",
       "czph": "náliká pluk dang tón hok móng čau",
-      "skph": "nályká pluk dang tón hok móng čau"
+      "skph": "nályká pluk dang tón hok móng čau",
+      "segments": [
+        "นาฬิกาปลุก",
+        "ดัง",
+        "ตอน",
+        "หก",
+        "โมง",
+        "เช้า"
+      ]
     }
   ]
 }

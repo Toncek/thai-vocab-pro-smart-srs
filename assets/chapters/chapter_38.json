@@ -626,7 +626,15 @@
       "sk": "Viem trochu hrať na klavíri.",
       "en": "I can play a little piano.",
       "czph": "čan len pianó daj nyt nój kha",
-      "skph": "čan len pianó daj nyt nój kha"
+      "skph": "čan len pianó daj nyt nój kha",
+      "segments": [
+        "ฉัน",
+        "เล่น",
+        "เปียโน",
+        "ได้",
+        "นิดหน่อย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_38_1",
@@ -635,7 +643,15 @@
       "sk": "Hrá na gitaru veľmi dobre.",
       "en": "He plays the guitar very well.",
       "czph": "khau len kýtá kéng mák khrap",
-      "skph": "khau len kýtá kéng mák khrap"
+      "skph": "khau len kýtá kéng mák khrap",
+      "segments": [
+        "เขา",
+        "เล่น",
+        "กีตาร์",
+        "เก่ง",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_38_2",
@@ -644,7 +660,13 @@
       "sk": "Zvuk huslí je nádherný.",
       "en": "The violin sound is beautiful.",
       "czph": "síjang vajólin phro džang",
-      "skph": "síjang vajólyn phro džang"
+      "skph": "síjang vajólyn phro džang",
+      "segments": [
+        "เสียง",
+        "ไวโอลิน",
+        "เพราะ",
+        "จัง"
+      ]
     },
     {
       "id": "s_38_3",
@@ -653,7 +675,14 @@
       "sk": "Vieš hrať na flaute?",
       "en": "Can you play the flute?",
       "czph": "khun pau khluj pen maj kha",
-      "skph": "khun pau khluj pen maj kha"
+      "skph": "khun pau khluj pen maj kha",
+      "segments": [
+        "คุณ",
+        "เป่าขลุ่ย",
+        "เป็น",
+        "ไหม",
+        "คะ"
+      ]
     },
     {
       "id": "s_38_4",
@@ -662,7 +691,17 @@
       "sk": "Zajtra ideme na lekciu hry na bubny.",
       "en": "We're going to a drum lesson tomorrow.",
       "czph": "rao dža paj rýjan tý klóng phrung ný khrap",
-      "skph": "rao dža paj rýjan tý klóng phrung ný khrap"
+      "skph": "rao dža paj rýjan tý klóng phrung ný khrap",
+      "segments": [
+        "เรา",
+        "จะ",
+        "ไป",
+        "เรียน",
+        "ตี",
+        "กลอง",
+        "พรุ่งนี้",
+        "ครับ"
+      ]
     }
   ]
 }

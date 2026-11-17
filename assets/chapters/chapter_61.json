@@ -602,7 +602,16 @@
       "sk": "Tento had je veľmi jedovatý a nebezpečný.",
       "en": "This snake is very poisonous and dangerous.",
       "czph": "ngú túa nan mí phyt antráj mák khrap",
-      "skph": "ngú túa nan mí phyt antráj mák khrap"
+      "skph": "ngú túa nan mí phyt antráj mák khrap",
+      "segments": [
+        "งู",
+        "ตัว",
+        "นั้น",
+        "มีพิษ",
+        "อันตราย",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_61_1",
@@ -611,7 +620,15 @@
       "sk": "Išla som sa pozrieť na slony v zoo.",
       "en": "I went to see the elephants at the zoo.",
       "czph": "čan paj dú čáng thý suan sat kha",
-      "skph": "čan paj dú čáng thý suan sat kha"
+      "skph": "čan paj dú čáng thý suan sat kha",
+      "segments": [
+        "ฉัน",
+        "ไปดู",
+        "ช้าง",
+        "ที่",
+        "สวนสัตว์",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_61_2",
@@ -620,7 +637,13 @@
       "sk": "Tiger beží veľmi rýchlo.",
       "en": "The tiger runs very fast.",
       "czph": "súa ving reu mák",
-      "skph": "súa ving reu mák"
+      "skph": "súa ving reu mák",
+      "segments": [
+        "เสือ",
+        "วิ่ง",
+        "เร็ว",
+        "มาก"
+      ]
     },
     {
       "id": "s_61_3",
@@ -629,7 +652,15 @@
       "sk": "Korytnačka sa plazí pomaly po piesku.",
       "en": "The turtle crawls slowly on the sand.",
       "czph": "tau khlán čá čá bon phún sáj khrap",
-      "skph": "tau khlán čá čá bon phún sáj khrap"
+      "skph": "tau khlán čá čá bon phún sáj khrap",
+      "segments": [
+        "เต่า",
+        "คลาน",
+        "ช้าๆ",
+        "บน",
+        "พื้นทราย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_61_4",
@@ -638,7 +669,14 @@
       "sk": "Opice rady jedia banány.",
       "en": "Monkeys like to eat bananas.",
       "czph": "ling čóp kyn kluaj kha",
-      "skph": "lyng čóp kyn kluaj kha"
+      "skph": "lyng čóp kyn kluaj kha",
+      "segments": [
+        "ลิง",
+        "ชอบ",
+        "กิน",
+        "กล้วย",
+        "ค่ะ"
+      ]
     }
   ]
 }

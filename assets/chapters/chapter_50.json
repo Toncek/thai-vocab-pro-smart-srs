@@ -698,7 +698,14 @@
       "sk": "Je vlaková stanica ďaleko?",
       "en": "Is the train station far away?",
       "czph": "satháný rot faj jú klaj maj khrap",
-      "skph": "satháný rot faj jú klaj maj khrap"
+      "skph": "satháný rot faj jú klaj maj khrap",
+      "segments": [
+        "สถานีรถไฟ",
+        "อยู่",
+        "ไกล",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_50_1",
@@ -707,7 +714,17 @@
       "sk": "Vlak odchádza o ôsmej hodine ráno.",
       "en": "The train leaves at 8: 00 a.m.",
       "czph": "rot faj dža ók velá paét móng čau kha",
-      "skph": "rot faj dža ók velá paét móng čau kha"
+      "skph": "rot faj dža ók velá paét móng čau kha",
+      "segments": [
+        "รถไฟ",
+        "จะ",
+        "ออก",
+        "เวลา",
+        "แปด",
+        "โมง",
+        "เช้า",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_50_2",
@@ -716,7 +733,15 @@
       "sk": "Pri ktorej priehradke môžem kúpiť lístok na vlak?",
       "en": "Which counter can I buy a train ticket at?",
       "czph": "sú tua rot faj thý čóng naj khrap",
-      "skph": "sú tua rot faj thý čóng naj khrap"
+      "skph": "sú tua rot faj thý čóng naj khrap",
+      "segments": [
+        "ซื้อ",
+        "ตั๋วรถไฟ",
+        "ที่",
+        "ช่อง",
+        "ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_50_3",
@@ -725,7 +750,14 @@
       "sk": "Nástupište tri je na ľavej strane.",
       "en": "Platform three is on the left.",
       "czph": "čán čálá thý sám jú tháng sáj mú",
-      "skph": "čán čálá thý sám jú tháng sáj mú"
+      "skph": "čán čálá thý sám jú tháng sáj mú",
+      "segments": [
+        "ชานชาลา",
+        "ที่สาม",
+        "อยู่",
+        "ทาง",
+        "ซ้ายมือ"
+      ]
     },
     {
       "id": "s_50_4",
@@ -734,7 +766,16 @@
       "sk": "Rada cestujem lôžkovým vlakom.",
       "en": "I like to take the sleeper train.",
       "czph": "čan čóp nang rot faj tú nón kha",
-      "skph": "čan čóp nang rot faj tú nón kha"
+      "skph": "čan čóp nang rot faj tú nón kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "นั่ง",
+        "รถไฟ",
+        "ตู้",
+        "นอน",
+        "ค่ะ"
+      ]
     }
   ]
 }

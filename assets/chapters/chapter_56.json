@@ -962,7 +962,16 @@
       "sk": "Je nemocnica ďaleko odtiaľto?",
       "en": "Is the hospital far from here?",
       "czph": "róng phajábán jú klaj džák thý ný maj khrap",
-      "skph": "róng phajábán jú klaj džák thý ný maj khrap"
+      "skph": "róng phajábán jú klaj džák thý ný maj khrap",
+      "segments": [
+        "โรงพยาบาล",
+        "อยู่",
+        "ไกล",
+        "จาก",
+        "ที่นี่",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_56_1",
@@ -971,7 +980,17 @@
       "sk": "Idem navštíviť priateľa v nemocnici.",
       "en": "I'm going to visit a friend at the hospital.",
       "czph": "čan dža paj jíjam phúan thý róng phajábán kha",
-      "skph": "čan dža paj jíjam phúan thý róng phajábán kha"
+      "skph": "čan dža paj jíjam phúan thý róng phajábán kha",
+      "segments": [
+        "ฉัน",
+        "จะ",
+        "ไป",
+        "เยี่ยม",
+        "เพื่อน",
+        "ที่",
+        "โรงพยาบาล",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_56_2",
@@ -980,7 +999,15 @@
       "sk": "Lekár je na pohotovosti.",
       "en": "The doctor's in the ER.",
       "czph": "mó jú naj hóng čukčén khrap",
-      "skph": "mó jú naj hóng čukčén khrap"
+      "skph": "mó jú naj hóng čukčén khrap",
+      "segments": [
+        "หมอ",
+        "อยู่",
+        "ใน",
+        "ห้อง",
+        "ฉุกเฉิน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_56_3",
@@ -989,7 +1016,12 @@
       "sk": "Zdravotná sestra je veľmi milá.",
       "en": "The nurse is very nice.",
       "czph": "phajábán džaj dý mák",
-      "skph": "phajábán džaj dý mák"
+      "skph": "phajábán džaj dý mák",
+      "segments": [
+        "พยาบาล",
+        "ใจ",
+        "ดีมาก"
+      ]
     },
     {
       "id": "s_56_4",
@@ -998,7 +1030,14 @@
       "sk": "Prosím, vyplňte kartu pacienta.",
       "en": "Please fill out the patient's chart.",
       "czph": "kruná krók pravaty phú puaj kha",
-      "skph": "kruná krók pravaty phú puaj kha"
+      "skph": "kruná krók pravaty phú puaj kha",
+      "segments": [
+        "กรุณา",
+        "กรอก",
+        "ประวัติ",
+        "ผู้ป่วย",
+        "ค่ะ"
+      ]
     }
   ]
 }

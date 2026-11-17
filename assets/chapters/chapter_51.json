@@ -714,7 +714,14 @@
       "sk": "Letisko Suvarnabhumi je veľmi veľké.",
       "en": "Suvarnabhumi Airport is very large.",
       "czph": "sanám bin suvan phúmi jaj mák khrap",
-      "skph": "sanám bin suvan phúmi jaj mák khrap"
+      "skph": "sanám bin suvan phúmi jaj mák khrap",
+      "segments": [
+        "สนามบิน",
+        "สุวรรณภูมิ",
+        "ใหญ่",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_51_1",
@@ -723,7 +730,13 @@
       "sk": "Prosím, ukážte svoj cestovný pas.",
       "en": "Please show your passport.",
       "czph": "kruná sadéng nangsú déntháng kha",
-      "skph": "kruná sadéng nangsú déntháng kha"
+      "skph": "kruná sadéng nangsú déntháng kha",
+      "segments": [
+        "กรุณา",
+        "แสดง",
+        "หนังสือเดินทาง",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_51_2",
@@ -732,7 +745,16 @@
       "sk": "O koľkej hodine lietadlo pristane?",
       "en": "What time does the plane land?",
       "czph": "khrúang bin dža long džót velá naj khrap",
-      "skph": "khrúang bin dža long džót velá naj khrap"
+      "skph": "khrúang bin dža long džót velá naj khrap",
+      "segments": [
+        "เครื่องบิน",
+        "จะ",
+        "ลง",
+        "จอด",
+        "เวลา",
+        "ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_51_3",
@@ -741,7 +763,15 @@
       "sk": "Táto batožina má nadváhu.",
       "en": "This luggage is overweight.",
       "czph": "krapau baj ný nak kén paj kha",
-      "skph": "krapau baj ný nak kén paj kha"
+      "skph": "krapau baj ný nak kén paj kha",
+      "segments": [
+        "กระเป๋า",
+        "ใบ",
+        "นี้",
+        "หนัก",
+        "เกินไป",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_51_4",
@@ -750,7 +780,17 @@
       "sk": "Musíme ísť čakať k odletovej bráne.",
       "en": "We have to go wait for the gate.",
       "czph": "rao tóng paj ró thý pratú thángók khrap",
-      "skph": "rao tóng paj ró thý pratú thángók khrap"
+      "skph": "rao tóng paj ró thý pratú thángók khrap",
+      "segments": [
+        "เรา",
+        "ต้อง",
+        "ไป",
+        "รอ",
+        "ที่",
+        "ประตู",
+        "ทางออก",
+        "ครับ"
+      ]
     }
   ]
 }

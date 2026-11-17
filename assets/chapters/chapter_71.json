@@ -906,7 +906,14 @@
       "sk": "Prosím, zapnite si bezpečnostný pás.",
       "en": "Please fasten your seat belt.",
       "czph": "kruná khát khem khat nyraphaj dúaj khrap",
-      "skph": "kruná khát khem khat nyraphaj dúaj khrap"
+      "skph": "kruná khát khem khat nyraphaj dúaj khrap",
+      "segments": [
+        "กรุณา",
+        "คาด",
+        "เข็มขัดนิรภัย",
+        "ด้วย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_71_1",
@@ -915,7 +922,14 @@
       "sk": "Môžeš zapnúť klimatizáciu?",
       "en": "Can you turn on the AC?",
       "czph": "pét é haj nój kha",
-      "skph": "pét é haj nój kha"
+      "skph": "pét é haj nój kha",
+      "segments": [
+        "เปิด",
+        "แอร์",
+        "ให้",
+        "หน่อย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_71_2",
@@ -924,7 +938,13 @@
       "sk": "Zadné sedadlo je široké a pohodlné.",
       "en": "The rear seat is wide and comfortable.",
       "czph": "bo lang kváng nang sabáj",
-      "skph": "bo lang kváng nang sabáj"
+      "skph": "bo lang kváng nang sabáj",
+      "segments": [
+        "เบาะหลัง",
+        "กว้าง",
+        "นั่ง",
+        "สบาย"
+      ]
     },
     {
       "id": "s_71_3",
@@ -933,7 +953,16 @@
       "sk": "Upravte si spätné zrkadlo.",
       "en": "Fix your rear-view mirror.",
       "czph": "prap kradžok móng lang haj trong khrap",
-      "skph": "prap kradžok móng lang haj trong khrap"
+      "skph": "prap kradžok móng lang haj trong khrap",
+      "segments": [
+        "ปรับ",
+        "กระจก",
+        "มอง",
+        "หลัง",
+        "ให้",
+        "ตรง",
+        "ครับ"
+      ]
     },
     {
       "id": "s_71_4",
@@ -942,7 +971,15 @@
       "sk": "Volant sa dobre drží.",
       "en": "The steering wheel is holding well.",
       "czph": "phuang málaj rot jon džap thanat mú dý kha",
-      "skph": "phuang málaj rot jon džap thanat mú dý kha"
+      "skph": "phuang málaj rot jon džap thanat mú dý kha",
+      "segments": [
+        "พวงมาลัย",
+        "รถยนต์",
+        "จับ",
+        "ถนัด",
+        "มือดี",
+        "ค่ะ"
+      ]
     }
   ]
 }

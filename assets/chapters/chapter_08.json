@@ -450,7 +450,12 @@
       "sk": "Bolí ma hlava.",
       "en": "My head hurts.",
       "czph": "phom džep húa",
-      "skph": "phom džep húa"
+      "skph": "phom džep húa",
+      "segments": [
+        "ผม",
+        "เจ็บ",
+        "หัว"
+      ]
     },
     {
       "id": "s_8_1",
@@ -459,7 +464,11 @@
       "sk": "Som chorá.",
       "en": "I'm sick.",
       "czph": "čan puaj",
-      "skph": "čan puaj"
+      "skph": "čan puaj",
+      "segments": [
+        "ฉัน",
+        "ป่วย"
+      ]
     },
     {
       "id": "s_8_2",
@@ -468,7 +477,11 @@
       "sk": "Ísť k doktorovi.",
       "en": "Go to the doctor.",
       "czph": "paj há mó",
-      "skph": "paj há mó"
+      "skph": "paj há mó",
+      "segments": [
+        "ไปหา",
+        "หมอ"
+      ]
     },
     {
       "id": "s_8_3",
@@ -477,7 +490,12 @@
       "sk": "Kde je nemocnica?",
       "en": "Where's the hospital?",
       "czph": "róng phajábán jú naj",
-      "skph": "róng phajábán jú naj"
+      "skph": "róng phajábán jú naj",
+      "segments": [
+        "โรงพยาบาล",
+        "อยู่",
+        "ไหน"
+      ]
     },
     {
       "id": "s_8_4",
@@ -486,7 +504,11 @@
       "sk": "Vziať si liek.",
       "en": "Take a cure.",
       "czph": "kyn já",
-      "skph": "kyn já"
+      "skph": "kyn já",
+      "segments": [
+        "กิน",
+        "ยา"
+      ]
     },
     {
       "id": "s_8_5",
@@ -495,7 +517,12 @@
       "sk": "Jeho oči.",
       "en": "His eyes.",
       "czph": "tá khóng khau",
-      "skph": "tá khóng khau"
+      "skph": "tá khóng khau",
+      "segments": [
+        "ตา",
+        "ของ",
+        "เขา"
+      ]
     },
     {
       "id": "s_8_6",
@@ -504,7 +531,11 @@
       "sk": "Bolí ma zub.",
       "en": "My tooth hurts.",
       "czph": "džep fan",
-      "skph": "džep fan"
+      "skph": "džep fan",
+      "segments": [
+        "เจ็บ",
+        "ฟัน"
+      ]
     },
     {
       "id": "s_8_7",
@@ -513,7 +544,12 @@
       "sk": "Som veľmi unavený.",
       "en": "I'm very tired.",
       "czph": "phom núaj mák",
-      "skph": "phom núaj mák"
+      "skph": "phom núaj mák",
+      "segments": [
+        "ผม",
+        "เหนื่อย",
+        "มาก"
+      ]
     },
     {
       "id": "s_8_8",
@@ -522,7 +558,11 @@
       "sk": "Trochu si odpočiň.",
       "en": "Get some rest.",
       "czph": "phak phón nój",
-      "skph": "phak phón nój"
+      "skph": "phak phón nój",
+      "segments": [
+        "พักผ่อน",
+        "หน่อย"
+      ]
     },
     {
       "id": "s_8_9",
@@ -531,7 +571,11 @@
       "sk": "Je to lepšie?",
       "en": "Is that better?",
       "czph": "dý khun maj",
-      "skph": "dý khun maj"
+      "skph": "dý khun maj",
+      "segments": [
+        "ดีขึ้น",
+        "ไหม"
+      ]
     }
   ]
 }

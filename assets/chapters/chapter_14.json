@@ -410,7 +410,14 @@
       "sk": "Hovoríš príliš rýchlo.",
       "en": "You're talking too fast.",
       "czph": "thé phút reu kén paj kha",
-      "skph": "thé phút reu kén paj kha"
+      "skph": "thé phút reu kén paj kha",
+      "segments": [
+        "เธอ",
+        "พูด",
+        "เร็ว",
+        "เกินไป",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_14_1",
@@ -419,7 +426,14 @@
       "sk": "Môžete, prosím, otvoriť dvere?",
       "en": "Can you please open the door?",
       "czph": "čuaj pét pratú nój khrap",
-      "skph": "čuaj pét pratú nój khrap"
+      "skph": "čuaj pét pratú nój khrap",
+      "segments": [
+        "ช่วย",
+        "เปิด",
+        "ประตู",
+        "หน่อย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_14_2",
@@ -428,7 +442,16 @@
       "sk": "Vôbec nerozumiem tomuto slovu.",
       "en": "I don't understand that word at all.",
       "czph": "čan maj khau džaj kham ný loéj kha",
-      "skph": "čan maj khau džaj kham ný loéj kha"
+      "skph": "čan maj khau džaj kham ný loéj kha",
+      "segments": [
+        "ฉัน",
+        "ไม่",
+        "เข้าใจ",
+        "คำ",
+        "นี้",
+        "เลย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_14_3",
@@ -437,7 +460,14 @@
       "sk": "Môžete, prosím, zatvoriť okno?",
       "en": "Can you please close the window?",
       "czph": "čuaj pit nátáng nój khrap",
-      "skph": "čuaj pit nátáng nój khrap"
+      "skph": "čuaj pit nátáng nój khrap",
+      "segments": [
+        "ช่วย",
+        "ปิด",
+        "หน้าต่าง",
+        "หน่อย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_14_4",
@@ -446,7 +476,13 @@
       "sk": "Napísal mi list.",
       "en": "He wrote me a letter.",
       "czph": "khau khýjan džotmáj haj čan",
-      "skph": "khau khýjan džotmáj haj čan"
+      "skph": "khau khýjan džotmáj haj čan",
+      "segments": [
+        "เขา",
+        "เขียนจดหมาย",
+        "ให้",
+        "ฉัน"
+      ]
     }
   ]
 }

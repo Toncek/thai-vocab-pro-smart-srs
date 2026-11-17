@@ -834,7 +834,14 @@
       "sk": "Dnes je pondelok.",
       "en": "Today's Monday.",
       "czph": "van ný pen van džan khrap",
-      "skph": "van ný pen van džan khrap"
+      "skph": "van ný pen van džan khrap",
+      "segments": [
+        "วันนี้",
+        "เป็น",
+        "วัน",
+        "จันทร์",
+        "ครับ"
+      ]
     },
     {
       "id": "s_24_1",
@@ -843,7 +850,14 @@
       "sk": "Narodila som sa v januári.",
       "en": "I was born in January.",
       "czph": "čan két dúan makarákhom kha",
-      "skph": "čan két dúan makarákhom kha"
+      "skph": "čan két dúan makarákhom kha",
+      "segments": [
+        "ฉัน",
+        "เกิด",
+        "เดือน",
+        "มกราคม",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_24_2",
@@ -852,7 +866,13 @@
       "sk": "Zajtra je sviatok.",
       "en": "Tomorrow's a holiday.",
       "czph": "phrung ný pen van jut khrap",
-      "skph": "phrung ný pen van jut khrap"
+      "skph": "phrung ný pen van jut khrap",
+      "segments": [
+        "พรุ่งนี้",
+        "เป็น",
+        "วันหยุด",
+        "ครับ"
+      ]
     },
     {
       "id": "s_24_3",
@@ -861,7 +881,13 @@
       "sk": "Budúci rok pôjdeme na výlet.",
       "en": "We're going on a trip next year.",
       "czph": "pí ná rao dža paj thýjau",
-      "skph": "pí ná rao dža paj thýjau"
+      "skph": "pí ná rao dža paj thýjau",
+      "segments": [
+        "ปีหน้า",
+        "เรา",
+        "จะ",
+        "ไปเที่ยว"
+      ]
     },
     {
       "id": "s_24_4",
@@ -870,7 +896,15 @@
       "sk": "Tento týždeň som veľmi zaneprázdnená.",
       "en": "I'm very busy this week.",
       "czph": "sapadá ný čan jung mák kha",
-      "skph": "sapadá ný čan jung mák kha"
+      "skph": "sapadá ný čan jung mák kha",
+      "segments": [
+        "สัปดาห์",
+        "นี้",
+        "ฉัน",
+        "ยุ่ง",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

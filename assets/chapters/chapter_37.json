@@ -650,7 +650,14 @@
       "sk": "Rada hrám bedminton.",
       "en": "I like to play badminton.",
       "czph": "čan čóp len bétmintan kha",
-      "skph": "čan čóp len bétmintan kha"
+      "skph": "čan čóp len bétmintan kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "เล่น",
+        "แบดมินตัน",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_37_1",
@@ -659,7 +666,16 @@
       "sk": "Je to veľmi dobrý futbalista.",
       "en": "He's a very good football player.",
       "czph": "khau pen nak futbón thý kéng mák khrap",
-      "skph": "khau pen nak futbón thý kéng mák khrap"
+      "skph": "khau pen nak futbón thý kéng mák khrap",
+      "segments": [
+        "เขา",
+        "เป็น",
+        "นักฟุตบอล",
+        "ที่",
+        "เก่ง",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_37_2",
@@ -668,7 +684,14 @@
       "sk": "Zajtra pôjdeme plávať.",
       "en": "We're going swimming tomorrow.",
       "czph": "phrung ný rao dža paj váj nám",
-      "skph": "phrung ný rao dža paj váj nám"
+      "skph": "phrung ný rao dža paj váj nám",
+      "segments": [
+        "พรุ่งนี้",
+        "เรา",
+        "จะ",
+        "ไป",
+        "ว่ายน้ำ"
+      ]
     },
     {
       "id": "s_37_3",
@@ -677,7 +700,14 @@
       "sk": "Cvičíš často?",
       "en": "Do you practice often?",
       "czph": "khun ók kam lang káj bój maj kha",
-      "skph": "khun ók kam lang káj bój maj kha"
+      "skph": "khun ók kam lang káj bój maj kha",
+      "segments": [
+        "คุณ",
+        "ออกกำลังกาย",
+        "บ่อย",
+        "ไหม",
+        "คะ"
+      ]
     },
     {
       "id": "s_37_4",
@@ -686,7 +716,15 @@
       "sk": "Rád sledujem tenisové zápasy.",
       "en": "I like watching tennis games.",
       "czph": "čan čóp dú kán khéng khan thénýs khrap",
-      "skph": "čan čóp dú kán khéng khan thénýs khrap"
+      "skph": "čan čóp dú kán khéng khan thénýs khrap",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "ดู",
+        "การแข่งขัน",
+        "เทนนิส",
+        "ครับ"
+      ]
     }
   ]
 }

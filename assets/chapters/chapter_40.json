@@ -650,7 +650,15 @@
       "sk": "Táto košeľa je veľmi krásna.",
       "en": "This shirt is very beautiful.",
       "czph": "súa túa ný suaj mák kha",
-      "skph": "súa túa ný suaj mák kha"
+      "skph": "súa túa ný suaj mák kha",
+      "segments": [
+        "เสื้อ",
+        "ตัว",
+        "นี้",
+        "สวย",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_40_1",
@@ -659,7 +667,15 @@
       "sk": "Akú veľkosť nohavíc nosíš?",
       "en": "What size pants do you wear?",
       "czph": "khun saj káng kéng saj a raj khrap",
-      "skph": "khun saj káng kéng saj a raj khrap"
+      "skph": "khun saj káng kéng saj a raj khrap",
+      "segments": [
+        "คุณ",
+        "ใส่",
+        "กางเกง",
+        "ไซส์",
+        "อะไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_40_2",
@@ -668,7 +684,17 @@
       "sk": "Koľko stojí tá dlhá čierna sukňa?",
       "en": "How much is that long black skirt?",
       "czph": "krapróng já vasí dam túa nan rákhá thau raj",
-      "skph": "krapróng já vasí dam túa nan rákhá thau raj"
+      "skph": "krapróng já vasí dam túa nan rákhá thau raj",
+      "segments": [
+        "กระโปรง",
+        "ยา",
+        "วสี",
+        "ดำ",
+        "ตัว",
+        "นั้น",
+        "ราคา",
+        "เท่าไหร่"
+      ]
     },
     {
       "id": "s_40_3",
@@ -677,7 +703,17 @@
       "sk": "Chcem si kúpiť nové šaty.",
       "en": "I want to buy a new dress.",
       "czph": "čan ják sú čut dé rot maj kha",
-      "skph": "čan ják sú čut dé rot maj kha"
+      "skph": "čan ják sú čut dé rot maj kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "ซื้อ",
+        "ชุด",
+        "เด",
+        "รส",
+        "ใหม่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_40_4",
@@ -686,7 +722,16 @@
       "sk": "Cez víkendy rád nosí tričká.",
       "en": "He likes to wear T-shirts on weekends.",
       "czph": "khau čóp saj súa jút naj van jut khrap",
-      "skph": "khau čóp saj súa jút naj van jut khrap"
+      "skph": "khau čóp saj súa jút naj van jut khrap",
+      "segments": [
+        "เขา",
+        "ชอบ",
+        "ใส่",
+        "เสื้อยืด",
+        "ใน",
+        "วันหยุด",
+        "ครับ"
+      ]
     }
   ]
 }

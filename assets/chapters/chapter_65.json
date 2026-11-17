@@ -706,7 +706,13 @@
       "sk": "Študenti si robia domáce úlohy.",
       "en": "Students do their homework.",
       "czph": "nak rýjan kam lang tham kán bán khrap",
-      "skph": "nak rýjan kam lang tham kán bán khrap"
+      "skph": "nak rýjan kam lang tham kán bán khrap",
+      "segments": [
+        "นักเรียน",
+        "กำลัง",
+        "ทำการบ้าน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_65_1",
@@ -715,7 +721,14 @@
       "sk": "Mám rada matematiku.",
       "en": "I like math.",
       "czph": "čan čóp vičá khanyt sát kha",
-      "skph": "čan čóp vičá khanyt sát kha"
+      "skph": "čan čóp vičá khanyt sát kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "วิชา",
+        "คณิตศาสตร์",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_65_2",
@@ -724,7 +737,14 @@
       "sk": "O koľkej hodine zatvára knižnica?",
       "en": "What time does the library close?",
       "czph": "hóng samut pit ký móng kha",
-      "skph": "hóng samut pit ký móng kha"
+      "skph": "hóng samut pit ký móng kha",
+      "segments": [
+        "ห้องสมุด",
+        "ปิด",
+        "กี่",
+        "โมง",
+        "คะ"
+      ]
     },
     {
       "id": "s_65_3",
@@ -733,7 +753,14 @@
       "sk": "Zajtra máme skúšku z thajčiny.",
       "en": "We have a Thai exam tomorrow.",
       "czph": "phrung ný mí sóp phásá thaj khrap",
-      "skph": "phrung ný mí sóp phásá thaj khrap"
+      "skph": "phrung ný mí sóp phásá thaj khrap",
+      "segments": [
+        "พรุ่งนี้",
+        "มี",
+        "สอบ",
+        "ภาษาไทย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_65_4",
@@ -742,7 +769,12 @@
       "sk": "Triedny učiteľ je veľmi milý.",
       "en": "Class teacher is very nice.",
       "czph": "khrú pradžam čan džaj dý mák",
-      "skph": "khrú pradžam čan džaj dý mák"
+      "skph": "khrú pradžam čan džaj dý mák",
+      "segments": [
+        "ครูประจำชั้น",
+        "ใจ",
+        "ดีมาก"
+      ]
     }
   ]
 }

@@ -418,7 +418,15 @@
       "sk": "Jeho dom je veľmi krásny.",
       "en": "His house is very beautiful.",
       "czph": "bán khóng khau suaj mák khrap",
-      "skph": "bán khóng khau suaj mák khrap"
+      "skph": "bán khóng khau suaj mák khrap",
+      "segments": [
+        "บ้าน",
+        "ของ",
+        "เขา",
+        "สวย",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_15_1",
@@ -427,7 +435,14 @@
       "sk": "Jedlo v tejto reštaurácii je najchutnejšie.",
       "en": "The food in this restaurant is the most delicious.",
       "czph": "áhán rán ný arój thý sut",
-      "skph": "áhán rán ný arój thý sut"
+      "skph": "áhán rán ný arój thý sut",
+      "segments": [
+        "อาหาร",
+        "ร้าน",
+        "นี้",
+        "อร่อย",
+        "ที่สุด"
+      ]
     },
     {
       "id": "s_15_2",
@@ -436,7 +451,14 @@
       "sk": "Dnes je veľmi horúce počasie.",
       "en": "It's very hot weather today.",
       "czph": "van ný ákát rón mák kha",
-      "skph": "van ný ákát rón mák kha"
+      "skph": "van ný ákát rón mák kha",
+      "segments": [
+        "วันนี้",
+        "อากาศ",
+        "ร้อน",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_15_3",
@@ -445,7 +467,14 @@
       "sk": "Tá mačka je taká roztomilá.",
       "en": "That cat is so cute.",
       "czph": "maéu túa nan ná rak džang",
-      "skph": "maéu túa nan ná rak džang"
+      "skph": "maéu túa nan ná rak džang",
+      "segments": [
+        "แมว",
+        "ตัว",
+        "นั้น",
+        "น่ารัก",
+        "จัง"
+      ]
     },
     {
       "id": "s_15_4",
@@ -454,7 +483,15 @@
       "sk": "Táto taška je príliš drahá.",
       "en": "This bag is too expensive.",
       "czph": "krapau baj ný rákhá phéng kén paj khrap",
-      "skph": "krapau baj ný rákhá phéng kén paj khrap"
+      "skph": "krapau baj ný rákhá phéng kén paj khrap",
+      "segments": [
+        "กระเป๋า",
+        "ใบ",
+        "นี้",
+        "ราคาแพง",
+        "เกินไป",
+        "ครับ"
+      ]
     }
   ]
 }

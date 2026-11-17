@@ -482,7 +482,13 @@
       "sk": "On pracuje každý deň.",
       "en": "He works every day.",
       "czph": "khau tham ngán thuk van khrap",
-      "skph": "khau tham ngán thuk van khrap"
+      "skph": "khau tham ngán thuk van khrap",
+      "segments": [
+        "เขา",
+        "ทำงาน",
+        "ทุกวัน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_13_1",
@@ -491,7 +497,14 @@
       "sk": "Čo by ste chceli jesť?",
       "en": "What would you like to eat?",
       "czph": "khun ják kyn a raj khrap",
-      "skph": "khun ják kyn a raj khrap"
+      "skph": "khun ják kyn a raj khrap",
+      "segments": [
+        "คุณ",
+        "อยาก",
+        "กิน",
+        "อะไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_13_2",
@@ -500,7 +513,14 @@
       "sk": "Už musíme ísť.",
       "en": "We have to go.",
       "czph": "rao tóng paj léu khrap",
-      "skph": "rao tóng paj léu khrap"
+      "skph": "rao tóng paj léu khrap",
+      "segments": [
+        "เรา",
+        "ต้อง",
+        "ไป",
+        "แล้ว",
+        "ครับ"
+      ]
     },
     {
       "id": "s_13_3",
@@ -509,7 +529,14 @@
       "sk": "Pozerám televíziu.",
       "en": "I'm watching TV.",
       "czph": "phom kam lang dú thíví khrap",
-      "skph": "phom kam lang dú thíví khrap"
+      "skph": "phom kam lang dú thíví khrap",
+      "segments": [
+        "ผม",
+        "กำลัง",
+        "ดู",
+        "ทีวี",
+        "ครับ"
+      ]
     },
     {
       "id": "s_13_4",
@@ -518,7 +545,14 @@
       "sk": "Chcem sa učiť po thajsky.",
       "en": "I want to learn Thai.",
       "czph": "čan ják rýjan phásá thaj kha",
-      "skph": "čan ják rýjan phásá thaj kha"
+      "skph": "čan ják rýjan phásá thaj kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "เรียน",
+        "ภาษาไทย",
+        "ค่ะ"
+      ]
     }
   ]
 }

@@ -770,7 +770,15 @@
       "sk": "Musím ísť natankovať auto.",
       "en": "I have to go fill up the car.",
       "czph": "čan tóng paj tém nám man rot kha",
-      "skph": "čan tóng paj tém nám man rot kha"
+      "skph": "čan tóng paj tém nám man rot kha",
+      "segments": [
+        "ฉัน",
+        "ต้อง",
+        "ไป",
+        "เติม",
+        "น้ำมันรถ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_72_1",
@@ -779,7 +787,12 @@
       "sk": "Pneumatika je prázdna.",
       "en": "The tire is empty.",
       "czph": "jáng rot jon bén khrap",
-      "skph": "jáng rot jon bén khrap"
+      "skph": "jáng rot jon bén khrap",
+      "segments": [
+        "ยางรถยนต์",
+        "แบน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_72_2",
@@ -788,7 +801,14 @@
       "sk": "Jedno predné svetlo je pokazené.",
       "en": "One front light is broken.",
       "czph": "faj ná rot síja nung kháng",
-      "skph": "faj ná rot síja nung kháng"
+      "skph": "faj ná rot síja nung kháng",
+      "segments": [
+        "ไฟหน้า",
+        "รถ",
+        "เสีย",
+        "หนึ่ง",
+        "ข้าง"
+      ]
     },
     {
       "id": "s_72_3",
@@ -797,7 +817,15 @@
       "sk": "Môžete, prosím, otvoriť kufor?",
       "en": "Can you please open the trunk?",
       "czph": "čuaj pét krapróng lang rot haj nój khrap",
-      "skph": "čuaj pét krapróng lang rot haj nój khrap"
+      "skph": "čuaj pét krapróng lang rot haj nój khrap",
+      "segments": [
+        "ช่วย",
+        "เปิด",
+        "กระโปรงหลังรถ",
+        "ให้",
+        "หน่อย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_72_4",
@@ -806,7 +834,16 @@
       "sk": "Farba jeho auta je veľmi pekná.",
       "en": "The color of his car is very nice.",
       "czph": "sí rot khóng khau suaj mák kha",
-      "skph": "sí rot khóng khau suaj mák kha"
+      "skph": "sí rot khóng khau suaj mák kha",
+      "segments": [
+        "สี",
+        "รถ",
+        "ของ",
+        "เขา",
+        "สวย",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

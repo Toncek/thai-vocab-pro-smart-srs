@@ -738,7 +738,15 @@
       "sk": "Práve zametám podlahu.",
       "en": "I'm sweeping the floor right now.",
       "czph": "čan kam lang kvát phún jú kha",
-      "skph": "čan kam lang kvát phún jú kha"
+      "skph": "čan kam lang kvát phún jú kha",
+      "segments": [
+        "ฉัน",
+        "กำลัง",
+        "กวาด",
+        "พื้น",
+        "อยู่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_34_1",
@@ -747,7 +755,17 @@
       "sk": "Môžeš, prosím, zotrieť dom?",
       "en": "Can you please clean the house?",
       "czph": "khun čuaj thú bán nój daj maj khrap",
-      "skph": "khun čuaj thú bán nój daj maj khrap"
+      "skph": "khun čuaj thú bán nój daj maj khrap",
+      "segments": [
+        "คุณ",
+        "ช่วย",
+        "ถู",
+        "บ้าน",
+        "หน่อย",
+        "ได้",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_34_2",
@@ -756,7 +774,12 @@
       "sk": "Odpadkový kôš je plný.",
       "en": "The trash can is full.",
       "czph": "thang khaja tem léu",
-      "skph": "thang khaja tem léu"
+      "skph": "thang khaja tem léu",
+      "segments": [
+        "ถังขยะ",
+        "เต็ม",
+        "แล้ว"
+      ]
     },
     {
       "id": "s_34_3",
@@ -765,7 +788,14 @@
       "sk": "Metla je za dverami.",
       "en": "The broom is at the door.",
       "czph": "máj kvát jú lang pratú kha",
-      "skph": "máj kvát jú lang pratú kha"
+      "skph": "máj kvát jú lang pratú kha",
+      "segments": [
+        "ไม้กวาด",
+        "อยู่",
+        "หลัง",
+        "ประตู",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_34_4",
@@ -774,7 +804,14 @@
       "sk": "Musíme umývať riad každý deň.",
       "en": "We have to wash dishes every day.",
       "czph": "rao tóng láng džán thuk van khrap",
-      "skph": "rao tóng láng džán thuk van khrap"
+      "skph": "rao tóng láng džán thuk van khrap",
+      "segments": [
+        "เรา",
+        "ต้อง",
+        "ล้างจาน",
+        "ทุกวัน",
+        "ครับ"
+      ]
     }
   ]
 }

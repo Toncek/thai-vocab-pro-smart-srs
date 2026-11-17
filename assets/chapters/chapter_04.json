@@ -466,7 +466,12 @@
       "sk": "Milujem svoju rodinu.",
       "en": "I love my family.",
       "czph": "čan rak khrób khrúa",
-      "skph": "čan rak khrób khrúa"
+      "skph": "čan rak khrób khrúa",
+      "segments": [
+        "ฉัน",
+        "รัก",
+        "ครอบครัว"
+      ]
     },
     {
       "id": "s_4_1",
@@ -475,7 +480,12 @@
       "sk": "Mám staršieho brata.",
       "en": "I have an older brother.",
       "czph": "phom mí phý čáj",
-      "skph": "phom mí phý čáj"
+      "skph": "phom mí phý čáj",
+      "segments": [
+        "ผม",
+        "มี",
+        "พี่ชาย"
+      ]
     },
     {
       "id": "s_4_2",
@@ -484,7 +494,12 @@
       "sk": "On má mladšiu sestru.",
       "en": "He has a younger sister.",
       "czph": "khau mí nóng sáu",
-      "skph": "khau mí nóng sáu"
+      "skph": "khau mí nóng sáu",
+      "segments": [
+        "เขา",
+        "มี",
+        "น้องสาว"
+      ]
     },
     {
       "id": "s_4_3",
@@ -493,7 +508,12 @@
       "sk": "Otec miluje matku.",
       "en": "Father loves mother.",
       "czph": "phó rak mé",
-      "skph": "phó rak mé"
+      "skph": "phó rak mé",
+      "segments": [
+        "พ่อ",
+        "รัก",
+        "แม่"
+      ]
     },
     {
       "id": "s_4_4",
@@ -502,7 +522,12 @@
       "sk": "Dedko a babka.",
       "en": "Grandpa and Grandma.",
       "czph": "tá kap jáj",
-      "skph": "tá kap jáj"
+      "skph": "tá kap jáj",
+      "segments": [
+        "ตา",
+        "กับ",
+        "ยาย"
+      ]
     },
     {
       "id": "s_4_5",
@@ -511,7 +536,14 @@
       "sk": "Mám dvoch synov.",
       "en": "I have two sons.",
       "czph": "čan mí lúk čáj sóng khon",
-      "skph": "čan mí lúk čáj sóng khon"
+      "skph": "čan mí lúk čáj sóng khon",
+      "segments": [
+        "ฉัน",
+        "มี",
+        "ลูกชาย",
+        "สอง",
+        "คน"
+      ]
     },
     {
       "id": "s_4_6",
@@ -520,7 +552,12 @@
       "sk": "Moja priateľka.",
       "en": "My girlfriend.",
       "czph": "fén khóng phom",
-      "skph": "fén khóng phom"
+      "skph": "fén khóng phom",
+      "segments": [
+        "แฟน",
+        "ของ",
+        "ผม"
+      ]
     },
     {
       "id": "s_4_7",
@@ -529,7 +566,12 @@
       "sk": "Moja rodina.",
       "en": "My family.",
       "czph": "khrób khrúa khóng čan",
-      "skph": "khrób khrúa khóng čan"
+      "skph": "khrób khrúa khóng čan",
+      "segments": [
+        "ครอบครัว",
+        "ของ",
+        "ฉัน"
+      ]
     },
     {
       "id": "s_4_8",
@@ -538,7 +580,12 @@
       "sk": "Sme priatelia.",
       "en": "We're friends.",
       "czph": "rao pen phúan kan",
-      "skph": "rao pen phúan kan"
+      "skph": "rao pen phúan kan",
+      "segments": [
+        "เรา",
+        "เป็นเพื่อน",
+        "กัน"
+      ]
     },
     {
       "id": "s_4_9",
@@ -547,7 +594,13 @@
       "sk": "Máte súrodencov?",
       "en": "Do you have siblings?",
       "czph": "khun mí phý nóng maj",
-      "skph": "khun mí phý nóng maj"
+      "skph": "khun mí phý nóng maj",
+      "segments": [
+        "คุณ",
+        "มี",
+        "พี่น้อง",
+        "ไหม"
+      ]
     }
   ]
 }

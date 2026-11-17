@@ -714,7 +714,15 @@
       "sk": "Pozeráme televíziu v obývacej izbe.",
       "en": "We're watching TV in the living room.",
       "czph": "rao dú thíví naj hóng nang len khrap",
-      "skph": "rao dú thíví naj hóng nang len khrap"
+      "skph": "rao dú thíví naj hóng nang len khrap",
+      "segments": [
+        "เรา",
+        "ดู",
+        "ทีวี",
+        "ใน",
+        "ห้องนั่งเล่น",
+        "ครับ"
+      ]
     },
     {
       "id": "s_30_1",
@@ -723,7 +731,17 @@
       "sk": "Táto pohovka je mäkká a veľmi pohodlná.",
       "en": "This sofa is soft and very comfortable.",
       "czph": "sófá ný num le nang sabáj mák kha",
-      "skph": "sófá ný num le nang sabáj mák kha"
+      "skph": "sófá ný num le nang sabáj mák kha",
+      "segments": [
+        "โซฟา",
+        "นี้",
+        "นุ่ม",
+        "และ",
+        "นั่ง",
+        "สบาย",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_30_2",
@@ -732,7 +750,16 @@
       "sk": "Na kresle sú dva vankúše.",
       "en": "There are two pillows in the chair.",
       "czph": "mí món ing sóng baj jú bon kau í",
-      "skph": "mí món ing sóng baj jú bon kau í"
+      "skph": "mí món ing sóng baj jú bon kau í",
+      "segments": [
+        "มี",
+        "หมอนอิง",
+        "สอง",
+        "ใบ",
+        "อยู่",
+        "บน",
+        "เก้าอี้"
+      ]
     },
     {
       "id": "s_30_3",
@@ -741,7 +768,15 @@
       "sk": "Ten koberec má krásnu farbu.",
       "en": "The carpet is a beautiful color.",
       "czph": "phrom pú phún sí suaj džang khrap",
-      "skph": "phrom pú phún sí suaj džang khrap"
+      "skph": "phrom pú phún sí suaj džang khrap",
+      "segments": [
+        "พรม",
+        "ปูพื้น",
+        "สี",
+        "สวย",
+        "จัง",
+        "ครับ"
+      ]
     },
     {
       "id": "s_30_4",
@@ -750,7 +785,15 @@
       "sk": "Môžete, prosím, zapnúť ventilátor?",
       "en": "Can you turn on the fan, please?",
       "czph": "čuaj pét phat lom haj nój kha",
-      "skph": "čuaj pét phat lom haj nój kha"
+      "skph": "čuaj pét phat lom haj nój kha",
+      "segments": [
+        "ช่วย",
+        "เปิด",
+        "พัดลม",
+        "ให้",
+        "หน่อย",
+        "ค่ะ"
+      ]
     }
   ]
 }

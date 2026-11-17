@@ -675,7 +675,15 @@
       "sk": "Songkran je thajský Nový rok.",
       "en": "Songkran is Thai New Year's.",
       "czph": "van songkrán pen van pí maj thaj khrap",
-      "skph": "van songkrán pen van pí maj thaj khrap"
+      "skph": "van songkrán pen van pí maj thaj khrap",
+      "segments": [
+        "วันสงกรานต์",
+        "เป็น",
+        "วัน",
+        "ปีใหม่",
+        "ไทย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_79_1",
@@ -684,7 +692,14 @@
       "sk": "Sviatok Loy Krathong je veľmi zábavný.",
       "en": "Loy Krathong holidays are very entertaining.",
       "czph": "van lój krathong sanuk mák kha",
-      "skph": "van lój krathong sanuk mák kha"
+      "skph": "van lój krathong sanuk mák kha",
+      "segments": [
+        "วัน",
+        "ลอยกระทง",
+        "สนุก",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_79_2",
@@ -693,7 +708,16 @@
       "sk": "Národný deň otcov je 5. decembra.",
       "en": "The National Father's Day is December 5th.",
       "czph": "van phó héng čáty khú van thý há thanvákhom",
-      "skph": "van phó héng čáty khú van thý há thanvákhom"
+      "skph": "van phó héng čáty khú van thý há thanvákhom",
+      "segments": [
+        "วัน",
+        "พ่อ",
+        "แห่งชาติ",
+        "คือ",
+        "วันที่",
+        "ห้า",
+        "ธันวาคม"
+      ]
     },
     {
       "id": "s_79_3",
@@ -702,7 +726,16 @@
       "sk": "Kam pôjdete počas tohto sviatku?",
       "en": "Where are you going during this holiday?",
       "czph": "van jut ný khun dža paj naj khrap",
-      "skph": "van jut ný khun dža paj naj khrap"
+      "skph": "van jut ný khun dža paj naj khrap",
+      "segments": [
+        "วันหยุด",
+        "นี้",
+        "คุณ",
+        "จะ",
+        "ไป",
+        "ไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_79_4",
@@ -711,7 +744,15 @@
       "sk": "Na sviatok Visakha Bucha ideme robiť zásluhy do chrámu.",
       "en": "On Visakha Bucha Day, we're going to take credit for the temple.",
       "czph": "rao paj tham bun thý vat van visák kha búčá kha",
-      "skph": "rao paj tham bun thý vat van visák kha búčá kha"
+      "skph": "rao paj tham bun thý vat van visák kha búčá kha",
+      "segments": [
+        "เรา",
+        "ไป",
+        "ทำบุญ",
+        "ที่วัด",
+        "วันวิสาขบูชา",
+        "ค่ะ"
+      ]
     }
   ]
 }

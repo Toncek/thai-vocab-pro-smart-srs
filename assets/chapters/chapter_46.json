@@ -570,7 +570,15 @@
       "sk": "Chcem sa prejsť po nákupnom centre.",
       "en": "I want to take a walk around the mall.",
       "czph": "čan ják paj dén hángsapphasin khá kha",
-      "skph": "čan ják paj dén hángsapphasin khá kha"
+      "skph": "čan ják paj dén hángsapphasin khá kha",
+      "segments": [
+        "ฉัน",
+        "อยาก",
+        "ไป",
+        "เดิน",
+        "ห้างสรรพสินค้า",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_46_1",
@@ -579,7 +587,15 @@
       "sk": "Je táto košeľa v zľave?",
       "en": "Is this shirt on sale?",
       "czph": "súa túa ný lot rákhá maj khrap",
-      "skph": "súa túa ný lot rákhá maj khrap"
+      "skph": "súa túa ný lot rákhá maj khrap",
+      "segments": [
+        "เสื้อ",
+        "ตัว",
+        "นี้",
+        "ลดราคา",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_46_2",
@@ -588,7 +604,14 @@
       "sk": "Kde sú nákupné košíky?",
       "en": "Where are the shopping baskets?",
       "czph": "takrá čópping jú trong naj kha",
-      "skph": "takrá čópping jú trong naj kha"
+      "skph": "takrá čópping jú trong naj kha",
+      "segments": [
+        "ตะกร้า",
+        "ช้อปปิ้ง",
+        "อยู่",
+        "ตรงไหน",
+        "คะ"
+      ]
     },
     {
       "id": "s_46_3",
@@ -597,7 +620,15 @@
       "sk": "Môžem platiť kreditnou kartou?",
       "en": "Can I use my credit card?",
       "czph": "džáj dúaj bat khrédyt daj maj khrap",
-      "skph": "džáj dúaj bat khrédyt daj maj khrap"
+      "skph": "džáj dúaj bat khrédyt daj maj khrap",
+      "segments": [
+        "จ่าย",
+        "ด้วย",
+        "บัตรเครดิต",
+        "ได้",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_46_4",
@@ -606,7 +637,13 @@
       "sk": "Prosím, dajte mi účtenku.",
       "en": "Please give me the receipt.",
       "czph": "khó baj set rap ngen dúaj kha",
-      "skph": "khó baj set rap ngen dúaj kha"
+      "skph": "khó baj set rap ngen dúaj kha",
+      "segments": [
+        "ขอ",
+        "ใบเสร็จรับเงิน",
+        "ด้วย",
+        "ค่ะ"
+      ]
     }
   ]
 }

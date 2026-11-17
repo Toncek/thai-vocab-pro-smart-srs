@@ -842,7 +842,13 @@
       "sk": "Má chrípku.",
       "en": "He's got the flu.",
       "czph": "khau pen khaj vat jaj khrap",
-      "skph": "khau pen khaj vat jaj khrap"
+      "skph": "khau pen khaj vat jaj khrap",
+      "segments": [
+        "เขา",
+        "เป็น",
+        "ไข้หวัดใหญ่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_57_1",
@@ -851,7 +857,15 @@
       "sk": "Mám alergiu na morské plody.",
       "en": "I'm allergic to seafood.",
       "czph": "čan mí ákán phé áhán thalé kha",
-      "skph": "čan mí ákán phé áhán thalé kha"
+      "skph": "čan mí ákán phé áhán thalé kha",
+      "segments": [
+        "ฉัน",
+        "มี",
+        "อาการ",
+        "แพ้",
+        "อาหารทะเล",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_57_2",
@@ -860,7 +874,13 @@
       "sk": "Pri cukrovke musíte kontrolovať stravu.",
       "en": "You have to check your diet for diabetes.",
       "czph": "rók báu ván tóng khuap khum áhán",
-      "skph": "rók báu ván tóng khuap khum áhán"
+      "skph": "rók báu ván tóng khuap khum áhán",
+      "segments": [
+        "โรคเบาหวาน",
+        "ต้อง",
+        "ควบคุม",
+        "อาหาร"
+      ]
     },
     {
       "id": "s_57_3",
@@ -869,7 +889,15 @@
       "sk": "Bolí ho brucho z otravy jedlom.",
       "en": "His stomach hurts from food poisoning.",
       "czph": "khau puat thóng phro áhán pen phyt khrap",
-      "skph": "khau puat thóng phro áhán pen phyt khrap"
+      "skph": "khau puat thóng phro áhán pen phyt khrap",
+      "segments": [
+        "เขา",
+        "ปวดท้อง",
+        "เพราะ",
+        "อาหาร",
+        "เป็นพิษ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_57_4",
@@ -878,7 +906,15 @@
       "sk": "Mám kašeľ a veľmi ma bolí v krku.",
       "en": "I have a cough and I have a very sore throat.",
       "czph": "aj le džep khó mák kha",
-      "skph": "aj le džep khó mák kha"
+      "skph": "aj le džep khó mák kha",
+      "segments": [
+        "ไอ",
+        "และ",
+        "เจ็บ",
+        "คอ",
+        "มาก",
+        "ค่ะ"
+      ]
     }
   ]
 }

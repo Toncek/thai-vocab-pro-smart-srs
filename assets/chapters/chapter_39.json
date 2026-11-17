@@ -714,7 +714,14 @@
       "sk": "Dnes je veľmi pekné počasie.",
       "en": "It's a very nice weather today.",
       "czph": "van ný ákát dý mák loéj khrap",
-      "skph": "van ný ákát dý mák loéj khrap"
+      "skph": "van ný ákát dý mák loéj khrap",
+      "segments": [
+        "วันนี้",
+        "อากาศ",
+        "ดีมาก",
+        "เลย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_39_1",
@@ -723,7 +730,13 @@
       "sk": "Včera v noci silno pršalo.",
       "en": "It rained heavily last night.",
       "czph": "fon tok nak mák múa khún ný",
-      "skph": "fon tok nak mák múa khún ný"
+      "skph": "fon tok nak mák múa khún ný",
+      "segments": [
+        "ฝน",
+        "ตกหนัก",
+        "มาก",
+        "เมื่อคืนนี้"
+      ]
     },
     {
       "id": "s_39_2",
@@ -732,7 +745,15 @@
       "sk": "Nemám rada chladné počasie.",
       "en": "I don't like cold weather.",
       "czph": "čan maj čóp ákát náu kha",
-      "skph": "čan maj čóp ákát náu kha"
+      "skph": "čan maj čóp ákát náu kha",
+      "segments": [
+        "ฉัน",
+        "ไม่",
+        "ชอบ",
+        "อากาศ",
+        "หนาว",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_39_3",
@@ -741,7 +762,13 @@
       "sk": "Popoludní páli slnko.",
       "en": "The sun burns this afternoon.",
       "czph": "dét rón džat tón báj",
-      "skph": "dét rón džat tón báj"
+      "skph": "dét rón džat tón báj",
+      "segments": [
+        "แดด",
+        "ร้อน",
+        "จัด",
+        "ตอนบ่าย"
+      ]
     },
     {
       "id": "s_39_4",
@@ -750,7 +777,15 @@
       "sk": "Fúkal veľmi silný vietor od búrky.",
       "en": "There was a very strong wind from the storm.",
       "czph": "mí pháju phat réng mák khrap",
-      "skph": "mí pháju phat réng mák khrap"
+      "skph": "mí pháju phat réng mák khrap",
+      "segments": [
+        "มี",
+        "พายุ",
+        "พัด",
+        "แรง",
+        "มาก",
+        "ครับ"
+      ]
     }
   ]
 }

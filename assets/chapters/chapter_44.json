@@ -666,7 +666,13 @@
       "sk": "Môžem poprosiť o jedálny lístok?",
       "en": "May I have the menu, please?",
       "czph": "khó ménú nój khrap",
-      "skph": "khó ménú nój khrap"
+      "skph": "khó ménú nój khrap",
+      "segments": [
+        "ขอ",
+        "เมนู",
+        "หน่อย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_44_1",
@@ -675,7 +681,12 @@
       "sk": "Chcela by som si objednať.",
       "en": "I'd like to order.",
       "czph": "ják sang áhán kha",
-      "skph": "ják sang áhán kha"
+      "skph": "ják sang áhán kha",
+      "segments": [
+        "อยาก",
+        "สั่งอาหาร",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_44_2",
@@ -684,7 +695,15 @@
       "sk": "Toto thajské jedlo je veľmi pikantné.",
       "en": "This Thai food is very spicy.",
       "czph": "áhán thaj džán ný phet mák",
-      "skph": "áhán thaj džán ný phet mák"
+      "skph": "áhán thaj džán ný phet mák",
+      "segments": [
+        "อาหาร",
+        "ไทย",
+        "จาน",
+        "นี้",
+        "เผ็ด",
+        "มาก"
+      ]
     },
     {
       "id": "s_44_3",
@@ -693,7 +712,13 @@
       "sk": "Máte ľad?",
       "en": "You got any ice?",
       "czph": "mí nám kheng maj khrap",
-      "skph": "mí nám kheng maj khrap"
+      "skph": "mí nám kheng maj khrap",
+      "segments": [
+        "มี",
+        "น้ำแข็ง",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_44_4",
@@ -702,7 +727,13 @@
       "sk": "Účet, prosím.",
       "en": "Check, please.",
       "czph": "kep ngén dúaj khrap",
-      "skph": "kep ngén dúaj khrap"
+      "skph": "kep ngén dúaj khrap",
+      "segments": [
+        "เก็บ",
+        "เงิน",
+        "ด้วย",
+        "ครับ"
+      ]
     }
   ]
 }

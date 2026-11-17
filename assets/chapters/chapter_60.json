@@ -593,7 +593,18 @@
       "sk": "Musíte dobrať antibiotiká.",
       "en": "You have to finish the antibiotics.",
       "czph": "tóng kyn já ké aksép haj mot na khrap",
-      "skph": "tóng kyn já ké aksép haj mot na khrap"
+      "skph": "tóng kyn já ké aksép haj mot na khrap",
+      "segments": [
+        "ต้อง",
+        "กิน",
+        "ยา",
+        "แก้",
+        "อักเสบ",
+        "ให้",
+        "หมด",
+        "นะ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_60_1",
@@ -602,7 +613,13 @@
       "sk": "Máte lieky proti bolesti?",
       "en": "Do you have painkillers?",
       "czph": "mí já ké puat maj kha",
-      "skph": "mí já ké puat maj kha"
+      "skph": "mí já ké puat maj kha",
+      "segments": [
+        "มี",
+        "ยาแก้ปวด",
+        "ไหม",
+        "คะ"
+      ]
     },
     {
       "id": "s_60_2",
@@ -611,7 +628,15 @@
       "sk": "Aplikujte túto masť dvakrát denne.",
       "en": "Apply this ointment twice a day.",
       "czph": "thá já ný van la sóng khrang",
-      "skph": "thá já ný van la sóng khrang"
+      "skph": "thá já ný van la sóng khrang",
+      "segments": [
+        "ทายา",
+        "นี้",
+        "วัน",
+        "ละ",
+        "สอง",
+        "ครั้ง"
+      ]
     },
     {
       "id": "s_60_3",
@@ -620,7 +645,15 @@
       "sk": "Tento liek užívajte pred raňajkami.",
       "en": "Take this medicine before breakfast.",
       "czph": "já ný kyn kón áhán čáo kha",
-      "skph": "já ný kyn kón áhán čáo kha"
+      "skph": "já ný kyn kón áhán čáo kha",
+      "segments": [
+        "ยา",
+        "นี้",
+        "กิน",
+        "ก่อน",
+        "อาหารเช้า",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_60_4",
@@ -629,7 +662,13 @@
       "sk": "Kde je lekáreň?",
       "en": "Where's the pharmacy?",
       "czph": "rán kháj já jú trong naj khrap",
-      "skph": "rán kháj já jú trong naj khrap"
+      "skph": "rán kháj já jú trong naj khrap",
+      "segments": [
+        "ร้านขายยา",
+        "อยู่",
+        "ตรงไหน",
+        "ครับ"
+      ]
     }
   ]
 }

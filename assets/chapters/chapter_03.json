@@ -530,7 +530,14 @@
       "sk": "Akú farbu máte radi?",
       "en": "What color do you like?",
       "czph": "khun čóp sí a raj khrap",
-      "skph": "khun čóp sí a raj khrap"
+      "skph": "khun čóp sí a raj khrap",
+      "segments": [
+        "คุณ",
+        "ชอบ",
+        "สี",
+        "อะไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_3_1",
@@ -539,7 +546,13 @@
       "sk": "Mám rada červenú.",
       "en": "I like red.",
       "czph": "čan čóp sí déng kha",
-      "skph": "čan čóp sí déng kha"
+      "skph": "čan čóp sí déng kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "สีแดง",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_3_2",
@@ -548,7 +561,12 @@
       "sk": "On má rád modrú.",
       "en": "He likes blue.",
       "czph": "khau čóp sí nám ngoén",
-      "skph": "khau čóp sí nám ngoén"
+      "skph": "khau čóp sí nám ngoén",
+      "segments": [
+        "เขา",
+        "ชอบ",
+        "สีน้ำเงิน"
+      ]
     },
     {
       "id": "s_3_3",
@@ -557,7 +575,12 @@
       "sk": "Biela košeľa.",
       "en": "White shirt.",
       "czph": "súa sí kháu",
-      "skph": "súa sí kháu"
+      "skph": "súa sí kháu",
+      "segments": [
+        "เสื้อ",
+        "สี",
+        "ขาว"
+      ]
     },
     {
       "id": "s_3_4",
@@ -566,7 +589,13 @@
       "sk": "Čierna je veľmi krásna.",
       "en": "Black is very beautiful.",
       "czph": "sí dam suaj mák",
-      "skph": "sí dam suaj mák"
+      "skph": "sí dam suaj mák",
+      "segments": [
+        "สี",
+        "ดำ",
+        "สวย",
+        "มาก"
+      ]
     },
     {
       "id": "s_3_5",
@@ -575,7 +604,13 @@
       "sk": "Mám rád zelenú.",
       "en": "I like green.",
       "czph": "phom čóp sí khýjau",
-      "skph": "phom čóp sí khýjau"
+      "skph": "phom čóp sí khýjau",
+      "segments": [
+        "ผม",
+        "ชอบ",
+        "สี",
+        "เขียว"
+      ]
     },
     {
       "id": "s_3_6",
@@ -584,7 +619,11 @@
       "sk": "Žlté tričko.",
       "en": "Yellow shirt.",
       "czph": "súa sí lúang",
-      "skph": "súa sí lúang"
+      "skph": "súa sí lúang",
+      "segments": [
+        "เสื้อ",
+        "สีเหลือง"
+      ]
     },
     {
       "id": "s_3_7",
@@ -593,7 +632,12 @@
       "sk": "Ružová je pekná.",
       "en": "Pink is nice.",
       "czph": "sí čomphú suaj kha",
-      "skph": "sí čomphú suaj kha"
+      "skph": "sí čomphú suaj kha",
+      "segments": [
+        "สีชมพู",
+        "สวย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_3_8",
@@ -602,7 +646,11 @@
       "sk": "Svetlo oranžová.",
       "en": "Light orange.",
       "czph": "sí som ón",
-      "skph": "sí som ón"
+      "skph": "sí som ón",
+      "segments": [
+        "สีส้ม",
+        "อ่อน"
+      ]
     },
     {
       "id": "s_3_9",
@@ -611,7 +659,11 @@
       "sk": "Tmavosivá.",
       "en": "Dark gray.",
       "czph": "sí thau khém",
-      "skph": "sí thau khém"
+      "skph": "sí thau khém",
+      "segments": [
+        "สีเทา",
+        "เข้ม"
+      ]
     }
   ]
 }

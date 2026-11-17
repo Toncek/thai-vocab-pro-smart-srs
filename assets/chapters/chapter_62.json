@@ -570,7 +570,15 @@
       "sk": "Komár ma uštipol do ruky.",
       "en": "A mosquito bit my arm.",
       "czph": "jung kat čan thý khén kha",
-      "skph": "jung kat čan thý khén kha"
+      "skph": "jung kat čan thý khén kha",
+      "segments": [
+        "ยุง",
+        "กัด",
+        "ฉัน",
+        "ที่",
+        "แขน",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_62_1",
@@ -579,7 +587,14 @@
       "sk": "Motýle sú veľmi pestrofarebné.",
       "en": "Butterflies are very colorful.",
       "czph": "phý súa sí san suaj ngám mák khrap",
-      "skph": "phý súa sí san suaj ngám mák khrap"
+      "skph": "phý súa sí san suaj ngám mák khrap",
+      "segments": [
+        "ผีเสื้อ",
+        "สีสัน",
+        "สวยงาม",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_62_2",
@@ -588,7 +603,14 @@
       "sk": "Pavúk si urobil pavučinu v rohu izby.",
       "en": "Spider made a web in the corner of the room.",
       "czph": "méng mum tham rang thý mum hóng",
-      "skph": "méng mum tham rang thý mum hóng"
+      "skph": "méng mum tham rang thý mum hóng",
+      "segments": [
+        "แมงมุม",
+        "ทำรัง",
+        "ที่",
+        "มุม",
+        "ห้อง"
+      ]
     },
     {
       "id": "s_62_3",
@@ -597,7 +619,14 @@
       "sk": "Mravce chodia v zástupe.",
       "en": "Ants walk in the crowd.",
       "czph": "mot dén pen théu loéj kha",
-      "skph": "mot dén pen théu loéj kha"
+      "skph": "mot dén pen théu loéj kha",
+      "segments": [
+        "มด",
+        "เดิน",
+        "เป็นแถว",
+        "เลย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_62_4",
@@ -606,7 +635,13 @@
       "sk": "Mucha lieta okolo jedla.",
       "en": "The fly flies around the food.",
       "czph": "maléng van tóm áhán khrap",
-      "skph": "maléng van tóm áhán khrap"
+      "skph": "maléng van tóm áhán khrap",
+      "segments": [
+        "แมลงวัน",
+        "ตอม",
+        "อาหาร",
+        "ครับ"
+      ]
     }
   ]
 }

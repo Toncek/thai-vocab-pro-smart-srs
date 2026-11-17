@@ -626,7 +626,16 @@
       "sk": "Pred vstupom do domu si prosím vyzujte topánky.",
       "en": "Please take your shoes off before entering the house.",
       "czph": "kruná thót róng thau kón khau bán khrap",
-      "skph": "kruná thót róng thau kón khau bán khrap"
+      "skph": "kruná thót róng thau kón khau bán khrap",
+      "segments": [
+        "กรุณา",
+        "ถอด",
+        "รองเท้า",
+        "ก่อน",
+        "เข้า",
+        "บ้าน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_29_1",
@@ -635,7 +644,15 @@
       "sk": "Položte kľúče na stôl.",
       "en": "Put the keys on the table.",
       "czph": "váng kundžaé vaj bon to na kha",
-      "skph": "váng kundžaé vaj bon to na kha"
+      "skph": "váng kundžaé vaj bon to na kha",
+      "segments": [
+        "วาง",
+        "กุญแจ",
+        "ไว้",
+        "บน",
+        "โต๊ะ",
+        "นะคะ"
+      ]
     },
     {
       "id": "s_29_2",
@@ -644,7 +661,16 @@
       "sk": "Tu som si zavesila kabát.",
       "en": "This is where I hung my coat.",
       "czph": "čan khvén súa khót vaj thý ný kha",
-      "skph": "čan khvén súa khót vaj thý ný kha"
+      "skph": "čan khvén súa khót vaj thý ný kha",
+      "segments": [
+        "ฉัน",
+        "แขวน",
+        "เสื้อ",
+        "โค้ท",
+        "ไว้",
+        "ที่นี่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_29_3",
@@ -653,7 +679,16 @@
       "sk": "Svetlo na chodbe je jasné.",
       "en": "The light in the hallway is clear.",
       "czph": "faj naj thóng tháng dén saváng dý khrap",
-      "skph": "faj naj thóng tháng dén saváng dý khrap"
+      "skph": "faj naj thóng tháng dén saváng dý khrap",
+      "segments": [
+        "ไฟ",
+        "ใน",
+        "โถง",
+        "ทางเดิน",
+        "สว่าง",
+        "ดี",
+        "ครับ"
+      ]
     },
     {
       "id": "s_29_4",
@@ -662,7 +697,15 @@
       "sk": "Utrite si nohy o rohožku.",
       "en": "Wipe your feet on the mat.",
       "czph": "čet tháu thý phrom kón na kha",
-      "skph": "čet tháu thý phrom kón na kha"
+      "skph": "čet tháu thý phrom kón na kha",
+      "segments": [
+        "เช็ด",
+        "เท้า",
+        "ที่",
+        "พรม",
+        "ก่อน",
+        "นะคะ"
+      ]
     }
   ]
 }

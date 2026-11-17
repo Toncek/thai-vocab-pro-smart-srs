@@ -786,7 +786,14 @@
       "sk": "Chcela by som si otvoriť nový účet.",
       "en": "I'd like to open a new account.",
       "czph": "čan tóng kán pét bančí maj kha",
-      "skph": "čan tóng kán pét bančí maj kha"
+      "skph": "čan tóng kán pét bančí maj kha",
+      "segments": [
+        "ฉัน",
+        "ต้องการ",
+        "เปิดบัญชี",
+        "ใหม่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_67_1",
@@ -795,7 +802,13 @@
       "sk": "Bankomat je vonku.",
       "en": "The ATM is out.",
       "czph": "tú é thý em jú kháng nók khrap",
-      "skph": "tú é thý em jú kháng nók khrap"
+      "skph": "tú é thý em jú kháng nók khrap",
+      "segments": [
+        "ตู้เอทีเอ็ม",
+        "อยู่",
+        "ข้างนอก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_67_2",
@@ -804,7 +817,15 @@
       "sk": "Chcela by som vybrať dvetisíc bahtov.",
       "en": "I'd like to pick 2,000 baht.",
       "czph": "khó thón ngén sóng phan bát na kha",
-      "skph": "khó thón ngén sóng phan bát na kha"
+      "skph": "khó thón ngén sóng phan bát na kha",
+      "segments": [
+        "ขอ",
+        "ถอนเงิน",
+        "สอง",
+        "พัน",
+        "บาท",
+        "นะคะ"
+      ]
     },
     {
       "id": "s_67_3",
@@ -813,7 +834,13 @@
       "sk": "Aký je dnešný výmenný kurz?",
       "en": "What's today's exchange rate?",
       "czph": "atrá lék plíjan van ný thau raj khrap",
-      "skph": "atrá lék plýjan van ný thau raj khrap"
+      "skph": "atrá lék plýjan van ný thau raj khrap",
+      "segments": [
+        "อัตราแลกเปลี่ยน",
+        "วันนี้",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_67_4",
@@ -822,7 +849,13 @@
       "sk": "Prijímate kreditné karty?",
       "en": "Do you accept credit cards?",
       "czph": "rap bat khrédyt maj kha",
-      "skph": "rap bat khrédyt maj kha"
+      "skph": "rap bat khrédyt maj kha",
+      "segments": [
+        "รับ",
+        "บัตรเครดิต",
+        "ไหม",
+        "คะ"
+      ]
     }
   ]
 }

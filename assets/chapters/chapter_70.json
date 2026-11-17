@@ -578,7 +578,16 @@
       "sk": "Táto taška váži päť kilogramov.",
       "en": "This bag weighs five kilograms.",
       "czph": "krapau baj ný nak há kyló kram khrap",
-      "skph": "krapau baj ný nak há kyló kram khrap"
+      "skph": "krapau baj ný nak há kyló kram khrap",
+      "segments": [
+        "กระเป๋า",
+        "ใบ",
+        "นี้",
+        "หนัก",
+        "ห้า",
+        "กิโลกรัม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_70_1",
@@ -587,7 +596,17 @@
       "sk": "Vzdialenosť odtiaľto sú ďalšie dva kilometre.",
       "en": "The distance from here is another two kilometers.",
       "czph": "raja tháng džák thý ný paj ík sóng kyló mét kha",
-      "skph": "raja tháng džák thý ný paj ík sóng kyló mét kha"
+      "skph": "raja tháng džák thý ný paj ík sóng kyló mét kha",
+      "segments": [
+        "ระยะทาง",
+        "จาก",
+        "ที่นี่",
+        "ไป",
+        "อีก",
+        "สอง",
+        "กิโลเมตร",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_70_2",
@@ -596,7 +615,15 @@
       "sk": "Táto fľaša vody má objem jeden liter.",
       "en": "This bottle of water has a volume of one litre.",
       "czph": "nám khúat ný mí khvámdžu nung lit",
-      "skph": "nám khúat ný mí khvámdžu nung lyt"
+      "skph": "nám khúat ný mí khvámdžu nung lyt",
+      "segments": [
+        "น้ำขวด",
+        "นี้",
+        "มี",
+        "ความจุ",
+        "หนึ่ง",
+        "ลิตร"
+      ]
     },
     {
       "id": "s_70_3",
@@ -605,7 +632,16 @@
       "sk": "Koľko metrov je tento stôl dlhý?",
       "en": "How long is this table?",
       "czph": "to túa ný jáu ký mét khrap",
-      "skph": "to túa ný jáu ký mét khrap"
+      "skph": "to túa ný jáu ký mét khrap",
+      "segments": [
+        "โต๊ะ",
+        "ตัว",
+        "นี้",
+        "ยาว",
+        "กี่",
+        "เมตร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_70_4",
@@ -614,7 +650,15 @@
       "sk": "Koľko stojí pol kila bravčového mäsa?",
       "en": "How much is a pound of pork?",
       "czph": "núa mú khrúng kyló rákhá thau raj kha",
-      "skph": "núa mú khrúng kyló rákhá thau raj kha"
+      "skph": "núa mú khrúng kyló rákhá thau raj kha",
+      "segments": [
+        "เนื้อหมู",
+        "ครึ่ง",
+        "กิโล",
+        "ราคา",
+        "เท่าไหร่",
+        "คะ"
+      ]
     }
   ]
 }

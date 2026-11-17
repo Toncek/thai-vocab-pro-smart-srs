@@ -762,7 +762,16 @@
       "sk": "Mojím koníčkom je maľovanie.",
       "en": "My hobby is painting.",
       "czph": "ngán adýrek khóng čan khú kán vát pháp kha",
-      "skph": "ngán adýrek khóng čan khú kán vát pháp kha"
+      "skph": "ngán adýrek khóng čan khú kán vát pháp kha",
+      "segments": [
+        "งานอดิเรก",
+        "ของ",
+        "ฉัน",
+        "คือ",
+        "การ",
+        "วาดภาพ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_36_1",
@@ -771,7 +780,14 @@
       "sk": "Vo voľnom čase rád číta knihy.",
       "en": "He likes to read books in his spare time.",
       "czph": "khau čóp án nangsú velá váng khrap",
-      "skph": "khau čóp án nangsú velá váng khrap"
+      "skph": "khau čóp án nangsú velá váng khrap",
+      "segments": [
+        "เขา",
+        "ชอบ",
+        "อ่านหนังสือ",
+        "เวลาว่าง",
+        "ครับ"
+      ]
     },
     {
       "id": "s_36_2",
@@ -780,7 +796,15 @@
       "sk": "Rada fotím krásne scenérie.",
       "en": "I like to photograph beautiful scenery.",
       "czph": "čan čóp tháj rúp viu suaj suaj",
-      "skph": "čan čóp tháj rúp viu suaj suaj"
+      "skph": "čan čóp tháj rúp viu suaj suaj",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "ถ่ายรูป",
+        "วิว",
+        "สวย",
+        "ๆ"
+      ]
     },
     {
       "id": "s_36_3",
@@ -789,7 +813,15 @@
       "sk": "Cez sviatok chodíme na ryby.",
       "en": "We go fishing on holidays.",
       "czph": "rao paj tok plá kan van jut khrap",
-      "skph": "rao paj tok plá kan van jut khrap"
+      "skph": "rao paj tok plá kan van jut khrap",
+      "segments": [
+        "เรา",
+        "ไป",
+        "ตกปลา",
+        "กัน",
+        "วันหยุด",
+        "ครับ"
+      ]
     },
     {
       "id": "s_36_4",
@@ -798,7 +830,14 @@
       "sk": "Baví ťa záhradníčenie?",
       "en": "Do you enjoy gardening?",
       "czph": "khun čóp tham suan maj kha",
-      "skph": "khun čóp tham suan maj kha"
+      "skph": "khun čóp tham suan maj kha",
+      "segments": [
+        "คุณ",
+        "ชอบ",
+        "ทำสวน",
+        "ไหม",
+        "คะ"
+      ]
     }
   ]
 }

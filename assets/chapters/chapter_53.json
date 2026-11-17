@@ -530,7 +530,13 @@
       "sk": "Veľmi ho bolí hlava.",
       "en": "He has a terrible headache.",
       "czph": "khau puat hua mák khrap",
-      "skph": "khau puat hua mák khrap"
+      "skph": "khau puat hua mák khrap",
+      "segments": [
+        "เขา",
+        "ปวดหัว",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_53_1",
@@ -539,7 +545,15 @@
       "sk": "Jej oči sú veľmi krásne.",
       "en": "Her eyes are very beautiful.",
       "czph": "duang tá khóng thé suaj ngám mák kha",
-      "skph": "duang tá khóng thé suaj ngám mák kha"
+      "skph": "duang tá khóng thé suaj ngám mák kha",
+      "segments": [
+        "ดวงตา",
+        "ของ",
+        "เธอ",
+        "สวยงาม",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_53_2",
@@ -548,7 +562,13 @@
       "sk": "Mám upchatý nos a nemôžem dýchať.",
       "en": "My nose is clogged and I can't breathe.",
       "czph": "džamúk khat háj džaj maj ók khrap",
-      "skph": "džamúk khat háj džaj maj ók khrap"
+      "skph": "džamúk khat háj džaj maj ók khrap",
+      "segments": [
+        "จมูก",
+        "คัด",
+        "หายใจไม่ออก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_53_3",
@@ -557,7 +577,16 @@
       "sk": "Vlasy už mám dlhé, musím sa dať ostrihať.",
       "en": "My hair's long. I have to get a haircut.",
       "czph": "phom jáu léu tóng paj tat kha",
-      "skph": "phom jáu léu tóng paj tat kha"
+      "skph": "phom jáu léu tóng paj tat kha",
+      "segments": [
+        "ผม",
+        "ยาว",
+        "แล้ว",
+        "ต้อง",
+        "ไป",
+        "ตัด",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_53_4",
@@ -566,7 +595,14 @@
       "sk": "Otvorte uši a počúvajte.",
       "en": "Open your ears and listen.",
       "czph": "čuaj pét hú fang nój khrap",
-      "skph": "čuaj pét hú fang nój khrap"
+      "skph": "čuaj pét hú fang nój khrap",
+      "segments": [
+        "ช่วย",
+        "เปิด",
+        "หูฟัง",
+        "หน่อย",
+        "ครับ"
+      ]
     }
   ]
 }

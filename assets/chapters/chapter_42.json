@@ -626,7 +626,15 @@
       "sk": "Rada jem zrelé mango.",
       "en": "I like eating ripe mango.",
       "czph": "čan čóp kyn mamuang suk kha",
-      "skph": "čan čóp kyn mamuang suk kha"
+      "skph": "čan čóp kyn mamuang suk kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "กิน",
+        "มะม่วง",
+        "สุก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_42_1",
@@ -635,7 +643,16 @@
       "sk": "Durian má silný zápach, ale chutná lahodne.",
       "en": "Durian has a strong smell, but it tastes delicious.",
       "czph": "thuryjan mí klin réng té rot čáty arój",
-      "skph": "thuryjan mí klyn réng té rot čáty arój"
+      "skph": "thuryjan mí klyn réng té rot čáty arój",
+      "segments": [
+        "ทุเรียน",
+        "มี",
+        "กลิ่น",
+        "แรง",
+        "แต่",
+        "รสชาติ",
+        "อร่อย"
+      ]
     },
     {
       "id": "s_42_2",
@@ -644,7 +661,15 @@
       "sk": "Koľko stojí tento trs banánov?",
       "en": "How much is this stack of bananas?",
       "czph": "kluaj ví ný rákhá thau raj khrap",
-      "skph": "kluaj ví ný rákhá thau raj khrap"
+      "skph": "kluaj ví ný rákhá thau raj khrap",
+      "segments": [
+        "กล้วย",
+        "หวี",
+        "นี้",
+        "ราคา",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_42_3",
@@ -653,7 +678,15 @@
       "sk": "Čerstvo vyžmýkaný pomarančový džús je osviežujúci.",
       "en": "Freshly squeezed orange juice is refreshing.",
       "czph": "nám som khan sot sot dúm léu čún džaj kha",
-      "skph": "nám som khan sot sot dúm léu čún džaj kha"
+      "skph": "nám som khan sot sot dúm léu čún džaj kha",
+      "segments": [
+        "น้ำส้มคั้น",
+        "สดๆ",
+        "ดื่ม",
+        "แล้ว",
+        "ชื่นใจ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_42_4",
@@ -662,7 +695,15 @@
       "sk": "Ten veľký melón vyzerá chutne.",
       "en": "That big melon looks delicious.",
       "czph": "téngmó lúk jaj ná kyn mák khrap",
-      "skph": "téngmó lúk jaj ná kyn mák khrap"
+      "skph": "téngmó lúk jaj ná kyn mák khrap",
+      "segments": [
+        "แตงโม",
+        "ลูก",
+        "ใหญ่",
+        "น่ากิน",
+        "มาก",
+        "ครับ"
+      ]
     }
   ]
 }

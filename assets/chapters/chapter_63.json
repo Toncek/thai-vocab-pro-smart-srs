@@ -658,7 +658,14 @@
       "sk": "Papagáj vie aj hovoriť.",
       "en": "A parrot can talk.",
       "czph": "nok kaéu phút daj dúaj khrap",
-      "skph": "nok kaéu phút daj dúaj khrap"
+      "skph": "nok kaéu phút daj dúaj khrap",
+      "segments": [
+        "นกแก้ว",
+        "พูด",
+        "ได้",
+        "ด้วย",
+        "ครับ"
+      ]
     },
     {
       "id": "s_63_1",
@@ -667,7 +674,16 @@
       "sk": "Môj pes rád šteká na cudzincov.",
       "en": "My dog likes to bark at strangers.",
       "czph": "sunak khóng čan čóp hau khon plék ná kha",
-      "skph": "sunak khóng čan čóp hau khon plék ná kha"
+      "skph": "sunak khóng čan čóp hau khon plék ná kha",
+      "segments": [
+        "สุนัข",
+        "ของ",
+        "ฉัน",
+        "ชอบ",
+        "เห่า",
+        "คนแปลกหน้า",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_63_2",
@@ -676,7 +692,14 @@
       "sk": "Mačky rady spia na pohovke.",
       "en": "Cats like to sleep on the couch.",
       "czph": "maéu čóp nón bon sófá",
-      "skph": "maéu čóp nón bon sófá"
+      "skph": "maéu čóp nón bon sófá",
+      "segments": [
+        "แมว",
+        "ชอบ",
+        "นอน",
+        "บน",
+        "โซฟา"
+      ]
     },
     {
       "id": "s_63_3",
@@ -685,7 +708,14 @@
       "sk": "Pštros beží veľmi rýchlo.",
       "en": "The ostrich runs very fast.",
       "czph": "nok kradžók thét ving reu mák khrap",
-      "skph": "nok kradžók thét ving reu mák khrap"
+      "skph": "nok kradžók thét ving reu mák khrap",
+      "segments": [
+        "นกกระจอกเทศ",
+        "วิ่ง",
+        "เร็ว",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_63_4",
@@ -694,7 +724,14 @@
       "sk": "Delfíny sa hrajú vo vode.",
       "en": "Dolphins play in the water.",
       "czph": "lómá váj nám len kan kha",
-      "skph": "lómá váj nám len kan kha"
+      "skph": "lómá váj nám len kan kha",
+      "segments": [
+        "โลมา",
+        "ว่ายน้ำ",
+        "เล่น",
+        "กัน",
+        "ค่ะ"
+      ]
     }
   ]
 }

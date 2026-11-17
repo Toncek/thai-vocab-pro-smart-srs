@@ -475,7 +475,14 @@
       "sk": "Prenajímam si byt.",
       "en": "I'm renting an apartment.",
       "czph": "čan čau aphátmen jú kha",
-      "skph": "čan čau aphátmen jú kha"
+      "skph": "čan čau aphátmen jú kha",
+      "segments": [
+        "ฉัน",
+        "เช่า",
+        "อพาร์ตเมนต์",
+        "อยู่",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_28_1",
@@ -484,7 +491,16 @@
       "sk": "Môj byt je na piatom poschodí.",
       "en": "My apartment is on the fifth floor.",
       "czph": "hóng phak khóng čan jú čan há khrap",
-      "skph": "hóng phak khóng čan jú čan há khrap"
+      "skph": "hóng phak khóng čan jú čan há khrap",
+      "segments": [
+        "ห้องพัก",
+        "ของ",
+        "ฉัน",
+        "อยู่",
+        "ชั้น",
+        "ห้า",
+        "ครับ"
+      ]
     },
     {
       "id": "s_28_2",
@@ -493,7 +509,15 @@
       "sk": "Výťah v tejto budove sa často kazí.",
       "en": "The elevator in this building is often broken.",
       "czph": "lip naj tuk ný síja bój",
-      "skph": "lyp naj tuk ný síja bój"
+      "skph": "lyp naj tuk ný síja bój",
+      "segments": [
+        "ลิฟต์",
+        "ใน",
+        "ตึก",
+        "นี้",
+        "เสีย",
+        "บ่อย"
+      ]
     },
     {
       "id": "s_28_3",
@@ -502,7 +526,15 @@
       "sk": "Balkón môjho bytu je veľmi široký.",
       "en": "My apartment balcony is very wide.",
       "czph": "rabíjang hóng čan kváng mák kha",
-      "skph": "rabíjang hóng čan kváng mák kha"
+      "skph": "rabíjang hóng čan kváng mák kha",
+      "segments": [
+        "ระเบียง",
+        "ห้อง",
+        "ฉัน",
+        "กว้าง",
+        "มาก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_28_4",
@@ -511,7 +543,15 @@
       "sk": "Koľko je mesačný nájom?",
       "en": "How much is a month's rent?",
       "czph": "khá čau hóng dúan la thau raj khrap",
-      "skph": "khá čau hóng dúan la thau raj khrap"
+      "skph": "khá čau hóng dúan la thau raj khrap",
+      "segments": [
+        "ค่าเช่า",
+        "ห้อง",
+        "เดือน",
+        "ละ",
+        "เท่าไหร่",
+        "ครับ"
+      ]
     }
   ]
 }

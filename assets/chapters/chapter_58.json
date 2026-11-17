@@ -666,7 +666,15 @@
       "sk": "Cítim závrat a točí sa mi hlava.",
       "en": "I feel dizzy and dizzy.",
       "czph": "čan rú suk ná mút le víjan húa kha",
-      "skph": "čan rú suk ná mút le víjan húa kha"
+      "skph": "čan rú suk ná mút le víjan húa kha",
+      "segments": [
+        "ฉัน",
+        "รู้สึก",
+        "หน้ามืด",
+        "และ",
+        "เวียนหัว",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_58_1",
@@ -675,7 +683,14 @@
       "sk": "Má vysokú horúčku.",
       "en": "He has a high fever.",
       "czph": "khau mí khaj súng mák khrap",
-      "skph": "khau mí khaj súng mák khrap"
+      "skph": "khau mí khaj súng mák khrap",
+      "segments": [
+        "เขา",
+        "มีไข้",
+        "สูง",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_58_2",
@@ -684,7 +699,12 @@
       "sk": "Hrozne ma bolí chrbát.",
       "en": "My back is killing me.",
       "czph": "puat lang džang loéj",
-      "skph": "puat lang džang loéj"
+      "skph": "puat lang džang loéj",
+      "segments": [
+        "ปวดหลัง",
+        "จัง",
+        "เลย"
+      ]
     },
     {
       "id": "s_58_3",
@@ -693,7 +713,15 @@
       "sk": "Moje telo je vyčerpané a bez sily.",
       "en": "My body is exhausted and powerless.",
       "czph": "ráng káj ón plíja maj mí réng kha",
-      "skph": "ráng káj ón plýja maj mí réng kha"
+      "skph": "ráng káj ón plýja maj mí réng kha",
+      "segments": [
+        "ร่างกาย",
+        "อ่อนเพลีย",
+        "ไม่",
+        "มี",
+        "แรง",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_58_4",
@@ -702,7 +730,16 @@
       "sk": "Na rukách sa objavila červená vyrážka.",
       "en": "There was a red rash on the arms.",
       "czph": "mí phún déng khun thám khén khrap",
-      "skph": "mí phún déng khun thám khén khrap"
+      "skph": "mí phún déng khun thám khén khrap",
+      "segments": [
+        "มี",
+        "ผื่น",
+        "แดง",
+        "ขึ้น",
+        "ตาม",
+        "แขน",
+        "ครับ"
+      ]
     }
   ]
 }

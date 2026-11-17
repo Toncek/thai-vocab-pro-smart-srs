@@ -482,7 +482,12 @@
       "sk": "Kam ide vlak?",
       "en": "Where's the train going?",
       "czph": "rot faj paj thý naj",
-      "skph": "rot faj paj thý naj"
+      "skph": "rot faj paj thý naj",
+      "segments": [
+        "รถไฟ",
+        "ไป",
+        "ที่ไหน"
+      ]
     },
     {
       "id": "s_7_1",
@@ -491,7 +496,13 @@
       "sk": "Je letisko ďaleko?",
       "en": "Is the airport far away?",
       "czph": "sanám bin jú klaj maj",
-      "skph": "sanám bin jú klaj maj"
+      "skph": "sanám bin jú klaj maj",
+      "segments": [
+        "สนามบิน",
+        "อยู่",
+        "ไกล",
+        "ไหม"
+      ]
     },
     {
       "id": "s_7_2",
@@ -500,7 +511,12 @@
       "sk": "Stanica je blízko.",
       "en": "Station's close.",
       "czph": "satháný jú klaj",
-      "skph": "satháný jú klaj"
+      "skph": "satháný jú klaj",
+      "segments": [
+        "สถานี",
+        "อยู่",
+        "ใกล้"
+      ]
     },
     {
       "id": "s_7_3",
@@ -509,7 +525,11 @@
       "sk": "Odbočte doľava.",
       "en": "Turn left.",
       "czph": "lijau sáj",
-      "skph": "lyjau sáj"
+      "skph": "lyjau sáj",
+      "segments": [
+        "เลี้ยว",
+        "ซ้าย"
+      ]
     },
     {
       "id": "s_7_4",
@@ -518,7 +538,11 @@
       "sk": "Odbočte doprava.",
       "en": "Turn right.",
       "czph": "lijau khvá",
-      "skph": "lyjau khvá"
+      "skph": "lyjau khvá",
+      "segments": [
+        "เลี้ยว",
+        "ขวา"
+      ]
     },
     {
       "id": "s_7_5",
@@ -527,7 +551,12 @@
       "sk": "Choďte rovno.",
       "en": "Go straight.",
       "czph": "dén trong paj",
-      "skph": "dén trong paj"
+      "skph": "dén trong paj",
+      "segments": [
+        "เดิน",
+        "ตรง",
+        "ไป"
+      ]
     },
     {
       "id": "s_7_6",
@@ -536,7 +565,11 @@
       "sk": "Šoférujem auto.",
       "en": "I drive a car.",
       "czph": "phom khap rot",
-      "skph": "phom khap rot"
+      "skph": "phom khap rot",
+      "segments": [
+        "ผม",
+        "ขับรถ"
+      ]
     },
     {
       "id": "s_7_7",
@@ -545,7 +578,12 @@
       "sk": "Taxík už prišiel.",
       "en": "The cab's arrived.",
       "czph": "théksí má léu",
-      "skph": "théksí má léu"
+      "skph": "théksí má léu",
+      "segments": [
+        "แท็กซี่",
+        "มา",
+        "แล้ว"
+      ]
     },
     {
       "id": "s_7_8",
@@ -554,7 +592,12 @@
       "sk": "Zastavte tu, prosím.",
       "en": "Stop here, please.",
       "czph": "džót thý ný khrap",
-      "skph": "džót thý ný khrap"
+      "skph": "džót thý ný khrap",
+      "segments": [
+        "จอด",
+        "ที่นี่",
+        "ครับ"
+      ]
     },
     {
       "id": "s_7_9",
@@ -563,7 +606,11 @@
       "sk": "Ísť autobusom.",
       "en": "Take the bus.",
       "czph": "paj rot mé",
-      "skph": "paj rot mé"
+      "skph": "paj rot mé",
+      "segments": [
+        "ไป",
+        "รถเมล์"
+      ]
     }
   ]
 }

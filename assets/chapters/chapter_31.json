@@ -658,7 +658,15 @@
       "sk": "Práve varím v kuchyni.",
       "en": "I'm cooking in the kitchen right now.",
       "czph": "čan kam lang tham áhán naj hóng khrúa kha",
-      "skph": "čan kam lang tham áhán naj hóng khrúa kha"
+      "skph": "čan kam lang tham áhán naj hóng khrúa kha",
+      "segments": [
+        "ฉัน",
+        "กำลัง",
+        "ทำอาหาร",
+        "ใน",
+        "ห้องครัว",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_31_1",
@@ -667,7 +675,14 @@
       "sk": "Je v chladničke studená voda?",
       "en": "Is the fridge cold water?",
       "czph": "tú jen mí nám jen maj khrap",
-      "skph": "tú jen mí nám jen maj khrap"
+      "skph": "tú jen mí nám jen maj khrap",
+      "segments": [
+        "ตู้เย็น",
+        "มี",
+        "น้ำเย็น",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_31_2",
@@ -676,7 +691,13 @@
       "sk": "Taniere sú na jedálenskom stole.",
       "en": "The plates are on the dining table.",
       "czph": "džán jú bon to kyn kháu",
-      "skph": "džán jú bon to kyn kháu"
+      "skph": "džán jú bon to kyn kháu",
+      "segments": [
+        "จาน",
+        "อยู่",
+        "บน",
+        "โต๊ะกินข้าว"
+      ]
     },
     {
       "id": "s_31_3",
@@ -685,7 +706,15 @@
       "sk": "Prosím, umy poháre.",
       "en": "Please wash the glasses.",
       "czph": "čuaj láng kaéu haj nój kha",
-      "skph": "čuaj láng kaéu haj nój kha"
+      "skph": "čuaj láng kaéu haj nój kha",
+      "segments": [
+        "ช่วย",
+        "ล้าง",
+        "แก้ว",
+        "ให้",
+        "หน่อย",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_31_4",
@@ -694,7 +723,13 @@
       "sk": "Plynový sporák funguje dobre.",
       "en": "The gas cooker works fine.",
       "czph": "tau két čaj ngán daj dý khrap",
-      "skph": "tau két čaj ngán daj dý khrap"
+      "skph": "tau két čaj ngán daj dý khrap",
+      "segments": [
+        "เตาแก๊ส",
+        "ใช้งาน",
+        "ได้ดี",
+        "ครับ"
+      ]
     }
   ]
 }

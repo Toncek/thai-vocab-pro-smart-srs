@@ -578,7 +578,11 @@
       "sk": "Dobrý deň (hovorí muž).",
       "en": "Hello (says the man).",
       "czph": "savat dý khrap",
-      "skph": "savat dý khrap"
+      "skph": "savat dý khrap",
+      "segments": [
+        "สวัสดี",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_1",
@@ -587,7 +591,11 @@
       "sk": "Dobrý deň (hovorí žena).",
       "en": "Hello (says the woman).",
       "czph": "savat dý kha",
-      "skph": "savat dý kha"
+      "skph": "savat dý kha",
+      "segments": [
+        "สวัสดี",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_1_2",
@@ -596,7 +604,11 @@
       "sk": "Ďakujem (hovorí muž).",
       "en": "Thank you (says the man).",
       "czph": "khóp khun khrap",
-      "skph": "khóp khun khrap"
+      "skph": "khóp khun khrap",
+      "segments": [
+        "ขอบคุณ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_3",
@@ -605,7 +617,12 @@
       "sk": "Ako sa máte?",
       "en": "How are you?",
       "czph": "sabáj dý maj khrap",
-      "skph": "sabáj dý maj khrap"
+      "skph": "sabáj dý maj khrap",
+      "segments": [
+        "สบายดี",
+        "ไหม",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_4",
@@ -614,7 +631,12 @@
       "sk": "Mám sa dobre (hovorí žena).",
       "en": "I'm fine (says the woman).",
       "czph": "čan sabáj dý kha",
-      "skph": "čan sabáj dý kha"
+      "skph": "čan sabáj dý kha",
+      "segments": [
+        "ฉัน",
+        "สบายดี",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_1_5",
@@ -623,7 +645,12 @@
       "sk": "Mám sa dobre (hovorí muž).",
       "en": "I'm fine (says the man).",
       "czph": "phom sabáj dý khrap",
-      "skph": "phom sabáj dý khrap"
+      "skph": "phom sabáj dý khrap",
+      "segments": [
+        "ผม",
+        "สบายดี",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_6",
@@ -632,7 +659,14 @@
       "sk": "Teší ma.",
       "en": "Nice to meet you.",
       "czph": "jin dý thý daj rú džak khrap",
-      "skph": "jin dý thý daj rú džak khrap"
+      "skph": "jin dý thý daj rú džak khrap",
+      "segments": [
+        "ยินดี",
+        "ที่",
+        "ได้",
+        "รู้จัก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_7",
@@ -641,7 +675,11 @@
       "sk": "Prepáčte (hovorí žena).",
       "en": "Excuse me.",
       "czph": "khó thót kha",
-      "skph": "khó thót kha"
+      "skph": "khó thót kha",
+      "segments": [
+        "ขอโทษ",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_1_8",
@@ -650,7 +688,11 @@
       "sk": "To nič (hovorí muž).",
       "en": "It's nothing.",
       "czph": "maj pen raj khrap",
-      "skph": "maj pen raj khrap"
+      "skph": "maj pen raj khrap",
+      "segments": [
+        "ไม่เป็นไร",
+        "ครับ"
+      ]
     },
     {
       "id": "s_1_9",
@@ -659,7 +701,12 @@
       "sk": "Do videnia.",
       "en": "See you later.",
       "czph": "phop kan maj kha",
-      "skph": "phop kan maj kha"
+      "skph": "phop kan maj kha",
+      "segments": [
+        "พบกัน",
+        "ใหม่",
+        "ค่ะ"
+      ]
     }
   ]
 }

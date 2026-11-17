@@ -698,7 +698,14 @@
       "sk": "Väčšina Thajčanov sú budhisti.",
       "en": "Most Thais are Buddhists.",
       "czph": "khon thaj súan jaj nap thú sátsaná phut khrap",
-      "skph": "khon thaj súan jaj nap thú sátsaná phut khrap"
+      "skph": "khon thaj súan jaj nap thú sátsaná phut khrap",
+      "segments": [
+        "คนไทย",
+        "ส่วนใหญ่",
+        "นับถือ",
+        "ศาสนาพุทธ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_80_1",
@@ -707,7 +714,16 @@
       "sk": "Každú nedeľu chodím do chrámu odriekať modlitby.",
       "en": "Every Sunday I go to the temple to recite prayers.",
       "czph": "čan paj súat mon thý vat thuk van áthyt kha",
-      "skph": "čan paj súat mon thý vat thuk van áthyt kha"
+      "skph": "čan paj súat mon thý vat thuk van áthyt kha",
+      "segments": [
+        "ฉัน",
+        "ไป",
+        "สวดมนต์",
+        "ที่วัด",
+        "ทุก",
+        "วันอาทิตย์",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_80_2",
@@ -716,7 +732,13 @@
       "sk": "Mnísi vyberajú ranné almužny.",
       "en": "Monks collect morning alms.",
       "czph": "phra song kam lang binot bát tón čau",
-      "skph": "phra song kam lang binot bát tón čau"
+      "skph": "phra song kam lang binot bát tón čau",
+      "segments": [
+        "พระสงฆ์",
+        "กำลัง",
+        "บิณฑบาต",
+        "ตอนเช้า"
+      ]
     },
     {
       "id": "s_80_3",
@@ -725,7 +747,16 @@
       "sk": "Kresťanský kostol je blízko školy.",
       "en": "The Christian church is near the school.",
       "czph": "bót khryt jú klaj kap róng rýjan khrap",
-      "skph": "bót khryt jú klaj kap róng rýjan khrap"
+      "skph": "bót khryt jú klaj kap róng rýjan khrap",
+      "segments": [
+        "โบสถ์",
+        "คริสต์",
+        "อยู่",
+        "ใกล้",
+        "กับ",
+        "โรงเรียน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_80_4",
@@ -734,7 +765,15 @@
       "sk": "Rešpektujeme náboženstvo všetkých.",
       "en": "We respect everyone's religion.",
       "czph": "rao khau rop sátsaná khóng thuk khon kha",
-      "skph": "rao khau rop sátsaná khóng thuk khon kha"
+      "skph": "rao khau rop sátsaná khóng thuk khon kha",
+      "segments": [
+        "เรา",
+        "เคารพ",
+        "ศาสนา",
+        "ของ",
+        "ทุกคน",
+        "ค่ะ"
+      ]
     }
   ]
 }

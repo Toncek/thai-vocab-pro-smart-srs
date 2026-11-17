@@ -578,7 +578,12 @@
       "sk": "Dnes je pondelok.",
       "en": "Today's Monday.",
       "czph": "van ný van džan",
-      "skph": "van ný van džan"
+      "skph": "van ný van džan",
+      "segments": [
+        "วันนี้",
+        "วัน",
+        "จันทร์"
+      ]
     },
     {
       "id": "s_6_1",
@@ -587,7 +592,12 @@
       "sk": "Zajtra je utorok.",
       "en": "Tomorrow's Tuesday.",
       "czph": "phrung ný van anghán",
-      "skph": "phrung ný van anghán"
+      "skph": "phrung ný van anghán",
+      "segments": [
+        "พรุ่งนี้",
+        "วัน",
+        "อังคาร"
+      ]
     },
     {
       "id": "s_6_2",
@@ -596,7 +606,11 @@
       "sk": "Ráno.",
       "en": "Morning.",
       "czph": "tón čau",
-      "skph": "tón čau"
+      "skph": "tón čau",
+      "segments": [
+        "ตอน",
+        "เช้า"
+      ]
     },
     {
       "id": "s_6_3",
@@ -605,7 +619,11 @@
       "sk": "Uvidíme sa poobede.",
       "en": "I'll see you this afternoon.",
       "czph": "džé kan tón báj",
-      "skph": "džé kan tón báj"
+      "skph": "džé kan tón báj",
+      "segments": [
+        "เจอกัน",
+        "ตอนบ่าย"
+      ]
     },
     {
       "id": "s_6_4",
@@ -614,7 +632,12 @@
       "sk": "Včera to bola zábava.",
       "en": "Last night was fun.",
       "czph": "múa ván sanuk mák",
-      "skph": "múa ván sanuk mák"
+      "skph": "múa ván sanuk mák",
+      "segments": [
+        "เมื่อวาน",
+        "สนุก",
+        "มาก"
+      ]
     },
     {
       "id": "s_6_5",
@@ -623,7 +646,12 @@
       "sk": "Koľko je teraz hodín?",
       "en": "What time is it now?",
       "czph": "tón ný velá thau raj",
-      "skph": "tón ný velá thau raj"
+      "skph": "tón ný velá thau raj",
+      "segments": [
+        "ตอนนี้",
+        "เวลา",
+        "เท่าไหร่"
+      ]
     },
     {
       "id": "s_6_6",
@@ -632,7 +660,11 @@
       "sk": "Tri hodiny.",
       "en": "Three hours.",
       "czph": "sám čúa móng",
-      "skph": "sám čúa móng"
+      "skph": "sám čúa móng",
+      "segments": [
+        "สาม",
+        "ชั่วโมง"
+      ]
     },
     {
       "id": "s_6_7",
@@ -641,7 +673,12 @@
       "sk": "Uvidíme sa v piatok.",
       "en": "See you Friday.",
       "czph": "džé kan van suk",
-      "skph": "džé kan van suk"
+      "skph": "džé kan van suk",
+      "segments": [
+        "เจอกัน",
+        "วัน",
+        "ศุกร์"
+      ]
     },
     {
       "id": "s_6_8",
@@ -650,7 +687,11 @@
       "sk": "Večer jem jedlo.",
       "en": "I eat food tonight.",
       "czph": "tón jen kyn kháu",
-      "skph": "tón jen kyn kháu"
+      "skph": "tón jen kyn kháu",
+      "segments": [
+        "ตอนเย็น",
+        "กินข้าว"
+      ]
     },
     {
       "id": "s_6_9",
@@ -659,7 +700,11 @@
       "sk": "Tento mesiac.",
       "en": "This month.",
       "czph": "dúan ný",
-      "skph": "dúan ný"
+      "skph": "dúan ný",
+      "segments": [
+        "เดือน",
+        "นี้"
+      ]
     }
   ]
 }

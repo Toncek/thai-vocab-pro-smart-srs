@@ -666,7 +666,15 @@
       "sk": "Kor Kai je prvá spoluhláska.",
       "en": "Kor Kai is the first consonant.",
       "czph": "kó kaj pen phajančana túa rék",
-      "skph": "kó kaj pen phajančana túa rék"
+      "skph": "kó kaj pen phajančana túa rék",
+      "segments": [
+        "ก",
+        "ไก่",
+        "เป็น",
+        "พยัญชนะ",
+        "ตัว",
+        "แรก"
+      ]
     },
     {
       "id": "s_22_1",
@@ -675,7 +683,14 @@
       "sk": "Ako sa píše khor khai?",
       "en": "How do you spell khora khai?",
       "czph": "khó khaj khýjan jáng raj kha",
-      "skph": "khó khaj khýjan jáng raj kha"
+      "skph": "khó khaj khýjan jáng raj kha",
+      "segments": [
+        "ข",
+        "ไข่",
+        "เขียน",
+        "อย่างไร",
+        "คะ"
+      ]
     },
     {
       "id": "s_22_2",
@@ -684,7 +699,16 @@
       "sk": "Thajčina má 44 spoluhlások.",
       "en": "Thai has 44 consonants.",
       "czph": "phásá thaj mí sí sip sí phajančana khrap",
-      "skph": "phásá thaj mí sí sip sí phajančana khrap"
+      "skph": "phásá thaj mí sí sip sí phajančana khrap",
+      "segments": [
+        "ภาษาไทย",
+        "มี",
+        "สี่",
+        "สิบ",
+        "สี่",
+        "พยัญชนะ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_22_3",
@@ -693,7 +717,14 @@
       "sk": "Ako sa číta toto písmeno?",
       "en": "How do you read this letter?",
       "czph": "ak son ný án vá a raj",
-      "skph": "ak son ný án vá a raj"
+      "skph": "ak son ný án vá a raj",
+      "segments": [
+        "อักษร",
+        "นี้",
+        "อ่าน",
+        "ว่า",
+        "อะไร"
+      ]
     },
     {
       "id": "s_22_4",
@@ -702,7 +733,16 @@
       "sk": "Učím sa písať thajské spoluhlásky.",
       "en": "I'm learning to write Thai consonants.",
       "czph": "čan kam lang rýjan khýjan phajančana thaj kha",
-      "skph": "čan kam lang rýjan khýjan phajančana thaj kha"
+      "skph": "čan kam lang rýjan khýjan phajančana thaj kha",
+      "segments": [
+        "ฉัน",
+        "กำลัง",
+        "เรียน",
+        "เขียน",
+        "พยัญชนะ",
+        "ไทย",
+        "ค่ะ"
+      ]
     }
   ]
 }

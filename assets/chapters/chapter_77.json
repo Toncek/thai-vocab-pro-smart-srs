@@ -978,7 +978,14 @@
       "sk": "Himaláje sú veľmi vysoké.",
       "en": "The Himalayas are very high.",
       "czph": "thúak khau hymálaj súng mák khrap",
-      "skph": "thúak khau hymálaj súng mák khrap"
+      "skph": "thúak khau hymálaj súng mák khrap",
+      "segments": [
+        "เทือกเขา",
+        "หิมาลัย",
+        "สูง",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_77_1",
@@ -987,7 +994,14 @@
       "sk": "Slnko vychádza na východe.",
       "en": "The sun rises in the east.",
       "czph": "phra áthyt khun tháng thyt tavan ók kha",
-      "skph": "phra áthyt khun tháng thyt tavan ók kha"
+      "skph": "phra áthyt khun tháng thyt tavan ók kha",
+      "segments": [
+        "พระอาทิตย์",
+        "ขึ้น",
+        "ทาง",
+        "ทิศตะวันออก",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_77_2",
@@ -996,7 +1010,14 @@
       "sk": "Rieka Mekong preteká mnohými krajinami.",
       "en": "The Mekong River flows across many countries.",
       "czph": "ménám khóng laj phán láj prathét",
-      "skph": "ménám khóng laj phán láj prathét"
+      "skph": "ménám khóng laj phán láj prathét",
+      "segments": [
+        "แม่น้ำ",
+        "โขง",
+        "ไหลผ่าน",
+        "หลาย",
+        "ประเทศ"
+      ]
     },
     {
       "id": "s_77_3",
@@ -1005,7 +1026,14 @@
       "sk": "Studený vietor fúka zo severu.",
       "en": "The cold wind blows from the north.",
       "czph": "lom náu phat má džák thyt núa khrap",
-      "skph": "lom náu phat má džák thyt núa khrap"
+      "skph": "lom náu phat má džák thyt núa khrap",
+      "segments": [
+        "ลมหนาว",
+        "พัด",
+        "มาจาก",
+        "ทิศเหนือ",
+        "ครับ"
+      ]
     },
     {
       "id": "s_77_4",
@@ -1014,7 +1042,15 @@
       "sk": "Mierime na juh.",
       "en": "We're heading south.",
       "czph": "rao kam lang mung ná paj tháng thyt taj kha",
-      "skph": "rao kam lang mung ná paj tháng thyt taj kha"
+      "skph": "rao kam lang mung ná paj tháng thyt taj kha",
+      "segments": [
+        "เรา",
+        "กำลัง",
+        "มุ่งหน้า",
+        "ไป",
+        "ทางทิศใต้",
+        "ค่ะ"
+      ]
     }
   ]
 }

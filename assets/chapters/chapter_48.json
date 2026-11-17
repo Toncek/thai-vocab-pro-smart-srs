@@ -794,7 +794,16 @@
       "sk": "Bangkok je veľmi veľké mesto.",
       "en": "Bangkok is a very big city.",
       "czph": "krungthép pen múang thý jaj mák khrap",
-      "skph": "krungthép pen múang thý jaj mák khrap"
+      "skph": "krungthép pen múang thý jaj mák khrap",
+      "segments": [
+        "กรุงเทพฯ",
+        "เป็น",
+        "เมือง",
+        "ที่",
+        "ใหญ่",
+        "มาก",
+        "ครับ"
+      ]
     },
     {
       "id": "s_48_1",
@@ -803,7 +812,16 @@
       "sk": "Na tejto ulici je veľká dopravná zápcha.",
       "en": "There's a big traffic jam on this street.",
       "czph": "rot tyt mák bon thanon sén ný kha",
-      "skph": "rot tyt mák bon thanon sén ný kha"
+      "skph": "rot tyt mák bon thanon sén ný kha",
+      "segments": [
+        "รถติด",
+        "มาก",
+        "บน",
+        "ถนน",
+        "เส้น",
+        "นี้",
+        "ค่ะ"
+      ]
     },
     {
       "id": "s_48_2",
@@ -812,7 +830,13 @@
       "sk": "Kde je autobusová zastávka?",
       "en": "Where's the bus stop?",
       "czph": "páj rot mé jú trong naj khrap",
-      "skph": "páj rot mé jú trong naj khrap"
+      "skph": "páj rot mé jú trong naj khrap",
+      "segments": [
+        "ป้ายรถเมล์",
+        "อยู่",
+        "ตรงไหน",
+        "ครับ"
+      ]
     },
     {
       "id": "s_48_3",
@@ -821,7 +845,15 @@
       "sk": "Vysoké budovy v meste sú v noci krásne.",
       "en": "The tall buildings in town are beautiful at night.",
       "czph": "tuk súng naj múang suaj dý tón kláng khún",
-      "skph": "tuk súng naj múang suaj dý tón kláng khún"
+      "skph": "tuk súng naj múang suaj dý tón kláng khún",
+      "segments": [
+        "ตึกสูง",
+        "ใน",
+        "เมือง",
+        "สวย",
+        "ดี",
+        "ตอนกลางคืน"
+      ]
     },
     {
       "id": "s_48_4",
@@ -830,7 +862,15 @@
       "sk": "Rada sa prechádzam v parku.",
       "en": "I like to walk in the park.",
       "czph": "čan čóp dén naj suan sáthárana kha",
-      "skph": "čan čóp dén naj suan sáthárana kha"
+      "skph": "čan čóp dén naj suan sáthárana kha",
+      "segments": [
+        "ฉัน",
+        "ชอบ",
+        "เดิน",
+        "ใน",
+        "สวนสาธารณะ",
+        "ค่ะ"
+      ]
     }
   ]
 }

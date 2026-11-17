@@ -522,7 +522,12 @@
       "sk": "Dnes je horúco.",
       "en": "It's hot today.",
       "czph": "van ný ákát rón",
-      "skph": "van ný ákát rón"
+      "skph": "van ný ákát rón",
+      "segments": [
+        "วันนี้",
+        "อากาศ",
+        "ร้อน"
+      ]
     },
     {
       "id": "s_10_1",
@@ -531,7 +536,11 @@
       "sk": "Prší?",
       "en": "Is it raining?",
       "czph": "fon tok maj",
-      "skph": "fon tok maj"
+      "skph": "fon tok maj",
+      "segments": [
+        "ฝนตก",
+        "ไหม"
+      ]
     },
     {
       "id": "s_10_2",
@@ -540,7 +549,11 @@
       "sk": "Zajtra bude zima.",
       "en": "It'll be cold tomorrow.",
       "czph": "phrung ný náu",
-      "skph": "phrung ný náu"
+      "skph": "phrung ný náu",
+      "segments": [
+        "พรุ่งนี้",
+        "หนาว"
+      ]
     },
     {
       "id": "s_10_3",
@@ -549,7 +562,11 @@
       "sk": "Vietor je veľmi silný.",
       "en": "The wind is very strong.",
       "czph": "lom réng mák",
-      "skph": "lom réng mák"
+      "skph": "lom réng mák",
+      "segments": [
+        "ลมแรง",
+        "มาก"
+      ]
     },
     {
       "id": "s_10_4",
@@ -558,7 +575,11 @@
       "sk": "Ísť na výlet k moru.",
       "en": "Take a trip to the sea.",
       "czph": "paj thýjau thalé",
-      "skph": "paj thýjau thalé"
+      "skph": "paj thýjau thalé",
+      "segments": [
+        "ไปเที่ยว",
+        "ทะเล"
+      ]
     },
     {
       "id": "s_10_5",
@@ -567,7 +588,12 @@
       "sk": "Hora je veľmi krásna.",
       "en": "The mountain is very beautiful.",
       "czph": "phúkhao suaj mák",
-      "skph": "phúkhao suaj mák"
+      "skph": "phúkhao suaj mák",
+      "segments": [
+        "ภูเขา",
+        "สวย",
+        "มาก"
+      ]
     },
     {
       "id": "s_10_6",
@@ -576,7 +602,11 @@
       "sk": "Slnko páli.",
       "en": "The sun is burning.",
       "czph": "dét rón",
-      "skph": "dét rón"
+      "skph": "dét rón",
+      "segments": [
+        "แดด",
+        "ร้อน"
+      ]
     },
     {
       "id": "s_10_7",
@@ -585,7 +615,11 @@
       "sk": "Červená kvetina.",
       "en": "Red flower.",
       "czph": "dókmáj sí déng",
-      "skph": "dókmáj sí déng"
+      "skph": "dókmáj sí déng",
+      "segments": [
+        "ดอกไม้",
+        "สีแดง"
+      ]
     },
     {
       "id": "s_10_8",
@@ -594,7 +628,11 @@
       "sk": "Krásna obloha.",
       "en": "Beautiful sky.",
       "czph": "thóng fá suaj",
-      "skph": "thóng fá suaj"
+      "skph": "thóng fá suaj",
+      "segments": [
+        "ท้องฟ้า",
+        "สวย"
+      ]
     },
     {
       "id": "s_10_9",
@@ -603,7 +641,12 @@
       "sk": "Veľa hviezd.",
       "en": "Many stars.",
       "czph": "dáu jéa mák",
-      "skph": "dáu jéa mák"
+      "skph": "dáu jéa mák",
+      "segments": [
+        "ดาว",
+        "เยอะ",
+        "มาก"
+      ]
     }
   ]
 }
