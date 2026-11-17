@@ -797,7 +797,7 @@
       "sk": " obrna",
       "en": "polio",
       "czph": "rók pólió",
-      "skph": "rók pólió",
+      "skph": "rók pólyó",
       "syllables": [
         {
           "raw_syllable": "โรค",
@@ -850,8 +850,8 @@
       "cz": "Mám alergii na mořské plody.",
       "sk": "Mám alergiu na morské plody.",
       "en": "I'm allergic to seafood.",
-      "czph": "čan mí á kán phé á hán thalé kha",
-      "skph": "čan mí á kán phé á hán thalé kha"
+      "czph": "čan mí ákán phé áhán thalé kha",
+      "skph": "čan mí ákán phé áhán thalé kha"
     },
     {
       "id": "s_57_2",
@@ -859,8 +859,8 @@
       "cz": "Při cukrovce musíte kontrolovat stravu.",
       "sk": "Pri cukrovke musíte kontrolovať stravu.",
       "en": "You have to check your diet for diabetes.",
-      "czph": "rók báu ván tóng khuap khum á hán",
-      "skph": "rók báu ván tóng khuap khum á hán"
+      "czph": "rók báu ván tóng khuap khum áhán",
+      "skph": "rók báu ván tóng khuap khum áhán"
     },
     {
       "id": "s_57_3",
@@ -868,8 +868,8 @@
       "cz": "Bolí ho břicho z otravy jídlem.",
       "sk": "Bolí ho brucho z otravy jedlom.",
       "en": "His stomach hurts from food poisoning.",
-      "czph": "khau puat thóng phro á hán pen phit khrap",
-      "skph": "khau puat thóng phro á hán pen phit khrap"
+      "czph": "khau puat thóng phro áhán pen phyt khrap",
+      "skph": "khau puat thóng phro áhán pen phyt khrap"
     },
     {
       "id": "s_57_4",

@@ -286,8 +286,8 @@
       "cz": "těší mě",
       "sk": "teší ma",
       "en": "Nice to meet you.",
-      "czph": "jin dý thí daj rú (džak)",
-      "skph": "jin dý thí daj rú (džak)",
+      "czph": "jin dý thý daj rú džak",
+      "skph": "jin dý thý daj rú džak",
       "syllables": [
         {
           "raw_syllable": "ยิน",
@@ -426,8 +426,8 @@
       "cz": "hodně štěstí",
       "sk": "veľa šťastia",
       "en": "Good luck.",
-      "czph": "čó khadý",
-      "skph": "čó khadý",
+      "czph": "čók dý",
+      "skph": "čók dý",
       "syllables": [
         {
           "raw_syllable": "โช",
@@ -518,8 +518,8 @@
       "cz": "on / ona",
       "sk": "on / ona",
       "en": "on / she",
-      "czph": "khao",
-      "skph": "khao",
+      "czph": "khau",
+      "skph": "khau",
       "syllables": [
         {
           "raw_syllable": "เขา",
@@ -631,8 +631,8 @@
       "cz": "Těší mě.",
       "sk": "Teší ma.",
       "en": "Nice to meet you.",
-      "czph": "jin dý thí daj rú (džak) khrap",
-      "skph": "jin dý thí daj rú (džak) khrap"
+      "czph": "jin dý thý daj rú džak khrap",
+      "skph": "jin dý thý daj rú džak khrap"
     },
     {
       "id": "s_1_7",

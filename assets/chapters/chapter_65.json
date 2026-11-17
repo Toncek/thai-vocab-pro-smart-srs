@@ -714,8 +714,8 @@
       "cz": "Mám ráda matematiku.",
       "sk": "Mám rada matematiku.",
       "en": "I like math.",
-      "czph": "čan čóp vi čá khanyt sátta kha",
-      "skph": "čan čóp vi čá khanyt sátta kha"
+      "czph": "čan čóp vičá khanyt sát kha",
+      "skph": "čan čóp vičá khanyt sát kha"
     },
     {
       "id": "s_65_2",
@@ -723,8 +723,8 @@
       "cz": "V kolik hodin zavírá knihovna?",
       "sk": "O koľkej hodine zatvára knižnica?",
       "en": "What time does the library close?",
-      "czph": "hóng samut pit kí móng kha",
-      "skph": "hóng samut pit kí móng kha"
+      "czph": "hóng samut pit ký móng kha",
+      "skph": "hóng samut pit ký móng kha"
     },
     {
       "id": "s_65_3",
@@ -732,8 +732,8 @@
       "cz": "Zítra máme zkoušku z thajštiny.",
       "sk": "Zajtra máme skúšku z thajčiny.",
       "en": "We have a Thai exam tomorrow.",
-      "czph": "phrung ný mí sóp phá sá thaj khrap",
-      "skph": "phrung ný mí sóp phá sá thaj khrap"
+      "czph": "phrung ný mí sóp phásá thaj khrap",
+      "skph": "phrung ný mí sóp phásá thaj khrap"
     },
     {
       "id": "s_65_4",
@@ -741,8 +741,8 @@
       "cz": "Třídní učitel je velmi milý.",
       "sk": "Triedny učiteľ je veľmi milý.",
       "en": "Class teacher is very nice.",
-      "czph": "khrú pona džam čan džaj dý mák",
-      "skph": "khrú pona džam čan džaj dý mák"
+      "czph": "khrú pradžam čan džaj dý mák",
+      "skph": "khrú pradžam čan džaj dý mák"
     }
   ]
 }

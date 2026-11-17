@@ -112,7 +112,7 @@
       "sk": "milimeter",
       "en": "millimetre",
       "czph": "mitlimét",
-      "skph": "mitlimét",
+      "skph": "mitlymét",
       "syllables": [
         {
           "raw_syllable": "มิล",
@@ -336,7 +336,7 @@
       "sk": "miligram",
       "en": "milligram",
       "czph": "mit li kram",
-      "skph": "mit li kram",
+      "skph": "mit ly kram",
       "syllables": [
         {
           "raw_syllable": "มิล",
@@ -533,7 +533,7 @@
       "sk": "mililiter",
       "en": "millilitre",
       "czph": "mit li lit",
-      "skph": "mit li lit",
+      "skph": "mit ly lyt",
       "syllables": [
         {
           "raw_syllable": "มิล",
@@ -586,8 +586,8 @@
       "cz": "Vzdálenost odtud je další dva kilometry.",
       "sk": "Vzdialenosť odtiaľto sú ďalšie dva kilometre.",
       "en": "The distance from here is another two kilometers.",
-      "czph": "ra ja tháng džák thí ný paj ík sóng kyló mét kha",
-      "skph": "ra ja tháng džák thí ný paj ík sóng kyló mét kha"
+      "czph": "raja tháng džák thý ný paj ík sóng kyló mét kha",
+      "skph": "raja tháng džák thý ný paj ík sóng kyló mét kha"
     },
     {
       "id": "s_70_2",
@@ -595,8 +595,8 @@
       "cz": "Tato láhev vody má objem jeden litr.",
       "sk": "Táto fľaša vody má objem jeden liter.",
       "en": "This bottle of water has a volume of one litre.",
-      "czph": "nam khúat ný mí khuaám džu nung lit",
-      "skph": "nam khúat ný mí khuaám džu nung lit"
+      "czph": "nám khúat ný mí khvámdžu nung lit",
+      "skph": "nám khúat ný mí khvámdžu nung lyt"
     },
     {
       "id": "s_70_3",
@@ -604,8 +604,8 @@
       "cz": "Kolik metrů je tento stůl dlouhý?",
       "sk": "Koľko metrov je tento stôl dlhý?",
       "en": "How long is this table?",
-      "czph": "to túa ný jáu kí mét khrap",
-      "skph": "to túa ný jáu kí mét khrap"
+      "czph": "to túa ný jáu ký mét khrap",
+      "skph": "to túa ný jáu ký mét khrap"
     },
     {
       "id": "s_70_4",
@@ -613,8 +613,8 @@
       "cz": "Kolik stojí půl kila vepřového masa?",
       "sk": "Koľko stojí pol kila bravčového mäsa?",
       "en": "How much is a pound of pork?",
-      "czph": "núa mú khrúng kyló rá khá thao raj kha",
-      "skph": "núa mú khrúng kyló rá khá thao raj kha"
+      "czph": "núa mú khrúng kyló rákhá thau raj kha",
+      "skph": "núa mú khrúng kyló rákhá thau raj kha"
     }
   ]
 }

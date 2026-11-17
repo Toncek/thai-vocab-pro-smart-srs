@@ -569,8 +569,8 @@
       "cz": "Komár mě kousl do paže.",
       "sk": "Komár ma uštipol do ruky.",
       "en": "A mosquito bit my arm.",
-      "czph": "jung kat čan thí khén kha",
-      "skph": "jung kat čan thí khén kha"
+      "czph": "jung kat čan thý khén kha",
+      "skph": "jung kat čan thý khén kha"
     },
     {
       "id": "s_62_1",
@@ -578,8 +578,8 @@
       "cz": "Motýli jsou velmi pestrobarevní.",
       "sk": "Motýle sú veľmi pestrofarebné.",
       "en": "Butterflies are very colorful.",
-      "czph": "phý súa sí san suaj gám mák khrap",
-      "skph": "phý súa sí san suaj gám mák khrap"
+      "czph": "phý súa sí san suaj ngám mák khrap",
+      "skph": "phý súa sí san suaj ngám mák khrap"
     },
     {
       "id": "s_62_2",
@@ -587,8 +587,8 @@
       "cz": "Pavouk si udělal pavučinu v rohu pokoje.",
       "sk": "Pavúk si urobil pavučinu v rohu izby.",
       "en": "Spider made a web in the corner of the room.",
-      "czph": "méng mum tham rang thí mum hóng",
-      "skph": "méng mum tham rang thí mum hóng"
+      "czph": "méng mum tham rang thý mum hóng",
+      "skph": "méng mum tham rang thý mum hóng"
     },
     {
       "id": "s_62_3",
@@ -596,8 +596,8 @@
       "cz": "Mravenci chodí v zástupu.",
       "sk": "Mravce chodia v zástupe.",
       "en": "Ants walk in the crowd.",
-      "czph": "mot dön pen théu loéj kha",
-      "skph": "mot dön pen théu loéj kha"
+      "czph": "mot dén pen théu loéj kha",
+      "skph": "mot dén pen théu loéj kha"
     },
     {
       "id": "s_62_4",
@@ -605,8 +605,8 @@
       "cz": "Moucha létá kolem jídla.",
       "sk": "Mucha lieta okolo jedla.",
       "en": "The fly flies around the food.",
-      "czph": "maléng van tóm á hán khrap",
-      "skph": "maléng van tóm á hán khrap"
+      "czph": "maléng van tóm áhán khrap",
+      "skph": "maléng van tóm áhán khrap"
     }
   ]
 }

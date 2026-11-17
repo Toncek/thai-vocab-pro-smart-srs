@@ -210,7 +210,7 @@
       "sk": "škaredý",
       "en": "ugly",
       "czph": "ná klijat",
-      "skph": "ná klijat",
+      "skph": "ná klyjat",
       "syllables": [
         {
           "raw_syllable": "น่า",
@@ -407,7 +407,7 @@
       "sk": "odporný, nenávidený",
       "en": "Disgusting, hated",
       "czph": "klijat",
-      "skph": "klijat",
+      "skph": "klyjat",
       "syllables": [
         {
           "raw_syllable": "เกลียด",
@@ -500,8 +500,8 @@
       "cz": "To je velmi důležitá věc.",
       "sk": "To je veľmi dôležitá vec.",
       "en": "That's a very important thing.",
-      "czph": "nan pen rúang sam khan mák khrap",
-      "skph": "nan pen rúang sam khan mák khrap"
+      "czph": "nan pen rúang samkhan mák khrap",
+      "skph": "nan pen rúang samkhan mák khrap"
     },
     {
       "id": "s_16_4",

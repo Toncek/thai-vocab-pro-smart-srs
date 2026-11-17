@@ -531,8 +531,8 @@
       "cz": "popelník",
       "sk": "popelník",
       "en": "ashtray",
-      "czph": "thýkhyja burý",
-      "skph": "thýkhyja burý",
+      "czph": "thý khyja burý",
+      "skph": "thý khyja burý",
       "syllables": [
         {
           "raw_syllable": "ที่",
@@ -674,8 +674,8 @@
       "cz": "Chtěla bych si objednat.",
       "sk": "Chcela by som si objednať.",
       "en": "I'd like to order.",
-      "czph": "ják sang á hán kha",
-      "skph": "ják sang á hán kha"
+      "czph": "ják sang áhán kha",
+      "skph": "ják sang áhán kha"
     },
     {
       "id": "s_44_2",
@@ -683,8 +683,8 @@
       "cz": "Tohle thajské jídlo je velmi pálivé.",
       "sk": "Toto thajské jedlo je veľmi pikantné.",
       "en": "This Thai food is very spicy.",
-      "czph": "á hán thaj džán ný phet mák",
-      "skph": "á hán thaj džán ný phet mák"
+      "czph": "áhán thaj džán ný phet mák",
+      "skph": "áhán thaj džán ný phet mák"
     },
     {
       "id": "s_44_3",
@@ -692,8 +692,8 @@
       "cz": "Máte led?",
       "sk": "Máte ľad?",
       "en": "You got any ice?",
-      "czph": "mí nam khéng maj khrap",
-      "skph": "mí nam khéng maj khrap"
+      "czph": "mí nám kheng maj khrap",
+      "skph": "mí nám kheng maj khrap"
     },
     {
       "id": "s_44_4",
@@ -701,8 +701,8 @@
       "cz": "Účet, prosím.",
       "sk": "Účet, prosím.",
       "en": "Check, please.",
-      "czph": "kep gön dúaj khrap",
-      "skph": "kep gön dúaj khrap"
+      "czph": "kep ngén dúaj khrap",
+      "skph": "kep ngén dúaj khrap"
     }
   ]
 }

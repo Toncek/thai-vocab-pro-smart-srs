@@ -66,7 +66,7 @@
       "sk": "zelí",
       "en": "cabbage",
       "czph": "kalamplí",
-      "skph": "kalamplí",
+      "skph": "kalamplý",
       "syllables": [
         {
           "raw_syllable": "ก",
@@ -187,7 +187,7 @@
       "sk": "brokolica",
       "en": "Broccoli",
       "czph": "brók khélí",
-      "skph": "brók khélí",
+      "skph": "brók khélý",
       "syllables": [
         {
           "raw_syllable": "บร",
@@ -713,8 +713,8 @@
       "cz": "Čínské zelí je výborné do polévky.",
       "sk": "Čínska kapusta je výborná do polievky.",
       "en": "Chinese cabbage is delicious for soup.",
-      "czph": "phak kát kháu ao má tham sup arój kha",
-      "skph": "phak kát kháu ao má tham sup arój kha"
+      "czph": "phak kát kháu au má tham sup arój kha",
+      "skph": "phak kát kháu au má tham sup arój kha"
     },
     {
       "id": "s_43_1",
@@ -722,8 +722,8 @@
       "cz": "Rád jím čerstvá rajčata.",
       "sk": "Rád jem čerstvé paradajky.",
       "en": "I like to eat fresh tomatoes.",
-      "czph": "čan čóp kin makhúa thét sot",
-      "skph": "čan čóp kin makhúa thét sot"
+      "czph": "čan čóp kyn makhúa thét sot",
+      "skph": "čan čóp kyn makhúa thét sot"
     },
     {
       "id": "s_43_2",
@@ -740,8 +740,8 @@
       "cz": "Cibuli lze použít v mnoha pokrmech.",
       "sk": "Cibuľu možno použiť v mnohých pokrmoch.",
       "en": "Onions can be used in many dishes.",
-      "czph": "hóm jaj čaj tham á hán daj láj jáng kha",
-      "skph": "hóm jaj čaj tham á hán daj láj jáng kha"
+      "czph": "hóm jaj čaj tham áhán daj láj jáng kha",
+      "skph": "hóm jaj čaj tham áhán daj láj jáng kha"
     },
     {
       "id": "s_43_4",
@@ -749,8 +749,8 @@
       "cz": "Malé chilli papričky jsou velmi pálivé, buďte opatrní.",
       "sk": "Malé čili papričky sú veľmi pikantné, buďte opatrní.",
       "en": "Little chili peppers are very spicy, be careful.",
-      "czph": "phrik khí nú phet mák ra vang na khrap",
-      "skph": "phrik khí nú phet mák ra vang na khrap"
+      "czph": "phryk khý nú phet mák ravang na khrap",
+      "skph": "phryk khý nú phet mák ravang na khrap"
     }
   ]
 }

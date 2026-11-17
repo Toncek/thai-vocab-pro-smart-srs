@@ -665,8 +665,8 @@
       "cz": "Kor Kai je první souhláska.",
       "sk": "Kor Kai je prvá spoluhláska.",
       "en": "Kor Kai is the first consonant.",
-      "czph": "ka kaj pen phajan čona túa rék",
-      "skph": "ka kaj pen phajan čona túa rék"
+      "czph": "kó kaj pen phajančana túa rék",
+      "skph": "kó kaj pen phajančana túa rék"
     },
     {
       "id": "s_22_1",
@@ -674,8 +674,8 @@
       "cz": "Jak se píše khor khai?",
       "sk": "Ako sa píše khor khai?",
       "en": "How do you spell khora khai?",
-      "czph": "kha khaj khýjan jáng raj kha",
-      "skph": "kha khaj khýjan jáng raj kha"
+      "czph": "khó khaj khýjan jáng raj kha",
+      "skph": "khó khaj khýjan jáng raj kha"
     },
     {
       "id": "s_22_2",
@@ -683,8 +683,8 @@
       "cz": "Thajština má 44 souhlásek.",
       "sk": "Thajčina má 44 spoluhlások.",
       "en": "Thai has 44 consonants.",
-      "czph": "phá sá thaj mí sí sip sí phajan čona khrap",
-      "skph": "phá sá thaj mí sí sip sí phajan čona khrap"
+      "czph": "phásá thaj mí sí sip sí phajančana khrap",
+      "skph": "phásá thaj mí sí sip sí phajančana khrap"
     },
     {
       "id": "s_22_3",
@@ -701,8 +701,8 @@
       "cz": "Učím se psát thajské souhlásky.",
       "sk": "Učím sa písať thajské spoluhlásky.",
       "en": "I'm learning to write Thai consonants.",
-      "czph": "čan kam lang rýjan khýjan phajan čona thaj kha",
-      "skph": "čan kam lang rýjan khýjan phajan čona thaj kha"
+      "czph": "čan kam lang rýjan khýjan phajančana thaj kha",
+      "skph": "čan kam lang rýjan khýjan phajančana thaj kha"
     }
   ]
 }

@@ -593,8 +593,8 @@
       "cz": "Chci jet na dovolenou k moři na Phuket.",
       "sk": "Chcem ísť na dovolenku k moru na Phuket.",
       "en": "I want to go to Phuket for a holiday.",
-      "czph": "čan ják paj thiau thalé thí phúket kha",
-      "skph": "čan ják paj thiau thalé thí phúket kha"
+      "czph": "čan ják paj thýjau thalé thý phúket kha",
+      "skph": "čan ják paj thýjau thalé thý phúket kha"
     },
     {
       "id": "s_49_1",
@@ -602,8 +602,8 @@
       "cz": "Budeme cestovat letadlem.",
       "sk": "Budeme cestovať lietadlom.",
       "en": "We're going on a plane.",
-      "czph": "rao dža dön tháng dój khrúang bin khrap",
-      "skph": "rao dža dön tháng dój khrúang bin khrap"
+      "czph": "rao dža déntháng dój khrúang bin khrap",
+      "skph": "rao dža déntháng dój khrúang bin khrap"
     },
     {
       "id": "s_49_2",
@@ -620,8 +620,8 @@
       "cz": "Cesta byla velmi zábavná.",
       "sk": "Cesta bola veľmi zábavná.",
       "en": "The road was very fun.",
-      "czph": "kán dön tháng sanuk mák khrap",
-      "skph": "kán dön tháng sanuk mák khrap"
+      "czph": "kán déntháng sanuk mák khrap",
+      "skph": "kán déntháng sanuk mák khrap"
     },
     {
       "id": "s_49_4",
@@ -629,8 +629,8 @@
       "cz": "Ztratila jsem zavazadlo.",
       "sk": "Stratila som batožinu.",
       "en": "I lost my luggage.",
-      "czph": "čan tham krapau dön tháng háj kha",
-      "skph": "čan tham krapau dön tháng háj kha"
+      "czph": "čan tham krapau déntháng háj kha",
+      "skph": "čan tham krapau déntháng háj kha"
     }
   ]
 }

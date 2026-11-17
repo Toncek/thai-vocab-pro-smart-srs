@@ -206,7 +206,7 @@
       "sk": "zásuvka (pri stole)",
       "en": "drawer (at the table)",
       "czph": "linčak",
-      "skph": "linčak",
+      "skph": "lynčak",
       "syllables": [
         {
           "raw_syllable": "ลิ้น",
@@ -721,8 +721,8 @@
       "cz": "Dnes odpoledne máme důležitou schůzi.",
       "sk": "Dnes popoludní máme dôležitú schôdzu.",
       "en": "We have an important meeting this afternoon.",
-      "czph": "báj ný mí pona čum sam khan khrap",
-      "skph": "báj ný mí pona čum sam khan khrap"
+      "czph": "báj ný mí pračum samkhan khrap",
+      "skph": "báj ný mí pračum samkhan khrap"
     },
     {
       "id": "s_68_1",
@@ -730,8 +730,8 @@
       "cz": "Musím vytisknout tento dokument.",
       "sk": "Musím vytlačiť tento dokument.",
       "en": "I have to print this document.",
-      "czph": "čan tóng phim ekasán ný kha",
-      "skph": "čan tóng phim ekasán ný kha"
+      "czph": "čan tóng phym ekasán ný kha",
+      "skph": "čan tóng phym ekasán ný kha"
     },
     {
       "id": "s_68_2",
@@ -739,8 +739,8 @@
       "cz": "Můj pracovní stůl je v rohu místnosti.",
       "sk": "Môj pracovný stôl je v rohu miestnosti.",
       "en": "My desk is in the corner of the room.",
-      "czph": "to tham gán khóng čan jú mum hóng",
-      "skph": "to tham gán khóng čan jú mum hóng"
+      "czph": "to tham ngán khóng čan jú mum hóng",
+      "skph": "to tham ngán khóng čan jú mum hóng"
     },
     {
       "id": "s_68_3",
@@ -748,8 +748,8 @@
       "cz": "Kopírka je rozbitá.",
       "sk": "Kopírka je pokazená.",
       "en": "The copier's broken.",
-      "czph": "khérüng tháj ekasán sia khrap",
-      "skph": "khérüng tháj ekasán sia khrap"
+      "czph": "khrúang tháj ekasán síja khrap",
+      "skph": "khrúang tháj ekasán síja khrap"
     },
     {
       "id": "s_68_4",

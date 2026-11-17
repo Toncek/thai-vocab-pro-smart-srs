@@ -474,8 +474,8 @@
       "cz": "Pronajímám si byt.",
       "sk": "Prenajímam si byt.",
       "en": "I'm renting an apartment.",
-      "czph": "čan čao apháta mén jú kha",
-      "skph": "čan čao apháta mén jú kha"
+      "czph": "čan čau aphátmen jú kha",
+      "skph": "čan čau aphátmen jú kha"
     },
     {
       "id": "s_28_1",
@@ -492,8 +492,8 @@
       "cz": "Výtah v této budově se často rozbíjí.",
       "sk": "Výťah v tejto budove sa často kazí.",
       "en": "The elevator in this building is often broken.",
-      "czph": "lyp naj tuk ný sia bój",
-      "skph": "lyp naj tuk ný sia bój"
+      "czph": "lip naj tuk ný síja bój",
+      "skph": "lyp naj tuk ný síja bój"
     },
     {
       "id": "s_28_3",
@@ -510,8 +510,8 @@
       "cz": "Kolik činí měsíční nájem?",
       "sk": "Koľko je mesačný nájom?",
       "en": "How much is a month's rent?",
-      "czph": "khá čao hóng dúan la thao raj khrap",
-      "skph": "khá čao hóng dúan la thao raj khrap"
+      "czph": "khá čau hóng dúan la thau raj khrap",
+      "skph": "khá čau hóng dúan la thau raj khrap"
     }
   ]
 }

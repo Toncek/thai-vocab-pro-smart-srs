@@ -793,8 +793,8 @@
       "cz": "Kost v paži je zlomená.",
       "sk": "Kosť v ruke je zlomená.",
       "en": "The bone in the arm is broken.",
-      "czph": "kona dúk khén hak khrap",
-      "skph": "kona dúk khén hak khrap"
+      "czph": "kradúk khén hak khrap",
+      "skph": "kradúk khén hak khrap"
     },
     {
       "id": "s_55_1",
@@ -802,8 +802,8 @@
       "cz": "Doktor udělá rentgen páteře.",
       "sk": "Doktor urobí röntgen chrbtice.",
       "en": "The doctor will do an X-ray of the spine.",
-      "czph": "khun mó dža ékt ré kradúk sanlang kha",
-      "skph": "khun mó dža ékt ré kradúk sanlang kha"
+      "czph": "khun mó dža ékotré kradúk sanlang kha",
+      "skph": "khun mó dža ékotré kradúk sanlang kha"
     },
     {
       "id": "s_55_2",
@@ -811,8 +811,8 @@
       "cz": "Pití mléka pomáhá posilovat kosti.",
       "sk": "Pitie mlieka pomáha posilňovať kosti.",
       "en": "Drinking milk helps strengthen the bones.",
-      "czph": "dúm nom čuaj haj kona dúk khéng réng",
-      "skph": "dúm nom čuaj haj kona dúk khéng réng"
+      "czph": "dúm nom čuaj haj kradúk khéng réng",
+      "skph": "dúm nom čuaj haj kradúk khéng réng"
     },
     {
       "id": "s_55_3",
@@ -829,8 +829,8 @@
       "cz": "Velmi mě bolí kolenní kloub.",
       "sk": "Veľmi ma bolí kolenný kĺb.",
       "en": "My knee joint is killing me.",
-      "czph": "čan puat khó khao mák kha",
-      "skph": "čan puat khó khao mák kha"
+      "czph": "čan puat khó khau mák kha",
+      "skph": "čan puat khó khau mák kha"
     }
   ]
 }

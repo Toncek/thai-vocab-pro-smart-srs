@@ -125,7 +125,7 @@
       "sk": "vyčerpaný",
       "en": "exhausted",
       "czph": "ón plíja",
-      "skph": "ón plíja",
+      "skph": "ón plýja",
       "syllables": [
         {
           "raw_syllable": "อ่อน",
@@ -665,8 +665,8 @@
       "cz": "Cítím závrať a točí se mi hlava.",
       "sk": "Cítim závrat a točí sa mi hlava.",
       "en": "I feel dizzy and dizzy.",
-      "czph": "čan rú suk ná mút le vian húa kha",
-      "skph": "čan rú suk ná mút le vian húa kha"
+      "czph": "čan rú suk ná mút le víjan húa kha",
+      "skph": "čan rú suk ná mút le víjan húa kha"
     },
     {
       "id": "s_58_1",
@@ -693,7 +693,7 @@
       "sk": "Moje telo je vyčerpané a bez sily.",
       "en": "My body is exhausted and powerless.",
       "czph": "ráng káj ón plíja maj mí réng kha",
-      "skph": "ráng káj ón plíja maj mí réng kha"
+      "skph": "ráng káj ón plýja maj mí réng kha"
     },
     {
       "id": "s_58_4",

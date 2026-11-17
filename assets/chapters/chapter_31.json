@@ -657,8 +657,8 @@
       "cz": "Právě vařím v kuchyni.",
       "sk": "Práve varím v kuchyni.",
       "en": "I'm cooking in the kitchen right now.",
-      "czph": "čan kam lang tham á hán naj hóng khrúa kha",
-      "skph": "čan kam lang tham á hán naj hóng khrúa kha"
+      "czph": "čan kam lang tham áhán naj hóng khrúa kha",
+      "skph": "čan kam lang tham áhán naj hóng khrúa kha"
     },
     {
       "id": "s_31_1",
@@ -666,8 +666,8 @@
       "cz": "Je v lednici studená voda?",
       "sk": "Je v chladničke studená voda?",
       "en": "Is the fridge cold water?",
-      "czph": "tú jen mí nam jen maj khrap",
-      "skph": "tú jen mí nam jen maj khrap"
+      "czph": "tú jen mí nám jen maj khrap",
+      "skph": "tú jen mí nám jen maj khrap"
     },
     {
       "id": "s_31_2",
@@ -675,8 +675,8 @@
       "cz": "Talíře jsou na jídelním stole.",
       "sk": "Taniere sú na jedálenskom stole.",
       "en": "The plates are on the dining table.",
-      "czph": "džán jú bon to kin kháu",
-      "skph": "džán jú bon to kin kháu"
+      "czph": "džán jú bon to kyn kháu",
+      "skph": "džán jú bon to kyn kháu"
     },
     {
       "id": "s_31_3",
@@ -693,8 +693,8 @@
       "cz": "Plynový sporák funguje dobře.",
       "sk": "Plynový sporák funguje dobre.",
       "en": "The gas cooker works fine.",
-      "czph": "tau két čaj gán daj dý khrap",
-      "skph": "tau két čaj gán daj dý khrap"
+      "czph": "tau két čaj ngán daj dý khrap",
+      "skph": "tau két čaj ngán daj dý khrap"
     }
   ]
 }

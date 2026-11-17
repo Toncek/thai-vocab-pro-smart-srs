@@ -355,7 +355,7 @@
       "sk": "jazyk",
       "en": "Language",
       "czph": "lin",
-      "skph": "lin",
+      "skph": "lyn",
       "syllables": [
         {
           "raw_syllable": "ลิ้น",
@@ -538,8 +538,8 @@
       "cz": "Její oči jsou velmi krásné.",
       "sk": "Jej oči sú veľmi krásne.",
       "en": "Her eyes are very beautiful.",
-      "czph": "duang tá khóng thé suaj gám mák kha",
-      "skph": "duang tá khóng thé suaj gám mák kha"
+      "czph": "duang tá khóng thé suaj ngám mák kha",
+      "skph": "duang tá khóng thé suaj ngám mák kha"
     },
     {
       "id": "s_53_2",
@@ -547,8 +547,8 @@
       "cz": "Mám ucpaný nos a nemohu dýchat.",
       "sk": "Mám upchatý nos a nemôžem dýchať.",
       "en": "My nose is clogged and I can't breathe.",
-      "czph": "džamúk khat háj džaj maj aok khrap",
-      "skph": "džamúk khat háj džaj maj aok khrap"
+      "czph": "džamúk khat háj džaj maj ók khrap",
+      "skph": "džamúk khat háj džaj maj ók khrap"
     },
     {
       "id": "s_53_3",
@@ -565,8 +565,8 @@
       "cz": "Otevřete uši a poslouchejte.",
       "sk": "Otvorte uši a počúvajte.",
       "en": "Open your ears and listen.",
-      "czph": "čuaj pöt hú fang nój khrap",
-      "skph": "čuaj pöt hú fang nój khrap"
+      "czph": "čuaj pét hú fang nój khrap",
+      "skph": "čuaj pét hú fang nój khrap"
     }
   ]
 }

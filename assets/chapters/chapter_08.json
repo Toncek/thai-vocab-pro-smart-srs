@@ -179,8 +179,8 @@
       "cz": "ruka",
       "sk": "ruka",
       "en": "hand",
-      "czph": "mü",
-      "skph": "mü",
+      "czph": "mú",
+      "skph": "mú",
       "syllables": [
         {
           "raw_syllable": "มือ",
@@ -236,8 +236,8 @@
       "cz": "chodidlo",
       "sk": "chodidlo",
       "en": "foot",
-      "czph": "thao",
-      "skph": "thao",
+      "czph": "tháu",
+      "skph": "tháu",
       "syllables": [
         {
           "raw_syllable": "เท้า",
@@ -476,8 +476,8 @@
       "cz": "Kde je nemocnice?",
       "sk": "Kde je nemocnica?",
       "en": "Where's the hospital?",
-      "czph": "róng pha já bán jú naj",
-      "skph": "róng pha já bán jú naj"
+      "czph": "róng phajábán jú naj",
+      "skph": "róng phajábán jú naj"
     },
     {
       "id": "s_8_4",
@@ -485,8 +485,8 @@
       "cz": "Vzít si lék.",
       "sk": "Vziať si liek.",
       "en": "Take a cure.",
-      "czph": "kin já",
-      "skph": "kin já"
+      "czph": "kyn já",
+      "skph": "kyn já"
     },
     {
       "id": "s_8_5",

@@ -456,8 +456,8 @@
       "cz": "Kde se nachází přístav?",
       "sk": "Kde sa nachádza prístav?",
       "en": "Where is the port?",
-      "czph": "thá rúa jú thí naj kha",
-      "skph": "thá rúa jú thí naj kha"
+      "czph": "thá rúa jú thý naj kha",
+      "skph": "thá rúa jú thý naj kha"
     },
     {
       "id": "s_52_2",
@@ -465,8 +465,8 @@
       "cz": "Kolik stojí lodní lístek?",
       "sk": "Koľko stojí lodný lístok?",
       "en": "How much is a boat ticket?",
-      "czph": "tua rúa rá khá thao raj khrap",
-      "skph": "tua rúa rá khá thao raj khrap"
+      "czph": "tua rúa rákhá thau raj khrap",
+      "skph": "tua rúa rákhá thau raj khrap"
     },
     {
       "id": "s_52_3",
@@ -483,8 +483,8 @@
       "cz": "Bojím se, že budu mít mořskou nemoc.",
       "sk": "Bojím sa, že budem mať morskú chorobu.",
       "en": "I'm afraid I'll get seasick.",
-      "czph": "čan klúa mao rúa kha",
-      "skph": "čan klúa mao rúa kha"
+      "czph": "čan klua mau rúa kha",
+      "skph": "čan klua mau rúa kha"
     }
   ]
 }

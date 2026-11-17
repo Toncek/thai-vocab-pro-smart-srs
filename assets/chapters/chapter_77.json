@@ -439,7 +439,7 @@
       "sk": "Rub´al Khali",
       "en": "Rub'al Khali",
       "czph": "thalé sáj rúp él khálí",
-      "skph": "thalé sáj rúp él khálí",
+      "skph": "thalé sáj rúp él khálý",
       "syllables": [
         {
           "raw_syllable": "ท",
@@ -995,8 +995,8 @@
       "cz": "Řeka Mekong protéká mnoha zeměmi.",
       "sk": "Rieka Mekong preteká mnohými krajinami.",
       "en": "The Mekong River flows across many countries.",
-      "czph": "mé nam khóng laj phán láj prathét",
-      "skph": "mé nam khóng laj phán láj prathét"
+      "czph": "ménám khóng laj phán láj prathét",
+      "skph": "ménám khóng laj phán láj prathét"
     },
     {
       "id": "s_77_3",
@@ -1013,8 +1013,8 @@
       "cz": "Míříme na jih.",
       "sk": "Mierime na juh.",
       "en": "We're heading south.",
-      "czph": "rao kam lang mung ná paj tháng thyt táj kha",
-      "skph": "rao kam lang mung ná paj tháng thyt táj kha"
+      "czph": "rao kam lang mung ná paj tháng thyt taj kha",
+      "skph": "rao kam lang mung ná paj tháng thyt taj kha"
     }
   ]
 }

@@ -382,8 +382,8 @@
       "cz": "kolik",
       "sk": "koľko",
       "en": "how much",
-      "czph": "thao raj",
-      "skph": "thao raj",
+      "czph": "thau raj",
+      "skph": "thau raj",
       "syllables": [
         {
           "raw_syllable": "เท่า",
@@ -466,8 +466,8 @@
       "cz": "Kolik je vám let?",
       "sk": "Koľko máte rokov?",
       "en": "How old are you?",
-      "czph": "á ju thao raj khrap",
-      "skph": "á ju thao raj khrap"
+      "czph": "á ju thau raj khrap",
+      "skph": "á ju thau raj khrap"
     },
     {
       "id": "s_2_2",
@@ -511,8 +511,8 @@
       "cz": "Kolik toho je?",
       "sk": "Koľko toho je?",
       "en": "How much is that?",
-      "czph": "mí thao raj",
-      "skph": "mí thao raj"
+      "czph": "mí thau raj",
+      "skph": "mí thau raj"
     },
     {
       "id": "s_2_7",

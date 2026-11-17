@@ -11,8 +11,8 @@
       "cz": "příroda",
       "sk": "príroda",
       "en": "nature",
-      "czph": "tham čáty",
-      "skph": "tham čáty",
+      "czph": "thammačát",
+      "skph": "thammačát",
       "syllables": [
         {
           "raw_syllable": "ธรร",
@@ -303,8 +303,8 @@
       "cz": "květina",
       "sk": "kvetina",
       "en": "Flower",
-      "czph": "dók maj",
-      "skph": "dók maj",
+      "czph": "dókmáj",
+      "skph": "dókmáj",
       "syllables": [
         {
           "raw_syllable": "ดอก",
@@ -400,8 +400,8 @@
       "cz": "měsíc",
       "sk": "mesiac",
       "en": "month",
-      "czph": "duang džantha",
-      "skph": "duang džantha",
+      "czph": "duang džan",
+      "skph": "duang džan",
       "syllables": [
         {
           "raw_syllable": "ดวง",
@@ -473,8 +473,8 @@
       "cz": "roční období",
       "sk": "ročné obdobie",
       "en": "Annual period",
-      "czph": "ridú",
-      "skph": "ridú",
+      "czph": "rudú",
+      "skph": "rudú",
       "syllables": [
         {
           "raw_syllable": "ฤ",
@@ -500,8 +500,8 @@
       "cz": "cestovat / výlet",
       "sk": "cestovať / výlet",
       "en": "travel / trip",
-      "czph": "thiau",
-      "skph": "thiau",
+      "czph": "thýjau",
+      "skph": "thýjau",
       "syllables": [
         {
           "raw_syllable": "เที่ยว",
@@ -557,8 +557,8 @@
       "cz": "Jet na výlet k moři.",
       "sk": "Ísť na výlet k moru.",
       "en": "Take a trip to the sea.",
-      "czph": "paj thiau thalé",
-      "skph": "paj thiau thalé"
+      "czph": "paj thýjau thalé",
+      "skph": "paj thýjau thalé"
     },
     {
       "id": "s_10_5",
@@ -584,8 +584,8 @@
       "cz": "Červená květina.",
       "sk": "Červená kvetina.",
       "en": "Red flower.",
-      "czph": "dók maj sí déng",
-      "skph": "dók maj sí déng"
+      "czph": "dókmáj sí déng",
+      "skph": "dókmáj sí déng"
     },
     {
       "id": "s_10_8",
@@ -602,8 +602,8 @@
       "cz": "Mnoho hvězd.",
       "sk": "Veľa hviezd.",
       "en": "Many stars.",
-      "czph": "dáu jéóa mák",
-      "skph": "dáu jéóa mák"
+      "czph": "dáu jéa mák",
+      "skph": "dáu jéa mák"
     }
   ]
 }

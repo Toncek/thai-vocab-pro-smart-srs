@@ -125,7 +125,7 @@
       "sk": "smerové svetlá",
       "en": "directional lights",
       "czph": "faj líjao",
-      "skph": "faj líjao",
+      "skph": "faj lýjao",
       "syllables": [
         {
           "raw_syllable": "ไฟ",
@@ -272,8 +272,8 @@
       "cz": "anténa",
       "sk": "anténa",
       "en": "antenna",
-      "czph": "sáu ákát",
-      "skph": "sáu ákát",
+      "czph": "sau ákát",
+      "skph": "sau ákát",
       "syllables": [
         {
           "raw_syllable": "เสา",
@@ -769,8 +769,8 @@
       "cz": "Musím jet natankovat auto.",
       "sk": "Musím ísť natankovať auto.",
       "en": "I have to go fill up the car.",
-      "czph": "čan tóng paj töm nam man rot kha",
-      "skph": "čan tóng paj töm nam man rot kha"
+      "czph": "čan tóng paj tém nám man rot kha",
+      "skph": "čan tóng paj tém nám man rot kha"
     },
     {
       "id": "s_72_1",
@@ -787,8 +787,8 @@
       "cz": "Jedno přední světlo je rozbité.",
       "sk": "Jedno predné svetlo je pokazené.",
       "en": "One front light is broken.",
-      "czph": "faj ná rot sia nung kháng",
-      "skph": "faj ná rot sia nung kháng"
+      "czph": "faj ná rot síja nung kháng",
+      "skph": "faj ná rot síja nung kháng"
     },
     {
       "id": "s_72_3",
@@ -796,8 +796,8 @@
       "cz": "Můžete, prosím, otevřít kufr?",
       "sk": "Môžete, prosím, otvoriť kufor?",
       "en": "Can you please open the trunk?",
-      "czph": "čuaj pöt krapróng lang rot haj nój khrap",
-      "skph": "čuaj pöt krapróng lang rot haj nój khrap"
+      "czph": "čuaj pét krapróng lang rot haj nój khrap",
+      "skph": "čuaj pét krapróng lang rot haj nój khrap"
     },
     {
       "id": "s_72_4",

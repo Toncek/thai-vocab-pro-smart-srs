@@ -387,7 +387,7 @@
       "sk": "husle",
       "en": "violin",
       "czph": "vajólin",
-      "skph": "vajólin",
+      "skph": "vajólyn",
       "syllables": [
         {
           "raw_syllable": "ไว",
@@ -625,8 +625,8 @@
       "cz": "Umím trochu hrát na klavír.",
       "sk": "Viem trochu hrať na klavíri.",
       "en": "I can play a little piano.",
-      "czph": "čan lén pia nó daj nyt nój kha",
-      "skph": "čan lén pia nó daj nyt nój kha"
+      "czph": "čan len pianó daj nyt nój kha",
+      "skph": "čan len pianó daj nyt nój kha"
     },
     {
       "id": "s_38_1",
@@ -634,8 +634,8 @@
       "cz": "Hraje na kytaru velmi dobře.",
       "sk": "Hrá na gitaru veľmi dobre.",
       "en": "He plays the guitar very well.",
-      "czph": "khau lén kýtá kéng mák khrap",
-      "skph": "khau lén kýtá kéng mák khrap"
+      "czph": "khau len kýtá kéng mák khrap",
+      "skph": "khau len kýtá kéng mák khrap"
     },
     {
       "id": "s_38_2",
@@ -643,8 +643,8 @@
       "cz": "Zvuk houslí je nádherný.",
       "sk": "Zvuk huslí je nádherný.",
       "en": "The violin sound is beautiful.",
-      "czph": "siang vajólin phro džang",
-      "skph": "siang vajólin phro džang"
+      "czph": "síjang vajólin phro džang",
+      "skph": "síjang vajólyn phro džang"
     },
     {
       "id": "s_38_3",
@@ -652,8 +652,8 @@
       "cz": "Umíš hrát na flétnu?",
       "sk": "Vieš hrať na flaute?",
       "en": "Can you play the flute?",
-      "czph": "khun pao khluj pen maj kha",
-      "skph": "khun pao khluj pen maj kha"
+      "czph": "khun pau khluj pen maj kha",
+      "skph": "khun pau khluj pen maj kha"
     },
     {
       "id": "s_38_4",

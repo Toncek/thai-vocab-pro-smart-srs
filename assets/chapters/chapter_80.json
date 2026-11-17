@@ -397,7 +397,7 @@
       "sk": "katolicizmus",
       "en": "Catholicism",
       "czph": "nykáj khéthólik",
-      "skph": "nykáj khéthólik",
+      "skph": "nykáj khéthólyk",
       "syllables": [
         {
           "raw_syllable": "นิ",
@@ -697,8 +697,8 @@
       "cz": "Většina Thajců jsou buddhisté.",
       "sk": "Väčšina Thajčanov sú budhisti.",
       "en": "Most Thais are Buddhists.",
-      "czph": "khon thaj suan jaj nap thü sátsaná phut khrap",
-      "skph": "khon thaj suan jaj nap thü sátsaná phut khrap"
+      "czph": "khon thaj súan jaj nap thú sátsaná phut khrap",
+      "skph": "khon thaj súan jaj nap thú sátsaná phut khrap"
     },
     {
       "id": "s_80_1",
@@ -706,8 +706,8 @@
       "cz": "Každou neděli chodím do chrámu odříkávat modlitby.",
       "sk": "Každú nedeľu chodím do chrámu odriekať modlitby.",
       "en": "Every Sunday I go to the temple to recite prayers.",
-      "czph": "čan paj súat mon thí vat thuk van áthyt kha",
-      "skph": "čan paj súat mon thí vat thuk van áthyt kha"
+      "czph": "čan paj súat mon thý vat thuk van áthyt kha",
+      "skph": "čan paj súat mon thý vat thuk van áthyt kha"
     },
     {
       "id": "s_80_2",
@@ -715,8 +715,8 @@
       "cz": "Mniši vybírají ranní almužny.",
       "sk": "Mnísi vyberajú ranné almužny.",
       "en": "Monks collect morning alms.",
-      "czph": "phra song kam lang bintha bát tón čao",
-      "skph": "phra song kam lang bintha bát tón čao"
+      "czph": "phra song kam lang binot bát tón čau",
+      "skph": "phra song kam lang binot bát tón čau"
     },
     {
       "id": "s_80_3",
@@ -724,8 +724,8 @@
       "cz": "Křesťanský kostel je blízko školy.",
       "sk": "Kresťanský kostol je blízko školy.",
       "en": "The Christian church is near the school.",
-      "czph": "bót khrit jú klaj (vyslov klesající tón) kap róng rýjan khrap",
-      "skph": "bót khrit jú klaj (vyslov klesající tón) kap róng rýjan khrap"
+      "czph": "bót khryt jú klaj kap róng rýjan khrap",
+      "skph": "bót khryt jú klaj kap róng rýjan khrap"
     },
     {
       "id": "s_80_4",
@@ -733,8 +733,8 @@
       "cz": "Respektujeme náboženství všech.",
       "sk": "Rešpektujeme náboženstvo všetkých.",
       "en": "We respect everyone's religion.",
-      "czph": "rao khao rop sátsaná khóng thuk khon kha",
-      "skph": "rao khao rop sátsaná khóng thuk khon kha"
+      "czph": "rao khau rop sátsaná khóng thuk khon kha",
+      "skph": "rao khau rop sátsaná khóng thuk khon kha"
     }
   ]
 }

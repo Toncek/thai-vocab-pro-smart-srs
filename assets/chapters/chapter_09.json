@@ -49,8 +49,8 @@
       "cz": "peníze",
       "sk": "peniaze",
       "en": "money",
-      "czph": "gön",
-      "skph": "gön",
+      "czph": "ngén",
+      "skph": "ngén",
       "syllables": [
         {
           "raw_syllable": "เงิน",
@@ -125,8 +125,8 @@
       "cz": "cena",
       "sk": "cena",
       "en": "price",
-      "czph": "rá khá",
-      "skph": "rá khá",
+      "czph": "rákhá",
+      "skph": "rákhá",
       "syllables": [
         {
           "raw_syllable": "รา",
@@ -152,8 +152,8 @@
       "cz": "kolik",
       "sk": "koľko",
       "en": "how much",
-      "czph": "thao raj",
-      "skph": "thao raj",
+      "czph": "thau raj",
+      "skph": "thau raj",
       "syllables": [
         {
           "raw_syllable": "เท่า",
@@ -481,8 +481,8 @@
       "cz": "Kolik to stojí?",
       "sk": "Koľko to stojí?",
       "en": "How much is it?",
-      "czph": "rá khá thao raj khrap",
-      "skph": "rá khá thao raj khrap"
+      "czph": "rákhá thau raj khrap",
+      "skph": "rákhá thau raj khrap"
     },
     {
       "id": "s_9_1",
@@ -526,8 +526,8 @@
       "cz": "Kupovat oblečení na trhu.",
       "sk": "Kupovať oblečenie na trhu.",
       "en": "Buy clothes on the market.",
-      "czph": "sú súa phá thí talát",
-      "skph": "sú súa phá thí talát"
+      "czph": "sú súa phá thý talát",
+      "skph": "sú súa phá thý talát"
     },
     {
       "id": "s_9_6",
@@ -544,8 +544,8 @@
       "cz": "Kde mohu zaplatit?",
       "sk": "Kde môžem zaplatiť?",
       "en": "Where can I pay?",
-      "czph": "džáj gön thí naj",
-      "skph": "džáj gön thí naj"
+      "czph": "džáj ngén thý naj",
+      "skph": "džáj ngén thý naj"
     },
     {
       "id": "s_9_8",
@@ -553,8 +553,8 @@
       "cz": "Mám sto bahtů.",
       "sk": "Mám sto bahtov.",
       "en": "I got 100 baht.",
-      "czph": "mí gön rój bát",
-      "skph": "mí gön rój bát"
+      "czph": "mí ngén rój bát",
+      "skph": "mí ngén rój bát"
     },
     {
       "id": "s_9_9",

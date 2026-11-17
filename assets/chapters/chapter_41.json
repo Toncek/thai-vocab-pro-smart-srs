@@ -785,8 +785,8 @@
       "cz": "Thajský tradiční oděv je velmi krásný.",
       "sk": "Thajský tradičný odev je veľmi krásny.",
       "en": "Thai traditional dress is very beautiful.",
-      "czph": "čut thaj suaj gám mák kha",
-      "skph": "čut thaj suaj gám mák kha"
+      "czph": "čut thaj suaj ngám mák kha",
+      "skph": "čut thaj suaj ngám mák kha"
     },
     {
       "id": "s_41_1",
@@ -794,8 +794,8 @@
       "cz": "Ženy nosí do chrámu tradiční sukni (pha nung).",
       "sk": "Ženy nosia do chrámu tradičnú sukňu (pha nung).",
       "en": "Women wear traditional skirts to the temple (pho nung).",
-      "czph": "phú jing saj pháthung paj vat khrap",
-      "skph": "phú jing saj pháthung paj vat khrap"
+      "czph": "phújing saj pháthung paj vat khrap",
+      "skph": "phújing saj pháthung paj vat khrap"
     },
     {
       "id": "s_41_2",
@@ -803,8 +803,8 @@
       "cz": "Pronajala jsem si thajský oděv na focení v Ayutthayi.",
       "sk": "Prenajala som si thajský odev na fotenie v Ayutthayi.",
       "en": "I rented Thai clothes for a photo shoot in Ayutthaya.",
-      "czph": "čan čao čut thaj paj tháj rúp thí ajuthajá",
-      "skph": "čan čao čut thaj paj tháj rúp thí ajuthajá"
+      "czph": "čan čau čut thaj paj tháj rúp thý ajuthajá",
+      "skph": "čan čau čut thaj paj tháj rúp thý ajuthajá"
     },
     {
       "id": "s_41_3",
@@ -812,8 +812,8 @@
       "cz": "Na svatbu si vzal košili Raj Pattern.",
       "sk": "Na svadbu si obliekol košeľu Raj Pattern.",
       "en": "He took Raj Patterson's shirt to the wedding.",
-      "czph": "khau saj súa rátčapaten paj gán téng gán",
-      "skph": "khau saj súa rátčapaten paj gán téng gán"
+      "czph": "khau saj súa rátčapaten paj ngán téng ngán",
+      "skph": "khau saj súa rátčapaten paj ngán téng ngán"
     },
     {
       "id": "s_41_4",
@@ -821,8 +821,8 @@
       "cz": "Thajské hedvábí je známé po celém světě.",
       "sk": "Thajské hodváb je známe po celom svete.",
       "en": "Thai silk is known all over the world.",
-      "czph": "phá maj thaj mí čú sijang thúa lók kha",
-      "skph": "phá maj thaj mí čú sijang thúa lók kha"
+      "czph": "phá maj thaj mí čú sijang thua lók kha",
+      "skph": "phá maj thaj mí čú sijang thua lók kha"
     }
   ]
 }

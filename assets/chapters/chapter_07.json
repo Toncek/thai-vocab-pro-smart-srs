@@ -84,8 +84,8 @@
       "cz": "taxi",
       "sk": "taxi",
       "en": "taxi",
-      "czph": "thek sí",
-      "skph": "thek sí",
+      "czph": "théksí",
+      "skph": "théksí",
       "syllables": [
         {
           "raw_syllable": "แท็ก",
@@ -195,8 +195,8 @@
       "cz": "vpravo",
       "sk": "vpravo",
       "en": "right",
-      "czph": "kháu",
-      "skph": "kháu",
+      "czph": "khvá",
+      "skph": "khvá",
       "syllables": [
         {
           "raw_syllable": "ขวา",
@@ -241,8 +241,8 @@
       "cz": "blízko",
       "sk": "blízko",
       "en": "close",
-      "czph": "klaj (vyslov klesající tón)",
-      "skph": "klaj (vyslov klesající tón)",
+      "czph": "klaj",
+      "skph": "klaj",
       "syllables": [
         {
           "raw_syllable": "ใกล้",
@@ -260,8 +260,8 @@
       "cz": "daleko",
       "sk": "ďaleko",
       "en": "far",
-      "czph": "klaj (vyslov střední tón)",
-      "skph": "klaj (vyslov střední tón)",
+      "czph": "klaj",
+      "skph": "klaj",
       "syllables": [
         {
           "raw_syllable": "ไกล",
@@ -279,8 +279,8 @@
       "cz": "kde",
       "sk": "kde",
       "en": "where",
-      "czph": "thí naj",
-      "skph": "thí naj",
+      "czph": "thý naj",
+      "skph": "thý naj",
       "syllables": [
         {
           "raw_syllable": "ที่",
@@ -325,8 +325,8 @@
       "cz": "stanice",
       "sk": "stanica",
       "en": "Station",
-      "czph": "sathá ný",
-      "skph": "sathá ný",
+      "czph": "satháný",
+      "skph": "satháný",
       "syllables": [
         {
           "raw_syllable": "ส",
@@ -422,8 +422,8 @@
       "cz": "chodit pěšky",
       "sk": "kráčať",
       "en": "walk",
-      "czph": "dön",
-      "skph": "dön",
+      "czph": "dén",
+      "skph": "dén",
       "syllables": [
         {
           "raw_syllable": "เดิน",
@@ -481,8 +481,8 @@
       "cz": "Kam jede vlak?",
       "sk": "Kam ide vlak?",
       "en": "Where's the train going?",
-      "czph": "rot faj paj thí naj",
-      "skph": "rot faj paj thí naj"
+      "czph": "rot faj paj thý naj",
+      "skph": "rot faj paj thý naj"
     },
     {
       "id": "s_7_1",
@@ -499,8 +499,8 @@
       "cz": "Stanice je blízko.",
       "sk": "Stanica je blízko.",
       "en": "Station's close.",
-      "czph": "sathá ný jú klaj (vyslov klesající tón)",
-      "skph": "sathá ný jú klaj (vyslov klesající tón)"
+      "czph": "satháný jú klaj",
+      "skph": "satháný jú klaj"
     },
     {
       "id": "s_7_3",
@@ -508,8 +508,8 @@
       "cz": "Zahněte doleva.",
       "sk": "Odbočte doľava.",
       "en": "Turn left.",
-      "czph": "lyau sáj",
-      "skph": "lyau sáj"
+      "czph": "lijau sáj",
+      "skph": "lyjau sáj"
     },
     {
       "id": "s_7_4",
@@ -517,8 +517,8 @@
       "cz": "Zahněte doprava.",
       "sk": "Odbočte doprava.",
       "en": "Turn right.",
-      "czph": "lyau kháu",
-      "skph": "lyau kháu"
+      "czph": "lijau khvá",
+      "skph": "lyjau khvá"
     },
     {
       "id": "s_7_5",
@@ -526,8 +526,8 @@
       "cz": "Jděte rovně.",
       "sk": "Choďte rovno.",
       "en": "Go straight.",
-      "czph": "dön trong paj",
-      "skph": "dön trong paj"
+      "czph": "dén trong paj",
+      "skph": "dén trong paj"
     },
     {
       "id": "s_7_6",
@@ -544,8 +544,8 @@
       "cz": "Taxík už přijel.",
       "sk": "Taxík už prišiel.",
       "en": "The cab's arrived.",
-      "czph": "thek sí má léu",
-      "skph": "thek sí má léu"
+      "czph": "théksí má léu",
+      "skph": "théksí má léu"
     },
     {
       "id": "s_7_8",
@@ -553,8 +553,8 @@
       "cz": "Zastavte tady, prosím.",
       "sk": "Zastavte tu, prosím.",
       "en": "Stop here, please.",
-      "czph": "džót thí ný khrap",
-      "skph": "džót thí ný khrap"
+      "czph": "džót thý ný khrap",
+      "skph": "džót thý ný khrap"
     },
     {
       "id": "s_7_9",

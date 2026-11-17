@@ -721,8 +721,8 @@
       "cz": "V jakém roce jste se narodil?",
       "sk": "V akom roku ste sa narodili?",
       "en": "What year were you born?",
-      "czph": "khun köt pí a raj khrap",
-      "skph": "khun köt pí a raj khrap"
+      "czph": "khun két pí a raj khrap",
+      "skph": "khun két pí a raj khrap"
     },
     {
       "id": "s_25_1",
@@ -730,8 +730,8 @@
       "cz": "Narodila jsem se v roce draka.",
       "sk": "Narodila som sa v roku draka.",
       "en": "I was born in the year of the dragon.",
-      "czph": "čan köt pí ma róng kha",
-      "skph": "čan köt pí ma róng kha"
+      "czph": "čan két pí maróng kha",
+      "skph": "čan két pí maróng kha"
     },
     {
       "id": "s_25_2",
@@ -739,8 +739,8 @@
       "cz": "Tento rok je rok králíka.",
       "sk": "Tento rok je rok králika.",
       "en": "This year is the year of the rabbit.",
-      "czph": "pí ný pen pí thaoa khrap",
-      "skph": "pí ný pen pí thaoa khrap"
+      "czph": "pí ný pen pí tho khrap",
+      "skph": "pí ný pen pí tho khrap"
     },
     {
       "id": "s_25_3",
@@ -748,8 +748,8 @@
       "cz": "Jaké je vaše znamení zvěrokruhu?",
       "sk": "Aké je vaše znamenie zverokruhu?",
       "en": "What is your sign of the zodiac?",
-      "czph": "nak satra khóng khun khü a raj kha",
-      "skph": "nak satra khóng khun khü a raj kha"
+      "czph": "naksat khóng khun khú a raj kha",
+      "skph": "naksat khóng khun khú a raj kha"
     },
     {
       "id": "s_25_4",
@@ -757,8 +757,8 @@
       "cz": "Lidé narození v roce opice jsou velmi milí.",
       "sk": "Ľudia narodení v roku opice sú veľmi milí.",
       "en": "People born in monkey year are very nice.",
-      "czph": "khon köt pí vók džaj dý mák",
-      "skph": "khon köt pí vók džaj dý mák"
+      "czph": "khon két pí vók džaj dý mák",
+      "skph": "khon két pí vók džaj dý mák"
     }
   ]
 }

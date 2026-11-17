@@ -157,8 +157,8 @@
       "cz": "ráno",
       "sk": "ráno",
       "en": "morning",
-      "czph": "čao",
-      "skph": "čao",
+      "czph": "čau",
+      "skph": "čau",
       "syllables": [
         {
           "raw_syllable": "เช้า",
@@ -595,8 +595,8 @@
       "cz": "Ráno.",
       "sk": "Ráno.",
       "en": "Morning.",
-      "czph": "tón čao",
-      "skph": "tón čao"
+      "czph": "tón čau",
+      "skph": "tón čau"
     },
     {
       "id": "s_6_3",
@@ -604,8 +604,8 @@
       "cz": "Uvidíme se odpoledne.",
       "sk": "Uvidíme sa poobede.",
       "en": "I'll see you this afternoon.",
-      "czph": "džéó kan tón báj",
-      "skph": "džéó kan tón báj"
+      "czph": "džé kan tón báj",
+      "skph": "džé kan tón báj"
     },
     {
       "id": "s_6_4",
@@ -622,8 +622,8 @@
       "cz": "Kolik je teď hodin?",
       "sk": "Koľko je teraz hodín?",
       "en": "What time is it now?",
-      "czph": "tón ný velá thao raj",
-      "skph": "tón ný velá thao raj"
+      "czph": "tón ný velá thau raj",
+      "skph": "tón ný velá thau raj"
     },
     {
       "id": "s_6_6",
@@ -640,8 +640,8 @@
       "cz": "Uvidíme se v pátek.",
       "sk": "Uvidíme sa v piatok.",
       "en": "See you Friday.",
-      "czph": "džéó kan van suk",
-      "skph": "džéó kan van suk"
+      "czph": "džé kan van suk",
+      "skph": "džé kan van suk"
     },
     {
       "id": "s_6_8",
@@ -649,8 +649,8 @@
       "cz": "Večer jím jídlo.",
       "sk": "Večer jem jedlo.",
       "en": "I eat food tonight.",
-      "czph": "tón jen kin kháu",
-      "skph": "tón jen kin kháu"
+      "czph": "tón jen kyn kháu",
+      "skph": "tón jen kyn kháu"
     },
     {
       "id": "s_6_9",

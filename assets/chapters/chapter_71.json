@@ -853,7 +853,7 @@
       "sk": "prepínač smer. svetiel",
       "en": "direction switch. Lights",
       "czph": "thý pit pét faj lijau",
-      "skph": "thý pit pét faj lijau",
+      "skph": "thý pit pét faj lyjau",
       "syllables": [
         {
           "raw_syllable": "ที่",
@@ -905,8 +905,8 @@
       "cz": "Prosím, zapněte si bezpečnostní pás.",
       "sk": "Prosím, zapnite si bezpečnostný pás.",
       "en": "Please fasten your seat belt.",
-      "czph": "kun ná khát khem khat nyraphaj dúaj khrap",
-      "skph": "kun ná khát khem khat nyraphaj dúaj khrap"
+      "czph": "kruná khát khem khat nyraphaj dúaj khrap",
+      "skph": "kruná khát khem khat nyraphaj dúaj khrap"
     },
     {
       "id": "s_71_1",
@@ -914,8 +914,8 @@
       "cz": "Můžeš zapnout klimatizaci?",
       "sk": "Môžeš zapnúť klimatizáciu?",
       "en": "Can you turn on the AC?",
-      "czph": "pöt é haj nój kha",
-      "skph": "pöt é haj nój kha"
+      "czph": "pét é haj nój kha",
+      "skph": "pét é haj nój kha"
     },
     {
       "id": "s_71_2",
@@ -923,8 +923,8 @@
       "cz": "Zadní sedadlo je široké a pohodlné.",
       "sk": "Zadné sedadlo je široké a pohodlné.",
       "en": "The rear seat is wide and comfortable.",
-      "czph": "baoa lang kváng nang sabáj",
-      "skph": "baoa lang kváng nang sabáj"
+      "czph": "bo lang kváng nang sabáj",
+      "skph": "bo lang kváng nang sabáj"
     },
     {
       "id": "s_71_3",
@@ -941,8 +941,8 @@
       "cz": "Volant se dobře drží.",
       "sk": "Volant sa dobre drží.",
       "en": "The steering wheel is holding well.",
-      "czph": "phuang málaj rot jon džap thanat mü dý kha",
-      "skph": "phuang málaj rot jon džap thanat mü dý kha"
+      "czph": "phuang málaj rot jon džap thanat mú dý kha",
+      "skph": "phuang málaj rot jon džap thanat mú dý kha"
     }
   ]
 }

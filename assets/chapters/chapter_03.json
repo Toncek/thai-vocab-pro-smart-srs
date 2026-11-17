@@ -432,8 +432,8 @@
       "cz": "světlý",
       "sk": "svetlý",
       "en": "light",
-      "czph": "aon",
-      "skph": "aon",
+      "czph": "ón",
+      "skph": "ón",
       "syllables": [
         {
           "raw_syllable": "อ่อน",
@@ -547,8 +547,8 @@
       "cz": "On má rád modrou.",
       "sk": "On má rád modrú.",
       "en": "He likes blue.",
-      "czph": "khau čóp sí nam gön",
-      "skph": "khau čóp sí nam gön"
+      "czph": "khau čóp sí nám ngoén",
+      "skph": "khau čóp sí nám ngoén"
     },
     {
       "id": "s_3_3",
@@ -592,8 +592,8 @@
       "cz": "Růžová je hezká.",
       "sk": "Ružová je pekná.",
       "en": "Pink is nice.",
-      "czph": "sí čom phú suaj kha",
-      "skph": "sí čom phú suaj kha"
+      "czph": "sí čomphú suaj kha",
+      "skph": "sí čomphú suaj kha"
     },
     {
       "id": "s_3_8",
@@ -601,8 +601,8 @@
       "cz": "Světle oranžová.",
       "sk": "Svetlo oranžová.",
       "en": "Light orange.",
-      "czph": "sí som aon",
-      "skph": "sí som aon"
+      "czph": "sí som ón",
+      "skph": "sí som ón"
     },
     {
       "id": "s_3_9",

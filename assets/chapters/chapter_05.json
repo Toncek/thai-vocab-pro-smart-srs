@@ -11,8 +11,8 @@
       "cz": "jídlo",
       "sk": "jedlo",
       "en": "food",
-      "czph": "á hán",
-      "skph": "á hán",
+      "czph": "áhán",
+      "skph": "áhán",
       "syllables": [
         {
           "raw_syllable": "อา",
@@ -38,8 +38,8 @@
       "cz": "voda",
       "sk": "voda",
       "en": "water",
-      "czph": "nam",
-      "skph": "nam",
+      "czph": "nám",
+      "skph": "nám",
       "syllables": [
         {
           "raw_syllable": "น้ำ",
@@ -76,8 +76,8 @@
       "cz": "jíst",
       "sk": "jesť",
       "en": "eat",
-      "czph": "kin",
-      "skph": "kin",
+      "czph": "kyn",
+      "skph": "kyn",
       "syllables": [
         {
           "raw_syllable": "กิน",
@@ -320,8 +320,8 @@
       "cz": "káva",
       "sk": "káva",
       "en": "coffee",
-      "czph": "ká fé",
-      "skph": "ká fé",
+      "czph": "káfé",
+      "skph": "káfé",
       "syllables": [
         {
           "raw_syllable": "กา",
@@ -366,8 +366,8 @@
       "cz": "mít hlad",
       "sk": "byť hladný",
       "en": "be hungry",
-      "czph": "hiu",
-      "skph": "hiu",
+      "czph": "hyu",
+      "skph": "hyu",
       "syllables": [
         {
           "raw_syllable": "หิว",
@@ -404,8 +404,8 @@
       "cz": "restaurace",
       "sk": "reštaurácia",
       "en": "restaurant",
-      "czph": "rán á hán",
-      "skph": "rán á hán",
+      "czph": "rán áhán",
+      "skph": "rán áhán",
       "syllables": [
         {
           "raw_syllable": "ร้าน",
@@ -441,8 +441,8 @@
       "cz": "Mám hlad.",
       "sk": "Som hladný.",
       "en": "I'm hungry.",
-      "czph": "čan hiu kháu",
-      "skph": "čan hiu kháu"
+      "czph": "čan hyu kháu",
+      "skph": "čan hyu kháu"
     },
     {
       "id": "s_5_1",
@@ -450,8 +450,8 @@
       "cz": "Jídlo je velmi chutné.",
       "sk": "Jedlo je veľmi chutné.",
       "en": "The food is very tasty.",
-      "czph": "á hán arój mák",
-      "skph": "á hán arój mák"
+      "czph": "áhán arój mák",
+      "skph": "áhán arój mák"
     },
     {
       "id": "s_5_2",
@@ -459,8 +459,8 @@
       "cz": "Nejím pálivé.",
       "sk": "Nejem pikantné.",
       "en": "I don't eat hot.",
-      "czph": "phom maj kin phet",
-      "skph": "phom maj kin phet"
+      "czph": "phom maj kyn phet",
+      "skph": "phom maj kyn phet"
     },
     {
       "id": "s_5_3",
@@ -468,8 +468,8 @@
       "cz": "Prosím vodu.",
       "sk": "Prosím vodu.",
       "en": "Water, please.",
-      "czph": "khó nam khrap",
-      "skph": "khó nam khrap"
+      "czph": "khó nám khrap",
+      "skph": "khó nám khrap"
     },
     {
       "id": "s_5_4",
@@ -486,8 +486,8 @@
       "cz": "Horká káva.",
       "sk": "Horúca káva.",
       "en": "Hot coffee.",
-      "czph": "ká fé rón",
-      "skph": "ká fé rón"
+      "czph": "káfé rón",
+      "skph": "káfé rón"
     },
     {
       "id": "s_5_6",
@@ -495,8 +495,8 @@
       "cz": "Jíst rýži s kuřecím.",
       "sk": "Jesť ryžu s kuracím.",
       "en": "Eat rice with chicken.",
-      "czph": "kin kháu kap kaj",
-      "skph": "kin kháu kap kaj"
+      "czph": "kyn kháu kap kaj",
+      "skph": "kyn kháu kap kaj"
     },
     {
       "id": "s_5_7",
@@ -522,8 +522,8 @@
       "cz": "Jít do restaurace.",
       "sk": "Ísť do reštaurácie.",
       "en": "Go to the restaurant.",
-      "czph": "paj rán á hán",
-      "skph": "paj rán á hán"
+      "czph": "paj rán áhán",
+      "skph": "paj rán áhán"
     }
   ]
 }

@@ -642,8 +642,8 @@
       "cz": "Kolik stojí lístek do kina?",
       "sk": "Koľko stojí lístok do kina?",
       "en": "How much is a movie ticket?",
-      "czph": "tua nang rá khá thao raj kha",
-      "skph": "tua nang rá khá thao raj kha"
+      "czph": "tua nang rákhá thau raj kha",
+      "skph": "tua nang rákhá thau raj kha"
     },
     {
       "id": "s_47_2",
@@ -651,8 +651,8 @@
       "cz": "Kde se nachází divadlo?",
       "sk": "Kde sa nachádza divadlo?",
       "en": "Where is the theatre?",
-      "czph": "róng lakhón jú thí naj khrap",
-      "skph": "róng lakhón jú thí naj khrap"
+      "czph": "róng lakhón jú thý naj khrap",
+      "skph": "róng lakhón jú thý naj khrap"
     },
     {
       "id": "s_47_3",
@@ -660,8 +660,8 @@
       "cz": "Představení bylo velmi zábavné.",
       "sk": "Predstavenie bolo veľmi zábavné.",
       "en": "The show was very entertaining.",
-      "czph": "kán sédng sanuk mák loéj kha",
-      "skph": "kán sédng sanuk mák loéj kha"
+      "czph": "kán sadéng sanuk mák loéj kha",
+      "skph": "kán sadéng sanuk mák loéj kha"
     },
     {
       "id": "s_47_4",
@@ -669,8 +669,8 @@
       "cz": "Ráda jím popcorn při sledování filmu.",
       "sk": "Rada jem pukance pri sledovaní filmu.",
       "en": "I like to eat popcorn while watching a movie.",
-      "czph": "čan čóp kin póp khóna velá dú nang",
-      "skph": "čan čóp kin póp khóna velá dú nang"
+      "czph": "čan čóp kyn póp khón velá dú nang",
+      "skph": "čan čóp kyn póp khón velá dú nang"
     }
   ]
 }

@@ -547,7 +547,7 @@
       "sk": "vata (mul)",
       "en": "Wadding (mul)",
       "czph": "kón samlí",
-      "skph": "kón samlí",
+      "skph": "kón samlý",
       "syllables": [
         {
           "raw_syllable": "ก้อน",
@@ -851,8 +851,8 @@
       "cz": "Sestřička vám dá injekci.",
       "sk": "Sestrička vám dá injekciu.",
       "en": "The nurse will give you an injection.",
-      "czph": "phajá bán dža čít já haj khrap",
-      "skph": "phajá bán dža čít já haj khrap"
+      "czph": "phajábán dža čít já haj khrap",
+      "skph": "phajábán dža čít já haj khrap"
     },
     {
       "id": "s_59_3",
@@ -869,8 +869,8 @@
       "cz": "Zhluboka se nadechněte.",
       "sk": "Zhlboka sa nadýchnite.",
       "en": "Take a deep breath.",
-      "czph": "háj džaj khao luk luk khrap",
-      "skph": "háj džaj khao luk luk khrap"
+      "czph": "háj džaj khau luk luk khrap",
+      "skph": "háj džaj khau luk luk khrap"
     }
   ]
 }

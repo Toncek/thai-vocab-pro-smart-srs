@@ -449,8 +449,8 @@
       "cz": "Motor má problém.",
       "sk": "Motor má problém.",
       "en": "The engine has a problem.",
-      "czph": "khrúang jon mí pan há khrap",
-      "skph": "khrúang jon mí pan há khrap"
+      "czph": "khrúang jon mí panhá khrap",
+      "skph": "khrúang jon mí panhá khrap"
     },
     {
       "id": "s_73_1",
@@ -458,8 +458,8 @@
       "cz": "Je nutné vyměnit motorový olej.",
       "sk": "Je nutné vymeniť motorový olej.",
       "en": "The engine oil must be replaced.",
-      "czph": "tóng pélíjn nam man khérüng léu kha",
-      "skph": "tóng pélíjn nam man khérüng léu kha"
+      "czph": "tóng plijan nám man khrúang léu kha",
+      "skph": "tóng plyjan nám man khrúang léu kha"
     },
     {
       "id": "s_73_2",
@@ -467,8 +467,8 @@
       "cz": "Chladič auta teče.",
       "sk": "Chladič auta tečie.",
       "en": "Car cooler's leaking.",
-      "czph": "mó nam rot jon rúa",
-      "skph": "mó nam rot jon rúa"
+      "czph": "mó nám rot jon rua",
+      "skph": "mó nám rot jon rua"
     },
     {
       "id": "s_73_3",
@@ -476,8 +476,8 @@
       "cz": "Auto nechce nastartovat.",
       "sk": "Auto nechce naštartovať.",
       "en": "The car won't start.",
-      "czph": "satá tha rot maj tyt khrap",
-      "skph": "satá tha rot maj tyt khrap"
+      "czph": "satát rot maj tyt khrap",
+      "skph": "satát rot maj tyt khrap"
     },
     {
       "id": "s_73_4",

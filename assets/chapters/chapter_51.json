@@ -713,8 +713,8 @@
       "cz": "Letiště Suvarnabhumi je velmi velké.",
       "sk": "Letisko Suvarnabhumi je veľmi veľké.",
       "en": "Suvarnabhumi Airport is very large.",
-      "czph": "sanám bin su van phúmi jaj mák khrap",
-      "skph": "sanám bin su van phúmi jaj mák khrap"
+      "czph": "sanám bin suvan phúmi jaj mák khrap",
+      "skph": "sanám bin suvan phúmi jaj mák khrap"
     },
     {
       "id": "s_51_1",
@@ -722,8 +722,8 @@
       "cz": "Prosím, ukažte svůj cestovní pas.",
       "sk": "Prosím, ukážte svoj cestovný pas.",
       "en": "Please show your passport.",
-      "czph": "kun ná sédng nangsú dön tháng kha",
-      "skph": "kun ná sédng nangsú dön tháng kha"
+      "czph": "kruná sadéng nangsú déntháng kha",
+      "skph": "kruná sadéng nangsú déntháng kha"
     },
     {
       "id": "s_51_2",
@@ -740,8 +740,8 @@
       "cz": "Toto zavazadlo má nadváhu.",
       "sk": "Táto batožina má nadváhu.",
       "en": "This luggage is overweight.",
-      "czph": "krapau baj ný nak kön paj kha",
-      "skph": "krapau baj ný nak kön paj kha"
+      "czph": "krapau baj ný nak kén paj kha",
+      "skph": "krapau baj ný nak kén paj kha"
     },
     {
       "id": "s_51_4",
@@ -749,8 +749,8 @@
       "cz": "Musíme jít čekat k odletové bráně.",
       "sk": "Musíme ísť čakať k odletovej bráne.",
       "en": "We have to go wait for the gate.",
-      "czph": "rao tóng paj ró thí pratú thángók khrap",
-      "skph": "rao tóng paj ró thí pratú thángók khrap"
+      "czph": "rao tóng paj ró thý pratú thángók khrap",
+      "skph": "rao tóng paj ró thý pratú thángók khrap"
     }
   ]
 }

@@ -559,8 +559,8 @@
       "cz": "adresa",
       "sk": "adresa",
       "en": "address",
-      "czph": "thýjú",
-      "skph": "thýjú",
+      "czph": "thý jú",
+      "skph": "thý jú",
       "syllables": [
         {
           "raw_syllable": "ที่",
@@ -857,8 +857,8 @@
       "cz": "Chci poslat balík do zahraničí.",
       "sk": "Chcem poslať balík do zahraničia.",
       "en": "I want to send a package abroad.",
-      "czph": "čan ják song phat du paj táng prathét kha",
-      "skph": "čan ják song phat du paj táng prathét kha"
+      "czph": "čan ják song phatdu paj táng prathét kha",
+      "skph": "čan ják song phatdu paj táng prathét kha"
     },
     {
       "id": "s_66_1",
@@ -866,8 +866,8 @@
       "cz": "U které přepážky mohu koupit známky?",
       "sk": "Pri ktorej priehradke môžem kúpiť známky?",
       "en": "Which bulkhead can I buy stamps at?",
-      "czph": "sú sétm daj thí čóng naj khrap",
-      "skph": "sú sétm daj thí čóng naj khrap"
+      "czph": "sú satém daj thý čóng naj khrap",
+      "skph": "sú satém daj thý čóng naj khrap"
     },
     {
       "id": "s_66_2",
@@ -884,8 +884,8 @@
       "cz": "Kolik činí poštovné?",
       "sk": "Koľko stojí poštovné?",
       "en": "How much is the postage?",
-      "czph": "khá song thao raj khrap",
-      "skph": "khá song thao raj khrap"
+      "czph": "khá song thau raj khrap",
+      "skph": "khá song thau raj khrap"
     },
     {
       "id": "s_66_4",
@@ -893,8 +893,8 @@
       "cz": "Pošťák právě doručil balíček.",
       "sk": "Poštár práve doručil balíček.",
       "en": "The mailman just delivered the package.",
-      "czph": "bu rut pajn saný má song khóng léu kha",
-      "skph": "bu rut pajn saný má song khóng léu kha"
+      "czph": "burut prajsaný má song khóng léu kha",
+      "skph": "burut prajsaný má song khóng léu kha"
     }
   ]
 }

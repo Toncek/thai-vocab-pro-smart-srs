@@ -561,8 +561,8 @@
       "cz": "rohožka",
       "sk": "rohožka",
       "en": "Mats",
-      "czph": "phrom čét tháu",
-      "skph": "phrom čét tháu",
+      "czph": "phrom čet tháu",
+      "skph": "phrom čet tháu",
       "syllables": [
         {
           "raw_syllable": "พรม",
@@ -625,8 +625,8 @@
       "cz": "Před vstupem do domu si prosím zujte boty.",
       "sk": "Pred vstupom do domu si prosím vyzujte topánky.",
       "en": "Please take your shoes off before entering the house.",
-      "czph": "kun ná thót róng thau kón khao bán khrap",
-      "skph": "kun ná thót róng thau kón khao bán khrap"
+      "czph": "kruná thót róng thau kón khau bán khrap",
+      "skph": "kruná thót róng thau kón khau bán khrap"
     },
     {
       "id": "s_29_1",
@@ -643,8 +643,8 @@
       "cz": "Tady jsem si pověsila kabát.",
       "sk": "Tu som si zavesila kabát.",
       "en": "This is where I hung my coat.",
-      "czph": "čan khéuan súa khót vaj thí ný kha",
-      "skph": "čan khéuan súa khót vaj thí ný kha"
+      "czph": "čan khvén súa khót vaj thý ný kha",
+      "skph": "čan khvén súa khót vaj thý ný kha"
     },
     {
       "id": "s_29_3",
@@ -661,8 +661,8 @@
       "cz": "Otřete si nohy o rohožku.",
       "sk": "Utrite si nohy o rohožku.",
       "en": "Wipe your feet on the mat.",
-      "czph": "čet thao thí phrom kón na kha",
-      "skph": "čet thao thí phrom kón na kha"
+      "czph": "čet tháu thý phrom kón na kha",
+      "skph": "čet tháu thý phrom kón na kha"
     }
   ]
 }

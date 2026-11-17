@@ -168,8 +168,8 @@
       "cz": "on, ona",
       "sk": "on, ona",
       "en": "He, she",
-      "czph": "khao",
-      "skph": "khao",
+      "czph": "khau",
+      "skph": "khau",
       "syllables": [
         {
           "raw_syllable": "เขา",
@@ -416,8 +416,8 @@
       "cz": "Co znamená toto slovo?",
       "sk": "Čo znamená toto slovo?",
       "en": "What does this word mean?",
-      "czph": "kham ný pén vá a raj khrap",
-      "skph": "kham ný pén vá a raj khrap"
+      "czph": "kham ný plé vá a raj khrap",
+      "skph": "kham ný plé vá a raj khrap"
     },
     {
       "id": "s_12_1",
@@ -425,8 +425,8 @@
       "cz": "Učím se thajsky.",
       "sk": "Učím sa po thajsky.",
       "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phá sá thaj kha",
-      "skph": "čan kam lang rýjan phá sá thaj kha"
+      "czph": "čan kam lang rýjan phásá thaj kha",
+      "skph": "čan kam lang rýjan phásá thaj kha"
     },
     {
       "id": "s_12_2",
@@ -434,8 +434,8 @@
       "cz": "Thajská výslovnost je trochu těžká.",
       "sk": "Thajská výslovnosť je trochu ťažká.",
       "en": "Thai pronunciation is a little heavy.",
-      "czph": "phá sá thaj aok siang ják nyt nój",
-      "skph": "phá sá thaj aok siang ják nyt nój"
+      "czph": "phásá thaj ók síjang ják nyt nój",
+      "skph": "phásá thaj ók síjang ják nyt nój"
     },
     {
       "id": "s_12_3",
@@ -443,8 +443,8 @@
       "cz": "Už rozumím.",
       "sk": "Už rozumiem.",
       "en": "I understand.",
-      "czph": "čan khao džaj léu khrap",
-      "skph": "čan khao džaj léu khrap"
+      "czph": "čan khau džaj léu khrap",
+      "skph": "čan khau džaj léu khrap"
     },
     {
       "id": "s_12_4",
@@ -452,8 +452,8 @@
       "cz": "Děkuji, že mě učíte.",
       "sk": "Ďakujem, že ma učíte.",
       "en": "Thank you for teaching me.",
-      "czph": "khóp khun thí són čan kha",
-      "skph": "khóp khun thí són čan kha"
+      "czph": "khóp khun thý són čan kha",
+      "skph": "khóp khun thý són čan kha"
     }
   ]
 }

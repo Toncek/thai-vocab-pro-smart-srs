@@ -481,8 +481,8 @@
       "cz": "On pracuje každý den.",
       "sk": "On pracuje každý deň.",
       "en": "He works every day.",
-      "czph": "khau tham gán thuk van khrap",
-      "skph": "khau tham gán thuk van khrap"
+      "czph": "khau tham ngán thuk van khrap",
+      "skph": "khau tham ngán thuk van khrap"
     },
     {
       "id": "s_13_1",
@@ -490,8 +490,8 @@
       "cz": "Co byste chtěli jíst?",
       "sk": "Čo by ste chceli jesť?",
       "en": "What would you like to eat?",
-      "czph": "khun ják kin a raj khrap",
-      "skph": "khun ják kin a raj khrap"
+      "czph": "khun ják kyn a raj khrap",
+      "skph": "khun ják kyn a raj khrap"
     },
     {
       "id": "s_13_2",
@@ -508,8 +508,8 @@
       "cz": "Dívám se na televizi.",
       "sk": "Pozerám televíziu.",
       "en": "I'm watching TV.",
-      "czph": "phom kam lang dú thý ví khrap",
-      "skph": "phom kam lang dú thý ví khrap"
+      "czph": "phom kam lang dú thíví khrap",
+      "skph": "phom kam lang dú thíví khrap"
     },
     {
       "id": "s_13_4",
@@ -517,8 +517,8 @@
       "cz": "Chci se učit thajsky.",
       "sk": "Chcem sa učiť po thajsky.",
       "en": "I want to learn Thai.",
-      "czph": "čan ják rýjan phá sá thaj kha",
-      "skph": "čan ják rýjan phá sá thaj kha"
+      "czph": "čan ják rýjan phásá thaj kha",
+      "skph": "čan ják rýjan phásá thaj kha"
     }
   ]
 }

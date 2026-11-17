@@ -430,7 +430,7 @@
       "sk": "savce",
       "en": "mammals",
       "czph": "sat líjang lúk duaj nom",
-      "skph": "sat líjang lúk duaj nom",
+      "skph": "sat lýjang lúk duaj nom",
       "syllables": [
         {
           "raw_syllable": "สัต",
@@ -601,8 +601,8 @@
       "cz": "Tento had je velmi jedovatý a nebezpečný.",
       "sk": "Tento had je veľmi jedovatý a nebezpečný.",
       "en": "This snake is very poisonous and dangerous.",
-      "czph": "ngú túa nan mí phit an tráj mák khrap",
-      "skph": "ngú túa nan mí phit an tráj mák khrap"
+      "czph": "ngú túa nan mí phyt antráj mák khrap",
+      "skph": "ngú túa nan mí phyt antráj mák khrap"
     },
     {
       "id": "s_61_1",
@@ -610,8 +610,8 @@
       "cz": "Šla jsem se podívat na slony v zoo.",
       "sk": "Išla som sa pozrieť na slony v zoo.",
       "en": "I went to see the elephants at the zoo.",
-      "czph": "čan paj dú čáng thí suan sat kha",
-      "skph": "čan paj dú čáng thí suan sat kha"
+      "czph": "čan paj dú čáng thý suan sat kha",
+      "skph": "čan paj dú čáng thý suan sat kha"
     },
     {
       "id": "s_61_2",
@@ -628,8 +628,8 @@
       "cz": "Želva se plazí pomalu po písku.",
       "sk": "Korytnačka sa plazí pomaly po piesku.",
       "en": "The turtle crawls slowly on the sand.",
-      "czph": "tao khlán čá čá bon phún sáj khrap",
-      "skph": "tao khlán čá čá bon phún sáj khrap"
+      "czph": "tau khlán čá čá bon phún sáj khrap",
+      "skph": "tau khlán čá čá bon phún sáj khrap"
     },
     {
       "id": "s_61_4",
@@ -637,8 +637,8 @@
       "cz": "Opice rády jedí banány.",
       "sk": "Opice rady jedia banány.",
       "en": "Monkeys like to eat bananas.",
-      "czph": "ling čóp kin kluaj kha",
-      "skph": "ling čóp kin kluaj kha"
+      "czph": "ling čóp kyn kluaj kha",
+      "skph": "lyng čóp kyn kluaj kha"
     }
   ]
 }

@@ -309,8 +309,8 @@
       "cz": "doktor",
       "sk": "doktor",
       "en": "Doctor",
-      "czph": "mó, phét",
-      "skph": "mó, phét",
+      "czph": "mó / phét",
+      "skph": "mó / phét",
       "syllables": [
         {
           "raw_syllable": "หมอ",
@@ -567,8 +567,8 @@
       "cz": "ordinace",
       "sk": "ordinácia",
       "en": "surgery",
-      "czph": "hong truat rók",
-      "skph": "hong truat rók",
+      "czph": "hóng truat rók",
+      "skph": "hóng truat rók",
       "syllables": [
         {
           "raw_syllable": "ห้อง",
@@ -866,8 +866,8 @@
       "cz": "Prosím, vyplňte tento formulář.",
       "sk": "Prosím, vyplňte tento formulár.",
       "en": "Please fill in this form.",
-      "czph": "kun ná krók bép fóma ný dúaj khrap",
-      "skph": "kun ná krók bép fóma ný dúaj khrap"
+      "czph": "kruná krók bép fóm ný dúaj khrap",
+      "skph": "kruná krók bép fóm ný dúaj khrap"
     },
     {
       "id": "s_69_2",
@@ -875,8 +875,8 @@
       "cz": "Potřebuji kopii potvrzení o bydlišti?",
       "sk": "Potrebujem kópiu potvrdenia o bydlisku?",
       "en": "Do I need a copy of the residence certificate?",
-      "czph": "tóng čaj sam nao tha bian bán maj kha",
-      "skph": "tóng čaj sam nao tha bian bán maj kha"
+      "czph": "tóng čaj samnáu thabíjan bán maj kha",
+      "skph": "tóng čaj samnáu thabíjan bán maj kha"
     },
     {
       "id": "s_69_3",
@@ -884,8 +884,8 @@
       "cz": "Počkejte na dokumenty u přepážky číslo tři.",
       "sk": "Počkajte na dokumenty pri priehradke číslo tri.",
       "en": "Wait for the documents at counter three.",
-      "czph": "ró rap ekasán thí čóng thí sám khrap",
-      "skph": "ró rap ekasán thí čóng thí sám khrap"
+      "czph": "ró rap ekasán thý čóng thý sám khrap",
+      "skph": "ró rap ekasán thý čóng thý sám khrap"
     },
     {
       "id": "s_69_4",
@@ -893,8 +893,8 @@
       "cz": "Zaplaťte poplatek zde.",
       "sk": "Zaplaťte poplatok tu.",
       "en": "Pay the fee here.",
-      "czph": "džáj khá tham nyam trong ný kha",
-      "skph": "džáj khá tham nyam trong ný kha"
+      "czph": "džáj khá thón rom nýjam trong ný kha",
+      "skph": "džáj khá thón rom nýjam trong ný kha"
     }
   ]
 }

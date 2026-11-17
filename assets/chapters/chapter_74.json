@@ -738,8 +738,8 @@
       "cz": "Při jízdě na motorce musíte nosit helmu.",
       "sk": "Pri jazde na motorke musíte nosiť prilbu.",
       "en": "When riding a motorcycle, you have to wear a helmet.",
-      "czph": "tóng saj múak kan nok velá khí mó téó saj khrap",
-      "skph": "tóng saj múak kan nok velá khí mó téó saj khrap"
+      "czph": "tóng saj múak kan nok velá khý mótósaj khrap",
+      "skph": "tóng saj múak kan nok velá khý mótósaj khrap"
     },
     {
       "id": "s_74_2",
@@ -747,8 +747,8 @@
       "cz": "Pneumatika na kole je píchlá.",
       "sk": "Pneumatika na bicykli je deravá.",
       "en": "The tire on the bike is flat.",
-      "czph": "jáng rot džakra ján rúa",
-      "skph": "jáng rot džakra ján rúa"
+      "czph": "jáng rot džak kraján rua",
+      "skph": "jáng rot džak kraján rua"
     },
     {
       "id": "s_74_3",
@@ -756,8 +756,8 @@
       "cz": "Tato motorka jezdí velmi rychle.",
       "sk": "Táto motorka jazdí veľmi rýchlo.",
       "en": "This bike drives very fast.",
-      "czph": "rot mó téó saj khan ný ving reu mák khrap",
-      "skph": "rot mó téó saj khan ný ving reu mák khrap"
+      "czph": "rot mótésaj khan ný ving reu mák khrap",
+      "skph": "rot mótésaj khan ný ving reu mák khrap"
     },
     {
       "id": "s_74_4",
@@ -765,8 +765,8 @@
       "cz": "Kolik stojí pronájem kola na den?",
       "sk": "Koľko stojí prenájom bicykla na deň?",
       "en": "How much is a bicycle rental per day?",
-      "czph": "khá čao džakra ján van la thao raj kha",
-      "skph": "khá čao džakra ján van la thao raj kha"
+      "czph": "khá čau džakraján van la thau raj kha",
+      "skph": "khá čau džakraján van la thau raj kha"
     }
   ]
 }

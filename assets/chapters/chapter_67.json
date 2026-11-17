@@ -355,8 +355,8 @@
       "cz": "adresa",
       "sk": "adresa",
       "en": "address",
-      "czph": "thýjú",
-      "skph": "thýjú",
+      "czph": "thý jú",
+      "skph": "thý jú",
       "syllables": [
         {
           "raw_syllable": "ที่",
@@ -785,8 +785,8 @@
       "cz": "Chtěla bych si otevřít nový účet.",
       "sk": "Chcela by som si otvoriť nový účet.",
       "en": "I'd like to open a new account.",
-      "czph": "čan tóng kán pöt ban čí maj kha",
-      "skph": "čan tóng kán pöt ban čí maj kha"
+      "czph": "čan tóng kán pét bančí maj kha",
+      "skph": "čan tóng kán pét bančí maj kha"
     },
     {
       "id": "s_67_1",
@@ -812,8 +812,8 @@
       "cz": "Jaký je dnešní směnný kurz?",
       "sk": "Aký je dnešný výmenný kurz?",
       "en": "What's today's exchange rate?",
-      "czph": "atrá lék plíjan van ný thao raj khrap",
-      "skph": "atrá lék plíjan van ný thao raj khrap"
+      "czph": "atrá lék plíjan van ný thau raj khrap",
+      "skph": "atrá lék plýjan van ný thau raj khrap"
     },
     {
       "id": "s_67_4",
