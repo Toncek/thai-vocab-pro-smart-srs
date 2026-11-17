@@ -217,31 +217,37 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('slot_initial')), findsOneWidget);
-      expect(find.byKey(const Key('slot_vowel')), findsOneWidget);
-      expect(find.byKey(const Key('slot_tone')), findsOneWidget);
-      expect(find.byKey(const Key('slot_final')), findsOneWidget);
+      // Expect 5 horizontal boxes (เ, ป, ร, ย, ว) + 2 extra UP boxes (ี, ้) aligned over ร
+      final vowLeftRect = tester.getRect(find.byKey(const Key('slot_vowel')));
+      final init1Rect = tester.getRect(find.byKey(const Key('slot_initial')));
+      final init2Rect = tester.getRect(find.byKey(const Key('slot_initial_2')));
+      final vowTopRect = tester.getRect(find.byKey(const Key('slot_vowel_2')));
+      final toneRect = tester.getRect(find.byKey(const Key('slot_tone')));
+      final vowRightRect = tester.getRect(find.byKey(const Key('slot_vowel_3')));
+      final finRect = tester.getRect(find.byKey(const Key('slot_final')));
 
-      // Tap pieces for เปรี้ยว: ปร, เีย, ้, ว
-      final initFinder = find.byKey(const Key('piece_ปร'));
-      await tester.ensureVisible(initFinder);
-      await tester.tap(initFinder);
-      await tester.pump();
+      // Horizontal left-to-right alignment on base row
+      expect(vowLeftRect.left, lessThan(init1Rect.left));
+      expect(init1Rect.left, lessThan(init2Rect.left));
+      expect(init2Rect.left, lessThan(vowRightRect.left));
+      expect(vowRightRect.left, lessThan(finRect.left));
+      expect((vowLeftRect.top - init2Rect.top).abs(), lessThan(1.0));
+      expect((vowRightRect.top - init2Rect.top).abs(), lessThan(1.0));
+      expect((finRect.top - init2Rect.top).abs(), lessThan(1.0));
 
-      final vowFinder = find.byKey(const Key('piece_เีย'));
-      await tester.ensureVisible(vowFinder);
-      await tester.tap(vowFinder);
-      await tester.pump();
+      // 2 UP boxes aligned vertically directly above second initial consonant (ร)
+      expect(toneRect.top, lessThan(vowTopRect.top));
+      expect(vowTopRect.top, lessThan(init2Rect.top));
+      expect((toneRect.center.dx - init2Rect.center.dx).abs(), lessThan(1.0));
+      expect((vowTopRect.center.dx - init2Rect.center.dx).abs(), lessThan(1.0));
 
-      final toneFinder = find.byKey(const Key('piece_้'));
-      await tester.ensureVisible(toneFinder);
-      await tester.tap(toneFinder);
-      await tester.pump();
-
-      final finFinder = find.byKey(const Key('piece_ว'));
-      await tester.ensureVisible(finFinder);
-      await tester.tap(finFinder);
-      await tester.pump();
+      // Tap all 7 individual character pieces for เปรี้ยว: เ, ป, ร, ี, ้, ย, ว
+      for (final ch in ['เ', 'ป', 'ร', 'ี', '้', 'ย', 'ว']) {
+        final pieceFinder = find.byKey(Key('piece_$ch'));
+        await tester.ensureVisible(pieceFinder);
+        await tester.tap(pieceFinder);
+        await tester.pump();
+      }
 
       // Submit
       final checkBtn = find.text('Skontrolovať');
