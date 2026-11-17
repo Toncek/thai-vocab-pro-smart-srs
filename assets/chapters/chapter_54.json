@@ -487,7 +487,7 @@
     },
     {
       "id": "w_54_16",
-      "th": "ฝ็าเท้า",
+      "th": "ฝ่าเท้า",
       "cz": "chodidlo",
       "sk": "chodidlo",
       "en": "foot",
@@ -495,12 +495,12 @@
       "skph": "fá tháu",
       "syllables": [
         {
-          "raw_syllable": "ฝ็า",
+          "raw_syllable": "ฝ่า",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "็า (a)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "fa"
+          "tone_mark": "่",
+          "transcribed_syllable": "fá"
         },
         {
           "raw_syllable": "เท้า",

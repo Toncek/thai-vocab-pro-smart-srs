@@ -11,8 +11,8 @@
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
       "en": "health care",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -152,7 +152,7 @@
     },
     {
       "id": "w_59_3",
-      "th": "ผู้ป็วย / คนไข้",
+      "th": "ผู้ป่วย / คนไข้",
       "cz": "pacient, nemocný",
       "sk": "pacient, chorý",
       "en": "Patient",
@@ -168,11 +168,11 @@
           "transcribed_syllable": "phú"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         },
         {
@@ -456,7 +456,7 @@
     },
     {
       "id": "w_59_11",
-      "th": "แผ่นผ้าก็อต",
+      "th": "แผ่นผ้าก๊อซ",
       "cz": "gáza",
       "sk": "gáza",
       "en": "gauze",
@@ -480,20 +480,12 @@
           "transcribed_syllable": "phá"
         },
         {
-          "raw_syllable": "ก็",
+          "raw_syllable": "ก๊อซ",
           "initial_consonant": "ก (k)",
-          "vowel_pattern": "็ ()",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "k"
-        },
-        {
-          "raw_syllable": "อต",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ต (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "ata"
+          "vowel_pattern": "อ (ó)",
+          "final_consonant": "ซ (t)",
+          "tone_mark": "๊",
+          "transcribed_syllable": "kót"
         }
       ]
     },

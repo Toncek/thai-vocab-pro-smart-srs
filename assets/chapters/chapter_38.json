@@ -215,7 +215,7 @@
     },
     {
       "id": "w_38_8",
-      "th": "ขสุ่ย",
+      "th": "ขลุ่ย",
       "cz": "flétna",
       "sk": "flétna",
       "en": "Flute",
@@ -223,20 +223,12 @@
       "skph": "khluj",
       "syllables": [
         {
-          "raw_syllable": "ข",
-          "initial_consonant": "ข (kh)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "kha"
-        },
-        {
-          "raw_syllable": "สุ่ย",
-          "initial_consonant": "ส (s)",
+          "raw_syllable": "ขลุ่ย",
+          "initial_consonant": "ขล (khl)",
           "vowel_pattern": "ุ (u)",
           "final_consonant": "ย (j)",
           "tone_mark": "่",
-          "transcribed_syllable": "suj"
+          "transcribed_syllable": "khluj"
         }
       ]
     },
@@ -285,7 +277,7 @@
     },
     {
       "id": "w_38_10",
-      "th": "ซามิเซง",
+      "th": "ซามิเซ็ง",
       "cz": "sámiseng (thaj. hud. nás.)",
       "sk": "sámiseng (thaj. hud. nás.)",
       "en": "Samiseng (Thai music. Us.)",
@@ -309,20 +301,12 @@
           "transcribed_syllable": "mi"
         },
         {
-          "raw_syllable": "เซ",
+          "raw_syllable": "เซ็ง",
           "initial_consonant": "ซ (s)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
+          "vowel_pattern": "เ็ (e)",
+          "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "sé"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "transcribed_syllable": "seng"
         }
       ]
     },

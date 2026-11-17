@@ -247,7 +247,7 @@
     },
     {
       "id": "w_28_8",
-      "th": "ห้องนั่งล่น",
+      "th": "ห้องนั่งเล่น",
       "cz": "obývací pokoj",
       "sk": "obývací pokoj",
       "en": "living room",
@@ -271,12 +271,12 @@
           "transcribed_syllable": "nang"
         },
         {
-          "raw_syllable": "ล่น",
+          "raw_syllable": "เล่น",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "เ (é)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
-          "transcribed_syllable": "lon"
+          "transcribed_syllable": "lén"
         }
       ]
     },
@@ -352,7 +352,7 @@
     },
     {
       "id": "w_28_11",
-      "th": "ห้องด็ก",
+      "th": "ห้องเด็ก",
       "cz": "dětský pokoj",
       "sk": "detská izba",
       "en": "Children's room",
@@ -368,12 +368,12 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "ด็ก",
+          "raw_syllable": "เด็ก",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "็ ()",
+          "vowel_pattern": "เ็ (e)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "dk"
+          "transcribed_syllable": "dek"
         }
       ]
     },

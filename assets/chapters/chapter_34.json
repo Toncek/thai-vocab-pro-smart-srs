@@ -159,8 +159,8 @@
       "cz": "vědro, kbelík",
       "sk": "vedro, kýbeľ",
       "en": "bucket, bucket",
-      "czph": "tháng nám",
-      "skph": "tháng nám",
+      "czph": "thang nám",
+      "skph": "thang nám",
       "syllables": [
         {
           "raw_syllable": "ถัง",
@@ -209,7 +209,7 @@
     },
     {
       "id": "w_34_6",
-      "th": "ไม้ฦ๊พึ้น",
+      "th": "ไม้ถูพื้น",
       "cz": "mop (hadrový smeták)",
       "sk": "mop (handrový zametač)",
       "en": "mop",
@@ -225,20 +225,20 @@
           "transcribed_syllable": "maj"
         },
         {
-          "raw_syllable": "ฦ๊",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ถู",
+          "initial_consonant": "ถ (th)",
+          "vowel_pattern": "ู (ú)",
           "final_consonant": "",
-          "tone_mark": "๊",
-          "transcribed_syllable": "?a"
+          "tone_mark": "",
+          "transcribed_syllable": "thú"
         },
         {
-          "raw_syllable": "พึ้น",
+          "raw_syllable": "พื้น",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ึ (u)",
+          "vowel_pattern": "ื (ú)",
           "final_consonant": "น (n)",
           "tone_mark": "้",
-          "transcribed_syllable": "phun"
+          "transcribed_syllable": "phún"
         }
       ]
     },
@@ -395,7 +395,7 @@
     },
     {
       "id": "w_34_12",
-      "th": "เครื่องดูดฝุ็น",
+      "th": "เครื่องดูดฝุ่น",
       "cz": "vysavač",
       "sk": "vysávač",
       "en": "vacuum cleaner",
@@ -405,10 +405,10 @@
         {
           "raw_syllable": "เครื่อง",
           "initial_consonant": "คร (khr)",
-          "vowel_pattern": "เ-ือ (úa)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "khérüng"
+          "transcribed_syllable": "khrúang"
         },
         {
           "raw_syllable": "ดูด",
@@ -419,11 +419,11 @@
           "transcribed_syllable": "dút"
         },
         {
-          "raw_syllable": "ฝุ็น",
+          "raw_syllable": "ฝุ่น",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "ุ็ (u)",
+          "vowel_pattern": "ุ (u)",
           "final_consonant": "น (n)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "fun"
         }
       ]
@@ -684,8 +684,8 @@
       "cz": "změkčovadlo (chem.)",
       "sk": "zmierňovač (chem.)",
       "en": "plasticiser (chem.)",
-      "czph": "nam já prap phá num",
-      "skph": "nam já prap phá num",
+      "czph": "nám já prap phá num",
+      "skph": "nám já prap phá num",
       "syllables": [
         {
           "raw_syllable": "น้ำ",

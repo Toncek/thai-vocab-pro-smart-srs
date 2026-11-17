@@ -198,8 +198,8 @@
       "cz": "jih",
       "sk": "juh",
       "en": "South",
-      "czph": "táj",
-      "skph": "táj",
+      "czph": "taj",
+      "skph": "taj",
       "syllables": [
         {
           "raw_syllable": "ใต้",
@@ -270,7 +270,7 @@
     },
     {
       "id": "w_21_13",
-      "th": "ใฝ็",
+      "th": "ใฝ่",
       "cz": "uvažovat",
       "sk": "uvažovať",
       "en": "consider",
@@ -278,11 +278,11 @@
       "skph": "faj",
       "syllables": [
         {
-          "raw_syllable": "ใฝ็",
+          "raw_syllable": "ใฝ่",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "ใ็ (aj)",
+          "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "faj"
         }
       ]

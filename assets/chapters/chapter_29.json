@@ -96,7 +96,7 @@
     },
     {
       "id": "w_29_3",
-      "th": "แม่กุญแง",
+      "th": "แม่กุญแจ",
       "cz": "zámek (na klíč)",
       "sk": "zámok (na kľúč)",
       "en": "lock (key)",
@@ -112,28 +112,20 @@
           "transcribed_syllable": "mé"
         },
         {
-          "raw_syllable": "กุ",
+          "raw_syllable": "กุญ",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "ุ (u)",
-          "final_consonant": "",
+          "final_consonant": "ญ (n)",
           "tone_mark": "",
-          "transcribed_syllable": "ku"
+          "transcribed_syllable": "kun"
         },
         {
-          "raw_syllable": "ญ",
-          "initial_consonant": "ญ (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ja"
-        },
-        {
-          "raw_syllable": "แง",
-          "initial_consonant": "ง (g)",
+          "raw_syllable": "แจ",
+          "initial_consonant": "จ (dž)",
           "vowel_pattern": "แ (é)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "gé"
+          "transcribed_syllable": "džé"
         }
       ]
     },
@@ -565,7 +557,7 @@
     },
     {
       "id": "w_29_18",
-      "th": "พรมเช๊ดเท้า",
+      "th": "พรมเช็ดเท้า",
       "cz": "rohožka",
       "sk": "rohožka",
       "en": "Mats",
@@ -578,15 +570,15 @@
           "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "phrm"
+          "transcribed_syllable": "phrom"
         },
         {
-          "raw_syllable": "เช๊ด",
+          "raw_syllable": "เช็ด",
           "initial_consonant": "ช (č)",
-          "vowel_pattern": "เ (é)",
+          "vowel_pattern": "เ็ (e)",
           "final_consonant": "ด (t)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "čét"
+          "tone_mark": "",
+          "transcribed_syllable": "čet"
         },
         {
           "raw_syllable": "เท้า",

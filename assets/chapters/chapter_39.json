@@ -34,7 +34,7 @@
     },
     {
       "id": "w_39_1",
-      "th": "ฦดูใบไม้ผลิ",
+      "th": "ฤดูใบไม้ผลิ",
       "cz": "jaro",
       "sk": "jar",
       "en": "spring",
@@ -42,12 +42,12 @@
       "skph": "rudú bajmáj phli",
       "syllables": [
         {
-          "raw_syllable": "ฦ",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ฤ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "?a"
+          "transcribed_syllable": "ri"
         },
         {
           "raw_syllable": "ดู",
@@ -79,13 +79,13 @@
           "vowel_pattern": "ิ (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "phin"
+          "transcribed_syllable": "phli"
         }
       ]
     },
     {
       "id": "w_39_2",
-      "th": "ฦดูร้อน",
+      "th": "ฤดูร้อน",
       "cz": "léto",
       "sk": "léto",
       "en": "Summer",
@@ -93,12 +93,12 @@
       "skph": "rudú rón",
       "syllables": [
         {
-          "raw_syllable": "ฦ",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ฤ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "?a"
+          "transcribed_syllable": "ri"
         },
         {
           "raw_syllable": "ดู",
@@ -120,7 +120,7 @@
     },
     {
       "id": "w_39_3",
-      "th": "ฦดูฝน",
+      "th": "ฤดูฝน",
       "cz": "období dešťů",
       "sk": "dážďové obdobie",
       "en": "rainy season",
@@ -128,12 +128,12 @@
       "skph": "rudú fon",
       "syllables": [
         {
-          "raw_syllable": "ฦ",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ฤ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "?a"
+          "transcribed_syllable": "ri"
         },
         {
           "raw_syllable": "ดู",
@@ -155,7 +155,7 @@
     },
     {
       "id": "w_39_4",
-      "th": "ฦดูใบไม้ร่วง",
+      "th": "ฤดูใบไม้ร่วง",
       "cz": "podzim",
       "sk": "jeseň",
       "en": "autumn",
@@ -163,12 +163,12 @@
       "skph": "rudú bajmáj ruang",
       "syllables": [
         {
-          "raw_syllable": "ฦ",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ฤ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "?a"
+          "transcribed_syllable": "ri"
         },
         {
           "raw_syllable": "ดู",
@@ -206,7 +206,7 @@
     },
     {
       "id": "w_39_5",
-      "th": "ฦดูหนาว",
+      "th": "ฤดูหนาว",
       "cz": "zima",
       "sk": "zima",
       "en": "winter",
@@ -214,12 +214,12 @@
       "skph": "rudú náu",
       "syllables": [
         {
-          "raw_syllable": "ฦ",
-          "initial_consonant": "ฦ (?)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ฤ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "?a"
+          "transcribed_syllable": "ri"
         },
         {
           "raw_syllable": "ดู",

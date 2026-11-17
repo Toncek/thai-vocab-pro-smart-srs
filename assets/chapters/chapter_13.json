@@ -34,7 +34,7 @@
     },
     {
       "id": "w_13_1",
-      "th": "เป่น",
+      "th": "เป็น",
       "cz": "být (něčím, někým)",
       "sk": "byť (niečím, niekým)",
       "en": "be (something, someone)",
@@ -42,12 +42,12 @@
       "skph": "pen",
       "syllables": [
         {
-          "raw_syllable": "เป่น",
+          "raw_syllable": "เป็น",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "เ (é)",
+          "vowel_pattern": "เ็ (e)",
           "final_consonant": "น (n)",
-          "tone_mark": "่",
-          "transcribed_syllable": "pén"
+          "tone_mark": "",
+          "transcribed_syllable": "pen"
         }
       ]
     },

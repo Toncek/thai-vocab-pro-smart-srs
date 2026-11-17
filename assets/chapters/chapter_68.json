@@ -123,7 +123,7 @@
     },
     {
       "id": "w_68_4",
-      "th": "โทรศัพ์",
+      "th": "โทรศัพท์",
       "cz": "telefon",
       "sk": "telefón",
       "en": "telephone",
@@ -139,20 +139,20 @@
           "transcribed_syllable": "thón"
         },
         {
-          "raw_syllable": "ศั",
+          "raw_syllable": "ศัพ",
           "initial_consonant": "ศ (s)",
           "vowel_pattern": "ั (a)",
-          "final_consonant": "",
+          "final_consonant": "พ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "sa"
+          "transcribed_syllable": "sap"
         },
         {
-          "raw_syllable": "พ์",
-          "initial_consonant": "พ (ph)",
+          "raw_syllable": "ท์",
+          "initial_consonant": "ท (th)",
           "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "์",
-          "transcribed_syllable": "pha"
+          "transcribed_syllable": ""
         }
       ]
     },

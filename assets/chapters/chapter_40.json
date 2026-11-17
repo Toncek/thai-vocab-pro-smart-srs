@@ -131,7 +131,7 @@
     },
     {
       "id": "w_40_4",
-      "th": "เสื้อผู้หณิง",
+      "th": "เสื้อผู้หญิง",
       "cz": "blůza (dámská)",
       "sk": "blúzka (dámska)",
       "en": "blouse",
@@ -155,28 +155,12 @@
           "transcribed_syllable": "phú"
         },
         {
-          "raw_syllable": "ห",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "raw_syllable": "หญิง",
+          "initial_consonant": "หญ (j)",
+          "vowel_pattern": "ิ (i)",
+          "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "ha"
-        },
-        {
-          "raw_syllable": "ณิ",
-          "initial_consonant": "ณ (n)",
-          "vowel_pattern": "ิ (y)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ny"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "transcribed_syllable": "jing"
         }
       ]
     },
@@ -516,7 +500,7 @@
     },
     {
       "id": "w_40_15",
-      "th": "แต่งกายชุดสากถ",
+      "th": "แต่งกายชุดสากล",
       "cz": "v obleku (společenském)",
       "sk": "v obleku (spoločenskom)",
       "en": "in suits",
@@ -548,20 +532,20 @@
           "transcribed_syllable": "čut"
         },
         {
-          "raw_syllable": "สาก",
+          "raw_syllable": "สา",
           "initial_consonant": "ส (s)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ก (k)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "sák"
+          "transcribed_syllable": "sá"
         },
         {
-          "raw_syllable": "ถ",
-          "initial_consonant": "ถ (th)",
+          "raw_syllable": "กล",
+          "initial_consonant": "กล (kl)",
           "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "tha"
+          "transcribed_syllable": "kla"
         }
       ]
     },

@@ -260,7 +260,7 @@
     },
     {
       "id": "w_43_7",
-      "th": "คื่นฉาย",
+      "th": "ขึ้นฉ่าย",
       "cz": "celer",
       "sk": "celer",
       "en": "celery",
@@ -268,19 +268,19 @@
       "skph": "khúnčáj",
       "syllables": [
         {
-          "raw_syllable": "คื่น",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "ื (ú)",
+          "raw_syllable": "ขึ้น",
+          "initial_consonant": "ข (kh)",
+          "vowel_pattern": "ึ (u)",
           "final_consonant": "น (n)",
-          "tone_mark": "่",
-          "transcribed_syllable": "khún"
+          "tone_mark": "้",
+          "transcribed_syllable": "khun"
         },
         {
-          "raw_syllable": "ฉาย",
+          "raw_syllable": "ฉ่าย",
           "initial_consonant": "ฉ (č)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "čáj"
         }
       ]
@@ -513,7 +513,7 @@
     },
     {
       "id": "w_43_14",
-      "th": "หวั หอมแดง",
+      "th": "หัวหอมแดง",
       "cz": "cibule (červená)",
       "sk": "cibule (červená)",
       "en": "Onions (red)",
@@ -521,12 +521,12 @@
       "skph": "húa hóm déng",
       "syllables": [
         {
-          "raw_syllable": "หวั",
-          "initial_consonant": "หว (v)",
-          "vowel_pattern": "ั (a)",
+          "raw_syllable": "หัว",
+          "initial_consonant": "ห (h)",
+          "vowel_pattern": "ัว (úa)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "va"
+          "transcribed_syllable": "húa"
         },
         {
           "raw_syllable": "หอม",

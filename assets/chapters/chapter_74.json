@@ -7,7 +7,7 @@
   "words": [
     {
       "id": "w_74_0",
-      "th": "รถจักรยาน,มอเตอร์ไซด์",
+      "th": "รถจักรยาน, มอเตอร์ไซค์",
       "cz": "kolo, motocykl",
       "sk": "bicykel, motocykl",
       "en": "bike, motorcycle",
@@ -65,18 +65,18 @@
         {
           "raw_syllable": "เตอ",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "เอ (éó)",
+          "vowel_pattern": "เอ (é)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "téó"
+          "transcribed_syllable": "té"
         },
         {
           "raw_syllable": "ร์",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "initial_consonant": "ร ()",
+          "vowel_pattern": "(implicit 'a') ()",
           "final_consonant": "",
           "tone_mark": "์",
-          "transcribed_syllable": "ra"
+          "transcribed_syllable": ""
         },
         {
           "raw_syllable": "ไซ",
@@ -87,12 +87,12 @@
           "transcribed_syllable": "saj"
         },
         {
-          "raw_syllable": "ด์",
-          "initial_consonant": "ด (d)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ค์",
+          "initial_consonant": "ค ()",
+          "vowel_pattern": "(implicit 'a') ()",
           "final_consonant": "",
           "tone_mark": "์",
-          "transcribed_syllable": "da"
+          "transcribed_syllable": ""
         }
       ]
     },
@@ -308,7 +308,7 @@
     },
     {
       "id": "w_74_7",
-      "th": "แฮนรถ",
+      "th": "แฮนด์รถ",
       "cz": "řídítka",
       "sk": "riadiace rukoväte",
       "en": "handlebars",
@@ -316,34 +316,34 @@
       "skph": "hén rot",
       "syllables": [
         {
-          "raw_syllable": "แฮ",
+          "raw_syllable": "แฮน",
           "initial_consonant": "ฮ (h)",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "hé"
+          "transcribed_syllable": "hén"
         },
         {
-          "raw_syllable": "นร",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "non"
-        },
-        {
-          "raw_syllable": "ถ",
-          "initial_consonant": "ถ (th)",
+          "raw_syllable": "ด์",
+          "initial_consonant": "ด (d)",
           "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
+          "tone_mark": "์",
+          "transcribed_syllable": ""
+        },
+        {
+          "raw_syllable": "รถ",
+          "initial_consonant": "ร (r)",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ถ (t)",
           "tone_mark": "",
-          "transcribed_syllable": "tha"
+          "transcribed_syllable": "rot"
         }
       ]
     },
     {
       "id": "w_74_8",
-      "th": "ก้านบรค",
+      "th": "ก้านเบรก",
       "cz": "brzda",
       "sk": "brzda",
       "en": "Brake",
@@ -359,20 +359,12 @@
           "transcribed_syllable": "kán"
         },
         {
-          "raw_syllable": "บร",
+          "raw_syllable": "เบรก",
           "initial_consonant": "บร (br)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "",
+          "vowel_pattern": "เ (é)",
+          "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "bon"
-        },
-        {
-          "raw_syllable": "ค",
-          "initial_consonant": "ค (kh)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "kha"
+          "transcribed_syllable": "brék"
         }
       ]
     },

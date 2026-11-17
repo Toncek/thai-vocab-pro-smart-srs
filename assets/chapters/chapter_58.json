@@ -11,8 +11,8 @@
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
       "en": "health care",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -66,7 +66,7 @@
     },
     {
       "id": "w_58_1",
-      "th": "อาการป็วย",
+      "th": "อาการป่วย",
       "cz": "stavy, pocity (med.)",
       "sk": "stavy, pocity (med.)",
       "en": "conditions, feelings (honey.)",
@@ -90,11 +90,11 @@
           "transcribed_syllable": "kán"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
       ]
@@ -414,7 +414,7 @@
     },
     {
       "id": "w_58_13",
-      "th": "ได้สติ / ฟั๊น",
+      "th": "ได้สติ / ฟื้น",
       "cz": "probrat se z bezvědomí",
       "sk": "prebudiť sa z bezvedomia",
       "en": "wake up from unconsciousness",
@@ -440,7 +440,7 @@
         {
           "raw_syllable": "ติ",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "ิ (y)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ty"
@@ -454,12 +454,12 @@
           "transcribed_syllable": "/"
         },
         {
-          "raw_syllable": "ฟั๊น",
+          "raw_syllable": "ฟื้น",
           "initial_consonant": "ฟ (f)",
-          "vowel_pattern": "ั (a)",
+          "vowel_pattern": "ื (ú)",
           "final_consonant": "น (n)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "fan"
+          "tone_mark": "้",
+          "transcribed_syllable": "fún"
         }
       ]
     },

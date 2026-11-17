@@ -168,8 +168,8 @@
       "cz": "on, ona",
       "sk": "on, ona",
       "en": "He, she",
-      "czph": "khau",
-      "skph": "khau",
+      "czph": "khao",
+      "skph": "khao",
       "syllables": [
         {
           "raw_syllable": "เขา",
@@ -310,7 +310,7 @@
     },
     {
       "id": "w_12_13",
-      "th": "ผวกเรา",
+      "th": "พวกเรา",
       "cz": "my (více osob)",
       "sk": "my (viac osôb)",
       "en": "We (more people)",
@@ -318,8 +318,8 @@
       "skph": "phúak rao",
       "syllables": [
         {
-          "raw_syllable": "ผวก",
-          "initial_consonant": "ผ (ph)",
+          "raw_syllable": "พวก",
+          "initial_consonant": "พ (ph)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -356,7 +356,7 @@
     },
     {
       "id": "w_12_15",
-      "th": "ผวกคุณ",
+      "th": "พวกคุณ",
       "cz": "vy (více osob)",
       "sk": "vy (viac osôb)",
       "en": "You (multiple persons)",
@@ -364,8 +364,8 @@
       "skph": "phúak khun",
       "syllables": [
         {
-          "raw_syllable": "ผวก",
-          "initial_consonant": "ผ (ph)",
+          "raw_syllable": "พวก",
+          "initial_consonant": "พ (ph)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
@@ -383,7 +383,7 @@
     },
     {
       "id": "w_12_16",
-      "th": "ผวกเขา",
+      "th": "พวกเขา",
       "cz": "oni",
       "sk": "oni",
       "en": "They",
@@ -391,8 +391,8 @@
       "skph": "phúak khao",
       "syllables": [
         {
-          "raw_syllable": "ผวก",
-          "initial_consonant": "ผ (ph)",
+          "raw_syllable": "พวก",
+          "initial_consonant": "พ (ph)",
           "vowel_pattern": "ว (ua)",
           "final_consonant": "ก (k)",
           "tone_mark": "",

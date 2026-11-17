@@ -69,7 +69,7 @@
     },
     {
       "id": "w_20_2",
-      "th": "ชั่วโนง",
+      "th": "ชั่วโมง",
       "cz": "hodina",
       "sk": "hodina",
       "en": "hour",
@@ -85,20 +85,12 @@
           "transcribed_syllable": "čúa"
         },
         {
-          "raw_syllable": "โน",
-          "initial_consonant": "น (n)",
+          "raw_syllable": "โมง",
+          "initial_consonant": "ม (m)",
           "vowel_pattern": "โ (ó)",
-          "final_consonant": "",
+          "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "nó"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "transcribed_syllable": "móng"
         }
       ]
     },
@@ -608,7 +600,7 @@
     },
     {
       "id": "w_20_19",
-      "th": "บ่ายสามโนง",
+      "th": "บ่ายสามโมง",
       "cz": "patnáct hodin",
       "sk": "patnáct hodin",
       "en": "15 hours",
@@ -624,36 +616,20 @@
           "transcribed_syllable": "báj"
         },
         {
-          "raw_syllable": "สา",
+          "raw_syllable": "สาม",
           "initial_consonant": "ส (s)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "sá"
+          "transcribed_syllable": "sám"
         },
         {
-          "raw_syllable": "ม",
+          "raw_syllable": "โมง",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ma"
-        },
-        {
-          "raw_syllable": "โน",
-          "initial_consonant": "น (n)",
           "vowel_pattern": "โ (ó)",
-          "final_consonant": "",
+          "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "nó"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "transcribed_syllable": "móng"
         }
       ]
     }

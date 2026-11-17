@@ -150,7 +150,7 @@
     },
     {
       "id": "w_65_5",
-      "th": "ท้องเรียน",
+      "th": "ห้องเรียน",
       "cz": "třída (ve škole)",
       "sk": "trieda (vo škole)",
       "en": "Class (school)",
@@ -158,12 +158,12 @@
       "skph": "hóng rýjan",
       "syllables": [
         {
-          "raw_syllable": "ท้อง",
-          "initial_consonant": "ท (th)",
+          "raw_syllable": "ห้อง",
+          "initial_consonant": "ห (h)",
           "vowel_pattern": "อ (ó)",
           "final_consonant": "ง (ng)",
           "tone_mark": "้",
-          "transcribed_syllable": "thóng"
+          "transcribed_syllable": "hóng"
         },
         {
           "raw_syllable": "เรียน",
@@ -403,7 +403,7 @@
     },
     {
       "id": "w_65_12",
-      "th": "ตำรา /เรียน/",
+      "th": "ตำรา (เรียน)",
       "cz": "učebnice",
       "sk": "učebnica",
       "en": "textbooks",
@@ -427,12 +427,12 @@
           "transcribed_syllable": "rá"
         },
         {
-          "raw_syllable": "/",
+          "raw_syllable": "(",
           "initial_consonant": "",
-          "vowel_pattern": "/",
+          "vowel_pattern": "(",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "/"
+          "transcribed_syllable": "("
         },
         {
           "raw_syllable": "เรียน",
@@ -443,18 +443,18 @@
           "transcribed_syllable": "rian"
         },
         {
-          "raw_syllable": "/",
+          "raw_syllable": ")",
           "initial_consonant": "",
-          "vowel_pattern": "/",
+          "vowel_pattern": ")",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "/"
+          "transcribed_syllable": ")"
         }
       ]
     },
     {
       "id": "w_65_13",
-      "th": "ปากกาหมึกซึน",
+      "th": "ปากกาหมึกซึม",
       "cz": "pero (plnící)",
       "sk": "pero (plniaci)",
       "en": "pen (filling)",
@@ -486,20 +486,12 @@
           "transcribed_syllable": "muk"
         },
         {
-          "raw_syllable": "ซึ",
+          "raw_syllable": "ซึม",
           "initial_consonant": "ซ (s)",
           "vowel_pattern": "ึ (u)",
-          "final_consonant": "",
+          "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "su"
-        },
-        {
-          "raw_syllable": "น",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "na"
+          "transcribed_syllable": "sum"
         }
       ]
     },

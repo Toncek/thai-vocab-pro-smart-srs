@@ -435,7 +435,7 @@
     },
     {
       "id": "w_45_12",
-      "th": "สเต็คเนื้อ",
+      "th": "สเต๊กเนื้อ",
       "cz": "biftek",
       "sk": "biftek",
       "en": "Beetroot",
@@ -451,20 +451,20 @@
           "transcribed_syllable": "sa"
         },
         {
-          "raw_syllable": "เต็ค",
+          "raw_syllable": "เต๊ก",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "เ็ (e)",
-          "final_consonant": "ค (k)",
-          "tone_mark": "",
-          "transcribed_syllable": "tek"
+          "vowel_pattern": "เ (é)",
+          "final_consonant": "ก (k)",
+          "tone_mark": "๊",
+          "transcribed_syllable": "ték"
         },
         {
           "raw_syllable": "เนื้อ",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "เือ (üa)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "nüa"
+          "transcribed_syllable": "núa"
         }
       ]
     },

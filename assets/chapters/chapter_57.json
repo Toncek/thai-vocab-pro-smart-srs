@@ -11,8 +11,8 @@
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
       "en": "health care",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -66,7 +66,7 @@
     },
     {
       "id": "w_57_1",
-      "th": "การเจ็บป็วย / โรค",
+      "th": "การเจ็บป่วย / โรค",
       "cz": "nemoc, choroba",
       "sk": "choroba",
       "en": "disease, disease",
@@ -90,11 +90,11 @@
           "transcribed_syllable": "džep"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         },
         {
@@ -381,7 +381,7 @@
     },
     {
       "id": "w_57_10",
-      "th": "ต่อมทอลซิลอักเสบ",
+      "th": "ต่อมทอนซิลอักเสบ",
       "cz": "angína",
       "sk": "angína",
       "en": "angina",
@@ -397,36 +397,20 @@
           "transcribed_syllable": "tóm"
         },
         {
-          "raw_syllable": "ทอ",
+          "raw_syllable": "ทอน",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "อ (ó)",
-          "final_consonant": "",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "thó"
+          "transcribed_syllable": "thón"
         },
         {
-          "raw_syllable": "ล",
-          "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "la"
-        },
-        {
-          "raw_syllable": "ซิ",
+          "raw_syllable": "ซิล",
           "initial_consonant": "ซ (s)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "",
+          "final_consonant": "ล (n)",
           "tone_mark": "",
-          "transcribed_syllable": "si"
-        },
-        {
-          "raw_syllable": "ล",
-          "initial_consonant": "ล (l)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "la"
+          "transcribed_syllable": "sin"
         },
         {
           "raw_syllable": "อัก",

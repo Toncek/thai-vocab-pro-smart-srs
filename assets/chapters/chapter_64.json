@@ -374,7 +374,7 @@
     },
     {
       "id": "w_64_13",
-      "th": "คนขายผัก",
+      "th": "คมขายผัก",
       "cz": "prodavač zeleniny",
       "sk": "prodavač zeleniny",
       "en": "vegetable seller",
@@ -409,7 +409,7 @@
     },
     {
       "id": "w_64_14",
-      "th": "คนขายผลไม้",
+      "th": "คมขายผลไม้",
       "cz": "prodavač ovoce",
       "sk": "predavač ovocia",
       "en": "fruit seller",
@@ -434,11 +434,11 @@
         },
         {
           "raw_syllable": "ผล",
-          "initial_consonant": "ผ (ph)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ล (n)",
+          "initial_consonant": "ผล (phl)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "phon"
+          "transcribed_syllable": "phla"
         },
         {
           "raw_syllable": "ไม้",
@@ -452,7 +452,7 @@
     },
     {
       "id": "w_64_15",
-      "th": "คนขายดอกไม้",
+      "th": "คมขายดอกไม้",
       "cz": "květinář",
       "sk": "kvetinár",
       "en": "florist",
@@ -495,7 +495,7 @@
     },
     {
       "id": "w_64_16",
-      "th": "คนขายขนมปัง",
+      "th": "คมขายขนมปัง",
       "cz": "pekař, prodavač pečiva",
       "sk": "pekár, predavač pečiva",
       "en": "baker, pastry salesman",
@@ -519,12 +519,20 @@
           "transcribed_syllable": "kháj"
         },
         {
-          "raw_syllable": "ขนม",
+          "raw_syllable": "ข",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "น (n)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "kha"
+        },
+        {
+          "raw_syllable": "นม",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "khnm"
+          "transcribed_syllable": "nom"
         },
         {
           "raw_syllable": "ปัง",
@@ -538,7 +546,7 @@
     },
     {
       "id": "w_64_17",
-      "th": "คนขายปลา",
+      "th": "คมขายปลา",
       "cz": "prodavač ryb",
       "sk": "predavač rýb",
       "en": "Fish seller",
@@ -567,7 +575,7 @@
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pán"
+          "transcribed_syllable": "plá"
         }
       ]
     },

@@ -357,7 +357,7 @@
     },
     {
       "id": "w_48_10",
-      "th": "สะพานลอย (คนข้ม)",
+      "th": "สะพานลอย (คนข้าม)",
       "cz": "nadchod",
       "sk": "nadchod",
       "en": "entrance",
@@ -365,20 +365,12 @@
       "skph": "saphán lój (khon khám)",
       "syllables": [
         {
-          "raw_syllable": "ส",
+          "raw_syllable": "สะ",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
         },
         {
           "raw_syllable": "พาน",
@@ -413,12 +405,12 @@
           "transcribed_syllable": "khon"
         },
         {
-          "raw_syllable": "ข้ม",
+          "raw_syllable": "ข้าม",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "ม (m)",
           "tone_mark": "้",
-          "transcribed_syllable": "khom"
+          "transcribed_syllable": "khám"
         },
         {
           "raw_syllable": ")",
@@ -635,8 +627,8 @@
       "cz": "nemocnice",
       "sk": "nemocnica",
       "en": "Hospital",
-      "czph": "róng pha já bán",
-      "skph": "róng pha já bán",
+      "czph": "róng phajábán",
+      "skph": "róng phajábán",
       "syllables": [
         {
           "raw_syllable": "โรง",

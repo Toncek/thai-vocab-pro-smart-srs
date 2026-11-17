@@ -119,8 +119,8 @@
       "cz": "publikum",
       "sk": "publikum",
       "en": "audience",
-      "czph": "phú čom",
-      "skph": "phú čom",
+      "czph": "phúčom",
+      "skph": "phúčom",
       "syllables": [
         {
           "raw_syllable": "ผู้",
@@ -452,7 +452,7 @@
     },
     {
       "id": "w_47_15",
-      "th": "เครืองฉายหนัง",
+      "th": "เครื่องฉายหนัง",
       "cz": "filmový projektor",
       "sk": "filmový projektor",
       "en": "Film projector",
@@ -460,20 +460,12 @@
       "skph": "khrúang čáj nang",
       "syllables": [
         {
-          "raw_syllable": "เครือ",
+          "raw_syllable": "เครื่อง",
           "initial_consonant": "คร (khr)",
-          "vowel_pattern": "เ-ือ (úa)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "khérü"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "vowel_pattern": "เือ (úa)",
+          "final_consonant": "ง (ng)",
+          "tone_mark": "่",
+          "transcribed_syllable": "khrúang"
         },
         {
           "raw_syllable": "ฉาย",

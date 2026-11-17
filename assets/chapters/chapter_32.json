@@ -430,7 +430,7 @@
     },
     {
       "id": "w_32_13",
-      "th": "แอร้",
+      "th": "แอร์",
       "cz": "klimatizace",
       "sk": "klimatizácia",
       "en": "Air conditioning",
@@ -446,12 +446,12 @@
           "transcribed_syllable": "é"
         },
         {
-          "raw_syllable": "ร้",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "raw_syllable": "ร์",
+          "initial_consonant": "ร ()",
+          "vowel_pattern": "(implicit 'a') ()",
           "final_consonant": "",
-          "tone_mark": "้",
-          "transcribed_syllable": "ra"
+          "tone_mark": "์",
+          "transcribed_syllable": ""
         }
       ]
     },
@@ -625,8 +625,8 @@
       "cz": "krabice s papír. ubr.",
       "sk": "krabica s papierovou úpravou",
       "en": "carton with paper.",
-      "czph": "klóng thytčú",
-      "skph": "klóng thytčú",
+      "czph": "klóng thyt čú",
+      "skph": "klóng thyt čú",
       "syllables": [
         {
           "raw_syllable": "กล่อง",

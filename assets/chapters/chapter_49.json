@@ -96,7 +96,7 @@
     },
     {
       "id": "w_49_3",
-      "th": "ป็า",
+      "th": "ป่า",
       "cz": "les",
       "sk": "les",
       "en": "forest",
@@ -104,12 +104,12 @@
       "skph": "pá",
       "syllables": [
         {
-          "raw_syllable": "ป็า",
+          "raw_syllable": "ป่า",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็า (a)",
+          "vowel_pattern": "า (á)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pa"
+          "tone_mark": "่",
+          "transcribed_syllable": "pá"
         }
       ]
     },
@@ -196,7 +196,7 @@
     },
     {
       "id": "w_49_7",
-      "th": "ทุงนา",
+      "th": "ทุ่งนา",
       "cz": "pole rýžové",
       "sk": "ryžové pole",
       "en": "Rice field",
@@ -204,20 +204,12 @@
       "skph": "thung ná",
       "syllables": [
         {
-          "raw_syllable": "ทุ",
+          "raw_syllable": "ทุ่ง",
           "initial_consonant": "ท (th)",
           "vowel_pattern": "ุ (u)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "thu"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "final_consonant": "ง (ng)",
+          "tone_mark": "่",
+          "transcribed_syllable": "thung"
         },
         {
           "raw_syllable": "นา",

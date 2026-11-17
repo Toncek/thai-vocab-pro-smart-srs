@@ -174,7 +174,7 @@
     },
     {
       "id": "w_76_5",
-      "th": "ทวีปอเมริกาหนือ",
+      "th": "ทวีปอเมริกาเหนือ",
       "cz": "Severní Amerika",
       "sk": "Severná Amerika",
       "en": "North America",
@@ -230,12 +230,12 @@
           "transcribed_syllable": "ká"
         },
         {
-          "raw_syllable": "หนือ",
+          "raw_syllable": "เหนือ",
           "initial_consonant": "หน (n)",
-          "vowel_pattern": "ือ (ü)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "nü"
+          "transcribed_syllable": "núa"
         }
       ]
     },
@@ -445,7 +445,7 @@
     },
     {
       "id": "w_76_10",
-      "th": "ทวีปออศเตรเลีย",
+      "th": "ทวีปออสเตรเลีย",
       "cz": "Austrálie",
       "sk": "Austrália",
       "en": "Australia",
@@ -469,41 +469,25 @@
           "transcribed_syllable": "víp"
         },
         {
-          "raw_syllable": "ออ",
+          "raw_syllable": "ออส",
           "initial_consonant": "อ ()",
           "vowel_pattern": "อ (ó)",
-          "final_consonant": "",
+          "final_consonant": "ส (t)",
           "tone_mark": "",
-          "transcribed_syllable": "aa"
+          "transcribed_syllable": "ót"
         },
         {
-          "raw_syllable": "ศ",
-          "initial_consonant": "ศ (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sa"
-        },
-        {
-          "raw_syllable": "เต",
-          "initial_consonant": "ต (t)",
+          "raw_syllable": "เตร",
+          "initial_consonant": "ตร (tr)",
           "vowel_pattern": "เ (é)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "té"
-        },
-        {
-          "raw_syllable": "ร",
-          "initial_consonant": "ร (r)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ra"
+          "transcribed_syllable": "tré"
         },
         {
           "raw_syllable": "เลีย",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "เีย (ya)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "lya"
@@ -788,7 +772,7 @@
     },
     {
       "id": "w_76_15",
-      "th": "มหาสมุทรอนิ เดีย",
+      "th": "มหาสมุทรอินเดีย",
       "cz": "Indický oceán",
       "sk": "Indický oceán",
       "en": "Indian Ocean",
@@ -836,25 +820,17 @@
           "transcribed_syllable": "ra"
         },
         {
-          "raw_syllable": "อ",
+          "raw_syllable": "อิน",
           "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "vowel_pattern": "ิ (i)",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "a"
-        },
-        {
-          "raw_syllable": "นิ",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "ิ (y)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ny"
+          "transcribed_syllable": "in"
         },
         {
           "raw_syllable": "เดีย",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "เีย (ya)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dya"
@@ -898,7 +874,7 @@
     },
     {
       "id": "w_76_17",
-      "th": "ทะเลเมดิเตอรเรเนียน์",
+      "th": "ทะเลเมดิเตอร์เรเนียน",
       "cz": "Středozemní moře",
       "sk": "Středozemní moře",
       "en": "Mediterranean",
@@ -906,20 +882,12 @@
       "skph": "thalé médytérénýjan",
       "syllables": [
         {
-          "raw_syllable": "ท",
+          "raw_syllable": "ทะ",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
         },
         {
           "raw_syllable": "เล",
@@ -940,26 +908,26 @@
         {
           "raw_syllable": "ดิ",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ิ (y)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dy"
         },
         {
-          "raw_syllable": "เต",
+          "raw_syllable": "เตอ",
           "initial_consonant": "ต (t)",
-          "vowel_pattern": "เ (é)",
+          "vowel_pattern": "เอ (é)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "té"
         },
         {
-          "raw_syllable": "อร",
-          "initial_consonant": "อ ()",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ร (n)",
-          "tone_mark": "",
-          "transcribed_syllable": "ara"
+          "raw_syllable": "ร์",
+          "initial_consonant": "ร ()",
+          "vowel_pattern": "(implicit 'a') ()",
+          "final_consonant": "",
+          "tone_mark": "์",
+          "transcribed_syllable": ""
         },
         {
           "raw_syllable": "เร",
@@ -970,20 +938,12 @@
           "transcribed_syllable": "ré"
         },
         {
-          "raw_syllable": "เนีย",
+          "raw_syllable": "เนียน",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "เีย (ya)",
-          "final_consonant": "",
+          "vowel_pattern": "เีย (ia)",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "nya"
-        },
-        {
-          "raw_syllable": "น์",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "์",
-          "transcribed_syllable": "na"
+          "transcribed_syllable": "nyan"
         }
       ]
     },
@@ -1032,7 +992,7 @@
     },
     {
       "id": "w_76_19",
-      "th": "ทะเลศาบแคสเปี๊ยน",
+      "th": "ทะเลสาบแคสเปียน",
       "cz": "Kaspické moře",
       "sk": "Kaspijské more",
       "en": "Caspian Sea",
@@ -1040,20 +1000,12 @@
       "skph": "thalésáp khéspijan",
       "syllables": [
         {
-          "raw_syllable": "ท",
+          "raw_syllable": "ทะ",
           "initial_consonant": "ท (th)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "tha"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
         },
         {
           "raw_syllable": "เล",
@@ -1064,20 +1016,12 @@
           "transcribed_syllable": "lé"
         },
         {
-          "raw_syllable": "ศา",
-          "initial_consonant": "ศ (s)",
+          "raw_syllable": "สาบ",
+          "initial_consonant": "ส (s)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "บ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "sá"
-        },
-        {
-          "raw_syllable": "บ",
-          "initial_consonant": "บ (b)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "bo"
+          "transcribed_syllable": "sáp"
         },
         {
           "raw_syllable": "แค",
@@ -1096,12 +1040,12 @@
           "transcribed_syllable": "sa"
         },
         {
-          "raw_syllable": "เป๊ยน",
+          "raw_syllable": "เปียน",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "เย (éj)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "น (n)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "péjn"
+          "tone_mark": "",
+          "transcribed_syllable": "pian"
         }
       ]
     }

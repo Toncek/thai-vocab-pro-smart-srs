@@ -96,7 +96,7 @@
     },
     {
       "id": "w_37_3",
-      "th": "แข่งรือ",
+      "th": "แข่งเรือ",
       "cz": "závody lodí",
       "sk": "závody lodí",
       "en": "boat races",
@@ -112,12 +112,12 @@
           "transcribed_syllable": "khéng"
         },
         {
-          "raw_syllable": "รือ",
+          "raw_syllable": "เรือ",
           "initial_consonant": "ร (r)",
-          "vowel_pattern": "ือ (ü)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "rü"
+          "transcribed_syllable": "rúa"
         }
       ]
     },

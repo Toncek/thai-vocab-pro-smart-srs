@@ -70,11 +70,11 @@
     {
       "id": "w_22_2",
       "th": "ก ไก่",
-      "cz": "kó kaj",
-      "sk": "kó kaj",
+      "cz": "kuře",
+      "sk": "kuře",
       "en": "koo Kai",
-      "czph": "kuře",
-      "skph": "kuře",
+      "czph": "kó kaj",
+      "skph": "kó kaj",
       "syllables": [
         {
           "raw_syllable": "ก",
@@ -97,11 +97,11 @@
     {
       "id": "w_22_3",
       "th": "ข ไข่",
-      "cz": "khó khaj",
-      "sk": "khó khaj",
+      "cz": "vejce",
+      "sk": "vejce",
       "en": "Khó khai",
-      "czph": "vejce",
-      "skph": "vejce",
+      "czph": "khó khaj",
+      "skph": "khó khaj",
       "syllables": [
         {
           "raw_syllable": "ข",
@@ -124,11 +124,11 @@
     {
       "id": "w_22_4",
       "th": "ฃ ฃวด",
-      "cz": "khó khúat",
-      "sk": "khó khúat",
+      "cz": "lahev (neužívá se)",
+      "sk": "lahev (neužívá se)",
       "en": "kho khuat",
-      "czph": "lahev (neužívá se)",
-      "skph": "lahev (neužívá se)",
+      "czph": "khó khúat",
+      "skph": "khó khúat",
       "syllables": [
         {
           "raw_syllable": "ฃ",
@@ -151,11 +151,11 @@
     {
       "id": "w_22_5",
       "th": "ค ควาย",
-      "cz": "khó khváj",
-      "sk": "khó khváj",
+      "cz": "bůvol",
+      "sk": "bůvol",
       "en": "Khó khváj",
-      "czph": "bůvol",
-      "skph": "bůvol",
+      "czph": "khó khváj",
+      "skph": "khó khváj",
       "syllables": [
         {
           "raw_syllable": "ค",
@@ -178,11 +178,11 @@
     {
       "id": "w_22_6",
       "th": "ฅ ฅน",
-      "cz": "khó khon",
-      "sk": "khó khon",
+      "cz": "osoba (neužívá se)",
+      "sk": "osoba (neužívá se)",
       "en": "Khó khon",
-      "czph": "osoba (neužívá se)",
-      "skph": "osoba (neužívá se)",
+      "czph": "khó khon",
+      "skph": "khó khon",
       "syllables": [
         {
           "raw_syllable": "ฅ",
@@ -205,11 +205,11 @@
     {
       "id": "w_22_7",
       "th": "ฆ ระฆัง",
-      "cz": "khó rakhang",
-      "sk": "khó rakhang",
+      "cz": "zvon",
+      "sk": "zvon",
       "en": "khó rakhang",
-      "czph": "zvon",
-      "skph": "zvon",
+      "czph": "khó rakhang",
+      "skph": "khó rakhang",
       "syllables": [
         {
           "raw_syllable": "ฆ",
@@ -248,11 +248,11 @@
     {
       "id": "w_22_8",
       "th": "ง งู",
-      "cz": "ngó ngú",
-      "sk": "ngó ngú",
+      "cz": "had",
+      "sk": "had",
       "en": "Ngó ngu",
-      "czph": "had",
-      "skph": "had",
+      "czph": "ngó ngú",
+      "skph": "ngó ngú",
       "syllables": [
         {
           "raw_syllable": "ง",
@@ -275,11 +275,11 @@
     {
       "id": "w_22_9",
       "th": "จ จาน",
-      "cz": "džó džán",
-      "sk": "džó džán",
+      "cz": "talíř",
+      "sk": "talíř",
       "en": "JO JAN",
-      "czph": "talíř",
-      "skph": "talíř",
+      "czph": "džó džán",
+      "skph": "džó džán",
       "syllables": [
         {
           "raw_syllable": "จ",
@@ -302,11 +302,11 @@
     {
       "id": "w_22_10",
       "th": "ฉ ฉิ่ง",
-      "cz": "čó čing",
-      "sk": "čó čing",
+      "cz": "činel, zvonky",
+      "sk": "činel, zvonky",
       "en": "CHO CHING",
-      "czph": "činel, zvonky",
-      "skph": "činel, zvonky",
+      "czph": "čó čing",
+      "skph": "čó čing",
       "syllables": [
         {
           "raw_syllable": "ฉ",
@@ -329,11 +329,11 @@
     {
       "id": "w_22_11",
       "th": "ช ช้าง",
-      "cz": "čó čáng",
-      "sk": "čó čáng",
+      "cz": "slon",
+      "sk": "slon",
       "en": "CHO CHANG",
-      "czph": "slon",
-      "skph": "slon",
+      "czph": "čó čáng",
+      "skph": "čó čáng",
       "syllables": [
         {
           "raw_syllable": "ช",
@@ -356,11 +356,11 @@
     {
       "id": "w_22_12",
       "th": "ซ โซ่",
-      "cz": "só só",
-      "sk": "só só",
+      "cz": "řetěz",
+      "sk": "řetěz",
       "en": "Só só",
-      "czph": "řetěz",
-      "skph": "řetěz",
+      "czph": "só só",
+      "skph": "só só",
       "syllables": [
         {
           "raw_syllable": "ซ",
@@ -383,11 +383,11 @@
     {
       "id": "w_22_13",
       "th": "ฌ กะเฌอ",
-      "cz": "čó kačé",
-      "sk": "čó kačé",
+      "cz": "strom, rostlina",
+      "sk": "strom, rostlina",
       "en": "What's up?",
-      "czph": "strom, rostlina",
-      "skph": "strom, rostlina",
+      "czph": "čó kačé",
+      "skph": "čó kačé",
       "syllables": [
         {
           "raw_syllable": "ฌ",
@@ -426,11 +426,11 @@
     {
       "id": "w_22_14",
       "th": "ญ หญิง",
-      "cz": "jó jing",
-      "sk": "jó jing",
+      "cz": "žena",
+      "sk": "žena",
       "en": "Yeah",
-      "czph": "žena",
-      "skph": "žena",
+      "czph": "jó jing",
+      "skph": "jó jing",
       "syllables": [
         {
           "raw_syllable": "ญ",
@@ -453,11 +453,11 @@
     {
       "id": "w_22_15",
       "th": "ฎ ชฎา",
-      "cz": "dó čadá",
-      "sk": "dó čadá",
+      "cz": "koruna tanečnic",
+      "sk": "koruna tanečnic",
       "en": "Dó chadá",
-      "czph": "koruna tanečnic",
-      "skph": "koruna tanečnic",
+      "czph": "dó čadá",
+      "skph": "dó čadá",
       "syllables": [
         {
           "raw_syllable": "ฎ",
@@ -488,11 +488,11 @@
     {
       "id": "w_22_16",
       "th": "ฏ ปฏัก (ประตัก)",
-      "cz": "tó patak",
-      "sk": "tó patak",
+      "cz": "kopí, bodec",
+      "sk": "kopí, bodec",
       "en": "Tó patko",
-      "czph": "kopí, bodec",
-      "skph": "kopí, bodec",
+      "czph": "tó patak",
+      "skph": "tó patak",
       "syllables": [
         {
           "raw_syllable": "ฏ",
@@ -563,11 +563,11 @@
     {
       "id": "w_22_17",
       "th": "ฐ ฐาน",
-      "cz": "tó thán",
-      "sk": "tó thán",
+      "cz": "podstavec, základ",
+      "sk": "podstavec, základ",
       "en": "Thane",
-      "czph": "podstavec, základ",
-      "skph": "podstavec, základ",
+      "czph": "tó thán",
+      "skph": "tó thán",
       "syllables": [
         {
           "raw_syllable": "ฐ",
@@ -590,11 +590,11 @@
     {
       "id": "w_22_18",
       "th": "ฑ มณโฑ",
-      "cz": "thó monthó",
-      "sk": "thó monthó",
+      "cz": "monthó (bájná postava)",
+      "sk": "monthó (bájná postava)",
       "en": "Tho montho",
-      "czph": "monthó (bájná postava)",
-      "skph": "monthó (bájná postava)",
+      "czph": "thó monthó",
+      "skph": "thó monthó",
       "syllables": [
         {
           "raw_syllable": "ฑ",
@@ -625,11 +625,11 @@
     {
       "id": "w_22_19",
       "th": "ฒ ผู้เฒ่า",
-      "cz": "thó phú thau",
-      "sk": "thó phú thau",
+      "cz": "starý muž, vážená osoba",
+      "sk": "starý muž, vážená osoba",
       "en": "Thó phu thau",
-      "czph": "starý muž, vážená osoba",
-      "skph": "starý muž, vážená osoba",
+      "czph": "thó phú thau",
+      "skph": "thó phú thau",
       "syllables": [
         {
           "raw_syllable": "ฒ",

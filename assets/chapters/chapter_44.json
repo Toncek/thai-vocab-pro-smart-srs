@@ -187,7 +187,7 @@
     },
     {
       "id": "w_44_4",
-      "th": "พนักงานเสิร์ฟหญง",
+      "th": "พนักงานเสิร์ฟหญิง",
       "cz": "číšnice",
       "sk": "číšnica",
       "en": "Waitress",
@@ -232,15 +232,15 @@
           "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ฟ (p)",
           "tone_mark": "์",
-          "transcribed_syllable": "rop"
+          "transcribed_syllable": "p"
         },
         {
-          "raw_syllable": "หญง",
+          "raw_syllable": "หญิง",
           "initial_consonant": "หญ (j)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "jong"
+          "transcribed_syllable": "jing"
         }
       ]
     },
@@ -489,7 +489,7 @@
     },
     {
       "id": "w_44_14",
-      "th": "ถ้งย",
+      "th": "ถ้วย",
       "cz": "šálek",
       "sk": "šálik",
       "en": "cup",
@@ -497,20 +497,12 @@
       "skph": "thuaj",
       "syllables": [
         {
-          "raw_syllable": "ถ้ง",
+          "raw_syllable": "ถ้วย",
           "initial_consonant": "ถ (th)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ง (ng)",
+          "vowel_pattern": "ว (ua)",
+          "final_consonant": "ย (j)",
           "tone_mark": "้",
-          "transcribed_syllable": "thong"
-        },
-        {
-          "raw_syllable": "ย",
-          "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ja"
+          "transcribed_syllable": "thuaj"
         }
       ]
     },
@@ -539,8 +531,8 @@
       "cz": "popelník",
       "sk": "popelník",
       "en": "ashtray",
-      "czph": "thý khyja burý",
-      "skph": "thý khyja burý",
+      "czph": "thýkhyja burý",
+      "skph": "thýkhyja burý",
       "syllables": [
         {
           "raw_syllable": "ที่",

@@ -301,7 +301,7 @@
     },
     {
       "id": "w_18_10",
-      "th": "ที่มี้",
+      "th": "ที่นี่",
       "cz": "zde",
       "sk": "tu",
       "en": "Here",
@@ -317,12 +317,12 @@
           "transcribed_syllable": "thí"
         },
         {
-          "raw_syllable": "มี้",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "นี่",
+          "initial_consonant": "น (n)",
           "vowel_pattern": "ี (í)",
           "final_consonant": "",
-          "tone_mark": "้",
-          "transcribed_syllable": "mí"
+          "tone_mark": "่",
+          "transcribed_syllable": "ný"
         }
       ]
     },
@@ -474,7 +474,7 @@
     },
     {
       "id": "w_18_17",
-      "th": "ฝั้งโน้น",
+      "th": "ฝั่งโน้น",
       "cz": "na druhé straně",
       "sk": "na druhej strane",
       "en": "of the other part",
@@ -482,11 +482,11 @@
       "skph": "fang nón",
       "syllables": [
         {
-          "raw_syllable": "ฝั้ง",
+          "raw_syllable": "ฝั่ง",
           "initial_consonant": "ฝ (f)",
           "vowel_pattern": "ั (a)",
           "final_consonant": "ง (ng)",
-          "tone_mark": "้",
+          "tone_mark": "่",
           "transcribed_syllable": "fang"
         },
         {
@@ -528,7 +528,7 @@
     },
     {
       "id": "w_18_19",
-      "th": "ด้า นหม้า",
+      "th": "ด้านหน้า",
       "cz": "před",
       "sk": "pred",
       "en": "before",
@@ -536,36 +536,20 @@
       "skph": "dán ná",
       "syllables": [
         {
-          "raw_syllable": "ด้า",
+          "raw_syllable": "ด้าน",
           "initial_consonant": "ด (d)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
+          "final_consonant": "น (n)",
           "tone_mark": "้",
-          "transcribed_syllable": "dá"
+          "transcribed_syllable": "dán"
         },
         {
-          "raw_syllable": "น",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "na"
-        },
-        {
-          "raw_syllable": "ห",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ha"
-        },
-        {
-          "raw_syllable": "ม้า",
-          "initial_consonant": "ม (m)",
+          "raw_syllable": "หน้า",
+          "initial_consonant": "หน (n)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "má"
+          "transcribed_syllable": "ná"
         }
       ]
     }

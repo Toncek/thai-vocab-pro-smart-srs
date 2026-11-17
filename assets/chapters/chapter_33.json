@@ -166,7 +166,7 @@
     },
     {
       "id": "w_33_5",
-      "th": "ฝกบัว",
+      "th": "ฝักบัว",
       "cz": "sprcha (hlavice,tryska)",
       "sk": "sprcha (hlavice, tryska)",
       "en": "shower (head, nozzle)",
@@ -174,12 +174,12 @@
       "skph": "fak bua",
       "syllables": [
         {
-          "raw_syllable": "ฝก",
+          "raw_syllable": "ฝัก",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ั (a)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "fok"
+          "transcribed_syllable": "fak"
         },
         {
           "raw_syllable": "บัว",
@@ -309,7 +309,7 @@
     },
     {
       "id": "w_33_10",
-      "th": "สบู่หลว",
+      "th": "สบู่เหลว",
       "cz": "mýdlo (tekuté)",
       "sk": "mydlo (tekuté)",
       "en": "Soap (liquid)",
@@ -333,20 +333,12 @@
           "transcribed_syllable": "bú"
         },
         {
-          "raw_syllable": "หล",
-          "initial_consonant": "ห (ห)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ล (n)",
+          "raw_syllable": "เหลว",
+          "initial_consonant": "หล (l)",
+          "vowel_pattern": "เ (é)",
+          "final_consonant": "ว (u)",
           "tone_mark": "",
-          "transcribed_syllable": "hon"
-        },
-        {
-          "raw_syllable": "ว",
-          "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "va"
+          "transcribed_syllable": "léu"
         }
       ]
     },
@@ -519,7 +511,7 @@
     },
     {
       "id": "w_33_16",
-      "th": "แปรงโกมหนวด",
+      "th": "แปรงโกนหนวด",
       "cz": "štětka na holení",
       "sk": "štetka na holenie",
       "en": "shaving brush",
@@ -532,23 +524,15 @@
           "vowel_pattern": "แ (é)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "pérng"
+          "transcribed_syllable": "préng"
         },
         {
-          "raw_syllable": "โก",
+          "raw_syllable": "โกน",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "โ (ó)",
-          "final_consonant": "",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "kó"
-        },
-        {
-          "raw_syllable": "ม",
-          "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ma"
+          "transcribed_syllable": "kón"
         },
         {
           "raw_syllable": "หนวด",

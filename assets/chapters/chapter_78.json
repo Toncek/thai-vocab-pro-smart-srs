@@ -85,7 +85,7 @@
     },
     {
       "id": "w_78_2",
-      "th": "อางทอง",
+      "th": "อ่างทอง",
       "cz": "Ang Thong",
       "sk": "Ang Thong",
       "en": "Ang Thong",
@@ -93,20 +93,12 @@
       "skph": "áng thong",
       "syllables": [
         {
-          "raw_syllable": "อา",
+          "raw_syllable": "อ่าง",
           "initial_consonant": "อ ()",
           "vowel_pattern": "า (á)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "á"
-        },
-        {
-          "raw_syllable": "ง",
-          "initial_consonant": "ง (g)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ga"
+          "final_consonant": "ง (ng)",
+          "tone_mark": "่",
+          "transcribed_syllable": "áng"
         },
         {
           "raw_syllable": "ทอง",
@@ -182,7 +174,7 @@
     },
     {
       "id": "w_78_5",
-      "th": "บุรีรัมย",
+      "th": "บุรีรัมย์",
       "cz": "Buriram",
       "sk": "Buriram",
       "en": "Buriram",
@@ -214,12 +206,12 @@
           "transcribed_syllable": "ram"
         },
         {
-          "raw_syllable": "ย",
+          "raw_syllable": "ย์",
           "initial_consonant": "ย (j)",
           "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ja"
+          "tone_mark": "์",
+          "transcribed_syllable": ""
         }
       ]
     },
@@ -381,7 +373,7 @@
     },
     {
       "id": "w_78_10",
-      "th": "เชียงใหม",
+      "th": "เชียงใหม่",
       "cz": "Chiang Mai",
       "sk": "Chiang Mai",
       "en": "Chiang Mai",
@@ -397,11 +389,11 @@
           "transcribed_syllable": "čiang"
         },
         {
-          "raw_syllable": "ใหม",
+          "raw_syllable": "ใหม่",
           "initial_consonant": "หม (m)",
           "vowel_pattern": "ใ (aj)",
           "final_consonant": "",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "maj"
         }
       ]

@@ -42,7 +42,7 @@
     },
     {
       "id": "w_41_1",
-      "th": "เครื่องแต่งญี่ปุ่น",
+      "th": "เครื่องแต่งกายญี่ปุ่น",
       "cz": "kostým (japonský trad.)",
       "sk": "kostým (japonský trad.)",
       "en": "costume (Japanese trad.)",
@@ -52,10 +52,10 @@
         {
           "raw_syllable": "เครื่อง",
           "initial_consonant": "คร (khr)",
-          "vowel_pattern": "เ-ือ (úa)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
-          "transcribed_syllable": "khérüng"
+          "transcribed_syllable": "khrúang"
         },
         {
           "raw_syllable": "แต่ง",
@@ -64,6 +64,14 @@
           "final_consonant": "ง (ng)",
           "tone_mark": "่",
           "transcribed_syllable": "téng"
+        },
+        {
+          "raw_syllable": "กาย",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "า (á)",
+          "final_consonant": "ย (j)",
+          "tone_mark": "",
+          "transcribed_syllable": "káj"
         },
         {
           "raw_syllable": "ญี่",
@@ -79,7 +87,7 @@
           "vowel_pattern": "ุ (u)",
           "final_consonant": "น (n)",
           "tone_mark": "่",
-          "transcribed_syllable": "n"
+          "transcribed_syllable": "pun"
         }
       ]
     },

@@ -11,8 +11,8 @@
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
       "en": "health care",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -171,7 +171,7 @@
     },
     {
       "id": "w_60_4",
-      "th": "เฝัอก",
+      "th": "เฝือก",
       "cz": "sádra (med.)",
       "sk": "sadra (med.)",
       "en": "plaster (honey)",
@@ -179,12 +179,12 @@
       "skph": "fúak",
       "syllables": [
         {
-          "raw_syllable": "เฝัอก",
+          "raw_syllable": "เฝือก",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "เัอ (éaó)",
+          "vowel_pattern": "เือ (úa)",
           "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "féaók"
+          "transcribed_syllable": "fúak"
         }
       ]
     },

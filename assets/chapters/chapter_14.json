@@ -251,7 +251,7 @@
     },
     {
       "id": "w_14_12",
-      "th": "พูด",
+      "th": "เปิด",
       "cz": "otevřít",
       "sk": "otvoriť",
       "en": "open",
@@ -259,18 +259,18 @@
       "skph": "pét",
       "syllables": [
         {
-          "raw_syllable": "พูด",
-          "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ู (ú)",
+          "raw_syllable": "เปิด",
+          "initial_consonant": "ป (p)",
+          "vowel_pattern": "เิ (ö)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
-          "transcribed_syllable": "phút"
+          "transcribed_syllable": "pöt"
         }
       ]
     },
     {
       "id": "w_14_13",
-      "th": "ปูด",
+      "th": "ปิด",
       "cz": "zavřít",
       "sk": "zavrieť",
       "en": "close",
@@ -278,12 +278,12 @@
       "skph": "pit",
       "syllables": [
         {
-          "raw_syllable": "ปูด",
+          "raw_syllable": "ปิด",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ู (ú)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
-          "transcribed_syllable": "pút"
+          "transcribed_syllable": "pit"
         }
       ]
     },

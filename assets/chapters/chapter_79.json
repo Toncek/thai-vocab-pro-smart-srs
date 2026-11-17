@@ -327,7 +327,7 @@
     },
     {
       "id": "w_79_8",
-      "th": "วนั เฉลิมพระราชินิ",
+      "th": "วันเฉลิมพระราชินี",
       "cz": "narozeniny královny",
       "sk": "narozeniny královny",
       "en": "Queen's birthday",
@@ -335,20 +335,12 @@
       "skph": "van čaloém phra rá činý",
       "syllables": [
         {
-          "raw_syllable": "ว",
+          "raw_syllable": "วัน",
           "initial_consonant": "ว (v)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "va"
-        },
-        {
-          "raw_syllable": "นั",
-          "initial_consonant": "น (n)",
           "vowel_pattern": "ั (a)",
-          "final_consonant": "",
+          "final_consonant": "น (n)",
           "tone_mark": "",
-          "transcribed_syllable": "na"
+          "transcribed_syllable": "van"
         },
         {
           "raw_syllable": "เฉ",
@@ -361,26 +353,18 @@
         {
           "raw_syllable": "ลิม",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ิ (y)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "lym"
         },
         {
-          "raw_syllable": "พร",
+          "raw_syllable": "พระ",
           "initial_consonant": "พร (phr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "phon"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "phra"
         },
         {
           "raw_syllable": "รา",
@@ -399,12 +383,12 @@
           "transcribed_syllable": "či"
         },
         {
-          "raw_syllable": "นิ",
+          "raw_syllable": "นี",
           "initial_consonant": "น (n)",
-          "vowel_pattern": "ิ (y)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "ny"
+          "transcribed_syllable": "ný"
         }
       ]
     },
@@ -504,7 +488,7 @@
     },
     {
       "id": "w_79_11",
-      "th": "วันเฉลิมพระเจ้าอยู่ทัว",
+      "th": "วันเฉลิมพระเจ้าอยู่หัว",
       "cz": "narozeniny krále",
       "sk": "narodeniny kráľa",
       "en": "King's birthday",
@@ -530,26 +514,18 @@
         {
           "raw_syllable": "ลิม",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ิ (y)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
           "transcribed_syllable": "lym"
         },
         {
-          "raw_syllable": "พร",
+          "raw_syllable": "พระ",
           "initial_consonant": "พร (phr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "phon"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "phra"
         },
         {
           "raw_syllable": "เจ้า",
@@ -568,12 +544,12 @@
           "transcribed_syllable": "jú"
         },
         {
-          "raw_syllable": "ทัว",
-          "initial_consonant": "ท (th)",
+          "raw_syllable": "หัว",
+          "initial_consonant": "ห (h)",
           "vowel_pattern": "ัว (úa)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "thúa"
+          "transcribed_syllable": "húa"
         }
       ]
     },

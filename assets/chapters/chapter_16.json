@@ -205,7 +205,7 @@
     },
     {
       "id": "w_16_10",
-      "th": "น่ากลียด",
+      "th": "น่าเกลียด",
       "cz": "ošklivý",
       "sk": "škaredý",
       "en": "ugly",
@@ -221,20 +221,12 @@
           "transcribed_syllable": "ná"
         },
         {
-          "raw_syllable": "กลี",
+          "raw_syllable": "เกลียด",
           "initial_consonant": "กล (kl)",
-          "vowel_pattern": "ี (í)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "kín"
-        },
-        {
-          "raw_syllable": "ยด",
-          "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
-          "transcribed_syllable": "jot"
+          "transcribed_syllable": "kliat"
         }
       ]
     },

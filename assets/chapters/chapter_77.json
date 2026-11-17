@@ -552,7 +552,7 @@
     },
     {
       "id": "w_77_11",
-      "th": "แม่น้ำมิสซิสซิปปี๊",
+      "th": "แม่น้ำมิสซิสซิปปี",
       "cz": "Mississippi",
       "sk": "Mississippi",
       "en": "Mississippi",
@@ -573,7 +573,7 @@
           "vowel_pattern": "ำ (am)",
           "final_consonant": "",
           "tone_mark": "้",
-          "transcribed_syllable": "nám"
+          "transcribed_syllable": "nam"
         },
         {
           "raw_syllable": "มิส",
@@ -584,20 +584,12 @@
           "transcribed_syllable": "mit"
         },
         {
-          "raw_syllable": "ซิ",
+          "raw_syllable": "ซิส",
           "initial_consonant": "ซ (s)",
           "vowel_pattern": "ิ (i)",
-          "final_consonant": "",
+          "final_consonant": "ส (t)",
           "tone_mark": "",
-          "transcribed_syllable": "si"
-        },
-        {
-          "raw_syllable": "ส",
-          "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sa"
+          "transcribed_syllable": "sit"
         },
         {
           "raw_syllable": "ซิป",
@@ -608,12 +600,12 @@
           "transcribed_syllable": "sip"
         },
         {
-          "raw_syllable": "ป๊",
+          "raw_syllable": "ปี",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
-          "tone_mark": "๊",
-          "transcribed_syllable": "pa"
+          "tone_mark": "",
+          "transcribed_syllable": "pí"
         }
       ]
     },

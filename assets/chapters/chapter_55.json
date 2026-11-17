@@ -58,7 +58,7 @@
     },
     {
       "id": "w_55_1",
-      "th": "โครงกระดกู",
+      "th": "โครงกระดูก",
       "cz": "kostra",
       "sk": "kostra",
       "en": "skeleton",
@@ -71,39 +71,23 @@
           "vowel_pattern": "โ (ó)",
           "final_consonant": "ง (ng)",
           "tone_mark": "",
-          "transcribed_syllable": "khórng"
+          "transcribed_syllable": "khróng"
         },
         {
-          "raw_syllable": "กร",
+          "raw_syllable": "กระ",
           "initial_consonant": "กร (kr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "kon"
+          "transcribed_syllable": "kra"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
-        },
-        {
-          "raw_syllable": "ด",
+          "raw_syllable": "ดูก",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "da"
-        },
-        {
-          "raw_syllable": "กู",
-          "initial_consonant": "ก (k)",
           "vowel_pattern": "ู (ú)",
-          "final_consonant": "",
+          "final_consonant": "ก (k)",
           "tone_mark": "",
-          "transcribed_syllable": "kú"
+          "transcribed_syllable": "dúk"
         }
       ]
     },

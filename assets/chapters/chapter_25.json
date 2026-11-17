@@ -34,7 +34,7 @@
     },
     {
       "id": "w_25_1",
-      "th": "12 นักษตร",
+      "th": "12 นักษัตร",
       "cz": "jména v 12-ti letém cyklu",
       "sk": "mená v 12-ročnom cykle",
       "en": "Name in 12-year cycle",
@@ -66,12 +66,20 @@
           "transcribed_syllable": "nak"
         },
         {
-          "raw_syllable": "ษตร",
+          "raw_syllable": "ษัต",
           "initial_consonant": "ษ (s)",
-          "vowel_pattern": "ต (t)",
-          "final_consonant": "ร (n)",
+          "vowel_pattern": "ั (a)",
+          "final_consonant": "ต (t)",
           "tone_mark": "",
-          "transcribed_syllable": "stn"
+          "transcribed_syllable": "sat"
+        },
+        {
+          "raw_syllable": "ร",
+          "initial_consonant": "ร (r)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ra"
         }
       ]
     },
@@ -158,7 +166,7 @@
     },
     {
       "id": "w_25_5",
-      "th": "ปีฃาล",
+      "th": "ปีขาล",
       "cz": "rok tygra",
       "sk": "rok tigra",
       "en": "Tiger Year",
@@ -166,16 +174,16 @@
       "skph": "pí khán",
       "syllables": [
         {
-          "raw_syllable": "ป",
+          "raw_syllable": "ปี",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pa"
+          "transcribed_syllable": "pí"
         },
         {
-          "raw_syllable": "ฃาล",
-          "initial_consonant": "ฃ (kh)",
+          "raw_syllable": "ขาล",
+          "initial_consonant": "ข (kh)",
           "vowel_pattern": "า (á)",
           "final_consonant": "ล (n)",
           "tone_mark": "",
@@ -306,7 +314,7 @@
     },
     {
       "id": "w_25_9",
-      "th": "ปีมะมีย",
+      "th": "ปีมะเมีย",
       "cz": "rok koně",
       "sk": "rok koňa",
       "en": "Year of horse",
@@ -314,44 +322,28 @@
       "skph": "pí mamíja",
       "syllables": [
         {
-          "raw_syllable": "ป",
+          "raw_syllable": "ปี",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pa"
+          "transcribed_syllable": "pí"
         },
         {
-          "raw_syllable": "ม",
+          "raw_syllable": "มะ",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "ma"
         },
         {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
-        },
-        {
-          "raw_syllable": "มี",
+          "raw_syllable": "เมีย",
           "initial_consonant": "ม (m)",
-          "vowel_pattern": "ี (í)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "mí"
-        },
-        {
-          "raw_syllable": "ย",
-          "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ja"
+          "transcribed_syllable": "mia"
         }
       ]
     },
@@ -594,7 +586,7 @@
     },
     {
       "id": "w_25_17",
-      "th": "ราศีพฦษภ",
+      "th": "ราศีพฤษภ",
       "cz": "znamení býka",
       "sk": "znamenie býka",
       "en": "sign of bull",
@@ -618,20 +610,20 @@
           "transcribed_syllable": "sí"
         },
         {
-          "raw_syllable": "พฦษ",
+          "raw_syllable": "พฤ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ฦ (?)",
-          "final_consonant": "ษ (t)",
+          "vowel_pattern": "(implicit 'i') (ri)",
+          "final_consonant": "ฤ (r)",
           "tone_mark": "",
-          "transcribed_syllable": "ph?t"
+          "transcribed_syllable": "phri"
         },
         {
-          "raw_syllable": "ภ",
-          "initial_consonant": "ภ (ph)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
+          "raw_syllable": "ษภ",
+          "initial_consonant": "ษ (s)",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "ภ (p)",
           "tone_mark": "",
-          "transcribed_syllable": "pha"
+          "transcribed_syllable": "sop"
         }
       ]
     },

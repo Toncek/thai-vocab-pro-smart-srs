@@ -225,7 +225,7 @@
     },
     {
       "id": "w_35_6",
-      "th": "ถ้งยกระดาษ",
+      "th": "ถ้วยกระดาษ",
       "cz": "kelímek (papírový)",
       "sk": "kelímek (papierový)",
       "en": "cup (paper)",
@@ -233,36 +233,20 @@
       "skph": "thuaj kradát",
       "syllables": [
         {
-          "raw_syllable": "ถ้ง",
+          "raw_syllable": "ถ้วย",
           "initial_consonant": "ถ (th)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ง (ng)",
+          "vowel_pattern": "ว (ua)",
+          "final_consonant": "ย (j)",
           "tone_mark": "้",
-          "transcribed_syllable": "thong"
+          "transcribed_syllable": "thuaj"
         },
         {
-          "raw_syllable": "ย",
-          "initial_consonant": "ย (j)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ja"
-        },
-        {
-          "raw_syllable": "กร",
+          "raw_syllable": "กระ",
           "initial_consonant": "กร (kr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "kon"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "kra"
         },
         {
           "raw_syllable": "ดาษ",
@@ -436,8 +420,8 @@
       "cz": "vědro, kbelík",
       "sk": "vedro, kýbel",
       "en": "bucket, bucket",
-      "czph": "tháng nám",
-      "skph": "tháng nám",
+      "czph": "thang nám",
+      "skph": "thang nám",
       "syllables": [
         {
           "raw_syllable": "ถัง",
@@ -498,8 +482,8 @@
       "cz": "zás. na papír.ubrousky",
       "sk": "zás. na papierové obrúsky",
       "en": "Oak on paper.",
-      "czph": "klóng thytčú",
-      "skph": "klóng thytčú",
+      "czph": "klóng thyt čú",
+      "skph": "klóng thyt čú",
       "syllables": [
         {
           "raw_syllable": "กล่อง",
@@ -556,7 +540,7 @@
     },
     {
       "id": "w_35_15",
-      "th": "ถุงช้อปปู๊ง",
+      "th": "ถุงช้อปปิ้ง",
       "cz": "taška (nákupní)",
       "sk": "taška (nákupná)",
       "en": "Bag (shopping)",
@@ -580,12 +564,12 @@
           "transcribed_syllable": "čóp"
         },
         {
-          "raw_syllable": "ปู๊ง",
+          "raw_syllable": "ปิ้ง",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ู (ú)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ง (ng)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "púng"
+          "tone_mark": "้",
+          "transcribed_syllable": "ping"
         }
       ]
     },

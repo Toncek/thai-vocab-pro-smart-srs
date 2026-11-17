@@ -223,8 +223,8 @@
       "cz": "nemocnice",
       "sk": "nemocnica",
       "en": "Hospital",
-      "czph": "róng pha já bán",
-      "skph": "róng pha já bán",
+      "czph": "róng phajábán",
+      "skph": "róng phajábán",
       "syllables": [
         {
           "raw_syllable": "โรง",
@@ -309,8 +309,8 @@
       "cz": "doktor",
       "sk": "doktor",
       "en": "Doctor",
-      "czph": "mó / phét",
-      "skph": "mó / phét",
+      "czph": "mó, phét",
+      "skph": "mó, phét",
       "syllables": [
         {
           "raw_syllable": "หมอ",
@@ -426,7 +426,7 @@
     },
     {
       "id": "w_69_9",
-      "th": "ผู้ป็วย",
+      "th": "ผู้ป่วย",
       "cz": "pacient",
       "sk": "pacient",
       "en": "Patient",
@@ -442,11 +442,11 @@
           "transcribed_syllable": "phú"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
       ]
@@ -598,7 +598,7 @@
     },
     {
       "id": "w_69_13",
-      "th": "ห้องพู้ป็วย",
+      "th": "ห้องผู้ป่วย",
       "cz": "nemocniční pokoj",
       "sk": "nemocničná izba",
       "en": "Hospital room",
@@ -614,19 +614,19 @@
           "transcribed_syllable": "hóng"
         },
         {
-          "raw_syllable": "พู้",
-          "initial_consonant": "พ (ph)",
+          "raw_syllable": "ผู้",
+          "initial_consonant": "ผ (ph)",
           "vowel_pattern": "ู (ú)",
           "final_consonant": "",
           "tone_mark": "้",
           "transcribed_syllable": "phú"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
       ]

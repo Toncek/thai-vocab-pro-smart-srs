@@ -241,12 +241,12 @@
     },
     {
       "id": "w_24_6",
-      "th": "เดือนพฦษภาคม",
+      "th": "เดือนพฤษภาคม",
       "cz": "květen",
       "sk": "máj",
       "en": "May",
-      "czph": "dúan phrútsaphákhom",
-      "skph": "dúan phrútsaphákhom",
+      "czph": "dúan prútsaphákhom",
+      "skph": "dúan prútsaphákhom",
       "syllables": [
         {
           "raw_syllable": "เดือน",
@@ -257,12 +257,20 @@
           "transcribed_syllable": "dúan"
         },
         {
-          "raw_syllable": "พฦษ",
+          "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ฦ (?)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "pha"
+        },
+        {
+          "raw_syllable": "ฤษ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "ษ (t)",
           "tone_mark": "",
-          "transcribed_syllable": "ph?t"
+          "transcribed_syllable": "rit"
         },
         {
           "raw_syllable": "ภา",
@@ -507,7 +515,7 @@
     },
     {
       "id": "w_24_12",
-      "th": "เดือนพฦศจิกายน",
+      "th": "เดือนพฤศจิกายน",
       "cz": "listopad",
       "sk": "november",
       "en": "November",
@@ -523,12 +531,20 @@
           "transcribed_syllable": "dúan"
         },
         {
-          "raw_syllable": "พฦศ",
+          "raw_syllable": "พ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "ฦ (?)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "pha"
+        },
+        {
+          "raw_syllable": "ฤศ",
+          "initial_consonant": "ฤ (r)",
+          "vowel_pattern": "(implicit 'i') (i)",
           "final_consonant": "ศ (t)",
           "tone_mark": "",
-          "transcribed_syllable": "ph?t"
+          "transcribed_syllable": "rit"
         },
         {
           "raw_syllable": "จิ",
@@ -539,20 +555,20 @@
           "transcribed_syllable": "dži"
         },
         {
-          "raw_syllable": "กาย",
+          "raw_syllable": "กา",
           "initial_consonant": "ก (k)",
           "vowel_pattern": "า (á)",
-          "final_consonant": "ย (j)",
-          "tone_mark": "",
-          "transcribed_syllable": "káj"
-        },
-        {
-          "raw_syllable": "น",
-          "initial_consonant": "น (n)",
-          "vowel_pattern": "(implicit 'a') (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "na"
+          "transcribed_syllable": "ká"
+        },
+        {
+          "raw_syllable": "ยน",
+          "initial_consonant": "ย (j)",
+          "vowel_pattern": "(implicit 'o') (o)",
+          "final_consonant": "น (n)",
+          "tone_mark": "",
+          "transcribed_syllable": "jon"
         }
       ]
     },
@@ -760,7 +776,7 @@
     },
     {
       "id": "w_24_19",
-      "th": "วันพฦหัสบดี",
+      "th": "วันพฤหัสบดี",
       "cz": "čtvrtek",
       "sk": "čtvrtek",
       "en": "Thursday",
@@ -776,12 +792,12 @@
           "transcribed_syllable": "van"
         },
         {
-          "raw_syllable": "พฦ",
+          "raw_syllable": "พฤ",
           "initial_consonant": "พ (ph)",
-          "vowel_pattern": "(implicit 'o') (o)",
-          "final_consonant": "ฦ (?)",
+          "vowel_pattern": "(implicit 'i') (ri)",
+          "final_consonant": "ฤ (r)",
           "tone_mark": "",
-          "transcribed_syllable": "pho?"
+          "transcribed_syllable": "phri"
         },
         {
           "raw_syllable": "หัส",
@@ -802,7 +818,7 @@
         {
           "raw_syllable": "ดี",
           "initial_consonant": "ด (d)",
-          "vowel_pattern": "ี (ý)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "dý"

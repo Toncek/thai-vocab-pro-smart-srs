@@ -104,7 +104,7 @@
     },
     {
       "id": "w_42_3",
-      "th": "สาลื่",
+      "th": "สาลี่",
       "cz": "hruška",
       "sk": "hruška",
       "en": "Pear",
@@ -120,12 +120,12 @@
           "transcribed_syllable": "sá"
         },
         {
-          "raw_syllable": "ลื่",
+          "raw_syllable": "ลี่",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "ื (ú)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "่",
-          "transcribed_syllable": "lú"
+          "transcribed_syllable": "lý"
         }
       ]
     },
@@ -390,7 +390,7 @@
     },
     {
       "id": "w_42_13",
-      "th": "แอบปริคอต",
+      "th": "แอปริคอต",
       "cz": "meruňka",
       "sk": "marhuľa",
       "en": "Apricots",
@@ -398,12 +398,12 @@
       "skph": "épprykhot",
       "syllables": [
         {
-          "raw_syllable": "แอบ",
+          "raw_syllable": "แอ",
           "initial_consonant": "อ ()",
           "vowel_pattern": "แ (é)",
-          "final_consonant": "บ (p)",
+          "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "ép"
+          "transcribed_syllable": "é"
         },
         {
           "raw_syllable": "ปริ",
@@ -411,7 +411,7 @@
           "vowel_pattern": "ิ (i)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pin"
+          "transcribed_syllable": "pri"
         },
         {
           "raw_syllable": "คอ",

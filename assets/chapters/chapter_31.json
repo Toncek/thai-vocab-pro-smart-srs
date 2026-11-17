@@ -80,7 +80,7 @@
     },
     {
       "id": "w_31_3",
-      "th": "เตาปู๊ง",
+      "th": "เตาปิ้ง",
       "cz": "gril (u kamen)",
       "sk": "gril (pri kameni)",
       "en": "Grill (for stove)",
@@ -96,12 +96,12 @@
           "transcribed_syllable": "tao"
         },
         {
-          "raw_syllable": "ปู๊ง",
+          "raw_syllable": "ปิ้ง",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ู (ú)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ง (ng)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "púng"
+          "tone_mark": "้",
+          "transcribed_syllable": "ping"
         }
       ]
     },
@@ -402,8 +402,8 @@
       "cz": "ocet",
       "sk": "ocot",
       "en": "vinegar",
-      "czph": "nám som sájčú",
-      "skph": "nám som sájčú",
+      "czph": "nám som sáj čú",
+      "skph": "nám som sáj čú",
       "syllables": [
         {
           "raw_syllable": "น้ำ",
@@ -565,7 +565,7 @@
     },
     {
       "id": "w_31_18",
-      "th": "เตาปู๊งขนมปัง",
+      "th": "เตาปิ้งขนมปัง",
       "cz": "toustovač",
       "sk": "toastovač",
       "en": "Toaster",
@@ -581,20 +581,28 @@
           "transcribed_syllable": "tao"
         },
         {
-          "raw_syllable": "ปู๊ง",
+          "raw_syllable": "ปิ้ง",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "ู (ú)",
+          "vowel_pattern": "ิ (i)",
           "final_consonant": "ง (ng)",
-          "tone_mark": "๊",
-          "transcribed_syllable": "púng"
+          "tone_mark": "้",
+          "transcribed_syllable": "ping"
         },
         {
-          "raw_syllable": "ขนม",
+          "raw_syllable": "ข",
           "initial_consonant": "ข (kh)",
-          "vowel_pattern": "น (n)",
+          "vowel_pattern": "(implicit 'a') (a)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "kha"
+        },
+        {
+          "raw_syllable": "นม",
+          "initial_consonant": "น (n)",
+          "vowel_pattern": "(implicit 'o') (o)",
           "final_consonant": "ม (m)",
           "tone_mark": "",
-          "transcribed_syllable": "khnm"
+          "transcribed_syllable": "nom"
         },
         {
           "raw_syllable": "ปัง",
@@ -612,8 +620,8 @@
       "cz": "police",
       "sk": "polica",
       "en": "shelves",
-      "czph": "čán váng khóng",
-      "skph": "čán váng khóng",
+      "czph": "čan váng khóng",
+      "skph": "čan váng khóng",
       "syllables": [
         {
           "raw_syllable": "ชั้น",

@@ -848,7 +848,7 @@
     },
     {
       "id": "w_71_19",
-      "th": "ที่เปิดปิดไฟเลี้ยว",
+      "th": "ที่ปิดเปิดไฟเลี้ยว",
       "cz": "přepínač směr. světel",
       "sk": "prepínač smer. svetiel",
       "en": "direction switch. Lights",
@@ -864,28 +864,20 @@
           "transcribed_syllable": "thí"
         },
         {
-          "raw_syllable": "ปูด",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "ู (ú)",
-          "final_consonant": "ด (t)",
-          "tone_mark": "",
-          "transcribed_syllable": "pút"
-        },
-        {
-          "raw_syllable": "เป",
-          "initial_consonant": "ป (p)",
-          "vowel_pattern": "เ (é)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "pé"
-        },
-        {
           "raw_syllable": "ปิด",
           "initial_consonant": "ป (p)",
           "vowel_pattern": "ิ (i)",
           "final_consonant": "ด (t)",
           "tone_mark": "",
-          "transcribed_syllable": "dú"
+          "transcribed_syllable": "pit"
+        },
+        {
+          "raw_syllable": "เปิด",
+          "initial_consonant": "ป (p)",
+          "vowel_pattern": "เิ (ö)",
+          "final_consonant": "ด (t)",
+          "tone_mark": "",
+          "transcribed_syllable": "pöt"
         },
         {
           "raw_syllable": "ไฟ",
@@ -898,7 +890,7 @@
         {
           "raw_syllable": "เลี้ยว",
           "initial_consonant": "ล (l)",
-          "vowel_pattern": "เีย (ya)",
+          "vowel_pattern": "เีย (ia)",
           "final_consonant": "ว (u)",
           "tone_mark": "้",
           "transcribed_syllable": "lyau"

@@ -388,7 +388,7 @@
     },
     {
       "id": "w_53_15",
-      "th": "ริมฝฺปาก",
+      "th": "ริมฝีปาก",
       "cz": "rty, ret",
       "sk": "pery, ret",
       "en": "lips, lip",
@@ -404,12 +404,12 @@
           "transcribed_syllable": "rim"
         },
         {
-          "raw_syllable": "ฝ",
+          "raw_syllable": "ฝี",
           "initial_consonant": "ฝ (f)",
-          "vowel_pattern": "(implicit 'a') (a)",
+          "vowel_pattern": "ี (í)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "fa"
+          "transcribed_syllable": "fí"
         },
         {
           "raw_syllable": "ปาก",

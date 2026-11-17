@@ -11,8 +11,8 @@
       "cz": "zdravotní péče",
       "sk": "zdravotná starostlivosť",
       "en": "health care",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -70,8 +70,8 @@
       "cz": "nemocnice",
       "sk": "nemocnica",
       "en": "Hospital",
-      "czph": "róng pha já bán",
-      "skph": "róng pha já bán",
+      "czph": "róng phajábán",
+      "skph": "róng phajábán",
       "syllables": [
         {
           "raw_syllable": "โรง",
@@ -767,7 +767,7 @@
     },
     {
       "id": "w_56_16",
-      "th": "การประกันสขุ ภาพ",
+      "th": "การประกันสุขภาพ",
       "cz": "zdravotní pojištění",
       "sk": "zdravotné poistenie",
       "en": "health insurance",
@@ -783,20 +783,12 @@
           "transcribed_syllable": "kán"
         },
         {
-          "raw_syllable": "ปร",
+          "raw_syllable": "ประ",
           "initial_consonant": "ปร (pr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "pon"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "pra"
         },
         {
           "raw_syllable": "กัน",
@@ -807,20 +799,12 @@
           "transcribed_syllable": "kan"
         },
         {
-          "raw_syllable": "ส",
+          "raw_syllable": "สุข",
           "initial_consonant": "ส (s)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "sa"
-        },
-        {
-          "raw_syllable": "ขุ",
-          "initial_consonant": "ข (kh)",
           "vowel_pattern": "ุ (u)",
-          "final_consonant": "",
+          "final_consonant": "ข (k)",
           "tone_mark": "",
-          "transcribed_syllable": "khu"
+          "transcribed_syllable": "suk"
         },
         {
           "raw_syllable": "ภาพ",
@@ -838,8 +822,8 @@
       "cz": "nemocniční léčba",
       "sk": "nemocničná liečba",
       "en": "hospital treatment",
-      "czph": "kánraksá phajábán",
-      "skph": "kánraksá phajábán",
+      "czph": "kán raksá phajábán",
+      "skph": "kán raksá phajábán",
       "syllables": [
         {
           "raw_syllable": "การ",
@@ -893,7 +877,7 @@
     },
     {
       "id": "w_56_18",
-      "th": "ป็วย/ไม่สบาย",
+      "th": "ป่วย / ไม่สบาย",
       "cz": "nemocný",
       "sk": "chorý",
       "en": "sick",
@@ -901,11 +885,11 @@
       "skph": "puaj / majsabáj",
       "syllables": [
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         },
         {
@@ -944,7 +928,7 @@
     },
     {
       "id": "w_56_19",
-      "th": "หายป็วย",
+      "th": "หายป่วย",
       "cz": "uzdravit",
       "sk": "vyliečiť",
       "en": "Heal",
@@ -960,11 +944,11 @@
           "transcribed_syllable": "háj"
         },
         {
-          "raw_syllable": "ป็วย",
+          "raw_syllable": "ป่วย",
           "initial_consonant": "ป (p)",
-          "vowel_pattern": "็ว (ua)",
+          "vowel_pattern": "ว (ua)",
           "final_consonant": "ย (j)",
-          "tone_mark": "",
+          "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
       ]

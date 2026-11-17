@@ -84,8 +84,8 @@
       "cz": "anténa",
       "sk": "anténa",
       "en": "antenna",
-      "czph": "sau ákát",
-      "skph": "sau ákát",
+      "czph": "sáu ákát",
+      "skph": "sáu ákát",
       "syllables": [
         {
           "raw_syllable": "เสา",
@@ -119,8 +119,8 @@
       "cz": "anténa satelitní",
       "sk": "satelitná anténa",
       "en": "satellite antenna",
-      "czph": "džán dáu thiam",
-      "skph": "džán dáu thiam",
+      "czph": "džán dáu thýjam",
+      "skph": "džán dáu thýjam",
       "syllables": [
         {
           "raw_syllable": "จาน",
@@ -414,7 +414,7 @@
     },
     {
       "id": "w_27_13",
-      "th": "สนามหญา",
+      "th": "สนามหญ้า",
       "cz": "trávník",
       "sk": "trávnik",
       "en": "Lawn",
@@ -438,19 +438,11 @@
           "transcribed_syllable": "nám"
         },
         {
-          "raw_syllable": "ห",
-          "initial_consonant": "ห (h)",
-          "vowel_pattern": "(implicit 'a') (a)",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "ha"
-        },
-        {
-          "raw_syllable": "ญา",
-          "initial_consonant": "ญ (j)",
+          "raw_syllable": "หญ้า",
+          "initial_consonant": "หญ (j)",
           "vowel_pattern": "า (á)",
           "final_consonant": "",
-          "tone_mark": "",
+          "tone_mark": "้",
           "transcribed_syllable": "já"
         }
       ]
