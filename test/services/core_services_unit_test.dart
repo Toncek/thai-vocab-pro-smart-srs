@@ -268,8 +268,12 @@ void main() {
       selectionService = ChapterSelectionService();
     });
 
-    test('defaults to empty list and persists/retrieves valid integer IDs', () async {
-      // Default empty
+    test('defaults to [1, 2] on first launch and persists/retrieves valid integer IDs', () async {
+      // First launch default [1, 2] when key is unset
+      expect(await selectionService.getSelectedIds(), equals([1, 2]));
+
+      // Explicit empty list persists as []
+      await selectionService.saveSelectedIds([]);
       expect(await selectionService.getSelectedIds(), isEmpty);
 
       // Save and retrieve
@@ -282,7 +286,7 @@ void main() {
       expect(await selectionService.getSelectedIds(), equals([1, 5]));
     });
 
-    test('SelectedChaptersNotifier load, toggle, selectAll, deselectAll, and isSelected', () async {
+    test('SelectedChaptersNotifier defaults to [1, 2], load, toggle, selectAll, deselectAll, and isSelected', () async {
       final container = ProviderContainer(
         overrides: [
           chapterSelectionServiceProvider.overrideWithValue(selectionService),
@@ -291,8 +295,14 @@ void main() {
       addTearDown(container.dispose);
 
       final notifier = container.read(selectedChapterIdsProvider.notifier);
+      expect(container.read(selectedChapterIdsProvider), equals([1, 2]));
       await notifier.load();
+      expect(container.read(selectedChapterIdsProvider), equals([1, 2]));
+
+      // Explicit deselectAll clears to [] and persists []
+      await notifier.deselectAll();
       expect(container.read(selectedChapterIdsProvider), isEmpty);
+      expect(await selectionService.getSelectedIds(), isEmpty);
 
       // Toggle add 1
       await notifier.toggle(1);

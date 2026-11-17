@@ -4,11 +4,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Persists selected chapter IDs in SharedPreferences.
 class ChapterSelectionService {
   static const _key = 'selected_chapter_ids';
+  static const List<int> defaultSelectedIds = [1, 2];
 
   /// Returns the saved list of selected chapter IDs.
   Future<List<int>> getSelectedIds() async {
     final prefs = await SharedPreferences.getInstance();
-    final stored = prefs.getStringList(_key) ?? [];
+    final stored = prefs.getStringList(_key);
+    if (stored == null) {
+      return List<int>.from(defaultSelectedIds);
+    }
     return stored.map((s) => int.tryParse(s)).whereType<int>().toList();
   }
 
@@ -24,7 +28,7 @@ class SelectedChaptersNotifier extends Notifier<List<int>> {
   @override
   List<int> build() {
     Future.microtask(() => load());
-    return [];
+    return List<int>.from(ChapterSelectionService.defaultSelectedIds);
   }
 
   /// Loads persisted selection.

@@ -11,6 +11,7 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/ui/widgets/word_bottom_sheet.dart';
+import 'package:thajcina/ui/widgets/srs_exercise_picker_dialog.dart';
 import 'package:thajcina/data/models/script_element.dart';
 
 class ChapterDetailScreen extends ConsumerStatefulWidget {
@@ -244,21 +245,28 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
 
   Future<void> _startReview(BuildContext context,
       {required bool dueOnly}) async {
+    final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
+    if (selectedExercises == null || !context.mounted) return;
+
+    final repo = ref.read(vocabRepositoryProvider);
     final words = dueOnly
-        ? await ref.read(vocabRepositoryProvider).getAllDueWords()
-        : await ref
-            .read(vocabRepositoryProvider)
-            .getStudyWordsForChapter(widget.chapterId);
+        ? await repo.getAllDueWords()
+        : await repo.getStudyWordsForChapter(widget.chapterId);
 
     if (!context.mounted) return;
 
     if (words.isEmpty) return;
+
+    final contextWords = await repo.getWordsForChapter(widget.chapterId);
+    if (!context.mounted) return;
 
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StudyScreen(
           words: words,
           chapterName: widget.chapterName,
+          enabledExercises: selectedExercises,
+          contextWords: contextWords.isNotEmpty ? contextWords : words,
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
 import 'package:thajcina/services/srs_service.dart';
@@ -7,12 +8,14 @@ import 'package:thajcina/services/sound_effects_service.dart';
 
 class SmartStudySessionState {
   final SmartQueueService? queueService;
+  final List<Word> contextWords;
   final bool isFlipped;
   final bool isBannerVisible;
   final int lastBannerAt;
 
   SmartStudySessionState({
     this.queueService,
+    this.contextWords = const [],
     this.isFlipped = false,
     this.isBannerVisible = false,
     this.lastBannerAt = 0,
@@ -20,12 +23,14 @@ class SmartStudySessionState {
 
   SmartStudySessionState copyWith({
     SmartQueueService? queueService,
+    List<Word>? contextWords,
     bool? isFlipped,
     bool? isBannerVisible,
     int? lastBannerAt,
   }) {
     return SmartStudySessionState(
       queueService: queueService ?? this.queueService,
+      contextWords: contextWords ?? this.contextWords,
       isFlipped: isFlipped ?? this.isFlipped,
       isBannerVisible: isBannerVisible ?? this.isBannerVisible,
       lastBannerAt: lastBannerAt ?? this.lastBannerAt,
@@ -53,7 +58,11 @@ class SmartStudyViewModel extends AsyncNotifier<SmartStudySessionState> {
         chapterIds: chapterIds,
       );
       await service.initialize();
-      state = AsyncData(SmartStudySessionState(queueService: service));
+      final contextWords = await repo.getWordsForChapters(chapterIds);
+      state = AsyncData(SmartStudySessionState(
+        queueService: service,
+        contextWords: contextWords,
+      ));
     } catch (e, st) {
       state = AsyncError(
           'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.', st);

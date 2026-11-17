@@ -12,7 +12,9 @@ import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/services/notification_service.dart';
 import 'package:thajcina/models/notification_preferences.dart';
 import 'package:thajcina/services/sound_effects_service.dart';
+import 'package:thajcina/services/srs_exercise_preferences.dart';
 import 'package:thajcina/ui/widgets/flashcard_widget.dart';
+import 'package:thajcina/ui/widgets/srs_exercise_runner.dart';
 
 import 'summary_screen.dart';
 
@@ -20,11 +22,15 @@ class StudyScreen extends ConsumerStatefulWidget {
   const StudyScreen({
     required this.words,
     required this.chapterName,
+    this.enabledExercises,
+    this.contextWords,
     super.key,
   });
 
   final List<Word> words;
   final String chapterName;
+  final Set<SrsExerciseType>? enabledExercises;
+  final List<Word>? contextWords;
 
   @override
   ConsumerState<StudyScreen> createState() => _StudyScreenState();
@@ -70,6 +76,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
     final currentWord = widget.words[currentIndex];
     final progress = (currentIndex) / widget.words.length;
+    final effectiveContextWords = widget.contextWords ?? widget.words;
+    final enabledExercises =
+        widget.enabledExercises ?? const {SrsExerciseType.anki};
+    final exerciseType = pickSrsExerciseForWord(
+      currentWord,
+      enabledExercises,
+      effectiveContextWords,
+      currentIndex,
+    );
 
     return PopScope(
         canPop: false,
@@ -136,27 +151,46 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 Column(
                   children: [
                     _buildProgressIndicator(progress),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 24, vertical: isLandscape ? 8 : 32),
-                        child: Center(
-                          child: FlashcardWidget(
-                            key: ValueKey(currentWord.id),
+                    if (exerciseType != SrsExerciseType.anki)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
+                          child: SrsMinigameCard(
+                            key: ValueKey(
+                                'study_srs_${currentIndex}_${currentWord.id}_${exerciseType.name}'),
                             word: currentWord,
-                            isFlipped: isFlipped,
-                            onTap: () => setState(() => isFlipped = !isFlipped),
+                            exerciseType: exerciseType,
+                            contextWords: effectiveContextWords,
+                            stepIndex: currentIndex,
+                            onCompleted: (rating) => _onRatingPressed(rating),
+                          ),
+                        ),
+                      )
+                    else ...[
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 24, vertical: isLandscape ? 8 : 32),
+                          child: Center(
+                            child: FlashcardWidget(
+                              key: ValueKey(currentWord.id),
+                              word: currentWord,
+                              isFlipped: isFlipped,
+                              onTap: () =>
+                                  setState(() => isFlipped = !isFlipped),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeOutCubic,
-                      child: isFlipped
-                          ? _buildRatingButtons(lang)
-                          : const SizedBox.shrink(),
-                    ),
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeOutCubic,
+                        child: isFlipped
+                            ? _buildRatingButtons(lang)
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ],
                 ),
                 if (_showBanner)

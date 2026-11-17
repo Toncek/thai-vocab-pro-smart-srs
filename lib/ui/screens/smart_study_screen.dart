@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
+import 'package:thajcina/services/srs_exercise_preferences.dart';
 import 'package:thajcina/ui/view_models/smart_study_view_model.dart';
 import 'package:thajcina/utils/language_helper.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/widgets/flashcard_widget.dart';
+import 'package:thajcina/ui/widgets/srs_exercise_runner.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'summary_screen.dart';
 
@@ -15,9 +17,14 @@ import 'summary_screen.dart';
 /// Cards are never permanently removed — they recycle with progressive spacing.
 /// The session continues until the user exits.
 class SmartStudyScreen extends ConsumerStatefulWidget {
-  const SmartStudyScreen({required this.selectedChapterIds, super.key});
+  const SmartStudyScreen({
+    required this.selectedChapterIds,
+    this.enabledExercises,
+    super.key,
+  });
 
   final List<int> selectedChapterIds;
+  final Set<SrsExerciseType>? enabledExercises;
 
   @override
   ConsumerState<SmartStudyScreen> createState() => _SmartStudyScreenState();
@@ -147,153 +154,187 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
             final isLandscape =
                 MediaQuery.of(context).orientation == Orientation.landscape;
             final lang = ref.watch(languageProvider);
+            final enabledExercises =
+                widget.enabledExercises ?? const {SrsExerciseType.anki};
+            final stepIndex = queueService.stats.cardsStudied;
+            final exerciseType = pickSrsExerciseForWord(
+              currentWord,
+              enabledExercises,
+              state.contextWords,
+              stepIndex,
+            );
 
             return Stack(
               children: [
                 Column(
                   children: [
                     _buildProgressBar(queueService),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.all(32.0),
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: Stack(
-                                children: [
-                                  FlashcardWidget(
-                                    word: currentWord,
-                                    isFlipped: state.isFlipped,
-                                    onTap: () => viewModel.flipCard(),
-                                    stage: ScriptCurriculumService.stageForChapter(
-                                        currentWord.chapterId),
-                                  ),
-                                  if (currentItem.type ==
-                                          QueueItemType.newCard &&
-                                      currentItem.timesSeenInSession == 0)
-                                    Positioned(
-                                      top: 16,
-                                      left: 16,
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 6),
-                                        decoration: BoxDecoration(
-                                          color: context.statusColors.newCards,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                        child: const Text(
-                                          'Nové',
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 12,
-                                          ),
-                                        ),
-                                      ),
+                    if (exerciseType != SrsExerciseType.anki)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0, vertical: 8.0),
+                          child: SrsMinigameCard(
+                            key: ValueKey(
+                                'smart_srs_${stepIndex}_${currentWord.id}_${exerciseType.name}'),
+                            word: currentWord,
+                            exerciseType: exerciseType,
+                            contextWords: state.contextWords,
+                            stepIndex: stepIndex,
+                            onCompleted: (rating) =>
+                                viewModel.reviewCard(rating),
+                          ),
+                        ),
+                      )
+                    else
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(32.0),
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Stack(
+                                  children: [
+                                    FlashcardWidget(
+                                      word: currentWord,
+                                      isFlipped: state.isFlipped,
+                                      onTap: () => viewModel.flipCard(),
+                                      stage: ScriptCurriculumService
+                                          .stageForChapter(
+                                              currentWord.chapterId),
                                     ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 32),
-                            AnimatedOpacity(
-                              opacity: state.isFlipped ? 1.0 : 0.0,
-                              duration: const Duration(milliseconds: 200),
-                              child: IgnorePointer(
-                                ignoring: !state.isFlipped,
-                                child: isLandscape
-                                    ? Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceEvenly,
-                                        children: [
-                                          Expanded(
-                                              child: _buildRatingButton(
-                                                  AppTexts.ratingAgain(lang),
-                                                  context
-                                                      .statusColors.reviewDue,
-                                                  0,
-                                                  isLandscape,
-                                                  viewModel)),
-                                          const SizedBox(width: 8),
-                                          Expanded(
-                                              child: _buildRatingButton(
-                                                  AppTexts.ratingHard(lang),
-                                                  context.statusColors.newCards,
-                                                  2,
-                                                  isLandscape,
-                                                  viewModel)),
-                                          const SizedBox(width: 8),
-                                          Expanded(
-                                              child: _buildRatingButton(
-                                                  'OK',
-                                                  context.statusColors.learned,
-                                                  3,
-                                                  isLandscape,
-                                                  viewModel)),
-                                          const SizedBox(width: 8),
-                                          Expanded(
-                                              child: _buildRatingButton(
-                                                  AppTexts.ratingEasy(lang),
-                                                  context.statusColors.learned,
-                                                  4,
-                                                  isLandscape,
-                                                  viewModel)),
-                                        ],
-                                      )
-                                    : Column(
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                  child: _buildRatingButton(
-                                                      AppTexts.ratingAgain(
-                                                          lang),
-                                                      context.statusColors
-                                                          .reviewDue,
-                                                      0,
-                                                      isLandscape,
-                                                      viewModel)),
-                                              const SizedBox(width: 16),
-                                              Expanded(
-                                                  child: _buildRatingButton(
-                                                      AppTexts.ratingHard(lang),
-                                                      context.statusColors
-                                                          .newCards,
-                                                      2,
-                                                      isLandscape,
-                                                      viewModel)),
-                                            ],
+                                    if (currentItem.type ==
+                                            QueueItemType.newCard &&
+                                        currentItem.timesSeenInSession == 0)
+                                      Positioned(
+                                        top: 16,
+                                        left: 16,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 12, vertical: 6),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                context.statusColors.newCards,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
                                           ),
-                                          const SizedBox(height: 16),
-                                          Row(
-                                            children: [
-                                              Expanded(
-                                                  child: _buildRatingButton(
-                                                      'OK',
-                                                      context
-                                                          .statusColors.learned,
-                                                      3,
-                                                      isLandscape,
-                                                      viewModel)),
-                                              const SizedBox(width: 16),
-                                              Expanded(
-                                                  child: _buildRatingButton(
-                                                      AppTexts.ratingEasy(lang),
-                                                      context
-                                                          .statusColors.learned,
-                                                      4,
-                                                      isLandscape,
-                                                      viewModel)),
-                                            ],
+                                          child: const Text(
+                                            'Nové',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12,
+                                            ),
                                           ),
-                                        ],
+                                        ),
                                       ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(height: 32),
+                              AnimatedOpacity(
+                                opacity: state.isFlipped ? 1.0 : 0.0,
+                                duration: const Duration(milliseconds: 200),
+                                child: IgnorePointer(
+                                  ignoring: !state.isFlipped,
+                                  child: isLandscape
+                                      ? Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceEvenly,
+                                          children: [
+                                            Expanded(
+                                                child: _buildRatingButton(
+                                                    AppTexts.ratingAgain(lang),
+                                                    context
+                                                        .statusColors.reviewDue,
+                                                    0,
+                                                    isLandscape,
+                                                    viewModel)),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                                child: _buildRatingButton(
+                                                    AppTexts.ratingHard(lang),
+                                                    context
+                                                        .statusColors.newCards,
+                                                    2,
+                                                    isLandscape,
+                                                    viewModel)),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                                child: _buildRatingButton(
+                                                    'OK',
+                                                    context
+                                                        .statusColors.learned,
+                                                    3,
+                                                    isLandscape,
+                                                    viewModel)),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                                child: _buildRatingButton(
+                                                    AppTexts.ratingEasy(lang),
+                                                    context
+                                                        .statusColors.learned,
+                                                    4,
+                                                    isLandscape,
+                                                    viewModel)),
+                                          ],
+                                        )
+                                      : Column(
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                    child: _buildRatingButton(
+                                                        AppTexts.ratingAgain(
+                                                            lang),
+                                                        context.statusColors
+                                                            .reviewDue,
+                                                        0,
+                                                        isLandscape,
+                                                        viewModel)),
+                                                const SizedBox(width: 16),
+                                                Expanded(
+                                                    child: _buildRatingButton(
+                                                        AppTexts.ratingHard(
+                                                            lang),
+                                                        context.statusColors
+                                                            .newCards,
+                                                        2,
+                                                        isLandscape,
+                                                        viewModel)),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 16),
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                    child: _buildRatingButton(
+                                                        'OK',
+                                                        context.statusColors
+                                                            .learned,
+                                                        3,
+                                                        isLandscape,
+                                                        viewModel)),
+                                                const SizedBox(width: 16),
+                                                Expanded(
+                                                    child: _buildRatingButton(
+                                                        AppTexts.ratingEasy(
+                                                            lang),
+                                                        context.statusColors
+                                                            .learned,
+                                                        4,
+                                                        isLandscape,
+                                                        viewModel)),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
                 if (state.isBannerVisible)

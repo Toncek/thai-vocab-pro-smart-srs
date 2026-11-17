@@ -19,6 +19,7 @@ import 'package:thajcina/services/chapter_access_service.dart';
 
 import 'package:thajcina/ui/widgets/study_workload_widget.dart';
 import 'package:thajcina/ui/widgets/alphabet_overview_sheet.dart';
+import 'package:thajcina/ui/widgets/srs_exercise_picker_dialog.dart';
 
 import 'tabs/adventure_map_tab.dart';
 import 'tabs/alphabet_studio_tab.dart';
@@ -419,10 +420,14 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                   child: _StickyBottomBar(
                     wordCount: selectedWordCount,
                     onTap: () async {
+                      final selectedExercises =
+                          await SrsExercisePickerDialog.show(context, ref);
+                      if (selectedExercises == null || !context.mounted) return;
                       final result = await Navigator.of(context).push<bool>(
                         MaterialPageRoute<bool>(
                           builder: (_) => SmartStudyScreen(
                             selectedChapterIds: selectedIds,
+                            enabledExercises: selectedExercises,
                           ),
                         ),
                       );
@@ -464,16 +469,27 @@ class _FlashcardsTabWidget extends ConsumerWidget {
   }
 
   Future<void> _openNewWords(BuildContext context, WidgetRef ref) async {
+    final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
+    if (selectedExercises == null || !context.mounted) return;
+
     final lang = ref.read(languageProvider);
-    final words =
-        await ref.read(vocabRepositoryProvider).getAllNewWords(limit: 20);
+    final repo = ref.read(vocabRepositoryProvider);
+    final words = await repo.getAllNewWords(limit: 20);
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
+    final chapterIds = words.map((w) => w.chapterId).toSet().toList();
+    final contextWords = await repo.getWordsForChapters(chapterIds);
+    if (!context.mounted) return;
+
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: AppTexts.newWords(lang)),
+        builder: (_) => StudyScreen(
+          words: words,
+          chapterName: AppTexts.newWords(lang),
+          enabledExercises: selectedExercises,
+          contextWords: contextWords.isNotEmpty ? contextWords : words,
+        ),
       ),
     );
     if (result == true) {
@@ -483,15 +499,27 @@ class _FlashcardsTabWidget extends ConsumerWidget {
   }
 
   Future<void> _openDueWords(BuildContext context, WidgetRef ref) async {
+    final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
+    if (selectedExercises == null || !context.mounted) return;
+
     final lang = ref.read(languageProvider);
-    final words = await ref.read(vocabRepositoryProvider).getAllDueWords();
+    final repo = ref.read(vocabRepositoryProvider);
+    final words = await repo.getAllDueWords();
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
+    final chapterIds = words.map((w) => w.chapterId).toSet().toList();
+    final contextWords = await repo.getWordsForChapters(chapterIds);
+    if (!context.mounted) return;
+
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) =>
-            StudyScreen(words: words, chapterName: AppTexts.dueCards(lang)),
+        builder: (_) => StudyScreen(
+          words: words,
+          chapterName: AppTexts.dueCards(lang),
+          enabledExercises: selectedExercises,
+          contextWords: contextWords.isNotEmpty ? contextWords : words,
+        ),
       ),
     );
     if (result == true) {
@@ -501,14 +529,26 @@ class _FlashcardsTabWidget extends ConsumerWidget {
   }
 
   Future<void> _openPracticeWords(BuildContext context, WidgetRef ref) async {
-    final words =
-        await ref.read(vocabRepositoryProvider).getAllSeenWords(limit: 50);
+    final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
+    if (selectedExercises == null || !context.mounted) return;
+
+    final repo = ref.read(vocabRepositoryProvider);
+    final words = await repo.getAllSeenWords(limit: 50);
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
+    final chapterIds = words.map((w) => w.chapterId).toSet().toList();
+    final contextWords = await repo.getWordsForChapters(chapterIds);
+    if (!context.mounted) return;
+
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Precvičovanie'),
+        builder: (_) => StudyScreen(
+          words: words,
+          chapterName: 'Precvičovanie',
+          enabledExercises: selectedExercises,
+          contextWords: contextWords.isNotEmpty ? contextWords : words,
+        ),
       ),
     );
     if (result == true) {
@@ -520,15 +560,25 @@ class _FlashcardsTabWidget extends ConsumerWidget {
   Future<void> _openPracticeSelectedWords(
       BuildContext context, WidgetRef ref, List<int> selectedIds) async {
     if (selectedIds.isEmpty) return;
-    final words = await ref
-        .read(vocabRepositoryProvider)
-        .getSeenWordsForChapters(selectedIds, limit: 50);
+    final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
+    if (selectedExercises == null || !context.mounted) return;
+
+    final repo = ref.read(vocabRepositoryProvider);
+    final words = await repo.getSeenWordsForChapters(selectedIds, limit: 50);
     if (!context.mounted) return;
     if (words.isEmpty) return;
 
+    final contextWords = await repo.getWordsForChapters(selectedIds);
+    if (!context.mounted) return;
+
     final result = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(
-        builder: (_) => StudyScreen(words: words, chapterName: 'Precvičovanie'),
+        builder: (_) => StudyScreen(
+          words: words,
+          chapterName: 'Precvičovanie',
+          enabledExercises: selectedExercises,
+          contextWords: contextWords.isNotEmpty ? contextWords : words,
+        ),
       ),
     );
     if (result == true) {
