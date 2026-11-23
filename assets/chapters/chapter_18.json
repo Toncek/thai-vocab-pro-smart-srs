@@ -54,7 +54,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "na"
         }
-      ]
+      ],
+      "enph": "kriyaa wiseet"
     },
     {
       "id": "w_18_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nók"
         }
-      ]
+      ],
+      "enph": "khaang nook"
     },
     {
       "id": "w_18_2",
@@ -108,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "khaang nai"
     },
     {
       "id": "w_18_3",
@@ -135,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bon"
         }
-      ]
+      ],
+      "enph": "khaang bon"
     },
     {
       "id": "w_18_4",
@@ -162,7 +166,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "taj"
         }
-      ]
+      ],
+      "enph": "khaang taai"
     },
     {
       "id": "w_18_5",
@@ -189,7 +194,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "khaang naa"
     },
     {
       "id": "w_18_6",
@@ -216,7 +222,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lang"
         }
-      ]
+      ],
+      "enph": "khaang lang"
     },
     {
       "id": "w_18_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jamok"
         }
-      ]
+      ],
+      "enph": "khang khaang"
     },
     {
       "id": "w_18_8",
@@ -270,7 +278,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "sáj"
         }
-      ]
+      ],
+      "enph": "khaang saai"
     },
     {
       "id": "w_18_9",
@@ -297,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "khaang khwaa"
     },
     {
       "id": "w_18_10",
@@ -324,7 +334,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "ný"
         }
-      ]
+      ],
+      "enph": "thii nii"
     },
     {
       "id": "w_18_11",
@@ -351,7 +362,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ný"
         }
-      ]
+      ],
+      "enph": "trong nii"
     },
     {
       "id": "w_18_12",
@@ -378,7 +390,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nan"
         }
-      ]
+      ],
+      "enph": "thii nan"
     },
     {
       "id": "w_18_13",
@@ -405,7 +418,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "thii noon"
     },
     {
       "id": "w_18_14",
@@ -432,7 +446,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kháng"
         }
-      ]
+      ],
+      "enph": "tit khaang"
     },
     {
       "id": "w_18_15",
@@ -451,7 +466,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khám"
         }
-      ]
+      ],
+      "enph": "khaam"
     },
     {
       "id": "w_18_16",
@@ -470,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "trng"
         }
-      ]
+      ],
+      "enph": "trong"
     },
     {
       "id": "w_18_17",
@@ -497,7 +514,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "fang noon"
     },
     {
       "id": "w_18_18",
@@ -524,7 +542,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mum"
         }
-      ]
+      ],
+      "enph": "trongmum"
     },
     {
       "id": "w_18_19",
@@ -551,7 +570,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "daan naa"
     }
   ],
   "sentences": [
@@ -568,7 +588,8 @@
         "อยู่",
         "ข้างนอก",
         "ครับ"
-      ]
+      ],
+      "enph": "roo yuu khaang nook khrap"
     },
     {
       "id": "s_18_1",
@@ -582,7 +603,8 @@
         "อยู่",
         "ข้างใน",
         "บ้าน"
-      ]
+      ],
+      "enph": "yuu khaang nai baan"
     },
     {
       "id": "s_18_2",
@@ -597,7 +619,8 @@
         "ตรง",
         "ไป",
         "ข้างหน้า"
-      ]
+      ],
+      "enph": "deen trong pai khaang naa"
     },
     {
       "id": "s_18_3",
@@ -612,7 +635,8 @@
         "รถ",
         "ไว้",
         "ข้างหลัง"
-      ]
+      ],
+      "enph": "joot rot wai khaang lang"
     },
     {
       "id": "s_18_4",
@@ -626,7 +650,8 @@
         "รอ",
         "ตรงนี้",
         "สักครู่"
-      ]
+      ],
+      "enph": "roo trong nii sak khruu"
     }
   ]
 }

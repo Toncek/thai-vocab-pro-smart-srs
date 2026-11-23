@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+
 class LocalizedText {
   final String cz;
   final String sk;
@@ -38,6 +40,7 @@ class LocalizedText {
       case 'th':
         return th.isNotEmpty ? th : en;
       case 'en':
+      case 'enph':
       default:
         return en.isNotEmpty ? en : (sk.isNotEmpty ? sk : cz);
     }
@@ -224,6 +227,7 @@ class StoryDialogueLine {
   final String thai;
   final String czph;
   final String skph;
+  final String enph;
   final String cz;
   final String sk;
   final String en;
@@ -238,12 +242,16 @@ class StoryDialogueLine {
     required this.thai,
     required this.czph,
     required this.skph,
+    this.enph = '',
     required this.cz,
     required this.sk,
     required this.en,
     required this.intent,
     required this.learningTargetIds,
   });
+
+  String phoneticForLocale(String locale) =>
+      AppTexts.phoneticFor(locale, skph: skph, czph: czph, enph: enph);
 
   factory StoryDialogueLine.fromJson(Map<String, dynamic> json) {
     return StoryDialogueLine(
@@ -254,6 +262,7 @@ class StoryDialogueLine {
       thai: json['thai'] as String? ?? '',
       czph: json['czph'] as String? ?? '',
       skph: json['skph'] as String? ?? '',
+      enph: json['enph'] as String? ?? '',
       cz: json['cz'] as String? ?? '',
       sk: json['sk'] as String? ?? '',
       en: json['en'] as String? ?? '',
@@ -317,6 +326,7 @@ class StoryChoice {
   final String thai;
   final String czph;
   final String skph;
+  final String enph;
   final String cz;
   final String sk;
   final String en;
@@ -330,6 +340,7 @@ class StoryChoice {
     required this.thai,
     required this.czph,
     required this.skph,
+    this.enph = '',
     required this.cz,
     required this.sk,
     required this.en,
@@ -338,6 +349,9 @@ class StoryChoice {
     required this.affinityDelta,
   });
 
+  String phoneticForLocale(String locale) =>
+      AppTexts.phoneticFor(locale, skph: skph, czph: czph, enph: enph);
+
   factory StoryChoice.fromJson(Map<String, dynamic> json) {
     return StoryChoice(
       id: json['id'] as String,
@@ -345,6 +359,7 @@ class StoryChoice {
       thai: json['thai'] as String? ?? '',
       czph: json['czph'] as String? ?? '',
       skph: json['skph'] as String? ?? '',
+      enph: json['enph'] as String? ?? '',
       cz: json['cz'] as String? ?? '',
       sk: json['sk'] as String? ?? '',
       en: json['en'] as String? ?? '',

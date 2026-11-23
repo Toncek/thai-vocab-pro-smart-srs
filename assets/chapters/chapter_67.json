@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khán"
         }
-      ]
+      ],
+      "enph": "thanaakhaan"
     },
     {
       "id": "w_67_1",
@@ -97,7 +98,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čóng"
         }
-      ]
+      ],
+      "enph": "khaautee, choong"
     },
     {
       "id": "w_67_2",
@@ -156,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khán"
         }
-      ]
+      ],
+      "enph": "phanak ngaan thanaakhaan"
     },
     {
       "id": "w_67_3",
@@ -199,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "samut faak ngeen"
     },
     {
       "id": "w_67_4",
@@ -242,7 +246,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "samut banchii"
     },
     {
       "id": "w_67_5",
@@ -277,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "chuu banchii"
     },
     {
       "id": "w_67_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "saakhaa"
     },
     {
       "id": "w_67_7",
@@ -347,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "leekthii banchii"
     },
     {
       "id": "w_67_8",
@@ -374,7 +382,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jú"
         }
-      ]
+      ],
+      "enph": "thii yuu"
     },
     {
       "id": "w_67_9",
@@ -401,7 +410,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "faak ngeen"
     },
     {
       "id": "w_67_10",
@@ -428,7 +438,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "thoon ngeen"
     },
     {
       "id": "w_67_11",
@@ -487,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "yoot khong luua nai banchii"
     },
     {
       "id": "w_67_12",
@@ -538,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "em"
         }
-      ]
+      ],
+      "enph": "bat ee thii em"
     },
     {
       "id": "w_67_13",
@@ -581,7 +594,8 @@
           "tone_mark": "",
           "transcribed_syllable": "em"
         }
-      ]
+      ],
+      "enph": "tuu ee thii em"
     },
     {
       "id": "w_67_14",
@@ -624,7 +638,8 @@
           "tone_mark": "",
           "transcribed_syllable": "em"
         }
-      ]
+      ],
+      "enph": "khruuang ee thii em"
     },
     {
       "id": "w_67_15",
@@ -667,7 +682,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dyt"
         }
-      ]
+      ],
+      "enph": "bat khreedit"
     },
     {
       "id": "w_67_16",
@@ -694,7 +710,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sen"
         }
-      ]
+      ],
+      "enph": "laai sen"
     },
     {
       "id": "w_67_17",
@@ -713,7 +730,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ček"
         }
-      ]
+      ],
+      "enph": "cheek"
     },
     {
       "id": "w_67_18",
@@ -748,7 +766,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phaj"
         }
-      ]
+      ],
+      "enph": "tuu niraphai"
     },
     {
       "id": "w_67_19",
@@ -775,7 +794,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sot"
         }
-      ]
+      ],
+      "enph": "ngeen sot"
     }
   ],
   "sentences": [
@@ -793,7 +813,8 @@
         "เปิดบัญชี",
         "ใหม่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan toong kaan peet banchii mai kha"
     },
     {
       "id": "s_67_1",
@@ -808,7 +829,8 @@
         "อยู่",
         "ข้างนอก",
         "ครับ"
-      ]
+      ],
+      "enph": "tuu ee thii em yuu khaang nook khrap"
     },
     {
       "id": "s_67_2",
@@ -825,7 +847,8 @@
         "พัน",
         "บาท",
         "นะคะ"
-      ]
+      ],
+      "enph": "khoo thoon ngeen soong phan baat na kha"
     },
     {
       "id": "s_67_3",
@@ -840,7 +863,8 @@
         "วันนี้",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "atraa leek pliiyan wan nii thau rai khrap"
     },
     {
       "id": "s_67_4",
@@ -855,7 +879,8 @@
         "บัตรเครดิต",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "rap bat khreedit mai kha"
     }
   ]
 }

@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/widgets/games/character_tracing_widget.dart';
 import 'package:thajcina/ui/widgets/games/syllable_lego_game.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/data/models/syllable_breakdown.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class ScriptStudyScreen extends ConsumerStatefulWidget {
   const ScriptStudyScreen({required this.module, super.key});
@@ -61,13 +63,14 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     final writingGamesEnabled =
         ref.watch(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
     final showTracing = _isTracing && writingGamesEnabled;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Písmo a čítanie'),
+        title: Text(AppTexts.scriptAndReading(lang)),
       ),
       backgroundColor: context.themeBackground,
       body: _consonants.isEmpty
@@ -102,8 +105,11 @@ class _ScriptStudyScreenState extends ConsumerState<ScriptStudyScreen> {
                             vowelPattern: "a",
                             finalConsonant: "",
                             toneMark: "",
-                            transcribedSyllable:
-                                '${_consonants[_currentIndex].initial}a',
+                            transcribedSyllable: AppTexts.phoneticFor(
+                              lang,
+                              skph: '${_consonants[_currentIndex].initial}a',
+                              czph: '${_consonants[_currentIndex].initial}a',
+                            ),
                           ),
                           onAnswer: (_) => _nextStep(),
                         ),

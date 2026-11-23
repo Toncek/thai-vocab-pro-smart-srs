@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "na"
         }
-      ]
+      ],
+      "enph": "phaachana"
     },
     {
       "id": "w_35_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dát"
         }
-      ]
+      ],
+      "enph": "kloong kradaat"
     },
     {
       "id": "w_35_2",
@@ -124,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dát"
         }
-      ]
+      ],
+      "enph": "thung kradaat"
     },
     {
       "id": "w_35_3",
@@ -167,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyk"
         }
-      ]
+      ],
+      "enph": "thung phlaastik"
     },
     {
       "id": "w_35_4",
@@ -186,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khuat"
         }
-      ]
+      ],
+      "enph": "khuuat"
     },
     {
       "id": "w_35_5",
@@ -221,7 +226,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "póng"
         }
-      ]
+      ],
+      "enph": "krapoong"
     },
     {
       "id": "w_35_6",
@@ -256,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dát"
         }
-      ]
+      ],
+      "enph": "thuai kradaat"
     },
     {
       "id": "w_35_7",
@@ -307,7 +314,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rón"
         }
-      ]
+      ],
+      "enph": "kratik naam roon"
     },
     {
       "id": "w_35_8",
@@ -326,7 +334,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "rép"
         }
-      ]
+      ],
+      "enph": "reep"
     },
     {
       "id": "w_35_9",
@@ -377,7 +386,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "la"
         }
-      ]
+      ],
+      "enph": "kradaat fooi"
     },
     {
       "id": "w_35_10",
@@ -412,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ya"
         }
-      ]
+      ],
+      "enph": "thang khaya"
     },
     {
       "id": "w_35_11",
@@ -439,7 +450,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "thang naam"
     },
     {
       "id": "w_35_12",
@@ -474,7 +486,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kán"
         }
-      ]
+      ],
+      "enph": "takraa"
     },
     {
       "id": "w_35_13",
@@ -509,7 +522,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čú"
         }
-      ]
+      ],
+      "enph": "kloong thit chuu"
     },
     {
       "id": "w_35_14",
@@ -536,7 +550,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "lang maai"
     },
     {
       "id": "w_35_15",
@@ -571,7 +586,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ping"
         }
-      ]
+      ],
+      "enph": "thung chooping"
     },
     {
       "id": "w_35_16",
@@ -622,7 +638,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tháng"
         }
-      ]
+      ],
+      "enph": "krapau deenthaang"
     },
     {
       "id": "w_35_17",
@@ -681,7 +698,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "kha"
         }
-      ]
+      ],
+      "enph": "krapau sataang"
     },
     {
       "id": "w_35_18",
@@ -724,7 +742,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "süa"
         }
-      ]
+      ],
+      "enph": "krapau suua"
     },
     {
       "id": "w_35_19",
@@ -743,7 +762,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thuaj"
         }
-      ]
+      ],
+      "enph": "thuai"
     }
   ],
   "sentences": [
@@ -763,7 +783,8 @@
         "หนึ่ง",
         "ใบ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak dai kloong kradaat nung bai kha"
     },
     {
       "id": "s_35_1",
@@ -779,7 +800,8 @@
         "แต่",
         "ทำลาย",
         "สิ่งแวดล้อม"
-      ]
+      ],
+      "enph": "thung phlaastik mii prayoot tee tham laai sing weet loom"
     },
     {
       "id": "s_35_2",
@@ -796,7 +818,8 @@
         "ใน",
         "ตะกร้า",
         "ครับ"
-      ]
+      ],
+      "enph": "sai khuuat kaeeu nai takraa khrap"
     },
     {
       "id": "s_35_3",
@@ -811,7 +834,8 @@
         "อยู่",
         "บน",
         "โต๊ะ"
-      ]
+      ],
+      "enph": "soong jotmaai yuu bon to"
     },
     {
       "id": "s_35_4",
@@ -830,7 +854,8 @@
         "ซื้อ",
         "ของ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan chai thung phaa pai suu khoong kha"
     }
   ]
 }

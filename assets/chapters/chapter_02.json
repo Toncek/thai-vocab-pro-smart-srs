@@ -30,7 +30,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "suun"
     },
     {
       "id": "w_2_1",
@@ -49,7 +50,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nung"
         }
-      ]
+      ],
+      "enph": "nung"
     },
     {
       "id": "w_2_2",
@@ -68,7 +70,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "soong"
     },
     {
       "id": "w_2_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "saam"
     },
     {
       "id": "w_2_4",
@@ -106,7 +110,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "sii"
     },
     {
       "id": "w_2_5",
@@ -125,7 +130,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "há"
         }
-      ]
+      ],
+      "enph": "haa"
     },
     {
       "id": "w_2_6",
@@ -144,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hok"
         }
-      ]
+      ],
+      "enph": "hok"
     },
     {
       "id": "w_2_7",
@@ -163,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džet"
         }
-      ]
+      ],
+      "enph": "jet"
     },
     {
       "id": "w_2_8",
@@ -182,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pét"
         }
-      ]
+      ],
+      "enph": "paeet"
     },
     {
       "id": "w_2_9",
@@ -201,7 +210,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kao"
         }
-      ]
+      ],
+      "enph": "kau"
     },
     {
       "id": "w_2_10",
@@ -220,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sip"
         }
-      ]
+      ],
+      "enph": "sip"
     },
     {
       "id": "w_2_11",
@@ -239,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "et"
         }
-      ]
+      ],
+      "enph": "et"
     },
     {
       "id": "w_2_12",
@@ -266,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "et"
         }
-      ]
+      ],
+      "enph": "sip et"
     },
     {
       "id": "w_2_13",
@@ -293,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "sip soong"
     },
     {
       "id": "w_2_14",
@@ -320,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "sip saam"
     },
     {
       "id": "w_2_15",
@@ -347,7 +362,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "sip sii"
     },
     {
       "id": "w_2_16",
@@ -374,7 +390,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sip"
         }
-      ]
+      ],
+      "enph": "yii sip"
     },
     {
       "id": "w_2_17",
@@ -401,7 +418,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "thau rai"
     },
     {
       "id": "w_2_18",
@@ -428,7 +446,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ju"
         }
-      ]
+      ],
+      "enph": "aa yu"
     },
     {
       "id": "w_2_19",
@@ -447,7 +466,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pí"
         }
-      ]
+      ],
+      "enph": "pii"
     }
   ],
   "sentences": [
@@ -463,7 +483,8 @@
         "หนึ่ง",
         "สอง",
         "สาม"
-      ]
+      ],
+      "enph": "nung soong saam"
     },
     {
       "id": "s_2_1",
@@ -477,7 +498,8 @@
         "อายุ",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "aa yu thau rai khrap"
     },
     {
       "id": "s_2_2",
@@ -492,7 +514,8 @@
         "อายุ",
         "ยี่สิบ",
         "ปี"
-      ]
+      ],
+      "enph": "phom aa yu yii sip pii"
     },
     {
       "id": "s_2_3",
@@ -505,7 +528,8 @@
       "segments": [
         "มี",
         "ห้า"
-      ]
+      ],
+      "enph": "mii haa"
     },
     {
       "id": "s_2_4",
@@ -518,7 +542,8 @@
       "segments": [
         "มี",
         "สิบสอง"
-      ]
+      ],
+      "enph": "mii sip soong"
     },
     {
       "id": "s_2_5",
@@ -534,7 +559,8 @@
         "สิบ",
         "แปด",
         "ปี"
-      ]
+      ],
+      "enph": "khau aa yu sip paeet pii"
     },
     {
       "id": "s_2_6",
@@ -547,7 +573,8 @@
       "segments": [
         "มี",
         "เท่าไหร่"
-      ]
+      ],
+      "enph": "mii thau rai"
     },
     {
       "id": "s_2_7",
@@ -561,7 +588,8 @@
         "ผม",
         "มี",
         "สาม"
-      ]
+      ],
+      "enph": "phom mii saam"
     },
     {
       "id": "s_2_8",
@@ -575,7 +603,8 @@
         "คุณ",
         "มี",
         "สิบ"
-      ]
+      ],
+      "enph": "khun mii sip"
     },
     {
       "id": "s_2_9",
@@ -590,7 +619,8 @@
         "อายุ",
         "เก้า",
         "ปี"
-      ]
+      ],
+      "enph": "khau aa yu kau pii"
     }
   ]
 }

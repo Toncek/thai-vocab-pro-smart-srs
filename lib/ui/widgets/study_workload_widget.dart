@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/models/study_workload.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class StudyWorkloadWidget extends ConsumerWidget {
   const StudyWorkloadWidget({super.key});
@@ -9,6 +11,7 @@ class StudyWorkloadWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final workloadAsync = ref.watch(studyWorkloadProvider);
+    final lang = ref.watch(languageProvider);
 
     return workloadAsync.when(
       data: (workload) {
@@ -37,7 +40,7 @@ class StudyWorkloadWidget extends ConsumerWidget {
                   const Text('📚', style: TextStyle(fontSize: 20)),
                   const SizedBox(width: 8),
                   Text(
-                    'Dnešný prehľad',
+                    AppTexts.todaysOverview(lang),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                           color: context.themeTextPrimary,
@@ -48,22 +51,22 @@ class StudyWorkloadWidget extends ConsumerWidget {
               const SizedBox(height: 16),
               _buildRow(
                 context,
-                label: 'Na opakovanie:',
-                value: '${workload.dueCount} slov',
+                label: AppTexts.toReviewLabel(lang),
+                value: AppTexts.wordsCountLabel(lang, workload.dueCount),
                 valueColor: context.statusColors.reviewDue,
               ),
               const SizedBox(height: 8),
               _buildRow(
                 context,
-                label: 'Nové slová:',
-                value: '${workload.newCount} slov',
+                label: AppTexts.newWordsLabel(lang),
+                value: AppTexts.wordsCountLabel(lang, workload.newCount),
                 valueColor: context.statusColors.newCards,
               ),
               const SizedBox(height: 8),
               _buildRow(
                 context,
-                label: 'Dnes naučené:',
-                value: '${workload.studiedToday} slov',
+                label: AppTexts.learnedTodayLabel(lang),
+                value: AppTexts.wordsCountLabel(lang, workload.studiedToday),
                 icon: workload.dailyGoalMet ? Icons.check_circle : null,
                 iconColor: context.statusColors.learned,
                 valueColor: context.themeTextPrimary,
@@ -73,7 +76,7 @@ class StudyWorkloadWidget extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Streak: 🔥 ${workload.streakDays} dní',
+                    AppTexts.streakBannerLabel(lang, workload.streakDays),
                     style: TextStyle(
                       fontWeight: FontWeight.w600,
                       color: context.themeTextPrimary,

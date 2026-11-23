@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "sap phanaam"
     },
     {
       "id": "w_12_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "phom"
     },
     {
       "id": "w_12_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čan"
         }
-      ]
+      ],
+      "enph": "chan"
     },
     {
       "id": "w_12_3",
@@ -103,7 +106,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čan"
         }
-      ]
+      ],
+      "enph": "di chan"
     },
     {
       "id": "w_12_4",
@@ -122,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "khun"
     },
     {
       "id": "w_12_5",
@@ -141,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "théó"
         }
-      ]
+      ],
+      "enph": "thee"
     },
     {
       "id": "w_12_6",
@@ -160,7 +166,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thán"
         }
-      ]
+      ],
+      "enph": "thaan"
     },
     {
       "id": "w_12_7",
@@ -179,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "khau"
     },
     {
       "id": "w_12_8",
@@ -214,7 +222,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "khao phuu chaai"
     },
     {
       "id": "w_12_9",
@@ -249,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jing"
         }
-      ]
+      ],
+      "enph": "khao phuu ying"
     },
     {
       "id": "w_12_10",
@@ -268,7 +278,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thán"
         }
-      ]
+      ],
+      "enph": "thaan"
     },
     {
       "id": "w_12_11",
@@ -287,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "man"
         }
-      ]
+      ],
+      "enph": "man"
     },
     {
       "id": "w_12_12",
@@ -306,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rao"
         }
-      ]
+      ],
+      "enph": "rao"
     },
     {
       "id": "w_12_13",
@@ -333,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rao"
         }
-      ]
+      ],
+      "enph": "phuuak rao"
     },
     {
       "id": "w_12_14",
@@ -352,7 +366,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "khun"
     },
     {
       "id": "w_12_15",
@@ -379,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "phuuak khun"
     },
     {
       "id": "w_12_16",
@@ -406,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "phuuak khao"
     }
   ],
   "sentences": [
@@ -424,7 +441,8 @@
         "จาก",
         "สโลวาเกีย",
         "ครับ"
-      ]
+      ],
+      "enph": "phom maa jaak saloowaakiia khrap"
     },
     {
       "id": "s_12_1",
@@ -439,7 +457,8 @@
         "ชื่อ",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "khun chuu a rai khrap"
     },
     {
       "id": "s_12_2",
@@ -455,7 +474,8 @@
         "เพื่อน",
         "ของ",
         "ฉัน"
-      ]
+      ],
+      "enph": "khau pen phuuan khoong chan"
     },
     {
       "id": "s_12_3",
@@ -471,7 +491,8 @@
         "กิน",
         "ข้าว",
         "กัน"
-      ]
+      ],
+      "enph": "rao pai kin khaau kan"
     },
     {
       "id": "s_12_4",
@@ -485,7 +506,8 @@
         "พวกเขา",
         "อยู่",
         "ที่ไหน"
-      ]
+      ],
+      "enph": "phuuak khau yuu thii nai"
     }
   ]
 }

@@ -35,6 +35,7 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     return Padding(
       padding: const EdgeInsets.all(24.0),
       child: Column(
@@ -51,13 +52,13 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
             ],
           ),
           const SizedBox(height: 32),
-          Text(AppTexts.victoryGoodJob(ref.watch(languageProvider)),
+          Text(AppTexts.victoryGoodJob(lang),
               style: const TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
                   color: Colors.amber)),
           const SizedBox(height: 8),
-          Text(AppTexts.victorySubtext(ref.watch(languageProvider)),
+          Text(AppTexts.victorySubtext(lang),
               style: const TextStyle(fontSize: 16, color: Colors.grey)),
           const SizedBox(height: 24),
           Expanded(
@@ -89,11 +90,13 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
                             Text(word.th,
                                 style: const TextStyle(
                                     fontSize: 18, fontWeight: FontWeight.bold)),
-                            Text(word.skph.isNotEmpty ? word.skph : word.czph,
+                            Text(AppTexts.wordPhonetic(lang, word),
                                 style: const TextStyle(
                                     fontSize: 14, color: Colors.grey)),
                             const SizedBox(height: 4),
-                            Text(word.sk.isNotEmpty ? word.sk : word.cz,
+                            Text(
+                                AppTexts.primaryText(
+                                    lang, word.sk, word.cz, word.en),
                                 style: const TextStyle(fontSize: 16)),
                           ],
                         ),
@@ -131,7 +134,7 @@ class _VictorySummaryWidgetState extends ConsumerState<VictorySummaryWidget> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
             ),
-            child: Text(AppTexts.continueButton(ref.watch(languageProvider)),
+            child: Text(AppTexts.continueButton(lang),
                 style:
                     const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ),

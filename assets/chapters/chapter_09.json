@@ -22,7 +22,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "sü"
         }
-      ]
+      ],
+      "enph": "suu"
     },
     {
       "id": "w_9_1",
@@ -41,7 +42,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháj"
         }
-      ]
+      ],
+      "enph": "khaai"
     },
     {
       "id": "w_9_2",
@@ -60,7 +62,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "ngeen"
     },
     {
       "id": "w_9_3",
@@ -79,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bát"
         }
-      ]
+      ],
+      "enph": "baat"
     },
     {
       "id": "w_9_4",
@@ -98,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phéng"
         }
-      ]
+      ],
+      "enph": "pheeng"
     },
     {
       "id": "w_9_5",
@@ -117,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thúk"
         }
-      ]
+      ],
+      "enph": "thuuk"
     },
     {
       "id": "w_9_6",
@@ -144,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "raakhaa"
     },
     {
       "id": "w_9_7",
@@ -171,7 +178,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "thau rai"
     },
     {
       "id": "w_9_8",
@@ -206,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "lot raakhaa"
     },
     {
       "id": "w_9_9",
@@ -233,7 +242,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "raan khaa"
     },
     {
       "id": "w_9_10",
@@ -252,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tlát"
         }
-      ]
+      ],
+      "enph": "talaat"
     },
     {
       "id": "w_9_11",
@@ -287,7 +298,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "pao"
         }
-      ]
+      ],
+      "enph": "krapau"
     },
     {
       "id": "w_9_12",
@@ -314,7 +326,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "roong thau"
     },
     {
       "id": "w_9_13",
@@ -341,7 +354,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "suua phaa"
     },
     {
       "id": "w_9_14",
@@ -368,7 +382,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kéng"
         }
-      ]
+      ],
+      "enph": "kaang keeng"
     },
     {
       "id": "w_9_15",
@@ -387,7 +402,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "džáj"
         }
-      ]
+      ],
+      "enph": "jaai"
     },
     {
       "id": "w_9_16",
@@ -406,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "baj"
         }
-      ]
+      ],
+      "enph": "bai"
     },
     {
       "id": "w_9_17",
@@ -425,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "tuua"
     },
     {
       "id": "w_9_18",
@@ -452,7 +470,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "daj"
         }
-      ]
+      ],
+      "enph": "yaak dai"
     },
     {
       "id": "w_9_19",
@@ -471,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "suaj"
         }
-      ]
+      ],
+      "enph": "suai"
     }
   ],
   "sentences": [
@@ -487,7 +507,8 @@
         "ราคา",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "raakhaa thau rai khrap"
     },
     {
       "id": "s_9_1",
@@ -500,7 +521,8 @@
       "segments": [
         "แพง",
         "มาก"
-      ]
+      ],
+      "enph": "pheeng maak"
     },
     {
       "id": "s_9_2",
@@ -514,7 +536,8 @@
         "ลดราคา",
         "ได้",
         "ไหม"
-      ]
+      ],
+      "enph": "lot raakhaa dai mai"
     },
     {
       "id": "s_9_3",
@@ -527,7 +550,8 @@
       "segments": [
         "อันนี้",
         "ถูก"
-      ]
+      ],
+      "enph": "an nii thuuk"
     },
     {
       "id": "s_9_4",
@@ -541,7 +565,8 @@
         "ฉัน",
         "อยากได้",
         "กระเป๋า"
-      ]
+      ],
+      "enph": "chan yaak dai krapau"
     },
     {
       "id": "s_9_5",
@@ -556,7 +581,8 @@
         "เสื้อผ้า",
         "ที่",
         "ตลาด"
-      ]
+      ],
+      "enph": "suu suua phaa thii talaat"
     },
     {
       "id": "s_9_6",
@@ -569,7 +595,8 @@
       "segments": [
         "รองเท้า",
         "สวย"
-      ]
+      ],
+      "enph": "roong thau suai"
     },
     {
       "id": "s_9_7",
@@ -583,7 +610,8 @@
         "จ่าย",
         "เงิน",
         "ที่ไหน"
-      ]
+      ],
+      "enph": "jaai ngeen thii nai"
     },
     {
       "id": "s_9_8",
@@ -597,7 +625,8 @@
         "มีเงิน",
         "ร้อย",
         "บาท"
-      ]
+      ],
+      "enph": "mii ngeen rooi baat"
     },
     {
       "id": "s_9_9",
@@ -610,7 +639,8 @@
       "segments": [
         "ขายดี",
         "ไหม"
-      ]
+      ],
+      "enph": "khaai dii mai"
     }
   ]
 }

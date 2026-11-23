@@ -46,7 +46,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "nýj"
         }
-      ]
+      ],
+      "enph": "thii praisanii"
     },
     {
       "id": "w_66_1",
@@ -89,7 +90,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "praisanii"
     },
     {
       "id": "w_66_2",
@@ -164,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "/"
         }
-      ]
+      ],
+      "enph": "jaunaathii (praisanii)"
     },
     {
       "id": "w_66_3",
@@ -215,7 +218,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "tuu praisanii"
     },
     {
       "id": "w_66_4",
@@ -274,7 +278,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "burut praisanii"
     },
     {
       "id": "w_66_5",
@@ -301,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "máj"
         }
-      ]
+      ],
+      "enph": "jotmaai"
     },
     {
       "id": "w_66_6",
@@ -344,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "jotmaai aakaat"
     },
     {
       "id": "w_66_7",
@@ -363,7 +370,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "soong"
     },
     {
       "id": "w_66_8",
@@ -414,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "praisanii yabat"
     },
     {
       "id": "w_66_9",
@@ -473,7 +482,8 @@
           "tone_mark": "",
           "transcribed_syllable": "máj"
         }
-      ]
+      ],
+      "enph": "kradaat khiiyan jotmaai"
     },
     {
       "id": "w_66_10",
@@ -516,7 +526,8 @@
           "tone_mark": "",
           "transcribed_syllable": "?"
         }
-      ]
+      ],
+      "enph": "sateem"
     },
     {
       "id": "w_66_11",
@@ -551,7 +562,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rap"
         }
-      ]
+      ],
+      "enph": "chuu phuurap"
     },
     {
       "id": "w_66_12",
@@ -578,7 +590,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jú"
         }
-      ]
+      ],
+      "enph": "thii yuu"
     },
     {
       "id": "w_66_13",
@@ -605,7 +618,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "song"
         }
-      ]
+      ],
+      "enph": "phuu song"
     },
     {
       "id": "w_66_14",
@@ -664,7 +678,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "rahat praisanii"
     },
     {
       "id": "w_66_15",
@@ -723,7 +738,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "phatsadu praisanii"
     },
     {
       "id": "w_66_16",
@@ -766,7 +782,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dát"
         }
-      ]
+      ],
+      "enph": "kloong kradaat"
     },
     {
       "id": "w_66_17",
@@ -793,7 +810,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káu"
         }
-      ]
+      ],
+      "enph": "theepkaau"
     },
     {
       "id": "w_66_18",
@@ -812,7 +830,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čúak"
         }
-      ]
+      ],
+      "enph": "chuuak"
     },
     {
       "id": "w_66_19",
@@ -847,7 +866,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "thaang aakaat"
     }
   ],
   "sentences": [
@@ -867,7 +887,8 @@
         "ไป",
         "ต่างประเทศ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak song phatdu pai taang pratheet kha"
     },
     {
       "id": "s_66_1",
@@ -884,7 +905,8 @@
         "ช่อง",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "suu sateem dai thii choong nai khrap"
     },
     {
       "id": "s_66_2",
@@ -900,7 +922,8 @@
         "นี้",
         "ส่ง",
         "ลงทะเบียน"
-      ]
+      ],
+      "enph": "jotmaai chabap nii song long thabiyan"
     },
     {
       "id": "s_66_3",
@@ -915,7 +938,8 @@
         "ส่ง",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "khaa song thau rai khrap"
     },
     {
       "id": "s_66_4",
@@ -932,7 +956,8 @@
         "ของ",
         "แล้ว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "burut praisanii maa song khoong leeu kha"
     }
   ]
 }

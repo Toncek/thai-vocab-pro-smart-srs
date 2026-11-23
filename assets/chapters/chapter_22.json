@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "ak kcha raa"
     },
     {
       "id": "w_22_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "son"
         }
-      ]
+      ],
+      "enph": "ak son"
     },
     {
       "id": "w_22_2",
@@ -92,14 +94,15 @@
           "tone_mark": "่",
           "transcribed_syllable": "kaj"
         }
-      ]
+      ],
+      "enph": "koo kai"
     },
     {
       "id": "w_22_3",
       "th": "ข ไข่",
       "cz": "vejce",
       "sk": "vejce",
-      "en": "Khó khai",
+      "en": "Kho khai",
       "czph": "khó khaj",
       "skph": "khó khaj",
       "syllables": [
@@ -119,7 +122,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khaj"
         }
-      ]
+      ],
+      "enph": "khoo khai"
     },
     {
       "id": "w_22_4",
@@ -146,14 +150,15 @@
           "tone_mark": "",
           "transcribed_syllable": "khuat"
         }
-      ]
+      ],
+      "enph": "khoo khuuat"
     },
     {
       "id": "w_22_5",
       "th": "ค ควาย",
       "cz": "bůvol",
       "sk": "bůvol",
-      "en": "Khó khváj",
+      "en": "Kho khwai",
       "czph": "khó khváj",
       "skph": "khó khváj",
       "syllables": [
@@ -173,14 +178,15 @@
           "tone_mark": "",
           "transcribed_syllable": "khuaáj"
         }
-      ]
+      ],
+      "enph": "khoo khwaai"
     },
     {
       "id": "w_22_6",
       "th": "ฅ ฅน",
       "cz": "osoba (neužívá se)",
       "sk": "osoba (neužívá se)",
-      "en": "Khó khon",
+      "en": "Kho khon",
       "czph": "khó khon",
       "skph": "khó khon",
       "syllables": [
@@ -200,14 +206,15 @@
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
-      ]
+      ],
+      "enph": "khoo khon"
     },
     {
       "id": "w_22_7",
       "th": "ฆ ระฆัง",
       "cz": "zvon",
       "sk": "zvon",
-      "en": "khó rakhang",
+      "en": "kho rakhang",
       "czph": "khó rakhang",
       "skph": "khó rakhang",
       "syllables": [
@@ -243,14 +250,15 @@
           "tone_mark": "",
           "transcribed_syllable": "khang"
         }
-      ]
+      ],
+      "enph": "khoo rakhang"
     },
     {
       "id": "w_22_8",
       "th": "ง งู",
       "cz": "had",
       "sk": "had",
-      "en": "Ngó ngu",
+      "en": "Ngo ngu",
       "czph": "ngó ngú",
       "skph": "ngó ngú",
       "syllables": [
@@ -270,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gú"
         }
-      ]
+      ],
+      "enph": "ngoo nguu"
     },
     {
       "id": "w_22_9",
@@ -297,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džán"
         }
-      ]
+      ],
+      "enph": "joo jaan"
     },
     {
       "id": "w_22_10",
@@ -324,7 +334,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čing"
         }
-      ]
+      ],
+      "enph": "choo ching"
     },
     {
       "id": "w_22_11",
@@ -351,14 +362,15 @@
           "tone_mark": "้",
           "transcribed_syllable": "čáng"
         }
-      ]
+      ],
+      "enph": "choo chaang"
     },
     {
       "id": "w_22_12",
       "th": "ซ โซ่",
       "cz": "řetěz",
       "sk": "řetěz",
-      "en": "Só só",
+      "en": "So so",
       "czph": "só só",
       "skph": "só só",
       "syllables": [
@@ -378,7 +390,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "só"
         }
-      ]
+      ],
+      "enph": "soo soo"
     },
     {
       "id": "w_22_13",
@@ -421,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čéó"
         }
-      ]
+      ],
+      "enph": "choo kachee"
     },
     {
       "id": "w_22_14",
@@ -448,14 +462,15 @@
           "tone_mark": "",
           "transcribed_syllable": "jing"
         }
-      ]
+      ],
+      "enph": "yoo ying"
     },
     {
       "id": "w_22_15",
       "th": "ฎ ชฎา",
       "cz": "koruna tanečnic",
       "sk": "koruna tanečnic",
-      "en": "Dó chadá",
+      "en": "Do chada",
       "czph": "dó čadá",
       "skph": "dó čadá",
       "syllables": [
@@ -483,14 +498,15 @@
           "tone_mark": "",
           "transcribed_syllable": "dá"
         }
-      ]
+      ],
+      "enph": "doo chadaa"
     },
     {
       "id": "w_22_16",
       "th": "ฏ ปฏัก (ประตัก)",
       "cz": "kopí, bodec",
       "sk": "kopí, bodec",
-      "en": "Tó patko",
+      "en": "To patak",
       "czph": "tó patak",
       "skph": "tó patak",
       "syllables": [
@@ -558,7 +574,8 @@
           "tone_mark": "",
           "transcribed_syllable": ")"
         }
-      ]
+      ],
+      "enph": "too patak"
     },
     {
       "id": "w_22_17",
@@ -585,7 +602,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thán"
         }
-      ]
+      ],
+      "enph": "too thaan"
     },
     {
       "id": "w_22_18",
@@ -620,14 +638,15 @@
           "tone_mark": "",
           "transcribed_syllable": "thó"
         }
-      ]
+      ],
+      "enph": "thoo monthoo"
     },
     {
       "id": "w_22_19",
       "th": "ฒ ผู้เฒ่า",
       "cz": "starý muž, vážená osoba",
       "sk": "starý muž, vážená osoba",
-      "en": "Thó phu thau",
+      "en": "Tho phu thau",
       "czph": "thó phú thau",
       "skph": "thó phú thau",
       "syllables": [
@@ -655,7 +674,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "thoo phuu thau"
     }
   ],
   "sentences": [
@@ -674,7 +694,8 @@
         "พยัญชนะ",
         "ตัว",
         "แรก"
-      ]
+      ],
+      "enph": "koo kai pen phayanchana tuua reek"
     },
     {
       "id": "s_22_1",
@@ -690,7 +711,8 @@
         "เขียน",
         "อย่างไร",
         "คะ"
-      ]
+      ],
+      "enph": "khoo khai khiiyan yaang rai kha"
     },
     {
       "id": "s_22_2",
@@ -708,7 +730,8 @@
         "สี่",
         "พยัญชนะ",
         "ครับ"
-      ]
+      ],
+      "enph": "phaasaa thai mii sii sip sii phayanchana khrap"
     },
     {
       "id": "s_22_3",
@@ -724,7 +747,8 @@
         "อ่าน",
         "ว่า",
         "อะไร"
-      ]
+      ],
+      "enph": "ak son nii aan waa a rai"
     },
     {
       "id": "s_22_4",
@@ -742,7 +766,8 @@
         "พยัญชนะ",
         "ไทย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan kam lang riiyan khiiyan phayanchana thai kha"
     }
   ]
 }

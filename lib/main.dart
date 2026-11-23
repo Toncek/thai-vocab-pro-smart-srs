@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/billing_service.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/ui/screens/home_screen.dart';
 import 'package:thajcina/ui/screens/onboarding_screen.dart';
@@ -12,6 +13,7 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/theme/theme_provider.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';
 import 'package:thajcina/services/notification_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -100,7 +102,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
         setState(() {
           isLoading = false;
           errorMessage =
-              'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.';
+              AppTexts.unexpectedErrorRetry(ref.read(languageProvider));
         });
       }
     }

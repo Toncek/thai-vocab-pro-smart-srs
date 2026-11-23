@@ -30,7 +30,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "hoong naam"
     },
     {
       "id": "w_33_1",
@@ -65,7 +66,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "aang aapnaam"
     },
     {
       "id": "w_33_2",
@@ -108,7 +110,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "kook phrap thang naam"
     },
     {
       "id": "w_33_3",
@@ -127,7 +130,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džuk"
         }
-      ]
+      ],
+      "enph": "juk"
     },
     {
       "id": "w_33_4",
@@ -162,7 +166,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thing"
         }
-      ]
+      ],
+      "enph": "thoo naam thig"
     },
     {
       "id": "w_33_5",
@@ -189,7 +194,8 @@
           "tone_mark": "",
           "transcribed_syllable": "búa"
         }
-      ]
+      ],
+      "enph": "fak bua"
     },
     {
       "id": "w_33_6",
@@ -216,7 +222,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "bú"
         }
-      ]
+      ],
+      "enph": "sabuu"
     },
     {
       "id": "w_33_7",
@@ -243,7 +250,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "foong naam"
     },
     {
       "id": "w_33_8",
@@ -278,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lep"
         }
-      ]
+      ],
+      "enph": "preeng khat lep"
     },
     {
       "id": "w_33_9",
@@ -305,7 +314,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čan"
         }
-      ]
+      ],
+      "enph": "loochan"
     },
     {
       "id": "w_33_10",
@@ -340,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "léu"
         }
-      ]
+      ],
+      "enph": "sabuu leeu"
     },
     {
       "id": "w_33_11",
@@ -375,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "khriim nuat phom"
     },
     {
       "id": "w_33_12",
@@ -402,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phú"
         }
-      ]
+      ],
+      "enph": "chemphuu"
     },
     {
       "id": "w_33_13",
@@ -437,7 +450,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "maan hoong naam"
     },
     {
       "id": "w_33_14",
@@ -472,7 +486,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mán"
         }
-      ]
+      ],
+      "enph": "raau phaa maan"
     },
     {
       "id": "w_33_15",
@@ -507,7 +522,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džok"
         }
-      ]
+      ],
+      "enph": "krajok"
     },
     {
       "id": "w_33_16",
@@ -542,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nuat"
         }
-      ]
+      ],
+      "enph": "preeng koon nuat"
     },
     {
       "id": "w_33_17",
@@ -577,7 +594,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "yaa sii fan"
     },
     {
       "id": "w_33_18",
@@ -612,7 +630,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "preeng sii fan"
     },
     {
       "id": "w_33_19",
@@ -639,7 +658,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kón"
         }
-      ]
+      ],
+      "enph": "miit koon"
     }
   ],
   "sentences": [
@@ -657,7 +677,8 @@
         "ทาง",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "hoong naam yuu thaang nai khrap"
     },
     {
       "id": "s_33_1",
@@ -673,7 +694,8 @@
         "ไป",
         "อาบน้ำ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan kamlangja pai aap naam kha"
     },
     {
       "id": "s_33_2",
@@ -689,7 +711,8 @@
         "ใน",
         "ตู้",
         "ครับ"
-      ]
+      ],
+      "enph": "sabuu yuu nai tuu khrap"
     },
     {
       "id": "s_33_3",
@@ -705,7 +728,8 @@
         "หน่อย",
         "ได้",
         "ไหม"
-      ]
+      ],
+      "enph": "khoo yuum phaa chet tua nooi dai mai"
     },
     {
       "id": "s_33_4",
@@ -720,7 +744,8 @@
         "หมด",
         "แล้ว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "yaa sii fan mot leeu kha"
     }
   ]
 }

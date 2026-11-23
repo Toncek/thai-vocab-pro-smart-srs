@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múang"
         }
-      ]
+      ],
+      "enph": "muuang"
     },
     {
       "id": "w_48_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jék"
         }
-      ]
+      ],
+      "enph": "sii yeek"
     },
     {
       "id": "w_48_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jék"
         }
-      ]
+      ],
+      "enph": "thaang yeek"
     },
     {
       "id": "w_48_3",
@@ -135,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džon"
         }
-      ]
+      ],
+      "enph": "sanyaan fai jaraajon"
     },
     {
       "id": "w_48_4",
@@ -154,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thnn"
         }
-      ]
+      ],
+      "enph": "thanon"
     },
     {
       "id": "w_48_5",
@@ -189,7 +194,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "thaang deen thaau"
     },
     {
       "id": "w_48_6",
@@ -216,7 +222,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khám"
         }
-      ]
+      ],
+      "enph": "thaang khaam"
     },
     {
       "id": "w_48_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thnn"
         }
-      ]
+      ],
+      "enph": "fai thanon"
     },
     {
       "id": "w_48_8",
@@ -278,7 +286,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "sau fai faa"
     },
     {
       "id": "w_48_9",
@@ -353,7 +362,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "tuu thoorasap saathaarana"
     },
     {
       "id": "w_48_10",
@@ -420,7 +430,8 @@
           "tone_mark": "",
           "transcribed_syllable": ")"
         }
-      ]
+      ],
+      "enph": "saphaan looi (khon khaam)"
     },
     {
       "id": "w_48_11",
@@ -479,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jék"
         }
-      ]
+      ],
+      "enph": "saphaan khaam thaang yeek"
     },
     {
       "id": "w_48_12",
@@ -530,7 +542,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "haangsapphasin khaa"
     },
     {
       "id": "w_48_13",
@@ -565,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "raan khaai khoong"
     },
     {
       "id": "w_48_14",
@@ -592,7 +606,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "čóu"
         }
-      ]
+      ],
+      "enph": "tuu choo"
     },
     {
       "id": "w_48_15",
@@ -619,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rém"
         }
-      ]
+      ],
+      "enph": "roong reem"
     },
     {
       "id": "w_48_16",
@@ -662,7 +678,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "roong phayaabaan"
     },
     {
       "id": "w_48_17",
@@ -697,7 +714,8 @@
           "tone_mark": "",
           "transcribed_syllable": "máj"
         }
-      ]
+      ],
+      "enph": "tuu jotmaai"
     },
     {
       "id": "w_48_18",
@@ -748,7 +766,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gán"
         }
-      ]
+      ],
+      "enph": "aakhaan samnak ngaan"
     },
     {
       "id": "w_48_19",
@@ -783,7 +802,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "thii joot rot"
     }
   ],
   "sentences": [
@@ -803,7 +823,8 @@
         "ใหญ่",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "krungtheep pen muuang thii yai maak khrap"
     },
     {
       "id": "s_48_1",
@@ -821,7 +842,8 @@
         "เส้น",
         "นี้",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rot tit maak bon thanon seen nii kha"
     },
     {
       "id": "s_48_2",
@@ -836,7 +858,8 @@
         "อยู่",
         "ตรงไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "paai rot mee yuu trong nai khrap"
     },
     {
       "id": "s_48_3",
@@ -853,7 +876,8 @@
         "สวย",
         "ดี",
         "ตอนกลางคืน"
-      ]
+      ],
+      "enph": "tuk suung nai muuang suai dii toon klaang khuun"
     },
     {
       "id": "s_48_4",
@@ -870,7 +894,8 @@
         "ใน",
         "สวนสาธารณะ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan choop deen nai suan saathaarana kha"
     }
   ]
 }

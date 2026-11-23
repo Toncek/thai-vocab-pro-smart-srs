@@ -30,7 +30,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "va"
         }
-      ]
+      ],
+      "enph": "sat"
     },
     {
       "id": "w_61_1",
@@ -73,7 +74,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khlán"
         }
-      ]
+      ],
+      "enph": "sat luai khlaan"
     },
     {
       "id": "w_61_2",
@@ -108,7 +110,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khé"
         }
-      ]
+      ],
+      "enph": "jarakhee"
     },
     {
       "id": "w_61_3",
@@ -135,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bok"
         }
-      ]
+      ],
+      "enph": "tau bok"
     },
     {
       "id": "w_61_4",
@@ -178,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lé"
         }
-      ]
+      ],
+      "enph": "tau thalee"
     },
     {
       "id": "w_61_5",
@@ -213,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dóng"
         }
-      ]
+      ],
+      "enph": "kradoong"
     },
     {
       "id": "w_61_6",
@@ -240,7 +246,8 @@
           "tone_mark": "",
           "transcribed_syllable": "laj"
         }
-      ]
+      ],
+      "enph": "plaalai"
     },
     {
       "id": "w_61_7",
@@ -259,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gú"
         }
-      ]
+      ],
+      "enph": "nguu"
     },
     {
       "id": "w_61_8",
@@ -286,7 +294,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "hao"
         }
-      ]
+      ],
+      "enph": "nguu haau"
     },
     {
       "id": "w_61_9",
@@ -313,7 +322,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "king kaa"
     },
     {
       "id": "w_61_10",
@@ -348,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kuat"
         }
-      ]
+      ],
+      "enph": "takuat"
     },
     {
       "id": "w_61_11",
@@ -375,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džok"
         }
-      ]
+      ],
+      "enph": "jingjok"
     },
     {
       "id": "w_61_12",
@@ -394,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kop"
         }
-      ]
+      ],
+      "enph": "kop"
     },
     {
       "id": "w_61_13",
@@ -421,7 +434,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "aot"
         }
-      ]
+      ],
+      "enph": "luuk oot"
     },
     {
       "id": "w_61_14",
@@ -480,7 +494,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nom"
         }
-      ]
+      ],
+      "enph": "sat liiyang luuk duai nom"
     },
     {
       "id": "w_61_15",
@@ -499,7 +514,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čáng"
         }
-      ]
+      ],
+      "enph": "chaang"
     },
     {
       "id": "w_61_16",
@@ -518,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "guang"
         }
-      ]
+      ],
+      "enph": "nguang"
     },
     {
       "id": "w_61_17",
@@ -537,7 +554,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gá"
         }
-      ]
+      ],
+      "enph": "ngaa"
     },
     {
       "id": "w_61_18",
@@ -564,7 +582,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ráp"
         }
-      ]
+      ],
+      "enph": "yiiraaf"
     },
     {
       "id": "w_61_19",
@@ -591,7 +610,8 @@
           "tone_mark": "",
           "transcribed_syllable": "láj"
         }
-      ]
+      ],
+      "enph": "maa laai"
     }
   ],
   "sentences": [
@@ -611,7 +631,8 @@
         "อันตราย",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "nguu tuua nan mii phit antraai maak khrap"
     },
     {
       "id": "s_61_1",
@@ -628,7 +649,8 @@
         "ที่",
         "สวนสัตว์",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan pai duu chaang thii suan sat kha"
     },
     {
       "id": "s_61_2",
@@ -643,7 +665,8 @@
         "วิ่ง",
         "เร็ว",
         "มาก"
-      ]
+      ],
+      "enph": "suua wing reu maak"
     },
     {
       "id": "s_61_3",
@@ -660,7 +683,8 @@
         "บน",
         "พื้นทราย",
         "ครับ"
-      ]
+      ],
+      "enph": "tau khlaan chaa chaa bon phuun saai khrap"
     },
     {
       "id": "s_61_4",
@@ -676,7 +700,8 @@
         "กิน",
         "กล้วย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "ling choop kin kluai kha"
     }
   ]
 }

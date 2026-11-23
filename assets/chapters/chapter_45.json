@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khlap"
         }
-      ]
+      ],
+      "enph": "nai khlab"
     },
     {
       "id": "w_45_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "faa"
     },
     {
       "id": "w_45_2",
@@ -84,7 +86,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sot"
         }
-      ]
+      ],
+      "enph": "biya sot"
     },
     {
       "id": "w_45_3",
@@ -135,7 +138,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "baathendee"
     },
     {
       "id": "w_45_4",
@@ -178,7 +182,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "khaau tee"
     },
     {
       "id": "w_45_5",
@@ -245,7 +250,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "kau ii naa khaau tee"
     },
     {
       "id": "w_45_6",
@@ -280,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lom"
         }
-      ]
+      ],
+      "enph": "naam atlom"
     },
     {
       "id": "w_45_7",
@@ -315,7 +322,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "naam phonlamaai"
     },
     {
       "id": "w_45_8",
@@ -350,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dá"
         }
-      ]
+      ],
+      "enph": "nam soodaa"
     },
     {
       "id": "w_45_9",
@@ -385,7 +394,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rang"
         }
-      ]
+      ],
+      "enph": "lao farang"
     },
     {
       "id": "w_45_10",
@@ -404,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lót"
         }
-      ]
+      ],
+      "enph": "loot"
     },
     {
       "id": "w_45_11",
@@ -431,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kheng"
         }
-      ]
+      ],
+      "enph": "naam kheng"
     },
     {
       "id": "w_45_12",
@@ -466,7 +478,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "núa"
         }
-      ]
+      ],
+      "enph": "sateek nuua"
     },
     {
       "id": "w_45_13",
@@ -517,7 +530,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "heembeekee"
     },
     {
       "id": "w_45_14",
@@ -568,7 +582,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "tý"
         }
-      ]
+      ],
+      "enph": "sapaaket tii"
     },
     {
       "id": "w_45_15",
@@ -603,7 +618,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nüa"
         }
-      ]
+      ],
+      "enph": "satuu nuua"
     },
     {
       "id": "w_45_16",
@@ -630,7 +646,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džiau"
         }
-      ]
+      ],
+      "enph": "khai jiyao"
     },
     {
       "id": "w_45_17",
@@ -657,7 +674,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lat"
         }
-      ]
+      ],
+      "enph": "salat"
     },
     {
       "id": "w_45_18",
@@ -708,7 +726,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "khaao keeng karii"
     },
     {
       "id": "w_45_19",
@@ -767,7 +786,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thót"
         }
-      ]
+      ],
+      "enph": "hooi naang rom chup peeng thoot"
     }
   ],
   "sentences": [
@@ -786,7 +806,8 @@
         "สอง",
         "ที่",
         "ครับ"
-      ]
+      ],
+      "enph": "joong to samrap soong thii khrap"
     },
     {
       "id": "s_45_1",
@@ -802,7 +823,8 @@
         "ว่าง",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "mii to waang mai kha"
     },
     {
       "id": "s_45_2",
@@ -818,7 +840,8 @@
         "ทาง",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "hoong naam yuu thaang nai khrap"
     },
     {
       "id": "s_45_3",
@@ -837,7 +860,8 @@
         "ได้",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "khoo soom le miit pheem dai mai kha"
     },
     {
       "id": "s_45_4",
@@ -853,7 +877,8 @@
         "มาก",
         "ขอบคุณ",
         "ครับ"
-      ]
+      ],
+      "enph": "aahaan arooi maak khoop khun khrap"
     }
   ]
 }

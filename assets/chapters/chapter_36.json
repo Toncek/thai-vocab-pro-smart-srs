@@ -46,7 +46,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rék"
         }
-      ]
+      ],
+      "enph": "ngaan adiirek"
     },
     {
       "id": "w_36_1",
@@ -113,7 +114,8 @@
           "tone_mark": "",
           "transcribed_syllable": "?"
         }
-      ]
+      ],
+      "enph": "sasom sateem"
     },
     {
       "id": "w_36_2",
@@ -148,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sü"
         }
-      ]
+      ],
+      "enph": "aan nangsuu"
     },
     {
       "id": "w_36_3",
@@ -183,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "týn"
         }
-      ]
+      ],
+      "enph": "fang dontrii"
     },
     {
       "id": "w_36_4",
@@ -226,7 +230,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "duu phaaphayon"
     },
     {
       "id": "w_36_5",
@@ -261,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hán"
         }
-      ]
+      ],
+      "enph": "tham aahaan"
     },
     {
       "id": "w_36_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džín"
         }
-      ]
+      ],
+      "enph": "khiiyan phuukan jiin"
     },
     {
       "id": "w_36_7",
@@ -339,7 +346,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "jat dookmaai"
     },
     {
       "id": "w_36_8",
@@ -382,7 +390,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "kiilaa thaang naam"
     },
     {
       "id": "w_36_9",
@@ -409,7 +418,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "klóm"
         }
-      ]
+      ],
+      "enph": "maak loom"
     },
     {
       "id": "w_36_10",
@@ -436,7 +446,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kruk"
         }
-      ]
+      ],
+      "enph": "maak ruk"
     },
     {
       "id": "w_36_11",
@@ -463,7 +474,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hót"
         }
-      ]
+      ],
+      "enph": "maak hoot"
     },
     {
       "id": "w_36_12",
@@ -490,7 +502,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "dam naam"
     },
     {
       "id": "w_36_13",
@@ -541,7 +554,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khlún"
         }
-      ]
+      ],
+      "enph": "kradaan too khluun"
     },
     {
       "id": "w_36_14",
@@ -584,7 +598,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rian"
         }
-      ]
+      ],
+      "enph": "sasom riiyan"
     },
     {
       "id": "w_36_15",
@@ -627,7 +642,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "na"
         }
-      ]
+      ],
+      "enph": "duu thoorathat"
     },
     {
       "id": "w_36_16",
@@ -654,7 +670,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }
-      ]
+      ],
+      "enph": "tok plaa"
     },
     {
       "id": "w_36_17",
@@ -689,7 +706,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "pluuk tonmaai"
     },
     {
       "id": "w_36_18",
@@ -724,7 +742,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "va"
         }
-      ]
+      ],
+      "enph": "liiyang sat"
     },
     {
       "id": "w_36_19",
@@ -751,7 +770,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thiau"
         }
-      ]
+      ],
+      "enph": "thoong thiiyau"
     }
   ],
   "sentences": [
@@ -771,7 +791,8 @@
         "การ",
         "วาดภาพ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "ngaan adiirek khoong chan khuu kaan waat phaap kha"
     },
     {
       "id": "s_36_1",
@@ -787,7 +808,8 @@
         "อ่านหนังสือ",
         "เวลาว่าง",
         "ครับ"
-      ]
+      ],
+      "enph": "khau choop aan nangsuu welaa waang khrap"
     },
     {
       "id": "s_36_2",
@@ -804,7 +826,8 @@
         "วิว",
         "สวย",
         "ๆ"
-      ]
+      ],
+      "enph": "chan choop thaai ruup wiu suai suai"
     },
     {
       "id": "s_36_3",
@@ -821,7 +844,8 @@
         "กัน",
         "วันหยุด",
         "ครับ"
-      ]
+      ],
+      "enph": "rao pai tok plaa kan wan yut khrap"
     },
     {
       "id": "s_36_4",
@@ -837,7 +861,8 @@
         "ทำสวน",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "khun choop tham suan mai kha"
     }
   ]
 }

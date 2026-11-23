@@ -707,7 +707,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    for (final label in ['Znovu', 'Ťažké', 'Dobre', 'Ľahké']) {
+    for (final label in [
+      AppTexts.ratingAgain('sk'),
+      AppTexts.ratingHard('sk'),
+      AppTexts.ratingOk('sk'),
+      AppTexts.ratingEasy('sk'),
+    ]) {
       final btnFinder = find.widgetWithText(ElevatedButton, label);
       expect(btnFinder, findsOneWidget);
       final rect = tester.getRect(btnFinder);

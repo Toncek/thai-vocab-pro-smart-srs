@@ -46,35 +46,35 @@ class _ToneStudioTabsState extends ConsumerState<ToneStudioTabs>
   TabController get _effectiveController =>
       widget.tabController ?? _internalController!;
 
-  static const List<TonePairQuestion> _sampleTonePairs = [
-    TonePairQuestion(
-      id: 'tp_1',
-      promptWord: 'มา (prísť) vs ม่า (babička)',
-      toneA: 'Stredný',
-      wordA: 'มา',
-      toneB: 'Klesavý',
-      wordB: 'ม่า',
-      correctWordIndex: 0,
-    ),
-    TonePairQuestion(
-      id: 'tp_2',
-      promptWord: 'ขาว (biely) vs ข้าว (ryža)',
-      toneA: 'Stúpavý',
-      wordA: 'ขาว',
-      toneB: 'Klesavý',
-      wordB: 'ข้าว',
-      correctWordIndex: 1,
-    ),
-    TonePairQuestion(
-      id: 'tp_3',
-      promptWord: 'ไกล (ďaleko) vs ใกล้ (blízko)',
-      toneA: 'Stredný',
-      wordA: 'ไกล',
-      toneB: 'Klesavý',
-      wordB: 'ใกล้',
-      correctWordIndex: 0,
-    ),
-  ];
+  List<TonePairQuestion> _buildSampleTonePairs(String lang) => [
+        TonePairQuestion(
+          id: 'tp_1',
+          promptWord: AppTexts.tonePair1Prompt(lang),
+          toneA: AppTexts.toneMid(lang),
+          wordA: 'มา',
+          toneB: AppTexts.toneFalling(lang),
+          wordB: 'ม่า',
+          correctWordIndex: 0,
+        ),
+        TonePairQuestion(
+          id: 'tp_2',
+          promptWord: AppTexts.tonePair2Prompt(lang),
+          toneA: AppTexts.toneRising(lang),
+          wordA: 'ขาว',
+          toneB: AppTexts.toneFalling(lang),
+          wordB: 'ข้าว',
+          correctWordIndex: 1,
+        ),
+        TonePairQuestion(
+          id: 'tp_3',
+          promptWord: AppTexts.tonePair3Prompt(lang),
+          toneA: AppTexts.toneMid(lang),
+          wordA: 'ไกล',
+          toneB: AppTexts.toneFalling(lang),
+          wordB: 'ใกล้',
+          correctWordIndex: 0,
+        ),
+      ];
 
   @override
   void initState() {
@@ -124,7 +124,7 @@ class _ToneStudioTabsState extends ConsumerState<ToneStudioTabs>
         SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: ToneDiscriminationGameWidget(
-            questions: _sampleTonePairs,
+            questions: _buildSampleTonePairs(lang),
             onGameComplete: (score, total) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

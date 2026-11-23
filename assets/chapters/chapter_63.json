@@ -30,7 +30,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "va"
         }
-      ]
+      ],
+      "enph": "sat"
     },
     {
       "id": "w_63_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pok"
         }
-      ]
+      ],
+      "enph": "sat pik"
     },
     {
       "id": "w_63_2",
@@ -108,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "nok insii"
     },
     {
       "id": "w_63_3",
@@ -135,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lep"
         }
-      ]
+      ],
+      "enph": "unglep"
     },
     {
       "id": "w_63_4",
@@ -178,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "jangooi paak"
     },
     {
       "id": "w_63_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pok"
         }
-      ]
+      ],
+      "enph": "piik"
     },
     {
       "id": "w_63_6",
@@ -248,7 +254,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thét"
         }
-      ]
+      ],
+      "enph": "nok krajook theet"
     },
     {
       "id": "w_63_7",
@@ -267,7 +274,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jiau"
         }
-      ]
+      ],
+      "enph": "iiyau"
     },
     {
       "id": "w_63_8",
@@ -294,7 +302,8 @@
           "tone_mark": "",
           "transcribed_syllable": "húk"
         }
-      ]
+      ],
+      "enph": "nok huuk"
     },
     {
       "id": "w_63_9",
@@ -353,7 +362,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kó"
         }
-      ]
+      ],
+      "enph": "nok flaamingkoo"
     },
     {
       "id": "w_63_10",
@@ -388,7 +398,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "phangphuut thaau"
     },
     {
       "id": "w_63_11",
@@ -415,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "júng"
         }
-      ]
+      ],
+      "enph": "nok yuung"
     },
     {
       "id": "w_63_12",
@@ -434,7 +446,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gón"
         }
-      ]
+      ],
+      "enph": "ngoon"
     },
     {
       "id": "w_63_13",
@@ -461,7 +474,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "réng"
         }
-      ]
+      ],
+      "enph": "nok reeng"
     },
     {
       "id": "w_63_14",
@@ -496,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kuain"
         }
-      ]
+      ],
+      "enph": "nok phenkwin"
     },
     {
       "id": "w_63_15",
@@ -523,7 +538,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "kai faa"
     },
     {
       "id": "w_63_16",
@@ -550,7 +566,8 @@
           "tone_mark": "",
           "transcribed_syllable": "guang"
         }
-      ]
+      ],
+      "enph": "kai nguang"
     },
     {
       "id": "w_63_17",
@@ -577,7 +594,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "hong"
     },
     {
       "id": "w_63_18",
@@ -620,7 +638,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bún"
         }
-      ]
+      ],
+      "enph": "nok khiiriibuun"
     },
     {
       "id": "w_63_19",
@@ -647,7 +666,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kéu"
         }
-      ]
+      ],
+      "enph": "nok kaeeu"
     }
   ],
   "sentences": [
@@ -665,7 +685,8 @@
         "ได้",
         "ด้วย",
         "ครับ"
-      ]
+      ],
+      "enph": "nok kaeeu phuut dai duuai khrap"
     },
     {
       "id": "s_63_1",
@@ -683,7 +704,8 @@
         "เห่า",
         "คนแปลกหน้า",
         "ค่ะ"
-      ]
+      ],
+      "enph": "sunak khoong chan choop hau khon pleek naa kha"
     },
     {
       "id": "s_63_2",
@@ -699,7 +721,8 @@
         "นอน",
         "บน",
         "โซฟา"
-      ]
+      ],
+      "enph": "maeeu choop noon bon soofaa"
     },
     {
       "id": "s_63_3",
@@ -715,7 +738,8 @@
         "เร็ว",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "nok krajook theet wing reu maak khrap"
     },
     {
       "id": "s_63_4",
@@ -731,7 +755,8 @@
         "เล่น",
         "กัน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "loomaa waai naam len kan kha"
     }
   ]
 }

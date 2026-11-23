@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/smart_queue_service.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/services/sound_effects_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class SmartStudySessionState {
   final SmartQueueService? queueService;
@@ -65,7 +67,7 @@ class SmartStudyViewModel extends AsyncNotifier<SmartStudySessionState> {
       ));
     } catch (e, st) {
       state = AsyncError(
-          'Vyskytla sa neočakávaná chyba. Skúste to prosím znova.', st);
+          AppTexts.unexpectedErrorRetry(ref.read(languageProvider)), st);
     }
   }
 

@@ -38,7 +38,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ta"
         }
-      ]
+      ],
+      "enph": "rot yon"
     },
     {
       "id": "w_73_1",
@@ -81,7 +82,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "khruuang yon"
     },
     {
       "id": "w_73_2",
@@ -124,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "mook roong aakaat"
     },
     {
       "id": "w_73_3",
@@ -151,7 +154,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "džáj"
         }
-      ]
+      ],
+      "enph": "jaan jaai"
     },
     {
       "id": "w_73_4",
@@ -178,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thian"
         }
-      ]
+      ],
+      "enph": "huua thiyan"
     },
     {
       "id": "w_73_5",
@@ -213,7 +218,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "beetteerii"
     },
     {
       "id": "w_73_6",
@@ -272,7 +278,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "khaabuureetee"
     },
     {
       "id": "w_73_7",
@@ -299,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phán"
         }
-      ]
+      ],
+      "enph": "saai phaan"
     },
     {
       "id": "w_73_8",
@@ -326,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "súp"
         }
-      ]
+      ],
+      "enph": "faa suup"
     },
     {
       "id": "w_73_9",
@@ -353,7 +362,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "moo naam"
     },
     {
       "id": "w_73_10",
@@ -388,7 +398,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "faa moo naam"
     },
     {
       "id": "w_73_11",
@@ -439,7 +450,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
         }
-      ]
+      ],
+      "enph": "saai waat naam man khruuang"
     }
   ],
   "sentences": [
@@ -455,7 +467,8 @@
         "เครื่องยนต์",
         "มีปัญหา",
         "ครับ"
-      ]
+      ],
+      "enph": "khruuang yon mii panhaa khrap"
     },
     {
       "id": "s_73_1",
@@ -471,7 +484,8 @@
         "น้ำมันเครื่อง",
         "แล้ว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "toong pliyan naam man khruuang leeu kha"
     },
     {
       "id": "s_73_2",
@@ -485,7 +499,8 @@
         "หม้อน้ำ",
         "รถยนต์",
         "รั่ว"
-      ]
+      ],
+      "enph": "moo naam rot yon rua"
     },
     {
       "id": "s_73_3",
@@ -501,7 +516,8 @@
         "ไม่",
         "ติด",
         "ครับ"
-      ]
+      ],
+      "enph": "sataat rot mai tit khrap"
     },
     {
       "id": "s_73_4",
@@ -517,7 +533,8 @@
         "หมด",
         "ไฟ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "beetteerii rot mot fai kha"
     }
   ]
 }

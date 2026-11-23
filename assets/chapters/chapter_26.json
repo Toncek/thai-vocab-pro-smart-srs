@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
         }
-      ]
+      ],
+      "enph": "khroob khruua"
     },
     {
       "id": "w_26_1",
@@ -49,7 +50,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "pú"
         }
-      ]
+      ],
+      "enph": "puu"
     },
     {
       "id": "w_26_2",
@@ -68,7 +70,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "yaa"
     },
     {
       "id": "w_26_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "taa"
     },
     {
       "id": "w_26_4",
@@ -106,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jáj"
         }
-      ]
+      ],
+      "enph": "yaai"
     },
     {
       "id": "w_26_5",
@@ -125,7 +130,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lung"
         }
-      ]
+      ],
+      "enph": "lung"
     },
     {
       "id": "w_26_6",
@@ -144,7 +150,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "pá"
         }
-      ]
+      ],
+      "enph": "paa"
     },
     {
       "id": "w_26_7",
@@ -163,7 +170,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "naa"
     },
     {
       "id": "w_26_8",
@@ -182,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "á"
         }
-      ]
+      ],
+      "enph": "aa"
     },
     {
       "id": "w_26_9",
@@ -201,7 +210,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phó"
         }
-      ]
+      ],
+      "enph": "phoo"
     },
     {
       "id": "w_26_10",
@@ -220,7 +230,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mé"
         }
-      ]
+      ],
+      "enph": "mee"
     },
     {
       "id": "w_26_11",
@@ -247,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "luuk chaai"
     },
     {
       "id": "w_26_12",
@@ -274,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "luuk saau"
     },
     {
       "id": "w_26_13",
@@ -301,7 +314,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "phii chaai"
     },
     {
       "id": "w_26_14",
@@ -328,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "phii saau"
     },
     {
       "id": "w_26_15",
@@ -355,7 +370,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "noong chaai"
     },
     {
       "id": "w_26_16",
@@ -382,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "noong saau"
     },
     {
       "id": "w_26_17",
@@ -425,7 +442,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nóng"
         }
-      ]
+      ],
+      "enph": "luuk phii, luuk noong"
     },
     {
       "id": "w_26_18",
@@ -444,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lán"
         }
-      ]
+      ],
+      "enph": "laan"
     },
     {
       "id": "w_26_19",
@@ -471,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "laan chaai"
     }
   ],
   "sentences": [
@@ -491,7 +511,8 @@
         "สี่",
         "คน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "khroob khruua khoong chan mii sii khon kha"
     },
     {
       "id": "s_26_1",
@@ -508,7 +529,8 @@
         "เป็น",
         "หมอ",
         "ครับ"
-      ]
+      ],
+      "enph": "phoo khoong khau pen moo khrap"
     },
     {
       "id": "s_26_2",
@@ -525,7 +547,8 @@
         "กี่",
         "คน",
         "คะ"
-      ]
+      ],
+      "enph": "khun mii phii noong kii khon kha"
     },
     {
       "id": "s_26_3",
@@ -541,7 +564,8 @@
         "ทำอาหาร",
         "ใน",
         "ครัว"
-      ]
+      ],
+      "enph": "mee kam lang tham aahaan nai khruua"
     },
     {
       "id": "s_26_4",
@@ -558,7 +582,8 @@
         "เรียน",
         "อยู่",
         "มหาวิทยาลัย"
-      ]
+      ],
+      "enph": "phii chaai khoong chan riiyan yuu mahaa wit thayaalai"
     }
   ]
 }

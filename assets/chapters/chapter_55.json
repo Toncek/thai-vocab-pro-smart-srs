@@ -54,7 +54,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "raang kaai manut"
     },
     {
       "id": "w_55_1",
@@ -89,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dúk"
         }
-      ]
+      ],
+      "enph": "khrong kraduuk"
     },
     {
       "id": "w_55_2",
@@ -156,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "kralook siisa"
     },
     {
       "id": "w_55_3",
@@ -215,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bak"
         }
-      ]
+      ],
+      "enph": "kraduuk sabak"
     },
     {
       "id": "w_55_4",
@@ -274,7 +278,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rá"
         }
-      ]
+      ],
+      "enph": "kraduuk haiplaaraa"
     },
     {
       "id": "w_55_5",
@@ -325,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "aka"
         }
-      ]
+      ],
+      "enph": "kraduuk naaok"
     },
     {
       "id": "w_55_6",
@@ -376,7 +382,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khórng"
         }
-      ]
+      ],
+      "enph": "kraduuk siikhroong"
     },
     {
       "id": "w_55_7",
@@ -427,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lang"
         }
-      ]
+      ],
+      "enph": "kraduuk sanlang"
     },
     {
       "id": "w_55_8",
@@ -478,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "éu"
         }
-      ]
+      ],
+      "enph": "kraduuk ban eeu"
     },
     {
       "id": "w_55_9",
@@ -521,7 +530,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "bá"
         }
-      ]
+      ],
+      "enph": "luuk sabaa"
     },
     {
       "id": "w_55_10",
@@ -548,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káj"
         }
-      ]
+      ],
+      "enph": "raang kaai"
     },
     {
       "id": "w_55_11",
@@ -575,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "sen phom"
     },
     {
       "id": "w_55_12",
@@ -602,7 +614,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "bai naa"
     },
     {
       "id": "w_55_13",
@@ -621,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "paak"
     },
     {
       "id": "w_55_14",
@@ -640,7 +654,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháng"
         }
-      ]
+      ],
+      "enph": "khaang"
     },
     {
       "id": "w_55_15",
@@ -659,7 +674,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khó"
         }
-      ]
+      ],
+      "enph": "khoo"
     },
     {
       "id": "w_55_16",
@@ -702,7 +718,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dúak"
         }
-      ]
+      ],
+      "enph": "luuk kraduuak"
     },
     {
       "id": "w_55_17",
@@ -737,7 +754,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "bá"
         }
-      ]
+      ],
+      "enph": "lai / baa"
     },
     {
       "id": "w_55_18",
@@ -756,7 +774,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "kheen"
     },
     {
       "id": "w_55_19",
@@ -783,7 +802,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "ton kheen"
     }
   ],
   "sentences": [
@@ -800,7 +820,8 @@
         "แขน",
         "หัก",
         "ครับ"
-      ]
+      ],
+      "enph": "kraduuk kheen hak khrap"
     },
     {
       "id": "s_55_1",
@@ -816,7 +837,8 @@
         "เอกซเรย์",
         "กระดูกสันหลัง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "khun moo ja eekotree kraduuk sanlang kha"
     },
     {
       "id": "s_55_2",
@@ -833,7 +855,8 @@
         "ให้",
         "กระดูก",
         "แข็งแรง"
-      ]
+      ],
+      "enph": "duum nom chuai hai kraduuk kheeng reeng"
     },
     {
       "id": "s_55_3",
@@ -851,7 +874,8 @@
         "ป้องกัน",
         "สมอง",
         "ครับ"
-      ]
+      ],
+      "enph": "kralook siisa poong kan samoong khrap"
     },
     {
       "id": "s_55_4",
@@ -868,7 +892,8 @@
         "เข่า",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan puat khoo khau maak kha"
     }
   ]
 }

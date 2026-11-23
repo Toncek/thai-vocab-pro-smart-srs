@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "ak kcha raa"
     },
     {
       "id": "w_21_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "aj"
         }
-      ]
+      ],
+      "enph": "ai maai muuan"
     },
     {
       "id": "w_21_2",
@@ -76,7 +78,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kajn"
         }
-      ]
+      ],
+      "enph": "klai"
     },
     {
       "id": "w_21_3",
@@ -95,7 +98,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khajn"
         }
-      ]
+      ],
+      "enph": "khrai"
     },
     {
       "id": "w_21_4",
@@ -114,7 +118,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khajn"
         }
-      ]
+      ],
+      "enph": "khrai"
     },
     {
       "id": "w_21_5",
@@ -133,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džaj"
         }
-      ]
+      ],
+      "enph": "jai"
     },
     {
       "id": "w_21_6",
@@ -152,7 +158,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čaj"
         }
-      ]
+      ],
+      "enph": "chai"
     },
     {
       "id": "w_21_7",
@@ -171,7 +178,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čaj"
         }
-      ]
+      ],
+      "enph": "chai"
     },
     {
       "id": "w_21_8",
@@ -190,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "daj"
         }
-      ]
+      ],
+      "enph": "dai"
     },
     {
       "id": "w_21_9",
@@ -209,7 +218,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "taj"
         }
-      ]
+      ],
+      "enph": "tai"
     },
     {
       "id": "w_21_10",
@@ -228,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "nai"
     },
     {
       "id": "w_21_11",
@@ -247,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "baj"
         }
-      ]
+      ],
+      "enph": "bai"
     },
     {
       "id": "w_21_12",
@@ -266,7 +278,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "baj"
         }
-      ]
+      ],
+      "enph": "bai"
     },
     {
       "id": "w_21_13",
@@ -285,7 +298,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "fai"
     },
     {
       "id": "w_21_14",
@@ -304,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jaj"
         }
-      ]
+      ],
+      "enph": "yai"
     },
     {
       "id": "w_21_15",
@@ -339,7 +354,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phaj"
         }
-      ]
+      ],
+      "enph": "sa phai"
     },
     {
       "id": "w_21_16",
@@ -358,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "saj"
         }
-      ]
+      ],
+      "enph": "sai"
     },
     {
       "id": "w_21_17",
@@ -377,7 +394,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "saj"
         }
-      ]
+      ],
+      "enph": "sai"
     },
     {
       "id": "w_21_18",
@@ -396,7 +414,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "haj"
         }
-      ]
+      ],
+      "enph": "hai"
     },
     {
       "id": "w_21_19",
@@ -415,7 +434,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jaj"
         }
-      ]
+      ],
+      "enph": "yai"
     }
   ],
   "sentences": [
@@ -434,7 +454,8 @@
         "อยู่",
         "ใกล้",
         "แม่น้ำ"
-      ]
+      ],
+      "enph": "baan lang nii mai yuu klai mee naam"
     },
     {
       "id": "s_21_1",
@@ -449,7 +470,8 @@
         "มี",
         "น้ำใจ",
         "มาก"
-      ]
+      ],
+      "enph": "khon thai mii naam jai maak"
     },
     {
       "id": "s_21_2",
@@ -465,7 +487,8 @@
         "ใน",
         "กล่อง",
         "ใหญ่"
-      ]
+      ],
+      "enph": "waang wai nai kloong yai"
     },
     {
       "id": "s_21_3",
@@ -480,7 +503,8 @@
         "อยาก",
         "ไป",
         "บ้าง"
-      ]
+      ],
+      "enph": "khrai yaak pai baang"
     },
     {
       "id": "s_21_4",
@@ -494,7 +518,8 @@
         "ใส่",
         "เสื้อ",
         "สีขาว"
-      ]
+      ],
+      "enph": "sai suua sii khaau"
     }
   ]
 }

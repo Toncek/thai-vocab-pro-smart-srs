@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lók"
         }
-      ]
+      ],
+      "enph": "look"
     },
     {
       "id": "w_77_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "thuuak khau"
     },
     {
       "id": "w_77_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kí"
         }
-      ]
+      ],
+      "enph": "thuuak khau rokkii"
     },
     {
       "id": "w_77_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "thuuak khau eendiis"
     },
     {
       "id": "w_77_4",
@@ -202,7 +206,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "thuuak khau eelp"
     },
     {
       "id": "w_77_5",
@@ -253,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "la"
         }
-      ]
+      ],
+      "enph": "thuuak khau yuuraan"
     },
     {
       "id": "w_77_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "laj"
         }
-      ]
+      ],
+      "enph": "thuuak khau himaalai"
     },
     {
       "id": "w_77_7",
@@ -355,7 +362,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ráj"
         }
-      ]
+      ],
+      "enph": "thalee saai"
     },
     {
       "id": "w_77_8",
@@ -430,7 +438,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rá"
         }
-      ]
+      ],
+      "enph": "thalee saai saahaaraa"
     },
     {
       "id": "w_77_9",
@@ -521,7 +530,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lý"
         }
-      ]
+      ],
+      "enph": "thalee saai ruup eel khaalii"
     },
     {
       "id": "w_77_10",
@@ -548,7 +558,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "mee naam"
     },
     {
       "id": "w_77_11",
@@ -607,7 +618,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pí"
         }
-      ]
+      ],
+      "enph": "meenaam miissiissiippii"
     },
     {
       "id": "w_77_12",
@@ -666,7 +678,8 @@
           "tone_mark": "",
           "transcribed_syllable": "són"
         }
-      ]
+      ],
+      "enph": "meenaam ameson"
     },
     {
       "id": "w_77_13",
@@ -717,7 +730,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bo"
         }
-      ]
+      ],
+      "enph": "meenaam daanuup"
     },
     {
       "id": "w_77_14",
@@ -752,7 +766,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "najn"
         }
-      ]
+      ],
+      "enph": "meenaam naai"
     },
     {
       "id": "w_77_15",
@@ -803,7 +818,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "meenaam naijee"
     },
     {
       "id": "w_77_16",
@@ -846,7 +862,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kó"
         }
-      ]
+      ],
+      "enph": "meenaam khongkoo"
     },
     {
       "id": "w_77_17",
@@ -889,7 +906,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thu"
         }
-      ]
+      ],
+      "enph": "meenaam sinthu"
     },
     {
       "id": "w_77_18",
@@ -932,7 +950,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "meenaam khongkhaa"
     },
     {
       "id": "w_77_19",
@@ -967,7 +986,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "meenaam khoong"
     }
   ],
   "sentences": [
@@ -985,7 +1005,8 @@
         "สูง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "thuuak khau himaalai suung maak khrap"
     },
     {
       "id": "s_77_1",
@@ -1001,7 +1022,8 @@
         "ทาง",
         "ทิศตะวันออก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phra aathit khun thaang thit tawan ook kha"
     },
     {
       "id": "s_77_2",
@@ -1017,7 +1039,8 @@
         "ไหลผ่าน",
         "หลาย",
         "ประเทศ"
-      ]
+      ],
+      "enph": "meenaam khoong lai phaan laai pratheet"
     },
     {
       "id": "s_77_3",
@@ -1033,7 +1056,8 @@
         "มาจาก",
         "ทิศเหนือ",
         "ครับ"
-      ]
+      ],
+      "enph": "lom naau phat maa jaak thit nuua khrap"
     },
     {
       "id": "s_77_4",
@@ -1050,7 +1074,8 @@
         "ไป",
         "ทางทิศใต้",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rao kam lang mung naa pai thaang thit tai kha"
     }
   ]
 }

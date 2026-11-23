@@ -163,6 +163,51 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
     );
   }
 
+  Widget _buildPhoneticDisplay(
+    String lang, {
+    required double primaryFontSize,
+    required double primaryHeight,
+    required Color primaryColor,
+    required double secondaryFontSize,
+    FontWeight? primaryFontWeight,
+  }) {
+    final primaryPhonetic = AppTexts.wordPhonetic(lang, widget.word);
+    final secondaryPhonetic = primaryPhonetic == widget.word.skph
+        ? widget.word.czph
+        : widget.word.skph;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          primaryPhonetic,
+          style: TextStyle(
+            fontSize: primaryFontSize,
+            height: primaryHeight,
+            fontWeight: primaryFontWeight,
+            color: primaryColor,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        if (!AppTexts.isEnglish(lang) &&
+            lang != 'th' &&
+            secondaryPhonetic.isNotEmpty &&
+            secondaryPhonetic != primaryPhonetic) ...[
+          const SizedBox(height: 8),
+          Text(
+            secondaryPhonetic,
+            style: TextStyle(
+              fontSize: secondaryFontSize,
+              fontStyle: FontStyle.italic,
+              color: context.themeTextSecondary,
+              height: 1.2,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ],
+    );
+  }
+
   Widget _buildFront() {
     final lang = ref.watch(languageProvider);
     final String skText = widget.word.sk;
@@ -213,38 +258,21 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                                 color: context.themePrimary.withValues(alpha: 0.3)),
                           ),
                           child: Text(
-                            AppTexts.showHint(ref.watch(languageProvider)),
+                            AppTexts.showHint(lang),
                             style: TextStyle(
                                 color: context.themePrimary,
                                 fontWeight: FontWeight.bold),
                           ),
                         ),
                       )
-                    else ...[
-                      Text(
-                        widget.word.czph,
-                        style: TextStyle(
-                          fontSize: 28,
-                          color: context.themeTextSecondary,
-                          height: 1.5,
-                        ),
-                        textAlign: TextAlign.center,
+                    else
+                      _buildPhoneticDisplay(
+                        lang,
+                        primaryFontSize: 28,
+                        primaryHeight: 1.5,
+                        primaryColor: context.themeTextSecondary,
+                        secondaryFontSize: 18,
                       ),
-                      if (widget.word.skph.isNotEmpty &&
-                          widget.word.skph != widget.word.czph) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.word.skph,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontStyle: FontStyle.italic,
-                            color: context.themeTextSecondary,
-                            height: 1.2,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
-                    ],
                     const SizedBox(height: 24),
                     SyllableXRayWidget(word: widget.word),
                     const SizedBox(height: 48),
@@ -346,13 +374,13 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
   }
 
   Widget _buildBack() {
+    final lang = ref.watch(languageProvider);
     final settings = ref.watch(appSettingsStateProvider).value;
     final isReverse = settings?.reverseCardDirection ?? false;
     final showPhonetics = settings?.showPhoneticsInGames ?? true;
     final shouldHidePhonetics = !showPhonetics || (widget.stage ?? 0) >= 3;
 
     if (isReverse) {
-      final lang = ref.watch(languageProvider);
       final String skText = widget.word.sk;
       final String czText = widget.word.cz;
       final primaryText =
@@ -423,38 +451,21 @@ class _FlashcardWidgetState extends ConsumerState<FlashcardWidget>
                               color: context.themePrimary.withValues(alpha: 0.3)),
                         ),
                         child: Text(
-                          AppTexts.showHint(ref.watch(languageProvider)),
+                          AppTexts.showHint(lang),
                           style: TextStyle(
                               color: context.themePrimary, fontWeight: FontWeight.bold),
                         ),
                       ),
                     )
-                  else ...[
-                    Text(
-                      widget.word.czph,
-                      style: TextStyle(
-                        fontSize: 48,
-                        height: 1.2,
-                        fontWeight: FontWeight.bold,
-                        color: context.themePrimary,
-                      ),
-                      textAlign: TextAlign.center,
+                  else
+                    _buildPhoneticDisplay(
+                      lang,
+                      primaryFontSize: 48,
+                      primaryHeight: 1.2,
+                      primaryColor: context.themePrimary,
+                      primaryFontWeight: FontWeight.bold,
+                      secondaryFontSize: 20,
                     ),
-                    if (widget.word.skph.isNotEmpty &&
-                        widget.word.skph != widget.word.czph) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        widget.word.skph,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontStyle: FontStyle.italic,
-                          color: context.themeTextSecondary,
-                          height: 1.2,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ],
                   const SizedBox(height: 24),
                   Text(
                     widget.word.th,

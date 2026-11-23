@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "hoong noon"
     },
     {
       "id": "w_32_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyang"
         }
-      ]
+      ],
+      "enph": "tiiyang"
     },
     {
       "id": "w_32_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyang"
         }
-      ]
+      ],
+      "enph": "huua tiiyang"
     },
     {
       "id": "w_32_3",
@@ -95,7 +98,8 @@
           "tone_mark": "",
           "transcribed_syllable": "món"
         }
-      ]
+      ],
+      "enph": "moon"
     },
     {
       "id": "w_32_4",
@@ -122,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "món"
         }
-      ]
+      ],
+      "enph": "plook moon"
     },
     {
       "id": "w_32_5",
@@ -165,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "phaa phuu thiinoon"
     },
     {
       "id": "w_32_6",
@@ -192,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "thii noon"
     },
     {
       "id": "w_32_7",
@@ -219,7 +226,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "hom"
         }
-      ]
+      ],
+      "enph": "phaa hom"
     },
     {
       "id": "w_32_8",
@@ -254,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyang"
         }
-      ]
+      ],
+      "enph": "phaa khlum tiiyang"
     },
     {
       "id": "w_32_9",
@@ -297,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyang"
         }
-      ]
+      ],
+      "enph": "to hua tiiyang"
     },
     {
       "id": "w_32_10",
@@ -340,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pluk"
         }
-      ]
+      ],
+      "enph": "naalikaa pluk"
     },
     {
       "id": "w_32_11",
@@ -391,7 +402,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "khoom fai tang to"
     },
     {
       "id": "w_32_12",
@@ -426,7 +438,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "tuu suua phaa"
     },
     {
       "id": "w_32_13",
@@ -453,7 +466,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "ee"
     },
     {
       "id": "w_32_14",
@@ -480,7 +494,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "to"
     },
     {
       "id": "w_32_15",
@@ -523,7 +538,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "péng"
         }
-      ]
+      ],
+      "enph": "to khruuang peeng"
     },
     {
       "id": "w_32_16",
@@ -582,7 +598,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "péng"
         }
-      ]
+      ],
+      "enph": "kau ii to khruuang peeng"
     },
     {
       "id": "w_32_17",
@@ -617,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džok"
         }
-      ]
+      ],
+      "enph": "krajok"
     },
     {
       "id": "w_32_18",
@@ -652,7 +670,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čú"
         }
-      ]
+      ],
+      "enph": "kloong thit chuu"
     },
     {
       "id": "w_32_19",
@@ -671,7 +690,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pérng"
         }
-      ]
+      ],
+      "enph": "preeng"
     }
   ],
   "sentences": [
@@ -690,7 +710,8 @@
         "กว้าง",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "tiiyang noon khoong chan kwaang maak kha"
     },
     {
       "id": "s_32_1",
@@ -707,7 +728,8 @@
         "ใบ",
         "ใหม่",
         "ครับ"
-      ]
+      ],
+      "enph": "chan yaak dai moon bai mai khrap"
     },
     {
       "id": "s_32_2",
@@ -722,7 +744,8 @@
         "นี้",
         "อุ่น",
         "มาก"
-      ]
+      ],
+      "enph": "phaa hom nii un maak"
     },
     {
       "id": "s_32_3",
@@ -738,7 +761,8 @@
         "ก่อน",
         "นอน",
         "นะคะ"
-      ]
+      ],
+      "enph": "pit khoom fai koon noon na kha"
     },
     {
       "id": "s_32_4",
@@ -755,7 +779,8 @@
         "หก",
         "โมง",
         "เช้า"
-      ]
+      ],
+      "enph": "naalikaa pluk dang toon hok moong chau"
     }
   ]
 }

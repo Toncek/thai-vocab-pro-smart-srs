@@ -54,7 +54,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bot"
         }
-      ]
+      ],
+      "enph": "san thaan, bup bot"
     },
     {
       "id": "w_17_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "le"
     },
     {
       "id": "w_17_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kap"
         }
-      ]
+      ],
+      "enph": "kap"
     },
     {
       "id": "w_17_3",
@@ -119,7 +122,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "té"
         }
-      ]
+      ],
+      "enph": "tee"
     },
     {
       "id": "w_17_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rü"
         }
-      ]
+      ],
+      "enph": "ruu"
     },
     {
       "id": "w_17_5",
@@ -157,7 +162,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "vá"
         }
-      ]
+      ],
+      "enph": "waa"
     },
     {
       "id": "w_17_6",
@@ -184,7 +190,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "dooi mai"
     },
     {
       "id": "w_17_7",
@@ -203,7 +210,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "vén"
         }
-      ]
+      ],
+      "enph": "ween"
     },
     {
       "id": "w_17_8",
@@ -230,7 +238,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "té"
         }
-      ]
+      ],
+      "enph": "ween tee"
     },
     {
       "id": "w_17_9",
@@ -257,7 +266,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "vén"
         }
-      ]
+      ],
+      "enph": "yok ween"
     },
     {
       "id": "w_17_10",
@@ -276,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džák"
         }
-      ]
+      ],
+      "enph": "jaak"
     },
     {
       "id": "w_17_11",
@@ -295,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "nai"
     },
     {
       "id": "w_17_12",
@@ -322,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "phaai nai"
     },
     {
       "id": "w_17_13",
@@ -341,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bon"
         }
-      ]
+      ],
+      "enph": "bon"
     },
     {
       "id": "w_17_14",
@@ -360,7 +374,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "taj"
         }
-      ]
+      ],
+      "enph": "tai"
     },
     {
       "id": "w_17_15",
@@ -379,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "thii"
     },
     {
       "id": "w_17_16",
@@ -398,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thit"
         }
-      ]
+      ],
+      "enph": "thit"
     },
     {
       "id": "w_17_17",
@@ -417,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tám"
         }
-      ]
+      ],
+      "enph": "thaam"
     },
     {
       "id": "w_17_18",
@@ -436,7 +454,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tháng"
         }
-      ]
+      ],
+      "enph": "thaang"
     },
     {
       "id": "w_17_19",
@@ -455,7 +474,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "duaj"
         }
-      ]
+      ],
+      "enph": "duuai"
     }
   ],
   "sentences": [
@@ -471,7 +491,8 @@
         "ชา",
         "และ",
         "กาแฟ"
-      ]
+      ],
+      "enph": "chaa le kaafee"
     },
     {
       "id": "s_17_1",
@@ -487,7 +508,8 @@
         "แต่",
         "ไม่มี",
         "เวลา"
-      ]
+      ],
+      "enph": "yaak pai tee mai mii welaa"
     },
     {
       "id": "s_17_2",
@@ -502,7 +524,8 @@
         "ร้อน",
         "หรือ",
         "เย็น"
-      ]
+      ],
+      "enph": "kaafee roon ruu yen"
     },
     {
       "id": "s_17_3",
@@ -517,7 +540,8 @@
         "ไว้",
         "บน",
         "โต๊ะ"
-      ]
+      ],
+      "enph": "waang wai bon to"
     },
     {
       "id": "s_17_4",
@@ -531,7 +555,8 @@
         "อยู่",
         "ใน",
         "ห้อง"
-      ]
+      ],
+      "enph": "yuu nai hoong"
     }
   ]
 }

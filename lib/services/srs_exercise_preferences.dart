@@ -29,6 +29,7 @@ extension SrsExerciseTypeExtension on SrsExerciseType {
       case 'czph':
         return cz;
       case 'en':
+      case 'enph':
         return en;
       case 'sk':
       case 'skph':

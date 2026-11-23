@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káj"
         }
-      ]
+      ],
+      "enph": "raang kaai"
     },
     {
       "id": "w_8_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "húa"
         }
-      ]
+      ],
+      "enph": "huua"
     },
     {
       "id": "w_8_2",
@@ -68,7 +70,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "taa"
     },
     {
       "id": "w_8_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hú"
         }
-      ]
+      ],
+      "enph": "huu"
     },
     {
       "id": "w_8_4",
@@ -114,7 +118,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múk"
         }
-      ]
+      ],
+      "enph": "jamuuk"
     },
     {
       "id": "w_8_5",
@@ -133,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "paak"
     },
     {
       "id": "w_8_6",
@@ -152,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "fan"
     },
     {
       "id": "w_8_7",
@@ -171,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "phom"
     },
     {
       "id": "w_8_8",
@@ -190,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mü"
         }
-      ]
+      ],
+      "enph": "muu"
     },
     {
       "id": "w_8_9",
@@ -209,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "kheen"
     },
     {
       "id": "w_8_10",
@@ -228,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "khaa"
     },
     {
       "id": "w_8_11",
@@ -247,7 +258,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "thaau"
     },
     {
       "id": "w_8_12",
@@ -266,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džep"
         }
-      ]
+      ],
+      "enph": "jep"
     },
     {
       "id": "w_8_13",
@@ -285,7 +298,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
-      ]
+      ],
+      "enph": "puai"
     },
     {
       "id": "w_8_14",
@@ -304,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "yaa"
     },
     {
       "id": "w_8_15",
@@ -323,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mó"
         }
-      ]
+      ],
+      "enph": "moo"
     },
     {
       "id": "w_8_16",
@@ -366,7 +382,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "roong phayaabaan"
     },
     {
       "id": "w_8_17",
@@ -385,7 +402,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "núaj"
         }
-      ]
+      ],
+      "enph": "nuuai"
     },
     {
       "id": "w_8_18",
@@ -412,7 +430,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phón"
         }
-      ]
+      ],
+      "enph": "phak phoon"
     },
     {
       "id": "w_8_19",
@@ -439,7 +458,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "dii khun"
     }
   ],
   "sentences": [
@@ -455,7 +475,8 @@
         "ผม",
         "เจ็บ",
         "หัว"
-      ]
+      ],
+      "enph": "phom jep huua"
     },
     {
       "id": "s_8_1",
@@ -468,7 +489,8 @@
       "segments": [
         "ฉัน",
         "ป่วย"
-      ]
+      ],
+      "enph": "chan puai"
     },
     {
       "id": "s_8_2",
@@ -481,7 +503,8 @@
       "segments": [
         "ไปหา",
         "หมอ"
-      ]
+      ],
+      "enph": "pai haa moo"
     },
     {
       "id": "s_8_3",
@@ -495,7 +518,8 @@
         "โรงพยาบาล",
         "อยู่",
         "ไหน"
-      ]
+      ],
+      "enph": "roong phayaabaan yuu nai"
     },
     {
       "id": "s_8_4",
@@ -508,7 +532,8 @@
       "segments": [
         "กิน",
         "ยา"
-      ]
+      ],
+      "enph": "kin yaa"
     },
     {
       "id": "s_8_5",
@@ -522,7 +547,8 @@
         "ตา",
         "ของ",
         "เขา"
-      ]
+      ],
+      "enph": "taa khoong khau"
     },
     {
       "id": "s_8_6",
@@ -535,7 +561,8 @@
       "segments": [
         "เจ็บ",
         "ฟัน"
-      ]
+      ],
+      "enph": "jep fan"
     },
     {
       "id": "s_8_7",
@@ -549,7 +576,8 @@
         "ผม",
         "เหนื่อย",
         "มาก"
-      ]
+      ],
+      "enph": "phom nuuai maak"
     },
     {
       "id": "s_8_8",
@@ -562,7 +590,8 @@
       "segments": [
         "พักผ่อน",
         "หน่อย"
-      ]
+      ],
+      "enph": "phak phoon nooi"
     },
     {
       "id": "s_8_9",
@@ -575,7 +604,8 @@
       "segments": [
         "ดีขึ้น",
         "ไหม"
-      ]
+      ],
+      "enph": "dii khun mai"
     }
   ]
 }

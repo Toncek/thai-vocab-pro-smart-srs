@@ -232,10 +232,10 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
                         child: Row(
                           children: [
-                            const Flexible(
+                            Flexible(
                               child: Text(
-                                '🇹🇭 Thajčina',
-                                style: TextStyle(
+                                AppTexts.adventureMapTitle(lang),
+                                style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold),
                                 overflow: TextOverflow.ellipsis,
@@ -245,7 +245,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                               IconButton(
                                 icon: const Icon(Icons.people_alt_rounded,
                                     color: Colors.teal, size: 20),
-                                tooltip: 'Postavy',
+                                tooltip: AppTexts.charactersTooltip(lang),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(
                                     minWidth: 32, minHeight: 32),
@@ -341,9 +341,9 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        const Text(
-                                          'Spomienková ozvena',
-                                          style: TextStyle(
+                                        Text(
+                                          AppTexts.memoryEchoTitle(lang),
+                                          style: const TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.purple,
                                               fontSize: 13),
@@ -375,8 +375,8 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 12, vertical: 8),
                                     ),
-                                    child: const Text('Oživiť',
-                                        style: TextStyle(fontSize: 12)),
+                                    child: Text(AppTexts.reviveButton(lang),
+                                        style: const TextStyle(fontSize: 12)),
                                   ),
                                 ],
                               ),
@@ -528,41 +528,32 @@ class _ActRegionBanner extends StatelessWidget {
     }
 
     final hasProgress = actCompletedNodes > 0 && actCompletedNodes < totalNodes;
+    final isCompleted = totalNodes > 0 && actCompletedNodes >= totalNodes;
     final String buttonLabel;
-    if (hasProgress) {
+    if (isCompleted) {
       switch (lang) {
         case 'th':
-          buttonLabel = 'ต่อ';
+          buttonLabel = 'เล่นซ้ำ';
           break;
         case 'cs':
         case 'cz':
-          buttonLabel = 'Pokračovat';
+        case 'czph':
+          buttonLabel = 'Znovu';
           break;
         case 'en':
-          buttonLabel = 'Continue';
+        case 'enph':
+          buttonLabel = 'Replay';
           break;
         case 'sk':
+        case 'skph':
         default:
-          buttonLabel = 'Pokračovať';
+          buttonLabel = 'Znova';
           break;
       }
+    } else if (hasProgress) {
+      buttonLabel = AppTexts.continueButton(lang);
     } else {
-      switch (lang) {
-        case 'th':
-          buttonLabel = 'เริ่ม';
-          break;
-        case 'cs':
-        case 'cz':
-          buttonLabel = 'Začít';
-          break;
-        case 'en':
-          buttonLabel = 'Start';
-          break;
-        case 'sk':
-        default:
-          buttonLabel = 'Začať';
-          break;
-      }
+      buttonLabel = AppTexts.startButton(lang);
     }
 
     return Container(
@@ -598,7 +589,7 @@ class _ActRegionBanner extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        'Akt ${act.order}',
+                        AppTexts.actLabel(lang, act.order),
                         style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 12,
@@ -691,24 +682,14 @@ class _AdventureChapterNode extends StatelessWidget {
 
     if (isLocked) {
       final lang = ref.read(languageProvider);
-      final msg = lang == 'en'
-          ? 'Complete node $nodeIndex to unlock this minigame.'
-          : (lang == 'cz'
-              ? 'Dokončete uzel $nodeIndex pro odemknutí tohoto cvičení.'
-              : 'Dokončite uzol $nodeIndex pre odomknutie tohto cvičenia.');
-      onLockedNodeTap?.call(msg);
+      onLockedNodeTap?.call(AppTexts.completeNodeToUnlock(lang, nodeIndex));
       return;
     }
 
     final access = ref.read(chapterAccessServiceProvider);
     if (!access.canAccess(item.chapter.id, access.currentUserTier)) {
       final lang = ref.read(languageProvider);
-      final msg = lang == 'en'
-          ? 'This chapter is locked.'
-          : (lang == 'cz'
-              ? 'Tato kapitola je uzamčena.'
-              : 'Táto kapitola je uzamknutá.');
-      onLockedNodeTap?.call(msg);
+      onLockedNodeTap?.call(AppTexts.chapterLockedMessage(lang));
       return;
     }
 
@@ -786,7 +767,7 @@ class _AdventureChapterNode extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            '${item.chapter.id}. ${item.chapter.name}',
+                            '${item.chapter.id}. ${AppTexts.chapterTitle(item.chapter.id, item.chapter.name, lang)}',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,

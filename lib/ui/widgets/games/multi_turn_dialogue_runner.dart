@@ -308,10 +308,8 @@ class _MultiTurnDialogueRunnerState
       final speakerName = isKamzik
           ? 'Kamzík'
           : (npc?.displayName.forLocale(lang) ?? line.speakerId);
-      final phonetic =
-          (lang == 'sk' || lang == 'skph') ? line.skph : line.czph;
-      final translation =
-          lang == 'sk' ? line.sk : (lang == 'en' ? line.en : line.cz);
+      final phonetic = line.phoneticForLocale(lang);
+      final translation = AppTexts.primaryText(lang, line.sk, line.cz, line.en);
 
       bubbles.add(
         Padding(
@@ -486,9 +484,8 @@ class _MultiTurnDialogueRunnerState
         ? 'Kamzík'
         : (npc?.displayName.forLocale(lang) ?? line.speakerId);
 
-    final phonetic = (lang == 'sk' || lang == 'skph') ? line.skph : line.czph;
-    final translation =
-        lang == 'sk' ? line.sk : (lang == 'en' ? line.en : line.cz);
+    final phonetic = line.phoneticForLocale(lang);
+    final translation = AppTexts.primaryText(lang, line.sk, line.cz, line.en);
 
     return Card(
       elevation: 2,
@@ -669,11 +666,9 @@ class _MultiTurnDialogueRunnerState
             const SizedBox(height: 12),
             ...choices.map((choice) {
               final isSelected = _selectedChoice?.id == choice.id;
-              final phonetic =
-                  (lang == 'sk' || lang == 'skph') ? choice.skph : choice.czph;
-              final translation = lang == 'sk'
-                  ? choice.sk
-                  : (lang == 'en' ? choice.en : choice.cz);
+              final phonetic = choice.phoneticForLocale(lang);
+              final translation =
+                  AppTexts.primaryText(lang, choice.sk, choice.cz, choice.en);
 
               return Padding(
                 padding: const EdgeInsets.only(bottom: 8.0),
@@ -793,6 +788,7 @@ String _hideTranslationText(String lang) {
     case 'czph':
       return 'Skrýt překlad';
     case 'en':
+    case 'enph':
       return 'Hide translation';
     case 'th':
       return 'ซ่อนคำแปล';
@@ -810,6 +806,7 @@ String _showTranslationText(String lang) {
     case 'czph':
       return 'Ukázat překlad';
     case 'en':
+    case 'enph':
       return 'Show translation';
     case 'th':
       return 'แสดงคำแปล';

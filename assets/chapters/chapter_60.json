@@ -62,7 +62,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "kaan raksaa phayaabaan"
     },
     {
       "id": "w_60_1",
@@ -97,7 +98,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khaj"
         }
-      ]
+      ],
+      "enph": "tiiyang khon khai"
     },
     {
       "id": "w_60_2",
@@ -132,7 +134,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "phaa khloong kheen"
     },
     {
       "id": "w_60_3",
@@ -167,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jan"
         }
-      ]
+      ],
+      "enph": "maai kham yan"
     },
     {
       "id": "w_60_4",
@@ -186,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fúak"
         }
-      ]
+      ],
+      "enph": "fuuak"
     },
     {
       "id": "w_60_5",
@@ -205,7 +210,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "yaa"
     },
     {
       "id": "w_60_6",
@@ -240,7 +246,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "yaa kee wat"
     },
     {
       "id": "w_60_7",
@@ -275,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "yaa yoot taa"
     },
     {
       "id": "w_60_8",
@@ -310,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "min"
         }
-      ]
+      ],
+      "enph": "witamin"
     },
     {
       "id": "w_60_9",
@@ -337,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sún"
         }
-      ]
+      ],
+      "enph": "kheepsuun"
     },
     {
       "id": "w_60_10",
@@ -364,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "met"
         }
-      ]
+      ],
+      "enph": "yaa met"
     },
     {
       "id": "w_60_11",
@@ -391,7 +402,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thá"
         }
-      ]
+      ],
+      "enph": "yaa thaa"
     },
     {
       "id": "w_60_12",
@@ -450,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "yaa pathichiiwanaa"
     },
     {
       "id": "w_60_13",
@@ -485,7 +498,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khaj"
         }
-      ]
+      ],
+      "enph": "yaa lot khai"
     },
     {
       "id": "w_60_14",
@@ -520,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "puat"
         }
-      ]
+      ],
+      "enph": "yaa kee puat"
     },
     {
       "id": "w_60_15",
@@ -555,7 +570,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jój"
         }
-      ]
+      ],
+      "enph": "yaa chuuai yooi"
     },
     {
       "id": "w_60_16",
@@ -582,7 +598,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džín"
         }
-      ]
+      ],
+      "enph": "yaa jiin"
     }
   ],
   "sentences": [
@@ -604,7 +621,8 @@
         "หมด",
         "นะ",
         "ครับ"
-      ]
+      ],
+      "enph": "toong kin yaa kee akseep hai mot na khrap"
     },
     {
       "id": "s_60_1",
@@ -619,7 +637,8 @@
         "ยาแก้ปวด",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "mii yaa kee puat mai kha"
     },
     {
       "id": "s_60_2",
@@ -636,7 +655,8 @@
         "ละ",
         "สอง",
         "ครั้ง"
-      ]
+      ],
+      "enph": "thaa yaa nii wan la soong khrang"
     },
     {
       "id": "s_60_3",
@@ -653,7 +673,8 @@
         "ก่อน",
         "อาหารเช้า",
         "ค่ะ"
-      ]
+      ],
+      "enph": "yaa nii kin koon aahaan chaao kha"
     },
     {
       "id": "s_60_4",
@@ -668,7 +689,8 @@
         "อยู่",
         "ตรงไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "raan khaai yaa yuu trong nai khrap"
     }
   ]
 }

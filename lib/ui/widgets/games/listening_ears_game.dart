@@ -144,9 +144,7 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
       correctAns = widget.word.th;
     }
 
-    final phonetic = widget.word.skph.isNotEmpty
-        ? widget.word.skph
-        : widget.word.czph;
+    final phonetic = AppTexts.wordPhonetic(lang, widget.word);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -186,9 +184,11 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                           onPressed: () => _playAudio(rate: 1.0),
                         ),
                         Text(
-                          lang == 'cz'
+                          (lang == 'cz' || lang == 'cs' || lang == 'czph')
                               ? 'Normální'
-                              : (lang == 'en' ? 'Normal' : 'Normálne'),
+                              : (AppTexts.isEnglish(lang)
+                                  ? 'Normal'
+                                  : 'Normálne'),
                           style: TextStyle(
                             fontSize: 12,
                             color: context.themeTextSecondary,
@@ -207,9 +207,11 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                           onPressed: () => _playAudio(rate: 0.6),
                         ),
                         Text(
-                          lang == 'cz'
+                          (lang == 'cz' || lang == 'cs' || lang == 'czph')
                               ? 'Pomalu'
-                              : (lang == 'en' ? 'Slow' : 'Pomaly'),
+                              : (AppTexts.isEnglish(lang)
+                                  ? 'Slow'
+                                  : 'Pomaly'),
                           style: TextStyle(
                             fontSize: 12,
                             color: context.themeTextSecondary,
@@ -238,9 +240,9 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
-                              lang == 'cz'
+                              (lang == 'cz' || lang == 'cs' || lang == 'czph')
                                   ? 'Zvuk není k dispozici – použijte nápovědu:'
-                                  : (lang == 'en'
+                                  : (AppTexts.isEnglish(lang)
                                       ? 'Audio unavailable – hint:'
                                       : 'Zvuk nie je dostupný – zobrazená nápoveda:'),
                               style: const TextStyle(
@@ -262,9 +264,9 @@ class _ListeningEarsGameState extends ConsumerState<ListeningEarsGame> {
                     icon: const Icon(Icons.lightbulb_outline, size: 20),
                     label: Text(
                       _showHint
-                          ? (lang == 'cz'
+                          ? ((lang == 'cz' || lang == 'cs' || lang == 'czph')
                               ? 'Skrýt nápovědu'
-                              : (lang == 'en'
+                              : (AppTexts.isEnglish(lang)
                                   ? 'Hide hint'
                                   : 'Skryť nápovedu'))
                           : AppTexts.showHint(lang),

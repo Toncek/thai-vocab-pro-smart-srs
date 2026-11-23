@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dý"
         }
-      ]
+      ],
+      "enph": "sawat dii"
     },
     {
       "id": "w_1_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrap"
         }
-      ]
+      ],
+      "enph": "khrap"
     },
     {
       "id": "w_1_2",
@@ -84,7 +86,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "kha"
     },
     {
       "id": "w_1_3",
@@ -111,7 +114,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "khoop khun"
     },
     {
       "id": "w_1_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thót"
         }
-      ]
+      ],
+      "enph": "khoo thoot"
     },
     {
       "id": "w_1_5",
@@ -173,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "mai pen rai"
     },
     {
       "id": "w_1_6",
@@ -200,7 +206,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "kón"
         }
-      ]
+      ],
+      "enph": "laa koon"
     },
     {
       "id": "w_1_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "sabaai dii mai"
     },
     {
       "id": "w_1_8",
@@ -278,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dý"
         }
-      ]
+      ],
+      "enph": "sabaai dii"
     },
     {
       "id": "w_1_9",
@@ -337,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džak"
         }
-      ]
+      ],
+      "enph": "yin dii thii dai ruu jak"
     },
     {
       "id": "w_1_10",
@@ -356,7 +366,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čaj"
         }
-      ]
+      ],
+      "enph": "chai"
     },
     {
       "id": "w_1_11",
@@ -383,7 +394,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čaj"
         }
-      ]
+      ],
+      "enph": "mai chai"
     },
     {
       "id": "w_1_12",
@@ -418,7 +430,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "phop kan mai"
     },
     {
       "id": "w_1_13",
@@ -453,7 +466,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dý"
         }
-      ]
+      ],
+      "enph": "chook dii"
     },
     {
       "id": "w_1_14",
@@ -472,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čan"
         }
-      ]
+      ],
+      "enph": "chan"
     },
     {
       "id": "w_1_15",
@@ -491,7 +506,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "phom"
     },
     {
       "id": "w_1_16",
@@ -510,7 +526,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khun"
         }
-      ]
+      ],
+      "enph": "khun"
     },
     {
       "id": "w_1_17",
@@ -529,7 +546,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "khau"
     },
     {
       "id": "w_1_18",
@@ -548,7 +566,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rao"
         }
-      ]
+      ],
+      "enph": "rao"
     },
     {
       "id": "w_1_19",
@@ -567,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phop"
         }
-      ]
+      ],
+      "enph": "phop"
     }
   ],
   "sentences": [
@@ -582,7 +602,8 @@
       "segments": [
         "สวัสดี",
         "ครับ"
-      ]
+      ],
+      "enph": "sawat dii khrap"
     },
     {
       "id": "s_1_1",
@@ -595,7 +616,8 @@
       "segments": [
         "สวัสดี",
         "ค่ะ"
-      ]
+      ],
+      "enph": "sawat dii kha"
     },
     {
       "id": "s_1_2",
@@ -608,7 +630,8 @@
       "segments": [
         "ขอบคุณ",
         "ครับ"
-      ]
+      ],
+      "enph": "khoop khun khrap"
     },
     {
       "id": "s_1_3",
@@ -622,7 +645,8 @@
         "สบายดี",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "sabaai dii mai khrap"
     },
     {
       "id": "s_1_4",
@@ -636,7 +660,8 @@
         "ฉัน",
         "สบายดี",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan sabaai dii kha"
     },
     {
       "id": "s_1_5",
@@ -650,7 +675,8 @@
         "ผม",
         "สบายดี",
         "ครับ"
-      ]
+      ],
+      "enph": "phom sabaai dii khrap"
     },
     {
       "id": "s_1_6",
@@ -666,7 +692,8 @@
         "ได้",
         "รู้จัก",
         "ครับ"
-      ]
+      ],
+      "enph": "yin dii thii dai ruu jak khrap"
     },
     {
       "id": "s_1_7",
@@ -679,7 +706,8 @@
       "segments": [
         "ขอโทษ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "khoo thoot kha"
     },
     {
       "id": "s_1_8",
@@ -692,7 +720,8 @@
       "segments": [
         "ไม่เป็นไร",
         "ครับ"
-      ]
+      ],
+      "enph": "mai pen rai khrap"
     },
     {
       "id": "s_1_9",
@@ -706,7 +735,8 @@
         "พบกัน",
         "ใหม่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phop kan mai kha"
     }
   ]
 }

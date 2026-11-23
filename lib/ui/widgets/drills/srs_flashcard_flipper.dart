@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/models/word_extension.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 enum ReviewRating { again, hard, good, easy }
 
@@ -33,6 +35,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
 
   late Widget _frontFace;
   late Widget _backFace;
+  String? _lastLang;
 
   @override
   void initState() {
@@ -81,6 +84,11 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
+    if (_lastLang != null && _lastLang != lang) {
+      _buildFaces();
+    }
+    _lastLang = lang;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -118,6 +126,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
   }
 
   Widget _buildFrontFace(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     final syllables = widget.word.parsedSyllables;
     final service = ScriptCurriculumService();
     final consonantMap = {
@@ -158,7 +167,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
                 final toneClass = consonantMap[initChar] ?? '';
                 if (toneClass.isEmpty) return const SizedBox.shrink();
 
-                return _buildClassBadge(context, toneClass);
+                return _buildClassBadge(context, toneClass, lang);
               }).toList(),
             ),
           ],
@@ -167,15 +176,30 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
     );
   }
 
-  Widget _buildClassBadge(BuildContext context, String toneClass) {
+  Widget _buildClassBadge(
+      BuildContext context, String toneClass, String lang) {
     Color classColor;
     final tc = toneClass.toLowerCase();
+    String label = toneClass;
     if (tc == 'mid' || tc == 'stredná' || tc == 'střední') {
       classColor = Colors.green.shade600;
+      if (AppTexts.isEnglish(lang) || lang == 'th') {
+        label = AppTexts.toneClassMid(lang);
+      } else if (lang == 'cs' || lang == 'cz' || lang == 'czph') {
+        label = 'střední';
+      }
     } else if (tc == 'high' || tc == 'vysoká') {
       classColor = Colors.orange.shade600;
+      if (AppTexts.isEnglish(lang) || lang == 'th') {
+        label = AppTexts.toneClassHigh(lang);
+      }
     } else if (tc == 'low' || tc == 'nízka' || tc == 'nízká') {
       classColor = Colors.blue.shade600;
+      if (AppTexts.isEnglish(lang) || lang == 'th') {
+        label = AppTexts.toneClassLow(lang);
+      } else if (lang == 'cs' || lang == 'cz' || lang == 'czph') {
+        label = 'nízká';
+      }
     } else {
       classColor = context.themePrimary;
     }
@@ -188,7 +212,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
         border: Border.all(color: classColor.withValues(alpha: 0.5)),
       ),
       child: Text(
-        toneClass,
+        label,
         style: TextStyle(
           color: classColor,
           fontWeight: FontWeight.bold,
@@ -199,6 +223,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
   }
 
   Widget _buildBackFace(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -224,9 +249,7 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    widget.word.czph.isNotEmpty
-                        ? widget.word.czph
-                        : widget.word.skph,
+                    AppTexts.wordPhonetic(lang, widget.word),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 32,
@@ -236,25 +259,41 @@ class _SrsFlashcardFlipperState extends ConsumerState<SrsFlashcardFlipper>
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    widget.word.sk,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: context.themeTextPrimary,
-                    ),
-                  ),
-                  if (widget.word.en.isNotEmpty) ...[
-                    const SizedBox(height: 8),
+                  if (AppTexts.isEnglish(lang) || lang == 'th')
                     Text(
-                      widget.word.en,
+                      AppTexts.primaryText(
+                        lang,
+                        widget.word.sk,
+                        widget.word.cz,
+                        widget.word.en,
+                      ),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 18,
-                        fontStyle: FontStyle.italic,
-                        color: context.themeTextSecondary,
+                        fontSize: 24,
+                        color: context.themeTextPrimary,
+                      ),
+                    )
+                  else ...[
+                    Text(
+                      widget.word.sk,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 24,
+                        color: context.themeTextPrimary,
                       ),
                     ),
+                    if (widget.word.en.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.word.en,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontStyle: FontStyle.italic,
+                          color: context.themeTextSecondary,
+                        ),
+                      ),
+                    ],
                   ],
                 ],
               ),

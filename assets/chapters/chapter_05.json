@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hán"
         }
-      ]
+      ],
+      "enph": "aahaan"
     },
     {
       "id": "w_5_1",
@@ -49,7 +50,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "naam"
     },
     {
       "id": "w_5_2",
@@ -68,7 +70,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "khaau"
     },
     {
       "id": "w_5_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kin"
         }
-      ]
+      ],
+      "enph": "kin"
     },
     {
       "id": "w_5_4",
@@ -106,7 +110,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "dúm"
         }
-      ]
+      ],
+      "enph": "duum"
     },
     {
       "id": "w_5_5",
@@ -133,7 +138,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rój"
         }
-      ]
+      ],
+      "enph": "arooi"
     },
     {
       "id": "w_5_6",
@@ -152,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phet"
         }
-      ]
+      ],
+      "enph": "phet"
     },
     {
       "id": "w_5_7",
@@ -171,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ván"
         }
-      ]
+      ],
+      "enph": "waan"
     },
     {
       "id": "w_5_8",
@@ -190,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khem"
         }
-      ]
+      ],
+      "enph": "khem"
     },
     {
       "id": "w_5_9",
@@ -209,7 +218,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "príau"
         }
-      ]
+      ],
+      "enph": "priyao"
     },
     {
       "id": "w_5_10",
@@ -228,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mú"
         }
-      ]
+      ],
+      "enph": "muu"
     },
     {
       "id": "w_5_11",
@@ -247,7 +258,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "kaj"
         }
-      ]
+      ],
+      "enph": "kai"
     },
     {
       "id": "w_5_12",
@@ -266,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }
-      ]
+      ],
+      "enph": "plaa"
     },
     {
       "id": "w_5_13",
@@ -285,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phak"
         }
-      ]
+      ],
+      "enph": "phak"
     },
     {
       "id": "w_5_14",
@@ -312,7 +326,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "phonlamaai"
     },
     {
       "id": "w_5_15",
@@ -339,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fé"
         }
-      ]
+      ],
+      "enph": "kaafee"
     },
     {
       "id": "w_5_16",
@@ -358,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čá"
         }
-      ]
+      ],
+      "enph": "chaa"
     },
     {
       "id": "w_5_17",
@@ -377,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hiu"
         }
-      ]
+      ],
+      "enph": "hyu"
     },
     {
       "id": "w_5_18",
@@ -396,7 +414,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "im"
         }
-      ]
+      ],
+      "enph": "im"
     },
     {
       "id": "w_5_19",
@@ -431,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hán"
         }
-      ]
+      ],
+      "enph": "raan aahaan"
     }
   ],
   "sentences": [
@@ -446,7 +466,8 @@
       "segments": [
         "ฉัน",
         "หิวข้าว"
-      ]
+      ],
+      "enph": "chan hyu khaau"
     },
     {
       "id": "s_5_1",
@@ -460,7 +481,8 @@
         "อาหาร",
         "อร่อย",
         "มาก"
-      ]
+      ],
+      "enph": "aahaan arooi maak"
     },
     {
       "id": "s_5_2",
@@ -475,7 +497,8 @@
         "ไม่",
         "กิน",
         "เผ็ด"
-      ]
+      ],
+      "enph": "phom mai kin phet"
     },
     {
       "id": "s_5_3",
@@ -489,7 +512,8 @@
         "ขอ",
         "น้ำ",
         "ครับ"
-      ]
+      ],
+      "enph": "khoo naam khrap"
     },
     {
       "id": "s_5_4",
@@ -503,7 +527,8 @@
         "ฉัน",
         "ชอบ",
         "ผลไม้"
-      ]
+      ],
+      "enph": "chan choop phonlamaai"
     },
     {
       "id": "s_5_5",
@@ -516,7 +541,8 @@
       "segments": [
         "กาแฟ",
         "ร้อน"
-      ]
+      ],
+      "enph": "kaafee roon"
     },
     {
       "id": "s_5_6",
@@ -530,7 +556,8 @@
         "กินข้าว",
         "กับ",
         "ไก่"
-      ]
+      ],
+      "enph": "kin khaau kap kai"
     },
     {
       "id": "s_5_7",
@@ -544,7 +571,8 @@
         "ปลา",
         "อร่อย",
         "ไหม"
-      ]
+      ],
+      "enph": "plaa arooi mai"
     },
     {
       "id": "s_5_8",
@@ -558,7 +586,8 @@
         "ผม",
         "อิ่ม",
         "แล้ว"
-      ]
+      ],
+      "enph": "phom im leeu"
     },
     {
       "id": "s_5_9",
@@ -571,7 +600,8 @@
       "segments": [
         "ไป",
         "ร้านอาหาร"
-      ]
+      ],
+      "enph": "pai raan aahaan"
     }
   ]
 }

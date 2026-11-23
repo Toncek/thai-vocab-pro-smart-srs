@@ -73,11 +73,12 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
     }
 
     if (mounted) {
+      final lang = ref.read(languageProvider);
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Spomienka osviežená!'),
-          duration: Duration(seconds: 1),
+        SnackBar(
+          content: Text(AppTexts.memoryRefreshed(lang)),
+          duration: const Duration(seconds: 1),
         ),
       );
     }
@@ -98,9 +99,7 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
       widget.word.cz,
       widget.word.en,
     );
-    final phonetic = lang == 'sk'
-        ? (widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph)
-        : (widget.word.czph.isNotEmpty ? widget.word.czph : widget.word.skph);
+    final phonetic = AppTexts.wordPhonetic(lang, widget.word);
 
     return Container(
       decoration: BoxDecoration(
@@ -132,7 +131,7 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Spomienková ozvena',
+                    AppTexts.memoryEchoTitle(lang),
                     style: GoogleFonts.sarabun(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -152,7 +151,7 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                         Border.all(color: Colors.red.withValues(alpha: 0.3)),
                   ),
                   child: Text(
-                    'Chyby: ${widget.progress.lapseCount}',
+                    AppTexts.lapsesCountLabel(lang, widget.progress.lapseCount),
                     style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -183,7 +182,10 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        '${npc.displayName.forLocale(lang)}: „Pamätáš si ešte toto slovo? Často nám uniká...“',
+                        AppTexts.memoryEchoNpcPrompt(
+                          lang,
+                          npc.displayName.forLocale(lang),
+                        ),
                         style: TextStyle(
                           fontSize: 13,
                           fontStyle: FontStyle.italic,
@@ -226,9 +228,9 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text('Odhaliť význam',
+                child: Text(AppTexts.revealMeaning(lang),
                     style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                        const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               ),
             ] else ...[
               const SizedBox(height: 8),
@@ -252,10 +254,10 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Ako si si spomenul?',
+              Text(
+                AppTexts.howWellDidYouRemember(lang),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.grey),
+                style: const TextStyle(fontSize: 13, color: Colors.grey),
               ),
               const SizedBox(height: 10),
               Wrap(
@@ -263,10 +265,10 @@ class _MemoryEchoSheetState extends ConsumerState<MemoryEchoSheet> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _ratingButton(0, 'Znovu', Colors.red),
-                  _ratingButton(2, 'Ťažké', Colors.orange),
-                  _ratingButton(3, 'Dobre', Colors.blue),
-                  _ratingButton(4, 'Ľahké', Colors.green),
+                  _ratingButton(0, AppTexts.ratingAgain(lang), Colors.red),
+                  _ratingButton(2, AppTexts.ratingHard(lang), Colors.orange),
+                  _ratingButton(3, AppTexts.ratingOk(lang), Colors.blue),
+                  _ratingButton(4, AppTexts.ratingEasy(lang), Colors.green),
                 ],
               ),
             ],

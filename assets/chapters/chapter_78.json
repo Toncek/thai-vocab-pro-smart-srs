@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "jang wat"
     },
     {
       "id": "w_78_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rin"
         }
-      ]
+      ],
+      "enph": "amnaat jareen"
     },
     {
       "id": "w_78_2",
@@ -108,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "aang thong"
     },
     {
       "id": "w_78_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "ayuthayaa"
     },
     {
       "id": "w_78_4",
@@ -170,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thép"
         }
-      ]
+      ],
+      "enph": "krung theep"
     },
     {
       "id": "w_78_5",
@@ -213,7 +218,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "burii ram"
     },
     {
       "id": "w_78_6",
@@ -264,7 +270,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rá"
         }
-      ]
+      ],
+      "enph": "chachengsao"
     },
     {
       "id": "w_78_7",
@@ -291,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nát"
         }
-      ]
+      ],
+      "enph": "chai naat"
     },
     {
       "id": "w_78_8",
@@ -326,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mi"
         }
-      ]
+      ],
+      "enph": "chayaphuumi"
     },
     {
       "id": "w_78_9",
@@ -369,7 +378,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "jantha burii"
     },
     {
       "id": "w_78_10",
@@ -396,7 +406,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "chiang mai"
     },
     {
       "id": "w_78_11",
@@ -423,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ráj"
         }
-      ]
+      ],
+      "enph": "chiang raai"
     },
     {
       "id": "w_78_12",
@@ -458,7 +470,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ri"
         }
-      ]
+      ],
+      "enph": "chon burii"
     },
     {
       "id": "w_78_13",
@@ -485,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phon"
         }
-      ]
+      ],
+      "enph": "chum phon"
     },
     {
       "id": "w_78_14",
@@ -520,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thu"
         }
-      ]
+      ],
+      "enph": "kaalasinthu"
     },
     {
       "id": "w_78_15",
@@ -555,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phet"
         }
-      ]
+      ],
+      "enph": "kampheeng pheet"
     },
     {
       "id": "w_78_16",
@@ -598,7 +614,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "kaanjana burii"
     },
     {
       "id": "w_78_17",
@@ -625,7 +642,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kén"
         }
-      ]
+      ],
+      "enph": "khon keen"
     },
     {
       "id": "w_78_18",
@@ -660,7 +678,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "bí"
         }
-      ]
+      ],
+      "enph": "krabii"
     },
     {
       "id": "w_78_19",
@@ -687,7 +706,8 @@
           "tone_mark": "",
           "transcribed_syllable": "páng"
         }
-      ]
+      ],
+      "enph": "lampaang"
     }
   ],
   "sentences": [
@@ -706,7 +726,8 @@
         "ที่",
         "สวยงาม",
         "ครับ"
-      ]
+      ],
+      "enph": "chiang mai pen muuang thii suai ngaam khrap"
     },
     {
       "id": "s_78_1",
@@ -723,7 +744,8 @@
         "จังหวัด",
         "ขอนแก่น",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan keet thii jang wat khoon keen kha"
     },
     {
       "id": "s_78_2",
@@ -739,7 +761,8 @@
         "ไปเที่ยว",
         "ภูเก็ต",
         "พรุ่งนี้"
-      ]
+      ],
+      "enph": "rao ja pai thiiyau phuuket phrung nii"
     },
     {
       "id": "s_78_3",
@@ -757,7 +780,8 @@
         "หลาย",
         "ชั่วโมง",
         "ครับ"
-      ]
+      ],
+      "enph": "khap rot pai chon burii chai welaa laai chuua moong khrap"
     },
     {
       "id": "s_78_4",
@@ -774,7 +798,8 @@
         "อร่อย",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "aahaan thalee thii rayong arooi maak kha"
     }
   ]
 }

@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lá"
         }
-      ]
+      ],
+      "enph": "welaa"
     },
     {
       "id": "w_20_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "naalikaa"
     },
     {
       "id": "w_20_2",
@@ -92,7 +94,8 @@
           "tone_mark": "",
           "transcribed_syllable": "móng"
         }
-      ]
+      ],
+      "enph": "chuua moong"
     },
     {
       "id": "w_20_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "naathii"
     },
     {
       "id": "w_20_4",
@@ -154,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "winaathii"
     },
     {
       "id": "w_20_5",
@@ -181,7 +186,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nung"
         }
-      ]
+      ],
+      "enph": "tii nung"
     },
     {
       "id": "w_20_6",
@@ -208,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "tii soong"
     },
     {
       "id": "w_20_7",
@@ -235,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "tii saam"
     },
     {
       "id": "w_20_8",
@@ -262,7 +270,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "tii sii"
     },
     {
       "id": "w_20_9",
@@ -289,7 +298,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "há"
         }
-      ]
+      ],
+      "enph": "tii haa"
     },
     {
       "id": "w_20_10",
@@ -324,7 +334,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "hok moong chau"
     },
     {
       "id": "w_20_11",
@@ -359,7 +370,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "jet moong chau"
     },
     {
       "id": "w_20_12",
@@ -394,7 +406,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "paeet moong chau"
     },
     {
       "id": "w_20_13",
@@ -429,7 +442,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "kau moong chau"
     },
     {
       "id": "w_20_14",
@@ -464,7 +478,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "sip moong chau"
     },
     {
       "id": "w_20_15",
@@ -507,7 +522,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čao"
         }
-      ]
+      ],
+      "enph": "sip et moong chau"
     },
     {
       "id": "w_20_16",
@@ -534,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ga"
         }
-      ]
+      ],
+      "enph": "thiiyang"
     },
     {
       "id": "w_20_17",
@@ -561,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "móng"
         }
-      ]
+      ],
+      "enph": "baai moong"
     },
     {
       "id": "w_20_18",
@@ -596,7 +614,8 @@
           "tone_mark": "",
           "transcribed_syllable": "móng"
         }
-      ]
+      ],
+      "enph": "baai soong moong"
     },
     {
       "id": "w_20_19",
@@ -631,7 +650,8 @@
           "tone_mark": "",
           "transcribed_syllable": "móng"
         }
-      ]
+      ],
+      "enph": "baai saam moong"
     }
   ],
   "sentences": [
@@ -649,7 +669,8 @@
         "เก้า",
         "โมง",
         "เช้า"
-      ]
+      ],
+      "enph": "toon nii welaa kau moong chau"
     },
     {
       "id": "s_20_1",
@@ -663,7 +684,8 @@
         "เจอกัน",
         "ตอน",
         "เที่ยง"
-      ]
+      ],
+      "enph": "jee kan toon thiiyang"
     },
     {
       "id": "s_20_2",
@@ -677,7 +699,8 @@
         "เครื่องบิน",
         "ออก",
         "กี่โมง"
-      ]
+      ],
+      "enph": "khruuang bin ook kii moong"
     },
     {
       "id": "s_20_3",
@@ -693,7 +716,8 @@
         "นาที",
         "จะ",
         "ถึง"
-      ]
+      ],
+      "enph": "iik sip haa naathii ja thuung"
     },
     {
       "id": "s_20_4",
@@ -708,7 +732,8 @@
         "เปิด",
         "ตอน",
         "สองทุ่ม"
-      ]
+      ],
+      "enph": "raan peet toon soong thum"
     }
   ]
 }

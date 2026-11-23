@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+
 class SyllableBreakdown {
   final String rawSyllable;
   final String initialConsonant;
@@ -42,6 +44,18 @@ class SyllableBreakdown {
   String get vowelExplanation => isImplicitVowel
       ? (vowelPattern.contains("'o'") ? "skryté 'o'" : "skryté 'a'")
       : "";
+
+  String transcribedFor(String lang) =>
+      AppTexts.isEnglish(lang) || lang == 'th'
+          ? AppTexts.toEnglishPhonetic(transcribedSyllable)
+          : transcribedSyllable;
+
+  String localizedVowelExplanation(String lang) {
+    if (isImplicitVowel && (AppTexts.isEnglish(lang) || lang == 'th')) {
+      return vowelPattern.contains("'o'") ? "implicit 'o'" : "implicit 'a'";
+    }
+    return vowelExplanation;
+  }
 
   bool get isLiveSyllable {
     // Ends in stop sound k/p/t -> Kham Taai

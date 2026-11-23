@@ -62,7 +62,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "kaan raksaa phayaabaan"
     },
     {
       "id": "w_56_1",
@@ -105,7 +106,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "roong phayaabaan"
     },
     {
       "id": "w_56_2",
@@ -132,7 +134,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "phaneek taa"
     },
     {
       "id": "w_56_3",
@@ -183,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ma"
         }
-      ]
+      ],
+      "enph": "phaneek sanyakam"
     },
     {
       "id": "w_56_4",
@@ -234,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ma"
         }
-      ]
+      ],
+      "enph": "phaneek aayurakam"
     },
     {
       "id": "w_56_5",
@@ -293,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vét"
         }
-      ]
+      ],
+      "enph": "phaneek suutinaariiweet"
     },
     {
       "id": "w_56_6",
@@ -344,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ma"
         }
-      ]
+      ],
+      "enph": "phaneek thantakam"
     },
     {
       "id": "w_56_7",
@@ -387,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "phaneek rook phyuu nang"
     },
     {
       "id": "w_56_8",
@@ -414,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dek"
         }
-      ]
+      ],
+      "enph": "phaneek dek"
     },
     {
       "id": "w_56_9",
@@ -481,7 +490,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "téng"
         }
-      ]
+      ],
+      "enph": "phaneek sanyakam tokteeng"
     },
     {
       "id": "w_56_10",
@@ -532,7 +542,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múk"
         }
-      ]
+      ],
+      "enph": "phaneek huu, khoo, jamuuk"
     },
     {
       "id": "w_56_11",
@@ -607,7 +618,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "phaneek rookthaangdeen patsaawa"
     },
     {
       "id": "w_56_12",
@@ -666,7 +678,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "phaneek prasaat withayaa"
     },
     {
       "id": "w_56_13",
@@ -701,7 +714,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tat"
         }
-      ]
+      ],
+      "enph": "kaanphaatat"
     },
     {
       "id": "w_56_14",
@@ -736,7 +750,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rók"
         }
-      ]
+      ],
+      "enph": "hoong truat rook"
     },
     {
       "id": "w_56_15",
@@ -763,7 +778,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nyk"
         }
-      ]
+      ],
+      "enph": "khliinik"
     },
     {
       "id": "w_56_16",
@@ -814,7 +830,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pháp"
         }
-      ]
+      ],
+      "enph": "kaanprakan sukhaphaap"
     },
     {
       "id": "w_56_17",
@@ -873,7 +890,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "kaan raksaa phayaabaan"
     },
     {
       "id": "w_56_18",
@@ -924,7 +942,8 @@
           "tone_mark": "",
           "transcribed_syllable": "báj"
         }
-      ]
+      ],
+      "enph": "puai / maisabaai"
     },
     {
       "id": "w_56_19",
@@ -951,7 +970,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
-      ]
+      ],
+      "enph": "haai puai"
     }
   ],
   "sentences": [
@@ -971,7 +991,8 @@
         "ที่นี่",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "roong phayaabaan yuu klai jaak thii nii mai khrap"
     },
     {
       "id": "s_56_1",
@@ -990,7 +1011,8 @@
         "ที่",
         "โรงพยาบาล",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan ja pai yiiyam phuuan thii roong phayaabaan kha"
     },
     {
       "id": "s_56_2",
@@ -1007,7 +1029,8 @@
         "ห้อง",
         "ฉุกเฉิน",
         "ครับ"
-      ]
+      ],
+      "enph": "moo yuu nai hoong chukcheen khrap"
     },
     {
       "id": "s_56_3",
@@ -1021,7 +1044,8 @@
         "พยาบาล",
         "ใจ",
         "ดีมาก"
-      ]
+      ],
+      "enph": "phayaabaan jai dii maak"
     },
     {
       "id": "s_56_4",
@@ -1037,7 +1061,8 @@
         "ประวัติ",
         "ผู้ป่วย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "krunaa krook prawati phuu puai kha"
     }
   ]
 }

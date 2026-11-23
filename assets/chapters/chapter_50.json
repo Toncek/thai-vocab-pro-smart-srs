@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "kaan rot fai"
     },
     {
       "id": "w_50_1",
@@ -89,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "sathaanii rot fai"
     },
     {
       "id": "w_50_2",
@@ -124,7 +126,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "thii khaai tua"
     },
     {
       "id": "w_50_3",
@@ -183,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "taaraang weelaa deen rot"
     },
     {
       "id": "w_50_4",
@@ -234,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lá"
         }
-      ]
+      ],
+      "enph": "thaang khao chaanchalaa"
     },
     {
       "id": "w_50_5",
@@ -269,7 +274,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lá"
         }
-      ]
+      ],
+      "enph": "chaanchalaa"
     },
     {
       "id": "w_50_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "raang rot fai"
     },
     {
       "id": "w_50_7",
@@ -331,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "rot fai"
     },
     {
       "id": "w_50_8",
@@ -358,7 +366,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nung"
         }
-      ]
+      ],
+      "enph": "chan nuung"
     },
     {
       "id": "w_50_9",
@@ -385,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "chan soong"
     },
     {
       "id": "w_50_10",
@@ -412,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "chan saam"
     },
     {
       "id": "w_50_11",
@@ -439,7 +450,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "duan"
         }
-      ]
+      ],
+      "enph": "rot duan"
     },
     {
       "id": "w_50_12",
@@ -482,7 +494,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dá"
         }
-      ]
+      ],
+      "enph": "rot tham madaa"
     },
     {
       "id": "w_50_13",
@@ -509,7 +522,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "rot noon"
     },
     {
       "id": "w_50_14",
@@ -544,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bíjng"
         }
-      ]
+      ],
+      "enph": "rot sabiyang"
     },
     {
       "id": "w_50_15",
@@ -579,7 +594,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "rot sinkhaa"
     },
     {
       "id": "w_50_16",
@@ -606,7 +622,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "khabuan rot"
     },
     {
       "id": "w_50_17",
@@ -625,7 +642,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "tua"
     },
     {
       "id": "w_50_18",
@@ -652,7 +670,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "thii nang"
     },
     {
       "id": "w_50_19",
@@ -687,7 +706,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "phuu dooi saan"
     }
   ],
   "sentences": [
@@ -705,7 +725,8 @@
         "ไกล",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "sathaanii rot fai yuu klai mai khrap"
     },
     {
       "id": "s_50_1",
@@ -724,7 +745,8 @@
         "โมง",
         "เช้า",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rot fai ja ook welaa paeet moong chau kha"
     },
     {
       "id": "s_50_2",
@@ -741,7 +763,8 @@
         "ช่อง",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "suu tua rot fai thii choong nai khrap"
     },
     {
       "id": "s_50_3",
@@ -757,7 +780,8 @@
         "อยู่",
         "ทาง",
         "ซ้ายมือ"
-      ]
+      ],
+      "enph": "chaan chaalaa thii saam yuu thaang saai muu"
     },
     {
       "id": "s_50_4",
@@ -775,7 +799,8 @@
         "ตู้",
         "นอน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan choop nang rot fai tuu noon kha"
     }
   ]
 }

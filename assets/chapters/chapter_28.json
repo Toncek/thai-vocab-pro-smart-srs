@@ -22,7 +22,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "hóng"
         }
-      ]
+      ],
+      "enph": "hoong"
     },
     {
       "id": "w_28_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khék"
         }
-      ]
+      ],
+      "enph": "hoong rap kheek"
     },
     {
       "id": "w_28_2",
@@ -84,7 +86,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "suam"
         }
-      ]
+      ],
+      "enph": "hoong suuam"
     },
     {
       "id": "w_28_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "hoong sukhaa"
     },
     {
       "id": "w_28_4",
@@ -146,7 +150,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "hoong naam"
     },
     {
       "id": "w_28_5",
@@ -181,7 +186,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "hoong thaan khaau"
     },
     {
       "id": "w_28_6",
@@ -208,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
         }
-      ]
+      ],
+      "enph": "hoong khruua"
     },
     {
       "id": "w_28_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "hoong kep khong"
     },
     {
       "id": "w_28_8",
@@ -278,7 +286,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "lén"
         }
-      ]
+      ],
+      "enph": "hoong nang len"
     },
     {
       "id": "w_28_9",
@@ -313,7 +322,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sü"
         }
-      ]
+      ],
+      "enph": "hoong nangsuu"
     },
     {
       "id": "w_28_10",
@@ -348,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mut"
         }
-      ]
+      ],
+      "enph": "hoong samut"
     },
     {
       "id": "w_28_11",
@@ -375,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dek"
         }
-      ]
+      ],
+      "enph": "hoong dek"
     },
     {
       "id": "w_28_12",
@@ -402,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "hoong noon"
     },
     {
       "id": "w_28_13",
@@ -437,7 +450,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "hoong aapnaam"
     },
     {
       "id": "w_28_14",
@@ -464,7 +478,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dön"
         }
-      ]
+      ],
+      "enph": "thaang deen"
     }
   ],
   "sentences": [
@@ -482,7 +497,8 @@
         "อพาร์ตเมนต์",
         "อยู่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan chau aphaatmen yuu kha"
     },
     {
       "id": "s_28_1",
@@ -500,7 +516,8 @@
         "ชั้น",
         "ห้า",
         "ครับ"
-      ]
+      ],
+      "enph": "hoong phak khoong chan yuu chan haa khrap"
     },
     {
       "id": "s_28_2",
@@ -517,7 +534,8 @@
         "นี้",
         "เสีย",
         "บ่อย"
-      ]
+      ],
+      "enph": "lip nai tuk nii siiya booi"
     },
     {
       "id": "s_28_3",
@@ -534,7 +552,8 @@
         "กว้าง",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rabiiyang hoong chan kwaang maak kha"
     },
     {
       "id": "s_28_4",
@@ -551,7 +570,8 @@
         "ละ",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "khaa chau hoong duuan la thau rai khrap"
     }
   ]
 }

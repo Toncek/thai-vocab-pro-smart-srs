@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
 import 'package:thajcina/data/models/script_element.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class AlphabetOverviewSheet {
   static void show(BuildContext context) {
@@ -23,6 +25,7 @@ class AlphabetOverviewSheet {
             return Consumer(
               builder: (context, ref, _) {
                 final modulesAsync = ref.watch(scriptModulesProvider);
+                final lang = ref.watch(languageProvider);
 
                 return modulesAsync.when(
                   data: (curriculum) {
@@ -33,7 +36,7 @@ class AlphabetOverviewSheet {
                   },
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (e, st) => Center(child: Text('Error: $e')),
+                  error: (e, st) => Center(child: Text(AppTexts.mapError(lang, e))),
                 );
               },
             );
@@ -44,7 +47,7 @@ class AlphabetOverviewSheet {
   }
 }
 
-class _AlphabetOverviewContent extends StatelessWidget {
+class _AlphabetOverviewContent extends ConsumerWidget {
   final ScriptCurriculum curriculum;
   final ScrollController scrollController;
 
@@ -54,7 +57,8 @@ class _AlphabetOverviewContent extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
     return Column(
       children: [
         const SizedBox(height: 16),
@@ -68,7 +72,7 @@ class _AlphabetOverviewContent extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          'Thajská abeceda',
+          AppTexts.thaiAlphabet(lang),
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -81,10 +85,10 @@ class _AlphabetOverviewContent extends StatelessWidget {
             length: 2,
             child: Column(
               children: [
-                const TabBar(
+                TabBar(
                   tabs: [
-                    Tab(text: 'Spoluhlásky (44)'),
-                    Tab(text: 'Samohlásky (32)'),
+                    Tab(text: AppTexts.consonantsCount(lang, 44)),
+                    Tab(text: AppTexts.vowelsCount(lang, 32)),
                   ],
                 ),
                 Expanded(
@@ -93,14 +97,17 @@ class _AlphabetOverviewContent extends StatelessWidget {
                       _buildGrid(
                           context,
                           curriculum.consonants
-                              .map((c) =>
-                                  _GridItem(char: c.char, subtitle: c.name))
+                              .map((c) => _GridItem(
+                                  char: c.char, subtitle: c.localizedName(lang)))
                               .toList()),
                       _buildGrid(
                           context,
                           curriculum.vowels
                               .map((c) => _GridItem(
-                                  char: c.char, subtitle: c.transcription))
+                                  char: c.char,
+                                  subtitle: AppTexts.phoneticFor(lang,
+                                      skph: c.transcription,
+                                      czph: c.transcription)))
                               .toList()),
                     ],
                   ),

@@ -43,6 +43,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   Widget build(BuildContext context) {
     final stateAsync = ref.watch(smartStudyViewModelProvider);
     final viewModel = ref.read(smartStudyViewModelProvider.notifier);
+    final lang = ref.watch(languageProvider);
 
     return PopScope(
       canPop: false,
@@ -60,7 +61,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
             onPressed: () => _showSaveExitDialog(context),
           ),
           title: Text(
-            'Smart Study',
+            AppTexts.smartStudyTitle(lang),
             style: TextStyle(
               color: context.themeTextPrimary,
               fontSize: 16,
@@ -76,14 +77,14 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                   return IconButton(
                     icon: Icon(Icons.visibility_off,
                         color: context.themeTextSecondary),
-                    tooltip: 'Skryť',
+                    tooltip: AppTexts.hideTooltip(lang),
                     onPressed: () async {
                       await state.queueService?.skipAndHideCurrent(hide: true);
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Karta bola skrytá.'),
-                          duration: Duration(seconds: 2),
+                        SnackBar(
+                          content: Text(AppTexts.cardHiddenToast(lang)),
+                          duration: const Duration(seconds: 2),
                         ),
                       );
                       setState(() {});
@@ -100,7 +101,6 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
         body: stateAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (err, st) {
-            final lang = ref.watch(languageProvider);
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24.0),
@@ -153,7 +153,6 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
             final currentWord = currentItem.word;
             final isLandscape =
                 MediaQuery.of(context).orientation == Orientation.landscape;
-            final lang = ref.watch(languageProvider);
             final enabledExercises =
                 widget.enabledExercises ?? const {SrsExerciseType.anki};
             final stepIndex = queueService.stats.cardsStudied;
@@ -218,9 +217,9 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                                             borderRadius:
                                                 BorderRadius.circular(12),
                                           ),
-                                          child: const Text(
-                                            'Nové',
-                                            style: TextStyle(
+                                          child: Text(
+                                            AppTexts.newCards(lang),
+                                            style: const TextStyle(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 12,
@@ -358,15 +357,15 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
                             )
                           ],
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.local_fire_department,
+                            const Icon(Icons.local_fire_department,
                                 color: Colors.white),
-                            SizedBox(width: 8),
+                            const SizedBox(width: 8),
                             Text(
-                              'Ide ti to skvele!',
-                              style: TextStyle(
+                              AppTexts.doingGreatBanner(lang),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 16,
@@ -469,22 +468,21 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
   }
 
   Future<void> _showSaveExitDialog(BuildContext context) async {
+    final lang = ref.read(languageProvider);
     final exitResult = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Prerušiť opakovanie?'),
-        content: const Text(
-          'Môžeš uložiť svoj doterajší postup, alebo zahodiť zmeny a začať neskôr odznova.',
-        ),
+        title: Text(AppTexts.pauseReviewTitle(lang)),
+        content: Text(AppTexts.pauseReviewBody(lang)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop('cancel'),
-            child: const Text('Zrušiť'),
+            child: Text(AppTexts.cancel(lang)),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop('discard'),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Zahodiť zmeny'),
+            child: Text(AppTexts.discardChanges(lang)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(context).pop('save'),
@@ -495,7 +493,7 @@ class _SmartStudyScreenState extends ConsumerState<SmartStudyScreen> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
             ),
-            child: const Text('Uložiť a ukončiť'),
+            child: Text(AppTexts.saveAndExit(lang)),
           ),
         ],
       ),

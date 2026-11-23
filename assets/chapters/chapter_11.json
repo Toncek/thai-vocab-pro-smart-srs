@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lék"
         }
-      ]
+      ],
+      "enph": "tuua leek"
     },
     {
       "id": "w_11_1",
@@ -57,7 +58,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "suun"
     },
     {
       "id": "w_11_2",
@@ -76,7 +78,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nung"
         }
-      ]
+      ],
+      "enph": "nung"
     },
     {
       "id": "w_11_3",
@@ -95,7 +98,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "soong"
     },
     {
       "id": "w_11_4",
@@ -114,7 +118,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "saam"
     },
     {
       "id": "w_11_5",
@@ -133,7 +138,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "sii"
     },
     {
       "id": "w_11_6",
@@ -152,7 +158,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "há"
         }
-      ]
+      ],
+      "enph": "haa"
     },
     {
       "id": "w_11_7",
@@ -171,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hok"
         }
-      ]
+      ],
+      "enph": "hok"
     },
     {
       "id": "w_11_8",
@@ -190,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džet"
         }
-      ]
+      ],
+      "enph": "jet"
     },
     {
       "id": "w_11_9",
@@ -209,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pét"
         }
-      ]
+      ],
+      "enph": "paeet"
     },
     {
       "id": "w_11_10",
@@ -228,7 +238,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kao"
         }
-      ]
+      ],
+      "enph": "kau"
     },
     {
       "id": "w_11_11",
@@ -247,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sip"
         }
-      ]
+      ],
+      "enph": "sip"
     },
     {
       "id": "w_11_12",
@@ -274,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "et"
         }
-      ]
+      ],
+      "enph": "sip et"
     },
     {
       "id": "w_11_13",
@@ -301,7 +314,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "sip soong"
     },
     {
       "id": "w_11_14",
@@ -328,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sám"
         }
-      ]
+      ],
+      "enph": "sip saam"
     },
     {
       "id": "w_11_15",
@@ -355,7 +370,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sip"
         }
-      ]
+      ],
+      "enph": "yii sip"
     },
     {
       "id": "w_11_16",
@@ -390,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "et"
         }
-      ]
+      ],
+      "enph": "yii sip et"
     },
     {
       "id": "w_11_17",
@@ -425,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sóng"
         }
-      ]
+      ],
+      "enph": "yii sip soong"
     },
     {
       "id": "w_11_18",
@@ -452,7 +470,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sip"
         }
-      ]
+      ],
+      "enph": "saam sip"
     },
     {
       "id": "w_11_19",
@@ -471,7 +490,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rój"
         }
-      ]
+      ],
+      "enph": "rooi"
     }
   ],
   "sentences": [
@@ -488,7 +508,8 @@
         "สอง",
         "อัน",
         "ครับ"
-      ]
+      ],
+      "enph": "khoo soong an khrap"
     },
     {
       "id": "s_11_1",
@@ -502,7 +523,8 @@
         "ทั้งหมด",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "thang mot thau rai khrap"
     },
     {
       "id": "s_11_2",
@@ -517,7 +539,8 @@
         "ห้า",
         "คน",
         "ครับ"
-      ]
+      ],
+      "enph": "mii haa khon khrap"
     },
     {
       "id": "s_11_3",
@@ -532,7 +555,8 @@
         "หนึ่ง",
         "ถึง",
         "สิบ"
-      ]
+      ],
+      "enph": "nap nung thuung sip"
     },
     {
       "id": "s_11_4",
@@ -547,7 +571,8 @@
         "โทรศัพท์",
         "หมายเลข",
         "ศูนย์"
-      ]
+      ],
+      "enph": "bee thoorasap maaileek suun"
     }
   ]
 }

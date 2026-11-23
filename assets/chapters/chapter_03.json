@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "sii"
     },
     {
       "id": "w_3_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "déng"
         }
-      ]
+      ],
+      "enph": "sii deeng"
     },
     {
       "id": "w_3_2",
@@ -84,7 +86,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "sii naam ngoeen"
     },
     {
       "id": "w_3_3",
@@ -111,7 +114,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khiau"
         }
-      ]
+      ],
+      "enph": "sii khiiyau"
     },
     {
       "id": "w_3_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lúang"
         }
-      ]
+      ],
+      "enph": "sii luuang"
     },
     {
       "id": "w_3_5",
@@ -165,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dam"
         }
-      ]
+      ],
+      "enph": "sii dam"
     },
     {
       "id": "w_3_6",
@@ -192,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "sii khaau"
     },
     {
       "id": "w_3_7",
@@ -219,7 +226,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "som"
         }
-      ]
+      ],
+      "enph": "sii som"
     },
     {
       "id": "w_3_8",
@@ -254,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phú"
         }
-      ]
+      ],
+      "enph": "sii chomphuu"
     },
     {
       "id": "w_3_9",
@@ -281,7 +290,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "muang"
         }
-      ]
+      ],
+      "enph": "sii muang"
     },
     {
       "id": "w_3_10",
@@ -316,7 +326,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tán"
         }
-      ]
+      ],
+      "enph": "sii naam taan"
     },
     {
       "id": "w_3_11",
@@ -343,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "sii thau"
     },
     {
       "id": "w_3_12",
@@ -370,7 +382,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "sii faa"
     },
     {
       "id": "w_3_13",
@@ -389,7 +402,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čóp"
         }
-      ]
+      ],
+      "enph": "choop"
     },
     {
       "id": "w_3_14",
@@ -424,7 +438,8 @@
           "tone_mark": "",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "a rai"
     },
     {
       "id": "w_3_15",
@@ -443,7 +458,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "aon"
         }
-      ]
+      ],
+      "enph": "oon"
     },
     {
       "id": "w_3_16",
@@ -462,7 +478,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khém"
         }
-      ]
+      ],
+      "enph": "kheem"
     },
     {
       "id": "w_3_17",
@@ -481,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "suaj"
         }
-      ]
+      ],
+      "enph": "suai"
     },
     {
       "id": "w_3_18",
@@ -500,7 +518,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mák"
         }
-      ]
+      ],
+      "enph": "maak"
     },
     {
       "id": "w_3_19",
@@ -519,7 +538,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "súa"
         }
-      ]
+      ],
+      "enph": "suua"
     }
   ],
   "sentences": [
@@ -537,7 +557,8 @@
         "สี",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "khun choop sii a rai khrap"
     },
     {
       "id": "s_3_1",
@@ -552,7 +573,8 @@
         "ชอบ",
         "สีแดง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan choop sii deeng kha"
     },
     {
       "id": "s_3_2",
@@ -566,7 +588,8 @@
         "เขา",
         "ชอบ",
         "สีน้ำเงิน"
-      ]
+      ],
+      "enph": "khau choop sii naam ngoeen"
     },
     {
       "id": "s_3_3",
@@ -580,7 +603,8 @@
         "เสื้อ",
         "สี",
         "ขาว"
-      ]
+      ],
+      "enph": "suua sii khaau"
     },
     {
       "id": "s_3_4",
@@ -595,7 +619,8 @@
         "ดำ",
         "สวย",
         "มาก"
-      ]
+      ],
+      "enph": "sii dam suai maak"
     },
     {
       "id": "s_3_5",
@@ -610,7 +635,8 @@
         "ชอบ",
         "สี",
         "เขียว"
-      ]
+      ],
+      "enph": "phom choop sii khiiyau"
     },
     {
       "id": "s_3_6",
@@ -623,7 +649,8 @@
       "segments": [
         "เสื้อ",
         "สีเหลือง"
-      ]
+      ],
+      "enph": "suua sii luuang"
     },
     {
       "id": "s_3_7",
@@ -637,7 +664,8 @@
         "สีชมพู",
         "สวย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "sii chomphuu suai kha"
     },
     {
       "id": "s_3_8",
@@ -650,7 +678,8 @@
       "segments": [
         "สีส้ม",
         "อ่อน"
-      ]
+      ],
+      "enph": "sii som oon"
     },
     {
       "id": "s_3_9",
@@ -663,7 +692,8 @@
       "segments": [
         "สีเทา",
         "เข้ม"
-      ]
+      ],
+      "enph": "sii thau kheem"
     }
   ]
 }

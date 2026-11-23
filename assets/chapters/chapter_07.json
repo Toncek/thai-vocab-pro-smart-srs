@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "rot"
     },
     {
       "id": "w_7_1",
@@ -49,7 +50,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "mén"
         }
-      ]
+      ],
+      "enph": "rot mee"
     },
     {
       "id": "w_7_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "rot fai"
     },
     {
       "id": "w_7_3",
@@ -103,7 +106,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "theeksii"
     },
     {
       "id": "w_7_4",
@@ -130,7 +134,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "khruuang bin"
     },
     {
       "id": "w_7_5",
@@ -149,7 +154,8 @@
           "tone_mark": "",
           "transcribed_syllable": "paj"
         }
-      ]
+      ],
+      "enph": "pai"
     },
     {
       "id": "w_7_6",
@@ -168,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "má"
         }
-      ]
+      ],
+      "enph": "maa"
     },
     {
       "id": "w_7_7",
@@ -187,7 +194,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "sáj"
         }
-      ]
+      ],
+      "enph": "saai"
     },
     {
       "id": "w_7_8",
@@ -206,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "khwaa"
     },
     {
       "id": "w_7_9",
@@ -233,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "paj"
         }
-      ]
+      ],
+      "enph": "trong pai"
     },
     {
       "id": "w_7_10",
@@ -252,7 +262,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kajn"
         }
-      ]
+      ],
+      "enph": "klai"
     },
     {
       "id": "w_7_11",
@@ -271,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kajn"
         }
-      ]
+      ],
+      "enph": "klai"
     },
     {
       "id": "w_7_12",
@@ -298,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "thii nai"
     },
     {
       "id": "w_7_13",
@@ -317,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thnn"
         }
-      ]
+      ],
+      "enph": "thanon"
     },
     {
       "id": "w_7_14",
@@ -352,7 +366,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ný"
         }
-      ]
+      ],
+      "enph": "sathaanii"
     },
     {
       "id": "w_7_15",
@@ -387,7 +402,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "sanaam bin"
     },
     {
       "id": "w_7_16",
@@ -414,7 +430,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "khap rot"
     },
     {
       "id": "w_7_17",
@@ -433,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dön"
         }
-      ]
+      ],
+      "enph": "deen"
     },
     {
       "id": "w_7_18",
@@ -452,7 +470,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džót"
         }
-      ]
+      ],
+      "enph": "joot"
     },
     {
       "id": "w_7_19",
@@ -471,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tháng"
         }
-      ]
+      ],
+      "enph": "thaang"
     }
   ],
   "sentences": [
@@ -487,7 +507,8 @@
         "รถไฟ",
         "ไป",
         "ที่ไหน"
-      ]
+      ],
+      "enph": "rot fai pai thii nai"
     },
     {
       "id": "s_7_1",
@@ -502,7 +523,8 @@
         "อยู่",
         "ไกล",
         "ไหม"
-      ]
+      ],
+      "enph": "sanaam bin yuu klai mai"
     },
     {
       "id": "s_7_2",
@@ -516,7 +538,8 @@
         "สถานี",
         "อยู่",
         "ใกล้"
-      ]
+      ],
+      "enph": "sathaanii yuu klai"
     },
     {
       "id": "s_7_3",
@@ -529,7 +552,8 @@
       "segments": [
         "เลี้ยว",
         "ซ้าย"
-      ]
+      ],
+      "enph": "liyau saai"
     },
     {
       "id": "s_7_4",
@@ -542,7 +566,8 @@
       "segments": [
         "เลี้ยว",
         "ขวา"
-      ]
+      ],
+      "enph": "liyau khwaa"
     },
     {
       "id": "s_7_5",
@@ -556,7 +581,8 @@
         "เดิน",
         "ตรง",
         "ไป"
-      ]
+      ],
+      "enph": "deen trong pai"
     },
     {
       "id": "s_7_6",
@@ -569,7 +595,8 @@
       "segments": [
         "ผม",
         "ขับรถ"
-      ]
+      ],
+      "enph": "phom khap rot"
     },
     {
       "id": "s_7_7",
@@ -583,7 +610,8 @@
         "แท็กซี่",
         "มา",
         "แล้ว"
-      ]
+      ],
+      "enph": "theeksii maa leeu"
     },
     {
       "id": "s_7_8",
@@ -597,7 +625,8 @@
         "จอด",
         "ที่นี่",
         "ครับ"
-      ]
+      ],
+      "enph": "joot thii nii khrap"
     },
     {
       "id": "s_7_9",
@@ -610,7 +639,8 @@
       "segments": [
         "ไป",
         "รถเมล์"
-      ]
+      ],
+      "enph": "pai rot mee"
     }
   ]
 }

@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "raasii"
     },
     {
       "id": "w_25_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "sip soong naksat"
     },
     {
       "id": "w_25_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pa"
         }
-      ]
+      ],
+      "enph": "pii"
     },
     {
       "id": "w_25_3",
@@ -127,7 +130,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čuat"
         }
-      ]
+      ],
+      "enph": "pii chuat"
     },
     {
       "id": "w_25_4",
@@ -162,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lú"
         }
-      ]
+      ],
+      "enph": "pii chaluu"
     },
     {
       "id": "w_25_5",
@@ -189,7 +194,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khán"
         }
-      ]
+      ],
+      "enph": "pii khaan"
     },
     {
       "id": "w_25_6",
@@ -224,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "pii tho"
     },
     {
       "id": "w_25_7",
@@ -267,7 +274,8 @@
           "tone_mark": "",
           "transcribed_syllable": "róng"
         }
-      ]
+      ],
+      "enph": "pii maroong"
     },
     {
       "id": "w_25_8",
@@ -310,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "seng"
         }
-      ]
+      ],
+      "enph": "pii maseng"
     },
     {
       "id": "w_25_9",
@@ -345,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mia"
         }
-      ]
+      ],
+      "enph": "pii mamiiya"
     },
     {
       "id": "w_25_10",
@@ -388,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mé"
         }
-      ]
+      ],
+      "enph": "pii mamaee"
     },
     {
       "id": "w_25_11",
@@ -415,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vók"
         }
-      ]
+      ],
+      "enph": "pii wook"
     },
     {
       "id": "w_25_12",
@@ -450,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "pii rakaa"
     },
     {
       "id": "w_25_13",
@@ -469,7 +482,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pdžó"
         }
-      ]
+      ],
+      "enph": "pii joo"
     },
     {
       "id": "w_25_14",
@@ -496,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kun"
         }
-      ]
+      ],
+      "enph": "pii kun"
     },
     {
       "id": "w_25_15",
@@ -539,7 +554,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "jaka raasii"
     },
     {
       "id": "w_25_16",
@@ -582,7 +598,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "raasii meet"
     },
     {
       "id": "w_25_17",
@@ -625,7 +642,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sop"
         }
-      ]
+      ],
+      "enph": "raasii phruut sop"
     },
     {
       "id": "w_25_18",
@@ -668,7 +686,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thun"
         }
-      ]
+      ],
+      "enph": "raasii meethun"
     },
     {
       "id": "w_25_19",
@@ -711,7 +730,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kot"
         }
-      ]
+      ],
+      "enph": "raasii koorakot"
     }
   ],
   "sentences": [
@@ -729,7 +749,8 @@
         "ปี",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "khun keet pii a rai khrap"
     },
     {
       "id": "s_25_1",
@@ -744,7 +765,8 @@
         "เกิด",
         "ปีมะโรง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan keet pii maroong kha"
     },
     {
       "id": "s_25_2",
@@ -760,7 +782,8 @@
         "เป็น",
         "ปีเถาะ",
         "ครับ"
-      ]
+      ],
+      "enph": "pii nii pen pii tho khrap"
     },
     {
       "id": "s_25_3",
@@ -777,7 +800,8 @@
         "คือ",
         "อะไร",
         "คะ"
-      ]
+      ],
+      "enph": "naksat khoong khun khuu a rai kha"
     },
     {
       "id": "s_25_4",
@@ -793,7 +817,8 @@
         "ปีวอก",
         "ใจ",
         "ดีมาก"
-      ]
+      ],
+      "enph": "khon keet pii wook jai dii maak"
     }
   ]
 }

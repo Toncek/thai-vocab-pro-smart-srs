@@ -38,7 +38,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "len"
         }
-      ]
+      ],
+      "enph": "hoong nang len"
     },
     {
       "id": "w_30_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dán"
         }
-      ]
+      ],
+      "enph": "pheedaan"
     },
     {
       "id": "w_30_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "faa phanang"
     },
     {
       "id": "w_30_3",
@@ -119,7 +122,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mán"
         }
-      ]
+      ],
+      "enph": "maan"
     },
     {
       "id": "w_30_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phrm"
         }
-      ]
+      ],
+      "enph": "phrom"
     },
     {
       "id": "w_30_5",
@@ -173,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sü"
         }
-      ]
+      ],
+      "enph": "chan nangsuu"
     },
     {
       "id": "w_30_6",
@@ -224,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "thii waang nitayasaan"
     },
     {
       "id": "w_30_7",
@@ -259,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "nitayasaan"
     },
     {
       "id": "w_30_8",
@@ -286,7 +294,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "soofaa"
     },
     {
       "id": "w_30_9",
@@ -313,7 +322,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ing"
         }
-      ]
+      ],
+      "enph": "moon ing"
     },
     {
       "id": "w_30_10",
@@ -340,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pháp"
         }
-      ]
+      ],
+      "enph": "ruup phaap"
     },
     {
       "id": "w_30_11",
@@ -383,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "kau ii thaau kheen"
     },
     {
       "id": "w_30_12",
@@ -434,7 +446,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "nangsuu phim"
     },
     {
       "id": "w_30_13",
@@ -477,7 +490,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "thii khiya burii"
     },
     {
       "id": "w_30_14",
@@ -496,7 +510,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čan"
         }
-      ]
+      ],
+      "enph": "chan"
     },
     {
       "id": "w_30_15",
@@ -531,7 +546,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "chan waang khoong"
     },
     {
       "id": "w_30_16",
@@ -566,7 +582,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "na"
         }
-      ]
+      ],
+      "enph": "thoorathat"
     },
     {
       "id": "w_30_17",
@@ -601,7 +618,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ó"
         }
-      ]
+      ],
+      "enph": "wiidiioo"
     },
     {
       "id": "w_30_18",
@@ -652,7 +670,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ó"
         }
-      ]
+      ],
+      "enph": "khruuang len wiidiioo"
     },
     {
       "id": "w_30_19",
@@ -703,7 +722,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ó"
         }
-      ]
+      ],
+      "enph": "sateeryoo"
     }
   ],
   "sentences": [
@@ -722,7 +742,8 @@
         "ใน",
         "ห้องนั่งเล่น",
         "ครับ"
-      ]
+      ],
+      "enph": "rao duu thiiwii nai hoong nang len khrap"
     },
     {
       "id": "s_30_1",
@@ -741,7 +762,8 @@
         "สบาย",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "soofaa nii num le nang sabaai maak kha"
     },
     {
       "id": "s_30_2",
@@ -759,7 +781,8 @@
         "อยู่",
         "บน",
         "เก้าอี้"
-      ]
+      ],
+      "enph": "mii moon ing soong bai yuu bon kau ii"
     },
     {
       "id": "s_30_3",
@@ -776,7 +799,8 @@
         "สวย",
         "จัง",
         "ครับ"
-      ]
+      ],
+      "enph": "phrom puu phuun sii suai jang khrap"
     },
     {
       "id": "s_30_4",
@@ -793,7 +817,8 @@
         "ให้",
         "หน่อย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chuai peet phat lom hai nooi kha"
     }
   ]
 }

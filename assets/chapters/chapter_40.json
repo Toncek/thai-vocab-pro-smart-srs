@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čut"
         }
-      ]
+      ],
+      "enph": "chut"
     },
     {
       "id": "w_40_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sék"
         }
-      ]
+      ],
+      "enph": "chut saeek"
     },
     {
       "id": "w_40_2",
@@ -92,7 +94,8 @@
           "tone_mark": "",
           "transcribed_syllable": "týn"
         }
-      ]
+      ],
+      "enph": "chut raatrii"
     },
     {
       "id": "w_40_3",
@@ -127,7 +130,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "chut khlum thoong"
     },
     {
       "id": "w_40_4",
@@ -162,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jing"
         }
-      ]
+      ],
+      "enph": "suua phuuying"
     },
     {
       "id": "w_40_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pórng"
         }
-      ]
+      ],
+      "enph": "kraproong"
     },
     {
       "id": "w_40_6",
@@ -224,7 +230,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čöt"
         }
-      ]
+      ],
+      "enph": "suua (choeet)"
     },
     {
       "id": "w_40_7",
@@ -267,7 +274,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "san"
         }
-      ]
+      ],
+      "enph": "suua choeet khaeen san"
     },
     {
       "id": "w_40_8",
@@ -294,7 +302,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thaj"
         }
-      ]
+      ],
+      "enph": "neek thai"
     },
     {
       "id": "w_40_9",
@@ -321,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khat"
         }
-      ]
+      ],
+      "enph": "khem khat"
     },
     {
       "id": "w_40_10",
@@ -348,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kéng"
         }
-      ]
+      ],
+      "enph": "kaang keeng"
     },
     {
       "id": "w_40_11",
@@ -391,7 +402,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "san"
         }
-      ]
+      ],
+      "enph": "kaang keeng khaa san"
     },
     {
       "id": "w_40_12",
@@ -418,7 +430,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "roong thau"
     },
     {
       "id": "w_40_13",
@@ -461,7 +474,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "roong thau tae"
     },
     {
       "id": "w_40_14",
@@ -496,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káj"
         }
-      ]
+      ],
+      "enph": "kaan taeeng kaai"
     },
     {
       "id": "w_40_15",
@@ -547,7 +562,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kla"
         }
-      ]
+      ],
+      "enph": "taeeng kaai chut saakon"
     },
     {
       "id": "w_40_16",
@@ -566,7 +582,8 @@
           "tone_mark": "",
           "transcribed_syllable": "muak"
         }
-      ]
+      ],
+      "enph": "muuak"
     },
     {
       "id": "w_40_17",
@@ -593,7 +610,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "kép"
         }
-      ]
+      ],
+      "enph": "muuak kaeep"
     },
     {
       "id": "w_40_18",
@@ -620,7 +638,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pok"
         }
-      ]
+      ],
+      "enph": "muuak piik"
     },
     {
       "id": "w_40_19",
@@ -639,7 +658,8 @@
           "tone_mark": "",
           "transcribed_syllable": "góp"
         }
-      ]
+      ],
+      "enph": "ngoop"
     }
   ],
   "sentences": [
@@ -658,7 +678,8 @@
         "สวย",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "suua tuua nii suai maak kha"
     },
     {
       "id": "s_40_1",
@@ -675,7 +696,8 @@
         "ไซส์",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "khun sai kaang keeng sai a rai khrap"
     },
     {
       "id": "s_40_2",
@@ -694,7 +716,8 @@
         "นั้น",
         "ราคา",
         "เท่าไหร่"
-      ]
+      ],
+      "enph": "kraproong yaa wasii dam tuua nan raakhaa thau rai"
     },
     {
       "id": "s_40_3",
@@ -713,7 +736,8 @@
         "รส",
         "ใหม่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak suu chut dee rot mai kha"
     },
     {
       "id": "s_40_4",
@@ -731,7 +755,8 @@
         "ใน",
         "วันหยุด",
         "ครับ"
-      ]
+      ],
+      "enph": "khau choop sai suua yuut nai wan yut khrap"
     }
   ]
 }

@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
         }
-      ]
+      ],
+      "enph": "khroob khruua"
     },
     {
       "id": "w_4_1",
@@ -49,7 +50,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phó"
         }
-      ]
+      ],
+      "enph": "phoo"
     },
     {
       "id": "w_4_2",
@@ -68,7 +70,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mé"
         }
-      ]
+      ],
+      "enph": "mee"
     },
     {
       "id": "w_4_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lúk"
         }
-      ]
+      ],
+      "enph": "luuk"
     },
     {
       "id": "w_4_4",
@@ -114,7 +118,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "luuk chaai"
     },
     {
       "id": "w_4_5",
@@ -141,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "luuk saau"
     },
     {
       "id": "w_4_6",
@@ -168,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "phii chaai"
     },
     {
       "id": "w_4_7",
@@ -195,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "noong chaai"
     },
     {
       "id": "w_4_8",
@@ -222,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "phii saau"
     },
     {
       "id": "w_4_9",
@@ -249,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáu"
         }
-      ]
+      ],
+      "enph": "noong saau"
     },
     {
       "id": "w_4_10",
@@ -268,7 +278,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "pú"
         }
-      ]
+      ],
+      "enph": "puu"
     },
     {
       "id": "w_4_11",
@@ -287,7 +298,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "yaa"
     },
     {
       "id": "w_4_12",
@@ -306,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "taa"
     },
     {
       "id": "w_4_13",
@@ -325,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jáj"
         }
-      ]
+      ],
+      "enph": "yaai"
     },
     {
       "id": "w_4_14",
@@ -352,7 +366,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mí"
         }
-      ]
+      ],
+      "enph": "saamii"
     },
     {
       "id": "w_4_15",
@@ -379,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "phanrayaa"
     },
     {
       "id": "w_4_16",
@@ -398,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fén"
         }
-      ]
+      ],
+      "enph": "feen"
     },
     {
       "id": "w_4_17",
@@ -417,7 +434,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phúan"
         }
-      ]
+      ],
+      "enph": "phuuan"
     },
     {
       "id": "w_4_18",
@@ -436,7 +454,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mí"
         }
-      ]
+      ],
+      "enph": "mii"
     },
     {
       "id": "w_4_19",
@@ -455,7 +474,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rak"
         }
-      ]
+      ],
+      "enph": "rak"
     }
   ],
   "sentences": [
@@ -471,7 +491,8 @@
         "ฉัน",
         "รัก",
         "ครอบครัว"
-      ]
+      ],
+      "enph": "chan rak khroob khruua"
     },
     {
       "id": "s_4_1",
@@ -485,7 +506,8 @@
         "ผม",
         "มี",
         "พี่ชาย"
-      ]
+      ],
+      "enph": "phom mii phii chaai"
     },
     {
       "id": "s_4_2",
@@ -499,7 +521,8 @@
         "เขา",
         "มี",
         "น้องสาว"
-      ]
+      ],
+      "enph": "khau mii noong saau"
     },
     {
       "id": "s_4_3",
@@ -513,7 +536,8 @@
         "พ่อ",
         "รัก",
         "แม่"
-      ]
+      ],
+      "enph": "phoo rak mee"
     },
     {
       "id": "s_4_4",
@@ -527,7 +551,8 @@
         "ตา",
         "กับ",
         "ยาย"
-      ]
+      ],
+      "enph": "taa kap yaai"
     },
     {
       "id": "s_4_5",
@@ -543,7 +568,8 @@
         "ลูกชาย",
         "สอง",
         "คน"
-      ]
+      ],
+      "enph": "chan mii luuk chaai soong khon"
     },
     {
       "id": "s_4_6",
@@ -557,7 +583,8 @@
         "แฟน",
         "ของ",
         "ผม"
-      ]
+      ],
+      "enph": "feen khoong phom"
     },
     {
       "id": "s_4_7",
@@ -571,7 +598,8 @@
         "ครอบครัว",
         "ของ",
         "ฉัน"
-      ]
+      ],
+      "enph": "khroob khruua khoong chan"
     },
     {
       "id": "s_4_8",
@@ -585,7 +613,8 @@
         "เรา",
         "เป็นเพื่อน",
         "กัน"
-      ]
+      ],
+      "enph": "rao pen phuuan kan"
     },
     {
       "id": "s_4_9",
@@ -600,7 +629,8 @@
         "มี",
         "พี่น้อง",
         "ไหม"
-      ]
+      ],
+      "enph": "khun mii phii noong mai"
     }
   ]
 }

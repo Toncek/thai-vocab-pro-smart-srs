@@ -6,11 +6,13 @@ import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/situational_dialogue_builder.dart';
 import 'package:thajcina/services/srs_service.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 enum GameType {
   intro,
@@ -177,6 +179,14 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     return partitions;
   }
 
+  String _safeLanguage() {
+    try {
+      return ref.read(languageProvider);
+    } catch (_) {
+      return 'sk';
+    }
+  }
+
   Set<int> _addMatchPairsQuestions(
     List<LessonQuestion> queue,
     List<Word> batchWords,
@@ -185,10 +195,11 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     final Set<String> seenTh = {};
     final Set<String> seenTr = {};
     final Set<int> addedWordIds = {};
+    final lang = _safeLanguage();
     int matchPairsCount = 0;
     for (final word in batchWords) {
       if (matchPairsCount >= 1) break;
-      final tr = word.sk.isNotEmpty ? word.sk : word.cz;
+      final tr = AppTexts.primaryText(lang, word.sk, word.cz, word.en);
       if (word.th.length <= 18 &&
           !seenTh.contains(word.th) &&
           !seenTr.contains(tr)) {
@@ -403,14 +414,17 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
 
         bool addedSituational = false;
         if (sortedSentences.isNotEmpty) {
-          String chapterName = 'Chapter $chapterId';
+          final lang = _safeLanguage();
+          String chapterName =
+              AppTexts.chapterTitle(chapterId, 'Chapter $chapterId', lang);
           try {
             final db = ref.read(appDatabaseProvider);
             final chapter = await (db.select(db.chapters)
                   ..where((c) => c.id.equals(chapterId)))
                 .getSingleOrNull();
             if (chapter != null && chapter.name.trim().isNotEmpty) {
-              chapterName = chapter.name.trim();
+              chapterName = AppTexts.chapterTitle(
+                  chapterId, chapter.name.trim(), lang);
             }
           } catch (_) {}
           final bundles = SituationalDialogueBuilder.buildForChapter(

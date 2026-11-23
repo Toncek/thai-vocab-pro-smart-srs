@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lá"
         }
-      ]
+      ],
+      "enph": "kiilaa"
     },
     {
       "id": "w_37_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thaj"
         }
-      ]
+      ],
+      "enph": "muai thai"
     },
     {
       "id": "w_37_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kró"
         }
-      ]
+      ],
+      "enph": "takroo"
     },
     {
       "id": "w_37_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "kheeng ruua"
     },
     {
       "id": "w_37_4",
@@ -146,7 +150,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mó"
         }
-      ]
+      ],
+      "enph": "suumoo"
     },
     {
       "id": "w_37_5",
@@ -173,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dó"
         }
-      ]
+      ],
+      "enph": "yuudoo"
     },
     {
       "id": "w_37_6",
@@ -208,7 +214,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "té"
         }
-      ]
+      ],
+      "enph": "khaaraatee"
     },
     {
       "id": "w_37_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dó"
         }
-      ]
+      ],
+      "enph": "aikhidoo"
     },
     {
       "id": "w_37_8",
@@ -270,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dó"
         }
-      ]
+      ],
+      "enph": "khendoo"
     },
     {
       "id": "w_37_9",
@@ -297,7 +306,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "má"
         }
-      ]
+      ],
+      "enph": "kheeng maa"
     },
     {
       "id": "w_37_10",
@@ -332,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "wonlee boon"
     },
     {
       "id": "w_37_11",
@@ -375,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "baaskeet boon"
     },
     {
       "id": "w_37_12",
@@ -402,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "bees boon"
     },
     {
       "id": "w_37_13",
@@ -437,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "heen boon"
     },
     {
       "id": "w_37_14",
@@ -472,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tan"
         }
-      ]
+      ],
+      "enph": "beetmintan"
     },
     {
       "id": "w_37_15",
@@ -499,7 +514,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nyt"
         }
-      ]
+      ],
+      "enph": "theeniis"
     },
     {
       "id": "w_37_16",
@@ -526,7 +542,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kí"
         }
-      ]
+      ],
+      "enph": "hookii"
     },
     {
       "id": "w_37_17",
@@ -553,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "futboon"
     },
     {
       "id": "w_37_18",
@@ -612,7 +630,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bón"
         }
-      ]
+      ],
+      "enph": "amerikan futboon"
     },
     {
       "id": "w_37_19",
@@ -639,7 +658,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "waai naam"
     }
   ],
   "sentences": [
@@ -657,7 +677,8 @@
         "เล่น",
         "แบดมินตัน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan choop len beetmintan kha"
     },
     {
       "id": "s_37_1",
@@ -675,7 +696,8 @@
         "เก่ง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "khau pen nak futboon thii keeng maak khrap"
     },
     {
       "id": "s_37_2",
@@ -691,7 +713,8 @@
         "จะ",
         "ไป",
         "ว่ายน้ำ"
-      ]
+      ],
+      "enph": "phrung nii rao ja pai waai naam"
     },
     {
       "id": "s_37_3",
@@ -707,7 +730,8 @@
         "บ่อย",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "khun ook kam lang kaai booi mai kha"
     },
     {
       "id": "s_37_4",
@@ -724,7 +748,8 @@
         "การแข่งขัน",
         "เทนนิส",
         "ครับ"
-      ]
+      ],
+      "enph": "chan choop duu kaan kheeng khan theeniis khrap"
     }
   ]
 }

@@ -79,7 +79,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
   void _setupChoices() {
     final lang = ref.read(languageProvider);
     final correct =
-        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+        (AppTexts.isEnglish(lang) && widget.word.en.isNotEmpty)
             ? widget.word.en
             : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
@@ -116,6 +116,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     final cId = widget.chapterId ?? widget.word.chapterId;
     final nId = widget.nodeIndex;
     final contentRepo = ref.watch(storyContentRepositoryProvider);
@@ -143,7 +144,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
     }
 
     final correctAns =
-        (ref.read(languageProvider) == 'en' && widget.word.en.isNotEmpty)
+        (AppTexts.isEnglish(lang) && widget.word.en.isNotEmpty)
             ? widget.word.en
             : (widget.word.sk.isNotEmpty ? widget.word.sk : widget.word.cz);
 
@@ -212,9 +213,7 @@ class _StoryEncounterGameState extends ConsumerState<StoryEncounterGame>
                 ),
                 const SizedBox(height: 8),
                 PhoneticRevealText(
-                  text: widget.word.skph.isNotEmpty
-                      ? widget.word.skph
-                      : widget.word.czph,
+                  text: AppTexts.wordPhonetic(lang, widget.word),
                   stage: ScriptCurriculumService.stageForChapter(
                       widget.word.chapterId),
                   allowPeekWhenDisabled: false,

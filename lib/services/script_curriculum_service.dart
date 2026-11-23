@@ -561,7 +561,116 @@ class ScriptCurriculumService {
     return result.toList();
   }
 
-  static ScriptCurriculum getFallbackCurriculum() {
+  static bool _isEnglish(String lang) {
+    final lower = lang.toLowerCase();
+    return lower == 'en' || lower == 'enph';
+  }
+
+  /// Returns a localized vowel length label for fallback vowel maps.
+  static String localizedVowelLength(String length, String lang) {
+    if (_isEnglish(lang) || lang.toLowerCase() == 'th') {
+      switch (length) {
+        case 'krátka':
+          return 'short';
+        case 'dlhá':
+          return 'long';
+        default:
+          return length;
+      }
+    }
+    final lower = lang.toLowerCase();
+    if (lower == 'cs' || lower == 'cz' || lower == 'czph') {
+      switch (length) {
+        case 'krátka':
+          return 'krátká';
+        case 'dlhá':
+          return 'dlouhá';
+        default:
+          return length;
+      }
+    }
+    return length;
+  }
+
+  /// Returns a localized vowel position label for fallback vowel maps.
+  static String localizedVowelPosition(String position, String lang) {
+    if (_isEnglish(lang) || lang.toLowerCase() == 'th') {
+      switch (position) {
+        case 'za':
+          return 'after';
+        case 'nad':
+          return 'above';
+        case 'pod':
+          return 'below';
+        case 'okolo':
+          return 'around';
+        case 'pred':
+          return 'before';
+        case 'nad a za':
+          return 'above and after';
+        case 'samostatne':
+          return 'standalone';
+        default:
+          return position;
+      }
+    }
+    final lower = lang.toLowerCase();
+    if (lower == 'cs' || lower == 'cz' || lower == 'czph') {
+      switch (position) {
+        case 'pred':
+          return 'před';
+        case 'samostatne':
+          return 'samostatně';
+        default:
+          return position;
+      }
+    }
+    return position;
+  }
+
+  /// Returns a localized phonetic hint for fallback vowel entries.
+  static String localizedVowelPhonetic(String phonetic, String lang) {
+    if (!_isEnglish(lang) && lang.toLowerCase() != 'th') {
+      return phonetic;
+    }
+    return phonetic
+        .replaceAll('(krátke)', '(short)')
+        .replaceAll('(dlhé)', '(long)')
+        .replaceAll('(otvorené)', '(open)');
+  }
+
+  /// Returns a localized fallback explanation for a [vowels] catalog entry.
+  static String localizedVowelFallbackExplanation(
+    Map<String, String> vowel,
+    String lang,
+  ) {
+    final rawLength = vowel['length'] ?? '';
+    final rawPosition = vowel['position'] ?? '';
+    final length = localizedVowelLength(rawLength, lang);
+    final position = localizedVowelPosition(rawPosition, lang);
+
+    if (_isEnglish(lang) || lang.toLowerCase() == 'th') {
+      return '$length vowel, position: $position';
+    }
+    final lower = lang.toLowerCase();
+    if (lower == 'cs' || lower == 'cz' || lower == 'czph') {
+      return '$length samohláska, pozice: $position';
+    }
+    return '$length samohláska, pozícia: $position';
+  }
+
+  /// Returns a localized fallback tip combining phonetic and position details.
+  static String localizedVowelFallbackTip(
+    Map<String, String> vowel,
+    String lang,
+  ) {
+    final phonetic = localizedVowelPhonetic(vowel['phonetic'] ?? '', lang);
+    final explanation = localizedVowelFallbackExplanation(vowel, lang);
+    if (phonetic.isEmpty) return explanation;
+    return '$phonetic — $explanation';
+  }
+
+  static ScriptCurriculum getFallbackCurriculum({String lang = 'sk'}) {
     final service = ScriptCurriculumService();
     final consList = service.consonants.map((c) {
       final ch = c['char'] ?? '';
@@ -584,10 +693,9 @@ class ScriptCurriculumService {
       return ScriptVowel(
         char: ch,
         name: v['char'] ?? '',
-        type: v['length'] ?? '',
-        transcription: v['phonetic'] ?? '',
-        explanation:
-            '${v['length'] ?? ''} samohláska, pozícia: ${v['position'] ?? ''}',
+        type: localizedVowelLength(v['length'] ?? '', lang),
+        transcription: localizedVowelPhonetic(v['phonetic'] ?? '', lang),
+        explanation: localizedVowelFallbackExplanation(v, lang),
         freq: 100,
         obecStage: vowelObecStages[ch] ?? 1,
       );

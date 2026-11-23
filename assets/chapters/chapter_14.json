@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vát"
         }
-      ]
+      ],
+      "enph": "waat"
     },
     {
       "id": "w_14_1",
@@ -41,7 +42,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "láng"
         }
-      ]
+      ],
+      "enph": "laang"
     },
     {
       "id": "w_14_2",
@@ -68,7 +70,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "aap naam"
     },
     {
       "id": "w_14_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ví"
         }
-      ]
+      ],
+      "enph": "wii"
     },
     {
       "id": "w_14_4",
@@ -114,7 +118,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "sii fan"
     },
     {
       "id": "w_14_5",
@@ -133,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kón"
         }
-      ]
+      ],
+      "enph": "koon"
     },
     {
       "id": "w_14_6",
@@ -152,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tat"
         }
-      ]
+      ],
+      "enph": "tat"
     },
     {
       "id": "w_14_7",
@@ -171,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jep"
         }
-      ]
+      ],
+      "enph": "yep"
     },
     {
       "id": "w_14_8",
@@ -190,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rít"
         }
-      ]
+      ],
+      "enph": "riit"
     },
     {
       "id": "w_14_9",
@@ -209,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kuaát"
         }
-      ]
+      ],
+      "enph": "kwaat"
     },
     {
       "id": "w_14_10",
@@ -228,7 +238,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "tom"
         }
-      ]
+      ],
+      "enph": "tom"
     },
     {
       "id": "w_14_11",
@@ -247,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thót"
         }
-      ]
+      ],
+      "enph": "thoot"
     },
     {
       "id": "w_14_12",
@@ -266,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pöt"
         }
-      ]
+      ],
+      "enph": "peet"
     },
     {
       "id": "w_14_13",
@@ -285,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pit"
         }
-      ]
+      ],
+      "enph": "pit"
     },
     {
       "id": "w_14_14",
@@ -304,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phlak"
         }
-      ]
+      ],
+      "enph": "phlak"
     },
     {
       "id": "w_14_15",
@@ -323,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháj"
         }
-      ]
+      ],
+      "enph": "khaai"
     },
     {
       "id": "w_14_16",
@@ -342,7 +358,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "sü"
         }
-      ]
+      ],
+      "enph": "suu"
     },
     {
       "id": "w_14_17",
@@ -361,7 +378,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "džáj"
         }
-      ]
+      ],
+      "enph": "jaai"
     },
     {
       "id": "w_14_18",
@@ -380,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džap"
         }
-      ]
+      ],
+      "enph": "jap"
     },
     {
       "id": "w_14_19",
@@ -399,7 +418,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "hiu"
         }
-      ]
+      ],
+      "enph": "hiiyu"
     }
   ],
   "sentences": [
@@ -417,7 +437,8 @@
         "เร็ว",
         "เกินไป",
         "ค่ะ"
-      ]
+      ],
+      "enph": "thee phuut reu keen pai kha"
     },
     {
       "id": "s_14_1",
@@ -433,7 +454,8 @@
         "ประตู",
         "หน่อย",
         "ครับ"
-      ]
+      ],
+      "enph": "chuai peet pratuu nooi khrap"
     },
     {
       "id": "s_14_2",
@@ -451,7 +473,8 @@
         "นี้",
         "เลย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan mai khau jai kham nii loeei kha"
     },
     {
       "id": "s_14_3",
@@ -467,7 +490,8 @@
         "หน้าต่าง",
         "หน่อย",
         "ครับ"
-      ]
+      ],
+      "enph": "chuai pit naataang nooi khrap"
     },
     {
       "id": "s_14_4",
@@ -482,7 +506,8 @@
         "เขียนจดหมาย",
         "ให้",
         "ฉัน"
-      ]
+      ],
+      "enph": "khau khiiyan jotmaai hai chan"
     }
   ]
 }

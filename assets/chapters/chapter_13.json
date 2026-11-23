@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "kriyaa"
     },
     {
       "id": "w_13_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pen"
         }
-      ]
+      ],
+      "enph": "pen"
     },
     {
       "id": "w_13_2",
@@ -68,7 +70,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jú"
         }
-      ]
+      ],
+      "enph": "yuu"
     },
     {
       "id": "w_13_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mí"
         }
-      ]
+      ],
+      "enph": "mii"
     },
     {
       "id": "w_13_4",
@@ -122,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rak"
         }
-      ]
+      ],
+      "enph": "choob, rak"
     },
     {
       "id": "w_13_5",
@@ -141,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ják"
         }
-      ]
+      ],
+      "enph": "yaak"
     },
     {
       "id": "w_13_6",
@@ -160,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khó"
         }
-      ]
+      ],
+      "enph": "khoo"
     },
     {
       "id": "w_13_7",
@@ -203,7 +210,8 @@
           "tone_mark": "",
           "transcribed_syllable": ")"
         }
-      ]
+      ],
+      "enph": "tham (ngaan)"
     },
     {
       "id": "w_13_8",
@@ -230,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džak"
         }
-      ]
+      ],
+      "enph": "ruu (jak)"
     },
     {
       "id": "w_13_9",
@@ -249,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khit"
         }
-      ]
+      ],
+      "enph": "khid"
     },
     {
       "id": "w_13_10",
@@ -268,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "há"
         }
-      ]
+      ],
+      "enph": "haa"
     },
     {
       "id": "w_13_11",
@@ -287,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "paj"
         }
-      ]
+      ],
+      "enph": "pai"
     },
     {
       "id": "w_13_12",
@@ -330,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": ")"
         }
-      ]
+      ],
+      "enph": "doeen (pai)"
     },
     {
       "id": "w_13_13",
@@ -349,7 +362,8 @@
           "tone_mark": "",
           "transcribed_syllable": "má"
         }
-      ]
+      ],
+      "enph": "maa"
     },
     {
       "id": "w_13_14",
@@ -368,7 +382,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "bin"
     },
     {
       "id": "w_13_15",
@@ -395,7 +410,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "khap rot"
     },
     {
       "id": "w_13_16",
@@ -414,7 +430,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jún"
         }
-      ]
+      ],
+      "enph": "yuun"
     },
     {
       "id": "w_13_17",
@@ -433,7 +450,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "nang"
     },
     {
       "id": "w_13_18",
@@ -452,7 +470,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "ving"
         }
-      ]
+      ],
+      "enph": "wing"
     },
     {
       "id": "w_13_19",
@@ -471,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nón"
         }
-      ]
+      ],
+      "enph": "noon"
     }
   ],
   "sentences": [
@@ -488,7 +508,8 @@
         "ทำงาน",
         "ทุกวัน",
         "ครับ"
-      ]
+      ],
+      "enph": "khau tham ngaan thuk wan khrap"
     },
     {
       "id": "s_13_1",
@@ -504,7 +525,8 @@
         "กิน",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "khun yaak kin a rai khrap"
     },
     {
       "id": "s_13_2",
@@ -520,7 +542,8 @@
         "ไป",
         "แล้ว",
         "ครับ"
-      ]
+      ],
+      "enph": "rao toong pai leeu khrap"
     },
     {
       "id": "s_13_3",
@@ -536,7 +559,8 @@
         "ดู",
         "ทีวี",
         "ครับ"
-      ]
+      ],
+      "enph": "phom kam lang duu thiiwii khrap"
     },
     {
       "id": "s_13_4",
@@ -552,7 +576,8 @@
         "เรียน",
         "ภาษาไทย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak riiyan phaasaa thai kha"
     }
   ]
 }

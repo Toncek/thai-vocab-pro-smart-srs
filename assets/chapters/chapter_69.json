@@ -70,7 +70,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kán"
         }
-      ]
+      ],
+      "enph": "tit too sathaan thii raachakaan"
     },
     {
       "id": "w_69_1",
@@ -121,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "saalaa klaang jangwat"
     },
     {
       "id": "w_69_2",
@@ -164,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khét"
         }
-      ]
+      ],
+      "enph": "samnaak ngaan kheet"
     },
     {
       "id": "w_69_3",
@@ -215,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phéó"
         }
-      ]
+      ],
+      "enph": "thii waakaan amphee"
     },
     {
       "id": "w_69_4",
@@ -258,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "roong phayaabaan"
     },
     {
       "id": "w_69_5",
@@ -301,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "rot phayaabaan"
     },
     {
       "id": "w_69_6",
@@ -336,7 +342,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "phéthj"
         }
-      ]
+      ],
+      "enph": "moo / pheet"
     },
     {
       "id": "w_69_7",
@@ -379,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "naang phayaabaan"
     },
     {
       "id": "w_69_8",
@@ -422,7 +430,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rók"
         }
-      ]
+      ],
+      "enph": "bat truat rook"
     },
     {
       "id": "w_69_9",
@@ -449,7 +458,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
-      ]
+      ],
+      "enph": "phuu puai"
     },
     {
       "id": "w_69_10",
@@ -500,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "khaau roong pha yaa baan"
     },
     {
       "id": "w_69_11",
@@ -559,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "ook jaak roong pha yaa baan"
     },
     {
       "id": "w_69_12",
@@ -594,7 +606,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rók"
         }
-      ]
+      ],
+      "enph": "hoong truat rook"
     },
     {
       "id": "w_69_13",
@@ -629,7 +642,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
-      ]
+      ],
+      "enph": "hoong phuu puai"
     },
     {
       "id": "w_69_14",
@@ -656,7 +670,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khaj"
         }
-      ]
+      ],
+      "enph": "yiyam khai"
     },
     {
       "id": "w_69_15",
@@ -683,7 +698,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "chiit yaa"
     },
     {
       "id": "w_69_16",
@@ -710,7 +726,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lúat"
         }
-      ]
+      ],
+      "enph": "truat luuat"
     },
     {
       "id": "w_69_17",
@@ -761,7 +778,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "truat patsawa"
     },
     {
       "id": "w_69_18",
@@ -812,7 +830,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ruat"
         }
-      ]
+      ],
+      "enph": "sathaanii tamruat"
     },
     {
       "id": "w_69_19",
@@ -847,7 +866,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ruat"
         }
-      ]
+      ],
+      "enph": "poom tamruat"
     }
   ],
   "sentences": [
@@ -866,7 +886,8 @@
         "บัตรประชาชน",
         "ใหม่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan maa tham bat prachaachon mai kha"
     },
     {
       "id": "s_69_1",
@@ -883,7 +904,8 @@
         "นี้",
         "ด้วย",
         "ครับ"
-      ]
+      ],
+      "enph": "krunaa krook beep foom nii duuai khrap"
     },
     {
       "id": "s_69_2",
@@ -899,7 +921,8 @@
         "สำเนาทะเบียนบ้าน",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "toong chai samnaau thabiiyan baan mai kha"
     },
     {
       "id": "s_69_3",
@@ -917,7 +940,8 @@
         "ช่อง",
         "ที่สาม",
         "ครับ"
-      ]
+      ],
+      "enph": "roo rap ekasaan thii choong thii saam khrap"
     },
     {
       "id": "s_69_4",
@@ -932,7 +956,8 @@
         "ค่าธรรมเนียม",
         "ตรงนี้",
         "ค่ะ"
-      ]
+      ],
+      "enph": "jaai khaa thoon rom niiyam trong nii kha"
     }
   ]
 }

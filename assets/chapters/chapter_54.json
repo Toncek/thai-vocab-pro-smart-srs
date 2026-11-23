@@ -54,7 +54,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "raang kaai manut"
     },
     {
       "id": "w_54_1",
@@ -89,7 +90,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "muu, thaau"
     },
     {
       "id": "w_54_2",
@@ -116,7 +118,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mü"
         }
-      ]
+      ],
+      "enph": "khoo muu"
     },
     {
       "id": "w_54_3",
@@ -151,7 +154,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mü"
         }
-      ]
+      ],
+      "enph": "khoo nyuu muu"
     },
     {
       "id": "w_54_4",
@@ -178,7 +182,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "póng"
         }
-      ]
+      ],
+      "enph": "nyuu poong"
     },
     {
       "id": "w_54_5",
@@ -205,7 +210,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "nyuu chii"
     },
     {
       "id": "w_54_6",
@@ -232,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kláng"
         }
-      ]
+      ],
+      "enph": "nyuu klaang"
     },
     {
       "id": "w_54_7",
@@ -259,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "náng"
         }
-      ]
+      ],
+      "enph": "nyuu naang"
     },
     {
       "id": "w_54_8",
@@ -286,7 +294,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kój"
         }
-      ]
+      ],
+      "enph": "nyuu kooi"
     },
     {
       "id": "w_54_9",
@@ -305,7 +314,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lep"
         }
-      ]
+      ],
+      "enph": "lep"
     },
     {
       "id": "w_54_10",
@@ -332,7 +342,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "lep thaau"
     },
     {
       "id": "w_54_11",
@@ -375,7 +386,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "nyuu hua mee thaau"
     },
     {
       "id": "w_54_12",
@@ -402,7 +414,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "nyuu thaau"
     },
     {
       "id": "w_54_13",
@@ -429,7 +442,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "khoo thaau"
     },
     {
       "id": "w_54_14",
@@ -456,7 +470,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "son thaau"
     },
     {
       "id": "w_54_15",
@@ -483,7 +498,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "lang thaau"
     },
     {
       "id": "w_54_16",
@@ -510,7 +526,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "faa thaau"
     },
     {
       "id": "w_54_17",
@@ -569,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "naj"
         }
-      ]
+      ],
+      "enph": "awai yawa phaai nai"
     },
     {
       "id": "w_54_18",
@@ -596,7 +614,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džaj"
         }
-      ]
+      ],
+      "enph": "huua jai"
     },
     {
       "id": "w_54_19",
@@ -615,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pót"
         }
-      ]
+      ],
+      "enph": "poot"
     }
   ],
   "sentences": [
@@ -634,7 +654,8 @@
         "ข้าง",
         "ขวา",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan jep kheen khaang khwaa kha"
     },
     {
       "id": "s_54_1",
@@ -652,7 +673,8 @@
         "เจ็บ",
         "ขา",
         "ครับ"
-      ]
+      ],
+      "enph": "khau te futboon jon jep khaa khrap"
     },
     {
       "id": "s_54_2",
@@ -667,7 +689,8 @@
         "ใจเต้น",
         "แรง",
         "มาก"
-      ]
+      ],
+      "enph": "huua jai ten reeng maak"
     },
     {
       "id": "s_54_3",
@@ -683,7 +706,8 @@
         "ให้",
         "สะอาด",
         "ค่ะ"
-      ]
+      ],
+      "enph": "krunaa laang muu hai sa aat kha"
     },
     {
       "id": "s_54_4",
@@ -699,7 +723,8 @@
         "ฉัน",
         "เป็นแผล",
         "ครับ"
-      ]
+      ],
+      "enph": "nyuu muu khoong chan pen phlee khrap"
     }
   ]
 }

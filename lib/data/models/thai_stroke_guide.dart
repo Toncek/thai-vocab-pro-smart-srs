@@ -36,7 +36,7 @@ class ThaiStrokeGuide {
     this.practicalGuideCz,
   });
 
-  /// Returns the practical drawing instruction for [lang] ('sk', 'cz'/'cs', 'en').
+  /// Returns the practical drawing instruction for [lang] ('sk', 'cz'/'cs', 'en'/'enph').
   String? practicalGuide([String lang = 'en']) {
     switch (lang.toLowerCase()) {
       case 'sk':
@@ -45,6 +45,7 @@ class ThaiStrokeGuide {
       case 'cs':
         return practicalGuideCz ?? practicalGuideEn;
       case 'en':
+      case 'enph':
       default:
         return practicalGuideEn;
     }

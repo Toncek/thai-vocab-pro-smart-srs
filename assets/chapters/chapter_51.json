@@ -46,7 +46,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "thii sanaam bin"
     },
     {
       "id": "w_51_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tháng"
         }
-      ]
+      ],
+      "enph": "ook deent haang"
     },
     {
       "id": "w_51_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thung"
         }
-      ]
+      ],
+      "enph": "thuung"
     },
     {
       "id": "w_51_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "rap phuu dooi saan"
     },
     {
       "id": "w_51_4",
@@ -162,7 +166,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "song"
         }
-      ]
+      ],
+      "enph": "song"
     },
     {
       "id": "w_51_5",
@@ -189,7 +194,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "khruuang bin"
     },
     {
       "id": "w_51_6",
@@ -232,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "khruuang bin dooi saan"
     },
     {
       "id": "w_51_7",
@@ -267,7 +274,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "sanaam bin"
     },
     {
       "id": "w_51_8",
@@ -310,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "aok"
         }
-      ]
+      ],
+      "enph": "lopbii khaa ook"
     },
     {
       "id": "w_51_9",
@@ -353,7 +362,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "lopbii khaa khao"
     },
     {
       "id": "w_51_10",
@@ -396,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "taraang kaan bin"
     },
     {
       "id": "w_51_11",
@@ -415,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "bin"
     },
     {
       "id": "w_51_12",
@@ -450,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "saai kaan bin"
     },
     {
       "id": "w_51_13",
@@ -501,7 +514,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tét"
         }
-      ]
+      ],
+      "enph": "kraau hoostes"
     },
     {
       "id": "w_51_14",
@@ -544,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tét"
         }
-      ]
+      ],
+      "enph": "eehoosteet"
     },
     {
       "id": "w_51_15",
@@ -571,7 +586,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "džuat"
         }
-      ]
+      ],
+      "enph": "sajuat"
     },
     {
       "id": "w_51_16",
@@ -598,7 +614,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tan"
         }
-      ]
+      ],
+      "enph": "kaptan"
     },
     {
       "id": "w_51_17",
@@ -633,7 +650,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "tua khruuang bin"
     },
     {
       "id": "w_51_18",
@@ -676,7 +694,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khérüng"
         }
-      ]
+      ],
+      "enph": "bat khun khruuang"
     },
     {
       "id": "w_51_19",
@@ -703,7 +722,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bin"
         }
-      ]
+      ],
+      "enph": "laan bin"
     }
   ],
   "sentences": [
@@ -721,7 +741,8 @@
         "ใหญ่",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "sanaam bin suwan phuumi yai maak khrap"
     },
     {
       "id": "s_51_1",
@@ -736,7 +757,8 @@
         "แสดง",
         "หนังสือเดินทาง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "krunaa sadeeng nangsuu deenthaang kha"
     },
     {
       "id": "s_51_2",
@@ -754,7 +776,8 @@
         "เวลา",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "khruuang bin ja long joot welaa nai khrap"
     },
     {
       "id": "s_51_3",
@@ -771,7 +794,8 @@
         "หนัก",
         "เกินไป",
         "ค่ะ"
-      ]
+      ],
+      "enph": "krapau bai nii nak keen pai kha"
     },
     {
       "id": "s_51_4",
@@ -790,7 +814,8 @@
         "ประตู",
         "ทางออก",
         "ครับ"
-      ]
+      ],
+      "enph": "rao toong pai roo thii pratuu thaangook khrap"
     }
   ]
 }

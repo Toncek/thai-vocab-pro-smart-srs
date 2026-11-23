@@ -54,7 +54,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "raang kaai manut"
     },
     {
       "id": "w_53_1",
@@ -81,7 +82,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "bai naa"
     },
     {
       "id": "w_53_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "taa"
     },
     {
       "id": "w_53_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džón"
         }
-      ]
+      ],
+      "enph": "joon"
     },
     {
       "id": "w_53_4",
@@ -146,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "seek phom"
     },
     {
       "id": "w_53_5",
@@ -165,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hú"
         }
-      ]
+      ],
+      "enph": "huu"
     },
     {
       "id": "w_53_6",
@@ -192,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múk"
         }
-      ]
+      ],
+      "enph": "jamuuk"
     },
     {
       "id": "w_53_7",
@@ -211,7 +218,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kém"
         }
-      ]
+      ],
+      "enph": "keem"
     },
     {
       "id": "w_53_8",
@@ -246,7 +254,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múk"
         }
-      ]
+      ],
+      "enph": "ruu jamuuk"
     },
     {
       "id": "w_53_9",
@@ -281,7 +290,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kajn"
         }
-      ]
+      ],
+      "enph": "khaa kankrai"
     },
     {
       "id": "w_53_10",
@@ -300,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nuat"
         }
-      ]
+      ],
+      "enph": "nuat"
     },
     {
       "id": "w_53_11",
@@ -319,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khaon"
         }
-      ]
+      ],
+      "enph": "khrau"
     },
     {
       "id": "w_53_12",
@@ -346,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phák"
         }
-      ]
+      ],
+      "enph": "naa phaak"
     },
     {
       "id": "w_53_13",
@@ -365,7 +378,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "lyn"
         }
-      ]
+      ],
+      "enph": "lin"
     },
     {
       "id": "w_53_14",
@@ -384,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "fan"
     },
     {
       "id": "w_53_15",
@@ -419,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "rim fii paak"
     },
     {
       "id": "w_53_16",
@@ -438,7 +454,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khiu"
         }
-      ]
+      ],
+      "enph": "khiiu"
     },
     {
       "id": "w_53_17",
@@ -465,7 +482,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "pluuak taa"
     },
     {
       "id": "w_53_18",
@@ -492,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "khon taa"
     },
     {
       "id": "w_53_19",
@@ -519,7 +538,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tá"
         }
-      ]
+      ],
+      "enph": "maan taa"
     }
   ],
   "sentences": [
@@ -536,7 +556,8 @@
         "ปวดหัว",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "khau puat hua maak khrap"
     },
     {
       "id": "s_53_1",
@@ -553,7 +574,8 @@
         "สวยงาม",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "duang taa khoong thee suai ngaam maak kha"
     },
     {
       "id": "s_53_2",
@@ -568,7 +590,8 @@
         "คัด",
         "หายใจไม่ออก",
         "ครับ"
-      ]
+      ],
+      "enph": "jamuuk khat haai jai mai ook khrap"
     },
     {
       "id": "s_53_3",
@@ -586,7 +609,8 @@
         "ไป",
         "ตัด",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phom yaau leeu toong pai tat kha"
     },
     {
       "id": "s_53_4",
@@ -602,7 +626,8 @@
         "หูฟัง",
         "หน่อย",
         "ครับ"
-      ]
+      ],
+      "enph": "chuai peet huu fang nooi khrap"
     }
   ]
 }

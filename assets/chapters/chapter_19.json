@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sí"
         }
-      ]
+      ],
+      "enph": "sii"
     },
     {
       "id": "w_19_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "sii khaau"
     },
     {
       "id": "w_19_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lúang"
         }
-      ]
+      ],
+      "enph": "sii luuang"
     },
     {
       "id": "w_19_3",
@@ -111,7 +114,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kí"
         }
-      ]
+      ],
+      "enph": "sii kaakii"
     },
     {
       "id": "w_19_4",
@@ -138,7 +142,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "som"
         }
-      ]
+      ],
+      "enph": "sii som"
     },
     {
       "id": "w_19_5",
@@ -181,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ú"
         }
-      ]
+      ],
+      "enph": "sii chomphuu"
     },
     {
       "id": "w_19_6",
@@ -208,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "déng"
         }
-      ]
+      ],
+      "enph": "sii deeng"
     },
     {
       "id": "w_19_7",
@@ -235,7 +242,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "muang"
         }
-      ]
+      ],
+      "enph": "sii muang"
     },
     {
       "id": "w_19_8",
@@ -262,7 +270,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "sii naam"
     },
     {
       "id": "w_19_9",
@@ -289,7 +298,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "sii faa"
     },
     {
       "id": "w_19_10",
@@ -324,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gön"
         }
-      ]
+      ],
+      "enph": "sii naam ngoeen"
     },
     {
       "id": "w_19_11",
@@ -351,7 +362,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khiau"
         }
-      ]
+      ],
+      "enph": "sii khiiyau"
     },
     {
       "id": "w_19_12",
@@ -386,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tán"
         }
-      ]
+      ],
+      "enph": "sii naam taan"
     },
     {
       "id": "w_19_13",
@@ -413,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "sii thau"
     },
     {
       "id": "w_19_14",
@@ -440,7 +454,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dam"
         }
-      ]
+      ],
+      "enph": "sii dam"
     },
     {
       "id": "w_19_15",
@@ -459,7 +474,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mút"
         }
-      ]
+      ],
+      "enph": "muut"
     },
     {
       "id": "w_19_16",
@@ -486,7 +502,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khém"
         }
-      ]
+      ],
+      "enph": "sii kheem"
     },
     {
       "id": "w_19_17",
@@ -513,7 +530,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "aon"
         }
-      ]
+      ],
+      "enph": "sii oon"
     },
     {
       "id": "w_19_18",
@@ -540,7 +558,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "aon"
         }
-      ]
+      ],
+      "enph": "khiiyau oon"
     },
     {
       "id": "w_19_19",
@@ -575,7 +594,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dží"
         }
-      ]
+      ],
+      "enph": "khiiyau khajii"
     }
   ],
   "sentences": [
@@ -591,7 +611,8 @@
         "เสื้อ",
         "ตัวนี้",
         "สีส้ม"
-      ]
+      ],
+      "enph": "suua tuua nii sii som"
     },
     {
       "id": "s_19_1",
@@ -605,7 +626,8 @@
         "ท้องฟ้า",
         "สีคราม",
         "สดใส"
-      ]
+      ],
+      "enph": "thoong faa sii khraam sot sai"
     },
     {
       "id": "s_19_2",
@@ -619,7 +641,8 @@
         "รถ",
         "คันนี้",
         "สีม่วง"
-      ]
+      ],
+      "enph": "rot khan nii sii muang"
     },
     {
       "id": "s_19_3",
@@ -634,7 +657,8 @@
         "สีชมพู",
         "สวย",
         "มาก"
-      ]
+      ],
+      "enph": "dookmaai sii chomphuu suai maak"
     },
     {
       "id": "s_19_4",
@@ -649,7 +673,8 @@
         "สีทอง",
         "หรือ",
         "สีเงิน"
-      ]
+      ],
+      "enph": "choop sii thoong ruu sii ngeen"
     }
   ]
 }

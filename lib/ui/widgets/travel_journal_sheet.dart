@@ -6,6 +6,7 @@ import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class TravelJournalSheet extends ConsumerWidget {
   const TravelJournalSheet({super.key});
@@ -64,9 +65,7 @@ class TravelJournalSheet extends ConsumerWidget {
                         const Icon(Icons.book_outlined, color: Colors.teal),
                         const SizedBox(width: 8),
                         Text(
-                          lang == 'sk'
-                              ? 'Cestovateľský denník'
-                              : 'Cestovatelský deník',
+                          AppTexts.travelJournalTitle(lang),
                           style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.bold),
                         ),
@@ -84,7 +83,7 @@ class TravelJournalSheet extends ConsumerWidget {
                   const Divider(height: 1),
                   Expanded(
                     child: artifacts.isEmpty
-                        ? const Center(child: Text('Žiadne zápisky'))
+                        ? Center(child: Text(AppTexts.noJournalEntries(lang)))
                         : ListView.separated(
                             controller: scrollController,
                             padding: const EdgeInsets.all(16),
@@ -126,7 +125,8 @@ class TravelJournalSheet extends ConsumerWidget {
                                               ),
                                               const Spacer(),
                                               Text(
-                                                'Kap. ${artifact.chapterId}',
+                                                AppTexts.chapterShort(
+                                                    lang, artifact.chapterId),
                                                 style: TextStyle(
                                                     fontSize: 12,
                                                     color:
@@ -192,7 +192,8 @@ class TravelJournalSheet extends ConsumerWidget {
                                                           FontWeight.w600),
                                                 ),
                                                 Text(
-                                                  'Odomkne sa po dokončení ${artifact.chapterId}. kapitoly',
+                                                  AppTexts.unlocksAfterChapter(
+                                                      lang, artifact.chapterId),
                                                   style: TextStyle(
                                                       fontSize: 12,
                                                       color:

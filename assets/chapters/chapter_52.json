@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "thii thaa ruua"
     },
     {
       "id": "w_52_1",
@@ -73,7 +74,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "ruua dooi saan"
     },
     {
       "id": "w_52_2",
@@ -108,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fák"
         }
-      ]
+      ],
+      "enph": "ruua khaam faak"
     },
     {
       "id": "w_52_3",
@@ -143,7 +146,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "ruua sinkhaa"
     },
     {
       "id": "w_52_4",
@@ -170,7 +174,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "džáng"
         }
-      ]
+      ],
+      "enph": "ruua jaang"
     },
     {
       "id": "w_52_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "thaa ruua"
     },
     {
       "id": "w_52_6",
@@ -232,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "thaa thiyap ruua"
     },
     {
       "id": "w_52_7",
@@ -259,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "samoo ruua"
     },
     {
       "id": "w_52_8",
@@ -286,7 +294,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thá"
         }
-      ]
+      ],
+      "enph": "thiyap thaa"
     },
     {
       "id": "w_52_9",
@@ -313,7 +322,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "ook ruua"
     },
     {
       "id": "w_52_10",
@@ -348,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "číp"
         }
-      ]
+      ],
+      "enph": "phee chuuchiip"
     },
     {
       "id": "w_52_11",
@@ -375,7 +386,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "lom"
         }
-      ]
+      ],
+      "enph": "ruua lom"
     },
     {
       "id": "w_52_12",
@@ -410,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "kaptan ruua"
     },
     {
       "id": "w_52_13",
@@ -437,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúa"
         }
-      ]
+      ],
+      "enph": "luuk kruua"
     }
   ],
   "sentences": [
@@ -454,7 +468,8 @@
         "มาถึง",
         "แล้ว",
         "ครับ"
-      ]
+      ],
+      "enph": "ruua khaam faak maa thuung leeu khrap"
     },
     {
       "id": "s_52_1",
@@ -469,7 +484,8 @@
         "อยู่",
         "ที่ไหน",
         "คะ"
-      ]
+      ],
+      "enph": "thaa ruua yuu thii nai kha"
     },
     {
       "id": "s_52_2",
@@ -485,7 +501,8 @@
         "ราคา",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "tua ruua raakhaa thau rai khrap"
     },
     {
       "id": "s_52_3",
@@ -502,7 +519,8 @@
         "มาก",
         "ที่",
         "ท่าเรือ"
-      ]
+      ],
+      "enph": "lom phat reeng maak thii thaa ruua"
     },
     {
       "id": "s_52_4",
@@ -517,7 +535,8 @@
         "กลัว",
         "เมาเรือ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan klua mau ruua kha"
     }
   ]
 }

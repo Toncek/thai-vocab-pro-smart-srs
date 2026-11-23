@@ -94,7 +94,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.chapterName,
+                  AppTexts.chapterTitle(
+                      widget.chapterId, widget.chapterName, lang),
                   style: Theme.of(context).textTheme.displayLarge?.copyWith(
                         fontSize: 36,
                       ),
@@ -109,8 +110,8 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                     backgroundColor: context.themePrimary,
                   ),
                   child: Text(hasWordsToReview
-                      ? 'Spustiť opakovanie (${stats.due})'
-                      : 'Všetko zopakované 🎉'),
+                      ? AppTexts.startReviewCount(lang, stats.due)
+                      : AppTexts.allReviewedMessage(lang)),
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
@@ -129,13 +130,13 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  child: const Text('Precvičiť celú kategóriu'),
+                  child: Text(AppTexts.practiceWholeCategory(lang)),
                 ),
                 const SizedBox(height: 32),
 
                 // Stats Grid
                 Text(
-                  'Štatistiky',
+                  AppTexts.statisticsHeader(lang),
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -158,7 +159,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                         count: stats.due,
                         color: context.statusColors.reviewDue),
                     _StatCard(
-                        label: 'Učím sa',
+                        label: AppTexts.chapterStatusLearning(lang),
                         count: stats.learning,
                         color: const Color(0xFF3B82F6)),
                     _StatCard(
@@ -170,7 +171,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                           ? () => _confirmResetHidden(context)
                           : null,
                       child: _StatCard(
-                          label: 'Skryté',
+                          label: AppTexts.hiddenLabel(lang),
                           count: stats.hidden,
                           color: context.statusColors.hidden),
                     ),
@@ -206,15 +207,15 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
                   );
                 },
                 icon: const Icon(Icons.draw),
-                label: const Text('Písmo a čítanie'),
+                label: Text(AppTexts.scriptAndReading(lang)),
               ),
             ),
           ),
 
         // Vocabulary List
         if (words.isEmpty)
-          const SliverFillRemaining(
-            child: Center(child: Text('Žiadne slová v tejto kategórii.')),
+          SliverFillRemaining(
+            child: Center(child: Text(AppTexts.noWordsInCategory(lang))),
           )
         else
           SliverPadding(
@@ -260,11 +261,13 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
     final contextWords = await repo.getWordsForChapter(widget.chapterId);
     if (!context.mounted) return;
 
+    final lang = ref.read(languageProvider);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => StudyScreen(
           words: words,
-          chapterName: widget.chapterName,
+          chapterName:
+              AppTexts.chapterTitle(widget.chapterId, widget.chapterName, lang),
           enabledExercises: selectedExercises,
           contextWords: contextWords.isNotEmpty ? contextWords : words,
         ),
@@ -277,19 +280,19 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
   }
 
   void _confirmResetHidden(BuildContext context) {
+    final lang = ref.read(languageProvider);
     showDialog<bool>(
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Obnoviť skryté karty?'),
+          title: Text(AppTexts.restoreHiddenCardsTitle(lang)),
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          content:
-              const Text('Tieto kartičky sa znovu zobrazia pri opakovaní.'),
+          content: Text(AppTexts.restoreHiddenCardsBody(lang)),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: Text('Zrušiť',
+              child: Text(AppTexts.cancel(lang),
                   style: TextStyle(color: context.themeTextSecondary)),
             ),
             ElevatedButton(
@@ -297,7 +300,7 @@ class _ChapterDetailScreenState extends ConsumerState<ChapterDetailScreen> {
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(0, 48), // Shorter for dialog
               ),
-              child: const Text('Obnoviť'),
+              child: Text(AppTexts.restore(lang)),
             ),
           ],
         );
@@ -437,7 +440,7 @@ class _WordRow extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        word.czph,
+                        AppTexts.wordPhonetic(lang, word),
                         style: TextStyle(
                           color: context.themePrimary,
                           fontWeight: FontWeight.w800,

@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "saatsanaa"
     },
     {
       "id": "w_80_1",
@@ -73,7 +74,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ta"
         }
-      ]
+      ],
+      "enph": "suuat mon"
     },
     {
       "id": "w_80_2",
@@ -92,7 +94,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čúa"
         }
-      ]
+      ],
+      "enph": "chuua"
     },
     {
       "id": "w_80_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bun"
         }
-      ]
+      ],
+      "enph": "tham bun"
     },
     {
       "id": "w_80_4",
@@ -154,7 +158,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "tak baat"
     },
     {
       "id": "w_80_5",
@@ -181,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džaj"
         }
-      ]
+      ],
+      "enph": "pat jai"
     },
     {
       "id": "w_80_6",
@@ -208,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sruang"
         }
-      ]
+      ],
+      "enph": "buuang suuang"
     },
     {
       "id": "w_80_7",
@@ -235,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "váj"
         }
-      ]
+      ],
+      "enph": "tha waai"
     },
     {
       "id": "w_80_8",
@@ -286,7 +294,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ján"
         }
-      ]
+      ],
+      "enph": "nikaai mahaayaan"
     },
     {
       "id": "w_80_9",
@@ -329,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ján"
         }
-      ]
+      ],
+      "enph": "nikaai hinayaan"
     },
     {
       "id": "w_80_10",
@@ -388,7 +398,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "tha"
         }
-      ]
+      ],
+      "enph": "nikaai prooteesteen"
     },
     {
       "id": "w_80_11",
@@ -447,7 +458,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ka"
         }
-      ]
+      ],
+      "enph": "nikaai kheethoolik"
     },
     {
       "id": "w_80_12",
@@ -498,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tha"
         }
-      ]
+      ],
+      "enph": "saatsanaa phut"
     },
     {
       "id": "w_80_13",
@@ -517,7 +530,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "wat"
     },
     {
       "id": "w_80_14",
@@ -544,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "phra"
     },
     {
       "id": "w_80_15",
@@ -563,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "chii"
     },
     {
       "id": "w_80_16",
@@ -598,7 +614,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "hing phra"
     },
     {
       "id": "w_80_17",
@@ -617,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thian"
         }
-      ]
+      ],
+      "enph": "thiiyan"
     },
     {
       "id": "w_80_18",
@@ -636,7 +654,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thúp"
         }
-      ]
+      ],
+      "enph": "thuup"
     },
     {
       "id": "w_80_19",
@@ -687,7 +706,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúp"
         }
-      ]
+      ],
+      "enph": "phra phut tha ruup"
     }
   ],
   "sentences": [
@@ -705,7 +725,8 @@
         "นับถือ",
         "ศาสนาพุทธ",
         "ครับ"
-      ]
+      ],
+      "enph": "khon thai suuan yai nap thuu saatsanaa phut khrap"
     },
     {
       "id": "s_80_1",
@@ -723,7 +744,8 @@
         "ทุก",
         "วันอาทิตย์",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan pai suuat mon thii wat thuk wan aathit kha"
     },
     {
       "id": "s_80_2",
@@ -738,7 +760,8 @@
         "กำลัง",
         "บิณฑบาต",
         "ตอนเช้า"
-      ]
+      ],
+      "enph": "phra song kam lang binot baat toon chau"
     },
     {
       "id": "s_80_3",
@@ -756,7 +779,8 @@
         "กับ",
         "โรงเรียน",
         "ครับ"
-      ]
+      ],
+      "enph": "boot khrit yuu klai kap roong riiyan khrap"
     },
     {
       "id": "s_80_4",
@@ -773,7 +797,8 @@
         "ของ",
         "ทุกคน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rao khau rop saatsanaa khoong thuk khon kha"
     }
   ]
 }

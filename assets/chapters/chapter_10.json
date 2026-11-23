@@ -46,7 +46,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ty"
         }
-      ]
+      ],
+      "enph": "thammachaat"
     },
     {
       "id": "w_10_1",
@@ -73,7 +74,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "aakaat"
     },
     {
       "id": "w_10_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rón"
         }
-      ]
+      ],
+      "enph": "roon"
     },
     {
       "id": "w_10_3",
@@ -111,7 +114,8 @@
           "tone_mark": "",
           "transcribed_syllable": "náu"
         }
-      ]
+      ],
+      "enph": "naau"
     },
     {
       "id": "w_10_4",
@@ -130,7 +134,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jen"
         }
-      ]
+      ],
+      "enph": "yen"
     },
     {
       "id": "w_10_5",
@@ -149,7 +154,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fon"
         }
-      ]
+      ],
+      "enph": "fon"
     },
     {
       "id": "w_10_6",
@@ -168,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dét"
         }
-      ]
+      ],
+      "enph": "deet"
     },
     {
       "id": "w_10_7",
@@ -187,7 +194,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lom"
         }
-      ]
+      ],
+      "enph": "lom"
     },
     {
       "id": "w_10_8",
@@ -206,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tok"
         }
-      ]
+      ],
+      "enph": "tok"
     },
     {
       "id": "w_10_9",
@@ -241,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lé"
         }
-      ]
+      ],
+      "enph": "thalee"
     },
     {
       "id": "w_10_10",
@@ -268,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "phuukhao"
     },
     {
       "id": "w_10_11",
@@ -295,7 +306,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "ton maai"
     },
     {
       "id": "w_10_12",
@@ -322,7 +334,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "dookmaai"
     },
     {
       "id": "w_10_13",
@@ -349,7 +362,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "thoong faa"
     },
     {
       "id": "w_10_14",
@@ -392,7 +406,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ja"
         }
-      ]
+      ],
+      "enph": "duang aathit"
     },
     {
       "id": "w_10_15",
@@ -427,7 +442,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "thon"
         }
-      ]
+      ],
+      "enph": "duang jan"
     },
     {
       "id": "w_10_16",
@@ -446,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dáu"
         }
-      ]
+      ],
+      "enph": "daau"
     },
     {
       "id": "w_10_17",
@@ -465,7 +482,8 @@
           "tone_mark": "",
           "transcribed_syllable": "suaj"
         }
-      ]
+      ],
+      "enph": "suai"
     },
     {
       "id": "w_10_18",
@@ -492,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dú"
         }
-      ]
+      ],
+      "enph": "ruduu"
     },
     {
       "id": "w_10_19",
@@ -511,7 +530,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thiau"
         }
-      ]
+      ],
+      "enph": "thiiyau"
     }
   ],
   "sentences": [
@@ -527,7 +547,8 @@
         "วันนี้",
         "อากาศ",
         "ร้อน"
-      ]
+      ],
+      "enph": "wan nii aakaat roon"
     },
     {
       "id": "s_10_1",
@@ -540,7 +561,8 @@
       "segments": [
         "ฝนตก",
         "ไหม"
-      ]
+      ],
+      "enph": "fon tok mai"
     },
     {
       "id": "s_10_2",
@@ -553,7 +575,8 @@
       "segments": [
         "พรุ่งนี้",
         "หนาว"
-      ]
+      ],
+      "enph": "phrung nii naau"
     },
     {
       "id": "s_10_3",
@@ -566,7 +589,8 @@
       "segments": [
         "ลมแรง",
         "มาก"
-      ]
+      ],
+      "enph": "lom reeng maak"
     },
     {
       "id": "s_10_4",
@@ -579,7 +603,8 @@
       "segments": [
         "ไปเที่ยว",
         "ทะเล"
-      ]
+      ],
+      "enph": "pai thiiyau thalee"
     },
     {
       "id": "s_10_5",
@@ -593,7 +618,8 @@
         "ภูเขา",
         "สวย",
         "มาก"
-      ]
+      ],
+      "enph": "phuukhao suai maak"
     },
     {
       "id": "s_10_6",
@@ -606,7 +632,8 @@
       "segments": [
         "แดด",
         "ร้อน"
-      ]
+      ],
+      "enph": "deet roon"
     },
     {
       "id": "s_10_7",
@@ -619,7 +646,8 @@
       "segments": [
         "ดอกไม้",
         "สีแดง"
-      ]
+      ],
+      "enph": "dookmaai sii deeng"
     },
     {
       "id": "s_10_8",
@@ -632,7 +660,8 @@
       "segments": [
         "ท้องฟ้า",
         "สวย"
-      ]
+      ],
+      "enph": "thoong faa suai"
     },
     {
       "id": "s_10_9",
@@ -646,7 +675,8 @@
         "ดาว",
         "เยอะ",
         "มาก"
-      ]
+      ],
+      "enph": "daau yeea maak"
     }
   ]
 }

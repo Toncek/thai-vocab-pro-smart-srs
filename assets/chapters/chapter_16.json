@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bao"
         }
-      ]
+      ],
+      "enph": "bao"
     },
     {
       "id": "w_16_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nuk"
         }
-      ]
+      ],
+      "enph": "sanuk"
     },
     {
       "id": "w_16_2",
@@ -68,7 +70,8 @@
           "tone_mark": "",
           "transcribed_syllable": "luam"
         }
-      ]
+      ],
+      "enph": "luam"
     },
     {
       "id": "w_16_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khap"
         }
-      ]
+      ],
+      "enph": "khap"
     },
     {
       "id": "w_16_4",
@@ -106,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phet"
         }
-      ]
+      ],
+      "enph": "phet"
     },
     {
       "id": "w_16_5",
@@ -125,7 +130,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "príau"
         }
-      ]
+      ],
+      "enph": "priyao"
     },
     {
       "id": "w_16_6",
@@ -144,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ván"
         }
-      ]
+      ],
+      "enph": "waan"
     },
     {
       "id": "w_16_7",
@@ -163,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khem"
         }
-      ]
+      ],
+      "enph": "khem"
     },
     {
       "id": "w_16_8",
@@ -182,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džút"
         }
-      ]
+      ],
+      "enph": "juut"
     },
     {
       "id": "w_16_9",
@@ -201,7 +210,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džat"
         }
-      ]
+      ],
+      "enph": "jat"
     },
     {
       "id": "w_16_10",
@@ -228,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kliat"
         }
-      ]
+      ],
+      "enph": "naa kliyat"
     },
     {
       "id": "w_16_11",
@@ -247,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "suaj"
         }
-      ]
+      ],
+      "enph": "suai"
     },
     {
       "id": "w_16_12",
@@ -274,7 +286,8 @@
           "tone_mark": "",
           "transcribed_syllable": "prk"
         }
-      ]
+      ],
+      "enph": "sok kaprok"
     },
     {
       "id": "w_16_13",
@@ -309,7 +322,8 @@
           "tone_mark": "",
           "transcribed_syllable": "át"
         }
-      ]
+      ],
+      "enph": "sa aat"
     },
     {
       "id": "w_16_14",
@@ -328,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "giap"
         }
-      ]
+      ],
+      "enph": "ngiyap"
     },
     {
       "id": "w_16_15",
@@ -379,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džé"
         }
-      ]
+      ],
+      "enph": "uuk kathuuk, joojee"
     },
     {
       "id": "w_16_16",
@@ -398,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čóp"
         }
-      ]
+      ],
+      "enph": "choop"
     },
     {
       "id": "w_16_17",
@@ -417,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kélíjt"
         }
-      ]
+      ],
+      "enph": "kliyat"
     },
     {
       "id": "w_16_18",
@@ -436,7 +454,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "kéng"
         }
-      ]
+      ],
+      "enph": "keeng"
     },
     {
       "id": "w_16_19",
@@ -463,7 +482,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "kéng"
         }
-      ]
+      ],
+      "enph": "mai keeng"
     }
   ],
   "sentences": [
@@ -482,7 +502,8 @@
         "สูง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "phuu chaai khon nan suung maak khrap"
     },
     {
       "id": "s_16_1",
@@ -497,7 +518,8 @@
         "นี้",
         "หนัก",
         "มาก"
-      ]
+      ],
+      "enph": "kloong nii nak maak"
     },
     {
       "id": "s_16_2",
@@ -513,7 +535,8 @@
         "สว่าง",
         "ดี",
         "ค่ะ"
-      ]
+      ],
+      "enph": "hoong nii sawaang dii kha"
     },
     {
       "id": "s_16_3",
@@ -529,7 +552,8 @@
         "เรื่องสำคัญ",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "nan pen ruuang samkhan maak khrap"
     },
     {
       "id": "s_16_4",
@@ -545,7 +569,8 @@
         "นี้",
         "แคบ",
         "จัง"
-      ]
+      ],
+      "enph": "thanon seen nii kheep jang"
     }
   ]
 }

@@ -151,7 +151,8 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            'Máte $totalDue slov na zopakovanie a $totalNew nových slov.',
+                            AppTexts.dueAndNewWordsSummary(
+                                lang, totalDue, totalNew),
                             style:
                                 Theme.of(context).textTheme.bodyLarge?.copyWith(
                                       color: context.themeTextSecondary,
@@ -225,9 +226,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          lang == 'sk'
-                                              ? 'Kamzíkova thajská odysea'
-                                              : 'Kamzíkova thajská odysea',
+                                          AppTexts.odysseyBannerTitle(lang),
                                           style: const TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold,
@@ -236,9 +235,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          lang == 'sk'
-                                              ? '8 aktov, 80 kapitol a dialógy s postavami!'
-                                              : '8 aktů, 80 kapitol a dialogy s postavami!',
+                                          AppTexts.odysseyBannerSubtitle(lang),
                                           style: const TextStyle(
                                             color: Colors.white70,
                                             fontSize: 12,
@@ -281,7 +278,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                   onTap: () => _openDueWords(context, ref),
                                 ),
                               _QuickActionChip(
-                                title: 'Precvičiť',
+                                title: AppTexts.practiceTitle(lang),
                                 count: totalDue,
                                 countText: '∞',
                                 color: context.statusColors.learned,
@@ -293,12 +290,12 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                           ),
                           const SizedBox(height: 32),
 
-                          // Kategórie header with Select All toggle
+                          // Categories header with Select All toggle
                           Row(
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Kategórie',
+                                  AppTexts.categoriesHeader(lang),
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleLarge
@@ -331,8 +328,8 @@ class _FlashcardsTabWidget extends ConsumerWidget {
                                 },
                                 child: Text(
                                   selectedIds.length == chapters.length
-                                      ? 'Zrušiť všetko'
-                                      : 'Vybrať všetko',
+                                      ? AppTexts.deselectAll(lang)
+                                      : AppTexts.selectAll(lang),
                                   style: TextStyle(
                                     color: context.themePrimary,
                                     fontWeight: FontWeight.w600,
@@ -532,6 +529,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
     final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
     if (selectedExercises == null || !context.mounted) return;
 
+    final lang = ref.read(languageProvider);
     final repo = ref.read(vocabRepositoryProvider);
     final words = await repo.getAllSeenWords(limit: 50);
     if (!context.mounted) return;
@@ -545,7 +543,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
       MaterialPageRoute<bool>(
         builder: (_) => StudyScreen(
           words: words,
-          chapterName: 'Precvičovanie',
+          chapterName: AppTexts.practiceTitle(lang),
           enabledExercises: selectedExercises,
           contextWords: contextWords.isNotEmpty ? contextWords : words,
         ),
@@ -563,6 +561,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
     final selectedExercises = await SrsExercisePickerDialog.show(context, ref);
     if (selectedExercises == null || !context.mounted) return;
 
+    final lang = ref.read(languageProvider);
     final repo = ref.read(vocabRepositoryProvider);
     final words = await repo.getSeenWordsForChapters(selectedIds, limit: 50);
     if (!context.mounted) return;
@@ -575,7 +574,7 @@ class _FlashcardsTabWidget extends ConsumerWidget {
       MaterialPageRoute<bool>(
         builder: (_) => StudyScreen(
           words: words,
-          chapterName: 'Precvičovanie',
+          chapterName: AppTexts.practiceTitle(lang),
           enabledExercises: selectedExercises,
           contextWords: contextWords.isNotEmpty ? contextWords : words,
         ),
@@ -590,13 +589,14 @@ class _FlashcardsTabWidget extends ConsumerWidget {
 
 // ─── Streak Badge ────────────────────────────────────────────────
 
-class _StreakBadge extends StatelessWidget {
+class _StreakBadge extends ConsumerWidget {
   const _StreakBadge({required this.streak});
 
   final int streak;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
     final isActive = streak > 0;
     final color =
         isActive ? const Color(0xFFF97316) : context.themeTextSecondary;
@@ -613,7 +613,7 @@ class _StreakBadge extends StatelessWidget {
           Icon(Icons.local_fire_department, size: 18, color: color),
           const SizedBox(width: 4),
           Text(
-            '$streak ${streak == 1 ? 'deň' : 'dní'}',
+            AppTexts.streakDaysLabel(lang, streak),
             style: TextStyle(
               color: color,
               fontWeight: FontWeight.w700,
@@ -723,30 +723,15 @@ class _QuickActionChip extends StatelessWidget {
 
 // ─── Greeting Text Easter Egg ────────────────────────────────────
 
-class _GreetingText extends StatefulWidget {
+class _GreetingText extends ConsumerStatefulWidget {
   const _GreetingText();
 
   @override
-  State<_GreetingText> createState() => _GreetingTextState();
+  ConsumerState<_GreetingText> createState() => _GreetingTextState();
 }
 
-class _GreetingTextState extends State<_GreetingText> {
+class _GreetingTextState extends ConsumerState<_GreetingText> {
   int _tapCount = 0;
-
-  static const List<String> _alternateGreetings = [
-    'Ahojdee',
-    'Čausawasdee',
-    'Serusdee',
-    'Nazdar krub',
-    'Servusdee',
-    'Čauwaddee',
-    'Ahojwaddee',
-    'Čaukydee',
-    'Halodee',
-    'Kámosawasdee',
-    'Čágodee',
-    'Ahojdee krub',
-  ];
 
   void _handleTap() {
     setState(() {
@@ -756,10 +741,11 @@ class _GreetingTextState extends State<_GreetingText> {
 
   @override
   Widget build(BuildContext context) {
-    String greeting = 'Ahoj krub';
-    if (_tapCount >= 4) {
-      greeting =
-          _alternateGreetings[(_tapCount - 4) % _alternateGreetings.length];
+    final lang = ref.watch(languageProvider);
+    final alternates = AppTexts.alternateGreetings(lang);
+    String greeting = AppTexts.greetingText(lang);
+    if (_tapCount >= 4 && alternates.isNotEmpty) {
+      greeting = alternates[(_tapCount - 4) % alternates.length];
     }
 
     return GestureDetector(
@@ -792,6 +778,7 @@ class _SelectableChapterTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
     final wordCount = item.newCount + item.dueCount;
 
     return Card(
@@ -847,7 +834,8 @@ class _SelectableChapterTile extends ConsumerWidget {
                 // Chapter name
                 Expanded(
                   child: Text(
-                    item.chapter.name,
+                    AppTexts.chapterTitle(
+                        item.chapter.id, item.chapter.name, lang),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontSize: 16,
                         ),
@@ -940,7 +928,7 @@ class _SelectableChapterTile extends ConsumerWidget {
 
 // ─── Sticky Bottom Bar ───────────────────────────────────────────
 
-class _StickyBottomBar extends StatelessWidget {
+class _StickyBottomBar extends ConsumerWidget {
   const _StickyBottomBar({
     required this.wordCount,
     required this.onTap,
@@ -952,7 +940,8 @@ class _StickyBottomBar extends StatelessWidget {
   final VoidCallback onPracticeTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
     return Container(
       decoration: BoxDecoration(
         color: context.themeSurface,
@@ -983,7 +972,7 @@ class _StickyBottomBar extends StatelessWidget {
                   elevation: 0,
                 ),
                 child: Text(
-                  '🎯 Začať učenie ($wordCount slov)',
+                  AppTexts.startLearningCount(lang, wordCount),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -1001,9 +990,9 @@ class _StickyBottomBar extends StatelessWidget {
                     borderRadius: BorderRadius.circular(28),
                   ),
                 ),
-                child: const Text(
-                  'Precvičiť označené',
-                  style: TextStyle(
+                child: Text(
+                  AppTexts.practiceSelected(lang),
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),

@@ -104,6 +104,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
   }
 
   Future<void> _importChapter(BuildContext context) async {
+    final lang = ref.read(languageProvider);
     // Request permission on older Androids, though file picker often works via intent anyway.
     if (Platform.isAndroid) {
       if (await Permission.storage.request().isDenied) {
@@ -130,7 +131,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
       if (!data.containsKey('id') ||
           !data.containsKey('name') ||
           !data.containsKey('words')) {
-        throw const FormatException('Neplatný formát súboru');
+        throw FormatException(AppTexts.invalidFileFormat(lang));
       }
 
       final words = data['words'] as List<dynamic>;
@@ -139,7 +140,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
         if (!w.containsKey('cz') ||
             !w.containsKey('th') ||
             !w.containsKey('czph')) {
-          throw const FormatException('Neplatný formát súboru');
+          throw FormatException(AppTexts.invalidFileFormat(lang));
         }
       }
 
@@ -149,8 +150,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-                '✅ Kapitola ${data['name']} načítaná — ${words.length} slov'),
+            content: Text(AppTexts.chapterLoadedSuccess(
+                lang, data['name'].toString(), words.length)),
             backgroundColor: Colors.green,
           ),
         );
@@ -158,8 +159,8 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     } catch (e) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('❌ Neplatný formát súboru'),
+          SnackBar(
+            content: Text('❌ ${AppTexts.invalidFileFormat(lang)}'),
             backgroundColor: Colors.red,
           ),
         );
@@ -259,7 +260,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                     ),
                   ),
                 ],
-                selected: {lang},
+                selected: {lang == 'enph' ? 'en' : lang},
                 onSelectionChanged: (Set<String> newSelection) {
                   ref
                       .read(languageProvider.notifier)
@@ -331,9 +332,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               child: ElevatedButton.icon(
                 onPressed: () => _importChapter(context),
                 icon: const Icon(Icons.folder_open),
-                label: Text(lang == 'sk'
-                    ? 'Načítať kapitoly zo súboru'
-                    : 'Načíst kapitoly ze souboru'),
+                label: Text(AppTexts.loadChaptersFromFile(lang)),
                 style: ElevatedButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -590,9 +589,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              lang == 'sk'
-                  ? 'Táto aplikácia je navrhnutá pre Čechov a Slovákov na efektívne učenie sa thajských slovíčok. Funguje plne offline a využíva metódu rozloženého opakovania (Spaced Repetition System - SRS), vďaka ktorej si slovíčka zapamätáte natrvalo.'
-                  : 'Tato aplikace je navržena pro Čechy a Slováky k efektivnímu učení thajských slovíček. Funguje plně offline a využívá metodu rozloženého opakování (Spaced Repetition System - SRS), díky které si slovíčka zapamatujete natrvalo.',
+              AppTexts.aboutAppDescription(lang),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: context.themeTextSecondary,
                     height: 1.5,
@@ -600,7 +597,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             ),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'O autorovi' : 'O autorovi',
+              AppTexts.aboutAuthor(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -609,7 +606,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
             _AuthorEasterEggWidget(lang: lang),
             const SizedBox(height: 32),
             Text(
-              lang == 'sk' ? 'Pomoc' : 'Pomoc',
+              AppTexts.helpButton(lang),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                     color: context.themeTextPrimary,
                   ),
@@ -625,9 +622,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                   }
                 },
                 icon: const Icon(Icons.help_outline),
-                label: Text(lang == 'sk'
-                    ? 'Zobraziť úvodnú inštruktáž'
-                    : 'Zobrazit úvodní instruktáž'),
+                label: Text(AppTexts.showOnboardingIntro(lang)),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -905,11 +900,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
         ),
         const SizedBox(height: 8),
         Text(
-          widget.lang == 'en'
-              ? 'I am a language enthusiast who wanted to create a modern and fast app for expats and travelers in Thailand.'
-              : (widget.lang == 'sk'
-                  ? 'Som nadšenec do jazykov, ktorý chcel vytvoriť modernú a rýchlu aplikáciu pre slovenskú a českú komunitu expatov a cestovateľov v Thajsku.'
-                  : 'Jsem nadšenec do jazyků, který chtěl vytvořit moderní a rychlou aplikaci pro slovenskou a českou komunitu expatů a cestovatelů v Thajsku.'),
+          AppTexts.authorBio(widget.lang),
           style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                 color: context.themeTextSecondary,
                 height: 1.5,
@@ -961,11 +952,7 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            widget.lang == 'en'
-                                ? 'Coding, Thailand and the energy of a language nerd. Thanks for using the app! 🇹🇭'
-                                : (widget.lang == 'sk'
-                                    ? 'Kódovanie, Thajsko a energia jazykového nerda. Vďaka, že používate aplikáciu! 🇹🇭'
-                                    : 'Kódování, Thajsko a energie jazykového nerda. Díky, že používáte aplikaci! 🇹🇭'),
+                            AppTexts.easterEggMessage(widget.lang),
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

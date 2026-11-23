@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phak"
         }
-      ]
+      ],
+      "enph": "phak"
     },
     {
       "id": "w_43_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "phak kaat khaau"
     },
     {
       "id": "w_43_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "plí"
         }
-      ]
+      ],
+      "enph": "kalamplii"
     },
     {
       "id": "w_43_3",
@@ -143,7 +146,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "lam"
         }
-      ]
+      ],
+      "enph": "dook kalam"
     },
     {
       "id": "w_43_4",
@@ -178,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hóm"
         }
-      ]
+      ],
+      "enph": "phak kaat hoom"
     },
     {
       "id": "w_43_5",
@@ -229,7 +234,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "lý"
         }
-      ]
+      ],
+      "enph": "brook kheelii"
     },
     {
       "id": "w_43_6",
@@ -256,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khom"
         }
-      ]
+      ],
+      "enph": "phak khom"
     },
     {
       "id": "w_43_7",
@@ -283,7 +290,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "khuunchaai"
     },
     {
       "id": "w_43_8",
@@ -326,7 +334,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rang"
         }
-      ]
+      ],
+      "enph": "phak chii farang"
     },
     {
       "id": "w_43_9",
@@ -353,7 +362,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čí"
         }
-      ]
+      ],
+      "enph": "phak chii"
     },
     {
       "id": "w_43_10",
@@ -388,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "huua phak kaat"
     },
     {
       "id": "w_43_11",
@@ -431,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ván"
         }
-      ]
+      ],
+      "enph": "huua phak kaat waan"
     },
     {
       "id": "w_43_12",
@@ -482,7 +494,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rang"
         }
-      ]
+      ],
+      "enph": "huua phak kaat farang"
     },
     {
       "id": "w_43_13",
@@ -509,7 +522,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rót"
         }
-      ]
+      ],
+      "enph": "kheeroot"
     },
     {
       "id": "w_43_14",
@@ -544,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "déng"
         }
-      ]
+      ],
+      "enph": "huua hoom deeng"
     },
     {
       "id": "w_43_15",
@@ -579,7 +594,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jaj"
         }
-      ]
+      ],
+      "enph": "huua hoom yai"
     },
     {
       "id": "w_43_16",
@@ -606,7 +622,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hóm"
         }
-      ]
+      ],
+      "enph": "ton hoom"
     },
     {
       "id": "w_43_17",
@@ -649,7 +666,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rang"
         }
-      ]
+      ],
+      "enph": "noo mai farang"
     },
     {
       "id": "w_43_18",
@@ -676,7 +694,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káu"
         }
-      ]
+      ],
+      "enph": "teengkwaa"
     },
     {
       "id": "w_43_19",
@@ -703,7 +722,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "fak thoong"
     }
   ],
   "sentences": [
@@ -724,7 +744,8 @@
         "ซุป",
         "อร่อย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phak kaat khaau au maa tham sup arooi kha"
     },
     {
       "id": "s_43_1",
@@ -740,7 +761,8 @@
         "กิน",
         "มะเขือเทศ",
         "สด"
-      ]
+      ],
+      "enph": "chan choop kin makhuua theet sot"
     },
     {
       "id": "s_43_2",
@@ -759,7 +781,8 @@
         "ให้",
         "หอม",
         "ครับ"
-      ]
+      ],
+      "enph": "sai krathiyam long pai phat hai hoom khrap"
     },
     {
       "id": "s_43_3",
@@ -777,7 +800,8 @@
         "ได้",
         "หลายอย่าง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "hoom yai chai tham aahaan dai laai yaang kha"
     },
     {
       "id": "s_43_4",
@@ -794,7 +818,8 @@
         "ระวัง",
         "นะ",
         "ครับ"
-      ]
+      ],
+      "enph": "phrik khii nuu phet maak rawang na khrap"
     }
   ]
 }

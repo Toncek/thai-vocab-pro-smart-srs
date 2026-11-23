@@ -46,7 +46,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
-      ]
+      ],
+      "enph": "roong lakhoon"
     },
     {
       "id": "w_47_1",
@@ -65,7 +66,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "tua"
     },
     {
       "id": "w_47_2",
@@ -92,7 +94,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "weethii"
     },
     {
       "id": "w_47_3",
@@ -111,7 +114,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mán"
         }
-      ]
+      ],
+      "enph": "maan"
     },
     {
       "id": "w_47_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čom"
         }
-      ]
+      ],
+      "enph": "phuuchom"
     },
     {
       "id": "w_47_5",
@@ -165,7 +170,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "wáng"
         }
-      ]
+      ],
+      "enph": "seengsawaang"
     },
     {
       "id": "w_47_6",
@@ -184,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "fai"
     },
     {
       "id": "w_47_7",
@@ -219,7 +226,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čom"
         }
-      ]
+      ],
+      "enph": "thii nang chom"
     },
     {
       "id": "w_47_8",
@@ -246,7 +254,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sédng"
         }
-      ]
+      ],
+      "enph": "nak sadeeng"
     },
     {
       "id": "w_47_9",
@@ -273,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rá"
         }
-      ]
+      ],
+      "enph": "daaraa"
     },
     {
       "id": "w_47_10",
@@ -300,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "roong nang"
     },
     {
       "id": "w_47_11",
@@ -351,7 +362,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "roong phaap phayon"
     },
     {
       "id": "w_47_12",
@@ -386,7 +398,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "thii khaai tua"
     },
     {
       "id": "w_47_13",
@@ -413,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "joo nang"
     },
     {
       "id": "w_47_14",
@@ -448,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kap"
         }
-      ]
+      ],
+      "enph": "phuu kampak"
     },
     {
       "id": "w_47_15",
@@ -483,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "khruuang chaai nang"
     },
     {
       "id": "w_47_16",
@@ -518,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "hoong chaai nang"
     },
     {
       "id": "w_47_17",
@@ -537,7 +554,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nang"
         }
-      ]
+      ],
+      "enph": "nang"
     },
     {
       "id": "w_47_18",
@@ -572,7 +590,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "phaap phayon"
     },
     {
       "id": "w_47_19",
@@ -623,7 +642,8 @@
           "tone_mark": "๋",
           "transcribed_syllable": "túa"
         }
-      ]
+      ],
+      "enph": "phanak ngaan deen tua"
     }
   ],
   "sentences": [
@@ -644,7 +664,8 @@
         "อะไร",
         "ดี",
         "ครับ"
-      ]
+      ],
+      "enph": "rao ja pai duu nang ruuang a rai dii khrap"
     },
     {
       "id": "s_47_1",
@@ -659,7 +680,8 @@
         "ราคา",
         "เท่าไหร่",
         "คะ"
-      ]
+      ],
+      "enph": "tua nang raakhaa thau rai kha"
     },
     {
       "id": "s_47_2",
@@ -674,7 +696,8 @@
         "อยู่",
         "ที่ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "roong lakhoon yuu thii nai khrap"
     },
     {
       "id": "s_47_3",
@@ -690,7 +713,8 @@
         "มาก",
         "เลย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "kaan sadeeng sanuk maak loeei kha"
     },
     {
       "id": "s_47_4",
@@ -708,7 +732,8 @@
         "เวลา",
         "ดู",
         "หนัง"
-      ]
+      ],
+      "enph": "chan choop kin poop khoon welaa duu nang"
     }
   ]
 }

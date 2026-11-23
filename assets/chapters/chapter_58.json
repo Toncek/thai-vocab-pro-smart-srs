@@ -62,7 +62,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "kaan raksaa phayaabaan"
     },
     {
       "id": "w_58_1",
@@ -97,7 +98,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "puaj"
         }
-      ]
+      ],
+      "enph": "aakaan puai"
     },
     {
       "id": "w_58_2",
@@ -116,7 +118,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "núaj"
         }
-      ]
+      ],
+      "enph": "nuuai"
     },
     {
       "id": "w_58_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phélíj"
         }
-      ]
+      ],
+      "enph": "oon pliiya"
     },
     {
       "id": "w_58_4",
@@ -170,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sít"
         }
-      ]
+      ],
+      "enph": "naa siit"
     },
     {
       "id": "w_58_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "húa"
         }
-      ]
+      ],
+      "enph": "puat hua"
     },
     {
       "id": "w_58_6",
@@ -224,7 +230,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "puat thoong"
     },
     {
       "id": "w_58_7",
@@ -251,7 +258,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mút"
         }
-      ]
+      ],
+      "enph": "naa muut"
     },
     {
       "id": "w_58_8",
@@ -278,7 +286,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "aú"
         }
-      ]
+      ],
+      "enph": "huu uu"
     },
     {
       "id": "w_58_9",
@@ -305,7 +314,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "saj"
         }
-      ]
+      ],
+      "enph": "khluun sai"
     },
     {
       "id": "w_58_10",
@@ -332,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džian"
         }
-      ]
+      ],
+      "enph": "aajiyan"
     },
     {
       "id": "w_58_11",
@@ -375,7 +386,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "jój"
         }
-      ]
+      ],
+      "enph": "aahaan mai yooi"
     },
     {
       "id": "w_58_12",
@@ -410,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ti"
         }
-      ]
+      ],
+      "enph": "mot sati"
     },
     {
       "id": "w_58_13",
@@ -461,7 +474,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fún"
         }
-      ]
+      ],
+      "enph": "daai sati / fuun"
     },
     {
       "id": "w_58_14",
@@ -520,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "aka"
         }
-      ]
+      ],
+      "enph": "uut at / neen naaok"
     },
     {
       "id": "w_58_15",
@@ -555,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hán"
         }
-      ]
+      ],
+      "enph": "buua aahaan"
     },
     {
       "id": "w_58_16",
@@ -582,7 +598,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phúk"
         }
-      ]
+      ],
+      "enph": "thoong phuuk"
     },
     {
       "id": "w_58_17",
@@ -609,7 +626,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "ruang"
         }
-      ]
+      ],
+      "enph": "thoong ruang"
     },
     {
       "id": "w_58_18",
@@ -636,7 +654,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "san"
         }
-      ]
+      ],
+      "enph": "naau san"
     },
     {
       "id": "w_58_19",
@@ -655,7 +674,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khan"
         }
-      ]
+      ],
+      "enph": "khan"
     }
   ],
   "sentences": [
@@ -674,7 +694,8 @@
         "และ",
         "เวียนหัว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan ruu suk naa muut le wiiyan huua kha"
     },
     {
       "id": "s_58_1",
@@ -690,7 +711,8 @@
         "สูง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "khau mii khai suung maak khrap"
     },
     {
       "id": "s_58_2",
@@ -704,7 +726,8 @@
         "ปวดหลัง",
         "จัง",
         "เลย"
-      ]
+      ],
+      "enph": "puat lang jang loeei"
     },
     {
       "id": "s_58_3",
@@ -721,7 +744,8 @@
         "มี",
         "แรง",
         "ค่ะ"
-      ]
+      ],
+      "enph": "raang kaai oon pliiya mai mii reeng kha"
     },
     {
       "id": "s_58_4",
@@ -739,7 +763,8 @@
         "ตาม",
         "แขน",
         "ครับ"
-      ]
+      ],
+      "enph": "mii phuun deeng khun thaam kheen khrap"
     }
   ]
 }

@@ -30,7 +30,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "phonlamaai"
     },
     {
       "id": "w_42_1",
@@ -73,7 +74,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "lú"
         }
-      ]
+      ],
+      "enph": "eeppen"
     },
     {
       "id": "w_42_2",
@@ -100,7 +102,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mó"
         }
-      ]
+      ],
+      "enph": "teengmoo"
     },
     {
       "id": "w_42_3",
@@ -127,7 +130,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "lý"
         }
-      ]
+      ],
+      "enph": "saalii"
     },
     {
       "id": "w_42_4",
@@ -146,7 +150,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "som"
         }
-      ]
+      ],
+      "enph": "som"
     },
     {
       "id": "w_42_5",
@@ -173,7 +178,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thó"
         }
-      ]
+      ],
+      "enph": "luukthoo"
     },
     {
       "id": "w_42_6",
@@ -200,7 +206,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lt"
         }
-      ]
+      ],
+      "enph": "malet"
     },
     {
       "id": "w_42_7",
@@ -227,7 +234,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "gun"
         }
-      ]
+      ],
+      "enph": "angun"
     },
     {
       "id": "w_42_8",
@@ -254,7 +262,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hóm"
         }
-      ]
+      ],
+      "enph": "kluai hoom"
     },
     {
       "id": "w_42_9",
@@ -297,7 +306,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "sapparot"
     },
     {
       "id": "w_42_10",
@@ -324,7 +334,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "buaj"
         }
-      ]
+      ],
+      "enph": "luuk buai"
     },
     {
       "id": "w_42_11",
@@ -359,7 +370,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "dúa"
         }
-      ]
+      ],
+      "enph": "maduua"
     },
     {
       "id": "w_42_12",
@@ -386,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thim"
         }
-      ]
+      ],
+      "enph": "thapthim"
     },
     {
       "id": "w_42_13",
@@ -429,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ta"
         }
-      ]
+      ],
+      "enph": "eepprikhot"
     },
     {
       "id": "w_42_14",
@@ -448,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phlap"
         }
-      ]
+      ],
+      "enph": "phlap"
     },
     {
       "id": "w_42_15",
@@ -483,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lúp"
         }
-      ]
+      ],
+      "enph": "kheentaaluup"
     },
     {
       "id": "w_42_16",
@@ -510,7 +526,8 @@
           "tone_mark": "",
           "transcribed_syllable": "món"
         }
-      ]
+      ],
+      "enph": "leemon"
     },
     {
       "id": "w_42_17",
@@ -545,7 +562,8 @@
           "tone_mark": "",
           "transcribed_syllable": "náu"
         }
-      ]
+      ],
+      "enph": "manaao"
     },
     {
       "id": "w_42_18",
@@ -572,7 +590,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "cheerii"
     },
     {
       "id": "w_42_19",
@@ -615,7 +634,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "satroobeerii"
     }
   ],
   "sentences": [
@@ -634,7 +654,8 @@
         "มะม่วง",
         "สุก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan choop kin mamuang suk kha"
     },
     {
       "id": "s_42_1",
@@ -652,7 +673,8 @@
         "แต่",
         "รสชาติ",
         "อร่อย"
-      ]
+      ],
+      "enph": "thuriyan mii klin reeng tee rot chaati arooi"
     },
     {
       "id": "s_42_2",
@@ -669,7 +691,8 @@
         "ราคา",
         "เท่าไหร่",
         "ครับ"
-      ]
+      ],
+      "enph": "kluai wii nii raakhaa thau rai khrap"
     },
     {
       "id": "s_42_3",
@@ -686,7 +709,8 @@
         "แล้ว",
         "ชื่นใจ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "naam som khan sot sot duum leeu chuun jai kha"
     },
     {
       "id": "s_42_4",
@@ -703,7 +727,8 @@
         "น่ากิน",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "teengmoo luuk yai naa kin maak khrap"
     }
   ]
 }

@@ -15,17 +15,28 @@ class LanguageNotifier extends _$LanguageNotifier {
 
   Future<void> _loadLanguage() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!ref.mounted) return;
     var lang = prefs.getString(_langPrefKey);
     if (lang == 'cz') lang = 'cs';
     if (lang != null &&
-        (lang == 'sk' || lang == 'cs' || lang == 'en' || lang == 'th')) {
+        (lang == 'sk' ||
+            lang == 'cs' ||
+            lang == 'en' ||
+            lang == 'enph' ||
+            lang == 'th')) {
       state = lang;
     }
   }
 
   Future<void> setLanguage(String lang) async {
     if (lang == 'cz') lang = 'cs';
-    if (lang != 'sk' && lang != 'cs' && lang != 'en' && lang != 'th') return;
+    if (lang != 'sk' &&
+        lang != 'cs' &&
+        lang != 'en' &&
+        lang != 'enph' &&
+        lang != 'th') {
+      return;
+    }
     state = lang;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_langPrefKey, lang);

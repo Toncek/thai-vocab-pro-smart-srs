@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "káj"
         }
-      ]
+      ],
+      "enph": "khruuang teeng kaai"
     },
     {
       "id": "w_41_1",
@@ -89,7 +90,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "pun"
         }
-      ]
+      ],
+      "enph": "khruuang teeng kaai yiipun"
     },
     {
       "id": "w_41_2",
@@ -140,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nó"
         }
-      ]
+      ],
+      "enph": "suua khlum kimoonoo"
     },
     {
       "id": "w_41_3",
@@ -199,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "kaang keeng hakama"
     },
     {
       "id": "w_41_4",
@@ -234,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nó"
         }
-      ]
+      ],
+      "enph": "kimoonoo"
     },
     {
       "id": "w_41_5",
@@ -269,7 +274,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bi"
         }
-      ]
+      ],
+      "enph": "phaa oobi"
     },
     {
       "id": "w_41_6",
@@ -312,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bi"
         }
-      ]
+      ],
+      "enph": "saairat oobi"
     },
     {
       "id": "w_41_7",
@@ -339,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "kiiya"
     },
     {
       "id": "w_41_8",
@@ -390,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bi"
         }
-      ]
+      ],
+      "enph": "thung thaau thabi"
     },
     {
       "id": "w_41_9",
@@ -449,7 +458,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ri"
         }
-      ]
+      ],
+      "enph": "roong thaau tae soori"
     },
     {
       "id": "w_41_10",
@@ -500,7 +510,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rón"
         }
-      ]
+      ],
+      "enph": "kimoonoo naa roon"
     },
     {
       "id": "w_41_11",
@@ -543,7 +554,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sen"
         }
-      ]
+      ],
+      "enph": "suua khlum thansen"
     },
     {
       "id": "w_41_12",
@@ -570,7 +582,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thaj"
         }
-      ]
+      ],
+      "enph": "chut thai"
     },
     {
       "id": "w_41_13",
@@ -621,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tén"
         }
-      ]
+      ],
+      "enph": "suua raatchapaten"
     },
     {
       "id": "w_41_14",
@@ -648,7 +662,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "muang"
         }
-      ]
+      ],
+      "enph": "phaa muuang"
     },
     {
       "id": "w_41_15",
@@ -675,7 +690,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thá"
         }
-      ]
+      ],
+      "enph": "thung thaau"
     },
     {
       "id": "w_41_16",
@@ -702,7 +718,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "roong thau"
     },
     {
       "id": "w_41_17",
@@ -729,7 +746,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thung"
         }
-      ]
+      ],
+      "enph": "phaathung"
     },
     {
       "id": "w_41_18",
@@ -748,7 +766,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "súa"
         }
-      ]
+      ],
+      "enph": "suua"
     },
     {
       "id": "w_41_19",
@@ -775,7 +794,8 @@
           "tone_mark": "",
           "transcribed_syllable": "baj"
         }
-      ]
+      ],
+      "enph": "sabai"
     }
   ],
   "sentences": [
@@ -793,7 +813,8 @@
         "สวยงาม",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chut thai suai ngaam maak kha"
     },
     {
       "id": "s_41_1",
@@ -810,7 +831,8 @@
         "ไป",
         "วัด",
         "ครับ"
-      ]
+      ],
+      "enph": "phuuying sai phaathung pai wat khrap"
     },
     {
       "id": "s_41_2",
@@ -829,7 +851,8 @@
         "ถ่ายรูป",
         "ที่",
         "อยุธยา"
-      ]
+      ],
+      "enph": "chan chau chut thai pai thaai ruup thii ayuthayaa"
     },
     {
       "id": "s_41_3",
@@ -846,7 +869,8 @@
         "ราชปะแตน",
         "ไป",
         "งานแต่งงาน"
-      ]
+      ],
+      "enph": "khau sai suua raatchapaten pai ngaan teeng ngaan"
     },
     {
       "id": "s_41_4",
@@ -862,7 +886,8 @@
         "มีชื่อเสียง",
         "ทั่วโลก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phaa mai thai mii chuu siyang thua look kha"
     }
   ]
 }

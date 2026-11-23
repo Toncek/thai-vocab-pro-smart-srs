@@ -94,7 +94,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "rot jakkrayaan, mootoosai"
     },
     {
       "id": "w_74_1",
@@ -137,7 +138,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ján"
         }
-      ]
+      ],
+      "enph": "rot jak krayaan"
     },
     {
       "id": "w_74_2",
@@ -172,7 +174,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "dyng"
         }
-      ]
+      ],
+      "enph": "krading"
     },
     {
       "id": "w_74_3",
@@ -199,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bérk"
         }
-      ]
+      ],
+      "enph": "saai breek"
     },
     {
       "id": "w_74_4",
@@ -250,7 +254,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lang"
         }
-      ]
+      ],
+      "enph": "krajok moong lang"
     },
     {
       "id": "w_74_5",
@@ -277,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "aan rot"
     },
     {
       "id": "w_74_6",
@@ -304,7 +310,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "fai naa"
     },
     {
       "id": "w_74_7",
@@ -339,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "heen rot"
     },
     {
       "id": "w_74_8",
@@ -366,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "brék"
         }
-      ]
+      ],
+      "enph": "kaan breek"
     },
     {
       "id": "w_74_9",
@@ -401,7 +410,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "bandai rot"
     },
     {
       "id": "w_74_10",
@@ -420,7 +430,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "só"
         }
-      ]
+      ],
+      "enph": "soo"
     },
     {
       "id": "w_74_11",
@@ -447,7 +458,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "loo rot"
     },
     {
       "id": "w_74_12",
@@ -474,7 +486,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ló"
         }
-      ]
+      ],
+      "enph": "sii loo"
     },
     {
       "id": "w_74_13",
@@ -501,7 +514,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rot"
         }
-      ]
+      ],
+      "enph": "yaang rot"
     },
     {
       "id": "w_74_14",
@@ -536,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lom"
         }
-      ]
+      ],
+      "enph": "huua suup lom"
     },
     {
       "id": "w_74_15",
@@ -587,7 +602,8 @@
           "tone_mark": "",
           "transcribed_syllable": "séng"
         }
-      ]
+      ],
+      "enph": "fai sathoon seeng"
     },
     {
       "id": "w_74_16",
@@ -622,7 +638,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "bangkhloon naa"
     },
     {
       "id": "w_74_17",
@@ -657,7 +674,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "khan kiya"
     },
     {
       "id": "w_74_18",
@@ -684,7 +702,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mü"
         }
-      ]
+      ],
+      "enph": "breek muu"
     },
     {
       "id": "w_74_19",
@@ -719,7 +738,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lang"
         }
-      ]
+      ],
+      "enph": "bangkhloon lang"
     }
   ],
   "sentences": [
@@ -739,7 +759,8 @@
         "โรงเรียน",
         "ทุกวัน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan khii jakrayaan pai roong riiyan thuk wan kha"
     },
     {
       "id": "s_74_1",
@@ -757,7 +778,8 @@
         "ขี่",
         "มอเตอร์ไซค์",
         "ครับ"
-      ]
+      ],
+      "enph": "toong sai muuak kan nok welaa khii mootoosai khrap"
     },
     {
       "id": "s_74_2",
@@ -771,7 +793,8 @@
         "ยาง",
         "รถจักรยาน",
         "รั่ว"
-      ]
+      ],
+      "enph": "yaang rot jak krayaan rua"
     },
     {
       "id": "s_74_3",
@@ -789,7 +812,8 @@
         "เร็ว",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "rot mooteesai khan nii wing reu maak khrap"
     },
     {
       "id": "s_74_4",
@@ -806,7 +830,8 @@
         "ละ",
         "เท่าไหร่",
         "คะ"
-      ]
+      ],
+      "enph": "khaa chau jakrayaan wan la thau rai kha"
     }
   ]
 }

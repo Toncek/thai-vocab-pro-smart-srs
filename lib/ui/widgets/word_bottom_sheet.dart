@@ -21,11 +21,10 @@ class WordBottomSheet {
             AppTexts.primaryText(lang, word.sk, word.cz, word.en);
         final secondaryText =
             AppTexts.secondaryText(lang, word.sk, word.cz, word.en);
-        final showSecondary = (lang == 'cs' || lang == 'en') &&
+        final showSecondary = (lang == 'cs' || AppTexts.isEnglish(lang)) &&
             secondaryText != primaryText &&
             secondaryText.isNotEmpty;
-        final phonetics =
-            (lang == 'sk' && word.skph.isNotEmpty) ? word.skph : word.czph;
+        final phonetics = AppTexts.wordPhonetic(lang, word);
 
         return SafeArea(
           child: SingleChildScrollView(

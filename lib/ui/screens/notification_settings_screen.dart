@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/models/notification_preferences.dart';
+import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/notification_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
@@ -11,10 +13,11 @@ class NotificationSettingsScreen extends ConsumerWidget {
     final prefsAsync = ref.watch(notificationPreferencesProvider);
     final notifier = ref.read(notificationPreferencesProvider.notifier);
     final notificationService = ref.read(notificationServiceProvider);
+    final lang = ref.watch(languageProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Nastavenia upozornení'),
+        title: Text(AppTexts.notificationSettingsButton(lang)),
       ),
       body: prefsAsync.when(
         data: (prefs) {
@@ -22,8 +25,8 @@ class NotificationSettingsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             children: [
               SwitchListTile(
-                title: const Text('Denné pripomenutie'),
-                subtitle: const Text('Upozorní vás na štúdium každý deň'),
+                title: Text(AppTexts.dailyReminderTitle(lang)),
+                subtitle: Text(AppTexts.dailyReminderSubtitle(lang)),
                 value: prefs.dailyReminderEnabled,
                 onChanged: (val) async {
                   if (val) {
@@ -31,9 +34,9 @@ class NotificationSettingsScreen extends ConsumerWidget {
                         await notificationService.requestPermission();
                     if (!granted && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                             content: Text(
-                                'Nepodarilo sa získať povolenie na upozornenia')),
+                                AppTexts.notificationPermissionError(lang))),
                       );
                       return;
                     }
@@ -52,7 +55,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
               ),
               if (prefs.dailyReminderEnabled)
                 ListTile(
-                  title: const Text('Čas pripomenutia'),
+                  title: Text(AppTexts.reminderTimeLabel(lang)),
                   trailing: Text(prefs.reminderTime.format(context)),
                   onTap: () async {
                     final time = await showTimePicker(
@@ -70,7 +73,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Chyba: $err')),
+        error: (err, stack) => Center(child: Text(AppTexts.mapError(lang, err))),
       ),
     );
   }

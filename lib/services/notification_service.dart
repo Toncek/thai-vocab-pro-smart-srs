@@ -1,9 +1,11 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/streak_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import 'package:flutter/material.dart';
 
 final notificationServiceProvider = Provider<NotificationService>((ref) {
@@ -74,25 +76,34 @@ class NotificationService {
     await flutterLocalNotificationsPlugin.cancelAll();
   }
 
+  static const _langPrefKey = 'language_preference';
+
+  Future<String> _getLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+    var lang = prefs.getString(_langPrefKey) ?? 'sk';
+    if (lang == 'cz') lang = 'cs';
+    return lang;
+  }
+
   Future<void> scheduleDailyReminder(TimeOfDay time) async {
     await cancelReminder();
 
+    final lang = await _getLanguage();
     final dueWords = await _vocabRepo.getAllDueWords();
     final streak = _currentStreak;
 
     for (int i = 0; i < 7; i++) {
       final scheduledDate = _nextInstanceOfTime(time).add(Duration(days: i));
 
-      String title = 'Čas na štúdium! 📚';
-      String body = 'Máte nové slovíčka na učenie.';
+      final String title = AppTexts.notifTimeToStudyTitle(lang);
+      String body = AppTexts.notifNewWordsBody(lang);
 
       if (dueWords.isNotEmpty) {
-        body = 'Máte ${dueWords.length} slovíčok na opakovanie! 📚';
+        body = AppTexts.notifDueWordsBody(lang, dueWords.length);
       } else if (streak > 0) {
-        body =
-            'Udržte si svoj $streak-dňový streak! Naučte sa dnes nové slovíčka 🔥';
+        body = AppTexts.notifKeepStreakBody(lang, streak);
       } else {
-        body = 'Váš streak skončil. Začnite odznova ešte dnes! 💪';
+        body = AppTexts.notifStreakLostBody(lang);
       }
 
       await flutterLocalNotificationsPlugin.zonedSchedule(
@@ -100,13 +111,13 @@ class NotificationService {
         title: title,
         body: body,
         scheduledDate: scheduledDate,
-        notificationDetails: const NotificationDetails(
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             'daily_reminder',
             'Daily Reminder',
-            channelDescription: 'Pripomenutie denného štúdia',
+            channelDescription: AppTexts.notifChannelDescription(lang),
           ),
-          iOS: DarwinNotificationDetails(),
+          iOS: const DarwinNotificationDetails(),
         ),
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       );

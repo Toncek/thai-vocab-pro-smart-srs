@@ -90,6 +90,9 @@ void main() {
 
     test('Required locale fields exist on all vocabulary and sentence records',
         () async {
+      var totalWords = 0;
+      var totalSentences = 0;
+
       for (int i = 1; i <= 80; i++) {
         final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
         final file = File('${chaptersDir.path}/$fileName');
@@ -98,6 +101,7 @@ void main() {
 
         final words = (content['words'] as List<dynamic>? ?? []);
         for (final w in words) {
+          totalWords++;
           final id = w['id'];
           expect(w['th']?.toString().isNotEmpty, isTrue,
               reason: 'Missing th in $id ($fileName)');
@@ -111,10 +115,13 @@ void main() {
               reason: 'Missing czph in $id ($fileName)');
           expect(w['skph']?.toString().isNotEmpty, isTrue,
               reason: 'Missing skph in $id ($fileName)');
+          expect(w['enph']?.toString().isNotEmpty, isTrue,
+              reason: 'Missing enph in $id ($fileName)');
         }
 
         final sentences = (content['sentences'] as List<dynamic>? ?? []);
         for (final s in sentences) {
+          totalSentences++;
           final id = s['id'];
           expect(s['th']?.toString().isNotEmpty, isTrue,
               reason: 'Missing th in sentence $id ($fileName)');
@@ -124,8 +131,110 @@ void main() {
               reason: 'Missing sk in sentence $id ($fileName)');
           expect(s['en']?.toString().isNotEmpty, isTrue,
               reason: 'Missing en in sentence $id ($fileName)');
+          expect(s['enph']?.toString().isNotEmpty, isTrue,
+              reason: 'Missing enph in sentence $id ($fileName)');
         }
       }
+
+      expect(totalWords, 1560);
+      expect(totalSentences, 450);
+    });
+
+    test(
+        'All enph and en fields across chapters and story_curriculum have zero Czech/Slovak diacritics',
+        () async {
+      final czSkDiacritics = RegExp(r'[áčďéěíĺľňóôřšťúůýžÁČĎÉĚÍĹĽŇÓÔŘŠŤÚŮÝŽ]');
+
+      var wordCount = 0;
+      var sentenceCount = 0;
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final content =
+            jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+
+        final nameEn = content['name_en']?.toString() ?? '';
+        expect(nameEn.isNotEmpty, isTrue, reason: 'Missing name_en in $fileName');
+        expect(czSkDiacritics.hasMatch(nameEn.replaceAll('Kamzík', '')), isFalse,
+            reason: 'Czech/Slovak diacritic in name_en of $fileName: $nameEn');
+
+        final words = (content['words'] as List<dynamic>? ?? []);
+        for (final w in words) {
+          wordCount++;
+          final id = w['id'];
+          final enph = w['enph']?.toString() ?? '';
+          final en = w['en']?.toString() ?? '';
+          expect(enph.isNotEmpty, isTrue,
+              reason: 'Empty enph in word $id ($fileName)');
+          expect(czSkDiacritics.hasMatch(enph), isFalse,
+              reason: 'Czech/Slovak diacritic in word enph $id ($fileName): $enph');
+          expect(czSkDiacritics.hasMatch(en.replaceAll('Kamzík', '')), isFalse,
+              reason: 'Czech/Slovak diacritic in word en $id ($fileName): $en');
+        }
+
+        final sentences = (content['sentences'] as List<dynamic>? ?? []);
+        for (final s in sentences) {
+          sentenceCount++;
+          final id = s['id'];
+          final enph = s['enph']?.toString() ?? '';
+          final en = s['en']?.toString() ?? '';
+          expect(enph.isNotEmpty, isTrue,
+              reason: 'Empty enph in sentence $id ($fileName)');
+          expect(czSkDiacritics.hasMatch(enph), isFalse,
+              reason:
+                  'Czech/Slovak diacritic in sentence enph $id ($fileName): $enph');
+          expect(czSkDiacritics.hasMatch(en.replaceAll('Kamzík', '')), isFalse,
+              reason: 'Czech/Slovak diacritic in sentence en $id ($fileName): $en');
+        }
+      }
+      expect(wordCount, 1560);
+      expect(sentenceCount, 450);
+
+      final storyRaw = File('assets/story_curriculum.json').readAsStringSync();
+      final storyJson = jsonDecode(storyRaw) as Map<String, dynamic>;
+
+      final dialogueLines =
+          (storyJson['dialogueLines'] as List<dynamic>? ?? []);
+      expect(dialogueLines.length, 640);
+      for (final line in dialogueLines) {
+        final id = line['id'];
+        final enph = line['enph']?.toString() ?? '';
+        expect(enph.isNotEmpty, isTrue,
+            reason: 'Empty enph in dialogueLine $id');
+        expect(czSkDiacritics.hasMatch(enph), isFalse,
+            reason: 'Czech/Slovak diacritic in dialogueLine enph $id: $enph');
+      }
+
+      final choices = (storyJson['choices'] as List<dynamic>? ?? []);
+      expect(choices.length, 640);
+      for (final choice in choices) {
+        final id = choice['id'];
+        final enph = choice['enph']?.toString() ?? '';
+        expect(enph.isNotEmpty, isTrue, reason: 'Empty enph in choice $id');
+        expect(czSkDiacritics.hasMatch(enph), isFalse,
+            reason: 'Czech/Slovak diacritic in choice enph $id: $enph');
+      }
+
+      void checkAllEnFields(dynamic node, String path) {
+        if (node is Map<String, dynamic>) {
+          for (final entry in node.entries) {
+            if (entry.key == 'en' && entry.value is String) {
+              final val = (entry.value as String).replaceAll('Kamzík', '');
+              expect(czSkDiacritics.hasMatch(val), isFalse,
+                  reason:
+                      'Czech/Slovak diacritic in story_curriculum $path.en: ${entry.value}');
+            } else {
+              checkAllEnFields(entry.value, '$path.${entry.key}');
+            }
+          }
+        } else if (node is List<dynamic>) {
+          for (var idx = 0; idx < node.length; idx++) {
+            checkAllEnFields(node[idx], '$path[$idx]');
+          }
+        }
+      }
+
+      checkAllEnFields(storyJson, 'story_curriculum');
     });
 
     test(

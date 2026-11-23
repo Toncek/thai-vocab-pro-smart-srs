@@ -121,23 +121,23 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   }
                 },
                 itemBuilder: (context) => [
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: 'hide',
                     child: Row(
                       children: [
-                        Icon(Icons.visibility_off, size: 20),
-                        SizedBox(width: 12),
-                        Text('Skryť túto kartu'),
+                        const Icon(Icons.visibility_off, size: 20),
+                        const SizedBox(width: 12),
+                        Text(AppTexts.hideThisCard(lang)),
                       ],
                     ),
                   ),
-                  const PopupMenuItem(
+                  PopupMenuItem(
                     value: 'reset',
                     child: Row(
                       children: [
-                        Icon(Icons.refresh, size: 20),
-                        SizedBox(width: 12),
-                        Text('Vynulovať progres'),
+                        const Icon(Icons.refresh, size: 20),
+                        const SizedBox(width: 12),
+                        Text(AppTexts.resetProgress(lang)),
                       ],
                     ),
                   ),
@@ -224,9 +224,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                               ),
                             ],
                           ),
-                          child: const Text(
-                            '10 kariet za vami.',
-                            style: TextStyle(
+                          child: Text(
+                            AppTexts.tenCardsMilestone(lang),
+                            style: const TextStyle(
                               color: Colors.white,
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -512,16 +512,16 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   }
 
   Future<void> _showSaveExitDialog(BuildContext context) async {
+    final lang = ref.read(languageProvider);
     final exitResult = await showDialog<String>(
       context: context,
       builder: (context) {
         return AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: const Text('Ukončiť učenie?'),
-          content: const SingleChildScrollView(
-            child: Text(
-                'Chcete trvale uložiť progres z tohto sedenia, alebo ho zahodiť?'),
+          title: Text(AppTexts.endStudyTitle(lang)),
+          content: SingleChildScrollView(
+            child: Text(AppTexts.endStudyBody(lang)),
           ),
           actionsPadding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -539,7 +539,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                   ),
-                  child: const Text('Uložiť a ukončiť'),
+                  child: Text(AppTexts.saveAndExit(lang)),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
@@ -547,12 +547,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.red,
                   ),
-                  child: const Text('Zahodiť progres a ukončiť'),
+                  child: Text(AppTexts.discardProgressAndExit(lang)),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => Navigator.of(context).pop('cancel'),
-                  child: const Text('Zrušiť (Pokračovať)'),
+                  child: Text(AppTexts.cancelContinue(lang)),
                 ),
               ],
             ),

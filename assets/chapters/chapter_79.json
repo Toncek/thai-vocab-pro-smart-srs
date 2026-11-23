@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jut"
         }
-      ]
+      ],
+      "enph": "wan yut"
     },
     {
       "id": "w_79_1",
@@ -73,7 +74,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "wan khun pii maai"
     },
     {
       "id": "w_79_2",
@@ -116,14 +118,15 @@
           "tone_mark": "",
           "transcribed_syllable": "čá"
         }
-      ]
+      ],
+      "enph": "wan maa khabuuchaa"
     },
     {
       "id": "w_79_3",
       "th": "วันจักรี",
       "cz": "den dynastie Džakrý",
       "sk": "deň dynastie Džakrý",
-      "en": "day of the Jakří dynasty",
+      "en": "Chakri Memorial Day",
       "czph": "van džakrí",
       "skph": "van džakrí",
       "syllables": [
@@ -151,7 +154,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "wan jakrii"
     },
     {
       "id": "w_79_4",
@@ -186,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
         }
-      ]
+      ],
+      "enph": "wan khroop khruua"
     },
     {
       "id": "w_79_5",
@@ -221,7 +226,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gán"
         }
-      ]
+      ],
+      "enph": "wan reeng ngaan"
     },
     {
       "id": "w_79_6",
@@ -272,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
-      ]
+      ],
+      "enph": "wan chat mong khon"
     },
     {
       "id": "w_79_7",
@@ -323,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čá"
         }
-      ]
+      ],
+      "enph": "wan wisaak kha buuchaa"
     },
     {
       "id": "w_79_8",
@@ -390,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ný"
         }
-      ]
+      ],
+      "enph": "wan chaloeem phra raa chinii"
     },
     {
       "id": "w_79_9",
@@ -417,7 +426,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "mé"
         }
-      ]
+      ],
+      "enph": "wan maee"
     },
     {
       "id": "w_79_10",
@@ -484,7 +494,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rát"
         }
-      ]
+      ],
+      "enph": "wan piyamahaaraat"
     },
     {
       "id": "w_79_11",
@@ -551,7 +562,8 @@
           "tone_mark": "",
           "transcribed_syllable": "húa"
         }
-      ]
+      ],
+      "enph": "wan chaloeem phrajau yuu huua"
     },
     {
       "id": "w_79_12",
@@ -578,7 +590,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phó"
         }
-      ]
+      ],
+      "enph": "wan phoo"
     },
     {
       "id": "w_79_13",
@@ -629,7 +642,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nún"
         }
-      ]
+      ],
+      "enph": "wan rat thatham manuun"
     },
     {
       "id": "w_79_14",
@@ -664,7 +678,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pa"
         }
-      ]
+      ],
+      "enph": "wan sin pii"
     }
   ],
   "sentences": [
@@ -683,7 +698,8 @@
         "ปีใหม่",
         "ไทย",
         "ครับ"
-      ]
+      ],
+      "enph": "wan songkraan pen wan pii mai thai khrap"
     },
     {
       "id": "s_79_1",
@@ -699,7 +715,8 @@
         "สนุก",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "wan looi krathong sanuk maak kha"
     },
     {
       "id": "s_79_2",
@@ -717,7 +734,8 @@
         "วันที่",
         "ห้า",
         "ธันวาคม"
-      ]
+      ],
+      "enph": "wan phoo heeng chaati khuu wan thii haa thanwaakhom"
     },
     {
       "id": "s_79_3",
@@ -735,7 +753,8 @@
         "ไป",
         "ไหน",
         "ครับ"
-      ]
+      ],
+      "enph": "wan yut nii khun ja pai nai khrap"
     },
     {
       "id": "s_79_4",
@@ -752,7 +771,8 @@
         "ที่วัด",
         "วันวิสาขบูชา",
         "ค่ะ"
-      ]
+      ],
+      "enph": "rao pai tham bun thii wat wan wisaak kha buuchaa kha"
     }
   ]
 }

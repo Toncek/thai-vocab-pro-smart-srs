@@ -150,9 +150,8 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
           vowelPattern: '',
           finalConsonant: '',
           toneMark: '',
-          transcribedSyllable: widget.word!.skph.isNotEmpty
-              ? widget.word!.skph
-              : widget.word!.czph,
+          transcribedSyllable: AppTexts.wordPhonetic(
+              ref.read(languageProvider), widget.word!),
         )
       ];
     }
@@ -533,7 +532,7 @@ class _SyllableLegoGameState extends ConsumerState<SyllableLegoGame> {
                   const SizedBox(height: 4),
                   PhoneticRevealText(
                     text:
-                        '(${_targetSyllable.transcribedSyllable.isNotEmpty ? _targetSyllable.transcribedSyllable : (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)})',
+                        '(${(widget.explicitSyllable == null && widget.word!.parsedSyllables.isEmpty) ? AppTexts.wordPhonetic(lang, widget.word!) : (_targetSyllable.transcribedSyllable.isNotEmpty ? _targetSyllable.transcribedFor(lang) : AppTexts.wordPhonetic(lang, widget.word!))})',
                     stage: ScriptCurriculumService.stageForChapter(
                         widget.word!.chapterId),
                     allowPeekWhenDisabled: false,

@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "hoong thoong"
     },
     {
       "id": "w_29_1",
@@ -73,7 +74,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ú"
         }
-      ]
+      ],
+      "enph": "pratuu"
     },
     {
       "id": "w_29_2",
@@ -92,7 +94,8 @@
           "tone_mark": "",
           "transcribed_syllable": "klón"
         }
-      ]
+      ],
+      "enph": "kloon"
     },
     {
       "id": "w_29_3",
@@ -127,7 +130,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džé"
         }
-      ]
+      ],
+      "enph": "maee kunjaee"
     },
     {
       "id": "w_29_4",
@@ -146,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lok"
         }
-      ]
+      ],
+      "enph": "lok"
     },
     {
       "id": "w_29_5",
@@ -173,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bit"
         }
-      ]
+      ],
+      "enph": "luuk bit"
     },
     {
       "id": "w_29_6",
@@ -200,7 +206,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phap"
         }
-      ]
+      ],
+      "enph": "baan phap"
     },
     {
       "id": "w_29_7",
@@ -227,7 +234,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džé"
         }
-      ]
+      ],
+      "enph": "kunjaee"
     },
     {
       "id": "w_29_8",
@@ -270,7 +278,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "sawit fai"
     },
     {
       "id": "w_29_9",
@@ -321,7 +330,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "süa"
         }
-      ]
+      ],
+      "enph": "takhoo khween suua"
     },
     {
       "id": "w_29_10",
@@ -348,7 +358,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "duang fai"
     },
     {
       "id": "w_29_11",
@@ -375,7 +386,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pháp"
         }
-      ]
+      ],
+      "enph": "ruup phaap"
     },
     {
       "id": "w_29_12",
@@ -402,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "daj"
         }
-      ]
+      ],
+      "enph": "bandai"
     },
     {
       "id": "w_29_13",
@@ -437,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "daj"
         }
-      ]
+      ],
+      "enph": "raau bandai"
     },
     {
       "id": "w_29_14",
@@ -472,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "daj"
         }
-      ]
+      ],
+      "enph": "khaan bandai"
     },
     {
       "id": "w_29_15",
@@ -499,7 +514,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "láng"
         }
-      ]
+      ],
+      "enph": "chan laang"
     },
     {
       "id": "w_29_16",
@@ -526,7 +542,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bon"
         }
-      ]
+      ],
+      "enph": "chan bon"
     },
     {
       "id": "w_29_17",
@@ -553,7 +570,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "hóng"
         }
-      ]
+      ],
+      "enph": "phuun hoong"
     },
     {
       "id": "w_29_18",
@@ -588,7 +606,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thao"
         }
-      ]
+      ],
+      "enph": "phrom chet thaau"
     },
     {
       "id": "w_29_19",
@@ -615,7 +634,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "hóng"
         }
-      ]
+      ],
+      "enph": "phrom hoong"
     }
   ],
   "sentences": [
@@ -635,7 +655,8 @@
         "เข้า",
         "บ้าน",
         "ครับ"
-      ]
+      ],
+      "enph": "krunaa thoot roong thau koon khau baan khrap"
     },
     {
       "id": "s_29_1",
@@ -652,7 +673,8 @@
         "บน",
         "โต๊ะ",
         "นะคะ"
-      ]
+      ],
+      "enph": "waang kunjaee wai bon to na kha"
     },
     {
       "id": "s_29_2",
@@ -670,7 +692,8 @@
         "ไว้",
         "ที่นี่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan khween suua khoot wai thii nii kha"
     },
     {
       "id": "s_29_3",
@@ -688,7 +711,8 @@
         "สว่าง",
         "ดี",
         "ครับ"
-      ]
+      ],
+      "enph": "fai nai thoong thaang deen sawaang dii khrap"
     },
     {
       "id": "s_29_4",
@@ -705,7 +729,8 @@
         "พรม",
         "ก่อน",
         "นะคะ"
-      ]
+      ],
+      "enph": "chet thaau thii phrom koon na kha"
     }
   ]
 }

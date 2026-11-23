@@ -182,9 +182,16 @@ class _CharacterTracingWidgetState
     }
     return '';
   }
-  String get phoneticString => widget.word != null
-      ? (widget.word!.skph.isNotEmpty ? widget.word!.skph : widget.word!.czph)
-      : (widget.consonant?.initial ?? '');
+  String get phoneticString {
+    final lang = ref.watch(languageProvider);
+    if (widget.word != null) {
+      return widget.word!.phoneticFor(lang);
+    }
+    final initial = widget.consonant?.initial ?? '';
+    return AppTexts.isEnglish(lang)
+        ? AppTexts.toEnglishPhonetic(initial)
+        : initial;
+  }
 
   String _getGuideInstructions(String char, String lang) {
     return CharacterTracingWidget.getGuideInstructions(char, lang);

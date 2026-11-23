@@ -185,6 +185,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
@@ -198,7 +199,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  AppTexts.matchPairsTitle(ref.watch(languageProvider)),
+                  AppTexts.matchPairsTitle(lang),
                   style: const TextStyle(
                       fontSize: 24, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
@@ -207,8 +208,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                   const SizedBox(height: 12),
                   ActionChip(
                     key: const Key('phonetic_peek_button'),
-                    label: Text(AppTexts.tapToPeekHint(
-                        ref.watch(languageProvider))),
+                    label: Text(AppTexts.tapToPeekHint(lang)),
                     onPressed: () => setState(() => _phoneticRevealed = true),
                   ),
                   const SizedBox(height: 8),
@@ -222,7 +222,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                       child: Wrap(
                         runSpacing: 12,
                         children: _thaiCards
-                            .map((th) => _buildCard(th, _selectedThai == th, true))
+                            .map((th) =>
+                                _buildCard(th, _selectedThai == th, true, lang))
                             .toList(),
                       ),
                     ),
@@ -231,8 +232,8 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                       child: Wrap(
                         runSpacing: 12,
                         children: _localCards
-                            .map((loc) =>
-                                _buildCard(loc, _selectedLocal == loc, false))
+                            .map((loc) => _buildCard(
+                                loc, _selectedLocal == loc, false, lang))
                             .toList(),
                       ),
                     ),
@@ -247,19 +248,19 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
     );
   }
 
-  String _getPhonetic(String thaiText) {
+  String _getPhonetic(String thaiText, String lang) {
     if (thaiText == widget.word.th) {
-      return widget.word.skph.isNotEmpty ? widget.word.skph : widget.word.czph;
+      return AppTexts.wordPhonetic(lang, widget.word);
     }
     try {
       final w = widget.chapterWords.firstWhere((w) => w.th == thaiText);
-      return w.skph.isNotEmpty ? w.skph : w.czph;
+      return AppTexts.wordPhonetic(lang, w);
     } catch (_) {
       return '';
     }
   }
 
-  Widget _buildCard(String text, bool isSelected, bool isThai) {
+  Widget _buildCard(String text, bool isSelected, bool isThai, String lang) {
     final isMatched = _matchedPairs.contains(text);
     final isMismatch = isThai ? _mismatchThai == text : _mismatchLocal == text;
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -356,7 +357,7 @@ class _MatchPairsGameState extends ConsumerState<MatchPairsGame>
                 (_stage < 3 || _phoneticRevealed)) ...[
               const SizedBox(height: 4),
               Text(
-                _getPhonetic(text),
+                _getPhonetic(text, lang),
                 style: TextStyle(
                   fontSize: 12,
                   color: isMatched

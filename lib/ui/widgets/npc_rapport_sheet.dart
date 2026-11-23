@@ -5,6 +5,7 @@ import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 class NpcRapportSheet extends ConsumerWidget {
   const NpcRapportSheet({super.key});
@@ -63,9 +64,7 @@ class NpcRapportSheet extends ConsumerWidget {
                             color: Colors.teal),
                         const SizedBox(width: 8),
                         Text(
-                          lang == 'sk'
-                              ? 'Vzťahy s postavami'
-                              : 'Vztahy s postavami',
+                          AppTexts.npcRapportTitle(lang),
                           style: const TextStyle(
                               fontSize: 18, fontWeight: FontWeight.bold),
                         ),
@@ -128,7 +127,7 @@ class NpcRapportSheet extends ConsumerWidget {
                                               color: Colors.grey.shade600),
                                         ),
                                         const Spacer(),
-                                        _buildStageBadge(stage),
+                                        _buildStageBadge(stage, lang),
                                       ],
                                     ),
                                     const SizedBox(height: 4),
@@ -168,31 +167,27 @@ class NpcRapportSheet extends ConsumerWidget {
     );
   }
 
-  Widget _buildStageBadge(String stage) {
+  Widget _buildStageBadge(String stage, String lang) {
     Color bg;
     Color fg;
-    String label;
+    final String label = AppTexts.relationshipStageLabel(lang, stage);
 
     switch (stage) {
       case 'confidant':
         bg = Colors.amber.shade100;
         fg = Colors.amber.shade900;
-        label = 'Dôverník';
         break;
       case 'friend':
         bg = Colors.teal.shade100;
         fg = Colors.teal.shade900;
-        label = 'Priateľ';
         break;
       case 'acquaintance':
         bg = Colors.blue.shade100;
         fg = Colors.blue.shade900;
-        label = 'Známy';
         break;
       default:
         bg = Colors.grey.shade200;
         fg = Colors.grey.shade700;
-        label = 'Cudzinec';
         break;
     }
 

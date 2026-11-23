@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "gán"
         }
-      ]
+      ],
+      "enph": "thii tham naan"
     },
     {
       "id": "w_68_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "to"
     },
     {
       "id": "w_68_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "í"
         }
-      ]
+      ],
+      "enph": "kau ii"
     },
     {
       "id": "w_68_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phong"
         }
-      ]
+      ],
+      "enph": "thangphong"
     },
     {
       "id": "w_68_4",
@@ -154,7 +158,8 @@
           "tone_mark": "์",
           "transcribed_syllable": ""
         }
-      ]
+      ],
+      "enph": "thoorasap"
     },
     {
       "id": "w_68_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "só"
         }
-      ]
+      ],
+      "enph": "thii sai dinsoo"
     },
     {
       "id": "w_68_6",
@@ -224,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čak"
         }
-      ]
+      ],
+      "enph": "linchak"
     },
     {
       "id": "w_68_7",
@@ -267,7 +274,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "tuu sai ekasaan"
     },
     {
       "id": "w_68_8",
@@ -286,7 +294,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fém"
         }
-      ]
+      ],
+      "enph": "feem"
     },
     {
       "id": "w_68_9",
@@ -313,7 +322,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "klóng"
         }
-      ]
+      ],
+      "enph": "feem kloong"
     },
     {
       "id": "w_68_10",
@@ -348,7 +358,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "theelek"
     },
     {
       "id": "w_68_11",
@@ -391,7 +402,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dýt"
         }
-      ]
+      ],
+      "enph": "khruuang phim diit"
     },
     {
       "id": "w_68_12",
@@ -450,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dýt"
         }
-      ]
+      ],
+      "enph": "phanak ngaan phim diit"
     },
     {
       "id": "w_68_13",
@@ -477,7 +490,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "ekasaan"
     },
     {
       "id": "w_68_14",
@@ -520,7 +534,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nót"
         }
-      ]
+      ],
+      "enph": "kradaat noot"
     },
     {
       "id": "w_68_15",
@@ -571,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "feeks / thoorasaan"
     },
     {
       "id": "w_68_16",
@@ -614,7 +630,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sán"
         }
-      ]
+      ],
+      "enph": "khruuang thaai ekasaan"
     },
     {
       "id": "w_68_17",
@@ -657,7 +674,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kán"
         }
-      ]
+      ],
+      "enph": "leekhaanukaan"
     },
     {
       "id": "w_68_18",
@@ -684,7 +702,8 @@
           "tone_mark": "",
           "transcribed_syllable": "saj"
         }
-      ]
+      ],
+      "enph": "theepsai"
     },
     {
       "id": "w_68_19",
@@ -711,7 +730,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jáng"
         }
-      ]
+      ],
+      "enph": "nang yaang"
     }
   ],
   "sentences": [
@@ -730,7 +750,8 @@
         "ประชุม",
         "สำคัญ",
         "ครับ"
-      ]
+      ],
+      "enph": "baai nii mii prachum samkhan khrap"
     },
     {
       "id": "s_68_1",
@@ -747,7 +768,8 @@
         "เอกสาร",
         "นี้",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan toong phim ekasaan nii kha"
     },
     {
       "id": "s_68_2",
@@ -764,7 +786,8 @@
         "อยู่",
         "มุม",
         "ห้อง"
-      ]
+      ],
+      "enph": "to tham ngaan khoong chan yuu mum hoong"
     },
     {
       "id": "s_68_3",
@@ -778,7 +801,8 @@
         "เครื่องถ่ายเอกสาร",
         "เสีย",
         "ครับ"
-      ]
+      ],
+      "enph": "khruuang thaai ekasaan siiya khrap"
     },
     {
       "id": "s_68_4",
@@ -793,7 +817,8 @@
         "ใจ",
         "ดีมาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "huua naa jai dii maak kha"
     }
   ]
 }

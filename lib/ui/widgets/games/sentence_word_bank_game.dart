@@ -55,11 +55,9 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
     }
   }
 
-  String _getPhonetic(String thaiSegment) {
+  String _getPhonetic(String thaiSegment, String lang) {
     if (widget.sentence != null) {
-      final czph = widget.sentence!.czph;
-      final skph = widget.sentence!.skph;
-      final fullPhonetic = skph.isNotEmpty ? skph : czph;
+      final fullPhonetic = AppTexts.sentencePhonetic(lang, widget.sentence!);
       if (fullPhonetic.isNotEmpty && _targetWords.length == 1) {
         return fullPhonetic;
       }
@@ -69,7 +67,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
       try {
         return widget.word!.parsedSyllables
             .firstWhere((s) => s.rawSyllable == thaiSegment)
-            .transcribedSyllable;
+            .transcribedFor(lang);
       } catch (_) {}
     }
 
@@ -81,9 +79,9 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
         return w.th == thaiSegment;
       });
       if (w.parsedSyllables.isNotEmpty) {
-        return w.parsedSyllables.first.transcribedSyllable;
+        return w.parsedSyllables.first.transcribedFor(lang);
       }
-      return w.skph.isNotEmpty ? w.skph : w.czph;
+      return AppTexts.wordPhonetic(lang, w);
     } catch (_) {}
     return '';
   }
@@ -135,7 +133,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.read(languageProvider);
+    final lang = ref.watch(languageProvider);
     final String localText;
     if (widget.sentence != null) {
       localText = AppTexts.primaryText(
@@ -262,7 +260,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                                       style: const TextStyle(fontSize: 18)),
                                   if (showPhonetics &&
                                       (stage < 3 || _phoneticRevealed))
-                                    Text(_getPhonetic(seg),
+                                    Text(_getPhonetic(seg, lang),
                                         style: const TextStyle(
                                             fontSize: 10, color: Colors.grey)),
                                 ],
@@ -289,7 +287,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                         children: [
                           Text(seg, style: const TextStyle(fontSize: 18)),
                           if (showPhonetics && (stage < 3 || _phoneticRevealed))
-                            Text(_getPhonetic(seg),
+                            Text(_getPhonetic(seg, lang),
                                 style: const TextStyle(
                                     fontSize: 10, color: Colors.grey)),
                         ],

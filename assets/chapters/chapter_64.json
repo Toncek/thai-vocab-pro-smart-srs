@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "číp"
         }
-      ]
+      ],
+      "enph": "aachiip"
     },
     {
       "id": "w_64_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khon"
         }
-      ]
+      ],
+      "enph": "khon"
     },
     {
       "id": "w_64_2",
@@ -68,7 +70,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phú"
         }
-      ]
+      ],
+      "enph": "phuu"
     },
     {
       "id": "w_64_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nak"
         }
-      ]
+      ],
+      "enph": "nak"
     },
     {
       "id": "w_64_4",
@@ -106,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáu"
         }
-      ]
+      ],
+      "enph": "chaau"
     },
     {
       "id": "w_64_5",
@@ -125,7 +130,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čáng"
         }
-      ]
+      ],
+      "enph": "chaang"
     },
     {
       "id": "w_64_6",
@@ -160,7 +166,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phom"
         }
-      ]
+      ],
+      "enph": "chaang teeng phom"
     },
     {
       "id": "w_64_7",
@@ -195,7 +202,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "süa"
         }
-      ]
+      ],
+      "enph": "chaang tat suua"
     },
     {
       "id": "w_64_8",
@@ -238,7 +246,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nyk"
         }
-      ]
+      ],
+      "enph": "sathaaphanik"
     },
     {
       "id": "w_64_9",
@@ -273,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kon"
         }
-      ]
+      ],
+      "enph": "witsawakoon"
     },
     {
       "id": "w_64_10",
@@ -300,7 +310,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "chaang maai"
     },
     {
       "id": "w_64_11",
@@ -335,7 +346,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rúp"
         }
-      ]
+      ],
+      "enph": "chaang thaai ruup"
     },
     {
       "id": "w_64_12",
@@ -370,7 +382,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nüa"
         }
-      ]
+      ],
+      "enph": "khon khaai nuua"
     },
     {
       "id": "w_64_13",
@@ -405,7 +418,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phak"
         }
-      ]
+      ],
+      "enph": "khon khaai phak"
     },
     {
       "id": "w_64_14",
@@ -448,7 +462,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "khon khaai phonlamaai"
     },
     {
       "id": "w_64_15",
@@ -491,7 +506,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "khon khaai dok maai"
     },
     {
       "id": "w_64_16",
@@ -542,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pang"
         }
-      ]
+      ],
+      "enph": "khon khaai khanom pang"
     },
     {
       "id": "w_64_17",
@@ -577,7 +594,8 @@
           "tone_mark": "",
           "transcribed_syllable": "plá"
         }
-      ]
+      ],
+      "enph": "khon khai plaa"
     },
     {
       "id": "w_64_18",
@@ -604,7 +622,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "róng"
         }
-      ]
+      ],
+      "enph": "nak roong"
     },
     {
       "id": "w_64_19",
@@ -631,7 +650,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sédng"
         }
-      ]
+      ],
+      "enph": "nak sadeeng"
     }
   ],
   "sentences": [
@@ -650,7 +670,8 @@
         "สร้าง",
         "สะพาน",
         "ครับ"
-      ]
+      ],
+      "enph": "khau pen witsawakoon saang saphaan khrap"
     },
     {
       "id": "s_64_1",
@@ -669,7 +690,8 @@
         "รักษา",
         "คนไข้",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak pen moo phuua raksaa khon khai kha"
     },
     {
       "id": "s_64_2",
@@ -685,7 +707,8 @@
         "ผู้ป่วย",
         "อย่าง",
         "ดี"
-      ]
+      ],
+      "enph": "phayaabaan duulee phuu puai yaang dii"
     },
     {
       "id": "s_64_3",
@@ -700,7 +723,8 @@
         "จับ",
         "โจรผู้ร้าย",
         "ครับ"
-      ]
+      ],
+      "enph": "tamruat jap joon phuu raai khrap"
     },
     {
       "id": "s_64_4",
@@ -716,7 +740,8 @@
         "เด็ก",
         "ๆ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "khruu soon nangsuu dek dek kha"
     }
   ]
 }

@@ -51,6 +51,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     return Scaffold(
       backgroundColor: context.themeBackground,
       appBar: AppBar(
@@ -61,7 +62,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           controller: _searchController,
           autofocus: true,
           decoration: InputDecoration(
-            hintText: AppTexts.searchHint(ref.watch(languageProvider)),
+            hintText: AppTexts.searchHint(lang),
             border: InputBorder.none,
             hintStyle: TextStyle(color: context.themeTextSecondary),
           ),
@@ -85,13 +86,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               ? _searchController.text.trim().isEmpty
                   ? Center(
                       child: Text(
-                        'Zadajte text pre vyhľadávanie',
+                        AppTexts.enterSearchQuery(lang),
                         style: TextStyle(color: context.themeTextSecondary),
                       ),
                     )
                   : Center(
                       child: Text(
-                        'Nenašli sa žiadne výsledky',
+                        AppTexts.noSearchResults(lang),
                         style: TextStyle(color: context.themeTextSecondary),
                       ),
                     )
@@ -187,7 +188,7 @@ class _WordRow extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        word.czph,
+                        AppTexts.wordPhonetic(lang, word),
                         style: TextStyle(
                           color: context.themePrimary,
                           fontWeight: FontWeight.w800,

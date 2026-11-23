@@ -37,6 +37,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
 
   @override
   Widget build(BuildContext context) {
+    final lang = ref.watch(languageProvider);
     final settings = ref.watch(appSettingsStateProvider).value;
     final autoPlay = settings?.autoPlayThaiOnReveal ?? true;
 
@@ -54,7 +55,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
           children: [
             const SizedBox(height: 8),
             Text(
-              AppTexts.newWordHeader(ref.read(languageProvider)),
+              AppTexts.newWordHeader(lang),
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
@@ -93,9 +94,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                     ),
                     const SizedBox(height: 6),
                     PhoneticRevealText(
-                      text: widget.word.skph.isNotEmpty
-                          ? widget.word.skph
-                          : widget.word.czph,
+                      text: AppTexts.wordPhonetic(lang, widget.word),
                       stage: ScriptCurriculumService.stageForChapter(
                           widget.word.chapterId),
                       allowPeekWhenDisabled: false,
@@ -108,8 +107,8 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      AppTexts.primaryText(ref.read(languageProvider),
-                          widget.word.sk, widget.word.cz, widget.word.en),
+                      AppTexts.primaryText(
+                          lang, widget.word.sk, widget.word.cz, widget.word.en),
                       style: const TextStyle(
                           fontSize: 20, fontWeight: FontWeight.w600),
                       textAlign: TextAlign.center,
@@ -125,19 +124,20 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                                 .where((c) => c.char == widget.word.th)
                                 .firstOrNull;
                             if (cons != null) {
-                              final lang = ref.read(languageProvider);
                               final clsStr = cons.localizedClass(lang);
                               Color clsColor = context.thaiColors.midClass;
                               final lower = clsStr.toLowerCase();
                               if (lower.contains('stredná') ||
-                                  lower.contains('střední')) {
+                                  lower.contains('střední') ||
+                                  lower == 'mid') {
                                 clsColor = context.thaiColors.midClass;
                               }
-                              if (lower.contains('vysoká')) {
+                              if (lower.contains('vysoká') || lower == 'high') {
                                 clsColor = context.thaiColors.highClass;
                               }
                               if (lower.contains('nízka') ||
-                                  lower.contains('nízká')) {
+                                  lower.contains('nízká') ||
+                                  lower == 'low') {
                                 clsColor = context.thaiColors.lowClass;
                               }
 
@@ -249,7 +249,7 @@ class _WordIntroCardState extends ConsumerState<WordIntroCard> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16)),
               ),
-              child: Text(AppTexts.continueButton(ref.read(languageProvider)),
+              child: Text(AppTexts.continueButton(lang),
                   style: const TextStyle(
                       fontSize: 18, fontWeight: FontWeight.bold)),
             ),

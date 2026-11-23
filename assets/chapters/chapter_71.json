@@ -38,7 +38,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ta"
         }
-      ]
+      ],
+      "enph": "rot yon"
     },
     {
       "id": "w_71_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khap"
         }
-      ]
+      ],
+      "enph": "thii nang khon khap"
     },
     {
       "id": "w_71_2",
@@ -124,7 +126,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "thii nang daan naa"
     },
     {
       "id": "w_71_3",
@@ -167,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phaj"
         }
-      ]
+      ],
+      "enph": "khem khat niraphai"
     },
     {
       "id": "w_71_4",
@@ -202,7 +206,8 @@
           "tone_mark": "",
           "transcribed_syllable": "laj"
         }
-      ]
+      ],
+      "enph": "phuang maalai"
     },
     {
       "id": "w_71_5",
@@ -221,7 +226,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tén"
         }
-      ]
+      ],
+      "enph": "tree"
     },
     {
       "id": "w_71_6",
@@ -264,7 +270,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kháng"
         }
-      ]
+      ],
+      "enph": "krajok khaang"
     },
     {
       "id": "w_71_7",
@@ -315,7 +322,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tú"
         }
-      ]
+      ],
+      "enph": "thii peet pratuu"
     },
     {
       "id": "w_71_8",
@@ -366,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džok"
         }
-      ]
+      ],
+      "enph": "thii khai krajok"
     },
     {
       "id": "w_71_9",
@@ -417,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tú"
         }
-      ]
+      ],
+      "enph": "thii lok pratuu"
     },
     {
       "id": "w_71_10",
@@ -452,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khén"
         }
-      ]
+      ],
+      "enph": "thii waang kheen"
     },
     {
       "id": "w_71_11",
@@ -487,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dét"
         }
-      ]
+      ],
+      "enph": "thii bang deet"
     },
     {
       "id": "w_71_12",
@@ -538,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "na"
         }
-      ]
+      ],
+      "enph": "thii pat naam fon"
     },
     {
       "id": "w_71_13",
@@ -581,7 +594,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "krajok naa"
     },
     {
       "id": "w_71_14",
@@ -624,7 +638,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "má"
         }
-      ]
+      ],
+      "enph": "khoonsool naa"
     },
     {
       "id": "w_71_15",
@@ -675,7 +690,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lang"
         }
-      ]
+      ],
+      "enph": "krajok moong lang"
     },
     {
       "id": "w_71_16",
@@ -718,7 +734,8 @@
           "tone_mark": "",
           "transcribed_syllable": "reu"
         }
-      ]
+      ],
+      "enph": "khem waat khwaam reu"
     },
     {
       "id": "w_71_17",
@@ -785,7 +802,8 @@
           "tone_mark": "",
           "transcribed_syllable": "man"
         }
-      ]
+      ],
+      "enph": "khem waat radap naam man"
     },
     {
       "id": "w_71_18",
@@ -844,7 +862,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ta"
         }
-      ]
+      ],
+      "enph": "khem waat roop khruuang yon"
     },
     {
       "id": "w_71_19",
@@ -895,7 +914,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "lyau"
         }
-      ]
+      ],
+      "enph": "thii pit peet fai liyau"
     }
   ],
   "sentences": [
@@ -913,7 +933,8 @@
         "เข็มขัดนิรภัย",
         "ด้วย",
         "ครับ"
-      ]
+      ],
+      "enph": "krunaa khaat khem khat niraphai duuai khrap"
     },
     {
       "id": "s_71_1",
@@ -929,7 +950,8 @@
         "ให้",
         "หน่อย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "peet ee hai nooi kha"
     },
     {
       "id": "s_71_2",
@@ -944,7 +966,8 @@
         "กว้าง",
         "นั่ง",
         "สบาย"
-      ]
+      ],
+      "enph": "bo lang kwaang nang sabaai"
     },
     {
       "id": "s_71_3",
@@ -962,7 +985,8 @@
         "ให้",
         "ตรง",
         "ครับ"
-      ]
+      ],
+      "enph": "prap krajok moong lang hai trong khrap"
     },
     {
       "id": "s_71_4",
@@ -979,7 +1003,8 @@
         "ถนัด",
         "มือดี",
         "ค่ะ"
-      ]
+      ],
+      "enph": "phuang maalai rot yon jap thanat muu dii kha"
     }
   ]
 }

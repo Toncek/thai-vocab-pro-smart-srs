@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrúa"
         }
-      ]
+      ],
+      "enph": "hoong khruua"
     },
     {
       "id": "w_31_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tao"
         }
-      ]
+      ],
+      "enph": "tau"
     },
     {
       "id": "w_31_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "abo"
         }
-      ]
+      ],
+      "enph": "tau op"
     },
     {
       "id": "w_31_3",
@@ -103,7 +106,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "ping"
         }
-      ]
+      ],
+      "enph": "tau ping"
     },
     {
       "id": "w_31_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ya"
         }
-      ]
+      ],
+      "enph": "thang khaya"
     },
     {
       "id": "w_31_5",
@@ -165,7 +170,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "két"
         }
-      ]
+      ],
+      "enph": "huua keet"
     },
     {
       "id": "w_31_6",
@@ -200,7 +206,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "kaa tom naam"
     },
     {
       "id": "w_31_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "kratha"
     },
     {
       "id": "w_31_8",
@@ -286,7 +294,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vép"
         }
-      ]
+      ],
+      "enph": "tau maikhroo weep"
     },
     {
       "id": "w_31_9",
@@ -305,7 +314,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khrk"
         }
-      ]
+      ],
+      "enph": "khrok"
     },
     {
       "id": "w_31_10",
@@ -324,7 +334,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sák"
         }
-      ]
+      ],
+      "enph": "saak"
     },
     {
       "id": "w_31_11",
@@ -375,7 +386,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "moo hung khaau faifaa"
     },
     {
       "id": "w_31_12",
@@ -394,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khiang"
         }
-      ]
+      ],
+      "enph": "khiyang"
     },
     {
       "id": "w_31_13",
@@ -445,7 +458,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ú"
         }
-      ]
+      ],
+      "enph": "naam som saai chuu"
     },
     {
       "id": "w_31_14",
@@ -472,7 +486,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pán"
         }
-      ]
+      ],
+      "enph": "naam plaa"
     },
     {
       "id": "w_31_15",
@@ -515,7 +530,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "n"
         }
-      ]
+      ],
+      "enph": "sii iiyu yiipun"
     },
     {
       "id": "w_31_16",
@@ -542,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "soot"
     },
     {
       "id": "w_31_17",
@@ -561,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mít"
         }
-      ]
+      ],
+      "enph": "miit"
     },
     {
       "id": "w_31_18",
@@ -612,7 +630,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pang"
         }
-      ]
+      ],
+      "enph": "tau ping khanom pang"
     },
     {
       "id": "w_31_19",
@@ -647,7 +666,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "chan waang khoong"
     }
   ],
   "sentences": [
@@ -666,7 +686,8 @@
         "ใน",
         "ห้องครัว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan kam lang tham aahaan nai hoong khruua kha"
     },
     {
       "id": "s_31_1",
@@ -682,7 +703,8 @@
         "น้ำเย็น",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "tuu yen mii naam yen mai khrap"
     },
     {
       "id": "s_31_2",
@@ -697,7 +719,8 @@
         "อยู่",
         "บน",
         "โต๊ะกินข้าว"
-      ]
+      ],
+      "enph": "jaan yuu bon to kin khaau"
     },
     {
       "id": "s_31_3",
@@ -714,7 +737,8 @@
         "ให้",
         "หน่อย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chuai laang kaeeu hai nooi kha"
     },
     {
       "id": "s_31_4",
@@ -729,7 +753,8 @@
         "ใช้งาน",
         "ได้ดี",
         "ครับ"
-      ]
+      ],
+      "enph": "tau keet chai ngaan dai dii khrap"
     }
   ]
 }

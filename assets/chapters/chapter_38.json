@@ -38,7 +38,8 @@
           "tone_mark": "",
           "transcribed_syllable": "týn"
         }
-      ]
+      ],
+      "enph": "khruuang dontrii"
     },
     {
       "id": "w_38_1",
@@ -73,7 +74,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nát"
         }
-      ]
+      ],
+      "enph": "ranaat"
     },
     {
       "id": "w_38_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "khoong"
     },
     {
       "id": "w_38_3",
@@ -119,7 +122,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thaj"
         }
-      ]
+      ],
+      "enph": "kloong thai"
     },
     {
       "id": "w_38_4",
@@ -138,7 +142,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čing"
         }
-      ]
+      ],
+      "enph": "ching"
     },
     {
       "id": "w_38_5",
@@ -157,7 +162,8 @@
           "tone_mark": "",
           "transcribed_syllable": "só"
         }
-      ]
+      ],
+      "enph": "soo"
     },
     {
       "id": "w_38_6",
@@ -176,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khim"
         }
-      ]
+      ],
+      "enph": "khim"
     },
     {
       "id": "w_38_7",
@@ -211,7 +218,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khé"
         }
-      ]
+      ],
+      "enph": "jakhee"
     },
     {
       "id": "w_38_8",
@@ -230,7 +238,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khluj"
         }
-      ]
+      ],
+      "enph": "khlui"
     },
     {
       "id": "w_38_9",
@@ -273,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "koto"
     },
     {
       "id": "w_38_10",
@@ -308,7 +318,8 @@
           "tone_mark": "",
           "transcribed_syllable": "seng"
         }
-      ]
+      ],
+      "enph": "saamiseng"
     },
     {
       "id": "w_38_11",
@@ -343,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "biwa"
     },
     {
       "id": "w_38_12",
@@ -378,7 +390,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nó"
         }
-      ]
+      ],
+      "enph": "pianoo"
     },
     {
       "id": "w_38_13",
@@ -413,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lyn"
         }
-      ]
+      ],
+      "enph": "wayoolin"
     },
     {
       "id": "w_38_14",
@@ -448,7 +462,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "kiitaa"
     },
     {
       "id": "w_38_15",
@@ -483,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phet"
         }
-      ]
+      ],
+      "enph": "thramphet"
     },
     {
       "id": "w_38_16",
@@ -518,7 +534,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fón"
         }
-      ]
+      ],
+      "enph": "seeksoofoon"
     },
     {
       "id": "w_38_17",
@@ -553,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kén"
         }
-      ]
+      ],
+      "enph": "ookeen"
     },
     {
       "id": "w_38_18",
@@ -588,7 +606,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "pao"
         }
-      ]
+      ],
+      "enph": "hiip phleeng pau"
     },
     {
       "id": "w_38_19",
@@ -615,7 +634,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sat"
         }
-      ]
+      ],
+      "enph": "kloong sat"
     }
   ],
   "sentences": [
@@ -634,7 +654,8 @@
         "ได้",
         "นิดหน่อย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan len pianoo dai nit nooi kha"
     },
     {
       "id": "s_38_1",
@@ -651,7 +672,8 @@
         "เก่ง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "khau len kiitaa keeng maak khrap"
     },
     {
       "id": "s_38_2",
@@ -666,7 +688,8 @@
         "ไวโอลิน",
         "เพราะ",
         "จัง"
-      ]
+      ],
+      "enph": "siiyang wayoolin phro jang"
     },
     {
       "id": "s_38_3",
@@ -682,7 +705,8 @@
         "เป็น",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "khun pau khlui pen mai kha"
     },
     {
       "id": "s_38_4",
@@ -701,7 +725,8 @@
         "กลอง",
         "พรุ่งนี้",
         "ครับ"
-      ]
+      ],
+      "enph": "rao ja pai riiyan tii kloong phrung nii khrap"
     }
   ]
 }

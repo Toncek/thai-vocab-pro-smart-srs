@@ -5,8 +5,13 @@ import 'package:thajcina/ui/theme/app_theme.dart';
 
 class TraiyangConsonantCard extends StatelessWidget {
   final ScriptConsonant consonant;
+  final String? language;
 
-  const TraiyangConsonantCard({super.key, required this.consonant});
+  const TraiyangConsonantCard({
+    super.key,
+    required this.consonant,
+    this.language,
+  });
 
   Color _getClassColor(BuildContext context, String toneClass) {
     final tc = toneClass.toLowerCase();
@@ -27,6 +32,14 @@ class TraiyangConsonantCard extends StatelessWidget {
         consonant.toneClass.isNotEmpty
             ? consonant.toneClass
             : consonant.consonantClass);
+    final displayClass = language != null
+        ? consonant.localizedClass(language!)
+        : consonant.consonantClass;
+    final displayName =
+        language != null ? consonant.localizedName(language!) : consonant.name;
+    final displayHint = language != null
+        ? consonant.localizedMnemonicHint(language!)
+        : consonant.traiyangMnemonicHint;
 
     return Card(
       child: Padding(
@@ -48,7 +61,7 @@ class TraiyangConsonantCard extends StatelessWidget {
                         Border.all(color: classColor.withValues(alpha: 0.5)),
                   ),
                   child: Text(
-                    consonant.consonantClass,
+                    displayClass,
                     style: TextStyle(
                       color: classColor,
                       fontWeight: FontWeight.bold,
@@ -56,7 +69,7 @@ class TraiyangConsonantCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (consonant.traiyangMnemonicHint.isNotEmpty)
+                if (displayHint.isNotEmpty)
                   Icon(
                     Icons.lightbulb_outline,
                     color: Colors.amber.shade600,
@@ -76,7 +89,7 @@ class TraiyangConsonantCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              consonant.name,
+              displayName,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -95,7 +108,7 @@ class TraiyangConsonantCard extends StatelessWidget {
                   ),
                 ),
               ),
-            if (consonant.traiyangMnemonicHint.isNotEmpty)
+            if (displayHint.isNotEmpty)
               Container(
                 margin: const EdgeInsets.only(top: 16),
                 padding: const EdgeInsets.all(8),
@@ -104,7 +117,7 @@ class TraiyangConsonantCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  consonant.traiyangMnemonicHint,
+                  displayHint,
                   style: TextStyle(
                     fontSize: 12,
                     fontStyle: FontStyle.italic,

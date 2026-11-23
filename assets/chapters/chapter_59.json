@@ -62,7 +62,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "kaan raksaa phayaabaan"
     },
     {
       "id": "w_59_1",
@@ -105,7 +106,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rók"
         }
-      ]
+      ],
+      "enph": "nai hoong truat rook"
     },
     {
       "id": "w_59_2",
@@ -148,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "naang phayaabaan"
     },
     {
       "id": "w_59_3",
@@ -199,7 +202,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khaj"
         }
-      ]
+      ],
+      "enph": "phuu puai / khon khai"
     },
     {
       "id": "w_59_4",
@@ -242,7 +246,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "phéthj"
         }
-      ]
+      ],
+      "enph": "moo / naai pheet"
     },
     {
       "id": "w_59_5",
@@ -277,7 +282,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
-      ]
+      ],
+      "enph": "kaan yep phlee"
     },
     {
       "id": "w_59_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
-      ]
+      ],
+      "enph": "baat phlee"
     },
     {
       "id": "w_59_7",
@@ -347,7 +354,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "la"
         }
-      ]
+      ],
+      "enph": "eelkoohoo"
     },
     {
       "id": "w_59_8",
@@ -382,7 +390,8 @@
           "tone_mark": "",
           "transcribed_syllable": "já"
         }
-      ]
+      ],
+      "enph": "khem chiit yaa"
     },
     {
       "id": "w_59_9",
@@ -417,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tat"
         }
-      ]
+      ],
+      "enph": "miit phaatat"
     },
     {
       "id": "w_59_10",
@@ -452,7 +462,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
-      ]
+      ],
+      "enph": "phaa phan phlee"
     },
     {
       "id": "w_59_11",
@@ -487,7 +498,8 @@
           "tone_mark": "๊",
           "transcribed_syllable": "kót"
         }
-      ]
+      ],
+      "enph": "pheen phaakoot"
     },
     {
       "id": "w_59_12",
@@ -538,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phén"
         }
-      ]
+      ],
+      "enph": "phlaastee pit phlee"
     },
     {
       "id": "w_59_13",
@@ -573,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lý"
         }
-      ]
+      ],
+      "enph": "koon samlii"
     },
     {
       "id": "w_59_14",
@@ -592,7 +606,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thép"
         }
-      ]
+      ],
+      "enph": "theep"
     },
     {
       "id": "w_59_15",
@@ -651,7 +666,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "phéthj"
         }
-      ]
+      ],
+      "enph": "moo fan / thantapheet"
     },
     {
       "id": "w_59_16",
@@ -694,7 +710,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "phuu chuuai moo fan"
     },
     {
       "id": "w_59_17",
@@ -737,7 +754,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "kau ii tham fan"
     },
     {
       "id": "w_59_18",
@@ -788,7 +806,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fan"
         }
-      ]
+      ],
+      "enph": "khruuang jo kroo fan"
     },
     {
       "id": "w_59_19",
@@ -823,7 +842,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "aang buan paak"
     }
   ],
   "sentences": [
@@ -842,7 +862,8 @@
         "ความดัน",
         "หน่อย",
         "ครับ"
-      ]
+      ],
+      "enph": "khun moo khoo wat khwaam dan nooi khrap"
     },
     {
       "id": "s_59_1",
@@ -857,7 +878,8 @@
         "ปาก",
         "กว้างๆ",
         "นะคะ"
-      ]
+      ],
+      "enph": "aa paak kwaang kwaang na kha"
     },
     {
       "id": "s_59_2",
@@ -873,7 +895,8 @@
         "ฉีดยา",
         "ให้",
         "ครับ"
-      ]
+      ],
+      "enph": "phayaabaan ja chiit yaa hai khrap"
     },
     {
       "id": "s_59_3",
@@ -889,7 +912,8 @@
         "ตรวจเลือด",
         "ข้างนอก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "roo phon truat luuat khaang nook kha"
     },
     {
       "id": "s_59_4",
@@ -904,7 +928,8 @@
         "ลึก",
         "ๆ",
         "ครับ"
-      ]
+      ],
+      "enph": "haai jai khau luk luk khrap"
     }
   ]
 }

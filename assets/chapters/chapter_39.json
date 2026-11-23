@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kát"
         }
-      ]
+      ],
+      "enph": "aakaat"
     },
     {
       "id": "w_39_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phli"
         }
-      ]
+      ],
+      "enph": "ruduu baimaai phli"
     },
     {
       "id": "w_39_2",
@@ -116,7 +118,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "rón"
         }
-      ]
+      ],
+      "enph": "ruduu roon"
     },
     {
       "id": "w_39_3",
@@ -151,7 +154,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fon"
         }
-      ]
+      ],
+      "enph": "ruduu fon"
     },
     {
       "id": "w_39_4",
@@ -202,7 +206,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "ruang"
         }
-      ]
+      ],
+      "enph": "ruduu baimaai ruang"
     },
     {
       "id": "w_39_5",
@@ -237,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "náu"
         }
-      ]
+      ],
+      "enph": "ruduu naau"
     },
     {
       "id": "w_39_6",
@@ -264,7 +270,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mék"
         }
-      ]
+      ],
+      "enph": "mii meek"
     },
     {
       "id": "w_39_7",
@@ -291,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fon"
         }
-      ]
+      ],
+      "enph": "mii fon"
     },
     {
       "id": "w_39_8",
@@ -334,7 +342,8 @@
           "tone_mark": "",
           "transcribed_syllable": "saj"
         }
-      ]
+      ],
+      "enph": "thoong faa jemsai"
     },
     {
       "id": "w_39_9",
@@ -361,7 +370,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lom"
         }
-      ]
+      ],
+      "enph": "mii lom"
     },
     {
       "id": "w_39_10",
@@ -404,7 +414,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "mii hima"
     },
     {
       "id": "w_39_11",
@@ -431,7 +442,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "róng"
         }
-      ]
+      ],
+      "enph": "faa roong"
     },
     {
       "id": "w_39_12",
@@ -458,7 +470,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "faa phaa"
     },
     {
       "id": "w_39_13",
@@ -485,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ju"
         }
-      ]
+      ],
+      "enph": "phaayu"
     },
     {
       "id": "w_39_14",
@@ -512,7 +526,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hep"
         }
-      ]
+      ],
+      "enph": "luukhep"
     },
     {
       "id": "w_39_15",
@@ -555,7 +570,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ny"
         }
-      ]
+      ],
+      "enph": "unhaphuum"
     },
     {
       "id": "w_39_16",
@@ -606,7 +622,8 @@
           "tone_mark": "",
           "transcribed_syllable": "súng"
         }
-      ]
+      ],
+      "enph": "khwaam kot aakaat suung"
     },
     {
       "id": "w_39_17",
@@ -657,7 +674,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "tam"
         }
-      ]
+      ],
+      "enph": "khwaam kot aakaat tam"
     },
     {
       "id": "w_39_18",
@@ -684,7 +702,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čún"
         }
-      ]
+      ],
+      "enph": "khwaam chuun"
     },
     {
       "id": "w_39_19",
@@ -703,7 +722,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "un"
         }
-      ]
+      ],
+      "enph": "un"
     }
   ],
   "sentences": [
@@ -721,7 +741,8 @@
         "ดีมาก",
         "เลย",
         "ครับ"
-      ]
+      ],
+      "enph": "wan nii aakaat dii maak loeei khrap"
     },
     {
       "id": "s_39_1",
@@ -736,7 +757,8 @@
         "ตกหนัก",
         "มาก",
         "เมื่อคืนนี้"
-      ]
+      ],
+      "enph": "fon tok nak maak muua khuun nii"
     },
     {
       "id": "s_39_2",
@@ -753,7 +775,8 @@
         "อากาศ",
         "หนาว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan mai choop aakaat naau kha"
     },
     {
       "id": "s_39_3",
@@ -768,7 +791,8 @@
         "ร้อน",
         "จัด",
         "ตอนบ่าย"
-      ]
+      ],
+      "enph": "deet roon jat toon baai"
     },
     {
       "id": "s_39_4",
@@ -785,7 +809,8 @@
         "แรง",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "mii phaayu phat reeng maak khrap"
     }
   ]
 }

@@ -46,7 +46,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "láng"
         }
-      ]
+      ],
+      "enph": "cham ra laang"
     },
     {
       "id": "w_34_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rít"
         }
-      ]
+      ],
+      "enph": "thii roong riit"
     },
     {
       "id": "w_34_2",
@@ -116,7 +118,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "khruuang sak phaa"
     },
     {
       "id": "w_34_3",
@@ -151,7 +154,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "khruuang op phaa"
     },
     {
       "id": "w_34_4",
@@ -178,7 +182,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nam"
         }
-      ]
+      ],
+      "enph": "thang naam"
     },
     {
       "id": "w_34_5",
@@ -205,7 +210,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kuaát"
         }
-      ]
+      ],
+      "enph": "maai kwaat"
     },
     {
       "id": "w_34_6",
@@ -240,7 +246,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phún"
         }
-      ]
+      ],
+      "enph": "maai thuu phuun"
     },
     {
       "id": "w_34_7",
@@ -275,7 +282,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "kaj"
         }
-      ]
+      ],
+      "enph": "maai khon kai"
     },
     {
       "id": "w_34_8",
@@ -302,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rít"
         }
-      ]
+      ],
+      "enph": "tau riit"
     },
     {
       "id": "w_34_9",
@@ -321,7 +330,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pérng"
         }
-      ]
+      ],
+      "enph": "preeng"
     },
     {
       "id": "w_34_10",
@@ -356,7 +366,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "riu"
         }
-      ]
+      ],
+      "enph": "phaa khii ryu"
     },
     {
       "id": "w_34_11",
@@ -391,7 +402,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "maai niip phaa"
     },
     {
       "id": "w_34_12",
@@ -426,7 +438,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "fun"
         }
-      ]
+      ],
+      "enph": "khruuang duut fun"
     },
     {
       "id": "w_34_13",
@@ -461,7 +474,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phong"
         }
-      ]
+      ],
+      "enph": "thii tak phong"
     },
     {
       "id": "w_34_14",
@@ -488,7 +502,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jáng"
         }
-      ]
+      ],
+      "enph": "saai yaang"
     },
     {
       "id": "w_34_15",
@@ -531,7 +546,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "naam yaa fook khaau"
     },
     {
       "id": "w_34_16",
@@ -574,7 +590,8 @@
           "tone_mark": "",
           "transcribed_syllable": "klíp"
         }
-      ]
+      ],
+      "enph": "sapree at kliip"
     },
     {
       "id": "w_34_17",
@@ -617,7 +634,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "héng"
         }
-      ]
+      ],
+      "enph": "naam yaa sak heeng"
     },
     {
       "id": "w_34_18",
@@ -676,7 +694,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džok"
         }
-      ]
+      ],
+      "enph": "naam yaa chet krajok"
     },
     {
       "id": "w_34_19",
@@ -727,7 +746,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "num"
         }
-      ]
+      ],
+      "enph": "naam yaa prap phaa num"
     }
   ],
   "sentences": [
@@ -746,7 +766,8 @@
         "พื้น",
         "อยู่",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan kam lang kwaat phuun yuu kha"
     },
     {
       "id": "s_34_1",
@@ -765,7 +786,8 @@
         "ได้",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "khun chuai thuu baan nooi dai mai khrap"
     },
     {
       "id": "s_34_2",
@@ -779,7 +801,8 @@
         "ถังขยะ",
         "เต็ม",
         "แล้ว"
-      ]
+      ],
+      "enph": "thang khaya tem leeu"
     },
     {
       "id": "s_34_3",
@@ -795,7 +818,8 @@
         "หลัง",
         "ประตู",
         "ค่ะ"
-      ]
+      ],
+      "enph": "maai kwaat yuu lang pratuu kha"
     },
     {
       "id": "s_34_4",
@@ -811,7 +835,8 @@
         "ล้างจาน",
         "ทุกวัน",
         "ครับ"
-      ]
+      ],
+      "enph": "rao toong laang jaan thuk wan khrap"
     }
   ]
 }

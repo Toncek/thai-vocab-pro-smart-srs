@@ -38,7 +38,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thiau"
         }
-      ]
+      ],
+      "enph": "kaan thoong thiiyau"
     },
     {
       "id": "w_49_1",
@@ -65,7 +66,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khao"
         }
-      ]
+      ],
+      "enph": "phuukhao"
     },
     {
       "id": "w_49_2",
@@ -92,7 +94,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tok"
         }
-      ]
+      ],
+      "enph": "naam tok"
     },
     {
       "id": "w_49_3",
@@ -111,7 +114,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "pá"
         }
-      ]
+      ],
+      "enph": "paa"
     },
     {
       "id": "w_49_4",
@@ -146,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "súng"
         }
-      ]
+      ],
+      "enph": "thii raap suung"
     },
     {
       "id": "w_49_5",
@@ -173,7 +178,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "mee naam"
     },
     {
       "id": "w_49_6",
@@ -192,7 +198,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "rai"
     },
     {
       "id": "w_49_7",
@@ -219,7 +226,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ná"
         }
-      ]
+      ],
+      "enph": "thung naa"
     },
     {
       "id": "w_49_8",
@@ -246,7 +254,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "ton maai"
     },
     {
       "id": "w_49_9",
@@ -289,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáp"
         }
-      ]
+      ],
+      "enph": "thalee saap"
     },
     {
       "id": "w_49_10",
@@ -308,7 +318,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khúan"
         }
-      ]
+      ],
+      "enph": "khuuan"
     },
     {
       "id": "w_49_11",
@@ -343,7 +354,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "fá"
         }
-      ]
+      ],
+      "enph": "roong fai faa"
     },
     {
       "id": "w_49_12",
@@ -378,7 +390,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lé"
         }
-      ]
+      ],
+      "enph": "thalee"
     },
     {
       "id": "w_49_13",
@@ -413,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ráj"
         }
-      ]
+      ],
+      "enph": "haat saai"
     },
     {
       "id": "w_49_14",
@@ -440,7 +454,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ráj"
         }
-      ]
+      ],
+      "enph": "saai"
     },
     {
       "id": "w_49_15",
@@ -467,7 +482,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hin"
         }
-      ]
+      ],
+      "enph": "khoot hin"
     },
     {
       "id": "w_49_16",
@@ -494,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hój"
         }
-      ]
+      ],
+      "enph": "pluuak hooi"
     },
     {
       "id": "w_49_17",
@@ -513,7 +530,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "khlún"
         }
-      ]
+      ],
+      "enph": "khluun"
     },
     {
       "id": "w_49_18",
@@ -556,7 +574,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lé"
         }
-      ]
+      ],
+      "enph": "naam thalee"
     },
     {
       "id": "w_49_19",
@@ -583,7 +602,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phá"
         }
-      ]
+      ],
+      "enph": "naa phaa"
     }
   ],
   "sentences": [
@@ -603,7 +623,8 @@
         "ที่",
         "ภูเก็ต",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak pai thiiyau thalee thii phuuket kha"
     },
     {
       "id": "s_49_1",
@@ -620,7 +641,8 @@
         "โดย",
         "เครื่องบิน",
         "ครับ"
-      ]
+      ],
+      "enph": "rao ja deenthaang dooi khruuang bin khrap"
     },
     {
       "id": "s_49_2",
@@ -636,7 +658,8 @@
         "พาสปอร์ต",
         "ไหม",
         "คะ"
-      ]
+      ],
+      "enph": "khun mii paaspoort mai kha"
     },
     {
       "id": "s_49_3",
@@ -652,7 +675,8 @@
         "สนุก",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "kaan deenthaang sanuk maak khrap"
     },
     {
       "id": "s_49_4",
@@ -668,7 +692,8 @@
         "กระเป๋าเดินทาง",
         "หาย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan tham krapau deenthaang haai kha"
     }
   ]
 }

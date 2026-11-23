@@ -46,7 +46,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ton"
         }
-      ]
+      ],
+      "enph": "phuumisaasat"
     },
     {
       "id": "w_75_1",
@@ -73,7 +74,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "pheen thii"
     },
     {
       "id": "w_75_2",
@@ -116,7 +118,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "thí"
         }
-      ]
+      ],
+      "enph": "samut pheen thii"
     },
     {
       "id": "w_75_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "klm"
         }
-      ]
+      ],
+      "enph": "luuk klom"
     },
     {
       "id": "w_75_4",
@@ -178,7 +182,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thét"
         }
-      ]
+      ],
+      "enph": "pratheet"
     },
     {
       "id": "w_75_5",
@@ -197,7 +202,8 @@
           "tone_mark": "",
           "transcribed_syllable": "múang"
         }
-      ]
+      ],
+      "enph": "muuang"
     },
     {
       "id": "w_75_6",
@@ -224,7 +230,8 @@
           "tone_mark": "",
           "transcribed_syllable": "luang"
         }
-      ]
+      ],
+      "enph": "muuang luuang"
     },
     {
       "id": "w_75_7",
@@ -243,7 +250,8 @@
           "tone_mark": "",
           "transcribed_syllable": "krung"
         }
-      ]
+      ],
+      "enph": "krung"
     },
     {
       "id": "w_75_8",
@@ -262,7 +270,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nkhn"
         }
-      ]
+      ],
+      "enph": "nakhon"
     },
     {
       "id": "w_75_9",
@@ -289,7 +298,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "burii"
     },
     {
       "id": "w_75_10",
@@ -316,7 +326,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "bán"
         }
-      ]
+      ],
+      "enph": "muu baan"
     },
     {
       "id": "w_75_11",
@@ -343,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "jang wat"
     },
     {
       "id": "w_75_12",
@@ -370,7 +382,8 @@
           "tone_mark": "",
           "transcribed_syllable": "phéó"
         }
-      ]
+      ],
+      "enph": "amphee"
     },
     {
       "id": "w_75_13",
@@ -397,7 +410,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dén"
         }
-      ]
+      ],
+      "enph": "kheet deen"
     },
     {
       "id": "w_75_14",
@@ -416,7 +430,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thnn"
         }
-      ]
+      ],
+      "enph": "thanon"
     },
     {
       "id": "w_75_15",
@@ -435,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tháng"
         }
-      ]
+      ],
+      "enph": "thaang"
     },
     {
       "id": "w_75_16",
@@ -462,7 +478,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "duan"
         }
-      ]
+      ],
+      "enph": "thaang duan"
     },
     {
       "id": "w_75_17",
@@ -489,7 +506,8 @@
           "tone_mark": "",
           "transcribed_syllable": "luang"
         }
-      ]
+      ],
+      "enph": "thaang luuang"
     },
     {
       "id": "w_75_18",
@@ -524,7 +542,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "thaang rot fai"
     },
     {
       "id": "w_75_19",
@@ -551,7 +570,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "nám"
         }
-      ]
+      ],
+      "enph": "mee naam"
     }
   ],
   "sentences": [
@@ -570,7 +590,8 @@
         "ใน",
         "ทวีปเอเชีย",
         "ครับ"
-      ]
+      ],
+      "enph": "pratheet thai yuu nai thwiip eechiiya khrap"
     },
     {
       "id": "s_75_1",
@@ -586,7 +607,8 @@
         "ไป",
         "ภูเขา",
         "ค่ะ"
-      ]
+      ],
+      "enph": "pheen thii book thaang pai phuukhao kha"
     },
     {
       "id": "s_75_2",
@@ -602,7 +624,8 @@
         "นี้",
         "ยาว",
         "มาก"
-      ]
+      ],
+      "enph": "mee naam saai nii yaau maak"
     },
     {
       "id": "s_75_3",
@@ -619,7 +642,8 @@
         "ใน",
         "ฤดูร้อน",
         "ครับ"
-      ]
+      ],
+      "enph": "thalee suai ngaam maak nai ruduu roon khrap"
     },
     {
       "id": "s_75_4",
@@ -637,7 +661,8 @@
         "เยอะ",
         "มาก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "ko nii mii nak thoong thiiyau yeea maak kha"
     }
   ]
 }

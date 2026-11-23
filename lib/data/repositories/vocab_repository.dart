@@ -11,6 +11,7 @@ import 'package:thajcina/data/models/chapter_with_stats.dart';
 import 'package:thajcina/data/models/chapter_stats.dart';
 import 'package:thajcina/data/models/script_element.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 Future<Map<String, dynamic>> isolateJsonDecode(String json) {
   return compute((String raw) => jsonDecode(raw) as Map<String, dynamic>, json);
@@ -34,7 +35,7 @@ bool isLearnedCard(CardProgressData p) => !isNewCard(p) && p.interval >= 7;
 bool isDueCard(CardProgressData p, DateTime now) =>
     !isNewCard(p) && !p.nextReviewDate.isAfter(now);
 
-const String kCurrentContentVersion = "2.0.2";
+const String kCurrentContentVersion = "2.0.3";
 
 class SentenceReconciliationReport {
   final int reconciledCount;
@@ -391,7 +392,12 @@ class VocabRepository {
     if (query.isEmpty) return [];
 
     final searchPattern = '%$query%';
-    return await (_db.select(_db.words)
+    final lowerQuery = query.toLowerCase();
+    final allMatches = await (_db.select(_db.words)
+          ..orderBy([(w) => OrderingTerm.asc(w.id)]))
+        .get();
+
+    final sqlMatches = await (_db.select(_db.words)
           ..where((w) =>
               w.sk.like(searchPattern) |
               w.cz.like(searchPattern) |
@@ -401,6 +407,15 @@ class VocabRepository {
               w.en.like(searchPattern))
           ..orderBy([(w) => OrderingTerm.asc(w.id)]))
         .get();
+
+    final matchedIds = {for (final w in sqlMatches) w.id};
+    final enphExtras = allMatches.where((w) =>
+        !matchedIds.contains(w.id) &&
+        w.enph.toLowerCase().contains(lowerQuery));
+
+    final combined = [...sqlMatches, ...enphExtras]
+      ..sort((a, b) => a.id.compareTo(b.id));
+    return combined;
   }
 
   /// Gets all new words across all chapters, excluding hidden cards.

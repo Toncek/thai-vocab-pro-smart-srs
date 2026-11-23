@@ -22,7 +22,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lók"
         }
-      ]
+      ],
+      "enph": "look"
     },
     {
       "id": "w_76_1",
@@ -57,7 +58,8 @@
           "tone_mark": "",
           "transcribed_syllable": "núa"
         }
-      ]
+      ],
+      "enph": "khua look nuua"
     },
     {
       "id": "w_76_2",
@@ -92,7 +94,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "taj"
         }
-      ]
+      ],
+      "enph": "khua look taai"
     },
     {
       "id": "w_76_3",
@@ -143,7 +146,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "seen suun suut"
     },
     {
       "id": "w_76_4",
@@ -170,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "víp"
         }
-      ]
+      ],
+      "enph": "thwiip"
     },
     {
       "id": "w_76_5",
@@ -237,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "núa"
         }
-      ]
+      ],
+      "enph": "thwiip ameerikaa nuua"
     },
     {
       "id": "w_76_6",
@@ -304,7 +310,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "taj"
         }
-      ]
+      ],
+      "enph": "thwiip ameerikaa taai"
     },
     {
       "id": "w_76_7",
@@ -347,7 +354,8 @@
           "tone_mark": "",
           "transcribed_syllable": "róp"
         }
-      ]
+      ],
+      "enph": "thwiip yuroop"
     },
     {
       "id": "w_76_8",
@@ -398,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "thwiip afrikaa"
     },
     {
       "id": "w_76_9",
@@ -441,7 +450,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čéj"
         }
-      ]
+      ],
+      "enph": "thwiip eesiiya"
     },
     {
       "id": "w_76_10",
@@ -492,7 +502,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lya"
         }
-      ]
+      ],
+      "enph": "thwiip oostreeliya"
     },
     {
       "id": "w_76_11",
@@ -567,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "thwiip eentaaktikaa"
     },
     {
       "id": "w_76_12",
@@ -618,7 +630,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "mahaasamuut"
     },
     {
       "id": "w_76_13",
@@ -693,7 +706,8 @@
           "tone_mark": "",
           "transcribed_syllable": "fúk"
         }
-      ]
+      ],
+      "enph": "mahaasamuut peesifik"
     },
     {
       "id": "w_76_14",
@@ -768,7 +782,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tyk"
         }
-      ]
+      ],
+      "enph": "mahaasamuut eetleentik"
     },
     {
       "id": "w_76_15",
@@ -835,7 +850,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dya"
         }
-      ]
+      ],
+      "enph": "mahaasamuut indiiya"
     },
     {
       "id": "w_76_16",
@@ -870,7 +886,8 @@
           "tone_mark": "",
           "transcribed_syllable": "lé"
         }
-      ]
+      ],
+      "enph": "thalee"
     },
     {
       "id": "w_76_17",
@@ -945,7 +962,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nyan"
         }
-      ]
+      ],
+      "enph": "thalee meediteereeniiyan"
     },
     {
       "id": "w_76_18",
@@ -988,7 +1006,8 @@
           "tone_mark": "",
           "transcribed_syllable": "dam"
         }
-      ]
+      ],
+      "enph": "thalee dam"
     },
     {
       "id": "w_76_19",
@@ -1047,7 +1066,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pian"
         }
-      ]
+      ],
+      "enph": "thaleesaap kheespiyan"
     }
   ],
   "sentences": [
@@ -1066,7 +1086,8 @@
         "ไป",
         "ทวีปยุโรป",
         "ครับ"
-      ]
+      ],
+      "enph": "khau khoeei deenthaang pai thwiip yuroop khrap"
     },
     {
       "id": "s_76_1",
@@ -1084,7 +1105,8 @@
         "ใน",
         "โลก",
         "ค่ะ"
-      ]
+      ],
+      "enph": "mahaasamuut peesifik yai thii sut nai look kha"
     },
     {
       "id": "s_76_2",
@@ -1099,7 +1121,8 @@
         "มี",
         "ปลา",
         "มากมาย"
-      ]
+      ],
+      "enph": "aau thai mii plaa maak maai"
     },
     {
       "id": "s_76_3",
@@ -1115,7 +1138,8 @@
         "ไปเที่ยว",
         "แอฟริกา",
         "ครับ"
-      ]
+      ],
+      "enph": "rao yaak pai thiiyau eefrikaa khrap"
     },
     {
       "id": "s_76_4",
@@ -1131,7 +1155,8 @@
         "ธรรมชาติ",
         "สวยงาม",
         "ค่ะ"
-      ]
+      ],
+      "enph": "thwiip ameerikaa taai mii thammachaat suai ngaam kha"
     }
   ]
 }

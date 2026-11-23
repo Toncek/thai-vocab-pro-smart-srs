@@ -67,13 +67,21 @@ class _AlphabetStudioTabWidgetState
     super.dispose();
   }
 
-  List<String> _buildConsonantQuizOptions(ScriptConsonant current) {
-    final correct = current.initial.isNotEmpty ? current.initial : current.name;
+  List<String> _buildConsonantQuizOptions(
+      ScriptConsonant current, String lang) {
+    final rawCorrect = current.initial.isNotEmpty
+        ? current.initial
+        : current.localizedName(lang);
+    final correct = current.initial.isNotEmpty
+        ? AppTexts.phoneticFor(lang, skph: rawCorrect, czph: rawCorrect)
+        : rawCorrect;
     final curriculum = ref.read(scriptModulesProvider).value;
     final pool = <String>{};
     if (curriculum != null) {
       for (final c in curriculum.consonants) {
-        final val = c.initial.isNotEmpty ? c.initial : c.name;
+        final val = c.initial.isNotEmpty
+            ? AppTexts.phoneticFor(lang, skph: c.initial, czph: c.initial)
+            : c.localizedName(lang);
         if (val.isNotEmpty && val != correct) {
           pool.add(val);
         }
@@ -100,8 +108,9 @@ class _AlphabetStudioTabWidgetState
       'h',
     ];
     for (final f in fallback) {
-      if (f != correct) {
-        pool.add(f);
+      final locF = AppTexts.phoneticFor(lang, skph: f, czph: f);
+      if (locF != correct) {
+        pool.add(locF);
       }
     }
     final distractors = pool.take(3).toList();
@@ -109,15 +118,20 @@ class _AlphabetStudioTabWidgetState
     return list;
   }
 
-  List<String> _buildVowelQuizOptions(ScriptVowel current) {
+  List<String> _buildVowelQuizOptions(ScriptVowel current, String lang) {
+    final rawCorrect =
+        current.transcription.isNotEmpty ? current.transcription : current.name;
     final correct = current.transcription.isNotEmpty
-        ? current.transcription
-        : current.name;
+        ? AppTexts.phoneticFor(lang, skph: rawCorrect, czph: rawCorrect)
+        : rawCorrect;
     final curriculum = ref.read(scriptModulesProvider).value;
     final pool = <String>{};
     if (curriculum != null) {
       for (final v in curriculum.vowels) {
-        final val = v.transcription.isNotEmpty ? v.transcription : v.name;
+        final val = v.transcription.isNotEmpty
+            ? AppTexts.phoneticFor(
+                lang, skph: v.transcription, czph: v.transcription)
+            : v.name;
         if (val.isNotEmpty && val != correct) {
           pool.add(val);
         }
@@ -195,8 +209,10 @@ class _AlphabetStudioTabWidgetState
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
-    final quizOptions = _buildConsonantQuizOptions(data);
-    final quizCorrect = data.initial.isNotEmpty ? data.initial : data.name;
+    final quizOptions = _buildConsonantQuizOptions(data, lang);
+    final quizCorrect = data.initial.isNotEmpty
+        ? AppTexts.phoneticFor(lang, skph: data.initial, czph: data.initial)
+        : data.localizedName(lang);
     final writingGamesEnabled =
         ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
 
@@ -226,7 +242,7 @@ class _AlphabetStudioTabWidgetState
                   children: [
                     _buildSheetHeader(context, sheetContext, data.char),
                     Text(
-                      data.name,
+                      data.localizedName(lang),
                       style: const TextStyle(
                           fontSize: 24, fontWeight: FontWeight.bold),
                     ),
@@ -307,10 +323,10 @@ class _AlphabetStudioTabWidgetState
                               textAlign: TextAlign.center,
                             ),
                           ],
-                          if (data.traiyangMnemonicHint.isNotEmpty) ...[
+                          if (data.localizedMnemonicHint(lang).isNotEmpty) ...[
                             const SizedBox(height: 6),
                             Text(
-                              data.traiyangMnemonicHint,
+                              data.localizedMnemonicHint(lang),
                               style: TextStyle(
                                 fontSize: 13,
                                 fontStyle: FontStyle.italic,
@@ -408,15 +424,24 @@ class _AlphabetStudioTabWidgetState
                         Expanded(
                           child: _InfoChip(
                             label: AppTexts.initialSound(lang),
-                            value: data.initial,
+                            value: AppTexts.phoneticFor(
+                              lang,
+                              skph: data.initial,
+                              czph: data.initial,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: _InfoChip(
                             label: AppTexts.finalSound(lang),
-                            value:
-                                data.finalSound.isEmpty ? '-' : data.finalSound,
+                            value: data.finalSound.isEmpty
+                                ? '-'
+                                : AppTexts.phoneticFor(
+                                    lang,
+                                    skph: data.finalSound,
+                                    czph: data.finalSound,
+                                  ),
                           ),
                         ),
                       ],
@@ -481,9 +506,14 @@ class _AlphabetStudioTabWidgetState
 
     if (!mounted) return;
     final lang = ref.read(languageProvider);
-    final quizOptions = _buildVowelQuizOptions(data);
-    final quizCorrect =
-        data.transcription.isNotEmpty ? data.transcription : data.name;
+    final quizOptions = _buildVowelQuizOptions(data, lang);
+    final quizCorrect = data.transcription.isNotEmpty
+        ? AppTexts.phoneticFor(
+            lang,
+            skph: data.transcription,
+            czph: data.transcription,
+          )
+        : data.name;
     final writingGamesEnabled =
         ref.read(appSettingsStateProvider).value?.writingGamesEnabled ?? true;
 
@@ -517,7 +547,11 @@ class _AlphabetStudioTabWidgetState
                       children: [
                         _InfoChip(
                           label: AppTexts.pronunciation(lang),
-                          value: data.transcription,
+                          value: AppTexts.phoneticFor(
+                            lang,
+                            skph: data.transcription,
+                            czph: data.transcription,
+                          ),
                         ),
                         const SizedBox(height: 12),
                         _InfoChip(
@@ -553,10 +587,14 @@ class _AlphabetStudioTabWidgetState
                           name: data.name,
                           meaning: '',
                           consonantClass: '',
-                          initial: data.transcription,
+                          initial: AppTexts.phoneticFor(
+                            lang,
+                            skph: data.transcription,
+                            czph: data.transcription,
+                          ),
                           finalSound: '',
                           hint: '',
-                          explanation: data.explanation,
+                          explanation: data.localizedExplanation(lang),
                           freq: 0,
                         ),
                         showSkipButton: false,
@@ -807,7 +845,7 @@ class _AlphabetStudioTabWidgetState
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                          '${cons.initial} \u2192 ${cons.finalSound}',
+                                          '${AppTexts.phoneticFor(lang, skph: cons.initial, czph: cons.initial)} \u2192 ${AppTexts.phoneticFor(lang, skph: cons.finalSound, czph: cons.finalSound)}',
                                           style: TextStyle(
                                               fontSize: 12,
                                               color:
@@ -822,7 +860,7 @@ class _AlphabetStudioTabWidgetState
                                               BorderRadius.circular(4),
                                         ),
                                         child: Text(
-                                          cons.consonantClass,
+                                          cons.localizedClass(lang),
                                           style: TextStyle(
                                               fontSize: 10,
                                               color: clsTextColor),
@@ -919,7 +957,12 @@ class _AlphabetStudioTabWidgetState
                                               fontWeight: FontWeight.bold,
                                               color: context.themeTextPrimary)),
                                       const SizedBox(height: 4),
-                                      Text(vow.transcription,
+                                      Text(
+                                          AppTexts.phoneticFor(
+                                            lang,
+                                            skph: vow.transcription,
+                                            czph: vow.transcription,
+                                          ),
                                           style: TextStyle(
                                               fontSize: 12,
                                               color:
@@ -1175,7 +1218,7 @@ class _LookAlikeContrastWidgetState
                   const SizedBox(height: 4),
                 ],
                 Text(
-                  target.name,
+                  target.localizedName(lang),
                   style: TextStyle(
                     fontSize: 14,
                     color: context.themeTextSecondary,

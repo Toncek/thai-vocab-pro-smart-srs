@@ -30,7 +30,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "va"
         }
-      ]
+      ],
+      "enph": "sat"
     },
     {
       "id": "w_62_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mélng"
         }
-      ]
+      ],
+      "enph": "maleeng"
     },
     {
       "id": "w_62_2",
@@ -84,7 +86,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mélng"
         }
-      ]
+      ],
+      "enph": "tua noon maleeng"
     },
     {
       "id": "w_62_3",
@@ -119,7 +122,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "dé"
         }
-      ]
+      ],
+      "enph": "plook dak dee"
     },
     {
       "id": "w_62_4",
@@ -146,7 +150,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "bung"
         }
-      ]
+      ],
+      "enph": "tua bung"
     },
     {
       "id": "w_62_5",
@@ -181,7 +186,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "dé"
         }
-      ]
+      ],
+      "enph": "tua dak dee"
     },
     {
       "id": "w_62_6",
@@ -208,7 +214,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tén"
         }
-      ]
+      ],
+      "enph": "tak kateen"
     },
     {
       "id": "w_62_7",
@@ -235,7 +242,8 @@
           "tone_mark": "",
           "transcribed_syllable": "rít"
         }
-      ]
+      ],
+      "enph": "jing riit"
     },
     {
       "id": "w_62_8",
@@ -278,7 +286,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "tak kateen yak"
     },
     {
       "id": "w_62_9",
@@ -321,7 +330,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kháu"
         }
-      ]
+      ],
+      "enph": "tak kateen tam khao"
     },
     {
       "id": "w_62_10",
@@ -340,7 +350,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "duang"
         }
-      ]
+      ],
+      "enph": "duang"
     },
     {
       "id": "w_62_11",
@@ -367,7 +378,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "džan"
         }
-      ]
+      ],
+      "enph": "jak kajan"
     },
     {
       "id": "w_62_12",
@@ -394,7 +406,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sáp"
         }
-      ]
+      ],
+      "enph": "maleeng saap"
     },
     {
       "id": "w_62_13",
@@ -421,7 +434,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pó"
         }
-      ]
+      ],
+      "enph": "maleeng poo"
     },
     {
       "id": "w_62_14",
@@ -448,7 +462,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "súa"
         }
-      ]
+      ],
+      "enph": "phii suua"
     },
     {
       "id": "w_62_15",
@@ -475,7 +490,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "hój"
         }
-      ]
+      ],
+      "enph": "hing hooi"
     },
     {
       "id": "w_62_16",
@@ -494,7 +510,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pluak"
         }
-      ]
+      ],
+      "enph": "pluak"
     },
     {
       "id": "w_62_17",
@@ -513,7 +530,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mot"
         }
-      ]
+      ],
+      "enph": "mot"
     },
     {
       "id": "w_62_18",
@@ -540,7 +558,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thóng"
         }
-      ]
+      ],
+      "enph": "tau thoong"
     },
     {
       "id": "w_62_19",
@@ -559,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jung"
         }
-      ]
+      ],
+      "enph": "yung"
     }
   ],
   "sentences": [
@@ -578,7 +598,8 @@
         "ที่",
         "แขน",
         "ค่ะ"
-      ]
+      ],
+      "enph": "yung kat chan thii kheen kha"
     },
     {
       "id": "s_62_1",
@@ -594,7 +615,8 @@
         "สวยงาม",
         "มาก",
         "ครับ"
-      ]
+      ],
+      "enph": "phii suua sii san suai ngaam maak khrap"
     },
     {
       "id": "s_62_2",
@@ -610,7 +632,8 @@
         "ที่",
         "มุม",
         "ห้อง"
-      ]
+      ],
+      "enph": "meeng mum tham rang thii mum hoong"
     },
     {
       "id": "s_62_3",
@@ -626,7 +649,8 @@
         "เป็นแถว",
         "เลย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "mot deen pen theeu loeei kha"
     },
     {
       "id": "s_62_4",
@@ -641,7 +665,8 @@
         "ตอม",
         "อาหาร",
         "ครับ"
-      ]
+      ],
+      "enph": "maleeng wan toom aahaan khrap"
     }
   ]
 }

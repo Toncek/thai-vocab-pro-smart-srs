@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "suu khoong"
     },
     {
       "id": "w_46_1",
@@ -81,7 +82,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khóng"
         }
-      ]
+      ],
+      "enph": "phanak ngaan khaai khoong"
     },
     {
       "id": "w_46_2",
@@ -124,7 +126,8 @@
           "tone_mark": "์",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "kheetchiiya"
     },
     {
       "id": "w_46_3",
@@ -151,7 +154,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khá"
         }
-      ]
+      ],
+      "enph": "luuk khaa"
     },
     {
       "id": "w_46_4",
@@ -170,7 +174,8 @@
           "tone_mark": "",
           "transcribed_syllable": "thung"
         }
-      ]
+      ],
+      "enph": "thung"
     },
     {
       "id": "w_46_5",
@@ -205,7 +210,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kán"
         }
-      ]
+      ],
+      "enph": "takraa"
     },
     {
       "id": "w_46_6",
@@ -232,7 +238,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khen"
         }
-      ]
+      ],
+      "enph": "rot khen"
     },
     {
       "id": "w_46_7",
@@ -259,7 +266,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pang"
         }
-      ]
+      ],
+      "enph": "khanom pang"
     },
     {
       "id": "w_46_8",
@@ -286,7 +294,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "kí"
         }
-      ]
+      ],
+      "enph": "khuk kii"
     },
     {
       "id": "w_46_9",
@@ -305,7 +314,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "khék"
         }
-      ]
+      ],
+      "enph": "kheek"
     },
     {
       "id": "w_46_10",
@@ -340,7 +350,8 @@
           "tone_mark": "",
           "transcribed_syllable": "króp"
         }
-      ]
+      ],
+      "enph": "khanom pang kroop"
     },
     {
       "id": "w_46_11",
@@ -359,7 +370,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hém"
         }
-      ]
+      ],
+      "enph": "heem"
     },
     {
       "id": "w_46_12",
@@ -386,7 +398,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khón"
         }
-      ]
+      ],
+      "enph": "beekhoon"
     },
     {
       "id": "w_46_13",
@@ -413,7 +426,8 @@
           "tone_mark": "",
           "transcribed_syllable": "krók"
         }
-      ]
+      ],
+      "enph": "saikrook"
     },
     {
       "id": "w_46_14",
@@ -432,7 +446,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jém"
         }
-      ]
+      ],
+      "enph": "yeem"
     },
     {
       "id": "w_46_15",
@@ -451,7 +466,8 @@
           "tone_mark": "",
           "transcribed_syllable": "néj"
         }
-      ]
+      ],
+      "enph": "neei"
     },
     {
       "id": "w_46_16",
@@ -478,7 +494,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kheng"
         }
-      ]
+      ],
+      "enph": "neei kheeng"
     },
     {
       "id": "w_46_17",
@@ -513,7 +530,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "maj"
         }
-      ]
+      ],
+      "enph": "naam phonlamaai"
     },
     {
       "id": "w_46_18",
@@ -532,7 +550,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nom"
         }
-      ]
+      ],
+      "enph": "nom"
     },
     {
       "id": "w_46_19",
@@ -559,7 +578,8 @@
           "tone_mark": "",
           "transcribed_syllable": "krím"
         }
-      ]
+      ],
+      "enph": "aiskriim"
     }
   ],
   "sentences": [
@@ -578,7 +598,8 @@
         "เดิน",
         "ห้างสรรพสินค้า",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan yaak pai deen haangsapphasin khaa kha"
     },
     {
       "id": "s_46_1",
@@ -595,7 +616,8 @@
         "ลดราคา",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "suua tuua nii lot raakhaa mai khrap"
     },
     {
       "id": "s_46_2",
@@ -611,7 +633,8 @@
         "อยู่",
         "ตรงไหน",
         "คะ"
-      ]
+      ],
+      "enph": "takraa choopping yuu trong nai kha"
     },
     {
       "id": "s_46_3",
@@ -628,7 +651,8 @@
         "ได้",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "jaai duuai bat khreedit dai mai khrap"
     },
     {
       "id": "s_46_4",
@@ -643,7 +667,8 @@
         "ใบเสร็จรับเงิน",
         "ด้วย",
         "ค่ะ"
-      ]
+      ],
+      "enph": "khoo bai set rap ngen duuai kha"
     }
   ]
 }

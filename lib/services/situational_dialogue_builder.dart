@@ -61,6 +61,7 @@ class SituationalDialogueBuilder {
     }
 
     final int sceneCount = sentences.length >= 2 ? 2 : 1;
+    final enChapterName = AppTexts.chapterTitle(chapterId, chapterName, 'en');
     final List<SituationalDialogueBundle> bundles = [];
 
     for (int sceneIdx = 0; sceneIdx < sceneCount; sceneIdx++) {
@@ -121,6 +122,7 @@ class SituationalDialogueBuilder {
             )
           : _npcGreetingOpener(
               chapterName: chapterName,
+              enChapterName: enChapterName,
               sceneIdx: sceneIdx,
               isFemale: isNpcFemale,
             );
@@ -157,6 +159,11 @@ class SituationalDialogueBuilder {
           thai: turn0Speech.th,
           czph: turn0Speech.czph,
           skph: turn0Speech.skph,
+          enph: AppTexts.phoneticFor(
+            'en',
+            skph: turn0Speech.skph,
+            czph: turn0Speech.czph,
+          ),
           cz: turn0Speech.cz,
           sk: turn0Speech.sk,
           en: turn0Speech.en,
@@ -173,6 +180,11 @@ class SituationalDialogueBuilder {
           thai: turn1Speech.th,
           czph: turn1Speech.czph,
           skph: turn1Speech.skph,
+          enph: AppTexts.phoneticFor(
+            'en',
+            skph: turn1Speech.skph,
+            czph: turn1Speech.czph,
+          ),
           cz: turn1Speech.cz,
           sk: turn1Speech.sk,
           en: turn1Speech.en,
@@ -187,6 +199,11 @@ class SituationalDialogueBuilder {
           thai: turn2Speech.th,
           czph: turn2Speech.czph,
           skph: turn2Speech.skph,
+          enph: AppTexts.phoneticFor(
+            'en',
+            skph: turn2Speech.skph,
+            czph: turn2Speech.czph,
+          ),
           cz: turn2Speech.cz,
           sk: turn2Speech.sk,
           en: turn2Speech.en,
@@ -239,8 +256,8 @@ class SituationalDialogueBuilder {
         objective: LocalizedText(
           sk: AppTexts.situationalObjective('sk', chapterName),
           cz: AppTexts.situationalObjective('cz', chapterName),
-          en: AppTexts.situationalObjective('en', chapterName),
-          th: AppTexts.situationalObjective('th', chapterName),
+          en: AppTexts.situationalObjective('en', enChapterName),
+          th: AppTexts.situationalObjective('th', enChapterName),
         ),
         openingLineIds: lines.map((l) => l.id).toList(),
         questionIds: [question.id],
@@ -288,6 +305,11 @@ class SituationalDialogueBuilder {
           thai: turn.th,
           czph: turn.czph,
           skph: turn.skph,
+          enph: AppTexts.phoneticFor(
+            'en',
+            skph: turn.skph,
+            czph: turn.czph,
+          ),
           cz: turn.cz,
           sk: turn.sk,
           en: turn.en,
@@ -305,6 +327,11 @@ class SituationalDialogueBuilder {
         thai: curated.correctChoice.th,
         czph: curated.correctChoice.czph,
         skph: curated.correctChoice.skph,
+        enph: AppTexts.phoneticFor(
+          'en',
+          skph: curated.correctChoice.skph,
+          czph: curated.correctChoice.czph,
+        ),
         cz: curated.correctChoice.cz,
         sk: curated.correctChoice.sk,
         en: curated.correctChoice.en,
@@ -322,6 +349,11 @@ class SituationalDialogueBuilder {
           thai: d.th,
           czph: d.czph,
           skph: d.skph,
+          enph: AppTexts.phoneticFor(
+            'en',
+            skph: d.skph,
+            czph: d.czph,
+          ),
           cz: d.cz,
           sk: d.sk,
           en: d.en,
@@ -463,6 +495,7 @@ class SituationalDialogueBuilder {
 
   static _FormattedSpeech _npcGreetingOpener({
     required String chapterName,
+    required String enChapterName,
     required int sceneIdx,
     required bool isFemale,
   }) {
@@ -475,7 +508,7 @@ class SituationalDialogueBuilder {
         skph: 'sa-wat-díí $suffixPh, wan-níí máa fük bot-son-tha-náa níí duaj-kan na $suffixPh',
         cz: 'Dobrý den! Dnes si spolu procvičíme rozhovor k tématu "$chapterName".',
         sk: 'Dobrý deň! Dnes si spolu precvičíme rozhovor k téme "$chapterName".',
-        en: 'Hello! Today let us practice a conversation about "$chapterName".',
+        en: 'Hello! Today let us practice a conversation about "$enChapterName".',
       );
     }
     return _FormattedSpeech(
@@ -484,7 +517,7 @@ class SituationalDialogueBuilder {
       skph: 'khuj kan tó löj na $suffixPh, lóng fang pra-jók níí duu na $suffixPh',
       cz: 'Pokračujme v rozhovoru! Poslechněte si tuto situaci ($chapterName).',
       sk: 'Pokračujme v rozhovore! Vypočujte si túto situáciu ($chapterName).',
-      en: 'Let us continue chatting about "$chapterName" in another situation.',
+      en: 'Let us continue chatting about "$enChapterName" in another situation.',
     );
   }
 
@@ -706,6 +739,11 @@ class SituationalDialogueBuilder {
       thai: target.th,
       czph: target.czph,
       skph: target.skph,
+      enph: AppTexts.phoneticFor(
+        'en',
+        skph: target.skph,
+        czph: target.czph,
+      ),
       cz: target.cz,
       sk: target.sk,
       en: target.en,
@@ -803,6 +841,11 @@ class SituationalDialogueBuilder {
         thai: dist1.th,
         czph: dist1.czph,
         skph: dist1.skph,
+        enph: AppTexts.phoneticFor(
+          'en',
+          skph: dist1.skph,
+          czph: dist1.czph,
+        ),
         cz: dist1.cz,
         sk: dist1.sk,
         en: dist1.en,
@@ -816,6 +859,11 @@ class SituationalDialogueBuilder {
         thai: dist2.th,
         czph: dist2.czph,
         skph: dist2.skph,
+        enph: AppTexts.phoneticFor(
+          'en',
+          skph: dist2.skph,
+          czph: dist2.czph,
+        ),
         cz: dist2.cz,
         sk: dist2.sk,
         en: dist2.en,

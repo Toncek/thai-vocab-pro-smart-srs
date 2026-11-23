@@ -1,3 +1,5 @@
+import 'package:thajcina/utils/language_helper.dart';
+
 class ScriptConsonant {
   final String char;
   final String name;
@@ -65,7 +67,7 @@ class ScriptConsonant {
   /// Localized Gor Gai anchor meaning across Slovak, Czech, and English.
   String localizedAnchorMeaning(String lang) {
     final normalized = lang.toLowerCase();
-    if (normalized == 'en') {
+    if (normalized == 'en' || normalized == 'enph') {
       if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
     } else if (normalized == 'cs' ||
         normalized == 'cz' ||
@@ -81,18 +83,17 @@ class ScriptConsonant {
   }
 
   String localizedClass(String lang) {
-    if (consonantClass.toLowerCase() == 'mid' ||
-        consonantClass.toLowerCase() == 'stredná' ||
-        consonantClass.toLowerCase() == 'střední') {
+    final lower = consonantClass.toLowerCase();
+    if (lower == 'mid' || lower == 'stredná' || lower == 'střední') {
+      if (lang == 'en' || lang == 'enph' || lang == 'th') return 'mid';
       return lang == 'sk' ? 'stredná' : 'střední';
     }
-    if (consonantClass.toLowerCase() == 'high' ||
-        consonantClass.toLowerCase() == 'vysoká') {
+    if (lower == 'high' || lower == 'vysoká') {
+      if (lang == 'en' || lang == 'enph' || lang == 'th') return 'high';
       return lang == 'sk' ? 'vysoká' : 'vysoká';
     }
-    if (consonantClass.toLowerCase() == 'low' ||
-        consonantClass.toLowerCase() == 'nízka' ||
-        consonantClass.toLowerCase() == 'nízká') {
+    if (lower == 'low' || lower == 'nízka' || lower == 'nízká') {
+      if (lang == 'en' || lang == 'enph' || lang == 'th') return 'low';
       return lang == 'sk' ? 'nízka' : 'nízká';
     }
     return consonantClass;
@@ -100,39 +101,38 @@ class ScriptConsonant {
 
   String localizedExplanation(String lang) {
     if (explanation.isEmpty) return '';
-    String cleaned = explanation.trim();
-    if (lang == 'sk') {
-      cleaned = cleaned
-          .replaceAll('Střední souhláska', 'Stredná spoluhláska')
-          .replaceAll('Vysoká souhláska', 'Vysoká spoluhláska')
-          .replaceAll('Nízká souhláska', 'Nízka spoluhláska')
-          .replaceAll('Zastaralá', 'Zastaraná')
-          .replaceAll('souhláska', 'spoluhláska')
-          .replaceAll('čte se', 'číta sa')
-          .replaceAll('čteme', 'čítame')
-          .replaceAll('s přídechem', 's prídychom')
-          .replaceAll('nahrazena', 'nahradená')
-          .replaceAll('zřídkavá', 'zriedkavá')
-          .replaceAll('Zřídkavá', 'Zriedkavá')
-          .replaceAll('na začátku', 'na začiatku')
-          .replaceAll('nebo', 'alebo');
-    } else {
-      cleaned = cleaned
-          .replaceAll('Stredná spoluhláska', 'Střední souhláska')
-          .replaceAll('Vysoká spoluhláska', 'Vysoká souhláska')
-          .replaceAll('Nízka spoluhláska', 'Nízká souhláska')
-          .replaceAll('Zastaraná', 'Zastaralá')
-          .replaceAll('spoluhláska', 'souhláska')
-          .replaceAll('číta sa', 'čte se')
-          .replaceAll('čítame', 'čteme')
-          .replaceAll('s prídychom', 's přídechem')
-          .replaceAll('nahradená', 'nahrazena')
-          .replaceAll('zriedkavá', 'zřídkavá')
-          .replaceAll('Zriedkavá', 'Zřídkavá')
-          .replaceAll('na začiatku', 'na začátku')
-          .replaceAll('alebo', 'nebo');
+    return AppTexts.localizeConsonantExplanation(explanation, lang);
+  }
+
+  String localizedMnemonicHint(String lang) =>
+      AppTexts.traiyangMnemonicHint(traiyangMnemonicHint, lang);
+
+  String localizedName(String lang) {
+    if (!AppTexts.isEnglish(lang)) return name;
+    const placeholder = '\u0000MEANING\u0000';
+    var result = name;
+    final canSubMeaning = meaning.isNotEmpty && anchorMeaningEn.isNotEmpty;
+    if (canSubMeaning && result.contains(meaning)) {
+      result = result.replaceAll(meaning, placeholder);
     }
-    return cleaned;
+    result = result.replaceAllMapped(
+      RegExp(r'\(([^)]+)\)'),
+      (m) {
+        final inner = m.group(1)!;
+        if (inner.contains(placeholder)) {
+          final converted = inner
+              .split(placeholder)
+              .map((s) => AppTexts.toEnglishPhonetic(s))
+              .join(anchorMeaningEn);
+          return '($converted)';
+        }
+        return '(${AppTexts.toEnglishPhonetic(inner)})';
+      },
+    );
+    if (canSubMeaning) {
+      result = result.replaceAll(placeholder, anchorMeaningEn);
+    }
+    return result;
   }
 }
 
@@ -182,7 +182,7 @@ class ScriptVowel {
   /// Localized vowel anchor gloss across Slovak, Czech, and English.
   String localizedAnchorMeaning(String lang) {
     final normalized = lang.toLowerCase();
-    if (normalized == 'en') {
+    if (normalized == 'en' || normalized == 'enph') {
       if (anchorMeaningEn.isNotEmpty) return anchorMeaningEn;
     } else if (normalized == 'cs' ||
         normalized == 'cz' ||
@@ -199,36 +199,7 @@ class ScriptVowel {
 
   String localizedExplanation(String lang) {
     if (explanation.isEmpty) return '';
-    String cleaned = explanation.trim();
-    if (cleaned.endsWith('.')) {
-      cleaned = cleaned.substring(0, cleaned.length - 1).trim();
-    }
-    if (lang == 'sk') {
-      cleaned = cleaned
-          .replaceAll('Krátké', 'Krátke')
-          .replaceAll('Dlouhé', 'Dlhé')
-          .replaceAll('uprostřed', 'uprostred')
-          .replaceAll('dolní', 'dolné')
-          .replaceAll('jako samohláska', 'ako samohláska')
-          .replaceAll('spolu s tónem', 'spolu s tónom')
-          .replaceAll('část', 'časť')
-          .replaceAll('dlouhý ocásek', 'dlhý chvostík')
-          .replaceAll('kroužek', 'krúžok')
-          .replaceAll('přehlasované', 'prehlásené');
-    } else {
-      cleaned = cleaned
-          .replaceAll('Krátke', 'Krátké')
-          .replaceAll('Dlhé', 'Dlouhé')
-          .replaceAll('uprostred', 'uprostřed')
-          .replaceAll('dolné', 'dolní')
-          .replaceAll('ako samohláska', 'jako samohláska')
-          .replaceAll('spolu s tónom', 'spolu s tónem')
-          .replaceAll('časť', 'část')
-          .replaceAll('dlhý chvostík', 'dlouhý ocásek')
-          .replaceAll('krúžok', 'kroužek')
-          .replaceAll('prehlásené', 'přehlasované');
-    }
-    return cleaned;
+    return AppTexts.localizeVowelExplanation(explanation, lang);
   }
 }
 

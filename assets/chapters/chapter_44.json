@@ -54,7 +54,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khán"
         }
-      ]
+      ],
+      "enph": "pai nai phat thaakhaan"
     },
     {
       "id": "w_44_1",
@@ -97,7 +98,8 @@
           "tone_mark": "",
           "transcribed_syllable": "hán"
         }
-      ]
+      ],
+      "enph": "raaikaan aahaan"
     },
     {
       "id": "w_44_2",
@@ -124,7 +126,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nú"
         }
-      ]
+      ],
+      "enph": "meenuu"
     },
     {
       "id": "w_44_3",
@@ -183,7 +186,8 @@
           "tone_mark": "",
           "transcribed_syllable": "čáj"
         }
-      ]
+      ],
+      "enph": "phanak ngaan seep chaai"
     },
     {
       "id": "w_44_4",
@@ -242,7 +246,8 @@
           "tone_mark": "",
           "transcribed_syllable": "jing"
         }
-      ]
+      ],
+      "enph": "phanak ngaan seep ying"
     },
     {
       "id": "w_44_5",
@@ -277,7 +282,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "püan"
         }
-      ]
+      ],
+      "enph": "phaa kan phuuan"
     },
     {
       "id": "w_44_6",
@@ -304,7 +310,8 @@
           "tone_mark": "",
           "transcribed_syllable": "a"
         }
-      ]
+      ],
+      "enph": "to"
     },
     {
       "id": "w_44_7",
@@ -331,7 +338,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "í"
         }
-      ]
+      ],
+      "enph": "kau ii"
     },
     {
       "id": "w_44_8",
@@ -366,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pák"
         }
-      ]
+      ],
+      "enph": "phaa chet paak"
     },
     {
       "id": "w_44_9",
@@ -401,7 +410,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mü"
         }
-      ]
+      ],
+      "enph": "phaa chet muu"
     },
     {
       "id": "w_44_10",
@@ -420,7 +430,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "čón"
         }
-      ]
+      ],
+      "enph": "choon"
     },
     {
       "id": "w_44_11",
@@ -439,7 +450,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "sóm"
         }
-      ]
+      ],
+      "enph": "soom"
     },
     {
       "id": "w_44_12",
@@ -458,7 +470,8 @@
           "tone_mark": "",
           "transcribed_syllable": "mít"
         }
-      ]
+      ],
+      "enph": "miit"
     },
     {
       "id": "w_44_13",
@@ -485,7 +498,8 @@
           "tone_mark": "",
           "transcribed_syllable": "pang"
         }
-      ]
+      ],
+      "enph": "khanom pang"
     },
     {
       "id": "w_44_14",
@@ -504,7 +518,8 @@
           "tone_mark": "้",
           "transcribed_syllable": "thuaj"
         }
-      ]
+      ],
+      "enph": "thuai"
     },
     {
       "id": "w_44_15",
@@ -523,7 +538,8 @@
           "tone_mark": "",
           "transcribed_syllable": "džán"
         }
-      ]
+      ],
+      "enph": "jaan"
     },
     {
       "id": "w_44_16",
@@ -566,7 +582,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "thii khiya burii"
     },
     {
       "id": "w_44_17",
@@ -601,7 +618,8 @@
           "tone_mark": "",
           "transcribed_syllable": "faj"
         }
-      ]
+      ],
+      "enph": "maai kchiit fai"
     },
     {
       "id": "w_44_18",
@@ -628,7 +646,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ček"
         }
-      ]
+      ],
+      "enph": "faicheek"
     },
     {
       "id": "w_44_19",
@@ -655,7 +674,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "rí"
         }
-      ]
+      ],
+      "enph": "burii"
     }
   ],
   "sentences": [
@@ -672,7 +692,8 @@
         "เมนู",
         "หน่อย",
         "ครับ"
-      ]
+      ],
+      "enph": "khoo meenuu nooi khrap"
     },
     {
       "id": "s_44_1",
@@ -686,7 +707,8 @@
         "อยาก",
         "สั่งอาหาร",
         "ค่ะ"
-      ]
+      ],
+      "enph": "yaak sang aahaan kha"
     },
     {
       "id": "s_44_2",
@@ -703,7 +725,8 @@
         "นี้",
         "เผ็ด",
         "มาก"
-      ]
+      ],
+      "enph": "aahaan thai jaan nii phet maak"
     },
     {
       "id": "s_44_3",
@@ -718,7 +741,8 @@
         "น้ำแข็ง",
         "ไหม",
         "ครับ"
-      ]
+      ],
+      "enph": "mii naam kheng mai khrap"
     },
     {
       "id": "s_44_4",
@@ -733,7 +757,8 @@
         "เงิน",
         "ด้วย",
         "ครับ"
-      ]
+      ],
+      "enph": "kep ngeen duuai khrap"
     }
   ]
 }

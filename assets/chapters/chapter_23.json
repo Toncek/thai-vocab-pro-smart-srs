@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "khra"
         }
-      ]
+      ],
+      "enph": "ak kcha raa"
     },
     {
       "id": "w_23_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sa"
         }
-      ]
+      ],
+      "enph": "sa ra"
     },
     {
       "id": "w_23_2",
@@ -68,7 +70,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ká"
         }
-      ]
+      ],
+      "enph": "kaa"
     },
     {
       "id": "w_23_3",
@@ -87,7 +90,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ki"
         }
-      ]
+      ],
+      "enph": "ki"
     },
     {
       "id": "w_23_4",
@@ -106,7 +110,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kí"
         }
-      ]
+      ],
+      "enph": "kii"
     },
     {
       "id": "w_23_5",
@@ -125,7 +130,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ku"
         }
-      ]
+      ],
+      "enph": "ku"
     },
     {
       "id": "w_23_6",
@@ -144,7 +150,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kú"
         }
-      ]
+      ],
+      "enph": "kuu"
     },
     {
       "id": "w_23_7",
@@ -163,7 +170,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ké"
         }
-      ]
+      ],
+      "enph": "kee"
     },
     {
       "id": "w_23_8",
@@ -182,7 +190,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ké"
         }
-      ]
+      ],
+      "enph": "kee"
     },
     {
       "id": "w_23_9",
@@ -201,7 +210,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kó"
         }
-      ]
+      ],
+      "enph": "koo"
     }
   ],
   "sentences": [
@@ -219,7 +229,8 @@
         "เขียน",
         "แบบนี้",
         "ครับ"
-      ]
+      ],
+      "enph": "sa ra aa khiiyan beep nii khrap"
     },
     {
       "id": "s_23_1",
@@ -236,7 +247,8 @@
         "บน",
         "พยัญชนะ",
         "ค่ะ"
-      ]
+      ],
+      "enph": "sa ra ii yuu bon phayanchana kha"
     },
     {
       "id": "s_23_2",
@@ -252,7 +264,8 @@
         "สระ",
         "อะไร",
         "ครับ"
-      ]
+      ],
+      "enph": "nii khuu sa ra a rai khrap"
     },
     {
       "id": "s_23_3",
@@ -269,7 +282,8 @@
         "มี",
         "หลาย",
         "ตัว"
-      ]
+      ],
+      "enph": "sa ra nai phaasaa thai mii laai tuua"
     },
     {
       "id": "s_23_4",
@@ -287,7 +301,8 @@
         "หมด",
         "แล้ว",
         "ค่ะ"
-      ]
+      ],
+      "enph": "chan jam sa ra dai mot leeu kha"
     }
   ]
 }

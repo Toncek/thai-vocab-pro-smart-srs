@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:thajcina/utils/language_helper.dart';
 
 enum ConsonantClass { high, mid, low }
 
@@ -85,51 +86,63 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
   String _getToneName(ThaiTone tone, String lang) {
     switch (tone) {
       case ThaiTone.mid:
-        return lang == 'sk' ? 'Stredný' : 'Mid';
+        return AppTexts.toneMid(lang);
       case ThaiTone.low:
-        return lang == 'sk' ? 'Nízky' : 'Low';
+        return AppTexts.toneLow(lang);
       case ThaiTone.falling:
-        return lang == 'sk' ? 'Klesavý' : 'Falling';
+        return AppTexts.toneFalling(lang);
       case ThaiTone.high:
-        return lang == 'sk' ? 'Vysoký' : 'High';
+        return AppTexts.toneHigh(lang);
       case ThaiTone.rising:
-        return lang == 'sk' ? 'Stúpavý' : 'Rising';
+        return AppTexts.toneRising(lang);
     }
   }
 
   String _getConsonantClassName(ConsonantClass c, String lang) {
+    final isEn = AppTexts.isEnglish(lang);
     switch (c) {
       case ConsonantClass.high:
-        return lang == 'sk' ? 'Vysoká (High)' : 'High';
+        final label = AppTexts.toneClassHigh(lang);
+        return isEn ? label : '$label (High)';
       case ConsonantClass.mid:
-        return lang == 'sk' ? 'Stredná (Mid)' : 'Mid';
+        final label = AppTexts.toneClassMid(lang);
+        return isEn ? label : '$label (Mid)';
       case ConsonantClass.low:
-        return lang == 'sk' ? 'Nízka (Low)' : 'Low';
+        final label = AppTexts.toneClassLow(lang);
+        return isEn ? label : '$label (Low)';
     }
   }
 
   String _getSyllableTypeName(SyllableType s, String lang) {
+    final isEn = AppTexts.isEnglish(lang);
     switch (s) {
       case SyllableType.live:
-        return lang == 'sk' ? 'Živá (Live)' : 'Live';
+        final label = AppTexts.syllableLiveShort(lang);
+        return isEn ? label : '$label (Live)';
       case SyllableType.dead:
-        return lang == 'sk' ? 'Mŕtva (Dead)' : 'Dead';
+        final label = AppTexts.syllableDeadShort(lang);
+        return isEn ? label : '$label (Dead)';
     }
   }
 
   String _getVowelLengthName(VowelLength v, String lang) {
+    final isEn = AppTexts.isEnglish(lang);
     switch (v) {
       case VowelLength.short:
-        return lang == 'sk' ? 'Krátka (Short)' : 'Short';
+        final label = AppTexts.vowelShort(lang);
+        return isEn ? label : '$label (Short)';
       case VowelLength.long:
-        return lang == 'sk' ? 'Dlhá (Long)' : 'Long';
+        final label = AppTexts.vowelLong(lang);
+        return isEn ? label : '$label (Long)';
     }
   }
 
   String _getToneMarkName(ToneMark t, String lang) {
+    final isEn = AppTexts.isEnglish(lang);
     switch (t) {
       case ToneMark.none:
-        return lang == 'sk' ? 'Žiadna (None)' : 'None';
+        final label = AppTexts.toneMarkNone(lang);
+        return isEn ? label : '$label (None)';
       case ToneMark.maiEk:
         return 'Mai Ek ( ่ )';
       case ToneMark.maiTho:
@@ -176,7 +189,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                lang == 'sk' ? 'Kalkulačka Tónov' : 'Tone Calculator',
+                AppTexts.toneCalculatorTitle(lang),
                 style: Theme.of(context).textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
@@ -194,7 +207,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
                 child: Column(
                   children: [
                     Text(
-                      lang == 'sk' ? 'Výsledný tón:' : 'Resulting Tone:',
+                      AppTexts.resultingToneLabel(lang),
                       style: const TextStyle(fontSize: 16),
                     ),
                     const SizedBox(height: 8),
@@ -213,7 +226,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
 
               // Inputs
               _buildDropdown<ConsonantClass>(
-                label: lang == 'sk' ? 'Trieda Spoluhlásky' : 'Consonant Class',
+                label: AppTexts.consonantClassLabel(lang),
                 value: _consonantClass,
                 items: ConsonantClass.values,
                 getName: (c) => _getConsonantClassName(c, lang),
@@ -221,7 +234,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
               ),
               const SizedBox(height: 12),
               _buildDropdown<SyllableType>(
-                label: lang == 'sk' ? 'Typ Slabiky' : 'Syllable Type',
+                label: AppTexts.syllableTypeLabel(lang),
                 value: _syllableType,
                 items: SyllableType.values,
                 getName: (s) => _getSyllableTypeName(s, lang),
@@ -229,7 +242,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
               ),
               const SizedBox(height: 12),
               _buildDropdown<VowelLength>(
-                label: lang == 'sk' ? 'Dĺžka Samohlásky' : 'Vowel Length',
+                label: AppTexts.vowelLengthLabel(lang),
                 value: _vowelLength,
                 items: VowelLength.values,
                 getName: (v) => _getVowelLengthName(v, lang),
@@ -237,7 +250,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
               ),
               const SizedBox(height: 12),
               _buildDropdown<ToneMark>(
-                label: lang == 'sk' ? 'Tónová Značka' : 'Tone Mark',
+                label: AppTexts.toneMarkLabel(lang),
                 value: _toneMark,
                 items: ToneMark.values,
                 getName: (t) => _getToneMarkName(t, lang),
@@ -247,7 +260,7 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
 
               // Reference Matrix
               Text(
-                lang == 'sk' ? 'Referenčná Tabuľka' : 'Reference Matrix',
+                AppTexts.referenceMatrixTitle(lang),
                 style: Theme.of(context).textTheme.titleMedium,
                 textAlign: TextAlign.center,
               ),
@@ -294,12 +307,18 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
   }
 
   Widget _buildReferenceMatrix(String lang) {
-    final live = lang == 'sk' ? 'Živá' : 'Live';
-    final deadS = lang == 'sk' ? 'Mŕtva (K)' : 'Dead (S)';
-    final deadL = lang == 'sk' ? 'Mŕtva (D)' : 'Dead (L)';
-    final mid = lang == 'sk' ? 'Stredná' : 'Mid';
-    final high = lang == 'sk' ? 'Vysoká' : 'High';
-    final low = lang == 'sk' ? 'Nízka' : 'Low';
+    final classHeader = AppTexts.matrixClassHeader(lang);
+    final live = AppTexts.matrixLiveHeader(lang);
+    final deadS = AppTexts.matrixDeadShortHeader(lang);
+    final deadL = AppTexts.matrixDeadLongHeader(lang);
+    final mid = AppTexts.toneClassMid(lang);
+    final high = AppTexts.toneClassHigh(lang);
+    final low = AppTexts.toneClassLow(lang);
+    final toneMid = AppTexts.toneMid(lang);
+    final toneLow = AppTexts.toneLow(lang);
+    final toneFalling = AppTexts.toneFalling(lang);
+    final toneHigh = AppTexts.toneHigh(lang);
+    final toneRising = AppTexts.toneRising(lang);
 
     TableRow buildRow(
         String header, String r1, String r2, String r3, String r4, String r5) {
@@ -353,11 +372,11 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
         TableRow(
           decoration: BoxDecoration(color: Colors.grey.withValues(alpha: 0.2)),
           children: [
-            const Padding(
-                padding: EdgeInsets.all(4),
-                child: Text('Class',
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 12))),
+            Padding(
+                padding: const EdgeInsets.all(4),
+                child: Text(classHeader,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 12))),
             Padding(
                 padding: const EdgeInsets.all(4),
                 child: Text(live,
@@ -388,9 +407,9 @@ class _ToneRuleMatrixWidgetState extends State<ToneRuleMatrixWidget> {
                     textAlign: TextAlign.center)),
           ],
         ),
-        buildRow(mid, 'Mid', 'Low', 'Low', 'Low', 'Falling'),
-        buildRow(high, 'Rising', 'Low', 'Low', 'Low', 'Falling'),
-        buildRow(low, 'Mid', 'High', 'Falling', 'Falling', 'High'),
+        buildRow(mid, toneMid, toneLow, toneLow, toneLow, toneFalling),
+        buildRow(high, toneRising, toneLow, toneLow, toneLow, toneFalling),
+        buildRow(low, toneMid, toneHigh, toneFalling, toneFalling, toneHigh),
       ],
     );
   }

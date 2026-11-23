@@ -100,7 +100,7 @@ class SyllableXRayWidget extends ConsumerWidget {
           ),
           if (s.isImplicitVowel) ...[
             const SizedBox(height: 2),
-            Text(s.vowelExplanation,
+            Text(s.localizedVowelExplanation(lang),
                 style: TextStyle(
                     fontSize: 12,
                     color: context.thaiColors.implicitNote,
@@ -108,7 +108,7 @@ class SyllableXRayWidget extends ConsumerWidget {
           ],
           const SizedBox(height: 4),
           Text(
-            s.transcribedSyllable,
+            s.transcribedFor(lang),
             style: TextStyle(fontSize: 14, color: context.themeTextSecondary),
           ),
         ],

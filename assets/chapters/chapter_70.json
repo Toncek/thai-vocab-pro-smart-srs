@@ -30,7 +30,8 @@
           "tone_mark": "",
           "transcribed_syllable": "sat"
         }
-      ]
+      ],
+      "enph": "suuan sat"
     },
     {
       "id": "w_70_1",
@@ -49,7 +50,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "wat"
     },
     {
       "id": "w_70_2",
@@ -76,7 +78,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "maat"
     },
     {
       "id": "w_70_3",
@@ -103,7 +106,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vat"
         }
-      ]
+      ],
+      "enph": "saai wat"
     },
     {
       "id": "w_70_4",
@@ -138,7 +142,8 @@
           "tone_mark": "",
           "transcribed_syllable": "métn"
         }
-      ]
+      ],
+      "enph": "mitlimeet"
     },
     {
       "id": "w_70_5",
@@ -173,7 +178,8 @@
           "tone_mark": "",
           "transcribed_syllable": "métn"
         }
-      ]
+      ],
+      "enph": "seen ti meet"
     },
     {
       "id": "w_70_6",
@@ -192,7 +198,8 @@
           "tone_mark": "",
           "transcribed_syllable": "métn"
         }
-      ]
+      ],
+      "enph": "meet"
     },
     {
       "id": "w_70_7",
@@ -211,7 +218,8 @@
           "tone_mark": "",
           "transcribed_syllable": "vá"
         }
-      ]
+      ],
+      "enph": "waa"
     },
     {
       "id": "w_70_8",
@@ -246,7 +254,8 @@
           "tone_mark": "",
           "transcribed_syllable": "métn"
         }
-      ]
+      ],
+      "enph": "kiloo meet"
     },
     {
       "id": "w_70_9",
@@ -281,7 +290,8 @@
           "tone_mark": "",
           "transcribed_syllable": "métn"
         }
-      ]
+      ],
+      "enph": "taa raang meet"
     },
     {
       "id": "w_70_10",
@@ -300,7 +310,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "raj"
         }
-      ]
+      ],
+      "enph": "rai"
     },
     {
       "id": "w_70_11",
@@ -327,7 +338,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nak"
         }
-      ]
+      ],
+      "enph": "naam nak"
     },
     {
       "id": "w_70_12",
@@ -362,7 +374,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kram"
         }
-      ]
+      ],
+      "enph": "mit li kram"
     },
     {
       "id": "w_70_13",
@@ -381,7 +394,8 @@
           "tone_mark": "",
           "transcribed_syllable": "kram"
         }
-      ]
+      ],
+      "enph": "kram"
     },
     {
       "id": "w_70_14",
@@ -408,7 +422,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ló"
         }
-      ]
+      ],
+      "enph": "kiloo"
     },
     {
       "id": "w_70_15",
@@ -427,7 +442,8 @@
           "tone_mark": "",
           "transcribed_syllable": "tan"
         }
-      ]
+      ],
+      "enph": "tan"
     },
     {
       "id": "w_70_16",
@@ -462,7 +478,8 @@
           "tone_mark": "",
           "transcribed_syllable": "nak"
         }
-      ]
+      ],
+      "enph": "chaang naam nak"
     },
     {
       "id": "w_70_17",
@@ -489,7 +506,8 @@
           "tone_mark": "่",
           "transcribed_syllable": "čang"
         }
-      ]
+      ],
+      "enph": "khruuang chang"
     },
     {
       "id": "w_70_18",
@@ -524,7 +542,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "parimaat"
     },
     {
       "id": "w_70_19",
@@ -567,7 +586,8 @@
           "tone_mark": "",
           "transcribed_syllable": "ra"
         }
-      ]
+      ],
+      "enph": "mit li lit"
     }
   ],
   "sentences": [
@@ -587,7 +607,8 @@
         "ห้า",
         "กิโลกรัม",
         "ครับ"
-      ]
+      ],
+      "enph": "krapau bai nii nak haa kiloo kram khrap"
     },
     {
       "id": "s_70_1",
@@ -606,7 +627,8 @@
         "สอง",
         "กิโลเมตร",
         "ค่ะ"
-      ]
+      ],
+      "enph": "raya thaang jaak thii nii pai iik soong kiloo meet kha"
     },
     {
       "id": "s_70_2",
@@ -623,7 +645,8 @@
         "ความจุ",
         "หนึ่ง",
         "ลิตร"
-      ]
+      ],
+      "enph": "naam khuuat nii mii khwaamju nung lit"
     },
     {
       "id": "s_70_3",
@@ -641,7 +664,8 @@
         "กี่",
         "เมตร",
         "ครับ"
-      ]
+      ],
+      "enph": "to tuua nii yaau kii meet khrap"
     },
     {
       "id": "s_70_4",
@@ -658,7 +682,8 @@
         "ราคา",
         "เท่าไหร่",
         "คะ"
-      ]
+      ],
+      "enph": "nuua muu khruung kiloo raakhaa thau rai kha"
     }
   ]
 }

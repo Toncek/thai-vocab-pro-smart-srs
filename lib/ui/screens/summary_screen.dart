@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/utils/language_helper.dart';
 import '../theme/app_theme.dart';
 
-class SummaryScreen extends StatelessWidget {
+class SummaryScreen extends ConsumerWidget {
   final int totalCards;
   final int newWords;
   final int reviewedCards;
@@ -18,7 +21,8 @@ class SummaryScreen extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lang = ref.watch(languageProvider);
     return Scaffold(
       backgroundColor: context.themeBackground,
       body: SafeArea(
@@ -73,7 +77,7 @@ class SummaryScreen extends StatelessWidget {
                     const SizedBox(height: 32),
 
                     Text(
-                      'Výborne!',
+                      AppTexts.wellDoneTitle(lang),
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
@@ -82,7 +86,7 @@ class SummaryScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Zvládli ste to. Tu je zhrnutie vášho štúdia.',
+                      AppTexts.studySummarySubtitle(lang),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 16,
@@ -95,7 +99,7 @@ class SummaryScreen extends StatelessWidget {
                     // Stats
                     _buildStatRow(
                       context,
-                      'Celkom kariet',
+                      AppTexts.totalCardsLabel(lang),
                       totalCards,
                       context.themeTextPrimary,
                       Icons.style,
@@ -104,7 +108,7 @@ class SummaryScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       _buildStatRow(
                         context,
-                        'Nové slová',
+                        AppTexts.newWords(lang),
                         newWords,
                         context.statusColors.newCards,
                         Icons.fiber_new_rounded,
@@ -113,7 +117,7 @@ class SummaryScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _buildStatRow(
                       context,
-                      'Zopakované',
+                      AppTexts.reviewedCards(lang),
                       reviewedCards,
                       context.statusColors.reviewDue,
                       Icons.replay_rounded,
@@ -121,7 +125,7 @@ class SummaryScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     _buildStatRow(
                       context,
-                      'Naučené (Ľahké)',
+                      AppTexts.learnedCardsDetail(lang),
                       learnedCards,
                       context.statusColors.learned,
                       Icons.check_circle_rounded,
@@ -151,7 +155,7 @@ class SummaryScreen extends StatelessWidget {
                             const SizedBox(width: 12),
                             Flexible(
                               child: Text(
-                                'Aktuálny streak: $currentStreak ${currentStreak == 1 ? 'deň' : 'dní'}',
+                                AppTexts.currentStreakLabel(lang, currentStreak),
                                 style: const TextStyle(
                                   color: Color(0xFFF97316),
                                   fontWeight: FontWeight.bold,
@@ -177,9 +181,9 @@ class SummaryScreen extends StatelessWidget {
                           Navigator.of(context).pop(true);
                         },
                         icon: const Icon(Icons.home_rounded, size: 24),
-                        label: const Text(
-                          'Návrat domov',
-                          style: TextStyle(
+                        label: Text(
+                          AppTexts.returnHome(lang),
+                          style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
