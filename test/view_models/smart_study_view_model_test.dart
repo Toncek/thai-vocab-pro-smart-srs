@@ -17,7 +17,7 @@ class TestSoundEffectsService extends SoundEffectsService {
   int wrongCalls = 0;
 
   @override
-  void playCorrect() {
+  void playCorrect({int combo = 1}) {
     correctCalls++;
   }
 

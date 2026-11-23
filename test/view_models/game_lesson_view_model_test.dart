@@ -315,6 +315,8 @@ void main() {
       final node1Finder = find.text(AppTexts.node2('sk'));
       expect(node1Finder, findsOneWidget);
 
+      await tester.ensureVisible(node1Finder);
+      await tester.pump();
       await tester.tap(node1Finder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));

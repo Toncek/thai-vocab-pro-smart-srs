@@ -3440,6 +3440,208 @@ class AppTexts {
         en: 'An unexpected error occurred. Please try again.',
         th: 'เกิดข้อผิดพลาดที่ไม่คาดคิด กรุณาลองใหม่อีกครั้ง',
       );
+
+  // Engagement, Levels, Daily Quests, Combo Fever & Mystery Chest
+  static String levelRankTitle(String lang, int level) {
+    if (level <= 2) {
+      return _select(
+        lang,
+        sk: 'Začiatočník',
+        cz: 'Začátečník',
+        en: 'Beginner',
+        th: 'ผู้เริ่มต้น',
+      );
+    }
+    if (level <= 5) {
+      return _select(
+        lang,
+        sk: 'Cestovateľ',
+        cz: 'Cestovatel',
+        en: 'Traveler',
+        th: 'นักเดินทาง',
+      );
+    }
+    if (level <= 9) {
+      return _select(
+        lang,
+        sk: 'Rečník',
+        cz: 'Řečník',
+        en: 'Speaker',
+        th: 'นักสนทนา',
+      );
+    }
+    if (level <= 14) {
+      return _select(
+        lang,
+        sk: 'Učenec',
+        cz: 'Učenec',
+        en: 'Scholar',
+        th: 'ผู้เชี่ยวชาญ',
+      );
+    }
+    return _select(
+      lang,
+      sk: 'Thajský majster',
+      cz: 'Thajský mistr',
+      en: 'Thai Master',
+      th: 'ปรมาจารย์ภาษาไทย',
+    );
+  }
+
+  static String levelLabel(String lang, int level) => _select(
+        lang,
+        sk: 'Úroveň $level',
+        cz: 'Úroveň $level',
+        en: 'Level $level',
+        th: 'เลเวล $level',
+      );
+
+  static String xpToNextLevel(String lang, int xpNeeded, int nextLevel) =>
+      _select(
+        lang,
+        sk: 'Ešte $xpNeeded XP do úrovne $nextLevel',
+        cz: 'Ještě $xpNeeded XP do úrovně $nextLevel',
+        en: '$xpNeeded XP to Level $nextLevel',
+        th: 'อีก $xpNeeded XP สู่เลเวล $nextLevel',
+      );
+
+  static String dailyGoalProgress(String lang, int current, int target) =>
+      _select(
+        lang,
+        sk: 'Denný cieľ: $current/$target',
+        cz: 'Denní cíl: $current/$target',
+        en: 'Daily goal: $current/$target',
+        th: 'เป้าหมายวันนี้: $current/$target',
+      );
+
+  static String dailyGoalDone(String lang) => _select(
+        lang,
+        sk: 'Denný cieľ splnený!',
+        cz: 'Denní cíl splněn!',
+        en: 'Daily goal complete!',
+        th: 'ทำเป้าหมายวันนี้สำเร็จแล้ว!',
+      );
+
+  static String streakFreezeCount(String lang, int count) => _select(
+        lang,
+        sk: 'Štít streaku: $count',
+        cz: 'Štít streaku: $count',
+        en: 'Streak shields: $count',
+        th: 'โล่ป้องกันสถิติ: $count',
+      );
+
+  static String streakSavedByShield(String lang) => _select(
+        lang,
+        sk: 'Štít zachránil váš streak!',
+        cz: 'Štít zachránil váš streak!',
+        en: 'A shield saved your streak!',
+        th: 'โล่ช่วยรักษาสถิติต่อเนื่องของคุณไว้แล้ว!',
+      );
+
+  static String dailyQuestsTitle(String lang) => _select(
+        lang,
+        sk: 'Denné úlohy',
+        cz: 'Denní úkoly',
+        en: 'Daily Quests',
+        th: 'ภารกิจประจำวัน',
+      );
+
+  static String questDailyCards(String lang) => _select(
+        lang,
+        sk: 'Zopakuj si denné kartičky',
+        cz: 'Zopakuj si denní kartičky',
+        en: 'Review daily flashcards',
+        th: 'ทบทวนบัตรคำประจำวัน',
+      );
+
+  static String questDailyLesson(String lang) => _select(
+        lang,
+        sk: 'Dokonči dnešnú lekciu',
+        cz: 'Dokonči dnešní lekci',
+        en: 'Complete today\'s lesson',
+        th: 'เรียนบทเรียนวันนี้ให้จบ',
+      );
+
+  static String questDailyCombo(String lang) => _select(
+        lang,
+        sk: 'Dosiahni combo sériu',
+        cz: 'Dosáhni combo série',
+        en: 'Hit a combo streak',
+        th: 'ทำคอมโบต่อเนื่อง',
+      );
+
+  static String comboFeverBanner(String lang, int combo, int bonusXp) =>
+      _select(
+        lang,
+        sk: '🔥 COMBO HORÚČKA! $combo× (+$bonusXp XP)',
+        cz: '🔥 COMBO HOREČKA! $combo× (+$bonusXp XP)',
+        en: '🔥 COMBO FEVER! $combo× (+$bonusXp XP)',
+        th: '🔥 คอมโบฟีเวอร์! $combo× (+$bonusXp XP)',
+      );
+
+  static String earnedXpLabel(String lang) => _select(
+        lang,
+        sk: 'Získané XP',
+        cz: 'Získané XP',
+        en: 'Earned XP',
+        th: 'XP ที่ได้รับ',
+      );
+
+  static String bestComboLabel(String lang) => _select(
+        lang,
+        sk: 'Najlepšie combo',
+        cz: 'Nejlepší combo',
+        en: 'Best combo',
+        th: 'คอมโบสูงสุด',
+      );
+
+  static String accuracyLabel(String lang) => _select(
+        lang,
+        sk: 'Presnosť',
+        cz: 'Přesnost',
+        en: 'Accuracy',
+        th: 'ความแม่นยำ',
+      );
+
+  static String luckyChestTitle(String lang) => _select(
+        lang,
+        sk: 'Tajomná truhlica',
+        cz: 'Tajemná truhla',
+        en: 'Mystery Chest',
+        th: 'หีบสมบัติลึกลับ',
+      );
+
+  static String luckyChestTapToOpen(String lang) => _select(
+        lang,
+        sk: 'Ťukni pre otvorenie',
+        cz: 'Klepni pro otevření',
+        en: 'Tap to open',
+        th: 'แตะเพื่อเปิด',
+      );
+
+  static String luckyChestOpenedXp(String lang, int xp) => _select(
+        lang,
+        sk: 'Získal si +$xp bonusových XP!',
+        cz: 'Získal jsi +$xp bonusových XP!',
+        en: 'You got +$xp bonus XP!',
+        th: 'คุณได้รับโบนัส +$xp XP!',
+      );
+
+  static String luckyChestOpenedShield(String lang, int xp) => _select(
+        lang,
+        sk: 'Získal si +$xp XP a štít streaku!',
+        cz: 'Získal jsi +$xp XP a štít streaku!',
+        en: 'You got +$xp XP and a streak shield!',
+        th: 'คุณได้รับ +$xp XP และโล่ป้องกันสถิติ!',
+      );
+
+  static String nextLessonButton(String lang) => _select(
+        lang,
+        sk: 'Ďalšia lekcia',
+        cz: 'Další lekce',
+        en: 'Next lesson',
+        th: 'บทเรียนถัดไป',
+      );
 }
 
 extension WordPhoneticExt on Word {

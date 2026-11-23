@@ -8,12 +8,14 @@ import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/chapter_access_service.dart';
+import 'package:thajcina/services/engagement_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/ui/screens/about_screen.dart' hide MascotState;
 import 'package:thajcina/ui/screens/game_lesson_screen.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/ui/view_models/home_view_model.dart';
+import 'package:thajcina/ui/widgets/daily_momentum_card.dart';
 import 'package:thajcina/ui/widgets/kamzik_mascot_widget.dart';
 import 'package:thajcina/ui/widgets/memory_echo_sheet.dart';
 import 'package:thajcina/ui/widgets/npc_rapport_sheet.dart';
@@ -146,6 +148,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
               );
               ref.invalidate(homeChaptersProvider);
               ref.invalidate(streakProvider);
+              ref.invalidate(engagementProvider);
             },
             label: Text(AppTexts.continueJourney(lang)),
             icon: const Icon(Icons.play_arrow),
@@ -308,6 +311,10 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                           size: 64,
                           speechText: AppTexts.mapMascotGreeting(lang),
                         ),
+                        const Padding(
+                          padding: EdgeInsets.fromLTRB(16, 8, 16, 4),
+                          child: DailyMomentumCard(),
+                        ),
                         FutureBuilder<List<Word>>(
                           future: ref
                               .read(vocabRepositoryProvider)
@@ -437,6 +444,7 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                           );
                           ref.invalidate(homeChaptersProvider);
                           ref.invalidate(streakProvider);
+                          ref.invalidate(engagementProvider);
                         },
                       ),
                     ),
@@ -704,6 +712,7 @@ class _AdventureChapterNode extends StatelessWidget {
     );
     ref.invalidate(homeChaptersProvider);
     ref.invalidate(streakProvider);
+    ref.invalidate(engagementProvider);
   }
 
   @override

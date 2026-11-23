@@ -193,15 +193,47 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
       body: stateAsync.when(
         data: (state) {
           if (state.isFinished) {
+            int? nextChapter;
+            int nextNode = 0;
+            if (widget.nodeIndex < 3) {
+              nextChapter = widget.chapterId;
+              nextNode = widget.nodeIndex + 1;
+            } else {
+              final chapters = ref.read(homeChaptersProvider).value ?? const [];
+              final hasNextChapter =
+                  chapters.any((c) => c.chapter.id == widget.chapterId + 1);
+              if (hasNextChapter) {
+                nextChapter = widget.chapterId + 1;
+                nextNode = 0;
+              }
+            }
+
             return VictorySummaryWidget(
               xp: state.xp,
               streak: state.streak,
+              maxStreak: state.maxStreak,
+              accuracyPercent: state.accuracyPercent,
               practicedWords: state.practicedWords,
               onContinue: () {
                 ref.invalidate(homeChaptersProvider);
                 ref.invalidate(streakProvider);
                 Navigator.of(context).pop();
               },
+              onNextLesson: nextChapter != null
+                  ? () {
+                      final targetChapter = nextChapter!;
+                      ref.invalidate(homeChaptersProvider);
+                      ref.invalidate(streakProvider);
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(
+                          builder: (_) => GameLessonScreen(
+                            chapterId: targetChapter,
+                            nodeIndex: nextNode,
+                          ),
+                        ),
+                      );
+                    }
+                  : null,
             );
           }
 
@@ -233,12 +265,50 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
           }
 
           final question = state.queue[state.currentIndex];
+          final lang = ref.watch(languageProvider);
 
           return SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: _buildGameWidget(
-                  question, state.chapterWords, state.currentIndex),
+              child: Column(
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: state.streak >= 3
+                        ? Padding(
+                            key: ValueKey('combo_banner_${state.streak}'),
+                            padding: const EdgeInsets.only(top: 4, bottom: 4),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: Colors.orange.withValues(alpha: 0.14),
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(
+                                  color: Colors.orange.withValues(alpha: 0.5),
+                                ),
+                              ),
+                              child: Text(
+                                AppTexts.comboFeverBanner(
+                                    lang, state.streak, state.lastXpGain),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.orange.shade800,
+                                ),
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  Expanded(
+                    child: _buildGameWidget(
+                        question, state.chapterWords, state.currentIndex),
+                  ),
+                ],
+              ),
             ),
           );
         },
@@ -312,7 +382,15 @@ class _GameLessonScreenState extends ConsumerState<GameLessonScreen> {
         _lastAnswerCorrect = correct;
       });
       if (correct) {
-        ref.read(soundEffectsServiceProvider).playCorrect();
+        final currentStreak = ref.read(gameLessonProvider).value?.streak ?? 0;
+        final nextCombo = currentStreak + 1;
+        ref.read(soundEffectsServiceProvider).playCorrect(combo: nextCombo);
+        if (nextCombo == 3 ||
+            nextCombo == 5 ||
+            nextCombo == 8 ||
+            nextCombo == 12) {
+          ref.read(soundEffectsServiceProvider).playComboMilestone();
+        }
       } else {
         ref.read(soundEffectsServiceProvider).playWrong();
       }
@@ -780,20 +858,60 @@ class _StreakCounter extends StatelessWidget {
   Widget build(BuildContext context) {
     if (streak == 0) return const SizedBox.shrink();
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Icon(Icons.local_fire_department, color: Colors.orange, size: 18),
-        const SizedBox(width: 2),
-        Text(
-          '$streak',
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: Colors.orange,
-          ),
-        ),
-      ],
+    final isFever = streak >= 5;
+
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(streak),
+      tween: Tween(begin: 1.25, end: 1.0),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutBack,
+      builder: (context, scale, child) {
+        return Transform.scale(
+          scale: scale,
+          child: child,
+        );
+      },
+      child: isFever
+          ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.amber.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.orange, width: 1),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.local_fire_department,
+                      color: Colors.orange, size: 16),
+                  const SizedBox(width: 2),
+                  Text(
+                    '$streak×',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.orange,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.local_fire_department,
+                    color: Colors.orange, size: 18),
+                const SizedBox(width: 2),
+                Text(
+                  '$streak',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.orange,
+                  ),
+                ),
+              ],
+            ),
     );
   }
 }

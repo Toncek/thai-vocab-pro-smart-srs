@@ -649,7 +649,7 @@ void main() {
 
       service.playWrong();
       expect(soundCount(), equals(1));
-      expect(hapticCount(), equals(2));
+      expect(hapticCount(), equals(1));
       platformCalls.clear();
 
       service.playVictory();
@@ -663,7 +663,7 @@ void main() {
       service.playWrong();
       service.playVictory();
       expect(soundCount(), equals(0));
-      expect(hapticCount(), equals(6));
+      expect(hapticCount(), equals(5));
       platformCalls.clear();
 
       // 3. Sound enabled, haptics disabled

@@ -6,6 +6,7 @@ import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/engagement_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/situational_dialogue_builder.dart';
 import 'package:thajcina/services/srs_service.dart';
@@ -121,7 +122,11 @@ class GameLessonState {
   final List<LessonQuestion> queue;
   final int currentIndex;
   final int streak;
+  final int maxStreak;
   final int xp;
+  final int firstTryCorrectCount;
+  final int totalGradedCount;
+  final int lastXpGain;
   final bool isFinished;
 
   GameLessonState({
@@ -129,19 +134,31 @@ class GameLessonState {
     required this.queue,
     this.currentIndex = 0,
     this.streak = 0,
+    this.maxStreak = 0,
     this.xp = 0,
+    this.firstTryCorrectCount = 0,
+    this.totalGradedCount = 0,
+    this.lastXpGain = 0,
     this.isFinished = false,
   });
 
   List<Word> get practicedWords =>
       queue.map((q) => q.word).whereType<Word>().toSet().toList();
 
+  int get accuracyPercent => totalGradedCount == 0
+      ? 100
+      : ((firstTryCorrectCount / totalGradedCount) * 100).round().clamp(0, 100);
+
   GameLessonState copyWith({
     List<Word>? chapterWords,
     List<LessonQuestion>? queue,
     int? currentIndex,
     int? streak,
+    int? maxStreak,
     int? xp,
+    int? firstTryCorrectCount,
+    int? totalGradedCount,
+    int? lastXpGain,
     bool? isFinished,
   }) {
     return GameLessonState(
@@ -149,7 +166,11 @@ class GameLessonState {
       queue: queue ?? this.queue,
       currentIndex: currentIndex ?? this.currentIndex,
       streak: streak ?? this.streak,
+      maxStreak: maxStreak ?? this.maxStreak,
       xp: xp ?? this.xp,
+      firstTryCorrectCount: firstTryCorrectCount ?? this.firstTryCorrectCount,
+      totalGradedCount: totalGradedCount ?? this.totalGradedCount,
+      lastXpGain: lastXpGain ?? this.lastXpGain,
       isFinished: isFinished ?? this.isFinished,
     );
   }
@@ -624,6 +645,15 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
     }
 
     if (isCorrect) {
+      final nextStreak = currentState.streak + 1;
+      final nextMaxStreak = nextStreak > currentState.maxStreak
+          ? nextStreak
+          : currentState.maxStreak;
+      final xpGain = nextStreak >= 5 ? 20 : (nextStreak >= 3 ? 15 : 10);
+      final nextFirstTry = currentState.firstTryCorrectCount +
+          (currentQuestion.passedOnFirstTry ? 1 : 0);
+      final nextGraded = currentState.totalGradedCount + 1;
+
       final nextIndex = currentState.currentIndex + 1;
       if (nextIndex >= currentState.queue.length) {
         final practicedWords = currentState.practicedWords;
@@ -656,19 +686,35 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
               .markAdventureNodeCompleted(cId, nId);
         }
         await ref.read(streakServiceProvider).incrementCardsToday();
+        try {
+          await ref.read(engagementProvider.notifier).recordLessonCompleted(
+                earnedXp: currentState.xp + xpGain,
+                maxCombo: nextMaxStreak,
+                practicedCount: currentState.practicedWords.length,
+              );
+          ref.invalidate(engagementProvider);
+        } catch (_) {}
         ref.invalidate(homeChaptersProvider);
         ref.invalidate(streakProvider);
 
         state = AsyncValue.data(currentState.copyWith(
           isFinished: true,
-          streak: currentState.streak + 1,
-          xp: currentState.xp + 10,
+          streak: nextStreak,
+          maxStreak: nextMaxStreak,
+          xp: currentState.xp + xpGain,
+          firstTryCorrectCount: nextFirstTry,
+          totalGradedCount: nextGraded,
+          lastXpGain: xpGain,
         ));
       } else {
         state = AsyncValue.data(currentState.copyWith(
           currentIndex: nextIndex,
-          streak: currentState.streak + 1,
-          xp: currentState.xp + 10,
+          streak: nextStreak,
+          maxStreak: nextMaxStreak,
+          xp: currentState.xp + xpGain,
+          firstTryCorrectCount: nextFirstTry,
+          totalGradedCount: nextGraded,
+          lastXpGain: xpGain,
         ));
       }
     } else {
@@ -678,6 +724,8 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
 
       state = AsyncValue.data(currentState.copyWith(
         streak: 0,
+        totalGradedCount: currentState.totalGradedCount + 1,
+        lastXpGain: 0,
         queue: newQueue,
         currentIndex: currentState.currentIndex + 1,
       ));

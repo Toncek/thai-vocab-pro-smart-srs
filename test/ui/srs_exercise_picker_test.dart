@@ -34,7 +34,7 @@ class _NoOpSoundEffectsService extends SoundEffectsService {
   _NoOpSoundEffectsService(super.ref);
 
   @override
-  void playCorrect() {}
+  void playCorrect({int combo = 1}) {}
 
   @override
   void playWrong() {}

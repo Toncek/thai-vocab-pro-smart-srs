@@ -1,6 +1,6 @@
 name: thajcina
 description: Thai vocabulary learning app for expats.
-version: 1.0.4+7
+version: 1.0.5+8
 
 environment:
   sdk: ">=3.4.3 <5.0.0"
