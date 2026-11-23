@@ -3,23 +3,23 @@
 > **Document Version:** 2.0  
 > **Status:** Active (Canonical Narrative & Curriculum Design Bible)  
 > **Owner:** Curriculum & Narrative Leads  
-> **Last Audited:** 2026-11-13 (verified against `assets/story_curriculum.json` & `assets/chapters/*.json`)  
+> **Last Audited:** 2026-11-23 (verified against `assets/story_curriculum.json` & `assets/chapters/*.json`)  
 > **Content Source of Truth:** `assets/chapters/chapter_01.json` … `chapter_80.json` + `assets/story_curriculum.json`  
 > **Related Docs:** [MASTER_APP_SPECIFICATION.md](MASTER_APP_SPECIFICATION.md) · [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) · [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md)
 
 ---
 
-## 0. Verified Asset Implementation Status (2026-11-13)
+## 0. Verified Asset Implementation Status (2026-11-23)
 
-This document defines the **target narrative bible** across all 8 acts / 80 chapters. Before citing any scene as live in-app content, note the verified current asset state:
+This document defines the **target narrative bible** across all 8 acts / 80 chapters. Verified live asset state:
 
-| Asset / Scope | Verified Current State | Open Task |
+| Asset / Scope | Verified Current State | Task Status |
 |---|---|---|
-| `assets/story_curriculum.json` | Contains 320 scene shells (`80 chapters × 4 nodes`), but **only `ch01_node0_arrival_greeting` currently has authored dialogue (`2` lines, `1` question, `2` choices, `1` artifact)**; `319` scenes are empty (`BUG-001`). | [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) (`TASK-009`) |
-| `assets/chapters/chapter_23.json` | Contains only **`2` vocabulary words** and `5` sentences, causing thin batching/distractor fallbacks (`BUG-015`). | `TASK-016` (draft proposals in [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md)) |
-| Shared chapter sentences | **7 chapters** share identical generic sentences (`BUG-016`). | `TASK-016` |
-| Private-Use Area (PUA) Unicode glyphs | **33 PUA glyphs** (e.g., `U+F706`) remain across chapter JSON files, tracked in [docs/PUA_GLYPH_REPORT.json](docs/PUA_GLYPH_REPORT.json) (`BUG-011`). | `TASK-017` |
-| 8 Act biome background art assets | Referenced by story metadata; **no image asset files exist on disk yet** (`BUG-017`). | `TASK-018` |
+| `assets/story_curriculum.json` | All **`320 / 320` scenes** (`80 chapters × 4 nodes`) authored with chapter-grounded Thai dialogue, translations, `czph`/`skph` phonetics, choices, and `80` journal artifacts; `populatedSceneCount == 320` and `emptySceneCount == 0` verified in `test/story_domain_test.dart` (`BUG-001` closed). | [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) (`TASK-009` `DONE`) |
+| `assets/chapters/chapter_23.json` | Expanded to **`10` vocabulary words** (`w_23_0..w_23_9`; total corpus `1560`), supporting 4-node batching and dynamic distractors (`BUG-015` closed). | `TASK-016` (`DONE`) |
+| Shared chapter sentences | **Zero duplicated sentence sets** across chapters (Chapters 11, 12, and 17–21 deduplicated; uniqueness gated in `test/curriculum_content_validator_test.dart`; `BUG-016` closed). | `TASK-016` (`DONE`) |
+| Private-Use Area (PUA) Unicode glyphs | **`0` PUA glyphs** across all 80 chapter JSON files and `assets/story_curriculum.json`, tracked in [docs/PUA_GLYPH_REPORT.json](docs/PUA_GLYPH_REPORT.json) (`total: 0`; `BUG-011` closed). | `TASK-017` (`DONE`) |
+| 8 Act biome background art assets | Procedural `WorldSceneryPainter` biome fallbacks (`renderMode: "procedural"`, empty `backgroundAsset`) validated in `StoryContentRepository.validate()` and `test/adventure_map_acts_test.dart` (`BUG-017` closed). | `TASK-018` (`DONE`) |
 
 ---
 

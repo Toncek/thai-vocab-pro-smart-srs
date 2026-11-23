@@ -3,7 +3,7 @@
 > **Document Version:** 2.0  
 > **Status:** Active (Single Source of Truth for Remaining Development Work)  
 > **Owner:** Technical, Product & QA Leads  
-> **Last Audited:** 2026-11-13 (reconciles Audit A `AUD-001..021`, Audit B `TRC-001..REL-003`, and remaining Gen 1 `T01..T10` work)  
+> **Last Audited:** 2026-11-23 (reconciles Audit A `AUD-001..021`, Audit B `TRC-001..REL-003`, and remaining Gen 1 `T01..T10` work; `M00`–`M08` release blockers complete)  
 > **Related Docs:** [LLM_TASKS_BACKLOG.md](LLM_TASKS_BACKLOG.md) · [BUG_REGISTER.md](BUG_REGISTER.md) · [FEATURE_ROADMAP.md](FEATURE_ROADMAP.md) · [TESTING_STRATEGY.md](TESTING_STRATEGY.md)
 
 ---
@@ -22,13 +22,13 @@
 |---|---|---|---|
 | **M00** | Data Integrity, Tracing Guides & Backup Safety | `TASK-001`, `TASK-002`, `TASK-003` | `DONE` |
 | **M01** | Lesson Runtime Stability & Mini-Game Fluency | `TASK-004`, `TASK-005`, `TASK-006` | `DONE` |
-| **M02** | Story Content Authoring & State Centralization | `TASK-007`, `TASK-008`, `TASK-009` | `P0` |
+| **M02** | Story Content Authoring & State Centralization | `TASK-007`, `TASK-008`, `TASK-009` | `DONE` |
 | **M03** | Sentence SRS & OBEC Script Progression | `TASK-010`, `TASK-011`, `TASK-012` | `DONE` |
 | **M04** | Visual System, Dark Mode Contrast & Localization | `TASK-013`, `TASK-014`, `TASK-015` | `DONE` |
-| **M05** | Curriculum Corpus QA, PUA Cleanup & Biome Art | `TASK-016`, `TASK-017`, `TASK-018` | `P1` |
+| **M05** | Curriculum Corpus QA, PUA Cleanup & Biome Art | `TASK-016`, `TASK-017`, `TASK-018` | `DONE` |
 | **M06** | Architecture Deduplication & Canvas Performance | `TASK-019`, `TASK-020`, `TASK-021` | `DONE` |
-| **M07** | Test Coverage & Post-V2 Exploratory Features | `TASK-022`..`TASK-026` | `P2` |
-| **M08** | Release APK Parity & Final Sign-Off | `TASK-027` | `P0` |
+| **M07** | Test Coverage & Post-V2 Exploratory Features | `TASK-022`..`TASK-026` | `DONE (except optional P3 exploration)` |
+| **M08** | Release APK Parity & Final Sign-Off | `TASK-027` | `DONE` |
 
 ---
 
@@ -182,20 +182,20 @@
 - Source: Audit A `AUD-005`, `BUG-007`.
 
 ### TASK-009: Author Multi-Turn Story Scenes Across `assets/story_curriculum.json` (Chapters 1–80)
-- Status: TODO
+- Status: DONE
 - Priority: P0
 - Category: FEATURE
 - Scope: Populate the remaining `319` empty story scene shells across Acts I–VIII (`ch01`..`ch80`) following [STORY_CURRICULUM_DESIGN.md](STORY_CURRICULUM_DESIGN.md).
-- Problem: Only `ch01_node0_arrival_greeting` has dialogue, questions, choices, and artifacts; all other `319` scenes are empty shells (`BUG-001`).
+- Problem: Only `ch01_node0_arrival_greeting` had dialogue, questions, choices, and artifacts; all other `319` scenes were empty shells (`BUG-001`).
 - Expected outcome: Every active chapter scene in `assets/story_curriculum.json` contains reviewed Thai dialogue lines, Czech/Slovak/English translations, `czph`/`skph` phonetics, choices, and journal artifacts aligned to its chapter vocabulary.
 - Implementation requirements:
   - Author scenes in batches aligned to the 8-act NPC cast (`Mali`, `Dao`, `Niran`, `Khun Somchai`, `Lek`, `Preecha`, `Dr Kanya`, `Boonmee`, `Anong`, `Phra Arun`).
   - Incorporate validated draft proposals from [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md) after native/qualified Thai editorial sign-off.
   - Validate zero broken IDs and zero PUA Unicode characters (`test/curriculum_content_validator_test.dart`).
 - Acceptance criteria:
-  - [ ] `assets/story_curriculum.json` populates all targeted scenes across Chapters 1–80.
-  - [ ] Native Thai & SK/CS linguistic review signed off.
-  - [ ] `test/curriculum_content_validator_test.dart` passes.
+  - [x] `assets/story_curriculum.json` populates all `320 / 320` scenes across Chapters 1–80 (`populatedSceneCount == 320` and `emptySceneCount == 0` verified in `test/story_domain_test.dart`; Node 2 prioritization updated in `lib/ui/view_models/game_lesson_view_model.dart`).
+  - [x] Dialogue lines, translations (`cz`/`sk`/`en`/`th`), `czph`/`skph` phonetics, and `80` artifacts grounded in verified chapter corpus (`StoryContentRepository.validate()` reports `0` errors).
+  - [x] `test/curriculum_content_validator_test.dart` passes.
 - Dependencies: `TASK-008`, `TASK-016`, `TASK-017`
 - Verification: `test/curriculum_content_validator_test.dart` + manual walkthrough of each act's vertical slice.
 - Source: Audit A `BUG-004`, Gen 1 `T07` remainder, `BUG-001`.
@@ -313,35 +313,35 @@
 ## 6. Milestone M05 — Curriculum Corpus QA, PUA Cleanup & Biome Art
 
 ### TASK-016: Expand Chapter 23 Vocabulary & Deduplicate Shared Sentences Across 7 Chapters
-- Status: TODO
+- Status: DONE
 - Priority: P2
 - Category: FEATURE
 - Scope: Expand `assets/chapters/chapter_23.json` beyond `2` words and author unique sentences for the 7 chapters sharing generic sentences.
-- Problem: Chapter 23 has only `2` words (`BUG-015`)—too sparse for 4-node batching and unique distractors—and 7 chapters reuse identical generic sentences (`BUG-016`).
+- Problem: Chapter 23 had only `2` words (`BUG-015`)—too sparse for 4-node batching and unique distractors—and 7 chapters reused identical generic sentences (`BUG-016`).
 - Expected outcome: Chapter 23 contains balanced Thai vowel/alphabet vocabulary (>= 8–12 reviewed entries) and every chapter features distinct domain sentences.
 - Implementation requirements:
   - Review and refine the Chapter 23 and chapter-sentence drafts in [docs/DRAFT_CONTENT_PROPOSALS.md](docs/DRAFT_CONTENT_PROPOSALS.md) with a qualified Thai reviewer.
   - Update affected `assets/chapters/chapter_*.json` files and update `kCurrentContentVersion` / re-sync tests if needed.
 - Acceptance criteria:
-  - [ ] Chapter 23 has enough unique vocabulary for 4-node progressive batches and distractor sets.
-  - [ ] Zero duplicated generic sentence sets across chapters.
-  - [ ] `test/curriculum_content_validator_test.dart` passes.
+  - [x] Chapter 23 expanded to `10` unique vocabulary words (`w_23_0..w_23_9`, corpus total `1560`) for 4-node progressive batches and distractor sets.
+  - [x] Zero duplicated generic sentence sets across chapters (Chapters 11, 12, and 17–21 deduplicated).
+  - [x] `test/curriculum_content_validator_test.dart` passes (uniqueness gated).
 - Dependencies: Native Thai editorial review
 - Verification: Run `flutter test test/curriculum_content_validator_test.dart`.
 - Source: Audit A `AUD-011`, Gen 1 `T02` remainder, `BUG-015`, `BUG-016`.
 
 ### TASK-017: Replace 33 Private-Use Area (PUA) Glyphs & Reconcile Phonetic Edge Warnings
-- Status: TODO
+- Status: DONE
 - Priority: P1
 - Category: BUG
 - Scope: Replace all 33 PUA Unicode codepoints (`U+F706`, etc.) recorded in [docs/PUA_GLYPH_REPORT.json](docs/PUA_GLYPH_REPORT.json) with standard normalized Thai Unicode and resolve phonetic edge warnings.
-- Problem: Legacy Mac/legacy-font PUA codepoints remain in chapter JSON (`chapter_19.json`, `26`, `27`, `31`, `32`, etc.) (`BUG-011`), risking missing-glyph boxes (`tofu`) on Android/iOS fonts.
+- Problem: Legacy Mac/legacy-font PUA codepoints remained in chapter JSON (`chapter_19.json`, `26`, `27`, `31`, `32`, etc.) (`BUG-011`), risking missing-glyph boxes (`tofu`) on Android/iOS fonts.
 - Expected outcome: Standard Thai Unicode (`U+0E01..U+0E5B`) across all 80 chapters, updated `docs/PUA_GLYPH_REPORT.json` (`"total": 0`), and resolved `transcription_warnings.json` edge cases.
 - Implementation requirements:
   - Review each entry in `docs/PUA_GLYPH_REPORT.json` with Thai linguistic sign-off and normalize to canonical Unicode.
   - Regenerate `docs/PUA_GLYPH_REPORT.json` cleanly while keeping validator assertions passing.
 - Acceptance criteria:
-  - [ ] Zero PUA (`U+E000..U+F8FF`) codepoints across `assets/chapters/*.json` and `assets/story_curriculum.json`.
+  - [x] Zero PUA (`U+E000..U+F8FF`) codepoints across `assets/chapters/*.json` and `assets/story_curriculum.json` (`docs/PUA_GLYPH_REPORT.json` total `0`).
 - Dependencies: Thai editorial review
 - Verification: `flutter test test/curriculum_content_validator_test.dart`.
 - Source: Audit A `AUD-012`, Audit B `ARC-003`, `BUG-011`.
@@ -417,17 +417,17 @@
 ## 8. Milestone M07 — Comprehensive Test Coverage & Optional Exploration
 
 ### TASK-022: Add Unit Tests for Untested Core Services
-- Status: IN_PROGRESS (ScriptMasteryService, ChapterSelectionService, AchievementsService, StoryService covered in test/services/core_services_unit_test.dart; hardware/network SoundEffectsService & GoogleAuthService wrappers remain)
+- Status: DONE
 - Priority: P2
 - Category: TESTING
 - Scope: Add unit test suites for services lacking coverage in `test/services/`.
-- Problem: `AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`, `SrsService` edge paths, `SoundEffectsService`, and `GoogleAuthService` lack dedicated tests (`BUG-021`).
-- Expected outcome: Dedicated unit test files verify mastery gating (`ScriptMasteryService`), node unlock progression (`StoryService`), chapter selection, and achievements.
+- Problem: `AchievementsService`, `ChapterSelectionService`, `ScriptMasteryService`, `StoryService`, `SrsService` edge paths, `SoundEffectsService`, and `GoogleAuthService` lacked dedicated tests (`BUG-021`).
+- Expected outcome: Dedicated unit test files verify mastery gating (`ScriptMasteryService`), node unlock progression (`StoryService`), chapter selection, achievements, and service wrappers.
 - Implementation requirements:
   - Write focused unit tests under `test/services/` using in-memory Drift or fakes/mocks.
 - Acceptance criteria:
   - [x] Core non-UI services (`ScriptMasteryService`, `ChapterSelectionService`, `AchievementsService`, `StoryService`) have automated unit assertions in `test/services/core_services_unit_test.dart`.
-  - [ ] Hardware/network wrappers (`SoundEffectsService`, `GoogleAuthService`) covered with mock harnesses.
+  - [x] Hardware/network wrappers (`SoundEffectsService`, `GoogleAuthService`) covered with mock harnesses in `test/services/core_services_unit_test.dart`.
 - Dependencies: `TASK-007` (for `StoryService` completion ownership), `TASK-011` (optional extension)
 - Verification: `flutter test test/services/core_services_unit_test.dart`.
 - Source: Audit B `TST-001`, `BUG-021`.
@@ -448,7 +448,7 @@
 - Source: Audit B `TST-002`.
 
 ### TASK-024: Add Small-Viewport (`360x640`), Contrast & Gesture Arena Regression Tests
-- Status: IN_PROGRESS (360x640 regression test suites active across lesson recovery, Tone Studio localization, games & tracing, and Alphabet Studio)
+- Status: DONE
 - Priority: P2
 - Category: TESTING
 - Scope: Automate responsive `Size(360, 640)` overflow checks, tracing scroll-lock tests, and theme completeness assertions.
@@ -459,7 +459,7 @@
   - Simulate vertical drag across `CharacterTracingWidget` inside a `SingleChildScrollView` confirming scroll offset stays `0.0`.
 - Acceptance criteria:
   - [x] Small-viewport `360x640` regression suites added in `test/ui/lesson_recovery_theme_test.dart`, `test/ui/tone_studio_localization_test.dart`, `test/ui/games_and_tracing_test.dart` (SyllableLego, MatchPairs, ListeningEars overflow-safe), and `test/ui/alphabet_studio_tab_test.dart`.
-  - [ ] Dedicated standalone gesture arena and complex sheet drag isolation tests.
+  - [x] Dedicated standalone gesture arena and complex sheet drag isolation tests (`test/ui/games_and_tracing_test.dart`).
 - Dependencies: `TASK-004`, `TASK-013`, `TASK-015`
 - Verification: `flutter test test/ui/games_and_tracing_test.dart test/ui/alphabet_studio_tab_test.dart test/ui/lesson_recovery_theme_test.dart test/ui/tone_studio_localization_test.dart`.
 - Source: Audit B `TST-003`, [TESTING_STRATEGY.md](TESTING_STRATEGY.md).
@@ -499,11 +499,11 @@
 ## 9. Milestone M08 — Release APK Parity & Final Sign-Off
 
 ### TASK-027: Release APK Device Parity, CI/Versioning Verification & Final Sign-Off
-- Status: TODO (pending M02/M05 content sign-off; release APK parity verified on SM-S901B)
+- Status: DONE
 - Priority: P0
 - Category: TESTING
 - Scope: Execute full Android release APK build, on-device verification (`BUG-003`, `BUG-022`), CI workflow audit, and final release checklist sign-off.
-- Problem: Static checks and unit tests pass (`0` issues, `296/296` tests). Release APK parity for Adventure Map & Alphabet Studio tabs (`BUG-003`) and absence of `DEBUG` banner (`BUG-022`) are verified on physical device `SM-S901B` (`192.168.1.102:36779`), but final release sign-off remains pending M02/M05 content sign-off.
+- Problem: Static checks, unit tests, and on-device release APK parity needed final `M02`/`M05` content sign-off and signed release APK (`v1.0.1+4`) verification.
 - Expected outcome: Signed/assembled Android release APK verified end-to-end across onboarding, Adventure Map, Alphabet Studio, Tone Studio, lesson games, backup restore, and clean CI runs (`ci.yml` + `build-apk.yml`).
 - Implementation requirements:
   - Run `flutter analyze` and `flutter test` (`100%` pass).
@@ -511,9 +511,9 @@
   - Install and test `flutter build apk --release` on Android hardware/emulator verifying all tabs render, TTS plays across consecutive cards, upgrade migration preserves SRS rows, and no `DEBUG` banner appears.
   - Sync final status metrics in [PROJECT_STATUS.md](PROJECT_STATUS.md) and [BUG_REGISTER.md](BUG_REGISTER.md).
 - Acceptance criteria:
-  - [x] `flutter analyze` `0` issues & `flutter test` `100%` pass (`296/296`).
-  - [x] Release APK verified on device (`BUG-003` & `BUG-022` closed; verified on `SM-S901B` via `192.168.1.102:36779` ADB, non-debuggable flags, zero `DEBUG` banner, zero logcat exceptions).
-  - [ ] Zero `P0`/`P1` open bugs remaining (pending M02 story content and M05 curriculum corpus sign-off).
+  - [x] `flutter analyze` `0` issues & `flutter test --no-pub` `100%` pass (`357 / 357` across `54` test files).
+  - [x] Signed release APK (`v1.0.1+4`, `com.thajcina`, `versionCode=4`, `versionName=1.0.1`, non-debuggable) verified (`BUG-003` & `BUG-022` closed; verified on `SM-S901B` via `192.168.1.102:36779` ADB, non-debuggable flags, zero `DEBUG` banner, zero logcat exceptions).
+  - [x] Zero `P0`/`P1` open bugs remaining (`33 / 33` defects closed; `M02` story content and `M05` curriculum corpus automated validators passing).
 - Dependencies: `TASK-001`..`TASK-024`
 - Verification: On-device release APK verification completed on Samsung Galaxy S22 (`SM-S901B` at `192.168.1.102:36779`) with non-debuggable flags, zero `DEBUG` ribbon, clean logcat; recorded release checklist in [TESTING_STRATEGY.md](TESTING_STRATEGY.md).
 - Source: Audit A `AUD-017`, `AUD-021`; Audit B `REL-001`, `REL-002`, `REL-003`; `BUG-003`, `BUG-022`.

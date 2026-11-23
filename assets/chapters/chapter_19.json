@@ -581,81 +581,74 @@
   "sentences": [
     {
       "id": "s_19_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "เสื้อตัวนี้สีส้ม",
+      "cz": "Toto tričko je oranžové.",
+      "sk": "Toto tričko je oranžové.",
+      "en": "This shirt is orange.",
+      "czph": "súa túa ný sí som",
+      "skph": "súa túa ný sí som",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
-        "ครับ"
+        "เสื้อ",
+        "ตัวนี้",
+        "สีส้ม"
       ]
     },
     {
       "id": "s_19_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "ท้องฟ้าสีครามสดใส",
+      "cz": "Nebe je jasně indigově modré.",
+      "sk": "Nebo je jasne indigovo modré.",
+      "en": "The sky is bright indigo blue.",
+      "czph": "thóng fá sí khrám sot saj",
+      "skph": "thóng fá sí khrám sot saj",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
+        "ท้องฟ้า",
+        "สีคราม",
+        "สดใส"
       ]
     },
     {
       "id": "s_19_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
+      "th": "รถคันนี้สีม่วง",
+      "cz": "Toto auto je fialové.",
+      "sk": "Toto auto je fialové.",
+      "en": "This car is purple.",
+      "czph": "rot khan ný sí muang",
+      "skph": "rot khan ný sí muang",
       "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
+        "รถ",
+        "คันนี้",
+        "สีม่วง"
       ]
     },
     {
       "id": "s_19_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
+      "th": "ดอกไม้สีชมพูสวยมาก",
+      "cz": "Růžová květina je velmi krásná.",
+      "sk": "Ružový kvet je veľmi pekný.",
+      "en": "The pink flower is very beautiful.",
+      "czph": "dókmáj sí čomphú suaj mák",
+      "skph": "dókmáj sí čomphú suaj mák",
       "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
-        "ครับ"
+        "ดอกไม้",
+        "สีชมพู",
+        "สวย",
+        "มาก"
       ]
     },
     {
       "id": "s_19_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "th": "ชอบสีทองหรือสีเงิน",
+      "cz": "Máte raději zlatou nebo stříbrnou?",
+      "sk": "Máte radšej zlatú alebo striebornú?",
+      "en": "Do you prefer gold or silver?",
+      "czph": "čóp sí thóng rú sí ngén",
+      "skph": "čóp sí thóng rú sí ngén",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "ชอบ",
+        "สีทอง",
+        "หรือ",
+        "สีเงิน"
       ]
     }
   ]

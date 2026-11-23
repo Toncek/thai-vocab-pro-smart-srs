@@ -11,8 +11,6 @@ import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/models/study_workload.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
-import 'package:thajcina/models/access_tier.dart';
-import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'dart:async';
 
@@ -985,110 +983,6 @@ class _AuthorEasterEggWidgetState extends State<_AuthorEasterEggWidget> {
               : const SizedBox.shrink(key: ValueKey('empty')),
         ),
       ],
-    );
-  }
-}
-
-class _SubscriptionCard extends StatefulWidget {
-  final bool isPremium;
-  final String lang;
-  final BillingState billing;
-
-  const _SubscriptionCard({
-    required this.isPremium,
-    required this.lang,
-    required this.billing,
-  });
-
-  @override
-  State<_SubscriptionCard> createState() => _SubscriptionCardState();
-}
-
-class _SubscriptionCardState extends State<_SubscriptionCard> {
-  bool _isLongPressed = false;
-  Timer? _timer;
-
-  void _handleLongPress() {
-    if (_isLongPressed) return;
-    setState(() => _isLongPressed = true);
-    _timer?.cancel();
-    _timer = Timer(const Duration(milliseconds: 600), () {
-      if (mounted) setState(() => _isLongPressed = false);
-    });
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onLongPress: _handleLongPress,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        width: double.infinity,
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: context.themePrimary.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: _isLongPressed
-              ? [
-                  BoxShadow(
-                    color: context.themePrimary.withValues(alpha: 0.3),
-                    blurRadius: 12,
-                    spreadRadius: 2,
-                  )
-                ]
-              : [],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder:
-                      (Widget child, Animation<double> animation) {
-                    return ScaleTransition(scale: animation, child: child);
-                  },
-                  child: Icon(
-                    _isLongPressed
-                        ? Icons.auto_awesome
-                        : (widget.isPremium ? Icons.star : Icons.lock_outline),
-                    key: ValueKey<bool>(_isLongPressed),
-                    color: context.themePrimary,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Text(
-                  widget.isPremium
-                      ? (widget.lang == 'en'
-                          ? 'Premium account'
-                          : (widget.lang == 'sk'
-                              ? 'Prémiový účet'
-                              : 'Prémiový účet'))
-                      : (widget.billing.tier == AccessTier.core
-                          ? (widget.lang == 'en' ? 'Core account' : 'Core účet')
-                          : (widget.lang == 'en'
-                              ? 'Free version'
-                              : (widget.lang == 'sk'
-                                  ? 'Bezplatná verzia'
-                                  : 'Bezplatná verze'))),
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: context.themeTextPrimary,
-                      ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

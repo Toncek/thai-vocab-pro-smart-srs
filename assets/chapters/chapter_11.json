@@ -477,81 +477,76 @@
   "sentences": [
     {
       "id": "s_11_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "ขอสองอันครับ",
+      "cz": "Dva kusy, prosím.",
+      "sk": "Dva kusy, prosím.",
+      "en": "Two pieces, please.",
+      "czph": "khó sóng an khrap",
+      "skph": "khó sóng an khrap",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
+        "ขอ",
+        "สอง",
+        "อัน",
         "ครับ"
       ]
     },
     {
       "id": "s_11_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "ทั้งหมดเท่าไหร่ครับ",
+      "cz": "Kolik je to celkem?",
+      "sk": "Koľko je to spolu?",
+      "en": "How much is it in total?",
+      "czph": "thang mot thau raj khrap",
+      "skph": "thang mot thau raj khrap",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
-      ]
-    },
-    {
-      "id": "s_11_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
-      "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
-      ]
-    },
-    {
-      "id": "s_11_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
-      "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
+        "ทั้งหมด",
+        "เท่าไหร่",
         "ครับ"
       ]
     },
     {
-      "id": "s_11_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "id": "s_11_2",
+      "th": "มีห้าคนครับ",
+      "cz": "Je nás pět lidí.",
+      "sk": "Je nás päť ľudí.",
+      "en": "There are five people.",
+      "czph": "mí há khon khrap",
+      "skph": "mí há khon khrap",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "มี",
+        "ห้า",
+        "คน",
+        "ครับ"
+      ]
+    },
+    {
+      "id": "s_11_3",
+      "th": "นับหนึ่งถึงสิบ",
+      "cz": "Počítejte od jedné do deseti.",
+      "sk": "Počítajte od jednej do desiatich.",
+      "en": "Count from one to ten.",
+      "czph": "nap nung thúng sip",
+      "skph": "nap nung thúng sip",
+      "segments": [
+        "นับ",
+        "หนึ่ง",
+        "ถึง",
+        "สิบ"
+      ]
+    },
+    {
+      "id": "s_11_4",
+      "th": "เบอร์โทรศัพท์หมายเลขศูนย์",
+      "cz": "Telefonní číslo má číslici nula.",
+      "sk": "Telefónne číslo má číslicu nula.",
+      "en": "The phone number has digit zero.",
+      "czph": "bé thórasap májlék sún",
+      "skph": "bé thórasap májlék sún",
+      "segments": [
+        "เบอร์",
+        "โทรศัพท์",
+        "หมายเลข",
+        "ศูนย์"
       ]
     }
   ]

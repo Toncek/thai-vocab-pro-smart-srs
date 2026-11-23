@@ -557,81 +557,75 @@
   "sentences": [
     {
       "id": "s_18_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "รออยู่ข้างนอกครับ",
+      "cz": "Čekám venku.",
+      "sk": "Čakám vonku.",
+      "en": "Waiting outside.",
+      "czph": "ró jú kháng nók khrap",
+      "skph": "ró jú kháng nók khrap",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
+        "รอ",
+        "อยู่",
+        "ข้างนอก",
         "ครับ"
       ]
     },
     {
       "id": "s_18_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "อยู่ข้างในบ้าน",
+      "cz": "Je uvnitř domu.",
+      "sk": "Je vo vnútri domu.",
+      "en": "Inside the house.",
+      "czph": "jú kháng naj bán",
+      "skph": "jú kháng naj bán",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
+        "อยู่",
+        "ข้างใน",
+        "บ้าน"
       ]
     },
     {
       "id": "s_18_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
+      "th": "เดินตรงไปข้างหน้า",
+      "cz": "Jděte přímo dopředu.",
+      "sk": "Choďte priamo dopredu.",
+      "en": "Walk straight ahead.",
+      "czph": "dén trong paj kháng ná",
+      "skph": "dén trong paj kháng ná",
       "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
+        "เดิน",
+        "ตรง",
+        "ไป",
+        "ข้างหน้า"
       ]
     },
     {
       "id": "s_18_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
+      "th": "จอดรถไว้ข้างหลัง",
+      "cz": "Zaparkujte auto vzadu.",
+      "sk": "Zaparkujte auto vzadu.",
+      "en": "Park the car behind.",
+      "czph": "džót rot vaj kháng lang",
+      "skph": "džót rot vaj kháng lang",
       "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
-        "ครับ"
+        "จอด",
+        "รถ",
+        "ไว้",
+        "ข้างหลัง"
       ]
     },
     {
       "id": "s_18_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "th": "รอตรงนี้สักครู่",
+      "cz": "Počkejte chvíli přímo tady.",
+      "sk": "Počkajte chvíľu priamo tu.",
+      "en": "Wait right here a moment.",
+      "czph": "ró trong ný sak khrú",
+      "skph": "ró trong ný sak khrú",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "รอ",
+        "ตรงนี้",
+        "สักครู่"
       ]
     }
   ]

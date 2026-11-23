@@ -395,23 +395,14 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
           storyRepo = ref.read(storyContentRepositoryProvider);
         } catch (_) {}
 
+        final sortedSentences = await _getSortedSentences(chapterId);
         final authoredScene = storyRepo?.getSceneForNode(chapterId, 2);
         final bool isAuthoredPopulated = authoredScene != null &&
             (authoredScene.openingLineIds.isNotEmpty ||
                 authoredScene.questionIds.isNotEmpty);
 
-        if (isAuthoredPopulated) {
-          queue.add(DialogueQuestion(
-            sceneId: authoredScene.id,
-            questionId: authoredScene.questionIds.isNotEmpty
-                ? authoredScene.questionIds.first
-                : 'q_${chapterId}_2',
-            focusWord: batchWords.isNotEmpty ? batchWords.first : null,
-            type: GameType.story,
-            isReview: isFallbackReview,
-          ));
-        } else {
-          final sortedSentences = await _getSortedSentences(chapterId);
+        bool addedSituational = false;
+        if (sortedSentences.isNotEmpty) {
           String chapterName = 'Chapter $chapterId';
           try {
             final db = ref.read(appDatabaseProvider);
@@ -430,6 +421,7 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
             batchWords,
           );
           if (bundles.isNotEmpty) {
+            addedSituational = true;
             for (int i = 0; i < bundles.length; i++) {
               final bundle = bundles[i];
               final focusWord = batchWords.isNotEmpty
@@ -444,6 +436,20 @@ class GameLessonViewModel extends Notifier<AsyncValue<GameLessonState>> {
                 isReview: isFallbackReview,
               ));
             }
+          }
+        }
+
+        if (!addedSituational) {
+          if (sortedSentences.isEmpty && isAuthoredPopulated) {
+            queue.add(DialogueQuestion(
+              sceneId: authoredScene.id,
+              questionId: authoredScene.questionIds.isNotEmpty
+                  ? authoredScene.questionIds.first
+                  : 'q_${chapterId}_2',
+              focusWord: batchWords.isNotEmpty ? batchWords.first : null,
+              type: GameType.story,
+              isReview: isFallbackReview,
+            ));
           } else {
             for (final word in batchWords) {
               queue.add(DialogueQuestion(

@@ -412,81 +412,79 @@
   "sentences": [
     {
       "id": "s_12_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "ผมมาจากสโลวาเกียครับ",
+      "cz": "Pocházím ze Slovenska.",
+      "sk": "Pochádzam zo Slovenska.",
+      "en": "I come from Slovakia.",
+      "czph": "phom má džák salóvákía khrap",
+      "skph": "phom má džák salóvákía khrap",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
+        "ผม",
+        "มา",
+        "จาก",
+        "สโลวาเกีย",
         "ครับ"
       ]
     },
     {
       "id": "s_12_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "คุณชื่ออะไรครับ",
+      "cz": "Jak se jmenujete?",
+      "sk": "Ako sa voláte?",
+      "en": "What is your name?",
+      "czph": "khun čú a raj khrap",
+      "skph": "khun čú a raj khrap",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
-      ]
-    },
-    {
-      "id": "s_12_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
-      "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
-      ]
-    },
-    {
-      "id": "s_12_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
-      "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
+        "คุณ",
+        "ชื่อ",
+        "อะไร",
         "ครับ"
       ]
     },
     {
-      "id": "s_12_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "id": "s_12_2",
+      "th": "เขาเป็นเพื่อนของฉัน",
+      "cz": "On nebo ona je můj přítel.",
+      "sk": "On alebo ona je môj priateľ.",
+      "en": "He or she is my friend.",
+      "czph": "khau pen phúan khóng čan",
+      "skph": "khau pen phúan khóng čan",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "เขา",
+        "เป็น",
+        "เพื่อน",
+        "ของ",
+        "ฉัน"
+      ]
+    },
+    {
+      "id": "s_12_3",
+      "th": "เราไปกินข้าวกัน",
+      "cz": "Pojďme se spolu najíst.",
+      "sk": "Poďme sa spolu najesť.",
+      "en": "Let us go eat together.",
+      "czph": "rao paj kyn kháu kan",
+      "skph": "rao paj kyn kháu kan",
+      "segments": [
+        "เรา",
+        "ไป",
+        "กิน",
+        "ข้าว",
+        "กัน"
+      ]
+    },
+    {
+      "id": "s_12_4",
+      "th": "พวกเขาอยู่ที่ไหน",
+      "cz": "Kde jsou oni?",
+      "sk": "Kde sú oni?",
+      "en": "Where are they?",
+      "czph": "phúak khau jú thý naj",
+      "skph": "phúak khau jú thý naj",
+      "segments": [
+        "พวกเขา",
+        "อยู่",
+        "ที่ไหน"
       ]
     }
   ]

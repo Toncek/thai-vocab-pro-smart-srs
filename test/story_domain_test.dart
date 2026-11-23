@@ -52,6 +52,8 @@ void main() {
       expect(contentRepo.npcs.length, equals(9));
       expect(contentRepo.biomes.length, equals(8));
       expect(contentRepo.scenes.length, equals(320)); // 80 chapters * 4 nodes
+      expect(contentRepo.populatedSceneCount, equals(320));
+      expect(contentRepo.emptySceneCount, equals(0));
 
       // Parsing should be very fast (< 100ms)
       expect(stopwatch.elapsedMilliseconds, lessThan(100));

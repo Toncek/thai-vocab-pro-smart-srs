@@ -23,20 +23,12 @@
           "transcribed_syllable": "ak"
         },
         {
-          "raw_syllable": "ขร",
+          "raw_syllable": "ขระ",
           "initial_consonant": "ขร (khr)",
-          "vowel_pattern": "(implicit 'o') (o)",
+          "vowel_pattern": "ะ (a)",
           "final_consonant": "",
           "tone_mark": "",
-          "transcribed_syllable": "khon"
-        },
-        {
-          "raw_syllable": "ะ",
-          "initial_consonant": "",
-          "vowel_pattern": "ะ",
-          "final_consonant": "",
-          "tone_mark": "",
-          "transcribed_syllable": "a"
+          "transcribed_syllable": "khra"
         }
       ]
     },
@@ -56,6 +48,158 @@
           "final_consonant": "",
           "tone_mark": "",
           "transcribed_syllable": "sa"
+        }
+      ]
+    },
+    {
+      "id": "w_23_2",
+      "th": "กา",
+      "cz": "vrána / čajová konvice",
+      "sk": "vrana / čajník",
+      "en": "crow / kettle",
+      "czph": "ká",
+      "skph": "ká",
+      "syllables": [
+        {
+          "raw_syllable": "กา",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "า (á)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ká"
+        }
+      ]
+    },
+    {
+      "id": "w_23_3",
+      "th": "กิ",
+      "cz": "krátké i nad souhláskou (-ิ)",
+      "sk": "krátke i nad spoluhláskou (-ิ)",
+      "en": "short vowel above (-ิ)",
+      "czph": "ki",
+      "skph": "ki",
+      "syllables": [
+        {
+          "raw_syllable": "กิ",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "ิ (i)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ki"
+        }
+      ]
+    },
+    {
+      "id": "w_23_4",
+      "th": "กี",
+      "cz": "sportovní / dlouhé í (-ี)",
+      "sk": "športový / dlhé í (-ี)",
+      "en": "sports / long vowel above (-ี)",
+      "czph": "kí",
+      "skph": "kí",
+      "syllables": [
+        {
+          "raw_syllable": "กี",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "ี (í)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "kí"
+        }
+      ]
+    },
+    {
+      "id": "w_23_5",
+      "th": "กุ",
+      "cz": "krátké u pod souhláskou (-ุ)",
+      "sk": "krátke u pod spoluhláskou (-ุ)",
+      "en": "short vowel below (-ุ)",
+      "czph": "ku",
+      "skph": "ku",
+      "syllables": [
+        {
+          "raw_syllable": "กุ",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "ุ (u)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ku"
+        }
+      ]
+    },
+    {
+      "id": "w_23_6",
+      "th": "กู",
+      "cz": "dlouhé ú pod souhláskou (-ู)",
+      "sk": "dlhé ú pod spoluhláskou (-ู)",
+      "en": "long vowel below (-ู)",
+      "czph": "kú",
+      "skph": "kú",
+      "syllables": [
+        {
+          "raw_syllable": "กู",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "ู (ú)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "kú"
+        }
+      ]
+    },
+    {
+      "id": "w_23_7",
+      "th": "เก",
+      "cz": "dlouhé é před souhláskou (เ-)",
+      "sk": "dlhé é pred spoluhláskou (เ-)",
+      "en": "long vowel in front (เ-)",
+      "czph": "ké",
+      "skph": "ké",
+      "syllables": [
+        {
+          "raw_syllable": "เก",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "เ (é)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ké"
+        }
+      ]
+    },
+    {
+      "id": "w_23_8",
+      "th": "แก",
+      "cz": "ty / on (neformální, แ-)",
+      "sk": "ty / on (neformálne, แ-)",
+      "en": "you / he (informal, แ-)",
+      "czph": "ké",
+      "skph": "ké",
+      "syllables": [
+        {
+          "raw_syllable": "แก",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "แ (é)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "ké"
+        }
+      ]
+    },
+    {
+      "id": "w_23_9",
+      "th": "โก",
+      "cz": "velký / dlouhé ó před souhláskou (โ-)",
+      "sk": "veľký / dlhé ó pred spoluhláskou (โ-)",
+      "en": "grand / long vowel in front (โ-)",
+      "czph": "kó",
+      "skph": "kó",
+      "syllables": [
+        {
+          "raw_syllable": "โก",
+          "initial_consonant": "ก (k)",
+          "vowel_pattern": "โ (ó)",
+          "final_consonant": "",
+          "tone_mark": "",
+          "transcribed_syllable": "kó"
         }
       ]
     }

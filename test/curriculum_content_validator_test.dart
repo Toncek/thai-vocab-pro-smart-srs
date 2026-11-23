@@ -82,8 +82,8 @@ void main() {
         }
       }
 
-      expect(allWordIds.length, 1552,
-          reason: 'Canonical baseline vocabulary count is 1552');
+      expect(allWordIds.length, 1560,
+          reason: 'Canonical release vocabulary count is 1560');
       expect(allSentenceIds.length, 450,
           reason: 'Canonical baseline sentence count is 450');
     });
@@ -175,23 +175,52 @@ void main() {
     });
 
     test(
-        'PUA glyph report is generated and all 33 glyphs are catalogued as blocked for review',
+        'Every chapter has at least 8 words and unique sentence sets across all 80 chapters',
+        () {
+      final seenSentenceSets = <String, int>{};
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final content =
+            jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final words = content['words'] as List<dynamic>? ?? [];
+        final sentences = content['sentences'] as List<dynamic>? ?? [];
+        expect(words.length, greaterThanOrEqualTo(8),
+            reason: '$fileName must have at least 8 vocabulary words');
+        expect(sentences, isNotEmpty,
+            reason: '$fileName must have at least 1 sentence');
+        final key =
+            sentences.map((s) => (s as Map<String, dynamic>)['th']).join('|');
+        expect(seenSentenceSets.containsKey(key), isFalse,
+            reason:
+                '$fileName duplicates sentence set of chapter ${seenSentenceSets[key]}');
+        seenSentenceSets[key] = i;
+      }
+    });
+
+    test(
+        'Zero PUA Unicode glyphs exist in bundled assets and PUA report records total 0',
         () async {
+      final puaRegex = RegExp(r'[\uE000-\uF8FF]');
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final raw = File('${chaptersDir.path}/$fileName').readAsStringSync();
+        expect(puaRegex.hasMatch(raw), isFalse,
+            reason: 'Found PUA character in $fileName');
+      }
+      final storyRaw = File('assets/story_curriculum.json').readAsStringSync();
+      expect(puaRegex.hasMatch(storyRaw), isFalse,
+          reason: 'Found PUA character in assets/story_curriculum.json');
+
       final reportFile = File('docs/PUA_GLYPH_REPORT.json');
       expect(reportFile.existsSync(), isTrue,
           reason: 'docs/PUA_GLYPH_REPORT.json must exist');
 
       final report =
           jsonDecode(reportFile.readAsStringSync()) as Map<String, dynamic>;
-      expect(report['total'], 33);
+      expect(report['total'], 0);
       final glyphs = report['glyphs'] as List<dynamic>;
-      expect(glyphs.length, 33);
-
-      for (final item in glyphs) {
-        expect(item['status'], 'blocked_for_editorial_review');
-        final code = item['codepoint_int'] as int;
-        expect(code >= 0xE000 && code <= 0xF8FF, isTrue);
-      }
+      expect(glyphs, isEmpty);
     });
 
     test('assets/curriculum.json is documented as legacy unbundled blueprint',

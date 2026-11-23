@@ -421,81 +421,79 @@
   "sentences": [
     {
       "id": "s_21_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "บ้านหลังนี้ใหม่อยู่ใกล้แม่น้ำ",
+      "cz": "Tento nový dům je blízko řeky.",
+      "sk": "Tento nový dom je blízko rieky.",
+      "en": "This new house is near the river.",
+      "czph": "bán lang ný maj jú klaj mé nám",
+      "skph": "bán lang ný maj jú klaj mé nám",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
-        "ครับ"
+        "บ้าน",
+        "หลังนี้",
+        "ใหม่",
+        "อยู่",
+        "ใกล้",
+        "แม่น้ำ"
       ]
     },
     {
       "id": "s_21_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "คนไทยมีน้ำใจมาก",
+      "cz": "Thajci jsou velmi laskaví a pohostinní.",
+      "sk": "Thajci sú veľmi láskaví a pohostinní.",
+      "en": "Thai people are very generous.",
+      "czph": "khon thaj mí nám džaj mák",
+      "skph": "khon thaj mí nám džaj mák",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
+        "คนไทย",
+        "มี",
+        "น้ำใจ",
+        "มาก"
       ]
     },
     {
       "id": "s_21_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
+      "th": "วางไว้ในกล่องใหญ่",
+      "cz": "Položte to do velké krabice.",
+      "sk": "Položte to do veľkej škatule.",
+      "en": "Put it inside the big box.",
+      "czph": "váng vaj naj klóng jaj",
+      "skph": "váng vaj naj klóng jaj",
       "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
+        "วาง",
+        "ไว้",
+        "ใน",
+        "กล่อง",
+        "ใหญ่"
       ]
     },
     {
       "id": "s_21_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
+      "th": "ใครอยากไปบ้าง",
+      "cz": "Kdo chce jít?",
+      "sk": "Kto chce ísť?",
+      "en": "Who wants to go?",
+      "czph": "khraj ják paj báng",
+      "skph": "khraj ják paj báng",
       "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
-        "ครับ"
+        "ใคร",
+        "อยาก",
+        "ไป",
+        "บ้าง"
       ]
     },
     {
       "id": "s_21_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "th": "ใส่เสื้อสีขาว",
+      "cz": "Oblečte si bílé tričko.",
+      "sk": "Oblečte si biele tričko.",
+      "en": "Wear a white shirt.",
+      "czph": "saj súa sí kháu",
+      "skph": "saj súa sí kháu",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "ใส่",
+        "เสื้อ",
+        "สีขาว"
       ]
     }
   ]

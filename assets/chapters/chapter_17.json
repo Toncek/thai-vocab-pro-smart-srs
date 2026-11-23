@@ -461,81 +461,76 @@
   "sentences": [
     {
       "id": "s_17_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "ชาและกาแฟ",
+      "cz": "Čaj a káva.",
+      "sk": "Čaj a káva.",
+      "en": "Tea and coffee.",
+      "czph": "čá le káfé",
+      "skph": "čá le káfé",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
-        "ครับ"
+        "ชา",
+        "และ",
+        "กาแฟ"
       ]
     },
     {
       "id": "s_17_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "อยากไปแต่ไม่มีเวลา",
+      "cz": "Chci jít, ale nemám čas.",
+      "sk": "Chcem ísť, ale nemám čas.",
+      "en": "I want to go but have no time.",
+      "czph": "ják paj té maj mí velá",
+      "skph": "ják paj té maj mí velá",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
+        "อยาก",
+        "ไป",
+        "แต่",
+        "ไม่มี",
+        "เวลา"
       ]
     },
     {
       "id": "s_17_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
+      "th": "กาแฟร้อนหรือเย็น",
+      "cz": "Horkou nebo ledovou kávu?",
+      "sk": "Horúcu alebo ľadovú kávu?",
+      "en": "Hot or iced coffee?",
+      "czph": "káfé rón rú jen",
+      "skph": "káfé rón rú jen",
       "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
+        "กาแฟ",
+        "ร้อน",
+        "หรือ",
+        "เย็น"
       ]
     },
     {
       "id": "s_17_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
+      "th": "วางไว้บนโต๊ะ",
+      "cz": "Položte to na stůl.",
+      "sk": "Položte to na stôl.",
+      "en": "Put it on the table.",
+      "czph": "váng vaj bon to",
+      "skph": "váng vaj bon to",
       "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
-        "ครับ"
+        "วาง",
+        "ไว้",
+        "บน",
+        "โต๊ะ"
       ]
     },
     {
       "id": "s_17_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "th": "อยู่ในห้อง",
+      "cz": "Je v pokoji.",
+      "sk": "Je v izbe.",
+      "en": "Inside the room.",
+      "czph": "jú naj hóng",
+      "skph": "jú naj hóng",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "อยู่",
+        "ใน",
+        "ห้อง"
       ]
     }
   ]

@@ -1351,6 +1351,124 @@ void main() {
     expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
     expect(find.text('ko kai'), findsOneWidget);
   });
+
+  testWidgets(
+      'CharacterTracingWidget inside SingleChildScrollView locks vertical scroll during stroke and restores scrolling on pointer release',
+      (tester) async {
+    final mockRepo = MockVocabRepo();
+    final scrollController = ScrollController();
+    addTearDown(scrollController.dispose);
+
+    bool isTracingDrawing = false;
+    final List<bool> drawingStateEvents = [];
+    bool? answered;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          vocabRepositoryProvider.overrideWithValue(mockRepo),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) {
+                return SingleChildScrollView(
+                  controller: scrollController,
+                  physics: isTracingDrawing
+                      ? const NeverScrollableScrollPhysics()
+                      : const AlwaysScrollableScrollPhysics(),
+                  child: Column(
+                    children: [
+                      CharacterTracingWidget(
+                        word: testWord,
+                        onDrawingStateChanged: (drawing) {
+                          drawingStateEvents.add(drawing);
+                          if (isTracingDrawing != drawing) {
+                            setState(() {
+                              isTracingDrawing = drawing;
+                            });
+                          }
+                        },
+                        onAnswer: (val) {
+                          answered = val;
+                        },
+                      ),
+                      const SizedBox(
+                        key: Key('post_canvas_scroll_spacer'),
+                        height: 500,
+                        width: double.infinity,
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(scrollController.offset, equals(0.0));
+    expect(scrollController.position.maxScrollExtent, greaterThan(0.0));
+
+    final canvasFinder = find.byKey(const Key('tracing_canvas'));
+    final topLeft = tester.getTopLeft(canvasFinder);
+    final expectedStart =
+        CharacterTracingWidget.calculateStartPoint('ก', const Size(300, 300));
+
+    // Pointer down triggers onDrawingStateChanged(true) and locks outer scroll
+    final gesture = await tester.startGesture(topLeft + expectedStart);
+    await tester.pump();
+    expect(drawingStateEvents, equals([true]));
+    expect(scrollController.offset, equals(0.0));
+
+    // Vertical drag across tracing_canvas does NOT scroll outer SingleChildScrollView
+    await gesture.moveBy(const Offset(0, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(0, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(0, -20));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(scrollController.offset, equals(0.0));
+
+    // Complete stroke shape cleanly on canvas
+    await gesture.moveBy(const Offset(15, -10));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(20, 15));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(10, 35));
+    await tester.pump(const Duration(milliseconds: 16));
+    await gesture.moveBy(const Offset(0, 30));
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(scrollController.offset, equals(0.0));
+
+    // Pointer release triggers onDrawingStateChanged(false) and unlocks scroll
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(drawingStateEvents, equals([true, false]));
+    expect(scrollController.offset, equals(0.0));
+
+    // Verify outer SingleChildScrollView scrolls normally outside canvas after pointer release
+    await tester.drag(
+      find.text('Nakresli znak pre slovo: ก'),
+      const Offset(0, -120),
+    );
+    await tester.pumpAndSettle();
+    expect(scrollController.offset, greaterThan(0.0));
+    expect(drawingStateEvents, equals([true, false]));
+
+    // Verify stroke was captured cleanly on tracing_canvas
+    final checkBtn = find.text('Skontrolovať');
+    await tester.ensureVisible(checkBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(checkBtn);
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(answered, isTrue);
+    expect(mockRepo.recordedPractices, contains('ก'));
+  });
 }
 
 class MockVocabRepo implements VocabRepository {

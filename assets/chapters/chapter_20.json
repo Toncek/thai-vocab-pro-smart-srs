@@ -637,81 +637,77 @@
   "sentences": [
     {
       "id": "s_20_0",
-      "th": "คำนี้แปลว่าอะไรครับ",
-      "cz": "Co znamená toto slovo?",
-      "sk": "Čo znamená toto slovo?",
-      "en": "What does this word mean?",
-      "czph": "kham ný plé vá a raj khrap",
-      "skph": "kham ný plé vá a raj khrap",
+      "th": "ตอนนี้เวลาเก้าโมงเช้า",
+      "cz": "Teď je devět hodin ráno.",
+      "sk": "Teraz je deväť hodín ráno.",
+      "en": "It is now nine o clock in the morning.",
+      "czph": "tón ný velá kau móng čau",
+      "skph": "tón ný velá kau móng čau",
       "segments": [
-        "คำ",
-        "นี้",
-        "แปล",
-        "ว่า",
-        "อะไร",
-        "ครับ"
+        "ตอนนี้",
+        "เวลา",
+        "เก้า",
+        "โมง",
+        "เช้า"
       ]
     },
     {
       "id": "s_20_1",
-      "th": "ฉันกำลังเรียนภาษาไทยค่ะ",
-      "cz": "Učím se thajsky.",
-      "sk": "Učím sa po thajsky.",
-      "en": "I'm learning Thai.",
-      "czph": "čan kam lang rýjan phásá thaj kha",
-      "skph": "čan kam lang rýjan phásá thaj kha",
+      "th": "เจอกันตอนเที่ยง",
+      "cz": "Uvidíme se v poledne.",
+      "sk": "Uvidíme sa na obed.",
+      "en": "See you at noon.",
+      "czph": "džé kan tón thíjang",
+      "skph": "džé kan tón thíjang",
       "segments": [
-        "ฉัน",
-        "กำลัง",
-        "เรียน",
-        "ภาษาไทย",
-        "ค่ะ"
+        "เจอกัน",
+        "ตอน",
+        "เที่ยง"
       ]
     },
     {
       "id": "s_20_2",
-      "th": "ภาษาไทยออกเสียงยากนิดหน่อย",
-      "cz": "Thajská výslovnost je trochu těžká.",
-      "sk": "Thajská výslovnosť je trochu ťažká.",
-      "en": "Thai pronunciation is a little heavy.",
-      "czph": "phásá thaj ók síjang ják nyt nój",
-      "skph": "phásá thaj ók síjang ják nyt nój",
+      "th": "เครื่องบินออกกี่โมง",
+      "cz": "V kolik hodin odlétá letadlo?",
+      "sk": "O koľkej hodine odlieta lietadlo?",
+      "en": "What time does the plane depart?",
+      "czph": "khrúang bin ók ký móng",
+      "skph": "khrúang bin ók ký móng",
       "segments": [
-        "ภาษาไทย",
-        "ออกเสียง",
-        "ยาก",
-        "นิดหน่อย"
+        "เครื่องบิน",
+        "ออก",
+        "กี่โมง"
       ]
     },
     {
       "id": "s_20_3",
-      "th": "ฉันเข้าใจแล้วครับ",
-      "cz": "Už rozumím.",
-      "sk": "Už rozumiem.",
-      "en": "I understand.",
-      "czph": "čan khau džaj léu khrap",
-      "skph": "čan khau džaj léu khrap",
+      "th": "อีกสิบห้านาทีจะถึง",
+      "cz": "Dorazí za patnáct minut.",
+      "sk": "Dorazí o pätnásť minút.",
+      "en": "Arriving in fifteen minutes.",
+      "czph": "ík sip há náthý dža thúng",
+      "skph": "ík sip há náthý dža thúng",
       "segments": [
-        "ฉัน",
-        "เข้าใจ",
-        "แล้ว",
-        "ครับ"
+        "อีก",
+        "สิบห้า",
+        "นาที",
+        "จะ",
+        "ถึง"
       ]
     },
     {
       "id": "s_20_4",
-      "th": "ขอบคุณที่สอนฉันค่ะ",
-      "cz": "Děkuji, že mě učíte.",
-      "sk": "Ďakujem, že ma učíte.",
-      "en": "Thank you for teaching me.",
-      "czph": "khóp khun thý són čan kha",
-      "skph": "khóp khun thý són čan kha",
+      "th": "ร้านเปิดตอนสองทุ่ม",
+      "cz": "Obchod otevírá ve 20:00.",
+      "sk": "Obchod otvára o 20:00.",
+      "en": "The shop opens at 8:00 PM.",
+      "czph": "rán pét tón sóng thum",
+      "skph": "rán pét tón sóng thum",
       "segments": [
-        "ขอบคุณ",
-        "ที่",
-        "สอน",
-        "ฉัน",
-        "ค่ะ"
+        "ร้าน",
+        "เปิด",
+        "ตอน",
+        "สองทุ่ม"
       ]
     }
   ]

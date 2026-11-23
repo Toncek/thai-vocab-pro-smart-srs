@@ -1,15 +1,21 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:drift/native.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
+import 'package:thajcina/services/app_settings_service.dart';
+import 'package:thajcina/services/google_auth_service.dart';
 import 'package:thajcina/services/script_mastery_service.dart';
 import 'package:thajcina/services/chapter_selection_service.dart';
 import 'package:thajcina/services/achievements_service.dart';
+import 'package:thajcina/services/sound_effects_service.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/ui/widgets/toast_notification.dart';
 
@@ -565,4 +571,254 @@ void main() {
       expect(reMigrated, equals(0));
     });
   });
+
+  group('SoundEffectsService Unit Tests', () {
+    late ProviderContainer container;
+    late List<MethodCall> platformCalls;
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      platformCalls = [];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        platformCalls.add(call);
+        return null;
+      });
+      container = ProviderContainer();
+      await container.read(appSettingsStateProvider.future);
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
+      container.dispose();
+    });
+
+    test('synthesizeJingleWav produces valid RIFF/WAVE header and exact byte length', () {
+      final service = container.read(soundEffectsServiceProvider);
+      final freqs = [523.25, 783.99];
+      const noteDurationMs = 110;
+      final wav = service.synthesizeJingleWav(freqs, noteDurationMs: noteDurationMs);
+
+      final expectedSamplesPerNote = (44100 * noteDurationMs) ~/ 1000;
+      final expectedTotalSamples = expectedSamplesPerNote * freqs.length;
+      final expectedDataSize = expectedTotalSamples * 2;
+      expect(wav.length, equals(44 + expectedTotalSamples * 2));
+
+      final byteData = ByteData.sublistView(wav);
+      // "RIFF"
+      expect(String.fromCharCodes(wav.sublist(0, 4)), equals('RIFF'));
+      expect(byteData.getUint32(4, Endian.little), equals(36 + expectedDataSize));
+      // "WAVE"
+      expect(String.fromCharCodes(wav.sublist(8, 12)), equals('WAVE'));
+      // "fmt "
+      expect(String.fromCharCodes(wav.sublist(12, 16)), equals('fmt '));
+      expect(byteData.getUint32(16, Endian.little), equals(16)); // PCM subchunk size
+      expect(byteData.getUint16(20, Endian.little), equals(1)); // PCM format
+      expect(byteData.getUint16(22, Endian.little), equals(1)); // mono
+      expect(byteData.getUint32(24, Endian.little), equals(44100)); // sample rate
+      expect(byteData.getUint16(34, Endian.little), equals(16)); // bits per sample
+      // "data"
+      expect(String.fromCharCodes(wav.sublist(36, 40)), equals('data'));
+      expect(byteData.getUint32(40, Endian.little), equals(expectedDataSize));
+    });
+
+    test('synthesizeJingleWav handles empty frequency list with 44-byte header only', () {
+      final service = container.read(soundEffectsServiceProvider);
+      final wav = service.synthesizeJingleWav(const []);
+      expect(wav.length, equals(44));
+      final byteData = ByteData.sublistView(wav);
+      expect(byteData.getUint32(4, Endian.little), equals(36));
+      expect(byteData.getUint32(40, Endian.little), equals(0));
+    });
+
+    test('playCorrect, playWrong, playVictory respect soundEffectsEnabled and hapticsEnabled', () async {
+      final service = container.read(soundEffectsServiceProvider);
+      final settingsNotifier = container.read(appSettingsStateProvider.notifier);
+
+      int soundCount() =>
+          platformCalls.where((c) => c.method == 'SystemSound.play').length;
+      int hapticCount() =>
+          platformCalls.where((c) => c.method == 'HapticFeedback.vibrate').length;
+
+      // 1. Both enabled (default)
+      service.playCorrect();
+      expect(soundCount(), equals(1));
+      expect(hapticCount(), equals(1));
+      platformCalls.clear();
+
+      service.playWrong();
+      expect(soundCount(), equals(1));
+      expect(hapticCount(), equals(2));
+      platformCalls.clear();
+
+      service.playVictory();
+      expect(soundCount(), equals(1));
+      expect(hapticCount(), equals(3));
+      platformCalls.clear();
+
+      // 2. Sound disabled, haptics enabled
+      await settingsNotifier.setSoundEffectsEnabled(false);
+      service.playCorrect();
+      service.playWrong();
+      service.playVictory();
+      expect(soundCount(), equals(0));
+      expect(hapticCount(), equals(6));
+      platformCalls.clear();
+
+      // 3. Sound enabled, haptics disabled
+      await settingsNotifier.setSoundEffectsEnabled(true);
+      await settingsNotifier.setHapticsEnabled(false);
+      service.playCorrect();
+      service.playWrong();
+      service.playVictory();
+      expect(soundCount(), equals(3));
+      expect(hapticCount(), equals(0));
+      platformCalls.clear();
+
+      // 4. Both disabled
+      await settingsNotifier.setSoundEffectsEnabled(false);
+      service.playCorrect();
+      service.playWrong();
+      service.playVictory();
+      expect(soundCount(), equals(0));
+      expect(hapticCount(), equals(0));
+    });
+  });
+
+  group('GoogleAuthService Unit Tests', () {
+    const channel = MethodChannel('com.thajcina/cloud_backup');
+    late GoogleAuthService authService;
+    String? mockPickedEmail;
+
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      mockPickedEmail = 'learner@example.com';
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'pickGoogleAccount') {
+          return mockPickedEmail;
+        }
+        return null;
+      });
+      authService = GoogleAuthService();
+    });
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+      debugDefaultTargetPlatformOverride = null;
+    });
+
+    test('GoogleAccountUser stores fields and converts from GoogleSignInAccount', () {
+      const user = GoogleAccountUser(
+        email: 'test@example.com',
+        displayName: 'Test User',
+        photoUrl: 'https://example.com/avatar.png',
+        id: 'uid-123',
+      );
+      expect(user.email, equals('test@example.com'));
+      expect(user.displayName, equals('Test User'));
+      expect(user.photoUrl, equals('https://example.com/avatar.png'));
+      expect(user.id, equals('uid-123'));
+
+      final fakeAccount = _FakeGoogleSignInAccount(
+        email: 'fallback@example.com',
+        displayName: null,
+        photoUrl: null,
+        id: 'uid-456',
+      );
+      final converted = GoogleAccountUser.fromGoogleSignIn(fakeAccount);
+      expect(converted.email, equals('fallback@example.com'));
+      expect(converted.displayName, equals('fallback@example.com'));
+      expect(converted.id, equals('uid-456'));
+    });
+
+    test('signIn uses Android cloud_backup pickGoogleAccount channel, saves prefs, and emits stream event', () async {
+      final emitted = <GoogleAccountUser?>[];
+      final sub = authService.onCurrentUserChanged.listen(emitted.add);
+      addTearDown(sub.cancel);
+
+      final user = await authService.signIn();
+      expect(user, isNotNull);
+      expect(user!.email, equals('learner@example.com'));
+      expect(authService.currentUser?.email, equals('learner@example.com'));
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('signed_in_google_email'), equals('learner@example.com'));
+
+      await Future<void>.delayed(Duration.zero);
+      expect(emitted.length, equals(1));
+      expect(emitted.first?.email, equals('learner@example.com'));
+
+      // Cancelled picker returns null
+      mockPickedEmail = null;
+      final cancelled = await authService.signIn();
+      expect(cancelled, isNull);
+    });
+
+    test('signInSilently restores signed_in_google_email from SharedPreferences and emits stream event', () async {
+      SharedPreferences.setMockInitialValues({
+        'signed_in_google_email': 'cached@example.com',
+      });
+      final emitted = <GoogleAccountUser?>[];
+      final sub = authService.onCurrentUserChanged.listen(emitted.add);
+      addTearDown(sub.cancel);
+
+      final user = await authService.signInSilently();
+      expect(user, isNotNull);
+      expect(user!.email, equals('cached@example.com'));
+      expect(authService.currentUser?.email, equals('cached@example.com'));
+
+      await Future<void>.delayed(Duration.zero);
+      expect(emitted.map((u) => u?.email).toList(), equals(['cached@example.com']));
+    });
+
+    test('signOut clears currentUser, removes SharedPreferences key, and emits null', () async {
+      await authService.signIn();
+      expect(authService.currentUser, isNotNull);
+
+      final emitted = <GoogleAccountUser?>[];
+      final sub = authService.onCurrentUserChanged.listen(emitted.add);
+      addTearDown(sub.cancel);
+
+      await authService.signOut();
+      expect(authService.currentUser, isNull);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('signed_in_google_email'), isNull);
+
+      await Future<void>.delayed(Duration.zero);
+      expect(emitted, equals([null]));
+    });
+
+    test('getAuthHeaders throws when user is unauthenticated', () async {
+      await expectLater(
+        authService.getAuthHeaders(),
+        throwsA(isA<Exception>()),
+      );
+    });
+  });
+}
+
+class _FakeGoogleSignInAccount implements GoogleSignInAccount {
+  @override
+  final String email;
+  @override
+  final String? displayName;
+  @override
+  final String? photoUrl;
+  @override
+  final String id;
+
+  _FakeGoogleSignInAccount({
+    required this.email,
+    this.displayName,
+    this.photoUrl,
+    required this.id,
+  });
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
