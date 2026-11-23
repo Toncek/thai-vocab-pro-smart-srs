@@ -46,7 +46,7 @@
 - **Verification Commands:**
   - `flutter pub get`
   - `dart run build_runner build --delete-conflicting-outputs`
-  - `dart run tools/bump_version.dart`
+  - `dart run tools/bump_version.dart patch` (ALWAYS run before building a release AAB/APK for Google Play Console so `versionCode` is strictly incremented)
   - `flutter analyze` (must pass with `0` issues)
   - `flutter test` (all active tests must pass; on Linux hosts missing unversioned `libsqlite3.so`, set `LD_LIBRARY_PATH` to a directory symlinking `libsqlite3.so -> libsqlite3.so.0`)
 - **CI Workflows:** [.github/workflows/ci.yml](.github/workflows/ci.yml) and [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml).
