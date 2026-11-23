@@ -1344,6 +1344,22 @@ class AppTexts {
         th: 'สวัสดี',
       );
 
+  static String onboardingChooseLanguage(String lang) => _select(
+        lang,
+        sk: 'Predvolený jazyk',
+        cz: 'Výchozí jazyk',
+        en: 'Default language',
+        th: 'ภาษาเริ่มต้น',
+      );
+
+  static String onboardingChooseLanguageHint(String lang) => _select(
+        lang,
+        sk: 'Jazyk môžeš kedykoľvek zmeniť v nastaveniach.',
+        cz: 'Jazyk můžeš kdykoli změnit v nastavení.',
+        en: 'You can change the language anytime in Settings.',
+        th: 'คุณสามารถเปลี่ยนภาษาได้ทุกเมื่อในการตั้งค่า',
+      );
+
   // Games & Adventure
   static String matchPairsTitle(String lang) => _select(
         lang,
