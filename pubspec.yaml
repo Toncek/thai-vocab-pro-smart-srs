@@ -45,6 +45,8 @@ flutter:
   assets:
     - assets/chapters/
     - assets/mascot/
+    - assets/story/biomes/
+    - assets/story/npcs/
     - assets/script_curriculum.json
     - assets/story_curriculum.json
 

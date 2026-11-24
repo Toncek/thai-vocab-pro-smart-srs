@@ -719,6 +719,11 @@ class _AdventureChapterNode extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final storyRepo = ref.watch(storyContentRepositoryProvider);
+    final biome = biomeId != null ? storyRepo.getBiomeById(biomeId!) : null;
+    final hasAssetBackdrop = biome != null &&
+        biome.renderMode == 'asset' &&
+        biome.backgroundAsset.isNotEmpty;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -736,14 +741,26 @@ class _AdventureChapterNode extends StatelessWidget {
             Positioned.fill(
               child: IgnorePointer(
                 ignoring: true,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    painter: WorldSceneryPainter(
-                      chapterId: item.chapter.id,
-                      biomeId: biomeId,
-                      isDark: isDark,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        painter: WorldSceneryPainter(
+                          chapterId: item.chapter.id,
+                          biomeId: biomeId,
+                          isDark: isDark,
+                        ),
+                      ),
                     ),
-                  ),
+                    if (hasAssetBackdrop)
+                      Image.asset(
+                        biome.backgroundAsset,
+                        fit: BoxFit.cover,
+                        opacity: AlwaysStoppedAnimation(isDark ? 0.28 : 0.34),
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      ),
+                  ],
                 ),
               ),
             ),

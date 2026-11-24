@@ -12,6 +12,29 @@ final storyContentRepositoryProvider = Provider<StoryContentRepository>((ref) {
 });
 
 class StoryContentRepository {
+  static const Set<String> bundledBiomeAssets = {
+    'assets/story/biomes/river_city.webp',
+    'assets/story/biomes/learning_house.webp',
+    'assets/story/biomes/chiang_mai_home.webp',
+    'assets/story/biomes/city_rhythm.webp',
+    'assets/story/biomes/southbound_detour.webp',
+    'assets/story/biomes/coastal_nature.webp',
+    'assets/story/biomes/life_on_move.webp',
+    'assets/story/biomes/thai_atlas.webp',
+  };
+
+  static const Set<String> bundledNpcPortraits = {
+    'assets/story/npcs/mali.webp',
+    'assets/story/npcs/niran.webp',
+    'assets/story/npcs/dao.webp',
+    'assets/story/npcs/preecha.webp',
+    'assets/story/npcs/kanya.webp',
+    'assets/story/npcs/anong.webp',
+    'assets/story/npcs/lek.webp',
+    'assets/story/npcs/boonmee.webp',
+    'assets/story/npcs/phra_arun.webp',
+  };
+
   StoryCurriculum? _curriculum;
   String? _loadError;
   List<String> _validationErrors = const [];
@@ -158,7 +181,8 @@ class StoryContentRepository {
       final biome = _biomesById[act.biomeId];
       if (biome == null) {
         errors.add('Act ${act.id} references missing biome ${act.biomeId}');
-      } else if (biome.renderMode == 'procedural' &&
+      } else if ((biome.renderMode == 'procedural' ||
+              biome.renderMode == 'asset') &&
           !WorldSceneryPainter.supportedBiomeIds.contains(biome.paletteToken)) {
         errors.add(
             'Act ${act.id} biome ${act.biomeId} references unsupported paletteToken ${biome.paletteToken}');
@@ -171,19 +195,36 @@ class StoryContentRepository {
     }
 
     for (final biome in curr.biomes) {
-      if (biome.renderMode == 'procedural') {
-        if (!WorldSceneryPainter.supportedBiomeIds.contains(biome.paletteToken)) {
+      if (biome.renderMode == 'procedural' || biome.renderMode == 'asset') {
+        if (!WorldSceneryPainter.supportedBiomeIds
+            .contains(biome.paletteToken)) {
           errors.add(
-              'Procedural biome ${biome.id} references unsupported paletteToken "${biome.paletteToken}"');
+              'Biome ${biome.id} (${biome.renderMode}) references unsupported paletteToken "${biome.paletteToken}"');
         }
         if (!WorldSceneryPainter.supportedBiomeIds.contains(biome.id)) {
           errors.add(
-              'Procedural biome ${biome.id} has unsupported biome ID "${biome.id}"');
+              'Biome ${biome.id} (${biome.renderMode}) has unsupported biome ID "${biome.id}"');
         }
-      }
-      if (biome.backgroundAsset.contains('assets/story/biomes/')) {
+        if (biome.renderMode == 'procedural' &&
+            biome.backgroundAsset.isNotEmpty) {
+          errors.add(
+              'Biome ${biome.id} in procedural mode references unbundled background asset "${biome.backgroundAsset}"');
+        } else if (biome.renderMode == 'asset' &&
+            !bundledBiomeAssets.contains(biome.backgroundAsset)) {
+          errors.add(
+              'Biome ${biome.id} references unbundled background asset "${biome.backgroundAsset}"');
+        }
+      } else {
         errors.add(
-            'Biome ${biome.id} references unbundled background asset "${biome.backgroundAsset}"');
+            'Biome ${biome.id} has unsupported renderMode "${biome.renderMode}"');
+      }
+    }
+
+    for (final npc in curr.npcs) {
+      if (npc.portraitAsset.isNotEmpty &&
+          !bundledNpcPortraits.contains(npc.portraitAsset)) {
+        errors.add(
+            'NPC ${npc.id} references unbundled portrait asset "${npc.portraitAsset}"');
       }
     }
 

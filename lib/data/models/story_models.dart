@@ -104,6 +104,7 @@ class StoryNpc {
   final List<String> personalityTags;
   final List<int> associatedChapterIds;
   final bool affinityEnabled;
+  final String portraitAsset;
 
   const StoryNpc({
     required this.id,
@@ -116,6 +117,7 @@ class StoryNpc {
     required this.personalityTags,
     required this.associatedChapterIds,
     required this.affinityEnabled,
+    this.portraitAsset = '',
   });
 
   factory StoryNpc.fromJson(Map<String, dynamic> json) {
@@ -136,6 +138,7 @@ class StoryNpc {
               .map((e) => (e as num).toInt())
               .toList(),
       affinityEnabled: json['affinityEnabled'] as bool? ?? false,
+      portraitAsset: json['portraitAsset'] as String? ?? '',
     );
   }
 }

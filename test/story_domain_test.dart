@@ -90,6 +90,9 @@ void main() {
         expect(npc!.nameTh, isNotEmpty);
         expect(npc.displayName.cz, isNotEmpty);
         expect(npc.displayName.sk, isNotEmpty);
+        expect(npc.portraitAsset, equals('assets/story/npcs/$id.webp'));
+        expect(File(npc.portraitAsset).existsSync(), isTrue,
+            reason: 'NPC portrait asset ${npc.portraitAsset} should exist on disk');
       }
     });
 

@@ -283,6 +283,39 @@ class _MultiTurnDialogueRunnerState
     );
   }
 
+  Widget _buildNpcAvatar({
+    required StoryNpc? npc,
+    required String fallbackText,
+    required double size,
+    required double fontSize,
+    required bool isDark,
+  }) {
+    final fallbackChild = Text(
+      fallbackText,
+      style: GoogleFonts.sarabun(
+        fontSize: fontSize,
+        fontWeight: FontWeight.bold,
+        color: isDark ? context.themePrimary : Colors.teal.shade900,
+      ),
+    );
+    return CircleAvatar(
+      backgroundColor: isDark
+          ? context.themePrimary.withValues(alpha: 0.25)
+          : Colors.teal.shade100,
+      child: npc != null && npc.portraitAsset.isNotEmpty
+          ? ClipOval(
+              child: Image.asset(
+                npc.portraitAsset,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => fallbackChild,
+              ),
+            )
+          : fallbackChild,
+    );
+  }
+
   Widget _buildConversationThread(
     StoryContentRepository repo,
     String lang,
@@ -323,22 +356,14 @@ class _MultiTurnDialogueRunnerState
                 SizedBox(
                   width: 36,
                   height: 36,
-                  child: CircleAvatar(
-                    backgroundColor: isDark
-                        ? context.themePrimary.withValues(alpha: 0.25)
-                        : Colors.teal.shade100,
-                    child: Text(
-                      npc?.nameTh.isNotEmpty == true
-                          ? npc!.nameTh.characters.first
-                          : (speakerName.isNotEmpty ? speakerName[0] : '?'),
-                      style: GoogleFonts.sarabun(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: isDark
-                            ? context.themePrimary
-                            : Colors.teal.shade900,
-                      ),
-                    ),
+                  child: _buildNpcAvatar(
+                    npc: npc,
+                    fallbackText: npc?.nameTh.isNotEmpty == true
+                        ? npc!.nameTh.characters.first
+                        : (speakerName.isNotEmpty ? speakerName[0] : '?'),
+                    size: 36,
+                    fontSize: 14,
+                    isDark: isDark,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -503,21 +528,14 @@ class _MultiTurnDialogueRunnerState
                   child: isKamzik
                       ? const KamzikMascotWidget(
                           size: 44, state: MascotState.idle)
-                      : CircleAvatar(
-                          backgroundColor: isDark
-                              ? context.themePrimary.withValues(alpha: 0.25)
-                              : Colors.teal.shade100,
-                          child: Text(
-                            npc?.nameTh.isNotEmpty == true
-                                ? npc!.nameTh.characters.first
-                                : '?',
-                            style: GoogleFonts.sarabun(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: isDark
-                                    ? context.themePrimary
-                                    : Colors.teal.shade900),
-                          ),
+                      : _buildNpcAvatar(
+                          npc: npc,
+                          fallbackText: npc?.nameTh.isNotEmpty == true
+                              ? npc!.nameTh.characters.first
+                              : '?',
+                          size: 44,
+                          fontSize: 18,
+                          isDark: isDark,
                         ),
                 ),
                 const SizedBox(width: 12),

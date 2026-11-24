@@ -83,6 +83,17 @@ class NpcRapportSheet extends ConsumerWidget {
                         final aff = affinityMap[npc.id];
                         final score = aff?.score ?? 0;
                         final stage = aff?.relationshipStage ?? 'stranger';
+                        final fallbackAvatar = CircleAvatar(
+                          radius: 24,
+                          backgroundColor: Colors.teal.shade100,
+                          child: Text(
+                            npc.nameTh.isNotEmpty
+                                ? npc.nameTh.characters.first
+                                : '?',
+                            style: GoogleFonts.sarabun(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
+                        );
 
                         return Container(
                           padding: const EdgeInsets.all(12),
@@ -94,18 +105,18 @@ class NpcRapportSheet extends ConsumerWidget {
                           ),
                           child: Row(
                             children: [
-                              CircleAvatar(
-                                radius: 24,
-                                backgroundColor: Colors.teal.shade100,
-                                child: Text(
-                                  npc.nameTh.isNotEmpty
-                                      ? npc.nameTh.characters.first
-                                      : '?',
-                                  style: GoogleFonts.sarabun(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
+                              npc.portraitAsset.isNotEmpty
+                                  ? ClipOval(
+                                      child: Image.asset(
+                                        npc.portraitAsset,
+                                        width: 48,
+                                        height: 48,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            fallbackAvatar,
+                                      ),
+                                    )
+                                  : fallbackAvatar,
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(

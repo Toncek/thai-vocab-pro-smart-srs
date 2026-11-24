@@ -129,15 +129,18 @@ void main() {
     });
 
     test(
-        'All 8 biomes validate cleanly with zero missing assets and renderMode procedural',
+        'All 8 biomes validate cleanly with bundled assets and renderMode asset',
         () {
       final biomes = storyRepo.biomes;
       expect(biomes.length, equals(8));
       expect(WorldSceneryPainter.supportedBiomeIds.length, equals(8));
 
       for (final biome in biomes) {
-        expect(biome.renderMode, equals('procedural'));
-        expect(biome.backgroundAsset, isEmpty);
+        expect(biome.renderMode, equals('asset'));
+        expect(biome.backgroundAsset,
+            equals('assets/story/biomes/${biome.id}.webp'));
+        expect(File(biome.backgroundAsset).existsSync(), isTrue,
+            reason: 'Biome asset ${biome.backgroundAsset} should exist on disk');
         expect(WorldSceneryPainter.supportedBiomeIds.contains(biome.id), isTrue,
             reason: 'Biome ${biome.id} should be in supportedBiomeIds');
         expect(
@@ -162,7 +165,7 @@ void main() {
     });
 
     test(
-        'StoryContentRepository.validate() catches unknown procedural biome IDs and dangling assets',
+        'StoryContentRepository.validate() catches unknown procedural biome IDs and unbundled assets',
         () async {
       final baseJson = File('assets/story_curriculum.json').readAsStringSync();
       final baseMap = jsonDecode(baseJson) as Map<String, dynamic>;
@@ -188,7 +191,7 @@ void main() {
           isTrue,
           reason: 'Should reject unknown procedural biome');
 
-      // 2. Dangling unbundled background asset
+      // 2. Procedural biome referencing background asset
       final danglingMap = Map<String, dynamic>.from(baseMap);
       danglingMap['biomes'] = [
         {
@@ -204,9 +207,28 @@ void main() {
       expect(
           errorsDangling.any((e) => e.contains('unbundled background asset')),
           isTrue,
-          reason: 'Should reject unbundled assets/story/biomes/ asset path');
+          reason: 'Should reject procedural biome with backgroundAsset');
 
-      // 3. Act referencing missing biome
+      // 3. Asset biome referencing unbundled background asset
+      final missingAssetMap = Map<String, dynamic>.from(baseMap);
+      missingAssetMap['biomes'] = [
+        {
+          'id': 'river_city',
+          'paletteToken': 'river_city',
+          'renderMode': 'asset',
+          'backgroundAsset': 'assets/story/biomes/missing_biome.webp',
+        }
+      ];
+      final repoMissingAsset = StoryContentRepository();
+      await repoMissingAsset.load(jsonString: jsonEncode(missingAssetMap));
+      final errorsMissingAsset = repoMissingAsset.validate();
+      expect(
+          errorsMissingAsset
+              .any((e) => e.contains('unbundled background asset')),
+          isTrue,
+          reason: 'Should reject asset biome with unbundled backgroundAsset');
+
+      // 4. Act referencing missing biome
       final missingBiomeMap = Map<String, dynamic>.from(baseMap);
       final actsList = List<Map<String, dynamic>>.from((baseMap['acts'] as List)
           .map((a) => Map<String, dynamic>.from(a as Map)));
