@@ -63,3 +63,7 @@
    - Never expose raw `e.toString()` exceptions in UI.
    - Use [DEVELOPMENT_BACKLOG.md](DEVELOPMENT_BACKLOG.md) + [LLM_TASKS_BACKLOG.md](LLM_TASKS_BACKLOG.md) when picking implementation tasks.
 3. **Documentation-Only vs. Code Changes:** Do not modify application source code during documentation tasks, and keep code diffs separate from doc updates unless explicitly paired. Read targeted ranges (`rg` + ranged reads) and verify symbols before citing them.
+
+## Local Image Generation (`vega64_generate_image` / `vega64-img`)
+- Generate Thajčina chapter scenery, Kamzík mascot illustrations, and Play Store graphics locally via the `vega64_generate_image` MCP tool or `~/.local/bin/vega64-img` (SDXL Lightning 4-step with `--vae-tiling`; auto-pauses/restarts `vega64-llm.service`).
+- Keep art aligned with Material 3 teal (`#00897B`) and the warm fantasy aesthetic, and package generated assets offline in the app bundle in accordance with the 100% free offline access rule.
