@@ -656,7 +656,25 @@
         "บ้าน",
         "ครับ"
       ],
-      "enph": "krunaa thoot roong thau koon khau baan khrap"
+      "enph": "krunaa thoot roong thau koon khau baan khrap",
+      "segment_czph": [
+        "kruná",
+        "thót",
+        "róng thau",
+        "kón",
+        "khau",
+        "bán",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kruná",
+        "thót",
+        "róng thau",
+        "kón",
+        "khau",
+        "bán",
+        "khrap"
+      ]
     },
     {
       "id": "s_29_1",
@@ -674,7 +692,23 @@
         "โต๊ะ",
         "นะคะ"
       ],
-      "enph": "waang kunjaee wai bon to na kha"
+      "enph": "waang kunjaee wai bon to na kha",
+      "segment_czph": [
+        "váng",
+        "kundžaé",
+        "vaj",
+        "bon",
+        "to",
+        "na kha"
+      ],
+      "segment_skph": [
+        "váng",
+        "kundžaé",
+        "vaj",
+        "bon",
+        "to",
+        "na kha"
+      ]
     },
     {
       "id": "s_29_2",
@@ -693,7 +727,25 @@
         "ที่นี่",
         "ค่ะ"
       ],
-      "enph": "chan khween suua khoot wai thii nii kha"
+      "enph": "chan khween suua khoot wai thii nii kha",
+      "segment_czph": [
+        "čan",
+        "khvén",
+        "súa",
+        "khót",
+        "vaj",
+        "thý ný",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "khvén",
+        "súa",
+        "khót",
+        "vaj",
+        "thý ný",
+        "kha"
+      ]
     },
     {
       "id": "s_29_3",
@@ -712,7 +764,25 @@
         "ดี",
         "ครับ"
       ],
-      "enph": "fai nai thoong thaang deen sawaang dii khrap"
+      "enph": "fai nai thoong thaang deen sawaang dii khrap",
+      "segment_czph": [
+        "faj",
+        "naj",
+        "thóng",
+        "tháng dén",
+        "saváng",
+        "dý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "faj",
+        "naj",
+        "thóng",
+        "tháng dén",
+        "saváng",
+        "dý",
+        "khrap"
+      ]
     },
     {
       "id": "s_29_4",
@@ -730,7 +800,23 @@
         "ก่อน",
         "นะคะ"
       ],
-      "enph": "chet thaau thii phrom koon na kha"
+      "enph": "chet thaau thii phrom koon na kha",
+      "segment_czph": [
+        "čet",
+        "tháu",
+        "thý",
+        "phrom",
+        "kón",
+        "na kha"
+      ],
+      "segment_skph": [
+        "čet",
+        "tháu",
+        "thý",
+        "phrom",
+        "kón",
+        "na kha"
+      ]
     }
   ]
 }

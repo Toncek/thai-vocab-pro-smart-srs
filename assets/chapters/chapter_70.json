@@ -608,7 +608,25 @@
         "กิโลกรัม",
         "ครับ"
       ],
-      "enph": "krapau bai nii nak haa kiloo kram khrap"
+      "enph": "krapau bai nii nak haa kiloo kram khrap",
+      "segment_czph": [
+        "krapau",
+        "baj",
+        "ný",
+        "nak",
+        "há",
+        "kyló kram",
+        "khrap"
+      ],
+      "segment_skph": [
+        "krapau",
+        "baj",
+        "ný",
+        "nak",
+        "há",
+        "kyló kram",
+        "khrap"
+      ]
     },
     {
       "id": "s_70_1",
@@ -628,7 +646,27 @@
         "กิโลเมตร",
         "ค่ะ"
       ],
-      "enph": "raya thaang jaak thii nii pai iik soong kiloo meet kha"
+      "enph": "raya thaang jaak thii nii pai iik soong kiloo meet kha",
+      "segment_czph": [
+        "raja tháng",
+        "džák",
+        "thý ný",
+        "paj",
+        "ík",
+        "sóng",
+        "kyló mét",
+        "kha"
+      ],
+      "segment_skph": [
+        "raja tháng",
+        "džák",
+        "thý ný",
+        "paj",
+        "ík",
+        "sóng",
+        "kyló mét",
+        "kha"
+      ]
     },
     {
       "id": "s_70_2",
@@ -646,7 +684,23 @@
         "หนึ่ง",
         "ลิตร"
       ],
-      "enph": "naam khuuat nii mii khwaamju nung lit"
+      "enph": "naam khuuat nii mii khwaamju nung lit",
+      "segment_czph": [
+        "nám khúat",
+        "ný",
+        "mí",
+        "khvámdžu",
+        "nung",
+        "lit"
+      ],
+      "segment_skph": [
+        "nám khúat",
+        "ný",
+        "mí",
+        "khvámdžu",
+        "nung",
+        "lyt"
+      ]
     },
     {
       "id": "s_70_3",
@@ -665,7 +719,25 @@
         "เมตร",
         "ครับ"
       ],
-      "enph": "to tuua nii yaau kii meet khrap"
+      "enph": "to tuua nii yaau kii meet khrap",
+      "segment_czph": [
+        "to",
+        "túa",
+        "ný",
+        "jáu",
+        "ký",
+        "mét",
+        "khrap"
+      ],
+      "segment_skph": [
+        "to",
+        "túa",
+        "ný",
+        "jáu",
+        "ký",
+        "mét",
+        "khrap"
+      ]
     },
     {
       "id": "s_70_4",
@@ -683,7 +755,23 @@
         "เท่าไหร่",
         "คะ"
       ],
-      "enph": "nuua muu khruung kiloo raakhaa thau rai kha"
+      "enph": "nuua muu khruung kiloo raakhaa thau rai kha",
+      "segment_czph": [
+        "núa mú",
+        "khrúng",
+        "kyló",
+        "rákhá",
+        "thau raj",
+        "kha"
+      ],
+      "segment_skph": [
+        "núa mú",
+        "khrúng",
+        "kyló",
+        "rákhá",
+        "thau raj",
+        "kha"
+      ]
     }
   ]
 }

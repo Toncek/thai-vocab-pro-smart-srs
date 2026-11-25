@@ -558,7 +558,21 @@
         "อะไร",
         "ครับ"
       ],
-      "enph": "khun choop sii a rai khrap"
+      "enph": "khun choop sii a rai khrap",
+      "segment_czph": [
+        "khun",
+        "čóp",
+        "sí",
+        "a raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun",
+        "čóp",
+        "sí",
+        "a raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_3_1",
@@ -574,7 +588,19 @@
         "สีแดง",
         "ค่ะ"
       ],
-      "enph": "chan choop sii deeng kha"
+      "enph": "chan choop sii deeng kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "sí déng",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "sí déng",
+        "kha"
+      ]
     },
     {
       "id": "s_3_2",
@@ -589,7 +615,17 @@
         "ชอบ",
         "สีน้ำเงิน"
       ],
-      "enph": "khau choop sii naam ngoeen"
+      "enph": "khau choop sii naam ngoeen",
+      "segment_czph": [
+        "khau",
+        "čóp",
+        "sí nám ngoén"
+      ],
+      "segment_skph": [
+        "khau",
+        "čóp",
+        "sí nám ngoén"
+      ]
     },
     {
       "id": "s_3_3",
@@ -604,7 +640,17 @@
         "สี",
         "ขาว"
       ],
-      "enph": "suua sii khaau"
+      "enph": "suua sii khaau",
+      "segment_czph": [
+        "súa",
+        "sí",
+        "kháu"
+      ],
+      "segment_skph": [
+        "súa",
+        "sí",
+        "kháu"
+      ]
     },
     {
       "id": "s_3_4",
@@ -620,7 +666,19 @@
         "สวย",
         "มาก"
       ],
-      "enph": "sii dam suai maak"
+      "enph": "sii dam suai maak",
+      "segment_czph": [
+        "sí",
+        "dam",
+        "suaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "sí",
+        "dam",
+        "suaj",
+        "mák"
+      ]
     },
     {
       "id": "s_3_5",
@@ -636,7 +694,19 @@
         "สี",
         "เขียว"
       ],
-      "enph": "phom choop sii khiiyau"
+      "enph": "phom choop sii khiiyau",
+      "segment_czph": [
+        "phom",
+        "čóp",
+        "sí",
+        "khýjau"
+      ],
+      "segment_skph": [
+        "phom",
+        "čóp",
+        "sí",
+        "khýjau"
+      ]
     },
     {
       "id": "s_3_6",
@@ -650,7 +720,15 @@
         "เสื้อ",
         "สีเหลือง"
       ],
-      "enph": "suua sii luuang"
+      "enph": "suua sii luuang",
+      "segment_czph": [
+        "súa",
+        "sí lúang"
+      ],
+      "segment_skph": [
+        "súa",
+        "sí lúang"
+      ]
     },
     {
       "id": "s_3_7",
@@ -665,7 +743,17 @@
         "สวย",
         "ค่ะ"
       ],
-      "enph": "sii chomphuu suai kha"
+      "enph": "sii chomphuu suai kha",
+      "segment_czph": [
+        "sí čomphú",
+        "suaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "sí čomphú",
+        "suaj",
+        "kha"
+      ]
     },
     {
       "id": "s_3_8",
@@ -679,7 +767,15 @@
         "สีส้ม",
         "อ่อน"
       ],
-      "enph": "sii som oon"
+      "enph": "sii som oon",
+      "segment_czph": [
+        "sí som",
+        "ón"
+      ],
+      "segment_skph": [
+        "sí som",
+        "ón"
+      ]
     },
     {
       "id": "s_3_9",
@@ -693,7 +789,15 @@
         "สีเทา",
         "เข้ม"
       ],
-      "enph": "sii thau kheem"
+      "enph": "sii thau kheem",
+      "segment_czph": [
+        "sí thau",
+        "khém"
+      ],
+      "segment_skph": [
+        "sí thau",
+        "khém"
+      ]
     }
   ]
 }

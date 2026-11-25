@@ -863,7 +863,23 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "khun moo khoo wat khwaam dan nooi khrap"
+      "enph": "khun moo khoo wat khwaam dan nooi khrap",
+      "segment_czph": [
+        "khun mó",
+        "khó",
+        "vat",
+        "khvám dan",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun mó",
+        "khó",
+        "vat",
+        "khvám dan",
+        "nój",
+        "khrap"
+      ]
     },
     {
       "id": "s_59_1",
@@ -879,7 +895,19 @@
         "กว้างๆ",
         "นะคะ"
       ],
-      "enph": "aa paak kwaang kwaang na kha"
+      "enph": "aa paak kwaang kwaang na kha",
+      "segment_czph": [
+        "á",
+        "pák",
+        "kváng kváng",
+        "na kha"
+      ],
+      "segment_skph": [
+        "á",
+        "pák",
+        "kváng kváng",
+        "na kha"
+      ]
     },
     {
       "id": "s_59_2",
@@ -896,7 +924,21 @@
         "ให้",
         "ครับ"
       ],
-      "enph": "phayaabaan ja chiit yaa hai khrap"
+      "enph": "phayaabaan ja chiit yaa hai khrap",
+      "segment_czph": [
+        "phajábán",
+        "dža",
+        "čít já",
+        "haj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phajábán",
+        "dža",
+        "čít já",
+        "haj",
+        "khrap"
+      ]
     },
     {
       "id": "s_59_3",
@@ -913,7 +955,21 @@
         "ข้างนอก",
         "ค่ะ"
       ],
-      "enph": "roo phon truat luuat khaang nook kha"
+      "enph": "roo phon truat luuat khaang nook kha",
+      "segment_czph": [
+        "ró",
+        "phon",
+        "truat lúat",
+        "kháng nók",
+        "kha"
+      ],
+      "segment_skph": [
+        "ró",
+        "phon",
+        "truat lúat",
+        "kháng nók",
+        "kha"
+      ]
     },
     {
       "id": "s_59_4",
@@ -929,7 +985,19 @@
         "ๆ",
         "ครับ"
       ],
-      "enph": "haai jai khau luk luk khrap"
+      "enph": "haai jai khau luk luk khrap",
+      "segment_czph": [
+        "háj džaj khau",
+        "luk",
+        "jamok",
+        "khrap"
+      ],
+      "segment_skph": [
+        "háj džaj khau",
+        "luk",
+        "jamok",
+        "khrap"
+      ]
     }
   ]
 }

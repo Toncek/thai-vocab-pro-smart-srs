@@ -46,6 +46,45 @@ class StoryService {
   AppDatabase get db => _db;
   StoryContentRepository get contentRepo => _contentRepo;
 
+  Future<void> _ensureCurriculumLoaded() async {
+    if (!_contentRepo.isLoaded) {
+      await _contentRepo.load();
+    }
+  }
+
+  Future<String?> _unlockArtifactsForChapterNode(
+    int chapterId,
+    int nodeIndex,
+    StoryScene? scene,
+  ) async {
+    String? firstUnlocked;
+    if (scene != null && scene.journalArtifactId != null) {
+      final unlocked = await unlockJournalArtifact(
+        scene.journalArtifactId!,
+        chapterId,
+        scene.actId,
+      );
+      if (unlocked) {
+        firstUnlocked = scene.journalArtifactId;
+      }
+    }
+
+    if (nodeIndex >= 3) {
+      for (final art
+          in _contentRepo.curriculum?.journalArtifacts ?? const []) {
+        if (art.chapterId == chapterId) {
+          final unlocked =
+              await unlockJournalArtifact(art.id, art.chapterId, art.actId);
+          if (unlocked && firstUnlocked == null) {
+            firstUnlocked = art.id;
+          }
+        }
+      }
+    }
+
+    return firstUnlocked;
+  }
+
   Future<StoryProgressData?> getStoryProgress(
       int chapterId, int nodeIndex) async {
     return (_db.select(_db.storyProgress)
@@ -163,11 +202,15 @@ class StoryService {
     int nodeIndex, {
     int defaultXp = 20,
   }) async {
+    await _ensureCurriculumLoaded();
+
     final progress = await getStoryProgress(chapterId, nodeIndex);
+    final scene = _contentRepo.getSceneForNode(chapterId, nodeIndex);
     final now = DateTime.now();
 
     if (progress != null &&
         (progress.status == 'completed' || progress.completedAt != null)) {
+      await _unlockArtifactsForChapterNode(chapterId, nodeIndex, scene);
       return const StoryNodeCompletionResult(
         isFirstCompletion: false,
         xpAwarded: 0,
@@ -175,19 +218,8 @@ class StoryService {
       );
     }
 
-    final scene = _contentRepo.getSceneForNode(chapterId, nodeIndex);
-    String? unlockedArtifact;
-
-    if (scene != null && scene.journalArtifactId != null) {
-      final unlocked = await unlockJournalArtifact(
-        scene.journalArtifactId!,
-        chapterId,
-        scene.actId,
-      );
-      if (unlocked) {
-        unlockedArtifact = scene.journalArtifactId;
-      }
-    }
+    final unlockedArtifact =
+        await _unlockArtifactsForChapterNode(chapterId, nodeIndex, scene);
 
     if (progress != null) {
       await (_db.update(_db.storyProgress)
@@ -275,7 +307,105 @@ class StoryService {
     return true;
   }
 
+  Future<int> reconcileUnlockedJournalEntries({
+    Set<String>? completedAdventureNodes,
+  }) async {
+    await _ensureCurriculumLoaded();
+    await migrateLegacyCompletedNodes();
+
+    final Set<String> completedNodes;
+    if (completedAdventureNodes != null) {
+      completedNodes = completedAdventureNodes;
+    } else {
+      final prefs = await SharedPreferences.getInstance();
+      completedNodes =
+          prefs.getStringList('completed_adventure_nodes')?.toSet() ??
+              <String>{};
+    }
+
+    final completedProgressRows = await (_db.select(_db.storyProgress)
+          ..where((t) =>
+              t.status.equals('completed') | t.completedAt.isNotNull()))
+        .get();
+    final completedProgressPairs = <(int, int)>{
+      for (final row in completedProgressRows) (row.chapterId, row.nodeIndex),
+    };
+
+    final wordJoinRows = await (_db.select(_db.words).join([
+      leftOuterJoin(
+        _db.cardProgress,
+        _db.cardProgress.wordId.equalsExp(_db.words.id),
+      ),
+    ])).get();
+
+    final totalNonHiddenByChapter = <int, int>{};
+    final ratedNonHiddenByChapter = <int, int>{};
+    for (final row in wordJoinRows) {
+      final word = row.readTable(_db.words);
+      final cp = row.readTableOrNull(_db.cardProgress);
+      if (cp?.isHidden == true) continue;
+      totalNonHiddenByChapter[word.chapterId] =
+          (totalNonHiddenByChapter[word.chapterId] ?? 0) + 1;
+      if (cp?.lastRating != null) {
+        ratedNonHiddenByChapter[word.chapterId] =
+            (ratedNonHiddenByChapter[word.chapterId] ?? 0) + 1;
+      }
+    }
+
+    final srsCompletedChapters = <int>{
+      for (final entry in totalNonHiddenByChapter.entries)
+        if (entry.value > 0 &&
+            (ratedNonHiddenByChapter[entry.key] ?? 0) == entry.value)
+          entry.key,
+    };
+
+    final scenesByArtifactId = <String, StoryScene>{};
+    for (final scene in _contentRepo.scenes) {
+      final artId = scene.journalArtifactId;
+      if (artId != null && artId.isNotEmpty) {
+        scenesByArtifactId[artId] = scene;
+      }
+    }
+
+    int newlyUnlockedCount = 0;
+    for (final artifact
+        in _contentRepo.curriculum?.journalArtifacts ?? const []) {
+      final linkedScene = scenesByArtifactId[artifact.id];
+      final linkedCompleted = linkedScene != null &&
+          (completedProgressPairs
+                  .contains((linkedScene.chapterId, linkedScene.nodeIndex)) ||
+              completedNodes.contains(
+                  'chapter_${linkedScene.chapterId}_node_${linkedScene.nodeIndex}'));
+
+      final bossCompleted = completedProgressPairs
+              .contains((artifact.chapterId, 3)) ||
+          completedNodes.contains('chapter_${artifact.chapterId}_node_3');
+
+      final allFourNodesCompleted = [0, 1, 2, 3].every((n) =>
+          completedNodes.contains('chapter_${artifact.chapterId}_node_$n'));
+
+      final srsCompleted = srsCompletedChapters.contains(artifact.chapterId);
+
+      if (linkedCompleted ||
+          bossCompleted ||
+          allFourNodesCompleted ||
+          srsCompleted) {
+        final unlocked = await unlockJournalArtifact(
+          artifact.id,
+          artifact.chapterId,
+          artifact.actId,
+        );
+        if (unlocked) {
+          newlyUnlockedCount++;
+        }
+      }
+    }
+
+    return newlyUnlockedCount;
+  }
+
   Future<List<StoryJournalEntry>> getUnlockedJournalEntries() async {
+    await reconcileUnlockedJournalEntries();
     return _db.select(_db.storyJournalEntries).get();
   }
 

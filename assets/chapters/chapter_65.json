@@ -733,7 +733,19 @@
         "ทำการบ้าน",
         "ครับ"
       ],
-      "enph": "nak riiyan kam lang tham kaan baan khrap"
+      "enph": "nak riiyan kam lang tham kaan baan khrap",
+      "segment_czph": [
+        "nak rýjan",
+        "kam lang",
+        "tham kán bán",
+        "khrap"
+      ],
+      "segment_skph": [
+        "nak rýjan",
+        "kam lang",
+        "tham kán bán",
+        "khrap"
+      ]
     },
     {
       "id": "s_65_1",
@@ -750,7 +762,21 @@
         "คณิตศาสตร์",
         "ค่ะ"
       ],
-      "enph": "chan choop wichaa khanit saat kha"
+      "enph": "chan choop wichaa khanit saat kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "vičá",
+        "khanyt sát",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "vičá",
+        "khanyt sát",
+        "kha"
+      ]
     },
     {
       "id": "s_65_2",
@@ -767,7 +793,21 @@
         "โมง",
         "คะ"
       ],
-      "enph": "hoong samut pit kii moong kha"
+      "enph": "hoong samut pit kii moong kha",
+      "segment_czph": [
+        "hóng samut",
+        "pit",
+        "ký",
+        "móng",
+        "kha"
+      ],
+      "segment_skph": [
+        "hóng samut",
+        "pit",
+        "ký",
+        "móng",
+        "kha"
+      ]
     },
     {
       "id": "s_65_3",
@@ -784,7 +824,21 @@
         "ภาษาไทย",
         "ครับ"
       ],
-      "enph": "phrung nii mii soop phaasaa thai khrap"
+      "enph": "phrung nii mii soop phaasaa thai khrap",
+      "segment_czph": [
+        "phrung ný",
+        "mí",
+        "sóp",
+        "phásá thaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phrung ný",
+        "mí",
+        "sóp",
+        "phásá thaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_65_4",
@@ -799,7 +853,17 @@
         "ใจ",
         "ดีมาก"
       ],
-      "enph": "khruu prajam chan jai dii maak"
+      "enph": "khruu prajam chan jai dii maak",
+      "segment_czph": [
+        "khrú pradžam čan",
+        "džaj",
+        "dý mák"
+      ],
+      "segment_skph": [
+        "khrú pradžam čan",
+        "džaj",
+        "dý mák"
+      ]
     }
   ]
 }

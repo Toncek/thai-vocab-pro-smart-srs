@@ -612,7 +612,17 @@
         "ตัวนี้",
         "สีส้ม"
       ],
-      "enph": "suua tuua nii sii som"
+      "enph": "suua tuua nii sii som",
+      "segment_czph": [
+        "súa",
+        "túa ný",
+        "sí som"
+      ],
+      "segment_skph": [
+        "súa",
+        "túa ný",
+        "sí som"
+      ]
     },
     {
       "id": "s_19_1",
@@ -627,7 +637,17 @@
         "สีคราม",
         "สดใส"
       ],
-      "enph": "thoong faa sii khraam sot sai"
+      "enph": "thoong faa sii khraam sot sai",
+      "segment_czph": [
+        "thóng fá",
+        "sí khrám",
+        "sot saj"
+      ],
+      "segment_skph": [
+        "thóng fá",
+        "sí khrám",
+        "sot saj"
+      ]
     },
     {
       "id": "s_19_2",
@@ -642,7 +662,17 @@
         "คันนี้",
         "สีม่วง"
       ],
-      "enph": "rot khan nii sii muang"
+      "enph": "rot khan nii sii muang",
+      "segment_czph": [
+        "rot",
+        "khan ný",
+        "sí muang"
+      ],
+      "segment_skph": [
+        "rot",
+        "khan ný",
+        "sí muang"
+      ]
     },
     {
       "id": "s_19_3",
@@ -658,7 +688,19 @@
         "สวย",
         "มาก"
       ],
-      "enph": "dookmaai sii chomphuu suai maak"
+      "enph": "dookmaai sii chomphuu suai maak",
+      "segment_czph": [
+        "dókmáj",
+        "sí čomphú",
+        "suaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "dókmáj",
+        "sí čomphú",
+        "suaj",
+        "mák"
+      ]
     },
     {
       "id": "s_19_4",
@@ -674,7 +716,19 @@
         "หรือ",
         "สีเงิน"
       ],
-      "enph": "choop sii thoong ruu sii ngeen"
+      "enph": "choop sii thoong ruu sii ngeen",
+      "segment_czph": [
+        "čóp",
+        "sí thóng",
+        "rú",
+        "sí ngén"
+      ],
+      "segment_skph": [
+        "čóp",
+        "sí thóng",
+        "rú",
+        "sí ngén"
+      ]
     }
   ]
 }

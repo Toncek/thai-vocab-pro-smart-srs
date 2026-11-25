@@ -632,7 +632,25 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "nguu tuua nan mii phit antraai maak khrap"
+      "enph": "nguu tuua nan mii phit antraai maak khrap",
+      "segment_czph": [
+        "ngú",
+        "túa",
+        "nan",
+        "mí phyt",
+        "antráj",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "ngú",
+        "túa",
+        "nan",
+        "mí phyt",
+        "antráj",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_61_1",
@@ -650,7 +668,23 @@
         "สวนสัตว์",
         "ค่ะ"
       ],
-      "enph": "chan pai duu chaang thii suan sat kha"
+      "enph": "chan pai duu chaang thii suan sat kha",
+      "segment_czph": [
+        "čan",
+        "paj dú",
+        "čáng",
+        "thý",
+        "suan sat",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "paj dú",
+        "čáng",
+        "thý",
+        "suan sat",
+        "kha"
+      ]
     },
     {
       "id": "s_61_2",
@@ -666,7 +700,19 @@
         "เร็ว",
         "มาก"
       ],
-      "enph": "suua wing reu maak"
+      "enph": "suua wing reu maak",
+      "segment_czph": [
+        "súa",
+        "ving",
+        "reu",
+        "mák"
+      ],
+      "segment_skph": [
+        "súa",
+        "ving",
+        "reu",
+        "mák"
+      ]
     },
     {
       "id": "s_61_3",
@@ -684,7 +730,23 @@
         "พื้นทราย",
         "ครับ"
       ],
-      "enph": "tau khlaan chaa chaa bon phuun saai khrap"
+      "enph": "tau khlaan chaa chaa bon phuun saai khrap",
+      "segment_czph": [
+        "tau",
+        "khlán",
+        "čá čá",
+        "bon",
+        "phún sáj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tau",
+        "khlán",
+        "čá čá",
+        "bon",
+        "phún sáj",
+        "khrap"
+      ]
     },
     {
       "id": "s_61_4",
@@ -701,7 +763,21 @@
         "กล้วย",
         "ค่ะ"
       ],
-      "enph": "ling choop kin kluai kha"
+      "enph": "ling choop kin kluai kha",
+      "segment_czph": [
+        "ling",
+        "čóp",
+        "kyn",
+        "kluaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "lyng",
+        "čóp",
+        "kyn",
+        "kluaj",
+        "kha"
+      ]
     }
   ]
 }

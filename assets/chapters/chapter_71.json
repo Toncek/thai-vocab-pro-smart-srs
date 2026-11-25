@@ -934,7 +934,21 @@
         "ด้วย",
         "ครับ"
       ],
-      "enph": "krunaa khaat khem khat niraphai duuai khrap"
+      "enph": "krunaa khaat khem khat niraphai duuai khrap",
+      "segment_czph": [
+        "kruná",
+        "khát",
+        "khem khat nyraphaj",
+        "dúaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kruná",
+        "khát",
+        "khem khat nyraphaj",
+        "dúaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_71_1",
@@ -951,7 +965,21 @@
         "หน่อย",
         "ค่ะ"
       ],
-      "enph": "peet ee hai nooi kha"
+      "enph": "peet ee hai nooi kha",
+      "segment_czph": [
+        "pét",
+        "é",
+        "haj",
+        "nój",
+        "kha"
+      ],
+      "segment_skph": [
+        "pét",
+        "é",
+        "haj",
+        "nój",
+        "kha"
+      ]
     },
     {
       "id": "s_71_2",
@@ -967,7 +995,19 @@
         "นั่ง",
         "สบาย"
       ],
-      "enph": "bo lang kwaang nang sabaai"
+      "enph": "bo lang kwaang nang sabaai",
+      "segment_czph": [
+        "bo lang",
+        "kváng",
+        "nang",
+        "sabáj"
+      ],
+      "segment_skph": [
+        "bo lang",
+        "kváng",
+        "nang",
+        "sabáj"
+      ]
     },
     {
       "id": "s_71_3",
@@ -986,7 +1026,25 @@
         "ตรง",
         "ครับ"
       ],
-      "enph": "prap krajok moong lang hai trong khrap"
+      "enph": "prap krajok moong lang hai trong khrap",
+      "segment_czph": [
+        "prap",
+        "kradžok",
+        "móng",
+        "lang",
+        "haj",
+        "trong",
+        "khrap"
+      ],
+      "segment_skph": [
+        "prap",
+        "kradžok",
+        "móng",
+        "lang",
+        "haj",
+        "trong",
+        "khrap"
+      ]
     },
     {
       "id": "s_71_4",
@@ -1004,7 +1062,23 @@
         "มือดี",
         "ค่ะ"
       ],
-      "enph": "phuang maalai rot yon jap thanat muu dii kha"
+      "enph": "phuang maalai rot yon jap thanat muu dii kha",
+      "segment_czph": [
+        "phuang málaj",
+        "rot jon",
+        "džap",
+        "thanat",
+        "mú dý",
+        "kha"
+      ],
+      "segment_skph": [
+        "phuang málaj",
+        "rot jon",
+        "džap",
+        "thanat",
+        "mú dý",
+        "kha"
+      ]
     }
   ]
 }

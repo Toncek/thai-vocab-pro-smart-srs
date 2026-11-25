@@ -508,7 +508,17 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "raakhaa thau rai khrap"
+      "enph": "raakhaa thau rai khrap",
+      "segment_czph": [
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_9_1",
@@ -522,7 +532,15 @@
         "แพง",
         "มาก"
       ],
-      "enph": "pheeng maak"
+      "enph": "pheeng maak",
+      "segment_czph": [
+        "phéng",
+        "mák"
+      ],
+      "segment_skph": [
+        "phéng",
+        "mák"
+      ]
     },
     {
       "id": "s_9_2",
@@ -537,7 +555,17 @@
         "ได้",
         "ไหม"
       ],
-      "enph": "lot raakhaa dai mai"
+      "enph": "lot raakhaa dai mai",
+      "segment_czph": [
+        "lot rákhá",
+        "daj",
+        "maj"
+      ],
+      "segment_skph": [
+        "lot rákhá",
+        "daj",
+        "maj"
+      ]
     },
     {
       "id": "s_9_3",
@@ -551,7 +579,15 @@
         "อันนี้",
         "ถูก"
       ],
-      "enph": "an nii thuuk"
+      "enph": "an nii thuuk",
+      "segment_czph": [
+        "an ný",
+        "thúk"
+      ],
+      "segment_skph": [
+        "an ný",
+        "thúk"
+      ]
     },
     {
       "id": "s_9_4",
@@ -566,7 +602,17 @@
         "อยากได้",
         "กระเป๋า"
       ],
-      "enph": "chan yaak dai krapau"
+      "enph": "chan yaak dai krapau",
+      "segment_czph": [
+        "čan",
+        "ják daj",
+        "krapau"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják daj",
+        "krapau"
+      ]
     },
     {
       "id": "s_9_5",
@@ -582,7 +628,19 @@
         "ที่",
         "ตลาด"
       ],
-      "enph": "suu suua phaa thii talaat"
+      "enph": "suu suua phaa thii talaat",
+      "segment_czph": [
+        "sú",
+        "súa phá",
+        "thý",
+        "talát"
+      ],
+      "segment_skph": [
+        "sú",
+        "súa phá",
+        "thý",
+        "talát"
+      ]
     },
     {
       "id": "s_9_6",
@@ -596,7 +654,15 @@
         "รองเท้า",
         "สวย"
       ],
-      "enph": "roong thau suai"
+      "enph": "roong thau suai",
+      "segment_czph": [
+        "róng thau",
+        "suaj"
+      ],
+      "segment_skph": [
+        "róng thau",
+        "suaj"
+      ]
     },
     {
       "id": "s_9_7",
@@ -611,7 +677,17 @@
         "เงิน",
         "ที่ไหน"
       ],
-      "enph": "jaai ngeen thii nai"
+      "enph": "jaai ngeen thii nai",
+      "segment_czph": [
+        "džáj",
+        "ngén",
+        "thý naj"
+      ],
+      "segment_skph": [
+        "džáj",
+        "ngén",
+        "thý naj"
+      ]
     },
     {
       "id": "s_9_8",
@@ -626,7 +702,17 @@
         "ร้อย",
         "บาท"
       ],
-      "enph": "mii ngeen rooi baat"
+      "enph": "mii ngeen rooi baat",
+      "segment_czph": [
+        "mí ngén",
+        "rój",
+        "bát"
+      ],
+      "segment_skph": [
+        "mí ngén",
+        "rój",
+        "bát"
+      ]
     },
     {
       "id": "s_9_9",
@@ -640,7 +726,15 @@
         "ขายดี",
         "ไหม"
       ],
-      "enph": "khaai dii mai"
+      "enph": "khaai dii mai",
+      "segment_czph": [
+        "kháj dý",
+        "maj"
+      ],
+      "segment_skph": [
+        "kháj dý",
+        "maj"
+      ]
     }
   ]
 }

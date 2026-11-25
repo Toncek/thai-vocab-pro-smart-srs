@@ -814,7 +814,21 @@
         "ใหม่",
         "ค่ะ"
       ],
-      "enph": "chan toong kaan peet banchii mai kha"
+      "enph": "chan toong kaan peet banchii mai kha",
+      "segment_czph": [
+        "čan",
+        "tóng kán",
+        "pét bančí",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "tóng kán",
+        "pét bančí",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_67_1",
@@ -830,7 +844,19 @@
         "ข้างนอก",
         "ครับ"
       ],
-      "enph": "tuu ee thii em yuu khaang nook khrap"
+      "enph": "tuu ee thii em yuu khaang nook khrap",
+      "segment_czph": [
+        "tú é thý em",
+        "jú",
+        "kháng nók",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tú é thý em",
+        "jú",
+        "kháng nók",
+        "khrap"
+      ]
     },
     {
       "id": "s_67_2",
@@ -848,7 +874,23 @@
         "บาท",
         "นะคะ"
       ],
-      "enph": "khoo thoon ngeen soong phan baat na kha"
+      "enph": "khoo thoon ngeen soong phan baat na kha",
+      "segment_czph": [
+        "khó",
+        "thón ngén",
+        "sóng",
+        "phan",
+        "bát",
+        "na kha"
+      ],
+      "segment_skph": [
+        "khó",
+        "thón ngén",
+        "sóng",
+        "phan",
+        "bát",
+        "na kha"
+      ]
     },
     {
       "id": "s_67_3",
@@ -864,7 +906,19 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "atraa leek pliiyan wan nii thau rai khrap"
+      "enph": "atraa leek pliiyan wan nii thau rai khrap",
+      "segment_czph": [
+        "atrá lék plíjan",
+        "van ný",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "atrá lék plýjan",
+        "van ný",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_67_4",
@@ -880,7 +934,19 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "rap bat khreedit mai kha"
+      "enph": "rap bat khreedit mai kha",
+      "segment_czph": [
+        "rap",
+        "bat khrédyt",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "rap",
+        "bat khrédyt",
+        "maj",
+        "kha"
+      ]
     }
   ]
 }

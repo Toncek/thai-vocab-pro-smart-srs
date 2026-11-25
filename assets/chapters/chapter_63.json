@@ -686,7 +686,21 @@
         "ด้วย",
         "ครับ"
       ],
-      "enph": "nok kaeeu phuut dai duuai khrap"
+      "enph": "nok kaeeu phuut dai duuai khrap",
+      "segment_czph": [
+        "nok kaéu",
+        "phút",
+        "daj",
+        "dúaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "nok kaéu",
+        "phút",
+        "daj",
+        "dúaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_63_1",
@@ -705,7 +719,25 @@
         "คนแปลกหน้า",
         "ค่ะ"
       ],
-      "enph": "sunak khoong chan choop hau khon pleek naa kha"
+      "enph": "sunak khoong chan choop hau khon pleek naa kha",
+      "segment_czph": [
+        "sunak",
+        "khóng",
+        "čan",
+        "čóp",
+        "hau",
+        "khon plék ná",
+        "kha"
+      ],
+      "segment_skph": [
+        "sunak",
+        "khóng",
+        "čan",
+        "čóp",
+        "hau",
+        "khon plék ná",
+        "kha"
+      ]
     },
     {
       "id": "s_63_2",
@@ -722,7 +754,21 @@
         "บน",
         "โซฟา"
       ],
-      "enph": "maeeu choop noon bon soofaa"
+      "enph": "maeeu choop noon bon soofaa",
+      "segment_czph": [
+        "maéu",
+        "čóp",
+        "nón",
+        "bon",
+        "sófá"
+      ],
+      "segment_skph": [
+        "maéu",
+        "čóp",
+        "nón",
+        "bon",
+        "sófá"
+      ]
     },
     {
       "id": "s_63_3",
@@ -739,7 +785,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "nok krajook theet wing reu maak khrap"
+      "enph": "nok krajook theet wing reu maak khrap",
+      "segment_czph": [
+        "nok kradžók thét",
+        "ving",
+        "reu",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "nok kradžók thét",
+        "ving",
+        "reu",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_63_4",
@@ -756,7 +816,21 @@
         "กัน",
         "ค่ะ"
       ],
-      "enph": "loomaa waai naam len kan kha"
+      "enph": "loomaa waai naam len kan kha",
+      "segment_czph": [
+        "lómá",
+        "váj nám",
+        "len",
+        "kan",
+        "kha"
+      ],
+      "segment_skph": [
+        "lómá",
+        "váj nám",
+        "len",
+        "kan",
+        "kha"
+      ]
     }
   ]
 }

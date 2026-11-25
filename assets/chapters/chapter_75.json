@@ -591,7 +591,23 @@
         "ทวีปเอเชีย",
         "ครับ"
       ],
-      "enph": "pratheet thai yuu nai thwiip eechiiya khrap"
+      "enph": "pratheet thai yuu nai thwiip eechiiya khrap",
+      "segment_czph": [
+        "prathét",
+        "thaj",
+        "jú",
+        "naj",
+        "thvíp éčíja",
+        "khrap"
+      ],
+      "segment_skph": [
+        "prathét",
+        "thaj",
+        "jú",
+        "naj",
+        "thvíp éčíja",
+        "khrap"
+      ]
     },
     {
       "id": "s_75_1",
@@ -608,7 +624,21 @@
         "ภูเขา",
         "ค่ะ"
       ],
-      "enph": "pheen thii book thaang pai phuukhao kha"
+      "enph": "pheen thii book thaang pai phuukhao kha",
+      "segment_czph": [
+        "phén thý",
+        "bók tháng",
+        "paj",
+        "phúkhao",
+        "kha"
+      ],
+      "segment_skph": [
+        "phén thý",
+        "bók tháng",
+        "paj",
+        "phúkhao",
+        "kha"
+      ]
     },
     {
       "id": "s_75_2",
@@ -625,7 +655,21 @@
         "ยาว",
         "มาก"
       ],
-      "enph": "mee naam saai nii yaau maak"
+      "enph": "mee naam saai nii yaau maak",
+      "segment_czph": [
+        "mé nám",
+        "sáj",
+        "ný",
+        "jáu",
+        "mák"
+      ],
+      "segment_skph": [
+        "mé nám",
+        "sáj",
+        "ný",
+        "jáu",
+        "mák"
+      ]
     },
     {
       "id": "s_75_3",
@@ -643,7 +687,23 @@
         "ฤดูร้อน",
         "ครับ"
       ],
-      "enph": "thalee suai ngaam maak nai ruduu roon khrap"
+      "enph": "thalee suai ngaam maak nai ruduu roon khrap",
+      "segment_czph": [
+        "thalé",
+        "suaj ngám",
+        "mák",
+        "naj",
+        "rudú rón",
+        "khrap"
+      ],
+      "segment_skph": [
+        "thalé",
+        "suaj ngám",
+        "mák",
+        "naj",
+        "rudú rón",
+        "khrap"
+      ]
     },
     {
       "id": "s_75_4",
@@ -662,7 +722,25 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "ko nii mii nak thoong thiiyau yeea maak kha"
+      "enph": "ko nii mii nak thoong thiiyau yeea maak kha",
+      "segment_czph": [
+        "ko",
+        "ný",
+        "mí",
+        "nak thóng thýjau",
+        "jéa",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "ko",
+        "ný",
+        "mí",
+        "nak thóng thýjau",
+        "jéa",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

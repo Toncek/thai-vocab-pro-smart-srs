@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/srs_service.dart';
+import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/streak_service.dart';
 import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/services/language_provider.dart';
@@ -464,6 +465,8 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     if (_pendingDeleted.isNotEmpty) {
       await repo.deleteProgressForWordIds(_pendingDeleted.toList());
     }
+
+    await ref.read(storyServiceProvider).reconcileUnlockedJournalEntries();
 
     _pendingProgress.clear();
     _pendingHidden.clear();

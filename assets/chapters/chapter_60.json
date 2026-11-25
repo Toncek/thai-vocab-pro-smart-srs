@@ -622,7 +622,29 @@
         "นะ",
         "ครับ"
       ],
-      "enph": "toong kin yaa kee akseep hai mot na khrap"
+      "enph": "toong kin yaa kee akseep hai mot na khrap",
+      "segment_czph": [
+        "tóng",
+        "kyn",
+        "já",
+        "ké",
+        "aksép",
+        "haj",
+        "mot",
+        "na",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tóng",
+        "kyn",
+        "já",
+        "ké",
+        "aksép",
+        "haj",
+        "mot",
+        "na",
+        "khrap"
+      ]
     },
     {
       "id": "s_60_1",
@@ -638,7 +660,19 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "mii yaa kee puat mai kha"
+      "enph": "mii yaa kee puat mai kha",
+      "segment_czph": [
+        "mí",
+        "já ké puat",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "mí",
+        "já ké puat",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_60_2",
@@ -656,7 +690,23 @@
         "สอง",
         "ครั้ง"
       ],
-      "enph": "thaa yaa nii wan la soong khrang"
+      "enph": "thaa yaa nii wan la soong khrang",
+      "segment_czph": [
+        "thá já",
+        "ný",
+        "van",
+        "la",
+        "sóng",
+        "khrang"
+      ],
+      "segment_skph": [
+        "thá já",
+        "ný",
+        "van",
+        "la",
+        "sóng",
+        "khrang"
+      ]
     },
     {
       "id": "s_60_3",
@@ -674,7 +724,23 @@
         "อาหารเช้า",
         "ค่ะ"
       ],
-      "enph": "yaa nii kin koon aahaan chaao kha"
+      "enph": "yaa nii kin koon aahaan chaao kha",
+      "segment_czph": [
+        "já",
+        "ný",
+        "kyn",
+        "kón",
+        "áhán čáo",
+        "kha"
+      ],
+      "segment_skph": [
+        "já",
+        "ný",
+        "kyn",
+        "kón",
+        "áhán čáo",
+        "kha"
+      ]
     },
     {
       "id": "s_60_4",
@@ -690,7 +756,19 @@
         "ตรงไหน",
         "ครับ"
       ],
-      "enph": "raan khaai yaa yuu trong nai khrap"
+      "enph": "raan khaai yaa yuu trong nai khrap",
+      "segment_czph": [
+        "rán kháj já",
+        "jú",
+        "trong naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rán kháj já",
+        "jú",
+        "trong naj",
+        "khrap"
+      ]
     }
   ]
 }

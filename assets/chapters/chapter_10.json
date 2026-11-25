@@ -548,7 +548,17 @@
         "อากาศ",
         "ร้อน"
       ],
-      "enph": "wan nii aakaat roon"
+      "enph": "wan nii aakaat roon",
+      "segment_czph": [
+        "van ný",
+        "ákát",
+        "rón"
+      ],
+      "segment_skph": [
+        "van ný",
+        "ákát",
+        "rón"
+      ]
     },
     {
       "id": "s_10_1",
@@ -562,7 +572,15 @@
         "ฝนตก",
         "ไหม"
       ],
-      "enph": "fon tok mai"
+      "enph": "fon tok mai",
+      "segment_czph": [
+        "fon tok",
+        "maj"
+      ],
+      "segment_skph": [
+        "fon tok",
+        "maj"
+      ]
     },
     {
       "id": "s_10_2",
@@ -576,7 +594,15 @@
         "พรุ่งนี้",
         "หนาว"
       ],
-      "enph": "phrung nii naau"
+      "enph": "phrung nii naau",
+      "segment_czph": [
+        "phrung ný",
+        "náu"
+      ],
+      "segment_skph": [
+        "phrung ný",
+        "náu"
+      ]
     },
     {
       "id": "s_10_3",
@@ -590,7 +616,15 @@
         "ลมแรง",
         "มาก"
       ],
-      "enph": "lom reeng maak"
+      "enph": "lom reeng maak",
+      "segment_czph": [
+        "lom réng",
+        "mák"
+      ],
+      "segment_skph": [
+        "lom réng",
+        "mák"
+      ]
     },
     {
       "id": "s_10_4",
@@ -604,7 +638,15 @@
         "ไปเที่ยว",
         "ทะเล"
       ],
-      "enph": "pai thiiyau thalee"
+      "enph": "pai thiiyau thalee",
+      "segment_czph": [
+        "paj thýjau",
+        "thalé"
+      ],
+      "segment_skph": [
+        "paj thýjau",
+        "thalé"
+      ]
     },
     {
       "id": "s_10_5",
@@ -619,7 +661,17 @@
         "สวย",
         "มาก"
       ],
-      "enph": "phuukhao suai maak"
+      "enph": "phuukhao suai maak",
+      "segment_czph": [
+        "phúkhao",
+        "suaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "phúkhao",
+        "suaj",
+        "mák"
+      ]
     },
     {
       "id": "s_10_6",
@@ -633,7 +685,15 @@
         "แดด",
         "ร้อน"
       ],
-      "enph": "deet roon"
+      "enph": "deet roon",
+      "segment_czph": [
+        "dét",
+        "rón"
+      ],
+      "segment_skph": [
+        "dét",
+        "rón"
+      ]
     },
     {
       "id": "s_10_7",
@@ -647,7 +707,15 @@
         "ดอกไม้",
         "สีแดง"
       ],
-      "enph": "dookmaai sii deeng"
+      "enph": "dookmaai sii deeng",
+      "segment_czph": [
+        "dókmáj",
+        "sí déng"
+      ],
+      "segment_skph": [
+        "dókmáj",
+        "sí déng"
+      ]
     },
     {
       "id": "s_10_8",
@@ -661,7 +729,15 @@
         "ท้องฟ้า",
         "สวย"
       ],
-      "enph": "thoong faa suai"
+      "enph": "thoong faa suai",
+      "segment_czph": [
+        "thóng fá",
+        "suaj"
+      ],
+      "segment_skph": [
+        "thóng fá",
+        "suaj"
+      ]
     },
     {
       "id": "s_10_9",
@@ -676,7 +752,17 @@
         "เยอะ",
         "มาก"
       ],
-      "enph": "daau yeea maak"
+      "enph": "daau yeea maak",
+      "segment_czph": [
+        "dáu",
+        "jéa",
+        "mák"
+      ],
+      "segment_skph": [
+        "dáu",
+        "jéa",
+        "mák"
+      ]
     }
   ]
 }

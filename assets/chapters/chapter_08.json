@@ -476,7 +476,17 @@
         "เจ็บ",
         "หัว"
       ],
-      "enph": "phom jep huua"
+      "enph": "phom jep huua",
+      "segment_czph": [
+        "phom",
+        "džep",
+        "húa"
+      ],
+      "segment_skph": [
+        "phom",
+        "džep",
+        "húa"
+      ]
     },
     {
       "id": "s_8_1",
@@ -490,7 +500,15 @@
         "ฉัน",
         "ป่วย"
       ],
-      "enph": "chan puai"
+      "enph": "chan puai",
+      "segment_czph": [
+        "čan",
+        "puaj"
+      ],
+      "segment_skph": [
+        "čan",
+        "puaj"
+      ]
     },
     {
       "id": "s_8_2",
@@ -504,7 +522,15 @@
         "ไปหา",
         "หมอ"
       ],
-      "enph": "pai haa moo"
+      "enph": "pai haa moo",
+      "segment_czph": [
+        "paj há",
+        "mó"
+      ],
+      "segment_skph": [
+        "paj há",
+        "mó"
+      ]
     },
     {
       "id": "s_8_3",
@@ -519,7 +545,17 @@
         "อยู่",
         "ไหน"
       ],
-      "enph": "roong phayaabaan yuu nai"
+      "enph": "roong phayaabaan yuu nai",
+      "segment_czph": [
+        "róng phajábán",
+        "jú",
+        "naj"
+      ],
+      "segment_skph": [
+        "róng phajábán",
+        "jú",
+        "naj"
+      ]
     },
     {
       "id": "s_8_4",
@@ -533,7 +569,15 @@
         "กิน",
         "ยา"
       ],
-      "enph": "kin yaa"
+      "enph": "kin yaa",
+      "segment_czph": [
+        "kyn",
+        "já"
+      ],
+      "segment_skph": [
+        "kyn",
+        "já"
+      ]
     },
     {
       "id": "s_8_5",
@@ -548,7 +592,17 @@
         "ของ",
         "เขา"
       ],
-      "enph": "taa khoong khau"
+      "enph": "taa khoong khau",
+      "segment_czph": [
+        "tá",
+        "khóng",
+        "khau"
+      ],
+      "segment_skph": [
+        "tá",
+        "khóng",
+        "khau"
+      ]
     },
     {
       "id": "s_8_6",
@@ -562,7 +616,15 @@
         "เจ็บ",
         "ฟัน"
       ],
-      "enph": "jep fan"
+      "enph": "jep fan",
+      "segment_czph": [
+        "džep",
+        "fan"
+      ],
+      "segment_skph": [
+        "džep",
+        "fan"
+      ]
     },
     {
       "id": "s_8_7",
@@ -577,7 +639,17 @@
         "เหนื่อย",
         "มาก"
       ],
-      "enph": "phom nuuai maak"
+      "enph": "phom nuuai maak",
+      "segment_czph": [
+        "phom",
+        "núaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "phom",
+        "núaj",
+        "mák"
+      ]
     },
     {
       "id": "s_8_8",
@@ -591,7 +663,15 @@
         "พักผ่อน",
         "หน่อย"
       ],
-      "enph": "phak phoon nooi"
+      "enph": "phak phoon nooi",
+      "segment_czph": [
+        "phak phón",
+        "nój"
+      ],
+      "segment_skph": [
+        "phak phón",
+        "nój"
+      ]
     },
     {
       "id": "s_8_9",
@@ -605,7 +685,15 @@
         "ดีขึ้น",
         "ไหม"
       ],
-      "enph": "dii khun mai"
+      "enph": "dii khun mai",
+      "segment_czph": [
+        "dý khun",
+        "maj"
+      ],
+      "segment_skph": [
+        "dý khun",
+        "maj"
+      ]
     }
   ]
 }

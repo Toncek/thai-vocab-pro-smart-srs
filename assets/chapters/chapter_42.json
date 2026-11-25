@@ -655,7 +655,23 @@
         "สุก",
         "ค่ะ"
       ],
-      "enph": "chan choop kin mamuang suk kha"
+      "enph": "chan choop kin mamuang suk kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "mamuang",
+        "suk",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "mamuang",
+        "suk",
+        "kha"
+      ]
     },
     {
       "id": "s_42_1",
@@ -674,7 +690,25 @@
         "รสชาติ",
         "อร่อย"
       ],
-      "enph": "thuriyan mii klin reeng tee rot chaati arooi"
+      "enph": "thuriyan mii klin reeng tee rot chaati arooi",
+      "segment_czph": [
+        "thuryjan",
+        "mí",
+        "klin",
+        "réng",
+        "té",
+        "rot čáty",
+        "arój"
+      ],
+      "segment_skph": [
+        "thuryjan",
+        "mí",
+        "klyn",
+        "réng",
+        "té",
+        "rot čáty",
+        "arój"
+      ]
     },
     {
       "id": "s_42_2",
@@ -692,7 +726,23 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "kluai wii nii raakhaa thau rai khrap"
+      "enph": "kluai wii nii raakhaa thau rai khrap",
+      "segment_czph": [
+        "kluaj",
+        "ví",
+        "ný",
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kluaj",
+        "ví",
+        "ný",
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_42_3",
@@ -710,7 +760,23 @@
         "ชื่นใจ",
         "ค่ะ"
       ],
-      "enph": "naam som khan sot sot duum leeu chuun jai kha"
+      "enph": "naam som khan sot sot duum leeu chuun jai kha",
+      "segment_czph": [
+        "nám som khan",
+        "sot sot",
+        "dúm",
+        "léu",
+        "čún džaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "nám som khan",
+        "sot sot",
+        "dúm",
+        "léu",
+        "čún džaj",
+        "kha"
+      ]
     },
     {
       "id": "s_42_4",
@@ -728,7 +794,23 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "teengmoo luuk yai naa kin maak khrap"
+      "enph": "teengmoo luuk yai naa kin maak khrap",
+      "segment_czph": [
+        "téngmó",
+        "lúk",
+        "jaj",
+        "ná kyn",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "téngmó",
+        "lúk",
+        "jaj",
+        "ná kyn",
+        "mák",
+        "khrap"
+      ]
     }
   ]
 }

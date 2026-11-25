@@ -447,7 +447,23 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "baan khoong khau suai maak khrap"
+      "enph": "baan khoong khau suai maak khrap",
+      "segment_czph": [
+        "bán",
+        "khóng",
+        "khau",
+        "suaj",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "bán",
+        "khóng",
+        "khau",
+        "suaj",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_15_1",
@@ -464,7 +480,21 @@
         "อร่อย",
         "ที่สุด"
       ],
-      "enph": "aahaan raan nii arooi thii sut"
+      "enph": "aahaan raan nii arooi thii sut",
+      "segment_czph": [
+        "áhán",
+        "rán",
+        "ný",
+        "arój",
+        "thý sut"
+      ],
+      "segment_skph": [
+        "áhán",
+        "rán",
+        "ný",
+        "arój",
+        "thý sut"
+      ]
     },
     {
       "id": "s_15_2",
@@ -481,7 +511,21 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "wan nii aakaat roon maak kha"
+      "enph": "wan nii aakaat roon maak kha",
+      "segment_czph": [
+        "van ný",
+        "ákát",
+        "rón",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "van ný",
+        "ákát",
+        "rón",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_15_3",
@@ -498,7 +542,21 @@
         "น่ารัก",
         "จัง"
       ],
-      "enph": "maeeu tuua nan naa rak jang"
+      "enph": "maeeu tuua nan naa rak jang",
+      "segment_czph": [
+        "maéu",
+        "túa",
+        "nan",
+        "ná rak",
+        "džang"
+      ],
+      "segment_skph": [
+        "maéu",
+        "túa",
+        "nan",
+        "ná rak",
+        "džang"
+      ]
     },
     {
       "id": "s_15_4",
@@ -516,7 +574,23 @@
         "เกินไป",
         "ครับ"
       ],
-      "enph": "krapau bai nii raakhaa pheeng keen pai khrap"
+      "enph": "krapau bai nii raakhaa pheeng keen pai khrap",
+      "segment_czph": [
+        "krapau",
+        "baj",
+        "ný",
+        "rákhá phéng",
+        "kén paj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "krapau",
+        "baj",
+        "ný",
+        "rákhá phéng",
+        "kén paj",
+        "khrap"
+      ]
     }
   ]
 }

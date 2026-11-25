@@ -12,6 +12,7 @@ import 'package:thajcina/models/study_workload.dart';
 import 'package:thajcina/services/onboarding_service.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
+import 'package:thajcina/services/story_service.dart';
 import 'dart:async';
 
 import 'package:thajcina/ui/theme/app_theme.dart';
@@ -52,9 +53,9 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
 
       // Reload story curriculum
       await ref.read(storyContentRepositoryProvider).load();
+      await ref.read(storyServiceProvider).reconcileUnlockedJournalEntries();
 
       // Invalidate relevant providers to force fresh UI data
-      ref.invalidate(storyContentRepositoryProvider);
       ref.invalidate(homeChaptersProvider);
       ref.invalidate(scriptModulesProvider);
       ref.invalidate(selectedChaptersStatsProvider);
@@ -642,6 +643,8 @@ enum MascotState {
   idle,
   blink,
   bow,
+  thinking,
+  talking,
   rare,
   secret,
   themeLight,
@@ -715,6 +718,12 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
           _animController.reset();
         }
       });
+    } else if (_tapCount == 4) {
+      _setStateWithTimeout(
+          MascotState.talking, const Duration(milliseconds: 600));
+    } else if (_tapCount == 3) {
+      _setStateWithTimeout(
+          MascotState.thinking, const Duration(milliseconds: 600));
     } else if (_tapCount == 2) {
       _setStateWithTimeout(MascotState.bow, const Duration(milliseconds: 500));
     } else {
@@ -760,29 +769,40 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
       case MascotState.bow:
         imagePath = 'assets/mascot/bow.png';
         break;
+      case MascotState.thinking:
+        imagePath = 'assets/mascot/thinking.png';
+        break;
+      case MascotState.talking:
+        imagePath = 'assets/mascot/talking.png';
+        break;
       case MascotState.rare:
       case MascotState.secret:
+        imagePath = 'assets/mascot/rare.png';
+        break;
       case MascotState.themeLight:
         imagePath = 'assets/mascot/rare.png';
-        if (_state == MascotState.themeLight) scale = 1.2;
+        scale = 1.15;
         break;
       case MascotState.themeDark:
-        imagePath = 'assets/mascot/blink.png';
-        opacity = 0.6;
-        offset = const Offset(0, 0.1);
+        imagePath = 'assets/mascot/sleeping.png';
+        opacity = 0.95;
+        offset = const Offset(0, 0.05);
         break;
       case MascotState.themeSystem:
-        imagePath = 'assets/mascot/idle.png';
-        scale = 1.1;
+        imagePath = 'assets/mascot/talking.png';
+        scale = 1.08;
         break;
     }
 
-    Widget mascotImage = Image.asset(
-      imagePath,
-      width: 64,
-      height: 64,
-      color: context.themePrimary,
-      gaplessPlayback: true,
+    Widget mascotImage = ClipOval(
+      child: Image.asset(
+        imagePath,
+        width: 84,
+        height: 84,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        filterQuality: FilterQuality.medium,
+      ),
     );
 
     if (_state == MascotState.secret) {
@@ -816,7 +836,7 @@ class _InteractiveMascotState extends ConsumerState<_InteractiveMascot>
       child: Container(
         width: 104,
         height: 104,
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           color: Theme.of(context).brightness == Brightness.light
               ? const Color(0xFFFEF3C7)

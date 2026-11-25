@@ -498,7 +498,21 @@
         "อยู่",
         "ค่ะ"
       ],
-      "enph": "chan chau aphaatmen yuu kha"
+      "enph": "chan chau aphaatmen yuu kha",
+      "segment_czph": [
+        "čan",
+        "čau",
+        "aphátmen",
+        "jú",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čau",
+        "aphátmen",
+        "jú",
+        "kha"
+      ]
     },
     {
       "id": "s_28_1",
@@ -517,7 +531,25 @@
         "ห้า",
         "ครับ"
       ],
-      "enph": "hoong phak khoong chan yuu chan haa khrap"
+      "enph": "hoong phak khoong chan yuu chan haa khrap",
+      "segment_czph": [
+        "hóng phak",
+        "khóng",
+        "čan",
+        "jú",
+        "čan",
+        "há",
+        "khrap"
+      ],
+      "segment_skph": [
+        "hóng phak",
+        "khóng",
+        "čan",
+        "jú",
+        "čan",
+        "há",
+        "khrap"
+      ]
     },
     {
       "id": "s_28_2",
@@ -535,7 +567,23 @@
         "เสีย",
         "บ่อย"
       ],
-      "enph": "lip nai tuk nii siiya booi"
+      "enph": "lip nai tuk nii siiya booi",
+      "segment_czph": [
+        "lip",
+        "naj",
+        "tuk",
+        "ný",
+        "síja",
+        "bój"
+      ],
+      "segment_skph": [
+        "lyp",
+        "naj",
+        "tuk",
+        "ný",
+        "síja",
+        "bój"
+      ]
     },
     {
       "id": "s_28_3",
@@ -553,7 +601,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "rabiiyang hoong chan kwaang maak kha"
+      "enph": "rabiiyang hoong chan kwaang maak kha",
+      "segment_czph": [
+        "rabíjang",
+        "hóng",
+        "čan",
+        "kváng",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "rabíjang",
+        "hóng",
+        "čan",
+        "kváng",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_28_4",
@@ -571,7 +635,23 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "khaa chau hoong duuan la thau rai khrap"
+      "enph": "khaa chau hoong duuan la thau rai khrap",
+      "segment_czph": [
+        "khá čau",
+        "hóng",
+        "dúan",
+        "la",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khá čau",
+        "hóng",
+        "dúan",
+        "la",
+        "thau raj",
+        "khrap"
+      ]
     }
   ]
 }

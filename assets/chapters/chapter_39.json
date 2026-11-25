@@ -742,7 +742,21 @@
         "เลย",
         "ครับ"
       ],
-      "enph": "wan nii aakaat dii maak loeei khrap"
+      "enph": "wan nii aakaat dii maak loeei khrap",
+      "segment_czph": [
+        "van ný",
+        "ákát",
+        "dý mák",
+        "loéj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "van ný",
+        "ákát",
+        "dý mák",
+        "loéj",
+        "khrap"
+      ]
     },
     {
       "id": "s_39_1",
@@ -758,7 +772,19 @@
         "มาก",
         "เมื่อคืนนี้"
       ],
-      "enph": "fon tok nak maak muua khuun nii"
+      "enph": "fon tok nak maak muua khuun nii",
+      "segment_czph": [
+        "fon",
+        "tok nak",
+        "mák",
+        "múa khún ný"
+      ],
+      "segment_skph": [
+        "fon",
+        "tok nak",
+        "mák",
+        "múa khún ný"
+      ]
     },
     {
       "id": "s_39_2",
@@ -776,7 +802,23 @@
         "หนาว",
         "ค่ะ"
       ],
-      "enph": "chan mai choop aakaat naau kha"
+      "enph": "chan mai choop aakaat naau kha",
+      "segment_czph": [
+        "čan",
+        "maj",
+        "čóp",
+        "ákát",
+        "náu",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "maj",
+        "čóp",
+        "ákát",
+        "náu",
+        "kha"
+      ]
     },
     {
       "id": "s_39_3",
@@ -792,7 +834,19 @@
         "จัด",
         "ตอนบ่าย"
       ],
-      "enph": "deet roon jat toon baai"
+      "enph": "deet roon jat toon baai",
+      "segment_czph": [
+        "dét",
+        "rón",
+        "džat",
+        "tón báj"
+      ],
+      "segment_skph": [
+        "dét",
+        "rón",
+        "džat",
+        "tón báj"
+      ]
     },
     {
       "id": "s_39_4",
@@ -810,7 +864,23 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "mii phaayu phat reeng maak khrap"
+      "enph": "mii phaayu phat reeng maak khrap",
+      "segment_czph": [
+        "mí",
+        "pháju",
+        "phat",
+        "réng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "mí",
+        "pháju",
+        "phat",
+        "réng",
+        "mák",
+        "khrap"
+      ]
     }
   ]
 }

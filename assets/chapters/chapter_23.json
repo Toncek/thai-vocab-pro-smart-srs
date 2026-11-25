@@ -230,7 +230,21 @@
         "แบบนี้",
         "ครับ"
       ],
-      "enph": "sa ra aa khiiyan beep nii khrap"
+      "enph": "sa ra aa khiiyan beep nii khrap",
+      "segment_czph": [
+        "sa ra",
+        "á",
+        "khýjan",
+        "bép ný",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sa ra",
+        "á",
+        "khýjan",
+        "bép ný",
+        "khrap"
+      ]
     },
     {
       "id": "s_23_1",
@@ -248,7 +262,23 @@
         "พยัญชนะ",
         "ค่ะ"
       ],
-      "enph": "sa ra ii yuu bon phayanchana kha"
+      "enph": "sa ra ii yuu bon phayanchana kha",
+      "segment_czph": [
+        "sa ra",
+        "í",
+        "jú",
+        "bon",
+        "phajančana",
+        "kha"
+      ],
+      "segment_skph": [
+        "sa ra",
+        "í",
+        "jú",
+        "bon",
+        "phajančana",
+        "kha"
+      ]
     },
     {
       "id": "s_23_2",
@@ -265,7 +295,21 @@
         "อะไร",
         "ครับ"
       ],
-      "enph": "nii khuu sa ra a rai khrap"
+      "enph": "nii khuu sa ra a rai khrap",
+      "segment_czph": [
+        "ný",
+        "khú",
+        "sa ra",
+        "a raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "ný",
+        "khú",
+        "sa ra",
+        "a raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_23_3",
@@ -283,7 +327,23 @@
         "หลาย",
         "ตัว"
       ],
-      "enph": "sa ra nai phaasaa thai mii laai tuua"
+      "enph": "sa ra nai phaasaa thai mii laai tuua",
+      "segment_czph": [
+        "sa ra",
+        "naj",
+        "phásá thaj",
+        "mí",
+        "láj",
+        "túa"
+      ],
+      "segment_skph": [
+        "sa ra",
+        "naj",
+        "phásá thaj",
+        "mí",
+        "láj",
+        "túa"
+      ]
     },
     {
       "id": "s_23_4",
@@ -302,7 +362,25 @@
         "แล้ว",
         "ค่ะ"
       ],
-      "enph": "chan jam sa ra dai mot leeu kha"
+      "enph": "chan jam sa ra dai mot leeu kha",
+      "segment_czph": [
+        "čan",
+        "džam",
+        "sa ra",
+        "daj",
+        "mot",
+        "léu",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "džam",
+        "sa ra",
+        "daj",
+        "mot",
+        "léu",
+        "kha"
+      ]
     }
   ]
 }

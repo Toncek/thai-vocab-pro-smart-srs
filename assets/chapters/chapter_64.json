@@ -671,7 +671,23 @@
         "สะพาน",
         "ครับ"
       ],
-      "enph": "khau pen witsawakoon saang saphaan khrap"
+      "enph": "khau pen witsawakoon saang saphaan khrap",
+      "segment_czph": [
+        "khau",
+        "pen",
+        "vitsavakón",
+        "sáng",
+        "saphán",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "pen",
+        "vitsavakón",
+        "sáng",
+        "saphán",
+        "khrap"
+      ]
     },
     {
       "id": "s_64_1",
@@ -691,7 +707,27 @@
         "คนไข้",
         "ค่ะ"
       ],
-      "enph": "chan yaak pen moo phuua raksaa khon khai kha"
+      "enph": "chan yaak pen moo phuua raksaa khon khai kha",
+      "segment_czph": [
+        "čan",
+        "ják",
+        "pen",
+        "mó",
+        "phúa",
+        "raksá",
+        "khon khaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják",
+        "pen",
+        "mó",
+        "phúa",
+        "raksá",
+        "khon khaj",
+        "kha"
+      ]
     },
     {
       "id": "s_64_2",
@@ -708,7 +744,21 @@
         "อย่าง",
         "ดี"
       ],
-      "enph": "phayaabaan duulee phuu puai yaang dii"
+      "enph": "phayaabaan duulee phuu puai yaang dii",
+      "segment_czph": [
+        "phajábán",
+        "dúlé",
+        "phú puaj",
+        "jáng",
+        "dý"
+      ],
+      "segment_skph": [
+        "phajábán",
+        "dúlé",
+        "phú puaj",
+        "jáng",
+        "dý"
+      ]
     },
     {
       "id": "s_64_3",
@@ -724,7 +774,19 @@
         "โจรผู้ร้าย",
         "ครับ"
       ],
-      "enph": "tamruat jap joon phuu raai khrap"
+      "enph": "tamruat jap joon phuu raai khrap",
+      "segment_czph": [
+        "tamruat",
+        "džap",
+        "džón phú ráj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tamruat",
+        "džap",
+        "džón phú ráj",
+        "khrap"
+      ]
     },
     {
       "id": "s_64_4",
@@ -741,7 +803,21 @@
         "ๆ",
         "ค่ะ"
       ],
-      "enph": "khruu soon nangsuu dek dek kha"
+      "enph": "khruu soon nangsuu dek dek kha",
+      "segment_czph": [
+        "khrú",
+        "són nangsú",
+        "dek",
+        "jamok",
+        "kha"
+      ],
+      "segment_skph": [
+        "khrú",
+        "són nangsú",
+        "dek",
+        "jamok",
+        "kha"
+      ]
     }
   ]
 }

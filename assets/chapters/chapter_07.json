@@ -508,7 +508,17 @@
         "ไป",
         "ที่ไหน"
       ],
-      "enph": "rot fai pai thii nai"
+      "enph": "rot fai pai thii nai",
+      "segment_czph": [
+        "rot faj",
+        "paj",
+        "thý naj"
+      ],
+      "segment_skph": [
+        "rot faj",
+        "paj",
+        "thý naj"
+      ]
     },
     {
       "id": "s_7_1",
@@ -524,7 +534,19 @@
         "ไกล",
         "ไหม"
       ],
-      "enph": "sanaam bin yuu klai mai"
+      "enph": "sanaam bin yuu klai mai",
+      "segment_czph": [
+        "sanám bin",
+        "jú",
+        "klaj",
+        "maj"
+      ],
+      "segment_skph": [
+        "sanám bin",
+        "jú",
+        "klaj",
+        "maj"
+      ]
     },
     {
       "id": "s_7_2",
@@ -539,7 +561,17 @@
         "อยู่",
         "ใกล้"
       ],
-      "enph": "sathaanii yuu klai"
+      "enph": "sathaanii yuu klai",
+      "segment_czph": [
+        "satháný",
+        "jú",
+        "klaj"
+      ],
+      "segment_skph": [
+        "satháný",
+        "jú",
+        "klaj"
+      ]
     },
     {
       "id": "s_7_3",
@@ -553,7 +585,15 @@
         "เลี้ยว",
         "ซ้าย"
       ],
-      "enph": "liyau saai"
+      "enph": "liyau saai",
+      "segment_czph": [
+        "lijau",
+        "sáj"
+      ],
+      "segment_skph": [
+        "lyjau",
+        "sáj"
+      ]
     },
     {
       "id": "s_7_4",
@@ -567,7 +607,15 @@
         "เลี้ยว",
         "ขวา"
       ],
-      "enph": "liyau khwaa"
+      "enph": "liyau khwaa",
+      "segment_czph": [
+        "lijau",
+        "khvá"
+      ],
+      "segment_skph": [
+        "lyjau",
+        "khvá"
+      ]
     },
     {
       "id": "s_7_5",
@@ -582,7 +630,17 @@
         "ตรง",
         "ไป"
       ],
-      "enph": "deen trong pai"
+      "enph": "deen trong pai",
+      "segment_czph": [
+        "dén",
+        "trong",
+        "paj"
+      ],
+      "segment_skph": [
+        "dén",
+        "trong",
+        "paj"
+      ]
     },
     {
       "id": "s_7_6",
@@ -596,7 +654,15 @@
         "ผม",
         "ขับรถ"
       ],
-      "enph": "phom khap rot"
+      "enph": "phom khap rot",
+      "segment_czph": [
+        "phom",
+        "khap rot"
+      ],
+      "segment_skph": [
+        "phom",
+        "khap rot"
+      ]
     },
     {
       "id": "s_7_7",
@@ -611,7 +677,17 @@
         "มา",
         "แล้ว"
       ],
-      "enph": "theeksii maa leeu"
+      "enph": "theeksii maa leeu",
+      "segment_czph": [
+        "théksí",
+        "má",
+        "léu"
+      ],
+      "segment_skph": [
+        "théksí",
+        "má",
+        "léu"
+      ]
     },
     {
       "id": "s_7_8",
@@ -626,7 +702,17 @@
         "ที่นี่",
         "ครับ"
       ],
-      "enph": "joot thii nii khrap"
+      "enph": "joot thii nii khrap",
+      "segment_czph": [
+        "džót",
+        "thý ný",
+        "khrap"
+      ],
+      "segment_skph": [
+        "džót",
+        "thý ný",
+        "khrap"
+      ]
     },
     {
       "id": "s_7_9",
@@ -640,7 +726,15 @@
         "ไป",
         "รถเมล์"
       ],
-      "enph": "pai rot mee"
+      "enph": "pai rot mee",
+      "segment_czph": [
+        "paj",
+        "rot mé"
+      ],
+      "segment_skph": [
+        "paj",
+        "rot mé"
+      ]
     }
   ]
 }

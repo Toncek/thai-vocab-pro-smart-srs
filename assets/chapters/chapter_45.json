@@ -807,7 +807,23 @@
         "ที่",
         "ครับ"
       ],
-      "enph": "joong to samrap soong thii khrap"
+      "enph": "joong to samrap soong thii khrap",
+      "segment_czph": [
+        "džóng",
+        "to",
+        "samrap",
+        "sóng",
+        "thý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "džóng",
+        "to",
+        "samrap",
+        "sóng",
+        "thý",
+        "khrap"
+      ]
     },
     {
       "id": "s_45_1",
@@ -824,7 +840,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "mii to waang mai kha"
+      "enph": "mii to waang mai kha",
+      "segment_czph": [
+        "mí",
+        "to",
+        "váng",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "mí",
+        "to",
+        "váng",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_45_2",
@@ -841,7 +871,21 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "hoong naam yuu thaang nai khrap"
+      "enph": "hoong naam yuu thaang nai khrap",
+      "segment_czph": [
+        "hóng nám",
+        "jú",
+        "tháng",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "hóng nám",
+        "jú",
+        "tháng",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_45_3",
@@ -861,7 +905,27 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "khoo soom le miit pheem dai mai kha"
+      "enph": "khoo soom le miit pheem dai mai kha",
+      "segment_czph": [
+        "khó",
+        "sóm",
+        "le",
+        "mít",
+        "phém",
+        "daj",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khó",
+        "sóm",
+        "le",
+        "mít",
+        "phém",
+        "daj",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_45_4",
@@ -878,7 +942,21 @@
         "ขอบคุณ",
         "ครับ"
       ],
-      "enph": "aahaan arooi maak khoop khun khrap"
+      "enph": "aahaan arooi maak khoop khun khrap",
+      "segment_czph": [
+        "áhán",
+        "arój",
+        "mák",
+        "khóp khun",
+        "khrap"
+      ],
+      "segment_skph": [
+        "áhán",
+        "arój",
+        "mák",
+        "khóp khun",
+        "khrap"
+      ]
     }
   ]
 }

@@ -699,7 +699,23 @@
         "ไทย",
         "ครับ"
       ],
-      "enph": "wan songkraan pen wan pii mai thai khrap"
+      "enph": "wan songkraan pen wan pii mai thai khrap",
+      "segment_czph": [
+        "van songkrán",
+        "pen",
+        "van",
+        "pí maj",
+        "thaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "van songkrán",
+        "pen",
+        "van",
+        "pí maj",
+        "thaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_79_1",
@@ -716,7 +732,21 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "wan looi krathong sanuk maak kha"
+      "enph": "wan looi krathong sanuk maak kha",
+      "segment_czph": [
+        "van",
+        "lój krathong",
+        "sanuk",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "van",
+        "lój krathong",
+        "sanuk",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_79_2",
@@ -735,7 +765,25 @@
         "ห้า",
         "ธันวาคม"
       ],
-      "enph": "wan phoo heeng chaati khuu wan thii haa thanwaakhom"
+      "enph": "wan phoo heeng chaati khuu wan thii haa thanwaakhom",
+      "segment_czph": [
+        "van",
+        "phó",
+        "héng čáty",
+        "khú",
+        "van thý",
+        "há",
+        "thanvákhom"
+      ],
+      "segment_skph": [
+        "van",
+        "phó",
+        "héng čáty",
+        "khú",
+        "van thý",
+        "há",
+        "thanvákhom"
+      ]
     },
     {
       "id": "s_79_3",
@@ -754,7 +802,25 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "wan yut nii khun ja pai nai khrap"
+      "enph": "wan yut nii khun ja pai nai khrap",
+      "segment_czph": [
+        "van jut",
+        "ný",
+        "khun",
+        "dža",
+        "paj",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "van jut",
+        "ný",
+        "khun",
+        "dža",
+        "paj",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_79_4",
@@ -772,7 +838,23 @@
         "วันวิสาขบูชา",
         "ค่ะ"
       ],
-      "enph": "rao pai tham bun thii wat wan wisaak kha buuchaa kha"
+      "enph": "rao pai tham bun thii wat wan wisaak kha buuchaa kha",
+      "segment_czph": [
+        "rao",
+        "paj",
+        "tham bun",
+        "thý vat",
+        "van visák kha búčá",
+        "kha"
+      ],
+      "segment_skph": [
+        "rao",
+        "paj",
+        "tham bun",
+        "thý vat",
+        "van visák kha búčá",
+        "kha"
+      ]
     }
   ]
 }

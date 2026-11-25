@@ -687,7 +687,23 @@
         "ห้องครัว",
         "ค่ะ"
       ],
-      "enph": "chan kam lang tham aahaan nai hoong khruua kha"
+      "enph": "chan kam lang tham aahaan nai hoong khruua kha",
+      "segment_czph": [
+        "čan",
+        "kam lang",
+        "tham áhán",
+        "naj",
+        "hóng khrúa",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "kam lang",
+        "tham áhán",
+        "naj",
+        "hóng khrúa",
+        "kha"
+      ]
     },
     {
       "id": "s_31_1",
@@ -704,7 +720,21 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "tuu yen mii naam yen mai khrap"
+      "enph": "tuu yen mii naam yen mai khrap",
+      "segment_czph": [
+        "tú jen",
+        "mí",
+        "nám jen",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tú jen",
+        "mí",
+        "nám jen",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_31_2",
@@ -720,7 +750,19 @@
         "บน",
         "โต๊ะกินข้าว"
       ],
-      "enph": "jaan yuu bon to kin khaau"
+      "enph": "jaan yuu bon to kin khaau",
+      "segment_czph": [
+        "džán",
+        "jú",
+        "bon",
+        "to kyn kháu"
+      ],
+      "segment_skph": [
+        "džán",
+        "jú",
+        "bon",
+        "to kyn kháu"
+      ]
     },
     {
       "id": "s_31_3",
@@ -738,7 +780,23 @@
         "หน่อย",
         "ค่ะ"
       ],
-      "enph": "chuai laang kaeeu hai nooi kha"
+      "enph": "chuai laang kaeeu hai nooi kha",
+      "segment_czph": [
+        "čuaj",
+        "láng",
+        "kaéu",
+        "haj",
+        "nój",
+        "kha"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "láng",
+        "kaéu",
+        "haj",
+        "nój",
+        "kha"
+      ]
     },
     {
       "id": "s_31_4",
@@ -754,7 +812,19 @@
         "ได้ดี",
         "ครับ"
       ],
-      "enph": "tau keet chai ngaan dai dii khrap"
+      "enph": "tau keet chai ngaan dai dii khrap",
+      "segment_czph": [
+        "tau két",
+        "čaj ngán",
+        "daj dý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tau két",
+        "čaj ngán",
+        "daj dý",
+        "khrap"
+      ]
     }
   ]
 }

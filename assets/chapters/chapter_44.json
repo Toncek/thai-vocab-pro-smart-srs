@@ -693,7 +693,19 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "khoo meenuu nooi khrap"
+      "enph": "khoo meenuu nooi khrap",
+      "segment_czph": [
+        "khó",
+        "ménú",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khó",
+        "ménú",
+        "nój",
+        "khrap"
+      ]
     },
     {
       "id": "s_44_1",
@@ -708,7 +720,17 @@
         "สั่งอาหาร",
         "ค่ะ"
       ],
-      "enph": "yaak sang aahaan kha"
+      "enph": "yaak sang aahaan kha",
+      "segment_czph": [
+        "ják",
+        "sang áhán",
+        "kha"
+      ],
+      "segment_skph": [
+        "ják",
+        "sang áhán",
+        "kha"
+      ]
     },
     {
       "id": "s_44_2",
@@ -726,7 +748,23 @@
         "เผ็ด",
         "มาก"
       ],
-      "enph": "aahaan thai jaan nii phet maak"
+      "enph": "aahaan thai jaan nii phet maak",
+      "segment_czph": [
+        "áhán",
+        "thaj",
+        "džán",
+        "ný",
+        "phet",
+        "mák"
+      ],
+      "segment_skph": [
+        "áhán",
+        "thaj",
+        "džán",
+        "ný",
+        "phet",
+        "mák"
+      ]
     },
     {
       "id": "s_44_3",
@@ -742,7 +780,19 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "mii naam kheng mai khrap"
+      "enph": "mii naam kheng mai khrap",
+      "segment_czph": [
+        "mí",
+        "nám kheng",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "mí",
+        "nám kheng",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_44_4",
@@ -758,7 +808,19 @@
         "ด้วย",
         "ครับ"
       ],
-      "enph": "kep ngeen duuai khrap"
+      "enph": "kep ngeen duuai khrap",
+      "segment_czph": [
+        "kep",
+        "ngén",
+        "dúaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kep",
+        "ngén",
+        "dúaj",
+        "khrap"
+      ]
     }
   ]
 }

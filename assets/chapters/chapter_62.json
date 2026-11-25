@@ -599,7 +599,23 @@
         "แขน",
         "ค่ะ"
       ],
-      "enph": "yung kat chan thii kheen kha"
+      "enph": "yung kat chan thii kheen kha",
+      "segment_czph": [
+        "jung",
+        "kat",
+        "čan",
+        "thý",
+        "khén",
+        "kha"
+      ],
+      "segment_skph": [
+        "jung",
+        "kat",
+        "čan",
+        "thý",
+        "khén",
+        "kha"
+      ]
     },
     {
       "id": "s_62_1",
@@ -616,7 +632,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "phii suua sii san suai ngaam maak khrap"
+      "enph": "phii suua sii san suai ngaam maak khrap",
+      "segment_czph": [
+        "phý súa",
+        "sí san",
+        "suaj ngám",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phý súa",
+        "sí san",
+        "suaj ngám",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_62_2",
@@ -633,7 +663,21 @@
         "มุม",
         "ห้อง"
       ],
-      "enph": "meeng mum tham rang thii mum hoong"
+      "enph": "meeng mum tham rang thii mum hoong",
+      "segment_czph": [
+        "méng mum",
+        "tham rang",
+        "thý",
+        "mum",
+        "hóng"
+      ],
+      "segment_skph": [
+        "méng mum",
+        "tham rang",
+        "thý",
+        "mum",
+        "hóng"
+      ]
     },
     {
       "id": "s_62_3",
@@ -650,7 +694,21 @@
         "เลย",
         "ค่ะ"
       ],
-      "enph": "mot deen pen theeu loeei kha"
+      "enph": "mot deen pen theeu loeei kha",
+      "segment_czph": [
+        "mot",
+        "dén",
+        "pen théu",
+        "loéj",
+        "kha"
+      ],
+      "segment_skph": [
+        "mot",
+        "dén",
+        "pen théu",
+        "loéj",
+        "kha"
+      ]
     },
     {
       "id": "s_62_4",
@@ -666,7 +724,19 @@
         "อาหาร",
         "ครับ"
       ],
-      "enph": "maleeng wan toom aahaan khrap"
+      "enph": "maleeng wan toom aahaan khrap",
+      "segment_czph": [
+        "maléng van",
+        "tóm",
+        "áhán",
+        "khrap"
+      ],
+      "segment_skph": [
+        "maléng van",
+        "tóm",
+        "áhán",
+        "khrap"
+      ]
     }
   ]
 }

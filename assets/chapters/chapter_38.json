@@ -655,7 +655,23 @@
         "นิดหน่อย",
         "ค่ะ"
       ],
-      "enph": "chan len pianoo dai nit nooi kha"
+      "enph": "chan len pianoo dai nit nooi kha",
+      "segment_czph": [
+        "čan",
+        "len",
+        "pianó",
+        "daj",
+        "nyt nój",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "len",
+        "pianó",
+        "daj",
+        "nyt nój",
+        "kha"
+      ]
     },
     {
       "id": "s_38_1",
@@ -673,7 +689,23 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "khau len kiitaa keeng maak khrap"
+      "enph": "khau len kiitaa keeng maak khrap",
+      "segment_czph": [
+        "khau",
+        "len",
+        "kýtá",
+        "kéng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "len",
+        "kýtá",
+        "kéng",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_38_2",
@@ -689,7 +721,19 @@
         "เพราะ",
         "จัง"
       ],
-      "enph": "siiyang wayoolin phro jang"
+      "enph": "siiyang wayoolin phro jang",
+      "segment_czph": [
+        "síjang",
+        "vajólin",
+        "phro",
+        "džang"
+      ],
+      "segment_skph": [
+        "síjang",
+        "vajólyn",
+        "phro",
+        "džang"
+      ]
     },
     {
       "id": "s_38_3",
@@ -706,7 +750,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "khun pau khlui pen mai kha"
+      "enph": "khun pau khlui pen mai kha",
+      "segment_czph": [
+        "khun",
+        "pau khluj",
+        "pen",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun",
+        "pau khluj",
+        "pen",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_38_4",
@@ -726,7 +784,27 @@
         "พรุ่งนี้",
         "ครับ"
       ],
-      "enph": "rao ja pai riiyan tii kloong phrung nii khrap"
+      "enph": "rao ja pai riiyan tii kloong phrung nii khrap",
+      "segment_czph": [
+        "rao",
+        "dža",
+        "paj",
+        "rýjan",
+        "tý",
+        "klóng",
+        "phrung ný",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "dža",
+        "paj",
+        "rýjan",
+        "tý",
+        "klóng",
+        "phrung ný",
+        "khrap"
+      ]
     }
   ]
 }

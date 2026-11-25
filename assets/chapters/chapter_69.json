@@ -887,7 +887,23 @@
         "ใหม่",
         "ค่ะ"
       ],
-      "enph": "chan maa tham bat prachaachon mai kha"
+      "enph": "chan maa tham bat prachaachon mai kha",
+      "segment_czph": [
+        "čan",
+        "má",
+        "tham",
+        "bat pračáčon",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "má",
+        "tham",
+        "bat pračáčon",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_69_1",
@@ -905,7 +921,23 @@
         "ด้วย",
         "ครับ"
       ],
-      "enph": "krunaa krook beep foom nii duuai khrap"
+      "enph": "krunaa krook beep foom nii duuai khrap",
+      "segment_czph": [
+        "kruná",
+        "krók",
+        "bép fóm",
+        "ný",
+        "dúaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kruná",
+        "krók",
+        "bép fóm",
+        "ný",
+        "dúaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_69_2",
@@ -922,7 +954,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "toong chai samnaau thabiiyan baan mai kha"
+      "enph": "toong chai samnaau thabiiyan baan mai kha",
+      "segment_czph": [
+        "tóng",
+        "čaj",
+        "samnáu thabíjan bán",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "tóng",
+        "čaj",
+        "samnáu thabíjan bán",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_69_3",
@@ -941,7 +987,25 @@
         "ที่สาม",
         "ครับ"
       ],
-      "enph": "roo rap ekasaan thii choong thii saam khrap"
+      "enph": "roo rap ekasaan thii choong thii saam khrap",
+      "segment_czph": [
+        "ró",
+        "rap",
+        "ekasán",
+        "thý",
+        "čóng",
+        "thý sám",
+        "khrap"
+      ],
+      "segment_skph": [
+        "ró",
+        "rap",
+        "ekasán",
+        "thý",
+        "čóng",
+        "thý sám",
+        "khrap"
+      ]
     },
     {
       "id": "s_69_4",
@@ -957,7 +1021,19 @@
         "ตรงนี้",
         "ค่ะ"
       ],
-      "enph": "jaai khaa thoon rom niiyam trong nii kha"
+      "enph": "jaai khaa thoon rom niiyam trong nii kha",
+      "segment_czph": [
+        "džáj",
+        "khá thón rom nýjam",
+        "trong ný",
+        "kha"
+      ],
+      "segment_skph": [
+        "džáj",
+        "khá thón rom nýjam",
+        "trong ný",
+        "kha"
+      ]
     }
   ]
 }

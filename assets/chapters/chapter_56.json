@@ -992,7 +992,25 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "roong phayaabaan yuu klai jaak thii nii mai khrap"
+      "enph": "roong phayaabaan yuu klai jaak thii nii mai khrap",
+      "segment_czph": [
+        "róng phajábán",
+        "jú",
+        "klaj",
+        "džák",
+        "thý ný",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "róng phajábán",
+        "jú",
+        "klaj",
+        "džák",
+        "thý ný",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_56_1",
@@ -1012,7 +1030,27 @@
         "โรงพยาบาล",
         "ค่ะ"
       ],
-      "enph": "chan ja pai yiiyam phuuan thii roong phayaabaan kha"
+      "enph": "chan ja pai yiiyam phuuan thii roong phayaabaan kha",
+      "segment_czph": [
+        "čan",
+        "dža",
+        "paj",
+        "jíjam",
+        "phúan",
+        "thý",
+        "róng phajábán",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "dža",
+        "paj",
+        "jíjam",
+        "phúan",
+        "thý",
+        "róng phajábán",
+        "kha"
+      ]
     },
     {
       "id": "s_56_2",
@@ -1030,7 +1068,23 @@
         "ฉุกเฉิน",
         "ครับ"
       ],
-      "enph": "moo yuu nai hoong chukcheen khrap"
+      "enph": "moo yuu nai hoong chukcheen khrap",
+      "segment_czph": [
+        "mó",
+        "jú",
+        "naj",
+        "hóng",
+        "čukčén",
+        "khrap"
+      ],
+      "segment_skph": [
+        "mó",
+        "jú",
+        "naj",
+        "hóng",
+        "čukčén",
+        "khrap"
+      ]
     },
     {
       "id": "s_56_3",
@@ -1045,7 +1099,17 @@
         "ใจ",
         "ดีมาก"
       ],
-      "enph": "phayaabaan jai dii maak"
+      "enph": "phayaabaan jai dii maak",
+      "segment_czph": [
+        "phajábán",
+        "džaj",
+        "dý mák"
+      ],
+      "segment_skph": [
+        "phajábán",
+        "džaj",
+        "dý mák"
+      ]
     },
     {
       "id": "s_56_4",
@@ -1062,7 +1126,21 @@
         "ผู้ป่วย",
         "ค่ะ"
       ],
-      "enph": "krunaa krook prawati phuu puai kha"
+      "enph": "krunaa krook prawati phuu puai kha",
+      "segment_czph": [
+        "kruná",
+        "krók",
+        "pravaty",
+        "phú puaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "kruná",
+        "krók",
+        "pravaty",
+        "phú puaj",
+        "kha"
+      ]
     }
   ]
 }

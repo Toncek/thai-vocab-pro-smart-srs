@@ -862,7 +862,21 @@
         "จันทร์",
         "ครับ"
       ],
-      "enph": "wan nii pen wan jan khrap"
+      "enph": "wan nii pen wan jan khrap",
+      "segment_czph": [
+        "van ný",
+        "pen",
+        "van",
+        "džan",
+        "khrap"
+      ],
+      "segment_skph": [
+        "van ný",
+        "pen",
+        "van",
+        "džan",
+        "khrap"
+      ]
     },
     {
       "id": "s_24_1",
@@ -879,7 +893,21 @@
         "มกราคม",
         "ค่ะ"
       ],
-      "enph": "chan keet duuan makaraakhom kha"
+      "enph": "chan keet duuan makaraakhom kha",
+      "segment_czph": [
+        "čan",
+        "két",
+        "dúan",
+        "makarákhom",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "két",
+        "dúan",
+        "makarákhom",
+        "kha"
+      ]
     },
     {
       "id": "s_24_2",
@@ -895,7 +923,19 @@
         "วันหยุด",
         "ครับ"
       ],
-      "enph": "phrung nii pen wan yut khrap"
+      "enph": "phrung nii pen wan yut khrap",
+      "segment_czph": [
+        "phrung ný",
+        "pen",
+        "van jut",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phrung ný",
+        "pen",
+        "van jut",
+        "khrap"
+      ]
     },
     {
       "id": "s_24_3",
@@ -911,7 +951,19 @@
         "จะ",
         "ไปเที่ยว"
       ],
-      "enph": "pii naa rao ja pai thiiyau"
+      "enph": "pii naa rao ja pai thiiyau",
+      "segment_czph": [
+        "pí ná",
+        "rao",
+        "dža",
+        "paj thýjau"
+      ],
+      "segment_skph": [
+        "pí ná",
+        "rao",
+        "dža",
+        "paj thýjau"
+      ]
     },
     {
       "id": "s_24_4",
@@ -929,7 +981,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "sapadaa nii chan yung maak kha"
+      "enph": "sapadaa nii chan yung maak kha",
+      "segment_czph": [
+        "sapadá",
+        "ný",
+        "čan",
+        "jung",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "sapadá",
+        "ný",
+        "čan",
+        "jung",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

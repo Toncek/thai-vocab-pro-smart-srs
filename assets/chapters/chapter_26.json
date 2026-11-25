@@ -512,7 +512,25 @@
         "คน",
         "ค่ะ"
       ],
-      "enph": "khroob khruua khoong chan mii sii khon kha"
+      "enph": "khroob khruua khoong chan mii sii khon kha",
+      "segment_czph": [
+        "khrób khrúa",
+        "khóng",
+        "čan",
+        "mí",
+        "sí",
+        "khon",
+        "kha"
+      ],
+      "segment_skph": [
+        "khrób khrúa",
+        "khóng",
+        "čan",
+        "mí",
+        "sí",
+        "khon",
+        "kha"
+      ]
     },
     {
       "id": "s_26_1",
@@ -530,7 +548,23 @@
         "หมอ",
         "ครับ"
       ],
-      "enph": "phoo khoong khau pen moo khrap"
+      "enph": "phoo khoong khau pen moo khrap",
+      "segment_czph": [
+        "phó",
+        "khóng",
+        "khau",
+        "pen",
+        "mó",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phó",
+        "khóng",
+        "khau",
+        "pen",
+        "mó",
+        "khrap"
+      ]
     },
     {
       "id": "s_26_2",
@@ -548,7 +582,23 @@
         "คน",
         "คะ"
       ],
-      "enph": "khun mii phii noong kii khon kha"
+      "enph": "khun mii phii noong kii khon kha",
+      "segment_czph": [
+        "khun",
+        "mí",
+        "phý nóng",
+        "ký",
+        "khon",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun",
+        "mí",
+        "phý nóng",
+        "ký",
+        "khon",
+        "kha"
+      ]
     },
     {
       "id": "s_26_3",
@@ -565,7 +615,21 @@
         "ใน",
         "ครัว"
       ],
-      "enph": "mee kam lang tham aahaan nai khruua"
+      "enph": "mee kam lang tham aahaan nai khruua",
+      "segment_czph": [
+        "mé",
+        "kam lang",
+        "tham áhán",
+        "naj",
+        "khrúa"
+      ],
+      "segment_skph": [
+        "mé",
+        "kam lang",
+        "tham áhán",
+        "naj",
+        "khrúa"
+      ]
     },
     {
       "id": "s_26_4",
@@ -583,7 +647,23 @@
         "อยู่",
         "มหาวิทยาลัย"
       ],
-      "enph": "phii chaai khoong chan riiyan yuu mahaa wit thayaalai"
+      "enph": "phii chaai khoong chan riiyan yuu mahaa wit thayaalai",
+      "segment_czph": [
+        "phý čáj",
+        "khóng",
+        "čan",
+        "rýjan",
+        "jú",
+        "mahá vit thajálaj"
+      ],
+      "segment_skph": [
+        "phý čáj",
+        "khóng",
+        "čan",
+        "rýjan",
+        "jú",
+        "mahá vit thajálaj"
+      ]
     }
   ]
 }

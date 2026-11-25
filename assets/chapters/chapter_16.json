@@ -503,7 +503,23 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "phuu chaai khon nan suung maak khrap"
+      "enph": "phuu chaai khon nan suung maak khrap",
+      "segment_czph": [
+        "phú čáj",
+        "khon",
+        "nan",
+        "súng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phú čáj",
+        "khon",
+        "nan",
+        "súng",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_16_1",
@@ -519,7 +535,19 @@
         "หนัก",
         "มาก"
       ],
-      "enph": "kloong nii nak maak"
+      "enph": "kloong nii nak maak",
+      "segment_czph": [
+        "klóng",
+        "ný",
+        "nak",
+        "mák"
+      ],
+      "segment_skph": [
+        "klóng",
+        "ný",
+        "nak",
+        "mák"
+      ]
     },
     {
       "id": "s_16_2",
@@ -536,7 +564,21 @@
         "ดี",
         "ค่ะ"
       ],
-      "enph": "hoong nii sawaang dii kha"
+      "enph": "hoong nii sawaang dii kha",
+      "segment_czph": [
+        "hóng",
+        "ný",
+        "saváng",
+        "dý",
+        "kha"
+      ],
+      "segment_skph": [
+        "hóng",
+        "ný",
+        "saváng",
+        "dý",
+        "kha"
+      ]
     },
     {
       "id": "s_16_3",
@@ -553,7 +595,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "nan pen ruuang samkhan maak khrap"
+      "enph": "nan pen ruuang samkhan maak khrap",
+      "segment_czph": [
+        "nan",
+        "pen",
+        "rúang samkhan",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "nan",
+        "pen",
+        "rúang samkhan",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_16_4",
@@ -570,7 +626,21 @@
         "แคบ",
         "จัง"
       ],
-      "enph": "thanon seen nii kheep jang"
+      "enph": "thanon seen nii kheep jang",
+      "segment_czph": [
+        "thanon",
+        "sén",
+        "ný",
+        "khép",
+        "džang"
+      ],
+      "segment_skph": [
+        "thanon",
+        "sén",
+        "ný",
+        "khép",
+        "džang"
+      ]
     }
   ]
 }

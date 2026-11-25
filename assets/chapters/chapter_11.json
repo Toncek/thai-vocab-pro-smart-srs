@@ -509,7 +509,19 @@
         "อัน",
         "ครับ"
       ],
-      "enph": "khoo soong an khrap"
+      "enph": "khoo soong an khrap",
+      "segment_czph": [
+        "khó",
+        "sóng",
+        "an",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khó",
+        "sóng",
+        "an",
+        "khrap"
+      ]
     },
     {
       "id": "s_11_1",
@@ -524,7 +536,17 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "thang mot thau rai khrap"
+      "enph": "thang mot thau rai khrap",
+      "segment_czph": [
+        "thang mot",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "thang mot",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_11_2",
@@ -540,7 +562,19 @@
         "คน",
         "ครับ"
       ],
-      "enph": "mii haa khon khrap"
+      "enph": "mii haa khon khrap",
+      "segment_czph": [
+        "mí",
+        "há",
+        "khon",
+        "khrap"
+      ],
+      "segment_skph": [
+        "mí",
+        "há",
+        "khon",
+        "khrap"
+      ]
     },
     {
       "id": "s_11_3",
@@ -556,7 +590,19 @@
         "ถึง",
         "สิบ"
       ],
-      "enph": "nap nung thuung sip"
+      "enph": "nap nung thuung sip",
+      "segment_czph": [
+        "nap",
+        "nung",
+        "thúng",
+        "sip"
+      ],
+      "segment_skph": [
+        "nap",
+        "nung",
+        "thúng",
+        "sip"
+      ]
     },
     {
       "id": "s_11_4",
@@ -564,15 +610,27 @@
       "cz": "Telefonní číslo má číslici nula.",
       "sk": "Telefónne číslo má číslicu nula.",
       "en": "The phone number has digit zero.",
-      "czph": "bé thórasap májlék sún",
-      "skph": "bé thórasap májlék sún",
+      "czph": "bé thórasap máj lék sún",
+      "skph": "bé thórasap máj lék sún",
       "segments": [
         "เบอร์",
         "โทรศัพท์",
         "หมายเลข",
         "ศูนย์"
       ],
-      "enph": "bee thoorasap maaileek suun"
+      "enph": "bee thoorasap maaileek suun",
+      "segment_czph": [
+        "bé",
+        "thórasap",
+        "máj lék",
+        "sún"
+      ],
+      "segment_skph": [
+        "bé",
+        "thórasap",
+        "máj lék",
+        "sún"
+      ]
     }
   ]
 }

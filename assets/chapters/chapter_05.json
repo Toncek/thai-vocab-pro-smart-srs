@@ -467,7 +467,15 @@
         "ฉัน",
         "หิวข้าว"
       ],
-      "enph": "chan hyu khaau"
+      "enph": "chan hyu khaau",
+      "segment_czph": [
+        "čan",
+        "hyu kháu"
+      ],
+      "segment_skph": [
+        "čan",
+        "hyu kháu"
+      ]
     },
     {
       "id": "s_5_1",
@@ -482,7 +490,17 @@
         "อร่อย",
         "มาก"
       ],
-      "enph": "aahaan arooi maak"
+      "enph": "aahaan arooi maak",
+      "segment_czph": [
+        "áhán",
+        "arój",
+        "mák"
+      ],
+      "segment_skph": [
+        "áhán",
+        "arój",
+        "mák"
+      ]
     },
     {
       "id": "s_5_2",
@@ -498,7 +516,19 @@
         "กิน",
         "เผ็ด"
       ],
-      "enph": "phom mai kin phet"
+      "enph": "phom mai kin phet",
+      "segment_czph": [
+        "phom",
+        "maj",
+        "kyn",
+        "phet"
+      ],
+      "segment_skph": [
+        "phom",
+        "maj",
+        "kyn",
+        "phet"
+      ]
     },
     {
       "id": "s_5_3",
@@ -513,7 +543,17 @@
         "น้ำ",
         "ครับ"
       ],
-      "enph": "khoo naam khrap"
+      "enph": "khoo naam khrap",
+      "segment_czph": [
+        "khó",
+        "nám",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khó",
+        "nám",
+        "khrap"
+      ]
     },
     {
       "id": "s_5_4",
@@ -528,7 +568,17 @@
         "ชอบ",
         "ผลไม้"
       ],
-      "enph": "chan choop phonlamaai"
+      "enph": "chan choop phonlamaai",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "phonlamáj"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "phonlamáj"
+      ]
     },
     {
       "id": "s_5_5",
@@ -542,7 +592,15 @@
         "กาแฟ",
         "ร้อน"
       ],
-      "enph": "kaafee roon"
+      "enph": "kaafee roon",
+      "segment_czph": [
+        "káfé",
+        "rón"
+      ],
+      "segment_skph": [
+        "káfé",
+        "rón"
+      ]
     },
     {
       "id": "s_5_6",
@@ -557,7 +615,17 @@
         "กับ",
         "ไก่"
       ],
-      "enph": "kin khaau kap kai"
+      "enph": "kin khaau kap kai",
+      "segment_czph": [
+        "kyn kháu",
+        "kap",
+        "kaj"
+      ],
+      "segment_skph": [
+        "kyn kháu",
+        "kap",
+        "kaj"
+      ]
     },
     {
       "id": "s_5_7",
@@ -572,7 +640,17 @@
         "อร่อย",
         "ไหม"
       ],
-      "enph": "plaa arooi mai"
+      "enph": "plaa arooi mai",
+      "segment_czph": [
+        "plá",
+        "arój",
+        "maj"
+      ],
+      "segment_skph": [
+        "plá",
+        "arój",
+        "maj"
+      ]
     },
     {
       "id": "s_5_8",
@@ -587,7 +665,17 @@
         "อิ่ม",
         "แล้ว"
       ],
-      "enph": "phom im leeu"
+      "enph": "phom im leeu",
+      "segment_czph": [
+        "phom",
+        "im",
+        "léu"
+      ],
+      "segment_skph": [
+        "phom",
+        "im",
+        "léu"
+      ]
     },
     {
       "id": "s_5_9",
@@ -601,7 +689,15 @@
         "ไป",
         "ร้านอาหาร"
       ],
-      "enph": "pai raan aahaan"
+      "enph": "pai raan aahaan",
+      "segment_czph": [
+        "paj",
+        "rán áhán"
+      ],
+      "segment_skph": [
+        "paj",
+        "rán áhán"
+      ]
     }
   ]
 }

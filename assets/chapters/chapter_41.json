@@ -814,7 +814,21 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "chut thai suai ngaam maak kha"
+      "enph": "chut thai suai ngaam maak kha",
+      "segment_czph": [
+        "čut",
+        "thaj",
+        "suaj ngám",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "čut",
+        "thaj",
+        "suaj ngám",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_41_1",
@@ -832,7 +846,23 @@
         "วัด",
         "ครับ"
       ],
-      "enph": "phuuying sai phaathung pai wat khrap"
+      "enph": "phuuying sai phaathung pai wat khrap",
+      "segment_czph": [
+        "phújing",
+        "saj",
+        "pháthung",
+        "paj",
+        "vat",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phújing",
+        "saj",
+        "pháthung",
+        "paj",
+        "vat",
+        "khrap"
+      ]
     },
     {
       "id": "s_41_2",
@@ -852,7 +882,27 @@
         "ที่",
         "อยุธยา"
       ],
-      "enph": "chan chau chut thai pai thaai ruup thii ayuthayaa"
+      "enph": "chan chau chut thai pai thaai ruup thii ayuthayaa",
+      "segment_czph": [
+        "čan",
+        "čau",
+        "čut",
+        "thaj",
+        "paj",
+        "tháj rúp",
+        "thý",
+        "ajuthajá"
+      ],
+      "segment_skph": [
+        "čan",
+        "čau",
+        "čut",
+        "thaj",
+        "paj",
+        "tháj rúp",
+        "thý",
+        "ajuthajá"
+      ]
     },
     {
       "id": "s_41_3",
@@ -870,7 +920,23 @@
         "ไป",
         "งานแต่งงาน"
       ],
-      "enph": "khau sai suua raatchapaten pai ngaan teeng ngaan"
+      "enph": "khau sai suua raatchapaten pai ngaan teeng ngaan",
+      "segment_czph": [
+        "khau",
+        "saj",
+        "súa",
+        "rát pa tén",
+        "paj",
+        "ngán téng ngán"
+      ],
+      "segment_skph": [
+        "khau",
+        "saj",
+        "súa",
+        "rát pa tén",
+        "paj",
+        "ngán téng ngán"
+      ]
     },
     {
       "id": "s_41_4",
@@ -887,7 +953,21 @@
         "ทั่วโลก",
         "ค่ะ"
       ],
-      "enph": "phaa mai thai mii chuu siyang thua look kha"
+      "enph": "phaa mai thai mii chuu siyang thua look kha",
+      "segment_czph": [
+        "phá maj",
+        "thaj",
+        "mí čú sijang",
+        "thua lók",
+        "kha"
+      ],
+      "segment_skph": [
+        "phá maj",
+        "thaj",
+        "mí čú sijang",
+        "thua lók",
+        "kha"
+      ]
     }
   ]
 }

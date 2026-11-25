@@ -695,7 +695,23 @@
         "ตัว",
         "แรก"
       ],
-      "enph": "koo kai pen phayanchana tuua reek"
+      "enph": "koo kai pen phayanchana tuua reek",
+      "segment_czph": [
+        "kó",
+        "kaj",
+        "pen",
+        "phajančana",
+        "túa",
+        "rék"
+      ],
+      "segment_skph": [
+        "kó",
+        "kaj",
+        "pen",
+        "phajančana",
+        "túa",
+        "rék"
+      ]
     },
     {
       "id": "s_22_1",
@@ -712,7 +728,21 @@
         "อย่างไร",
         "คะ"
       ],
-      "enph": "khoo khai khiiyan yaang rai kha"
+      "enph": "khoo khai khiiyan yaang rai kha",
+      "segment_czph": [
+        "khó",
+        "khaj",
+        "khýjan",
+        "jáng raj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khó",
+        "khaj",
+        "khýjan",
+        "jáng raj",
+        "kha"
+      ]
     },
     {
       "id": "s_22_2",
@@ -731,7 +761,25 @@
         "พยัญชนะ",
         "ครับ"
       ],
-      "enph": "phaasaa thai mii sii sip sii phayanchana khrap"
+      "enph": "phaasaa thai mii sii sip sii phayanchana khrap",
+      "segment_czph": [
+        "phásá thaj",
+        "mí",
+        "sí",
+        "sip",
+        "sí",
+        "phajančana",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phásá thaj",
+        "mí",
+        "sí",
+        "sip",
+        "sí",
+        "phajančana",
+        "khrap"
+      ]
     },
     {
       "id": "s_22_3",
@@ -748,7 +796,21 @@
         "ว่า",
         "อะไร"
       ],
-      "enph": "ak son nii aan waa a rai"
+      "enph": "ak son nii aan waa a rai",
+      "segment_czph": [
+        "ak son",
+        "ný",
+        "án",
+        "vá",
+        "a raj"
+      ],
+      "segment_skph": [
+        "ak son",
+        "ný",
+        "án",
+        "vá",
+        "a raj"
+      ]
     },
     {
       "id": "s_22_4",
@@ -767,7 +829,25 @@
         "ไทย",
         "ค่ะ"
       ],
-      "enph": "chan kam lang riiyan khiiyan phayanchana thai kha"
+      "enph": "chan kam lang riiyan khiiyan phayanchana thai kha",
+      "segment_czph": [
+        "čan",
+        "kam lang",
+        "rýjan",
+        "khýjan",
+        "phajančana",
+        "thaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "kam lang",
+        "rýjan",
+        "khýjan",
+        "phajančana",
+        "thaj",
+        "kha"
+      ]
     }
   ]
 }

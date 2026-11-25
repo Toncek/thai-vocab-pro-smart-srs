@@ -678,7 +678,21 @@
         "แบดมินตัน",
         "ค่ะ"
       ],
-      "enph": "chan choop len beetmintan kha"
+      "enph": "chan choop len beetmintan kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "len",
+        "bétmintan",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "len",
+        "bétmintan",
+        "kha"
+      ]
     },
     {
       "id": "s_37_1",
@@ -697,7 +711,25 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "khau pen nak futboon thii keeng maak khrap"
+      "enph": "khau pen nak futboon thii keeng maak khrap",
+      "segment_czph": [
+        "khau",
+        "pen",
+        "nak futbón",
+        "thý",
+        "kéng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "pen",
+        "nak futbón",
+        "thý",
+        "kéng",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_37_2",
@@ -714,7 +746,21 @@
         "ไป",
         "ว่ายน้ำ"
       ],
-      "enph": "phrung nii rao ja pai waai naam"
+      "enph": "phrung nii rao ja pai waai naam",
+      "segment_czph": [
+        "phrung ný",
+        "rao",
+        "dža",
+        "paj",
+        "váj nám"
+      ],
+      "segment_skph": [
+        "phrung ný",
+        "rao",
+        "dža",
+        "paj",
+        "váj nám"
+      ]
     },
     {
       "id": "s_37_3",
@@ -731,7 +777,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "khun ook kam lang kaai booi mai kha"
+      "enph": "khun ook kam lang kaai booi mai kha",
+      "segment_czph": [
+        "khun",
+        "ók kam lang káj",
+        "bój",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun",
+        "ók kam lang káj",
+        "bój",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_37_4",
@@ -749,7 +809,23 @@
         "เทนนิส",
         "ครับ"
       ],
-      "enph": "chan choop duu kaan kheeng khan theeniis khrap"
+      "enph": "chan choop duu kaan kheeng khan theeniis khrap",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "dú",
+        "kán khéng khan",
+        "thénýs",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "dú",
+        "kán khéng khan",
+        "thénýs",
+        "khrap"
+      ]
     }
   ]
 }

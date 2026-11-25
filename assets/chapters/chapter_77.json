@@ -1006,7 +1006,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "thuuak khau himaalai suung maak khrap"
+      "enph": "thuuak khau himaalai suung maak khrap",
+      "segment_czph": [
+        "thúak khau",
+        "hymálaj",
+        "súng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "thúak khau",
+        "hymálaj",
+        "súng",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_77_1",
@@ -1023,7 +1037,21 @@
         "ทิศตะวันออก",
         "ค่ะ"
       ],
-      "enph": "phra aathit khun thaang thit tawan ook kha"
+      "enph": "phra aathit khun thaang thit tawan ook kha",
+      "segment_czph": [
+        "phra áthyt",
+        "khun",
+        "tháng",
+        "thyt tavan ók",
+        "kha"
+      ],
+      "segment_skph": [
+        "phra áthyt",
+        "khun",
+        "tháng",
+        "thyt tavan ók",
+        "kha"
+      ]
     },
     {
       "id": "s_77_2",
@@ -1040,7 +1068,21 @@
         "หลาย",
         "ประเทศ"
       ],
-      "enph": "meenaam khoong lai phaan laai pratheet"
+      "enph": "meenaam khoong lai phaan laai pratheet",
+      "segment_czph": [
+        "mé nám",
+        "khóng",
+        "laj phán",
+        "láj",
+        "prathét"
+      ],
+      "segment_skph": [
+        "mé nám",
+        "khóng",
+        "laj phán",
+        "láj",
+        "prathét"
+      ]
     },
     {
       "id": "s_77_3",
@@ -1057,7 +1099,21 @@
         "ทิศเหนือ",
         "ครับ"
       ],
-      "enph": "lom naau phat maa jaak thit nuua khrap"
+      "enph": "lom naau phat maa jaak thit nuua khrap",
+      "segment_czph": [
+        "lom náu",
+        "phat",
+        "má džák",
+        "thyt núa",
+        "khrap"
+      ],
+      "segment_skph": [
+        "lom náu",
+        "phat",
+        "má džák",
+        "thyt núa",
+        "khrap"
+      ]
     },
     {
       "id": "s_77_4",
@@ -1075,7 +1131,23 @@
         "ทางทิศใต้",
         "ค่ะ"
       ],
-      "enph": "rao kam lang mung naa pai thaang thit tai kha"
+      "enph": "rao kam lang mung naa pai thaang thit tai kha",
+      "segment_czph": [
+        "rao",
+        "kam lang",
+        "mung ná",
+        "paj",
+        "tháng thyt taj",
+        "kha"
+      ],
+      "segment_skph": [
+        "rao",
+        "kam lang",
+        "mung ná",
+        "paj",
+        "tháng thyt taj",
+        "kha"
+      ]
     }
   ]
 }

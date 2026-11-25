@@ -679,7 +679,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "suua tuua nii suai maak kha"
+      "enph": "suua tuua nii suai maak kha",
+      "segment_czph": [
+        "súa",
+        "túa",
+        "ný",
+        "suaj",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "súa",
+        "túa",
+        "ný",
+        "suaj",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_40_1",
@@ -697,7 +713,23 @@
         "อะไร",
         "ครับ"
       ],
-      "enph": "khun sai kaang keeng sai a rai khrap"
+      "enph": "khun sai kaang keeng sai a rai khrap",
+      "segment_czph": [
+        "khun",
+        "saj",
+        "káng kéng",
+        "saj",
+        "a raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun",
+        "saj",
+        "káng kéng",
+        "saj",
+        "a raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_40_2",
@@ -717,7 +749,27 @@
         "ราคา",
         "เท่าไหร่"
       ],
-      "enph": "kraproong yaa wasii dam tuua nan raakhaa thau rai"
+      "enph": "kraproong yaa wasii dam tuua nan raakhaa thau rai",
+      "segment_czph": [
+        "krapróng",
+        "já",
+        "vasí",
+        "dam",
+        "túa",
+        "nan",
+        "rákhá",
+        "thau raj"
+      ],
+      "segment_skph": [
+        "krapróng",
+        "já",
+        "vasí",
+        "dam",
+        "túa",
+        "nan",
+        "rákhá",
+        "thau raj"
+      ]
     },
     {
       "id": "s_40_3",
@@ -737,7 +789,27 @@
         "ใหม่",
         "ค่ะ"
       ],
-      "enph": "chan yaak suu chut dee rot mai kha"
+      "enph": "chan yaak suu chut dee rot mai kha",
+      "segment_czph": [
+        "čan",
+        "ják",
+        "sú",
+        "čut",
+        "dé",
+        "rot",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják",
+        "sú",
+        "čut",
+        "dé",
+        "rot",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_40_4",
@@ -756,7 +828,25 @@
         "วันหยุด",
         "ครับ"
       ],
-      "enph": "khau choop sai suua yuut nai wan yut khrap"
+      "enph": "khau choop sai suua yuut nai wan yut khrap",
+      "segment_czph": [
+        "khau",
+        "čóp",
+        "saj",
+        "súa jút",
+        "naj",
+        "van jut",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "čóp",
+        "saj",
+        "súa jút",
+        "naj",
+        "van jut",
+        "khrap"
+      ]
     }
   ]
 }

@@ -869,7 +869,19 @@
         "ไข้หวัดใหญ่",
         "ครับ"
       ],
-      "enph": "khau pen khai wat yai khrap"
+      "enph": "khau pen khai wat yai khrap",
+      "segment_czph": [
+        "khau",
+        "pen",
+        "khaj vat jaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "pen",
+        "khaj vat jaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_57_1",
@@ -887,7 +899,23 @@
         "อาหารทะเล",
         "ค่ะ"
       ],
-      "enph": "chan mii aakaan phee aahaan thalee kha"
+      "enph": "chan mii aakaan phee aahaan thalee kha",
+      "segment_czph": [
+        "čan",
+        "mí",
+        "ákán",
+        "phé",
+        "áhán thalé",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "mí",
+        "ákán",
+        "phé",
+        "áhán thalé",
+        "kha"
+      ]
     },
     {
       "id": "s_57_2",
@@ -903,7 +931,19 @@
         "ควบคุม",
         "อาหาร"
       ],
-      "enph": "rook baau waan toong khuap khum aahaan"
+      "enph": "rook baau waan toong khuap khum aahaan",
+      "segment_czph": [
+        "rók báu ván",
+        "tóng",
+        "khuap khum",
+        "áhán"
+      ],
+      "segment_skph": [
+        "rók báu ván",
+        "tóng",
+        "khuap khum",
+        "áhán"
+      ]
     },
     {
       "id": "s_57_3",
@@ -921,7 +961,23 @@
         "เป็นพิษ",
         "ครับ"
       ],
-      "enph": "khau puat thoong phro aahaan pen phit khrap"
+      "enph": "khau puat thoong phro aahaan pen phit khrap",
+      "segment_czph": [
+        "khau",
+        "puat thóng",
+        "phro",
+        "áhán",
+        "pen phyt",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "puat thóng",
+        "phro",
+        "áhán",
+        "pen phyt",
+        "khrap"
+      ]
     },
     {
       "id": "s_57_4",
@@ -939,7 +995,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "ai le jep khoo maak kha"
+      "enph": "ai le jep khoo maak kha",
+      "segment_czph": [
+        "aj",
+        "le",
+        "džep",
+        "khó",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "aj",
+        "le",
+        "džep",
+        "khó",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

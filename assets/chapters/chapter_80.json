@@ -726,7 +726,21 @@
         "ศาสนาพุทธ",
         "ครับ"
       ],
-      "enph": "khon thai suuan yai nap thuu saatsanaa phut khrap"
+      "enph": "khon thai suuan yai nap thuu saatsanaa phut khrap",
+      "segment_czph": [
+        "khon thaj",
+        "súan jaj",
+        "nap thú",
+        "sátsaná phut",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khon thaj",
+        "súan jaj",
+        "nap thú",
+        "sátsaná phut",
+        "khrap"
+      ]
     },
     {
       "id": "s_80_1",
@@ -745,7 +759,25 @@
         "วันอาทิตย์",
         "ค่ะ"
       ],
-      "enph": "chan pai suuat mon thii wat thuk wan aathit kha"
+      "enph": "chan pai suuat mon thii wat thuk wan aathit kha",
+      "segment_czph": [
+        "čan",
+        "paj",
+        "súat mon",
+        "thý vat",
+        "thuk",
+        "van áthyt",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "paj",
+        "súat mon",
+        "thý vat",
+        "thuk",
+        "van áthyt",
+        "kha"
+      ]
     },
     {
       "id": "s_80_2",
@@ -761,7 +793,19 @@
         "บิณฑบาต",
         "ตอนเช้า"
       ],
-      "enph": "phra song kam lang binot baat toon chau"
+      "enph": "phra song kam lang binot baat toon chau",
+      "segment_czph": [
+        "phra song",
+        "kam lang",
+        "binot bát",
+        "tón čau"
+      ],
+      "segment_skph": [
+        "phra song",
+        "kam lang",
+        "binot bát",
+        "tón čau"
+      ]
     },
     {
       "id": "s_80_3",
@@ -780,7 +824,25 @@
         "โรงเรียน",
         "ครับ"
       ],
-      "enph": "boot khrit yuu klai kap roong riiyan khrap"
+      "enph": "boot khrit yuu klai kap roong riiyan khrap",
+      "segment_czph": [
+        "bót",
+        "khryt",
+        "jú",
+        "klaj",
+        "kap",
+        "róng rýjan",
+        "khrap"
+      ],
+      "segment_skph": [
+        "bót",
+        "khryt",
+        "jú",
+        "klaj",
+        "kap",
+        "róng rýjan",
+        "khrap"
+      ]
     },
     {
       "id": "s_80_4",
@@ -798,7 +860,23 @@
         "ทุกคน",
         "ค่ะ"
       ],
-      "enph": "rao khau rop saatsanaa khoong thuk khon kha"
+      "enph": "rao khau rop saatsanaa khoong thuk khon kha",
+      "segment_czph": [
+        "rao",
+        "khau rop",
+        "sátsaná",
+        "khóng",
+        "thuk khon",
+        "kha"
+      ],
+      "segment_skph": [
+        "rao",
+        "khau rop",
+        "sátsaná",
+        "khóng",
+        "thuk khon",
+        "kha"
+      ]
     }
   ]
 }

@@ -2,16 +2,20 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/story_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late AppDatabase db;
   late StoryContentRepository contentRepo;
   late StoryService storyService;
 
   setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     db = AppDatabase.forTesting(NativeDatabase.memory());
     contentRepo = StoryContentRepository();
 
@@ -231,6 +235,197 @@ void main() {
 
       final journalEntries2 = await storyService.getUnlockedJournalEntries();
       expect(journalEntries2.length, equals(1));
+    });
+
+    test(
+        'getUnlockedJournalEntries reconciles chapters 1..7 across storyProgress, legacy nodes, and SRS words while keeping chapter 8 locked',
+        () async {
+      final now = DateTime.now();
+
+      // Initially only chapters 1 and 6 exist in storyJournalEntries
+      await db.into(db.storyJournalEntries).insert(StoryJournalEntriesCompanion(
+            artifactId: const Value('arrival_greeting_card'),
+            chapterId: const Value(1),
+            actId: const Value('act_01_first_footsteps'),
+            unlockedAt: Value(now),
+          ));
+      await db.into(db.storyJournalEntries).insert(StoryJournalEntriesCompanion(
+            artifactId: const Value('ch06_artifact'),
+            chapterId: const Value(6),
+            actId: const Value('act_01_first_footsteps'),
+            unlockedAt: Value(now),
+          ));
+
+      // Ch1: linked scene (1, 0) completed in storyProgress
+      await db.into(db.storyProgress).insert(StoryProgressCompanion(
+            chapterId: const Value(1),
+            nodeIndex: const Value(0),
+            status: const Value('completed'),
+            completedAt: Value(now),
+            updatedAt: Value(now),
+          ));
+
+      // Ch2: node 3 completed in storyProgress
+      await db.into(db.storyProgress).insert(StoryProgressCompanion(
+            chapterId: const Value(2),
+            nodeIndex: const Value(3),
+            status: const Value('completed'),
+            completedAt: Value(now),
+            updatedAt: Value(now),
+          ));
+
+      // Ch3: node 3 in completed_adventure_nodes; Ch4: all 4 nodes 0..3 in completed_adventure_nodes
+      SharedPreferences.setMockInitialValues({
+        'completed_adventure_nodes': [
+          'chapter_3_node_3',
+          'chapter_4_node_0',
+          'chapter_4_node_1',
+          'chapter_4_node_2',
+          'chapter_4_node_3',
+          'chapter_8_node_0',
+          'chapter_8_node_1',
+          'chapter_8_node_2',
+        ],
+      });
+
+      // Ch5: SRS-completed (2 non-hidden rated words + 1 hidden unrated word)
+      final ch5Word1 = await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 5,
+            cz: 'jídlo',
+            sk: 'jedlo',
+            th: 'อาหาร',
+            czph: 'á-hán',
+            skph: 'á-hán',
+          ));
+      final ch5Word2 = await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 5,
+            cz: 'voda',
+            sk: 'voda',
+            th: 'น้ำ',
+            czph: 'nám',
+            skph: 'nám',
+          ));
+      final ch5Hidden = await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 5,
+            cz: 'skryté',
+            sk: 'skryté',
+            th: 'ซ่อน',
+            czph: 'sôn',
+            skph: 'sôn',
+          ));
+      await db.into(db.cardProgress).insert(CardProgressCompanion.insert(
+            wordId: Value(ch5Word1),
+            easeFactor: 2.5,
+            interval: 1,
+            repetitions: 1,
+            nextReviewDate: now,
+            lastRating: const Value(4),
+          ));
+      await db.into(db.cardProgress).insert(CardProgressCompanion.insert(
+            wordId: Value(ch5Word2),
+            easeFactor: 2.5,
+            interval: 1,
+            repetitions: 1,
+            nextReviewDate: now,
+            lastRating: const Value(3),
+          ));
+      await db.into(db.cardProgress).insert(CardProgressCompanion.insert(
+            wordId: Value(ch5Hidden),
+            easeFactor: 2.5,
+            interval: 1,
+            repetitions: 0,
+            nextReviewDate: now,
+            isHidden: const Value(true),
+            lastRating: const Value(null),
+          ));
+
+      // Ch7: SRS-completed (1 non-hidden rated word)
+      final ch7Word1 = await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 7,
+            cz: 'auto',
+            sk: 'auto',
+            th: 'รถ',
+            czph: 'rot',
+            skph: 'rot',
+          ));
+      await db.into(db.cardProgress).insert(CardProgressCompanion.insert(
+            wordId: Value(ch7Word1),
+            easeFactor: 2.5,
+            interval: 1,
+            repetitions: 1,
+            nextReviewDate: now,
+            lastRating: const Value(4),
+          ));
+
+      // Ch8: partially SRS-completed (1 rated, 1 unrated) and node 3 not completed -> stays locked
+      final ch8Word1 = await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 8,
+            cz: 'tělo',
+            sk: 'telo',
+            th: 'ร่างกาย',
+            czph: 'râng-káj',
+            skph: 'râng-káj',
+          ));
+      await db.into(db.words).insert(WordsCompanion.insert(
+            chapterId: 8,
+            cz: 'hlava',
+            sk: 'hlava',
+            th: 'หัว',
+            czph: 'hua',
+            skph: 'hua',
+          ));
+      await db.into(db.cardProgress).insert(CardProgressCompanion.insert(
+            wordId: Value(ch8Word1),
+            easeFactor: 2.5,
+            interval: 1,
+            repetitions: 1,
+            nextReviewDate: now,
+            lastRating: const Value(3),
+          ));
+
+      final entries = await storyService.getUnlockedJournalEntries();
+      final unlockedIds = entries.map((e) => e.artifactId).toSet();
+
+      expect(
+        unlockedIds,
+        equals({
+          'arrival_greeting_card',
+          'ch02_artifact',
+          'ch03_artifact',
+          'ch04_artifact',
+          'ch05_artifact',
+          'ch06_artifact',
+          'ch07_artifact',
+        }),
+      );
+      expect(unlockedIds, isNot(contains('ch08_artifact')));
+    });
+
+    test(
+        'replaying an already-completed node with missing artifact unlocks it while returning isFirstCompletion: false and xpAwarded: 0',
+        () async {
+      final now = DateTime.now();
+      await db.into(db.storyProgress).insert(StoryProgressCompanion(
+            chapterId: const Value(2),
+            nodeIndex: const Value(3),
+            status: const Value('completed'),
+            completedAt: Value(now),
+            xpAwarded: const Value(25),
+            updatedAt: Value(now),
+          ));
+
+      // Verify ch02_artifact is initially missing
+      final before = await db.select(db.storyJournalEntries).get();
+      expect(before, isEmpty);
+
+      final replayResult =
+          await storyService.completeNode(2, 3, defaultXp: 25);
+      expect(replayResult.isFirstCompletion, isFalse);
+      expect(replayResult.xpAwarded, equals(0));
+      expect(replayResult.unlockedArtifactId, isNull);
+
+      final after = await db.select(db.storyJournalEntries).get();
+      expect(after.map((e) => e.artifactId), contains('ch02_artifact'));
     });
   });
 }

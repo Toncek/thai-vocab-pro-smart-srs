@@ -695,7 +695,23 @@
         "เวียนหัว",
         "ค่ะ"
       ],
-      "enph": "chan ruu suk naa muut le wiiyan huua kha"
+      "enph": "chan ruu suk naa muut le wiiyan huua kha",
+      "segment_czph": [
+        "čan",
+        "rú suk",
+        "ná mút",
+        "le",
+        "víjan húa",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "rú suk",
+        "ná mút",
+        "le",
+        "víjan húa",
+        "kha"
+      ]
     },
     {
       "id": "s_58_1",
@@ -712,7 +728,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "khau mii khai suung maak khrap"
+      "enph": "khau mii khai suung maak khrap",
+      "segment_czph": [
+        "khau",
+        "mí khaj",
+        "súng",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "mí khaj",
+        "súng",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_58_2",
@@ -727,7 +757,17 @@
         "จัง",
         "เลย"
       ],
-      "enph": "puat lang jang loeei"
+      "enph": "puat lang jang loeei",
+      "segment_czph": [
+        "puat lang",
+        "džang",
+        "loéj"
+      ],
+      "segment_skph": [
+        "puat lang",
+        "džang",
+        "loéj"
+      ]
     },
     {
       "id": "s_58_3",
@@ -745,7 +785,23 @@
         "แรง",
         "ค่ะ"
       ],
-      "enph": "raang kaai oon pliiya mai mii reeng kha"
+      "enph": "raang kaai oon pliiya mai mii reeng kha",
+      "segment_czph": [
+        "ráng káj",
+        "ón plíja",
+        "maj",
+        "mí",
+        "réng",
+        "kha"
+      ],
+      "segment_skph": [
+        "ráng káj",
+        "ón plýja",
+        "maj",
+        "mí",
+        "réng",
+        "kha"
+      ]
     },
     {
       "id": "s_58_4",
@@ -764,7 +820,25 @@
         "แขน",
         "ครับ"
       ],
-      "enph": "mii phuun deeng khun thaam kheen khrap"
+      "enph": "mii phuun deeng khun thaam kheen khrap",
+      "segment_czph": [
+        "mí",
+        "phún",
+        "déng",
+        "khun",
+        "thám",
+        "khén",
+        "khrap"
+      ],
+      "segment_skph": [
+        "mí",
+        "phún",
+        "déng",
+        "khun",
+        "thám",
+        "khén",
+        "khrap"
+      ]
     }
   ]
 }

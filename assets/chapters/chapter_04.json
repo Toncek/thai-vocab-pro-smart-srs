@@ -492,7 +492,17 @@
         "รัก",
         "ครอบครัว"
       ],
-      "enph": "chan rak khroob khruua"
+      "enph": "chan rak khroob khruua",
+      "segment_czph": [
+        "čan",
+        "rak",
+        "khrób khrúa"
+      ],
+      "segment_skph": [
+        "čan",
+        "rak",
+        "khrób khrúa"
+      ]
     },
     {
       "id": "s_4_1",
@@ -507,7 +517,17 @@
         "มี",
         "พี่ชาย"
       ],
-      "enph": "phom mii phii chaai"
+      "enph": "phom mii phii chaai",
+      "segment_czph": [
+        "phom",
+        "mí",
+        "phý čáj"
+      ],
+      "segment_skph": [
+        "phom",
+        "mí",
+        "phý čáj"
+      ]
     },
     {
       "id": "s_4_2",
@@ -522,7 +542,17 @@
         "มี",
         "น้องสาว"
       ],
-      "enph": "khau mii noong saau"
+      "enph": "khau mii noong saau",
+      "segment_czph": [
+        "khau",
+        "mí",
+        "nóng sáu"
+      ],
+      "segment_skph": [
+        "khau",
+        "mí",
+        "nóng sáu"
+      ]
     },
     {
       "id": "s_4_3",
@@ -537,7 +567,17 @@
         "รัก",
         "แม่"
       ],
-      "enph": "phoo rak mee"
+      "enph": "phoo rak mee",
+      "segment_czph": [
+        "phó",
+        "rak",
+        "mé"
+      ],
+      "segment_skph": [
+        "phó",
+        "rak",
+        "mé"
+      ]
     },
     {
       "id": "s_4_4",
@@ -552,7 +592,17 @@
         "กับ",
         "ยาย"
       ],
-      "enph": "taa kap yaai"
+      "enph": "taa kap yaai",
+      "segment_czph": [
+        "tá",
+        "kap",
+        "jáj"
+      ],
+      "segment_skph": [
+        "tá",
+        "kap",
+        "jáj"
+      ]
     },
     {
       "id": "s_4_5",
@@ -569,7 +619,21 @@
         "สอง",
         "คน"
       ],
-      "enph": "chan mii luuk chaai soong khon"
+      "enph": "chan mii luuk chaai soong khon",
+      "segment_czph": [
+        "čan",
+        "mí",
+        "lúk čáj",
+        "sóng",
+        "khon"
+      ],
+      "segment_skph": [
+        "čan",
+        "mí",
+        "lúk čáj",
+        "sóng",
+        "khon"
+      ]
     },
     {
       "id": "s_4_6",
@@ -584,7 +648,17 @@
         "ของ",
         "ผม"
       ],
-      "enph": "feen khoong phom"
+      "enph": "feen khoong phom",
+      "segment_czph": [
+        "fén",
+        "khóng",
+        "phom"
+      ],
+      "segment_skph": [
+        "fén",
+        "khóng",
+        "phom"
+      ]
     },
     {
       "id": "s_4_7",
@@ -599,7 +673,17 @@
         "ของ",
         "ฉัน"
       ],
-      "enph": "khroob khruua khoong chan"
+      "enph": "khroob khruua khoong chan",
+      "segment_czph": [
+        "khrób khrúa",
+        "khóng",
+        "čan"
+      ],
+      "segment_skph": [
+        "khrób khrúa",
+        "khóng",
+        "čan"
+      ]
     },
     {
       "id": "s_4_8",
@@ -614,7 +698,17 @@
         "เป็นเพื่อน",
         "กัน"
       ],
-      "enph": "rao pen phuuan kan"
+      "enph": "rao pen phuuan kan",
+      "segment_czph": [
+        "rao",
+        "pen phúan",
+        "kan"
+      ],
+      "segment_skph": [
+        "rao",
+        "pen phúan",
+        "kan"
+      ]
     },
     {
       "id": "s_4_9",
@@ -630,7 +724,19 @@
         "พี่น้อง",
         "ไหม"
       ],
-      "enph": "khun mii phii noong mai"
+      "enph": "khun mii phii noong mai",
+      "segment_czph": [
+        "khun",
+        "mí",
+        "phý nóng",
+        "maj"
+      ],
+      "segment_skph": [
+        "khun",
+        "mí",
+        "phý nóng",
+        "maj"
+      ]
     }
   ]
 }

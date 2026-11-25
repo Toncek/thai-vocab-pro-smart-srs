@@ -792,7 +792,25 @@
         "วาดภาพ",
         "ค่ะ"
       ],
-      "enph": "ngaan adiirek khoong chan khuu kaan waat phaap kha"
+      "enph": "ngaan adiirek khoong chan khuu kaan waat phaap kha",
+      "segment_czph": [
+        "ngán adýrek",
+        "khóng",
+        "čan",
+        "khú",
+        "kán",
+        "vát pháp",
+        "kha"
+      ],
+      "segment_skph": [
+        "ngán adýrek",
+        "khóng",
+        "čan",
+        "khú",
+        "kán",
+        "vát pháp",
+        "kha"
+      ]
     },
     {
       "id": "s_36_1",
@@ -809,7 +827,21 @@
         "เวลาว่าง",
         "ครับ"
       ],
-      "enph": "khau choop aan nangsuu welaa waang khrap"
+      "enph": "khau choop aan nangsuu welaa waang khrap",
+      "segment_czph": [
+        "khau",
+        "čóp",
+        "án nangsú",
+        "velá váng",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "čóp",
+        "án nangsú",
+        "velá váng",
+        "khrap"
+      ]
     },
     {
       "id": "s_36_2",
@@ -827,7 +859,23 @@
         "สวย",
         "ๆ"
       ],
-      "enph": "chan choop thaai ruup wiu suai suai"
+      "enph": "chan choop thaai ruup wiu suai suai",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "tháj rúp",
+        "viu",
+        "suaj",
+        "jamok"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "tháj rúp",
+        "viu",
+        "suaj",
+        "jamok"
+      ]
     },
     {
       "id": "s_36_3",
@@ -845,7 +893,23 @@
         "วันหยุด",
         "ครับ"
       ],
-      "enph": "rao pai tok plaa kan wan yut khrap"
+      "enph": "rao pai tok plaa kan wan yut khrap",
+      "segment_czph": [
+        "rao",
+        "paj",
+        "tok plá",
+        "kan",
+        "van jut",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "paj",
+        "tok plá",
+        "kan",
+        "van jut",
+        "khrap"
+      ]
     },
     {
       "id": "s_36_4",
@@ -862,7 +926,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "khun choop tham suan mai kha"
+      "enph": "khun choop tham suan mai kha",
+      "segment_czph": [
+        "khun",
+        "čóp",
+        "tham suan",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun",
+        "čóp",
+        "tham suan",
+        "maj",
+        "kha"
+      ]
     }
   ]
 }

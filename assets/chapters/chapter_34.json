@@ -767,7 +767,23 @@
         "อยู่",
         "ค่ะ"
       ],
-      "enph": "chan kam lang kwaat phuun yuu kha"
+      "enph": "chan kam lang kwaat phuun yuu kha",
+      "segment_czph": [
+        "čan",
+        "kam lang",
+        "kvát",
+        "phún",
+        "jú",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "kam lang",
+        "kvát",
+        "phún",
+        "jú",
+        "kha"
+      ]
     },
     {
       "id": "s_34_1",
@@ -787,7 +803,27 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "khun chuai thuu baan nooi dai mai khrap"
+      "enph": "khun chuai thuu baan nooi dai mai khrap",
+      "segment_czph": [
+        "khun",
+        "čuaj",
+        "thú",
+        "bán",
+        "nój",
+        "daj",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun",
+        "čuaj",
+        "thú",
+        "bán",
+        "nój",
+        "daj",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_34_2",
@@ -802,7 +838,17 @@
         "เต็ม",
         "แล้ว"
       ],
-      "enph": "thang khaya tem leeu"
+      "enph": "thang khaya tem leeu",
+      "segment_czph": [
+        "thang khaja",
+        "tem",
+        "léu"
+      ],
+      "segment_skph": [
+        "thang khaja",
+        "tem",
+        "léu"
+      ]
     },
     {
       "id": "s_34_3",
@@ -819,7 +865,21 @@
         "ประตู",
         "ค่ะ"
       ],
-      "enph": "maai kwaat yuu lang pratuu kha"
+      "enph": "maai kwaat yuu lang pratuu kha",
+      "segment_czph": [
+        "máj kvát",
+        "jú",
+        "lang",
+        "pratú",
+        "kha"
+      ],
+      "segment_skph": [
+        "máj kvát",
+        "jú",
+        "lang",
+        "pratú",
+        "kha"
+      ]
     },
     {
       "id": "s_34_4",
@@ -836,7 +896,21 @@
         "ทุกวัน",
         "ครับ"
       ],
-      "enph": "rao toong laang jaan thuk wan khrap"
+      "enph": "rao toong laang jaan thuk wan khrap",
+      "segment_czph": [
+        "rao",
+        "tóng",
+        "láng džán",
+        "thuk van",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "tóng",
+        "láng džán",
+        "thuk van",
+        "khrap"
+      ]
     }
   ]
 }

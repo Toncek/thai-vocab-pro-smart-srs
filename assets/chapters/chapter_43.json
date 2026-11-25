@@ -745,7 +745,27 @@
         "อร่อย",
         "ค่ะ"
       ],
-      "enph": "phak kaat khaau au maa tham sup arooi kha"
+      "enph": "phak kaat khaau au maa tham sup arooi kha",
+      "segment_czph": [
+        "phak kát",
+        "kháu",
+        "au",
+        "má",
+        "tham",
+        "sup",
+        "arój",
+        "kha"
+      ],
+      "segment_skph": [
+        "phak kát",
+        "kháu",
+        "au",
+        "má",
+        "tham",
+        "sup",
+        "arój",
+        "kha"
+      ]
     },
     {
       "id": "s_43_1",
@@ -762,7 +782,21 @@
         "มะเขือเทศ",
         "สด"
       ],
-      "enph": "chan choop kin makhuua theet sot"
+      "enph": "chan choop kin makhuua theet sot",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "makhúa thét",
+        "sot"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "makhúa thét",
+        "sot"
+      ]
     },
     {
       "id": "s_43_2",
@@ -782,7 +816,27 @@
         "หอม",
         "ครับ"
       ],
-      "enph": "sai krathiyam long pai phat hai hoom khrap"
+      "enph": "sai krathiyam long pai phat hai hoom khrap",
+      "segment_czph": [
+        "saj",
+        "krathyjam",
+        "long",
+        "paj",
+        "phat",
+        "haj",
+        "hóm",
+        "khrap"
+      ],
+      "segment_skph": [
+        "saj",
+        "krathyjam",
+        "long",
+        "paj",
+        "phat",
+        "haj",
+        "hóm",
+        "khrap"
+      ]
     },
     {
       "id": "s_43_3",
@@ -801,7 +855,25 @@
         "หลายอย่าง",
         "ค่ะ"
       ],
-      "enph": "hoom yai chai tham aahaan dai laai yaang kha"
+      "enph": "hoom yai chai tham aahaan dai laai yaang kha",
+      "segment_czph": [
+        "hóm",
+        "jaj",
+        "čaj",
+        "tham áhán",
+        "daj",
+        "láj jáng",
+        "kha"
+      ],
+      "segment_skph": [
+        "hóm",
+        "jaj",
+        "čaj",
+        "tham áhán",
+        "daj",
+        "láj jáng",
+        "kha"
+      ]
     },
     {
       "id": "s_43_4",
@@ -819,7 +891,23 @@
         "นะ",
         "ครับ"
       ],
-      "enph": "phrik khii nuu phet maak rawang na khrap"
+      "enph": "phrik khii nuu phet maak rawang na khrap",
+      "segment_czph": [
+        "phryk khý nú",
+        "phet",
+        "mák",
+        "ravang",
+        "na",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phryk khý nú",
+        "phet",
+        "mák",
+        "ravang",
+        "na",
+        "khrap"
+      ]
     }
   ]
 }

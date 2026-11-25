@@ -438,7 +438,21 @@
         "เกินไป",
         "ค่ะ"
       ],
-      "enph": "thee phuut reu keen pai kha"
+      "enph": "thee phuut reu keen pai kha",
+      "segment_czph": [
+        "thé",
+        "phút",
+        "reu",
+        "kén paj",
+        "kha"
+      ],
+      "segment_skph": [
+        "thé",
+        "phút",
+        "reu",
+        "kén paj",
+        "kha"
+      ]
     },
     {
       "id": "s_14_1",
@@ -455,7 +469,21 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "chuai peet pratuu nooi khrap"
+      "enph": "chuai peet pratuu nooi khrap",
+      "segment_czph": [
+        "čuaj",
+        "pét",
+        "pratú",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "pét",
+        "pratú",
+        "nój",
+        "khrap"
+      ]
     },
     {
       "id": "s_14_2",
@@ -474,7 +502,25 @@
         "เลย",
         "ค่ะ"
       ],
-      "enph": "chan mai khau jai kham nii loeei kha"
+      "enph": "chan mai khau jai kham nii loeei kha",
+      "segment_czph": [
+        "čan",
+        "maj",
+        "khau džaj",
+        "kham",
+        "ný",
+        "loéj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "maj",
+        "khau džaj",
+        "kham",
+        "ný",
+        "loéj",
+        "kha"
+      ]
     },
     {
       "id": "s_14_3",
@@ -491,7 +537,21 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "chuai pit naataang nooi khrap"
+      "enph": "chuai pit naataang nooi khrap",
+      "segment_czph": [
+        "čuaj",
+        "pit",
+        "nátáng",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "pit",
+        "nátáng",
+        "nój",
+        "khrap"
+      ]
     },
     {
       "id": "s_14_4",
@@ -507,7 +567,19 @@
         "ให้",
         "ฉัน"
       ],
-      "enph": "khau khiiyan jotmaai hai chan"
+      "enph": "khau khiiyan jotmaai hai chan",
+      "segment_czph": [
+        "khau",
+        "khýjan džotmáj",
+        "haj",
+        "čan"
+      ],
+      "segment_skph": [
+        "khau",
+        "khýjan džotmáj",
+        "haj",
+        "čan"
+      ]
     }
   ]
 }

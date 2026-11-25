@@ -799,7 +799,23 @@
         "น้ำมันรถ",
         "ค่ะ"
       ],
-      "enph": "chan toong pai teem naam man rot kha"
+      "enph": "chan toong pai teem naam man rot kha",
+      "segment_czph": [
+        "čan",
+        "tóng",
+        "paj",
+        "tém",
+        "nám man rot",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "tóng",
+        "paj",
+        "tém",
+        "nám man rot",
+        "kha"
+      ]
     },
     {
       "id": "s_72_1",
@@ -814,7 +830,17 @@
         "แบน",
         "ครับ"
       ],
-      "enph": "yaang rot yon been khrap"
+      "enph": "yaang rot yon been khrap",
+      "segment_czph": [
+        "jáng rot jon",
+        "bén",
+        "khrap"
+      ],
+      "segment_skph": [
+        "jáng rot jon",
+        "bén",
+        "khrap"
+      ]
     },
     {
       "id": "s_72_2",
@@ -831,7 +857,21 @@
         "หนึ่ง",
         "ข้าง"
       ],
-      "enph": "fai naa rot siiya nung khaang"
+      "enph": "fai naa rot siiya nung khaang",
+      "segment_czph": [
+        "faj ná",
+        "rot",
+        "síja",
+        "nung",
+        "kháng"
+      ],
+      "segment_skph": [
+        "faj ná",
+        "rot",
+        "síja",
+        "nung",
+        "kháng"
+      ]
     },
     {
       "id": "s_72_3",
@@ -849,7 +889,23 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "chuai peet kraproong lang rot hai nooi khrap"
+      "enph": "chuai peet kraproong lang rot hai nooi khrap",
+      "segment_czph": [
+        "čuaj",
+        "pét",
+        "krapróng lang rot",
+        "haj",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "pét",
+        "krapróng lang rot",
+        "haj",
+        "nój",
+        "khrap"
+      ]
     },
     {
       "id": "s_72_4",
@@ -868,7 +924,25 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "sii rot khoong khau suai maak kha"
+      "enph": "sii rot khoong khau suai maak kha",
+      "segment_czph": [
+        "sí",
+        "rot",
+        "khóng",
+        "khau",
+        "suaj",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "sí",
+        "rot",
+        "khóng",
+        "khau",
+        "suaj",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

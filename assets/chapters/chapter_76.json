@@ -1087,7 +1087,23 @@
         "ทวีปยุโรป",
         "ครับ"
       ],
-      "enph": "khau khoeei deenthaang pai thwiip yuroop khrap"
+      "enph": "khau khoeei deenthaang pai thwiip yuroop khrap",
+      "segment_czph": [
+        "khau",
+        "khoéj",
+        "déntháng",
+        "paj",
+        "thvíp juróp",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "khoéj",
+        "déntháng",
+        "paj",
+        "thvíp juróp",
+        "khrap"
+      ]
     },
     {
       "id": "s_76_1",
@@ -1106,7 +1122,25 @@
         "โลก",
         "ค่ะ"
       ],
-      "enph": "mahaasamuut peesifik yai thii sut nai look kha"
+      "enph": "mahaasamuut peesifik yai thii sut nai look kha",
+      "segment_czph": [
+        "mahásamút",
+        "pésifik",
+        "jaj",
+        "thý sut",
+        "naj",
+        "lók",
+        "kha"
+      ],
+      "segment_skph": [
+        "mahásamút",
+        "pésifik",
+        "jaj",
+        "thý sut",
+        "naj",
+        "lók",
+        "kha"
+      ]
     },
     {
       "id": "s_76_2",
@@ -1122,7 +1156,19 @@
         "ปลา",
         "มากมาย"
       ],
-      "enph": "aau thai mii plaa maak maai"
+      "enph": "aau thai mii plaa maak maai",
+      "segment_czph": [
+        "áu thaj",
+        "mí",
+        "plá",
+        "mák máj"
+      ],
+      "segment_skph": [
+        "áu thaj",
+        "mí",
+        "plá",
+        "mák máj"
+      ]
     },
     {
       "id": "s_76_3",
@@ -1139,7 +1185,21 @@
         "แอฟริกา",
         "ครับ"
       ],
-      "enph": "rao yaak pai thiiyau eefrikaa khrap"
+      "enph": "rao yaak pai thiiyau eefrikaa khrap",
+      "segment_czph": [
+        "rao",
+        "ják",
+        "paj thýjau",
+        "éfryká",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "ják",
+        "paj thýjau",
+        "éfryká",
+        "khrap"
+      ]
     },
     {
       "id": "s_76_4",
@@ -1156,7 +1216,21 @@
         "สวยงาม",
         "ค่ะ"
       ],
-      "enph": "thwiip ameerikaa taai mii thammachaat suai ngaam kha"
+      "enph": "thwiip ameerikaa taai mii thammachaat suai ngaam kha",
+      "segment_czph": [
+        "thvíp améryká táj",
+        "mí",
+        "thammačát",
+        "suaj ngám",
+        "kha"
+      ],
+      "segment_skph": [
+        "thvíp améryká táj",
+        "mí",
+        "thammačát",
+        "suaj ngám",
+        "kha"
+      ]
     }
   ]
 }

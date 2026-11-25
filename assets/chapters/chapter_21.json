@@ -455,7 +455,23 @@
         "ใกล้",
         "แม่น้ำ"
       ],
-      "enph": "baan lang nii mai yuu klai mee naam"
+      "enph": "baan lang nii mai yuu klai mee naam",
+      "segment_czph": [
+        "bán",
+        "lang ný",
+        "maj",
+        "jú",
+        "klaj",
+        "mé nám"
+      ],
+      "segment_skph": [
+        "bán",
+        "lang ný",
+        "maj",
+        "jú",
+        "klaj",
+        "mé nám"
+      ]
     },
     {
       "id": "s_21_1",
@@ -471,7 +487,19 @@
         "น้ำใจ",
         "มาก"
       ],
-      "enph": "khon thai mii naam jai maak"
+      "enph": "khon thai mii naam jai maak",
+      "segment_czph": [
+        "khon thaj",
+        "mí",
+        "nám džaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "khon thaj",
+        "mí",
+        "nám džaj",
+        "mák"
+      ]
     },
     {
       "id": "s_21_2",
@@ -488,7 +516,21 @@
         "กล่อง",
         "ใหญ่"
       ],
-      "enph": "waang wai nai kloong yai"
+      "enph": "waang wai nai kloong yai",
+      "segment_czph": [
+        "váng",
+        "vaj",
+        "naj",
+        "klóng",
+        "jaj"
+      ],
+      "segment_skph": [
+        "váng",
+        "vaj",
+        "naj",
+        "klóng",
+        "jaj"
+      ]
     },
     {
       "id": "s_21_3",
@@ -504,7 +546,19 @@
         "ไป",
         "บ้าง"
       ],
-      "enph": "khrai yaak pai baang"
+      "enph": "khrai yaak pai baang",
+      "segment_czph": [
+        "khraj",
+        "ják",
+        "paj",
+        "báng"
+      ],
+      "segment_skph": [
+        "khraj",
+        "ják",
+        "paj",
+        "báng"
+      ]
     },
     {
       "id": "s_21_4",
@@ -519,7 +573,17 @@
         "เสื้อ",
         "สีขาว"
       ],
-      "enph": "sai suua sii khaau"
+      "enph": "sai suua sii khaau",
+      "segment_czph": [
+        "saj",
+        "súa",
+        "sí kháu"
+      ],
+      "segment_skph": [
+        "saj",
+        "súa",
+        "sí kháu"
+      ]
     }
   ]
 }

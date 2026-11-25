@@ -742,7 +742,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "sanaam bin suwan phuumi yai maak khrap"
+      "enph": "sanaam bin suwan phuumi yai maak khrap",
+      "segment_czph": [
+        "sanám bin",
+        "suvan phúmi",
+        "jaj",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sanám bin",
+        "suvan phúmi",
+        "jaj",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_51_1",
@@ -758,7 +772,19 @@
         "หนังสือเดินทาง",
         "ค่ะ"
       ],
-      "enph": "krunaa sadeeng nangsuu deenthaang kha"
+      "enph": "krunaa sadeeng nangsuu deenthaang kha",
+      "segment_czph": [
+        "kruná",
+        "sadéng",
+        "nangsú déntháng",
+        "kha"
+      ],
+      "segment_skph": [
+        "kruná",
+        "sadéng",
+        "nangsú déntháng",
+        "kha"
+      ]
     },
     {
       "id": "s_51_2",
@@ -777,7 +803,25 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "khruuang bin ja long joot welaa nai khrap"
+      "enph": "khruuang bin ja long joot welaa nai khrap",
+      "segment_czph": [
+        "khrúang bin",
+        "dža",
+        "long",
+        "džót",
+        "velá",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khrúang bin",
+        "dža",
+        "long",
+        "džót",
+        "velá",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_51_3",
@@ -795,7 +839,23 @@
         "เกินไป",
         "ค่ะ"
       ],
-      "enph": "krapau bai nii nak keen pai kha"
+      "enph": "krapau bai nii nak keen pai kha",
+      "segment_czph": [
+        "krapau",
+        "baj",
+        "ný",
+        "nak",
+        "kén paj",
+        "kha"
+      ],
+      "segment_skph": [
+        "krapau",
+        "baj",
+        "ný",
+        "nak",
+        "kén paj",
+        "kha"
+      ]
     },
     {
       "id": "s_51_4",
@@ -815,7 +875,27 @@
         "ทางออก",
         "ครับ"
       ],
-      "enph": "rao toong pai roo thii pratuu thaangook khrap"
+      "enph": "rao toong pai roo thii pratuu thaangook khrap",
+      "segment_czph": [
+        "rao",
+        "tóng",
+        "paj",
+        "ró",
+        "thý",
+        "pratú",
+        "tháng ók",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "tóng",
+        "paj",
+        "ró",
+        "thý",
+        "pratú",
+        "tháng ók",
+        "khrap"
+      ]
     }
   ]
 }

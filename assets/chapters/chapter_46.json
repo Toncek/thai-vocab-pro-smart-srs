@@ -599,7 +599,23 @@
         "ห้างสรรพสินค้า",
         "ค่ะ"
       ],
-      "enph": "chan yaak pai deen haangsapphasin khaa kha"
+      "enph": "chan yaak pai deen haangsapphasin khaa kha",
+      "segment_czph": [
+        "čan",
+        "ják",
+        "paj",
+        "dén",
+        "hángsapphasin khá",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják",
+        "paj",
+        "dén",
+        "hángsapphasin khá",
+        "kha"
+      ]
     },
     {
       "id": "s_46_1",
@@ -617,7 +633,23 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "suua tuua nii lot raakhaa mai khrap"
+      "enph": "suua tuua nii lot raakhaa mai khrap",
+      "segment_czph": [
+        "súa",
+        "túa",
+        "ný",
+        "lot rákhá",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "súa",
+        "túa",
+        "ný",
+        "lot rákhá",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_46_2",
@@ -634,7 +666,21 @@
         "ตรงไหน",
         "คะ"
       ],
-      "enph": "takraa choopping yuu trong nai kha"
+      "enph": "takraa choopping yuu trong nai kha",
+      "segment_czph": [
+        "takrá",
+        "čópping",
+        "jú",
+        "trong naj",
+        "kha"
+      ],
+      "segment_skph": [
+        "takrá",
+        "čópping",
+        "jú",
+        "trong naj",
+        "kha"
+      ]
     },
     {
       "id": "s_46_3",
@@ -652,7 +698,23 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "jaai duuai bat khreedit dai mai khrap"
+      "enph": "jaai duuai bat khreedit dai mai khrap",
+      "segment_czph": [
+        "džáj",
+        "dúaj",
+        "bat khrédyt",
+        "daj",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "džáj",
+        "dúaj",
+        "bat khrédyt",
+        "daj",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_46_4",
@@ -668,7 +730,19 @@
         "ด้วย",
         "ค่ะ"
       ],
-      "enph": "khoo bai set rap ngen duuai kha"
+      "enph": "khoo bai set rap ngen duuai kha",
+      "segment_czph": [
+        "khó",
+        "baj set rap ngen",
+        "dúaj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khó",
+        "baj set rap ngen",
+        "dúaj",
+        "kha"
+      ]
     }
   ]
 }

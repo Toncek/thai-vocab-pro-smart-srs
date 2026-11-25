@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/generated_segment_phonetics.dart';
 import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/app_settings_service.dart';
@@ -51,6 +52,57 @@ void main() {
               reason: '$fileName ${s['id']} has empty segment');
           expect(segments.join(''), equals(th),
               reason: '$fileName ${s['id']} segments join mismatch');
+        }
+      }
+
+      expect(totalSentences, equals(450));
+    });
+
+    test(
+        'All segments across all 450 sentences resolve in kSegmentPhonetics with valid skph and czph',
+        () {
+      final chaptersDir = Directory('assets/chapters');
+      expect(chaptersDir.existsSync(), isTrue);
+
+      final thaiRegex = RegExp(r'[\u0E00-\u0E7F]');
+      int totalSentences = 0;
+
+      for (int i = 1; i <= 80; i++) {
+        final fileName = 'chapter_${i.toString().padLeft(2, '0')}.json';
+        final file = File('${chaptersDir.path}/$fileName');
+        final data = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final sentences = data['sentences'] as List<dynamic>? ?? const [];
+
+        for (final raw in sentences) {
+          totalSentences++;
+          final s = raw as Map<String, dynamic>;
+          final segments = (s['segments'] as List<dynamic>?)
+                  ?.map((e) => e.toString().trim())
+                  .toList() ??
+              const <String>[];
+
+          for (final seg in segments) {
+            final entry = kSegmentPhonetics[seg];
+            expect(entry, isNotNull,
+                reason:
+                    '$fileName ${s['id']} missing kSegmentPhonetics for "$seg"');
+            expect(entry!.skph.trim(), isNotEmpty,
+                reason: '$fileName ${s['id']} empty skph for "$seg"');
+            expect(entry.czph.trim(), isNotEmpty,
+                reason: '$fileName ${s['id']} empty czph for "$seg"');
+            expect(thaiRegex.hasMatch(entry.skph), isFalse,
+                reason:
+                    '$fileName ${s['id']} skph contains Thai chars for "$seg": ${entry.skph}');
+            expect(thaiRegex.hasMatch(entry.czph), isFalse,
+                reason:
+                    '$fileName ${s['id']} czph contains Thai chars for "$seg": ${entry.czph}');
+            expect(entry.skph.contains('?'), isFalse,
+                reason:
+                    '$fileName ${s['id']} skph contains ? for "$seg": ${entry.skph}');
+            expect(entry.czph.contains('?'), isFalse,
+                reason:
+                    '$fileName ${s['id']} czph contains ? for "$seg": ${entry.czph}');
+          }
         }
       }
 
@@ -329,6 +381,166 @@ void main() {
 
       expect(recordedErrors, isEmpty);
       expect(answeredCorrectly, isTrue);
+    });
+
+    testWidgets(
+        'displays skph for multi-syllable words, particles, cross-chapter segments, and whole-word distractors while respecting stage >= 3 tap-to-peek',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+
+      const segments = ['สวัสดี', 'ค่ะ', 'ฉัน', 'ตลาด', 'ครับ'];
+      const chapterWords = [
+        Word(
+          id: 1,
+          chapterId: 1,
+          th: 'สวัสดี',
+          cz: 'Dobrý den',
+          sk: 'Dobrý deň',
+          en: 'Hello',
+          czph: 'savat dý',
+          skph: 'savat dý',
+          syllablesJson:
+              '[{"raw_syllable":"ส","initial_consonant":"ส (s)","vowel_pattern":"","final_consonant":"","tone_mark":"","transcribed_syllable":"sa"},{"raw_syllable":"วัส","initial_consonant":"ว (v)","vowel_pattern":"ั (a)","final_consonant":"ส (t)","tone_mark":"","transcribed_syllable":"vat"},{"raw_syllable":"ดี","initial_consonant":"ด (d)","vowel_pattern":"ี (ý)","final_consonant":"","tone_mark":"","transcribed_syllable":"dý"}]',
+        ),
+        Word(
+          id: 2,
+          chapterId: 1,
+          th: 'ขอบคุณ',
+          cz: 'děkuji',
+          sk: 'ďakujem',
+          en: 'thank you',
+          czph: 'khóp khun',
+          skph: 'khóp khun',
+          syllablesJson:
+              '[{"raw_syllable":"ขอบ","initial_consonant":"ข (kh)","vowel_pattern":"อ (ó)","final_consonant":"บ (p)","tone_mark":"","transcribed_syllable":"khóp"},{"raw_syllable":"คุณ","initial_consonant":"ค (kh)","vowel_pattern":"ุ (u)","final_consonant":"ณ (n)","tone_mark":"","transcribed_syllable":"khun"}]',
+        ),
+        Word(
+          id: 3,
+          chapterId: 1,
+          th: 'ซื้อของ',
+          cz: 'nakupovat',
+          sk: 'nakupovať',
+          en: 'shop',
+          czph: 'sý khóng',
+          skph: 'sý khóng',
+          syllablesJson:
+              '[{"raw_syllable":"ซื้อ","initial_consonant":"ซ (s)","vowel_pattern":"ือ (ý)","final_consonant":"","tone_mark":"้","transcribed_syllable":"sý"},{"raw_syllable":"ของ","initial_consonant":"ข (kh)","vowel_pattern":"อ (ó)","final_consonant":"ง (ng)","tone_mark":"","transcribed_syllable":"khóng"}]',
+        ),
+        Word(
+          id: 4,
+          chapterId: 1,
+          th: 'ลดราคา',
+          cz: 'sleva',
+          sk: 'zľava',
+          en: 'discount',
+          czph: 'lot rákhá',
+          skph: 'lot rákhá',
+          syllablesJson:
+              '[{"raw_syllable":"ลด","initial_consonant":"ล (l)","vowel_pattern":"(implicit \'o\') (o)","final_consonant":"ด (t)","tone_mark":"","transcribed_syllable":"lot"},{"raw_syllable":"ราคา","initial_consonant":"ร (r)","vowel_pattern":"า (á)","final_consonant":"","tone_mark":"","transcribed_syllable":"rákhá"}]',
+        ),
+      ];
+
+      const stage1Sentence = Sentence(
+        id: 101,
+        contentKey: 's_test_stage1',
+        chapterId: 1,
+        sourceId: 's_test_stage1',
+        th: 'สวัสดีค่ะฉันตลาดครับ',
+        cz: 'Test CZ',
+        sk: 'Test SK',
+        en: 'Test EN',
+        czph: 'savat dý kha čan talát khrap',
+        skph: 'savat dý kha čan talát khrap',
+        sortIndex: 0,
+        difficulty: 1,
+        reviewable: true,
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: SentenceWordBankGame(
+                sentence: stage1Sentence,
+                segments: segments,
+                chapterWords: chapterWords,
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Whole-word distractors are used instead of partial first syllables.
+      expect(find.text('ขอบคุณ'), findsOneWidget);
+      expect(find.text('ซื้อของ'), findsOneWidget);
+      expect(find.text('ลดราคา'), findsOneWidget);
+      expect(find.text('ขอบ'), findsNothing);
+
+      const expectedSkph = [
+        'savat dý',
+        'kha',
+        'čan',
+        'talát',
+        'khrap',
+        'khóp khun',
+        'sý khóng',
+        'lot rákhá',
+      ];
+      for (final ph in expectedSkph) {
+        expect(find.text(ph), findsOneWidget,
+            reason: 'Expected skph "$ph" in stage 1');
+      }
+
+      // Stage >= 3 hides phonetics behind tap-to-peek until tapped.
+      const stage3Sentence = Sentence(
+        id: 102,
+        contentKey: 's_test_stage3',
+        chapterId: 20,
+        sourceId: 's_test_stage3',
+        th: 'สวัสดีค่ะฉันตลาดครับ',
+        cz: 'Test CZ',
+        sk: 'Test SK',
+        en: 'Test EN',
+        czph: 'savat dý kha čan talát khrap',
+        skph: 'savat dý kha čan talát khrap',
+        sortIndex: 0,
+        difficulty: 1,
+        reviewable: true,
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: Scaffold(
+              body: SentenceWordBankGame(
+                sentence: stage3Sentence,
+                segments: segments,
+                chapterWords: chapterWords,
+                onAnswer: (_) {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final peekButton = find.byKey(const Key('phonetic_peek_button'));
+      expect(peekButton, findsOneWidget);
+      for (final ph in expectedSkph) {
+        expect(find.text(ph), findsNothing,
+            reason: 'Expected skph "$ph" hidden before tap-to-peek');
+      }
+
+      await tester.tap(peekButton);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('phonetic_peek_button')), findsNothing);
+      for (final ph in expectedSkph) {
+        expect(find.text(ph), findsOneWidget,
+            reason: 'Expected skph "$ph" visible after tap-to-peek');
+      }
     });
   });
 }

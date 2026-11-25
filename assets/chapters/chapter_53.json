@@ -557,7 +557,19 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "khau puat hua maak khrap"
+      "enph": "khau puat hua maak khrap",
+      "segment_czph": [
+        "khau",
+        "puat hua",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "puat hua",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_53_1",
@@ -575,7 +587,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "duang taa khoong thee suai ngaam maak kha"
+      "enph": "duang taa khoong thee suai ngaam maak kha",
+      "segment_czph": [
+        "duang tá",
+        "khóng",
+        "thé",
+        "suaj ngám",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "duang tá",
+        "khóng",
+        "thé",
+        "suaj ngám",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_53_2",
@@ -591,7 +619,19 @@
         "หายใจไม่ออก",
         "ครับ"
       ],
-      "enph": "jamuuk khat haai jai mai ook khrap"
+      "enph": "jamuuk khat haai jai mai ook khrap",
+      "segment_czph": [
+        "džamúk",
+        "khat",
+        "háj džaj maj ók",
+        "khrap"
+      ],
+      "segment_skph": [
+        "džamúk",
+        "khat",
+        "háj džaj maj ók",
+        "khrap"
+      ]
     },
     {
       "id": "s_53_3",
@@ -610,7 +650,25 @@
         "ตัด",
         "ค่ะ"
       ],
-      "enph": "phom yaau leeu toong pai tat kha"
+      "enph": "phom yaau leeu toong pai tat kha",
+      "segment_czph": [
+        "phom",
+        "jáu",
+        "léu",
+        "tóng",
+        "paj",
+        "tat",
+        "kha"
+      ],
+      "segment_skph": [
+        "phom",
+        "jáu",
+        "léu",
+        "tóng",
+        "paj",
+        "tat",
+        "kha"
+      ]
     },
     {
       "id": "s_53_4",
@@ -627,7 +685,21 @@
         "หน่อย",
         "ครับ"
       ],
-      "enph": "chuai peet huu fang nooi khrap"
+      "enph": "chuai peet huu fang nooi khrap",
+      "segment_czph": [
+        "čuaj",
+        "pét",
+        "hú fang",
+        "nój",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "pét",
+        "hú fang",
+        "nój",
+        "khrap"
+      ]
     }
   ]
 }

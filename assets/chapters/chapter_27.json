@@ -640,7 +640,25 @@
         "สีแดง",
         "ค่ะ"
       ],
-      "enph": "baan khoong chan mii lang khaa sii deeng kha"
+      "enph": "baan khoong chan mii lang khaa sii deeng kha",
+      "segment_czph": [
+        "bán",
+        "khóng",
+        "čan",
+        "mí",
+        "lang khá",
+        "sí déng",
+        "kha"
+      ],
+      "segment_skph": [
+        "bán",
+        "khóng",
+        "čan",
+        "mí",
+        "lang khá",
+        "sí déng",
+        "kha"
+      ]
     },
     {
       "id": "s_27_1",
@@ -658,7 +676,23 @@
         "ใหม่",
         "ครับ"
       ],
-      "enph": "rao toong thaa sii baan mai khrap"
+      "enph": "rao toong thaa sii baan mai khrap",
+      "segment_czph": [
+        "rao",
+        "tóng",
+        "thá sí",
+        "bán",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "tóng",
+        "thá sí",
+        "bán",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_27_2",
@@ -675,7 +709,21 @@
         "ใหญ่",
         "มาก"
       ],
-      "enph": "naataang hoong nii yai maak"
+      "enph": "naataang hoong nii yai maak",
+      "segment_czph": [
+        "nátáng",
+        "hóng",
+        "ný",
+        "jaj",
+        "mák"
+      ],
+      "segment_skph": [
+        "nátáng",
+        "hóng",
+        "ný",
+        "jaj",
+        "mák"
+      ]
     },
     {
       "id": "s_27_3",
@@ -692,7 +740,21 @@
         "อยู่",
         "ค่ะ"
       ],
-      "enph": "pratuu baan lok yuu kha"
+      "enph": "pratuu baan lok yuu kha",
+      "segment_czph": [
+        "pratú",
+        "bán",
+        "lok",
+        "jú",
+        "kha"
+      ],
+      "segment_skph": [
+        "pratú",
+        "bán",
+        "lok",
+        "jú",
+        "kha"
+      ]
     },
     {
       "id": "s_27_4",
@@ -709,7 +771,21 @@
         "จัง",
         "ครับ"
       ],
-      "enph": "suan naa baan suai jang khrap"
+      "enph": "suan naa baan suai jang khrap",
+      "segment_czph": [
+        "suan",
+        "ná bán",
+        "suaj",
+        "džang",
+        "khrap"
+      ],
+      "segment_skph": [
+        "suan",
+        "ná bán",
+        "suaj",
+        "džang",
+        "khrap"
+      ]
     }
   ]
 }

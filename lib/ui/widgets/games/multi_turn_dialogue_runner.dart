@@ -526,8 +526,11 @@ class _MultiTurnDialogueRunnerState
                   width: 44,
                   height: 44,
                   child: isKamzik
-                      ? const KamzikMascotWidget(
-                          size: 44, state: MascotState.idle)
+                      ? KamzikMascotWidget(
+                          key: ValueKey('kamzik_active_${line.id}'),
+                          size: 44,
+                          state: MascotState.talking,
+                        )
                       : _buildNpcAvatar(
                           npc: npc,
                           fallbackText: npc?.nameTh.isNotEmpty == true
@@ -663,6 +666,21 @@ class _MultiTurnDialogueRunnerState
                           color: isDark
                               ? context.themePrimary
                               : Colors.teal.shade800),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IgnorePointer(
+                    child: SizedBox(
+                      width: 36,
+                      height: 36,
+                      child: KamzikMascotWidget(
+                        size: 36,
+                        state: _isChoiceCorrect == null
+                            ? MascotState.thinking
+                            : (_isChoiceCorrect!
+                                ? MascotState.celebration
+                                : MascotState.mistake),
+                      ),
                     ),
                   ),
                 ],

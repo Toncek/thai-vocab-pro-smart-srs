@@ -670,7 +670,21 @@
         "โมง",
         "เช้า"
       ],
-      "enph": "toon nii welaa kau moong chau"
+      "enph": "toon nii welaa kau moong chau",
+      "segment_czph": [
+        "tón ný",
+        "velá",
+        "kau",
+        "móng",
+        "čau"
+      ],
+      "segment_skph": [
+        "tón ný",
+        "velá",
+        "kau",
+        "móng",
+        "čau"
+      ]
     },
     {
       "id": "s_20_1",
@@ -678,14 +692,24 @@
       "cz": "Uvidíme se v poledne.",
       "sk": "Uvidíme sa na obed.",
       "en": "See you at noon.",
-      "czph": "džé kan tón thíjang",
-      "skph": "džé kan tón thíjang",
+      "czph": "džé kan tón thýjang",
+      "skph": "džé kan tón thýjang",
       "segments": [
         "เจอกัน",
         "ตอน",
         "เที่ยง"
       ],
-      "enph": "jee kan toon thiiyang"
+      "enph": "jee kan toon thiiyang",
+      "segment_czph": [
+        "džé kan",
+        "tón",
+        "thýjang"
+      ],
+      "segment_skph": [
+        "džé kan",
+        "tón",
+        "thýjang"
+      ]
     },
     {
       "id": "s_20_2",
@@ -700,7 +724,17 @@
         "ออก",
         "กี่โมง"
       ],
-      "enph": "khruuang bin ook kii moong"
+      "enph": "khruuang bin ook kii moong",
+      "segment_czph": [
+        "khrúang bin",
+        "ók",
+        "ký móng"
+      ],
+      "segment_skph": [
+        "khrúang bin",
+        "ók",
+        "ký móng"
+      ]
     },
     {
       "id": "s_20_3",
@@ -717,7 +751,21 @@
         "จะ",
         "ถึง"
       ],
-      "enph": "iik sip haa naathii ja thuung"
+      "enph": "iik sip haa naathii ja thuung",
+      "segment_czph": [
+        "ík",
+        "sip há",
+        "náthý",
+        "dža",
+        "thúng"
+      ],
+      "segment_skph": [
+        "ík",
+        "sip há",
+        "náthý",
+        "dža",
+        "thúng"
+      ]
     },
     {
       "id": "s_20_4",
@@ -725,15 +773,27 @@
       "cz": "Obchod otevírá ve 20:00.",
       "sk": "Obchod otvára o 20:00.",
       "en": "The shop opens at 8:00 PM.",
-      "czph": "rán pét tón sóng thum",
-      "skph": "rán pét tón sóng thum",
+      "czph": "rán pét tón són thum",
+      "skph": "rán pét tón són thum",
       "segments": [
         "ร้าน",
         "เปิด",
         "ตอน",
         "สองทุ่ม"
       ],
-      "enph": "raan peet toon soong thum"
+      "enph": "raan peet toon soong thum",
+      "segment_czph": [
+        "rán",
+        "pét",
+        "tón",
+        "són thum"
+      ],
+      "segment_skph": [
+        "rán",
+        "pét",
+        "tón",
+        "són thum"
+      ]
     }
   ]
 }

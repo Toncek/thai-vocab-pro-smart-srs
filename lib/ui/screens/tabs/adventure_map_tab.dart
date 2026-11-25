@@ -117,6 +117,13 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
           if (firstUncompletedNodeKey != null) break;
         }
 
+        final totalDue = chapters.fold<int>(0, (sum, c) => sum + c.dueCount);
+        final totalLearned =
+            chapters.fold<int>(0, (sum, c) => sum + c.learnedCount);
+        final mascotState = totalDue > 0
+            ? MascotState.thinking
+            : (totalLearned > 0 ? MascotState.celebration : MascotState.idle);
+
         final acts = storyRepo.acts;
         final chaptersByAct = <String, List<ChapterWithStats>>{};
         if (acts.isNotEmpty) {
@@ -306,10 +313,12 @@ class _AdventureMapTabWidgetState extends ConsumerState<AdventureMapTabWidget> {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        KamzikMascotWidget(
-                          state: MascotState.idle,
-                          size: 64,
-                          speechText: AppTexts.mapMascotGreeting(lang),
+                        IgnorePointer(
+                          child: KamzikMascotWidget(
+                            state: mascotState,
+                            size: 64,
+                            speechText: AppTexts.mapMascotGreeting(lang),
+                          ),
                         ),
                         const Padding(
                           padding: EdgeInsets.fromLTRB(16, 8, 16, 4),

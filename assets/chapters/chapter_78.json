@@ -727,7 +727,23 @@
         "สวยงาม",
         "ครับ"
       ],
-      "enph": "chiang mai pen muuang thii suai ngaam khrap"
+      "enph": "chiang mai pen muuang thii suai ngaam khrap",
+      "segment_czph": [
+        "čiang maj",
+        "pen",
+        "múang",
+        "thý",
+        "suaj ngám",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čiang maj",
+        "pen",
+        "múang",
+        "thý",
+        "suaj ngám",
+        "khrap"
+      ]
     },
     {
       "id": "s_78_1",
@@ -745,7 +761,23 @@
         "ขอนแก่น",
         "ค่ะ"
       ],
-      "enph": "chan keet thii jang wat khoon keen kha"
+      "enph": "chan keet thii jang wat khoon keen kha",
+      "segment_czph": [
+        "čan",
+        "két",
+        "thý",
+        "džang vat",
+        "khón kén",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "két",
+        "thý",
+        "džang vat",
+        "khón kén",
+        "kha"
+      ]
     },
     {
       "id": "s_78_2",
@@ -762,7 +794,21 @@
         "ภูเก็ต",
         "พรุ่งนี้"
       ],
-      "enph": "rao ja pai thiiyau phuuket phrung nii"
+      "enph": "rao ja pai thiiyau phuuket phrung nii",
+      "segment_czph": [
+        "rao",
+        "dža",
+        "paj thýjau",
+        "phúket",
+        "phrung ný"
+      ],
+      "segment_skph": [
+        "rao",
+        "dža",
+        "paj thýjau",
+        "phúket",
+        "phrung ný"
+      ]
     },
     {
       "id": "s_78_3",
@@ -781,7 +827,25 @@
         "ชั่วโมง",
         "ครับ"
       ],
-      "enph": "khap rot pai chon burii chai welaa laai chuua moong khrap"
+      "enph": "khap rot pai chon burii chai welaa laai chuua moong khrap",
+      "segment_czph": [
+        "khap rot",
+        "paj",
+        "čon burý",
+        "čaj velá",
+        "láj",
+        "čúa móng",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khap rot",
+        "paj",
+        "čon burý",
+        "čaj velá",
+        "láj",
+        "čúa móng",
+        "khrap"
+      ]
     },
     {
       "id": "s_78_4",
@@ -799,7 +863,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "aahaan thalee thii rayong arooi maak kha"
+      "enph": "aahaan thalee thii rayong arooi maak kha",
+      "segment_czph": [
+        "áhán thalé",
+        "thý",
+        "rajong",
+        "arój",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "áhán thalé",
+        "thý",
+        "rajong",
+        "arój",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

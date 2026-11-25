@@ -433,8 +433,8 @@
       "cz": "Pocházím ze Slovenska.",
       "sk": "Pochádzam zo Slovenska.",
       "en": "I come from Slovakia.",
-      "czph": "phom má džák salóvákía khrap",
-      "skph": "phom má džák salóvákía khrap",
+      "czph": "phom má džák só ló vá kýja khrap",
+      "skph": "phom má džák só ló vá kýja khrap",
       "segments": [
         "ผม",
         "มา",
@@ -442,7 +442,21 @@
         "สโลวาเกีย",
         "ครับ"
       ],
-      "enph": "phom maa jaak saloowaakiia khrap"
+      "enph": "phom maa jaak saloowaakiia khrap",
+      "segment_czph": [
+        "phom",
+        "má",
+        "džák",
+        "só ló vá kýja",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phom",
+        "má",
+        "džák",
+        "só ló vá kýja",
+        "khrap"
+      ]
     },
     {
       "id": "s_12_1",
@@ -458,7 +472,19 @@
         "อะไร",
         "ครับ"
       ],
-      "enph": "khun chuu a rai khrap"
+      "enph": "khun chuu a rai khrap",
+      "segment_czph": [
+        "khun",
+        "čú",
+        "a raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun",
+        "čú",
+        "a raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_12_2",
@@ -475,7 +501,21 @@
         "ของ",
         "ฉัน"
       ],
-      "enph": "khau pen phuuan khoong chan"
+      "enph": "khau pen phuuan khoong chan",
+      "segment_czph": [
+        "khau",
+        "pen",
+        "phúan",
+        "khóng",
+        "čan"
+      ],
+      "segment_skph": [
+        "khau",
+        "pen",
+        "phúan",
+        "khóng",
+        "čan"
+      ]
     },
     {
       "id": "s_12_3",
@@ -492,7 +532,21 @@
         "ข้าว",
         "กัน"
       ],
-      "enph": "rao pai kin khaau kan"
+      "enph": "rao pai kin khaau kan",
+      "segment_czph": [
+        "rao",
+        "paj",
+        "kyn",
+        "kháu",
+        "kan"
+      ],
+      "segment_skph": [
+        "rao",
+        "paj",
+        "kyn",
+        "kháu",
+        "kan"
+      ]
     },
     {
       "id": "s_12_4",
@@ -500,14 +554,24 @@
       "cz": "Kde jsou oni?",
       "sk": "Kde sú oni?",
       "en": "Where are they?",
-      "czph": "phúak khau jú thý naj",
-      "skph": "phúak khau jú thý naj",
+      "czph": "phúak khao jú thý naj",
+      "skph": "phúak khao jú thý naj",
       "segments": [
         "พวกเขา",
         "อยู่",
         "ที่ไหน"
       ],
-      "enph": "phuuak khau yuu thii nai"
+      "enph": "phuuak khau yuu thii nai",
+      "segment_czph": [
+        "phúak khao",
+        "jú",
+        "thý naj"
+      ],
+      "segment_skph": [
+        "phúak khao",
+        "jú",
+        "thý naj"
+      ]
     }
   ]
 }

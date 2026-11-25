@@ -821,7 +821,19 @@
         "หัก",
         "ครับ"
       ],
-      "enph": "kraduuk kheen hak khrap"
+      "enph": "kraduuk kheen hak khrap",
+      "segment_czph": [
+        "kradúk",
+        "khén",
+        "hak",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kradúk",
+        "khén",
+        "hak",
+        "khrap"
+      ]
     },
     {
       "id": "s_55_1",
@@ -838,7 +850,21 @@
         "กระดูกสันหลัง",
         "ค่ะ"
       ],
-      "enph": "khun moo ja eekotree kraduuk sanlang kha"
+      "enph": "khun moo ja eekotree kraduuk sanlang kha",
+      "segment_czph": [
+        "khun mó",
+        "dža",
+        "ékotré",
+        "kradúk sanlang",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun mó",
+        "dža",
+        "ékotré",
+        "kradúk sanlang",
+        "kha"
+      ]
     },
     {
       "id": "s_55_2",
@@ -856,7 +882,23 @@
         "กระดูก",
         "แข็งแรง"
       ],
-      "enph": "duum nom chuai hai kraduuk kheeng reeng"
+      "enph": "duum nom chuai hai kraduuk kheeng reeng",
+      "segment_czph": [
+        "dúm",
+        "nom",
+        "čuaj",
+        "haj",
+        "kradúk",
+        "khéng réng"
+      ],
+      "segment_skph": [
+        "dúm",
+        "nom",
+        "čuaj",
+        "haj",
+        "kradúk",
+        "khéng réng"
+      ]
     },
     {
       "id": "s_55_3",
@@ -875,7 +917,25 @@
         "สมอง",
         "ครับ"
       ],
-      "enph": "kralook siisa poong kan samoong khrap"
+      "enph": "kralook siisa poong kan samoong khrap",
+      "segment_czph": [
+        "kra",
+        "hó",
+        "lok",
+        "sínsa",
+        "póng kan",
+        "samóng",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kra",
+        "hó",
+        "lok",
+        "sínsa",
+        "póng kan",
+        "samóng",
+        "khrap"
+      ]
     },
     {
       "id": "s_55_4",
@@ -893,7 +953,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "chan puat khoo khau maak kha"
+      "enph": "chan puat khoo khau maak kha",
+      "segment_czph": [
+        "čan",
+        "puat",
+        "khó",
+        "khau",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "puat",
+        "khó",
+        "khau",
+        "mák",
+        "kha"
+      ]
     }
   ]
 }

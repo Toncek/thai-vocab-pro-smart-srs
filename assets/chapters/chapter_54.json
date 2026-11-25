@@ -655,7 +655,23 @@
         "ขวา",
         "ค่ะ"
       ],
-      "enph": "chan jep kheen khaang khwaa kha"
+      "enph": "chan jep kheen khaang khwaa kha",
+      "segment_czph": [
+        "čan",
+        "džep",
+        "khén",
+        "kháng",
+        "khvá",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "džep",
+        "khén",
+        "kháng",
+        "khvá",
+        "kha"
+      ]
     },
     {
       "id": "s_54_1",
@@ -674,7 +690,25 @@
         "ขา",
         "ครับ"
       ],
-      "enph": "khau te futboon jon jep khaa khrap"
+      "enph": "khau te futboon jon jep khaa khrap",
+      "segment_czph": [
+        "khau",
+        "te",
+        "futbón",
+        "džon",
+        "džep",
+        "khá",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khau",
+        "te",
+        "futbón",
+        "džon",
+        "džep",
+        "khá",
+        "khrap"
+      ]
     },
     {
       "id": "s_54_2",
@@ -690,7 +724,19 @@
         "แรง",
         "มาก"
       ],
-      "enph": "huua jai ten reeng maak"
+      "enph": "huua jai ten reeng maak",
+      "segment_czph": [
+        "húa",
+        "džaj ten",
+        "réng",
+        "mák"
+      ],
+      "segment_skph": [
+        "húa",
+        "džaj ten",
+        "réng",
+        "mák"
+      ]
     },
     {
       "id": "s_54_3",
@@ -707,7 +753,21 @@
         "สะอาด",
         "ค่ะ"
       ],
-      "enph": "krunaa laang muu hai sa aat kha"
+      "enph": "krunaa laang muu hai sa aat kha",
+      "segment_czph": [
+        "kruná",
+        "láng mú",
+        "haj",
+        "sa át",
+        "kha"
+      ],
+      "segment_skph": [
+        "kruná",
+        "láng mú",
+        "haj",
+        "sa át",
+        "kha"
+      ]
     },
     {
       "id": "s_54_4",
@@ -724,7 +784,21 @@
         "เป็นแผล",
         "ครับ"
       ],
-      "enph": "nyuu muu khoong chan pen phlee khrap"
+      "enph": "nyuu muu khoong chan pen phlee khrap",
+      "segment_czph": [
+        "njú mú",
+        "khóng",
+        "čan",
+        "pen phlé",
+        "khrap"
+      ],
+      "segment_skph": [
+        "njú mú",
+        "khóng",
+        "čan",
+        "pen phlé",
+        "khrap"
+      ]
     }
   ]
 }

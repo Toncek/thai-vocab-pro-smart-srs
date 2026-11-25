@@ -468,7 +468,17 @@
         "มีปัญหา",
         "ครับ"
       ],
-      "enph": "khruuang yon mii panhaa khrap"
+      "enph": "khruuang yon mii panhaa khrap",
+      "segment_czph": [
+        "khrúang jon",
+        "mí panhá",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khrúang jon",
+        "mí panhá",
+        "khrap"
+      ]
     },
     {
       "id": "s_73_1",
@@ -485,7 +495,21 @@
         "แล้ว",
         "ค่ะ"
       ],
-      "enph": "toong pliyan naam man khruuang leeu kha"
+      "enph": "toong pliyan naam man khruuang leeu kha",
+      "segment_czph": [
+        "tóng",
+        "plijan",
+        "nám man khrúang",
+        "léu",
+        "kha"
+      ],
+      "segment_skph": [
+        "tóng",
+        "plyjan",
+        "nám man khrúang",
+        "léu",
+        "kha"
+      ]
     },
     {
       "id": "s_73_2",
@@ -500,7 +524,17 @@
         "รถยนต์",
         "รั่ว"
       ],
-      "enph": "moo naam rot yon rua"
+      "enph": "moo naam rot yon rua",
+      "segment_czph": [
+        "mó nám",
+        "rot jon",
+        "rua"
+      ],
+      "segment_skph": [
+        "mó nám",
+        "rot jon",
+        "rua"
+      ]
     },
     {
       "id": "s_73_3",
@@ -517,7 +551,21 @@
         "ติด",
         "ครับ"
       ],
-      "enph": "sataat rot mai tit khrap"
+      "enph": "sataat rot mai tit khrap",
+      "segment_czph": [
+        "satát",
+        "rot",
+        "maj",
+        "tyt",
+        "khrap"
+      ],
+      "segment_skph": [
+        "satát",
+        "rot",
+        "maj",
+        "tyt",
+        "khrap"
+      ]
     },
     {
       "id": "s_73_4",
@@ -534,7 +582,21 @@
         "ไฟ",
         "ค่ะ"
       ],
-      "enph": "beetteerii rot mot fai kha"
+      "enph": "beetteerii rot mot fai kha",
+      "segment_czph": [
+        "béttérý",
+        "rot",
+        "mot",
+        "faj",
+        "kha"
+      ],
+      "segment_skph": [
+        "béttérý",
+        "rot",
+        "mot",
+        "faj",
+        "kha"
+      ]
     }
   ]
 }

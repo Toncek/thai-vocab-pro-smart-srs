@@ -469,7 +469,19 @@
         "แล้ว",
         "ครับ"
       ],
-      "enph": "ruua khaam faak maa thuung leeu khrap"
+      "enph": "ruua khaam faak maa thuung leeu khrap",
+      "segment_czph": [
+        "rúa khám fák",
+        "má thúng",
+        "léu",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rúa khám fák",
+        "má thúng",
+        "léu",
+        "khrap"
+      ]
     },
     {
       "id": "s_52_1",
@@ -485,7 +497,19 @@
         "ที่ไหน",
         "คะ"
       ],
-      "enph": "thaa ruua yuu thii nai kha"
+      "enph": "thaa ruua yuu thii nai kha",
+      "segment_czph": [
+        "thá rúa",
+        "jú",
+        "thý naj",
+        "kha"
+      ],
+      "segment_skph": [
+        "thá rúa",
+        "jú",
+        "thý naj",
+        "kha"
+      ]
     },
     {
       "id": "s_52_2",
@@ -502,7 +526,21 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "tua ruua raakhaa thau rai khrap"
+      "enph": "tua ruua raakhaa thau rai khrap",
+      "segment_czph": [
+        "tua",
+        "rúa",
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tua",
+        "rúa",
+        "rákhá",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_52_3",
@@ -520,7 +558,23 @@
         "ที่",
         "ท่าเรือ"
       ],
-      "enph": "lom phat reeng maak thii thaa ruua"
+      "enph": "lom phat reeng maak thii thaa ruua",
+      "segment_czph": [
+        "lom",
+        "phat",
+        "réng",
+        "mák",
+        "thý",
+        "thá rúa"
+      ],
+      "segment_skph": [
+        "lom",
+        "phat",
+        "réng",
+        "mák",
+        "thý",
+        "thá rúa"
+      ]
     },
     {
       "id": "s_52_4",
@@ -536,7 +590,19 @@
         "เมาเรือ",
         "ค่ะ"
       ],
-      "enph": "chan klua mau ruua kha"
+      "enph": "chan klua mau ruua kha",
+      "segment_czph": [
+        "čan",
+        "klua",
+        "mau rúa",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "klua",
+        "mau rúa",
+        "kha"
+      ]
     }
   ]
 }

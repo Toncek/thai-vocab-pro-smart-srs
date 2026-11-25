@@ -589,7 +589,19 @@
         "ข้างนอก",
         "ครับ"
       ],
-      "enph": "roo yuu khaang nook khrap"
+      "enph": "roo yuu khaang nook khrap",
+      "segment_czph": [
+        "ró",
+        "jú",
+        "kháng nók",
+        "khrap"
+      ],
+      "segment_skph": [
+        "ró",
+        "jú",
+        "kháng nók",
+        "khrap"
+      ]
     },
     {
       "id": "s_18_1",
@@ -604,7 +616,17 @@
         "ข้างใน",
         "บ้าน"
       ],
-      "enph": "yuu khaang nai baan"
+      "enph": "yuu khaang nai baan",
+      "segment_czph": [
+        "jú",
+        "kháng naj",
+        "bán"
+      ],
+      "segment_skph": [
+        "jú",
+        "kháng naj",
+        "bán"
+      ]
     },
     {
       "id": "s_18_2",
@@ -620,7 +642,19 @@
         "ไป",
         "ข้างหน้า"
       ],
-      "enph": "deen trong pai khaang naa"
+      "enph": "deen trong pai khaang naa",
+      "segment_czph": [
+        "dén",
+        "trong",
+        "paj",
+        "kháng ná"
+      ],
+      "segment_skph": [
+        "dén",
+        "trong",
+        "paj",
+        "kháng ná"
+      ]
     },
     {
       "id": "s_18_3",
@@ -636,7 +670,19 @@
         "ไว้",
         "ข้างหลัง"
       ],
-      "enph": "joot rot wai khaang lang"
+      "enph": "joot rot wai khaang lang",
+      "segment_czph": [
+        "džót",
+        "rot",
+        "vaj",
+        "kháng lang"
+      ],
+      "segment_skph": [
+        "džót",
+        "rot",
+        "vaj",
+        "kháng lang"
+      ]
     },
     {
       "id": "s_18_4",
@@ -651,7 +697,17 @@
         "ตรงนี้",
         "สักครู่"
       ],
-      "enph": "roo trong nii sak khruu"
+      "enph": "roo trong nii sak khruu",
+      "segment_czph": [
+        "ró",
+        "trong ný",
+        "sak khrú"
+      ],
+      "segment_skph": [
+        "ró",
+        "trong ný",
+        "sak khrú"
+      ]
     }
   ]
 }

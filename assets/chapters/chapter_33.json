@@ -678,7 +678,21 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "hoong naam yuu thaang nai khrap"
+      "enph": "hoong naam yuu thaang nai khrap",
+      "segment_czph": [
+        "hóng nám",
+        "jú",
+        "tháng",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "hóng nám",
+        "jú",
+        "tháng",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_33_1",
@@ -695,7 +709,21 @@
         "อาบน้ำ",
         "ค่ะ"
       ],
-      "enph": "chan kamlangja pai aap naam kha"
+      "enph": "chan kamlangja pai aap naam kha",
+      "segment_czph": [
+        "čan",
+        "kamlangdža",
+        "paj",
+        "áp nám",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "kamlangdža",
+        "paj",
+        "áp nám",
+        "kha"
+      ]
     },
     {
       "id": "s_33_2",
@@ -712,7 +740,21 @@
         "ตู้",
         "ครับ"
       ],
-      "enph": "sabuu yuu nai tuu khrap"
+      "enph": "sabuu yuu nai tuu khrap",
+      "segment_czph": [
+        "sabú",
+        "jú",
+        "naj",
+        "tú",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sabú",
+        "jú",
+        "naj",
+        "tú",
+        "khrap"
+      ]
     },
     {
       "id": "s_33_3",
@@ -729,7 +771,21 @@
         "ได้",
         "ไหม"
       ],
-      "enph": "khoo yuum phaa chet tua nooi dai mai"
+      "enph": "khoo yuum phaa chet tua nooi dai mai",
+      "segment_czph": [
+        "khó júm",
+        "phá čet tua",
+        "nój",
+        "daj",
+        "maj"
+      ],
+      "segment_skph": [
+        "khó júm",
+        "phá čet tua",
+        "nój",
+        "daj",
+        "maj"
+      ]
     },
     {
       "id": "s_33_4",
@@ -745,7 +801,19 @@
         "แล้ว",
         "ค่ะ"
       ],
-      "enph": "yaa sii fan mot leeu kha"
+      "enph": "yaa sii fan mot leeu kha",
+      "segment_czph": [
+        "já sí fan",
+        "mot",
+        "léu",
+        "kha"
+      ],
+      "segment_skph": [
+        "já sí fan",
+        "mot",
+        "léu",
+        "kha"
+      ]
     }
   ]
 }

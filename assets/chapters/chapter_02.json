@@ -484,7 +484,17 @@
         "สอง",
         "สาม"
       ],
-      "enph": "nung soong saam"
+      "enph": "nung soong saam",
+      "segment_czph": [
+        "nung",
+        "sóng",
+        "sám"
+      ],
+      "segment_skph": [
+        "nung",
+        "sóng",
+        "sám"
+      ]
     },
     {
       "id": "s_2_1",
@@ -499,7 +509,17 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "aa yu thau rai khrap"
+      "enph": "aa yu thau rai khrap",
+      "segment_czph": [
+        "á ju",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "á ju",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_2_2",
@@ -515,7 +535,19 @@
         "ยี่สิบ",
         "ปี"
       ],
-      "enph": "phom aa yu yii sip pii"
+      "enph": "phom aa yu yii sip pii",
+      "segment_czph": [
+        "phom",
+        "á ju",
+        "jí sip",
+        "pí"
+      ],
+      "segment_skph": [
+        "phom",
+        "á ju",
+        "jí sip",
+        "pí"
+      ]
     },
     {
       "id": "s_2_3",
@@ -529,7 +561,15 @@
         "มี",
         "ห้า"
       ],
-      "enph": "mii haa"
+      "enph": "mii haa",
+      "segment_czph": [
+        "mí",
+        "há"
+      ],
+      "segment_skph": [
+        "mí",
+        "há"
+      ]
     },
     {
       "id": "s_2_4",
@@ -543,7 +583,15 @@
         "มี",
         "สิบสอง"
       ],
-      "enph": "mii sip soong"
+      "enph": "mii sip soong",
+      "segment_czph": [
+        "mí",
+        "sip sóng"
+      ],
+      "segment_skph": [
+        "mí",
+        "sip sóng"
+      ]
     },
     {
       "id": "s_2_5",
@@ -560,7 +608,21 @@
         "แปด",
         "ปี"
       ],
-      "enph": "khau aa yu sip paeet pii"
+      "enph": "khau aa yu sip paeet pii",
+      "segment_czph": [
+        "khau",
+        "á ju",
+        "sip",
+        "paét",
+        "pí"
+      ],
+      "segment_skph": [
+        "khau",
+        "á ju",
+        "sip",
+        "paét",
+        "pí"
+      ]
     },
     {
       "id": "s_2_6",
@@ -574,7 +636,15 @@
         "มี",
         "เท่าไหร่"
       ],
-      "enph": "mii thau rai"
+      "enph": "mii thau rai",
+      "segment_czph": [
+        "mí",
+        "thau raj"
+      ],
+      "segment_skph": [
+        "mí",
+        "thau raj"
+      ]
     },
     {
       "id": "s_2_7",
@@ -589,7 +659,17 @@
         "มี",
         "สาม"
       ],
-      "enph": "phom mii saam"
+      "enph": "phom mii saam",
+      "segment_czph": [
+        "phom",
+        "mí",
+        "sám"
+      ],
+      "segment_skph": [
+        "phom",
+        "mí",
+        "sám"
+      ]
     },
     {
       "id": "s_2_8",
@@ -604,7 +684,17 @@
         "มี",
         "สิบ"
       ],
-      "enph": "khun mii sip"
+      "enph": "khun mii sip",
+      "segment_czph": [
+        "khun",
+        "mí",
+        "sip"
+      ],
+      "segment_skph": [
+        "khun",
+        "mí",
+        "sip"
+      ]
     },
     {
       "id": "s_2_9",
@@ -620,7 +710,19 @@
         "เก้า",
         "ปี"
       ],
-      "enph": "khau aa yu kau pii"
+      "enph": "khau aa yu kau pii",
+      "segment_czph": [
+        "khau",
+        "á ju",
+        "kau",
+        "pí"
+      ],
+      "segment_skph": [
+        "khau",
+        "á ju",
+        "kau",
+        "pí"
+      ]
     }
   ]
 }

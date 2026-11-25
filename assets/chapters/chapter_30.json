@@ -743,7 +743,23 @@
         "ห้องนั่งเล่น",
         "ครับ"
       ],
-      "enph": "rao duu thiiwii nai hoong nang len khrap"
+      "enph": "rao duu thiiwii nai hoong nang len khrap",
+      "segment_czph": [
+        "rao",
+        "dú",
+        "thíví",
+        "naj",
+        "hóng nang len",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "dú",
+        "thíví",
+        "naj",
+        "hóng nang len",
+        "khrap"
+      ]
     },
     {
       "id": "s_30_1",
@@ -763,7 +779,27 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "soofaa nii num le nang sabaai maak kha"
+      "enph": "soofaa nii num le nang sabaai maak kha",
+      "segment_czph": [
+        "sófá",
+        "ný",
+        "num",
+        "le",
+        "nang",
+        "sabáj",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "sófá",
+        "ný",
+        "num",
+        "le",
+        "nang",
+        "sabáj",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_30_2",
@@ -782,7 +818,25 @@
         "บน",
         "เก้าอี้"
       ],
-      "enph": "mii moon ing soong bai yuu bon kau ii"
+      "enph": "mii moon ing soong bai yuu bon kau ii",
+      "segment_czph": [
+        "mí",
+        "món ing",
+        "sóng",
+        "baj",
+        "jú",
+        "bon",
+        "kau í"
+      ],
+      "segment_skph": [
+        "mí",
+        "món ing",
+        "sóng",
+        "baj",
+        "jú",
+        "bon",
+        "kau í"
+      ]
     },
     {
       "id": "s_30_3",
@@ -800,7 +854,23 @@
         "จัง",
         "ครับ"
       ],
-      "enph": "phrom puu phuun sii suai jang khrap"
+      "enph": "phrom puu phuun sii suai jang khrap",
+      "segment_czph": [
+        "phrom",
+        "pú phún",
+        "sí",
+        "suaj",
+        "džang",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phrom",
+        "pú phún",
+        "sí",
+        "suaj",
+        "džang",
+        "khrap"
+      ]
     },
     {
       "id": "s_30_4",
@@ -818,7 +888,23 @@
         "หน่อย",
         "ค่ะ"
       ],
-      "enph": "chuai peet phat lom hai nooi kha"
+      "enph": "chuai peet phat lom hai nooi kha",
+      "segment_czph": [
+        "čuaj",
+        "pét",
+        "phat lom",
+        "haj",
+        "nój",
+        "kha"
+      ],
+      "segment_skph": [
+        "čuaj",
+        "pét",
+        "phat lom",
+        "haj",
+        "nój",
+        "kha"
+      ]
     }
   ]
 }

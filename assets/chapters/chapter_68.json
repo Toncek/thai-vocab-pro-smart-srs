@@ -751,7 +751,23 @@
         "สำคัญ",
         "ครับ"
       ],
-      "enph": "baai nii mii prachum samkhan khrap"
+      "enph": "baai nii mii prachum samkhan khrap",
+      "segment_czph": [
+        "báj",
+        "ný",
+        "mí",
+        "pračum",
+        "samkhan",
+        "khrap"
+      ],
+      "segment_skph": [
+        "báj",
+        "ný",
+        "mí",
+        "pračum",
+        "samkhan",
+        "khrap"
+      ]
     },
     {
       "id": "s_68_1",
@@ -769,7 +785,23 @@
         "นี้",
         "ค่ะ"
       ],
-      "enph": "chan toong phim ekasaan nii kha"
+      "enph": "chan toong phim ekasaan nii kha",
+      "segment_czph": [
+        "čan",
+        "tóng",
+        "phym",
+        "ekasán",
+        "ný",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "tóng",
+        "phym",
+        "ekasán",
+        "ný",
+        "kha"
+      ]
     },
     {
       "id": "s_68_2",
@@ -787,7 +819,23 @@
         "มุม",
         "ห้อง"
       ],
-      "enph": "to tham ngaan khoong chan yuu mum hoong"
+      "enph": "to tham ngaan khoong chan yuu mum hoong",
+      "segment_czph": [
+        "to tham ngán",
+        "khóng",
+        "čan",
+        "jú",
+        "mum",
+        "hóng"
+      ],
+      "segment_skph": [
+        "to tham ngán",
+        "khóng",
+        "čan",
+        "jú",
+        "mum",
+        "hóng"
+      ]
     },
     {
       "id": "s_68_3",
@@ -802,7 +850,17 @@
         "เสีย",
         "ครับ"
       ],
-      "enph": "khruuang thaai ekasaan siiya khrap"
+      "enph": "khruuang thaai ekasaan siiya khrap",
+      "segment_czph": [
+        "khrúang tháj ekasán",
+        "síja",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khrúang tháj ekasán",
+        "síja",
+        "khrap"
+      ]
     },
     {
       "id": "s_68_4",
@@ -818,7 +876,19 @@
         "ดีมาก",
         "ค่ะ"
       ],
-      "enph": "huua naa jai dii maak kha"
+      "enph": "huua naa jai dii maak kha",
+      "segment_czph": [
+        "húa ná",
+        "džaj",
+        "dý mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "húa ná",
+        "džaj",
+        "dý mák",
+        "kha"
+      ]
     }
   ]
 }

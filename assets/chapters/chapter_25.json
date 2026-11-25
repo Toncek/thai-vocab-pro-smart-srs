@@ -750,7 +750,21 @@
         "อะไร",
         "ครับ"
       ],
-      "enph": "khun keet pii a rai khrap"
+      "enph": "khun keet pii a rai khrap",
+      "segment_czph": [
+        "khun",
+        "két",
+        "pí",
+        "a raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khun",
+        "két",
+        "pí",
+        "a raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_25_1",
@@ -766,7 +780,19 @@
         "ปีมะโรง",
         "ค่ะ"
       ],
-      "enph": "chan keet pii maroong kha"
+      "enph": "chan keet pii maroong kha",
+      "segment_czph": [
+        "čan",
+        "két",
+        "pí maróng",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "két",
+        "pí maróng",
+        "kha"
+      ]
     },
     {
       "id": "s_25_2",
@@ -783,7 +809,21 @@
         "ปีเถาะ",
         "ครับ"
       ],
-      "enph": "pii nii pen pii tho khrap"
+      "enph": "pii nii pen pii tho khrap",
+      "segment_czph": [
+        "pí",
+        "ný",
+        "pen",
+        "pí tho",
+        "khrap"
+      ],
+      "segment_skph": [
+        "pí",
+        "ný",
+        "pen",
+        "pí tho",
+        "khrap"
+      ]
     },
     {
       "id": "s_25_3",
@@ -801,7 +841,23 @@
         "อะไร",
         "คะ"
       ],
-      "enph": "naksat khoong khun khuu a rai kha"
+      "enph": "naksat khoong khun khuu a rai kha",
+      "segment_czph": [
+        "naksat",
+        "khóng",
+        "khun",
+        "khú",
+        "a raj",
+        "kha"
+      ],
+      "segment_skph": [
+        "naksat",
+        "khóng",
+        "khun",
+        "khú",
+        "a raj",
+        "kha"
+      ]
     },
     {
       "id": "s_25_4",
@@ -818,7 +874,21 @@
         "ใจ",
         "ดีมาก"
       ],
-      "enph": "khon keet pii wook jai dii maak"
+      "enph": "khon keet pii wook jai dii maak",
+      "segment_czph": [
+        "khon",
+        "két",
+        "pí vók",
+        "džaj",
+        "dý mák"
+      ],
+      "segment_skph": [
+        "khon",
+        "két",
+        "pí vók",
+        "džaj",
+        "dý mák"
+      ]
     }
   ]
 }

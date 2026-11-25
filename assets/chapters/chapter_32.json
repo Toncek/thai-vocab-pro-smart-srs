@@ -711,7 +711,23 @@
         "มาก",
         "ค่ะ"
       ],
-      "enph": "tiiyang noon khoong chan kwaang maak kha"
+      "enph": "tiiyang noon khoong chan kwaang maak kha",
+      "segment_czph": [
+        "týjang nón",
+        "khóng",
+        "čan",
+        "kváng",
+        "mák",
+        "kha"
+      ],
+      "segment_skph": [
+        "týjang nón",
+        "khóng",
+        "čan",
+        "kváng",
+        "mák",
+        "kha"
+      ]
     },
     {
       "id": "s_32_1",
@@ -729,7 +745,23 @@
         "ใหม่",
         "ครับ"
       ],
-      "enph": "chan yaak dai moon bai mai khrap"
+      "enph": "chan yaak dai moon bai mai khrap",
+      "segment_czph": [
+        "čan",
+        "ják daj",
+        "món",
+        "baj",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják daj",
+        "món",
+        "baj",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_32_2",
@@ -745,7 +777,19 @@
         "อุ่น",
         "มาก"
       ],
-      "enph": "phaa hom nii un maak"
+      "enph": "phaa hom nii un maak",
+      "segment_czph": [
+        "phá hom",
+        "ný",
+        "un",
+        "mák"
+      ],
+      "segment_skph": [
+        "phá hom",
+        "ný",
+        "un",
+        "mák"
+      ]
     },
     {
       "id": "s_32_3",
@@ -762,7 +806,21 @@
         "นอน",
         "นะคะ"
       ],
-      "enph": "pit khoom fai koon noon na kha"
+      "enph": "pit khoom fai koon noon na kha",
+      "segment_czph": [
+        "pit",
+        "khóm faj",
+        "kón",
+        "nón",
+        "na kha"
+      ],
+      "segment_skph": [
+        "pit",
+        "khóm faj",
+        "kón",
+        "nón",
+        "na kha"
+      ]
     },
     {
       "id": "s_32_4",
@@ -780,7 +838,23 @@
         "โมง",
         "เช้า"
       ],
-      "enph": "naalikaa pluk dang toon hok moong chau"
+      "enph": "naalikaa pluk dang toon hok moong chau",
+      "segment_czph": [
+        "náliká pluk",
+        "dang",
+        "tón",
+        "hok",
+        "móng",
+        "čau"
+      ],
+      "segment_skph": [
+        "nályká pluk",
+        "dang",
+        "tón",
+        "hok",
+        "móng",
+        "čau"
+      ]
     }
   ]
 }

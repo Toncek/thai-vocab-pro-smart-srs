@@ -6,6 +6,7 @@ import 'package:thajcina/data/repositories/vocab_repository.dart';
 import 'package:thajcina/services/billing_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/onboarding_service.dart';
+import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/ui/screens/home_screen.dart';
 import 'package:thajcina/ui/screens/onboarding_screen.dart';
 import 'package:thajcina/ui/screens/welcome_splash_screen.dart';
@@ -90,6 +91,7 @@ class _AppInitializerState extends ConsumerState<_AppInitializer> {
 
       // Initialize Story Curriculum
       await ref.read(storyContentRepositoryProvider).load();
+      await ref.read(storyServiceProvider).reconcileUnlockedJournalEntries();
 
       if (mounted) {
         setState(() {

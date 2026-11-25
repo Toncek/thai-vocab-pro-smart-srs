@@ -888,7 +888,25 @@
         "ต่างประเทศ",
         "ค่ะ"
       ],
-      "enph": "chan yaak song phatdu pai taang pratheet kha"
+      "enph": "chan yaak song phatdu pai taang pratheet kha",
+      "segment_czph": [
+        "čan",
+        "ják",
+        "song",
+        "phatdu",
+        "paj",
+        "táng prathét",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják",
+        "song",
+        "phatdu",
+        "paj",
+        "táng prathét",
+        "kha"
+      ]
     },
     {
       "id": "s_66_1",
@@ -906,7 +924,23 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "suu sateem dai thii choong nai khrap"
+      "enph": "suu sateem dai thii choong nai khrap",
+      "segment_czph": [
+        "sú",
+        "satém",
+        "daj thý",
+        "čóng",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sú",
+        "satém",
+        "daj thý",
+        "čóng",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_66_2",
@@ -923,7 +957,21 @@
         "ส่ง",
         "ลงทะเบียน"
       ],
-      "enph": "jotmaai chabap nii song long thabiyan"
+      "enph": "jotmaai chabap nii song long thabiyan",
+      "segment_czph": [
+        "džotmáj",
+        "čabap",
+        "ný",
+        "song",
+        "long thabijan"
+      ],
+      "segment_skph": [
+        "džotmáj",
+        "čabap",
+        "ný",
+        "song",
+        "long thabijan"
+      ]
     },
     {
       "id": "s_66_3",
@@ -939,7 +987,19 @@
         "เท่าไหร่",
         "ครับ"
       ],
-      "enph": "khaa song thau rai khrap"
+      "enph": "khaa song thau rai khrap",
+      "segment_czph": [
+        "khá",
+        "song",
+        "thau raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khá",
+        "song",
+        "thau raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_66_4",
@@ -957,7 +1017,23 @@
         "แล้ว",
         "ค่ะ"
       ],
-      "enph": "burut praisanii maa song khoong leeu kha"
+      "enph": "burut praisanii maa song khoong leeu kha",
+      "segment_czph": [
+        "burut prajsaný",
+        "má",
+        "song",
+        "khóng",
+        "léu",
+        "kha"
+      ],
+      "segment_skph": [
+        "burut prajsaný",
+        "má",
+        "song",
+        "khóng",
+        "léu",
+        "kha"
+      ]
     }
   ]
 }

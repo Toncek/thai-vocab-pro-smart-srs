@@ -603,7 +603,15 @@
         "สวัสดี",
         "ครับ"
       ],
-      "enph": "sawat dii khrap"
+      "enph": "sawat dii khrap",
+      "segment_czph": [
+        "savat dý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "savat dý",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_1",
@@ -617,7 +625,15 @@
         "สวัสดี",
         "ค่ะ"
       ],
-      "enph": "sawat dii kha"
+      "enph": "sawat dii kha",
+      "segment_czph": [
+        "savat dý",
+        "kha"
+      ],
+      "segment_skph": [
+        "savat dý",
+        "kha"
+      ]
     },
     {
       "id": "s_1_2",
@@ -631,7 +647,15 @@
         "ขอบคุณ",
         "ครับ"
       ],
-      "enph": "khoop khun khrap"
+      "enph": "khoop khun khrap",
+      "segment_czph": [
+        "khóp khun",
+        "khrap"
+      ],
+      "segment_skph": [
+        "khóp khun",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_3",
@@ -646,7 +670,17 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "sabaai dii mai khrap"
+      "enph": "sabaai dii mai khrap",
+      "segment_czph": [
+        "sabáj dý",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sabáj dý",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_4",
@@ -661,7 +695,17 @@
         "สบายดี",
         "ค่ะ"
       ],
-      "enph": "chan sabaai dii kha"
+      "enph": "chan sabaai dii kha",
+      "segment_czph": [
+        "čan",
+        "sabáj dý",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "sabáj dý",
+        "kha"
+      ]
     },
     {
       "id": "s_1_5",
@@ -676,7 +720,17 @@
         "สบายดี",
         "ครับ"
       ],
-      "enph": "phom sabaai dii khrap"
+      "enph": "phom sabaai dii khrap",
+      "segment_czph": [
+        "phom",
+        "sabáj dý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "phom",
+        "sabáj dý",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_6",
@@ -693,7 +747,21 @@
         "รู้จัก",
         "ครับ"
       ],
-      "enph": "yin dii thii dai ruu jak khrap"
+      "enph": "yin dii thii dai ruu jak khrap",
+      "segment_czph": [
+        "jin dý",
+        "thý",
+        "daj",
+        "rú (džak)",
+        "khrap"
+      ],
+      "segment_skph": [
+        "jin dý",
+        "thý",
+        "daj",
+        "rú (džak)",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_7",
@@ -707,7 +775,15 @@
         "ขอโทษ",
         "ค่ะ"
       ],
-      "enph": "khoo thoot kha"
+      "enph": "khoo thoot kha",
+      "segment_czph": [
+        "khó thót",
+        "kha"
+      ],
+      "segment_skph": [
+        "khó thót",
+        "kha"
+      ]
     },
     {
       "id": "s_1_8",
@@ -721,7 +797,15 @@
         "ไม่เป็นไร",
         "ครับ"
       ],
-      "enph": "mai pen rai khrap"
+      "enph": "mai pen rai khrap",
+      "segment_czph": [
+        "maj pen raj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "maj pen raj",
+        "khrap"
+      ]
     },
     {
       "id": "s_1_9",
@@ -736,7 +820,17 @@
         "ใหม่",
         "ค่ะ"
       ],
-      "enph": "phop kan mai kha"
+      "enph": "phop kan mai kha",
+      "segment_czph": [
+        "phop kan",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "phop kan",
+        "maj",
+        "kha"
+      ]
     }
   ]
 }

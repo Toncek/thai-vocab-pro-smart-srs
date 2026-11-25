@@ -6,6 +6,7 @@ import 'package:thajcina/data/repositories/story_content_repository.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/story_service.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
 class TravelJournalSheet extends ConsumerWidget {
@@ -64,12 +65,14 @@ class TravelJournalSheet extends ConsumerWidget {
                       children: [
                         const Icon(Icons.book_outlined, color: Colors.teal),
                         const SizedBox(width: 8),
-                        Text(
-                          AppTexts.travelJournalTitle(lang),
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.bold),
+                        Expanded(
+                          child: Text(
+                            AppTexts.travelJournalTitle(lang),
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.bold),
+                          ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         Text(
                           '${unlockedSet.length} / ${artifacts.length}',
                           style: const TextStyle(
@@ -117,20 +120,24 @@ class TravelJournalSheet extends ConsumerWidget {
                                               const Icon(Icons.verified,
                                                   size: 18, color: Colors.teal),
                                               const SizedBox(width: 6),
-                                              Text(
-                                                artifact.title.forLocale(lang),
-                                                style: const TextStyle(
-                                                    fontWeight: FontWeight.bold,
-                                                    fontSize: 16),
+                                              Expanded(
+                                                child: Text(
+                                                  artifact.title
+                                                      .forLocale(lang),
+                                                  style: const TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 16),
+                                                ),
                                               ),
-                                              const Spacer(),
+                                              const SizedBox(width: 8),
                                               Text(
                                                 AppTexts.chapterShort(
                                                     lang, artifact.chapterId),
                                                 style: TextStyle(
                                                     fontSize: 12,
-                                                    color:
-                                                        Colors.grey.shade600),
+                                                    color: context
+                                                        .themeTextSecondary),
                                               ),
                                             ],
                                           ),
@@ -140,7 +147,8 @@ class TravelJournalSheet extends ConsumerWidget {
                                                 .forLocale(lang),
                                             style: TextStyle(
                                                 fontSize: 13,
-                                                color: Colors.grey.shade700),
+                                                color:
+                                                    context.themeTextSecondary),
                                           ),
                                           if (artifact
                                               .thaiContent.isNotEmpty) ...[

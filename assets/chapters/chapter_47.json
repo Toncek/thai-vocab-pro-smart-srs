@@ -665,7 +665,27 @@
         "ดี",
         "ครับ"
       ],
-      "enph": "rao ja pai duu nang ruuang a rai dii khrap"
+      "enph": "rao ja pai duu nang ruuang a rai dii khrap",
+      "segment_czph": [
+        "rao",
+        "dža",
+        "paj dú",
+        "nang",
+        "rúang",
+        "a raj",
+        "dý",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "dža",
+        "paj dú",
+        "nang",
+        "rúang",
+        "a raj",
+        "dý",
+        "khrap"
+      ]
     },
     {
       "id": "s_47_1",
@@ -681,7 +701,19 @@
         "เท่าไหร่",
         "คะ"
       ],
-      "enph": "tua nang raakhaa thau rai kha"
+      "enph": "tua nang raakhaa thau rai kha",
+      "segment_czph": [
+        "tua nang",
+        "rákhá",
+        "thau raj",
+        "kha"
+      ],
+      "segment_skph": [
+        "tua nang",
+        "rákhá",
+        "thau raj",
+        "kha"
+      ]
     },
     {
       "id": "s_47_2",
@@ -697,7 +729,19 @@
         "ที่ไหน",
         "ครับ"
       ],
-      "enph": "roong lakhoon yuu thii nai khrap"
+      "enph": "roong lakhoon yuu thii nai khrap",
+      "segment_czph": [
+        "róng lakhón",
+        "jú",
+        "thý naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "róng lakhón",
+        "jú",
+        "thý naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_47_3",
@@ -714,7 +758,21 @@
         "เลย",
         "ค่ะ"
       ],
-      "enph": "kaan sadeeng sanuk maak loeei kha"
+      "enph": "kaan sadeeng sanuk maak loeei kha",
+      "segment_czph": [
+        "kán sadéng",
+        "sanuk",
+        "mák",
+        "loéj",
+        "kha"
+      ],
+      "segment_skph": [
+        "kán sadéng",
+        "sanuk",
+        "mák",
+        "loéj",
+        "kha"
+      ]
     },
     {
       "id": "s_47_4",
@@ -733,7 +791,25 @@
         "ดู",
         "หนัง"
       ],
-      "enph": "chan choop kin poop khoon welaa duu nang"
+      "enph": "chan choop kin poop khoon welaa duu nang",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "póp khón",
+        "velá",
+        "dú",
+        "nang"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "kyn",
+        "póp khón",
+        "velá",
+        "dú",
+        "nang"
+      ]
     }
   ]
 }

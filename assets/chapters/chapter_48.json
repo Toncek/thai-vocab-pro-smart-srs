@@ -824,7 +824,25 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "krungtheep pen muuang thii yai maak khrap"
+      "enph": "krungtheep pen muuang thii yai maak khrap",
+      "segment_czph": [
+        "krungthép",
+        "pen",
+        "múang",
+        "thý",
+        "jaj",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "krungthép",
+        "pen",
+        "múang",
+        "thý",
+        "jaj",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_48_1",
@@ -843,7 +861,25 @@
         "นี้",
         "ค่ะ"
       ],
-      "enph": "rot tit maak bon thanon seen nii kha"
+      "enph": "rot tit maak bon thanon seen nii kha",
+      "segment_czph": [
+        "rot tyt",
+        "mák",
+        "bon",
+        "thanon",
+        "sén",
+        "ný",
+        "kha"
+      ],
+      "segment_skph": [
+        "rot tyt",
+        "mák",
+        "bon",
+        "thanon",
+        "sén",
+        "ný",
+        "kha"
+      ]
     },
     {
       "id": "s_48_2",
@@ -859,7 +895,19 @@
         "ตรงไหน",
         "ครับ"
       ],
-      "enph": "paai rot mee yuu trong nai khrap"
+      "enph": "paai rot mee yuu trong nai khrap",
+      "segment_czph": [
+        "páj rot mé",
+        "jú",
+        "trong naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "páj rot mé",
+        "jú",
+        "trong naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_48_3",
@@ -877,7 +925,23 @@
         "ดี",
         "ตอนกลางคืน"
       ],
-      "enph": "tuk suung nai muuang suai dii toon klaang khuun"
+      "enph": "tuk suung nai muuang suai dii toon klaang khuun",
+      "segment_czph": [
+        "tuk súng",
+        "naj",
+        "múang",
+        "suaj",
+        "dý",
+        "tón kláng khún"
+      ],
+      "segment_skph": [
+        "tuk súng",
+        "naj",
+        "múang",
+        "suaj",
+        "dý",
+        "tón kláng khún"
+      ]
     },
     {
       "id": "s_48_4",
@@ -895,7 +959,23 @@
         "สวนสาธารณะ",
         "ค่ะ"
       ],
-      "enph": "chan choop deen nai suan saathaarana kha"
+      "enph": "chan choop deen nai suan saathaarana kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "dén",
+        "naj",
+        "suan sáthárana",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "dén",
+        "naj",
+        "suan sáthárana",
+        "kha"
+      ]
     }
   ]
 }

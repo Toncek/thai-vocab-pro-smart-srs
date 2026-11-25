@@ -624,7 +624,25 @@
         "ภูเก็ต",
         "ค่ะ"
       ],
-      "enph": "chan yaak pai thiiyau thalee thii phuuket kha"
+      "enph": "chan yaak pai thiiyau thalee thii phuuket kha",
+      "segment_czph": [
+        "čan",
+        "ják",
+        "paj thýjau",
+        "thalé",
+        "thý",
+        "phúket",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják",
+        "paj thýjau",
+        "thalé",
+        "thý",
+        "phúket",
+        "kha"
+      ]
     },
     {
       "id": "s_49_1",
@@ -642,7 +660,23 @@
         "เครื่องบิน",
         "ครับ"
       ],
-      "enph": "rao ja deenthaang dooi khruuang bin khrap"
+      "enph": "rao ja deenthaang dooi khruuang bin khrap",
+      "segment_czph": [
+        "rao",
+        "dža",
+        "déntháng",
+        "dój",
+        "khrúang bin",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rao",
+        "dža",
+        "déntháng",
+        "dój",
+        "khrúang bin",
+        "khrap"
+      ]
     },
     {
       "id": "s_49_2",
@@ -659,7 +693,21 @@
         "ไหม",
         "คะ"
       ],
-      "enph": "khun mii paaspoort mai kha"
+      "enph": "khun mii paaspoort mai kha",
+      "segment_czph": [
+        "khun",
+        "mí",
+        "páspórt",
+        "maj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khun",
+        "mí",
+        "páspórt",
+        "maj",
+        "kha"
+      ]
     },
     {
       "id": "s_49_3",
@@ -676,7 +724,21 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "kaan deenthaang sanuk maak khrap"
+      "enph": "kaan deenthaang sanuk maak khrap",
+      "segment_czph": [
+        "kán",
+        "déntháng",
+        "sanuk",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "kán",
+        "déntháng",
+        "sanuk",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_49_4",
@@ -693,7 +755,21 @@
         "หาย",
         "ค่ะ"
       ],
-      "enph": "chan tham krapau deenthaang haai kha"
+      "enph": "chan tham krapau deenthaang haai kha",
+      "segment_czph": [
+        "čan",
+        "tham",
+        "krapau déntháng",
+        "háj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "tham",
+        "krapau déntháng",
+        "háj",
+        "kha"
+      ]
     }
   ]
 }

@@ -760,7 +760,25 @@
         "ทุกวัน",
         "ค่ะ"
       ],
-      "enph": "chan khii jakrayaan pai roong riiyan thuk wan kha"
+      "enph": "chan khii jakrayaan pai roong riiyan thuk wan kha",
+      "segment_czph": [
+        "čan",
+        "khý",
+        "džakraján",
+        "paj",
+        "róng rýjan",
+        "thuk van",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "khý",
+        "džakraján",
+        "paj",
+        "róng rýjan",
+        "thuk van",
+        "kha"
+      ]
     },
     {
       "id": "s_74_1",
@@ -779,7 +797,25 @@
         "มอเตอร์ไซค์",
         "ครับ"
       ],
-      "enph": "toong sai muuak kan nok welaa khii mootoosai khrap"
+      "enph": "toong sai muuak kan nok welaa khii mootoosai khrap",
+      "segment_czph": [
+        "tóng",
+        "saj",
+        "múak kan nok",
+        "velá",
+        "khý",
+        "mótósaj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "tóng",
+        "saj",
+        "múak kan nok",
+        "velá",
+        "khý",
+        "mótósaj",
+        "khrap"
+      ]
     },
     {
       "id": "s_74_2",
@@ -794,7 +830,17 @@
         "รถจักรยาน",
         "รั่ว"
       ],
-      "enph": "yaang rot jak krayaan rua"
+      "enph": "yaang rot jak krayaan rua",
+      "segment_czph": [
+        "jáng",
+        "rot džak kraján",
+        "rua"
+      ],
+      "segment_skph": [
+        "jáng",
+        "rot džak kraján",
+        "rua"
+      ]
     },
     {
       "id": "s_74_3",
@@ -813,7 +859,25 @@
         "มาก",
         "ครับ"
       ],
-      "enph": "rot mooteesai khan nii wing reu maak khrap"
+      "enph": "rot mooteesai khan nii wing reu maak khrap",
+      "segment_czph": [
+        "rot mótésaj",
+        "khan",
+        "ný",
+        "ving",
+        "reu",
+        "mák",
+        "khrap"
+      ],
+      "segment_skph": [
+        "rot mótésaj",
+        "khan",
+        "ný",
+        "ving",
+        "reu",
+        "mák",
+        "khrap"
+      ]
     },
     {
       "id": "s_74_4",
@@ -831,7 +895,23 @@
         "เท่าไหร่",
         "คะ"
       ],
-      "enph": "khaa chau jakrayaan wan la thau rai kha"
+      "enph": "khaa chau jakrayaan wan la thau rai kha",
+      "segment_czph": [
+        "khá čau",
+        "džakraján",
+        "van",
+        "la",
+        "thau raj",
+        "kha"
+      ],
+      "segment_skph": [
+        "khá čau",
+        "džakraján",
+        "van",
+        "la",
+        "thau raj",
+        "kha"
+      ]
     }
   ]
 }

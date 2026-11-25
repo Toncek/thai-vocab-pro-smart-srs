@@ -492,7 +492,17 @@
         "และ",
         "กาแฟ"
       ],
-      "enph": "chaa le kaafee"
+      "enph": "chaa le kaafee",
+      "segment_czph": [
+        "čá",
+        "le",
+        "káfé"
+      ],
+      "segment_skph": [
+        "čá",
+        "le",
+        "káfé"
+      ]
     },
     {
       "id": "s_17_1",
@@ -509,7 +519,21 @@
         "ไม่มี",
         "เวลา"
       ],
-      "enph": "yaak pai tee mai mii welaa"
+      "enph": "yaak pai tee mai mii welaa",
+      "segment_czph": [
+        "ják",
+        "paj",
+        "té",
+        "maj mí",
+        "velá"
+      ],
+      "segment_skph": [
+        "ják",
+        "paj",
+        "té",
+        "maj mí",
+        "velá"
+      ]
     },
     {
       "id": "s_17_2",
@@ -525,7 +549,19 @@
         "หรือ",
         "เย็น"
       ],
-      "enph": "kaafee roon ruu yen"
+      "enph": "kaafee roon ruu yen",
+      "segment_czph": [
+        "káfé",
+        "rón",
+        "rú",
+        "jen"
+      ],
+      "segment_skph": [
+        "káfé",
+        "rón",
+        "rú",
+        "jen"
+      ]
     },
     {
       "id": "s_17_3",
@@ -541,7 +577,19 @@
         "บน",
         "โต๊ะ"
       ],
-      "enph": "waang wai bon to"
+      "enph": "waang wai bon to",
+      "segment_czph": [
+        "váng",
+        "vaj",
+        "bon",
+        "to"
+      ],
+      "segment_skph": [
+        "váng",
+        "vaj",
+        "bon",
+        "to"
+      ]
     },
     {
       "id": "s_17_4",
@@ -556,7 +604,17 @@
         "ใน",
         "ห้อง"
       ],
-      "enph": "yuu nai hoong"
+      "enph": "yuu nai hoong",
+      "segment_czph": [
+        "jú",
+        "naj",
+        "hóng"
+      ],
+      "segment_skph": [
+        "jú",
+        "naj",
+        "hóng"
+      ]
     }
   ]
 }

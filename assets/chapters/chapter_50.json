@@ -726,7 +726,21 @@
         "ไหม",
         "ครับ"
       ],
-      "enph": "sathaanii rot fai yuu klai mai khrap"
+      "enph": "sathaanii rot fai yuu klai mai khrap",
+      "segment_czph": [
+        "satháný rot faj",
+        "jú",
+        "klaj",
+        "maj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "satháný rot faj",
+        "jú",
+        "klaj",
+        "maj",
+        "khrap"
+      ]
     },
     {
       "id": "s_50_1",
@@ -746,7 +760,27 @@
         "เช้า",
         "ค่ะ"
       ],
-      "enph": "rot fai ja ook welaa paeet moong chau kha"
+      "enph": "rot fai ja ook welaa paeet moong chau kha",
+      "segment_czph": [
+        "rot faj",
+        "dža",
+        "ók",
+        "velá",
+        "paét",
+        "móng",
+        "čau",
+        "kha"
+      ],
+      "segment_skph": [
+        "rot faj",
+        "dža",
+        "ók",
+        "velá",
+        "paét",
+        "móng",
+        "čau",
+        "kha"
+      ]
     },
     {
       "id": "s_50_2",
@@ -764,7 +798,23 @@
         "ไหน",
         "ครับ"
       ],
-      "enph": "suu tua rot fai thii choong nai khrap"
+      "enph": "suu tua rot fai thii choong nai khrap",
+      "segment_czph": [
+        "sú",
+        "tua rot faj",
+        "thý",
+        "čóng",
+        "naj",
+        "khrap"
+      ],
+      "segment_skph": [
+        "sú",
+        "tua rot faj",
+        "thý",
+        "čóng",
+        "naj",
+        "khrap"
+      ]
     },
     {
       "id": "s_50_3",
@@ -781,7 +831,21 @@
         "ทาง",
         "ซ้ายมือ"
       ],
-      "enph": "chaan chaalaa thii saam yuu thaang saai muu"
+      "enph": "chaan chaalaa thii saam yuu thaang saai muu",
+      "segment_czph": [
+        "čán čálá",
+        "thý sám",
+        "jú",
+        "tháng",
+        "sáj mú"
+      ],
+      "segment_skph": [
+        "čán čálá",
+        "thý sám",
+        "jú",
+        "tháng",
+        "sáj mú"
+      ]
     },
     {
       "id": "s_50_4",
@@ -800,7 +864,25 @@
         "นอน",
         "ค่ะ"
       ],
-      "enph": "chan choop nang rot fai tuu noon kha"
+      "enph": "chan choop nang rot fai tuu noon kha",
+      "segment_czph": [
+        "čan",
+        "čóp",
+        "nang",
+        "rot faj",
+        "tú",
+        "nón",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čóp",
+        "nang",
+        "rot faj",
+        "tú",
+        "nón",
+        "kha"
+      ]
     }
   ]
 }

@@ -784,7 +784,25 @@
         "ใบ",
         "ค่ะ"
       ],
-      "enph": "chan yaak dai kloong kradaat nung bai kha"
+      "enph": "chan yaak dai kloong kradaat nung bai kha",
+      "segment_czph": [
+        "čan",
+        "ják daj",
+        "klóng",
+        "kradát",
+        "nung",
+        "baj",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "ják daj",
+        "klóng",
+        "kradát",
+        "nung",
+        "baj",
+        "kha"
+      ]
     },
     {
       "id": "s_35_1",
@@ -801,7 +819,21 @@
         "ทำลาย",
         "สิ่งแวดล้อม"
       ],
-      "enph": "thung phlaastik mii prayoot tee tham laai sing weet loom"
+      "enph": "thung phlaastik mii prayoot tee tham laai sing weet loom",
+      "segment_czph": [
+        "thung phlástyk",
+        "mí prajót",
+        "té",
+        "tham láj",
+        "sing vét lóm"
+      ],
+      "segment_skph": [
+        "thung phlástyk",
+        "mí prajót",
+        "té",
+        "tham láj",
+        "sing vét lóm"
+      ]
     },
     {
       "id": "s_35_2",
@@ -819,7 +851,23 @@
         "ตะกร้า",
         "ครับ"
       ],
-      "enph": "sai khuuat kaeeu nai takraa khrap"
+      "enph": "sai khuuat kaeeu nai takraa khrap",
+      "segment_czph": [
+        "saj",
+        "khúat",
+        "kaéu",
+        "naj",
+        "takrá",
+        "khrap"
+      ],
+      "segment_skph": [
+        "saj",
+        "khúat",
+        "kaéu",
+        "naj",
+        "takrá",
+        "khrap"
+      ]
     },
     {
       "id": "s_35_3",
@@ -835,7 +883,19 @@
         "บน",
         "โต๊ะ"
       ],
-      "enph": "soong jotmaai yuu bon to"
+      "enph": "soong jotmaai yuu bon to",
+      "segment_czph": [
+        "sóng džotmáj",
+        "jú",
+        "bon",
+        "to"
+      ],
+      "segment_skph": [
+        "sóng džotmáj",
+        "jú",
+        "bon",
+        "to"
+      ]
     },
     {
       "id": "s_35_4",
@@ -855,7 +915,27 @@
         "ของ",
         "ค่ะ"
       ],
-      "enph": "chan chai thung phaa pai suu khoong kha"
+      "enph": "chan chai thung phaa pai suu khoong kha",
+      "segment_czph": [
+        "čan",
+        "čaj",
+        "thung",
+        "phá",
+        "paj",
+        "sú",
+        "khóng",
+        "kha"
+      ],
+      "segment_skph": [
+        "čan",
+        "čaj",
+        "thung",
+        "phá",
+        "paj",
+        "sú",
+        "khóng",
+        "kha"
+      ]
     }
   ]
 }

@@ -604,7 +604,17 @@
         "วัน",
         "จันทร์"
       ],
-      "enph": "wan nii wan jan"
+      "enph": "wan nii wan jan",
+      "segment_czph": [
+        "van ný",
+        "van",
+        "džan"
+      ],
+      "segment_skph": [
+        "van ný",
+        "van",
+        "džan"
+      ]
     },
     {
       "id": "s_6_1",
@@ -619,7 +629,17 @@
         "วัน",
         "อังคาร"
       ],
-      "enph": "phrung nii wan anghaan"
+      "enph": "phrung nii wan anghaan",
+      "segment_czph": [
+        "phrung ný",
+        "van",
+        "angkhán"
+      ],
+      "segment_skph": [
+        "phrung ný",
+        "van",
+        "angkhán"
+      ]
     },
     {
       "id": "s_6_2",
@@ -633,7 +653,15 @@
         "ตอน",
         "เช้า"
       ],
-      "enph": "toon chau"
+      "enph": "toon chau",
+      "segment_czph": [
+        "tón",
+        "čau"
+      ],
+      "segment_skph": [
+        "tón",
+        "čau"
+      ]
     },
     {
       "id": "s_6_3",
@@ -647,7 +675,15 @@
         "เจอกัน",
         "ตอนบ่าย"
       ],
-      "enph": "jee kan toon baai"
+      "enph": "jee kan toon baai",
+      "segment_czph": [
+        "džé kan",
+        "tón báj"
+      ],
+      "segment_skph": [
+        "džé kan",
+        "tón báj"
+      ]
     },
     {
       "id": "s_6_4",
@@ -662,7 +698,17 @@
         "สนุก",
         "มาก"
       ],
-      "enph": "muua waan sanuk maak"
+      "enph": "muua waan sanuk maak",
+      "segment_czph": [
+        "múa ván",
+        "sanuk",
+        "mák"
+      ],
+      "segment_skph": [
+        "múa ván",
+        "sanuk",
+        "mák"
+      ]
     },
     {
       "id": "s_6_5",
@@ -677,7 +723,17 @@
         "เวลา",
         "เท่าไหร่"
       ],
-      "enph": "toon nii welaa thau rai"
+      "enph": "toon nii welaa thau rai",
+      "segment_czph": [
+        "tón ný",
+        "velá",
+        "thau raj"
+      ],
+      "segment_skph": [
+        "tón ný",
+        "velá",
+        "thau raj"
+      ]
     },
     {
       "id": "s_6_6",
@@ -691,7 +747,15 @@
         "สาม",
         "ชั่วโมง"
       ],
-      "enph": "saam chuua moong"
+      "enph": "saam chuua moong",
+      "segment_czph": [
+        "sám",
+        "čúa móng"
+      ],
+      "segment_skph": [
+        "sám",
+        "čúa móng"
+      ]
     },
     {
       "id": "s_6_7",
@@ -706,7 +770,17 @@
         "วัน",
         "ศุกร์"
       ],
-      "enph": "jee kan wan suk"
+      "enph": "jee kan wan suk",
+      "segment_czph": [
+        "džé kan",
+        "van",
+        "suk"
+      ],
+      "segment_skph": [
+        "džé kan",
+        "van",
+        "suk"
+      ]
     },
     {
       "id": "s_6_8",
@@ -720,7 +794,15 @@
         "ตอนเย็น",
         "กินข้าว"
       ],
-      "enph": "toon yen kin khaau"
+      "enph": "toon yen kin khaau",
+      "segment_czph": [
+        "tón jen",
+        "kyn kháu"
+      ],
+      "segment_skph": [
+        "tón jen",
+        "kyn kháu"
+      ]
     },
     {
       "id": "s_6_9",
@@ -734,7 +816,15 @@
         "เดือน",
         "นี้"
       ],
-      "enph": "duuan nii"
+      "enph": "duuan nii",
+      "segment_czph": [
+        "dúan",
+        "ný"
+      ],
+      "segment_skph": [
+        "dúan",
+        "ný"
+      ]
     }
   ]
 }

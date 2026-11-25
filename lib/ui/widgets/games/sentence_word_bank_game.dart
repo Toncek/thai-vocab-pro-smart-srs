@@ -2,11 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thajcina/data/database/app_database.dart';
+import 'package:thajcina/data/generated_segment_phonetics.dart';
 import 'package:thajcina/data/models/word_extension.dart';
 import 'package:thajcina/services/app_settings_service.dart';
 import 'package:thajcina/services/language_provider.dart';
 import 'package:thajcina/services/script_curriculum_service.dart';
 import 'package:thajcina/services/tts_service.dart';
+import 'package:thajcina/ui/theme/app_theme.dart';
 import 'package:thajcina/utils/language_helper.dart';
 
 class SentenceWordBankGame extends ConsumerStatefulWidget {
@@ -56,33 +58,65 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
   }
 
   String _getPhonetic(String thaiSegment, String lang) {
-    if (widget.sentence != null) {
+    final segment = thaiSegment.trim();
+    if (segment.isEmpty) return '';
+
+    if (widget.sentence != null && _targetWords.length == 1) {
       final fullPhonetic = AppTexts.sentencePhonetic(lang, widget.sentence!);
-      if (fullPhonetic.isNotEmpty && _targetWords.length == 1) {
+      if (fullPhonetic.isNotEmpty) {
         return fullPhonetic;
       }
     }
 
-    if (widget.word != null && widget.word!.parsedSyllables.isNotEmpty) {
-      try {
-        return widget.word!.parsedSyllables
-            .firstWhere((s) => s.rawSyllable == thaiSegment)
-            .transcribedFor(lang);
-      } catch (_) {}
+    if (widget.word != null && widget.word!.th.trim() == segment) {
+      final ph = AppTexts.wordPhonetic(lang, widget.word!);
+      if (ph.isNotEmpty) return ph;
     }
 
-    try {
-      final w = widget.chapterWords.firstWhere((w) {
-        if (w.parsedSyllables.isNotEmpty) {
-          return w.parsedSyllables.first.rawSyllable == thaiSegment;
-        }
-        return w.th == thaiSegment;
-      });
-      if (w.parsedSyllables.isNotEmpty) {
-        return w.parsedSyllables.first.transcribedFor(lang);
+    for (final w in widget.chapterWords) {
+      if (w.th.trim() == segment) {
+        final ph = AppTexts.wordPhonetic(lang, w);
+        if (ph.isNotEmpty) return ph;
       }
-      return AppTexts.wordPhonetic(lang, w);
-    } catch (_) {}
+    }
+
+    if (widget.word != null) {
+      for (final s in widget.word!.parsedSyllables) {
+        if (s.rawSyllable.trim() == segment) {
+          final ph = s.transcribedFor(lang);
+          if (ph.isNotEmpty) return ph;
+        }
+      }
+    }
+
+    for (final w in widget.chapterWords) {
+      for (final s in w.parsedSyllables) {
+        if (s.rawSyllable.trim() == segment) {
+          final ph = s.transcribedFor(lang);
+          if (ph.isNotEmpty) return ph;
+        }
+      }
+    }
+
+    final hit = kSegmentPhonetics[segment];
+    if (hit != null) {
+      return AppTexts.phoneticFor(lang, skph: hit.skph, czph: hit.czph);
+    }
+
+    if (widget.sentence != null) {
+      final sentencePh =
+          AppTexts.sentencePhonetic(lang, widget.sentence!).trim();
+      if (sentencePh.isNotEmpty) {
+        final tokens = sentencePh.split(RegExp(r'\s+'));
+        if (tokens.length == _targetWords.length) {
+          final idx = _targetWords.indexWhere((t) => t.trim() == segment);
+          if (idx >= 0) {
+            return tokens[idx];
+          }
+        }
+      }
+    }
+
     return '';
   }
 
@@ -108,9 +142,14 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
 
     final distractors = widget.chapterWords
         .where((w) => w.th != _thaiText)
-        .map((w) => w.parsedSyllables.isNotEmpty
-            ? w.parsedSyllables.first.rawSyllable
-            : (w.th.contains(' ') ? w.th.split(' ').first : w.th))
+        .map((w) {
+          if (widget.sentence != null) {
+            return w.th.contains(' ') ? w.th.split(' ').first : w.th.trim();
+          }
+          return w.parsedSyllables.isNotEmpty
+              ? w.parsedSyllables.first.rawSyllable
+              : (w.th.contains(' ') ? w.th.split(' ').first : w.th);
+        })
         .where((s) => s.isNotEmpty && !_targetWords.contains(s))
         .toSet()
         .toList();
@@ -131,6 +170,29 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
     widget.onAnswer(isExactMatch);
   }
 
+  Widget _buildWordChipLabel(
+    BuildContext context,
+    String seg,
+    String lang,
+    bool canShowPhonetic,
+  ) {
+    final ph = canShowPhonetic ? _getPhonetic(seg, lang) : '';
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(seg, style: const TextStyle(fontSize: 18)),
+        if (ph.isNotEmpty)
+          Text(
+            ph,
+            style: TextStyle(
+              fontSize: 11,
+              color: context.themeTextSecondary,
+            ),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final lang = ref.watch(languageProvider);
@@ -149,6 +211,7 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
         ref.watch(appSettingsStateProvider).value?.showPhoneticsInGames ?? true;
     final stage = ScriptCurriculumService.stageForChapter(
         widget.word?.chapterId ?? widget.sentence?.chapterId ?? 1);
+    final canShowPhonetic = showPhonetics && (stage < 3 || _phoneticRevealed);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -253,18 +316,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                           alignment: WrapAlignment.center,
                           children: _selectedWords.map((seg) {
                             return ActionChip(
-                              label: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(seg,
-                                      style: const TextStyle(fontSize: 18)),
-                                  if (showPhonetics &&
-                                      (stage < 3 || _phoneticRevealed))
-                                    Text(_getPhonetic(seg, lang),
-                                        style: const TextStyle(
-                                            fontSize: 10, color: Colors.grey)),
-                                ],
-                              ),
+                              label: _buildWordChipLabel(
+                                  context, seg, lang, canShowPhonetic),
                               onPressed: () {
                                 setState(() {
                                   _selectedWords.remove(seg);
@@ -282,16 +335,8 @@ class _SentenceWordBankGameState extends ConsumerState<SentenceWordBankGame> {
                   alignment: WrapAlignment.center,
                   children: _availableWords.map((seg) {
                     return ActionChip(
-                      label: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(seg, style: const TextStyle(fontSize: 18)),
-                          if (showPhonetics && (stage < 3 || _phoneticRevealed))
-                            Text(_getPhonetic(seg, lang),
-                                style: const TextStyle(
-                                    fontSize: 10, color: Colors.grey)),
-                        ],
-                      ),
+                      label: _buildWordChipLabel(
+                          context, seg, lang, canShowPhonetic),
                       backgroundColor: Theme.of(context).colorScheme.surface,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
