@@ -742,7 +742,7 @@ A task is **not** complete because a widget renders, an asset path is written, o
 
 # DEVELOPMENT_BACKLOG.md — Canonical Execution Backlog (M00–M08)
 
-> **Notice to Autonomous Coding Agents (Gemini, Jules, Codex):**
+> **Notice to Autonomous Coding Agents (Gemini, Codex):**
 > This file is the single canonical execution backlog for `thai-vocab-pro-smart-srs`, superseding `LLM_TASKS_BACKLOG.md`. Execute tasks strictly in milestone order (`M00` -> `M08`), obey all guardrails in `IMPLEMENTATION_RULES.md`, and create an atomic Git commit after every completed task once `flutter analyze` and target tests pass.
 
 ---

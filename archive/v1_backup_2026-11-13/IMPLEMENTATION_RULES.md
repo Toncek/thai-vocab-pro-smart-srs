@@ -236,7 +236,7 @@ Do not introduce a new layer or dependency-injection framework for a single feat
 
 # IMPLEMENTATION_RULES.md — Mandatory Engineering & Agent Rules
 
-> **Authority:** This specification governs all autonomous coding agents (Gemini, Jules, Codex, Claude, Cursor, Antigravity) and human engineers working on `thai-vocab-pro-smart-srs` (`com.thajcina`). It harmonizes and extends `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursorrules`.
+> **Authority:** This specification governs all autonomous coding agents (Gemini, Codex, Claude, Cursor, Antigravity) and human engineers working on `thai-vocab-pro-smart-srs` (`com.thajcina`). It harmonizes and extends `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `.cursorrules`.
 
 ---
 
