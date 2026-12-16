@@ -1,6 +1,8 @@
 name: CI Tests & Static Analysis
 
 on:
+  push:
+    branches: [ "main", "master" ]
   pull_request:
     branches: [ "main", "master" ]
   workflow_dispatch:
@@ -30,6 +32,9 @@ jobs:
         with:
           channel: 'stable'
           cache: true
+
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y libsqlite3-dev
 
       - name: Install dependencies
         run: flutter pub get
