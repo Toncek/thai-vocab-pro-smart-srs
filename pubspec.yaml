@@ -20,7 +20,7 @@ dependencies:
   flutter_tts: ^4.2.5
   in_app_purchase: ^3.3.1
   google_sign_in: ^6.2.2
-  googleapis: ^13.2.0
+  googleapis: ">=13.2.0 <20.0.0"
   http: ^1.2.2
 
   file_picker: ^11.0.2
