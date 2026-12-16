@@ -2,12 +2,160 @@ name: Cleanup Old Artifacts
 
 on:
   workflow_dispatch:
+    inputs:
+      age_days:
+        description: 'Delete non-protected artifacts older than this many days'
+        required: false
+        default: '2'
+        type: string
+
+permissions:
+  actions: write
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     steps:
-      - name: Remove old artifacts
-        uses: c-hive/gha-remove-artifacts@v1
-        with:
-          age: '2 days'
+      - name: Remove old artifacts (keep latest successful APK)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AGE_DAYS: ${{ github.event.inputs.age_days || '2' }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from datetime import datetime, timedelta, timezone
+
+
+          def gh_api_paginated(endpoint, allow_404=False):
+              proc = subprocess.run(
+                  ["gh", "api", "--paginate", endpoint],
+                  text=True,
+                  capture_output=True,
+              )
+              if proc.returncode != 0:
+                  if allow_404 and "404" in (proc.stderr or ""):
+                      return []
+                  raise RuntimeError(f"gh api {endpoint} failed: {proc.stderr.strip()}")
+              out = proc.stdout
+              decoder = json.JSONDecoder()
+              idx = 0
+              pages = []
+              n = len(out)
+              while idx < n:
+                  while idx < n and out[idx].isspace():
+                      idx += 1
+                  if idx >= n:
+                      break
+                  obj, end = decoder.raw_decode(out, idx)
+                  pages.append(obj)
+                  idx = end
+              return pages
+
+
+          def append_summary(lines):
+              summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as f:
+                      f.write("\n".join(lines) + "\n")
+
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          raw_age = (os.environ.get("AGE_DAYS") or "2").strip()
+          age_days = float(raw_age)
+          if age_days < 0:
+              raise ValueError(f"age_days must be >= 0, got {raw_age!r}")
+
+          cutoff = datetime.now(timezone.utc) - timedelta(days=age_days)
+
+          run_pages = gh_api_paginated(
+              f"/repos/{repo}/actions/workflows/build-apk.yml/runs?status=success&per_page=100",
+              allow_404=True,
+          )
+          successful_run_ids = {
+              r["id"]
+              for page in run_pages
+              for r in page.get("workflow_runs", [])
+          }
+
+          art_pages = gh_api_paginated(f"/repos/{repo}/actions/artifacts?per_page=100")
+          artifacts = [a for page in art_pages for a in page.get("artifacts", [])]
+          active = [a for a in artifacts if not a.get("expired", False)]
+          active.sort(key=lambda a: (a.get("created_at") or "", a["id"]), reverse=True)
+
+          if not active:
+              msg = [
+                  "### 🧹 Artifact Cleanup Summary",
+                  "- **Non-expired artifacts found:** `0`",
+                  "- **Deleted:** `0`",
+                  "- No active artifacts exist; nothing to delete.",
+              ]
+              print("\n".join(msg))
+              append_summary(msg)
+              raise SystemExit(0)
+
+          keep = next(
+              (a for a in active if (a.get("workflow_run") or {}).get("id") in successful_run_ids),
+              None,
+          )
+          keep_reason = "newest non-expired artifact from a successful build-apk.yml run"
+          if keep is None:
+              keep = next(
+                  (
+                      a for a in active
+                      if "apk" in (a.get("name") or "").lower()
+                      or "thai-vocab-pro" in (a.get("name") or "").lower()
+                  ),
+                  None,
+              )
+              keep_reason = "fallback: newest non-expired APK artifact overall"
+          if keep is None:
+              keep = active[0]
+              keep_reason = "fallback: newest non-expired artifact overall"
+
+          keep_id = keep["id"]
+          deleted = []
+          kept_recent = []
+          failed = []
+
+          for a in active:
+              if a["id"] == keep_id:
+                  continue
+              created_str = a.get("created_at")
+              if not created_str:
+                  kept_recent.append(a)
+                  continue
+              created_dt = datetime.fromisoformat(created_str.replace("Z", "+00:00"))
+              if created_dt < cutoff:
+                  res = subprocess.run(
+                      ["gh", "api", "-X", "DELETE", f"/repos/{repo}/actions/artifacts/{a['id']}"],
+                      text=True,
+                      capture_output=True,
+                  )
+                  if res.returncode == 0:
+                      deleted.append(a)
+                  else:
+                      failed.append((a, res.stderr.strip()))
+              else:
+                  kept_recent.append(a)
+
+          summary = [
+              "### 🧹 Artifact Cleanup Summary",
+              f"- **Age threshold:** `{raw_age} day(s)` (cutoff `{cutoff.strftime('%Y-%m-%dT%H:%M:%SZ')}`)",
+              f"- **Non-expired artifacts scanned:** `{len(active)}`",
+              f"- **Protected artifact (`keep_id`):** `{keep.get('name')}` (`id={keep_id}`, created `{keep.get('created_at')}`, reason: {keep_reason})",
+              f"- **Deleted:** `{len(deleted)}`",
+              f"- **Kept (newer than threshold):** `{len(kept_recent)}`",
+              f"- **Failed deletions:** `{len(failed)}`",
+          ]
+          if deleted:
+              summary.append("- **Deleted artifacts:** " + ", ".join(f"`{a.get('name')}` (id={a['id']})" for a in deleted))
+          if failed:
+              summary.append("- **Errors:** " + "; ".join(f"`{a.get('name')}` (id={a['id']}): {err}" for a, err in failed))
+
+          print("\n".join(summary))
+          append_summary(summary)
+          if failed:
+              raise SystemExit(1)
+          PY
